@@ -11,16 +11,16 @@ The first paper written is [Information Theory](information-theory/information-t
 authors' note) is translated into all six UN languages; the chapters are in the
 English source.
 
-| Language | Read | Front matter | Chapters |
-|---|---|---|---|
-| English (source) | [information-theory.en.md](rendered/information-theory.en.md) | source | source |
-| العربية | [information-theory.ar.md](rendered/information-theory.ar.md) | translated | English |
-| Español | [information-theory.es.md](rendered/information-theory.es.md) | translated | English |
-| Français | [information-theory.fr.md](rendered/information-theory.fr.md) | translated | English |
-| Русский | [information-theory.ru.md](rendered/information-theory.ru.md) | translated | English |
-| 中文 | [information-theory.zh.md](rendered/information-theory.zh.md) | translated | English |
+| Language | Site | Markdown | Front matter | Chapters |
+|---|---|---|---|---|
+| English (source) | [en/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/en/information-theory/) | [information-theory.en.md](rendered/information-theory.en.md) | source | source |
+| العربية | [ar/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/ar/information-theory/) | [information-theory.ar.md](rendered/information-theory.ar.md) | translated | English |
+| Español | [es/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/es/information-theory/) | [information-theory.es.md](rendered/information-theory.es.md) | translated | English |
+| Français | [fr/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/fr/information-theory/) | [information-theory.fr.md](rendered/information-theory.fr.md) | translated | English |
+| Русский | [ru/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/ru/information-theory/) | [information-theory.ru.md](rendered/information-theory.ru.md) | translated | English |
+| 中文 | [zh/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/zh/information-theory/) | [information-theory.zh.md](rendered/information-theory.zh.md) | translated | English |
 
-The rendered pages are built from the blocks and `translations/<locale>/front-matter.po`
+The site is the staging preview of this branch. The Markdown pages are built from the blocks and `translations/<locale>/front-matter.po`
 by `buildDocumentMarkdown` and are regenerated, not edited.
 
 ### How it was checked
