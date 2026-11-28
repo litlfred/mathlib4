@@ -1,0 +1,3 @@
+*Source:* `Mathlib.InformationTheory.Coding.UniquelyDecodable`, `.PrefixFree`, `.KraftMcMillan`, `.Kraft` (Elazar Gershuni), revision `c3e54ab`.
+
+A source is encoded by replacing each symbol with a codeword, a finite word over an alphabet $\alpha$ of $D$ letters, and concatenating the results. Decoding is possible only if the concatenation determines the codewords. This chapter shows what that requirement costs: the codewords cannot all be short. Throughout, a **code** is a set $S$ of words over $\alpha$. For a list of codewords $(w_1, \dots, w_r)$, the concatenation $w_1 w_2 \cdots w_r$ is called its *flattening*.

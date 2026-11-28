@@ -1,0 +1,3 @@
+Let $\mu, \nu$ be measures on $X$, and let $\operatorname{llr}(\mu,\nu) = \log \frac{d\mu}{d\nu}$ be the log-likelihood ratio. The **Kullback–Leibler divergence** $\mathrm{KL}(\mu\,\|\,\nu) \in [0, \infty]$ is
+$$\mathrm{KL}(\mu\,\|\,\nu) = \int \operatorname{llr}(\mu,\nu)\, d\mu + \nu(X) - \mu(X)$$
+if $\mu \ll \nu$ and $\operatorname{llr}(\mu,\nu)$ is $\mu$-integrable, and $\infty$ otherwise. Here the total masses $\mu(X), \nu(X)$ are read as real numbers, an infinite mass counting as $0$, and a negative value of the right-hand side is replaced by $0$. For finite measures that replacement never happens: [Gibbs' inequality](#thm:gibbs) says the right-hand side is nonnegative.

@@ -1,0 +1,1 @@
+For probability measures, adding an affine term $a(x - 1)$ to $\phi$ does not change the integral $\int \phi(d\mu/d\nu)\, d\nu$. Among these choices, $\phi$ is the one with $\phi(1) = 0$ and $\phi'(1) = 0$. That choice is what keeps the divergence nonnegative, and zero only at $\mu = \nu$, for finite measures as well.
