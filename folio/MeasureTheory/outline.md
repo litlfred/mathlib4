@@ -1,6 +1,6 @@
 # Measure Theory — narrative outline
 
-> Linearised from the import graph of `Mathlib/MeasureTheory` at revision `c3e54ab` by `lean-library-ingest`. 343 modules, 11584 declarations (2734 with docstrings). Chapter order is a topological order of the chapter-level import DAG and section order a topological order of modules, ties broken elementary-first (smaller transitive import closure). Subsections are the headings of each module's own docstring. It is a proposal for an author: every section names the Lean module it narrates, which is its provenance.
+> Linearised from the import graph of `Mathlib/MeasureTheory` at revision `76aee2b` by `lean-library-ingest`. 340 modules, 11584 declarations (2734 with docstrings). Chapter order is a topological order of the chapter-level import DAG and section order a topological order of modules, ties broken elementary-first (smaller transitive import closure). Subsections are the headings of each module's own docstring. It is a proposal for an author: every section names the Lean module it narrates, which is its provenance.
 
 ## 1. Induction principles for measurable sets, related to π-systems and λ-systems.
 
@@ -516,265 +516,259 @@
 
 *Source:* `Mathlib.MeasureTheory.Integral.SetToL1.DominatedConvergence` (349 lines; 0 definitions/instances, 17 results; Zhouhang Zhou, Yury Kudryashov, Sébastien Gouëzel, Rémy Degenne)
 
-### 13.22 Set To L1
-
-*Source:* `Mathlib.MeasureTheory.Integral.SetToL1` (11 lines; 0 definitions/instances, 0 results)
-
-> ⚠ no module docstring — this section has no source narrative to start from.
-
-### 13.23 Bochner integral
+### 13.22 Bochner integral
 
 *Source:* `Mathlib.MeasureTheory.Integral.Bochner.Basic` (1438 lines; 2 definitions/instances, 132 results; Zhouhang Zhou, Yury Kudryashov, Sébastien Gouëzel, Rémy Degenne)
 
-- 13.23.1 Notes
-- 13.23.2 The Bochner integral on functions
+- 13.22.1 Notes
+- 13.22.2 The Bochner integral on functions
 
-### 13.24 Vitali-Carathéodory theorem
+### 13.23 Vitali-Carathéodory theorem
 
 *Source:* `Mathlib.MeasureTheory.Integral.Bochner.VitaliCaratheodory` (521 lines; 0 definitions/instances, 10 results; Sébastien Gouëzel) · *cites* [rudin1987]
 
-- 13.24.1 Sketch of proof
-- 13.24.2 Related results
-- 13.24.3 Lower semicontinuous upper bound for nonnegative functions
-- 13.24.4 Upper semicontinuous lower bound for nonnegative functions
+- 13.23.1 Sketch of proof
+- 13.23.2 Related results
+- 13.23.3 Lower semicontinuous upper bound for nonnegative functions
+- 13.23.4 Upper semicontinuous lower bound for nonnegative functions
 
-### 13.25 Integration of bounded continuous functions
+### 13.24 Integration of bounded continuous functions
 
 *Source:* `Mathlib.MeasureTheory.Integral.BoundedContinuousFunction` (208 lines; 0 definitions/instances, 18 results; Kalle Kytölä)
 
-### 13.26 Integrating compactly supported continuous functions
+### 13.25 Integrating compactly supported continuous functions
 
 *Source:* `Mathlib.MeasureTheory.Integral.CompactlySupported` (60 lines; 2 definitions/instances, 1 results; Yongxi Lin, Thomas Zhu)
 
-### 13.27 Integral with respect to a sum of measures
+### 13.26 Integral with respect to a sum of measures
 
 *Source:* `Mathlib.MeasureTheory.Integral.Bochner.SumMeasure` (223 lines; 0 definitions/instances, 16 results; Etienne Marion)
 
-### 13.28 Set integral
+### 13.27 Set integral
 
 *Source:* `Mathlib.MeasureTheory.Integral.Bochner.Set` (1225 lines; 1 definitions/instances, 128 results; Zhouhang Zhou, Yury Kudryashov)
 
-- 13.28.1 Lemmas about adding and removing interval boundaries
-- 13.28.2 Continuity of the set integral
+- 13.27.1 Lemmas about adding and removing interval boundaries
+- 13.27.2 Continuity of the set integral
 
-### 13.29 Bounding of integrals by asymptotics
+### 13.28 Bounding of integrals by asymptotics
 
 *Source:* `Mathlib.MeasureTheory.Integral.Asymptotics` (187 lines; 0 definitions/instances, 11 results; Lawrence Wu)
 
-### 13.30 Fundamental theorem of calculus for set integrals
+### 13.29 Fundamental theorem of calculus for set integrals
 
 *Source:* `Mathlib.MeasureTheory.Integral.Bochner.FundThmCalculus` (120 lines; 0 definitions/instances, 5 results; Zhouhang Zhou, Yury Kudryashov)
 
-### 13.31 Integrals of continuous functions with respect to regular measures
+### 13.30 Integrals of continuous functions with respect to regular measures
 
 *Source:* `Mathlib.MeasureTheory.Integral.Regular` (80 lines; 0 definitions/instances, 2 results; Sébastien Gouëzel)
 
-### 13.32 Continuous linear maps composed with integration
+### 13.31 Continuous linear maps composed with integration
 
 *Source:* `Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap` (362 lines; 0 definitions/instances, 39 results; Zhouhang Zhou, Yury Kudryashov)
 
-### 13.33 Integral average of a function
+### 13.32 Integral average of a function
 
 *Source:* `Mathlib.MeasureTheory.Integral.Average` (909 lines; 2 definitions/instances, 109 results; Yury Kudryashov, Yaël Dillies, Louis (Yiyang) Liu)
 
-- 13.33.1 Average value of a function w.r.t. a measure
-- 13.33.2 First moment method
+- 13.32.1 Average value of a function w.r.t. a measure
+- 13.32.2 First moment method
 
-### 13.34 First mean value theorem for set integrals
+### 13.33 First mean value theorem for set integrals
 
 *Source:* `Mathlib.MeasureTheory.Integral.MeanValue` (125 lines; 0 definitions/instances, 2 results; Louis (Yiyang) Liu)
 
-### 13.35 Riesz–Markov–Kakutani representation theorem for real-linear functionals
+### 13.34 Riesz–Markov–Kakutani representation theorem for real-linear functionals
 
 *Source:* `Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real` (493 lines; 3 definitions/instances, 14 results; Yoh Tanimoto, Oliver Butterley) · *cites* [rudin1987]
 
-- 13.35.1 Main definitions & statements
+- 13.34.1 Main definitions & statements
 
-### 13.36 Riesz–Markov–Kakutani representation theorem for `ℝ≥0`
+### 13.35 Riesz–Markov–Kakutani representation theorem for `ℝ≥0`
 
 *Source:* `Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.NNReal` (106 lines; 1 definitions/instances, 6 results; Yoh Tanimoto) · *cites* [rudin1987]
 
-### 13.37 Integral over an interval
+### 13.36 Integral over an interval
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic` (1476 lines; 2 definitions/instances, 205 results; Yury Kudryashov, Patrick Massot, Sébastien Gouëzel)
 
-- 13.37.1 Avoiding `if`, `min`, and `max`
-- 13.37.2 Choice of the interval
-- 13.37.3 Integrability on an interval
-- 13.37.4 Basic iff's for `IntervalIntegrable`
-- 13.37.5 Basic properties of interval integrability
-- 13.37.6 Continuous functions are interval integrable
-- 13.37.7 Monotone and antitone functions are integral integrable
-- 13.37.8 Interval integrability of functions with even or odd parity
-- 13.37.9 Limits of intervals
-- 13.37.10 Interval integral: definition and basic properties
-- 13.37.11 Basic arithmetic
-- 13.37.12 Integral is an additive function of the interval
+- 13.36.1 Avoiding `if`, `min`, and `max`
+- 13.36.2 Choice of the interval
+- 13.36.3 Integrability on an interval
+- 13.36.4 Basic iff's for `IntervalIntegrable`
+- 13.36.5 Basic properties of interval integrability
+- 13.36.6 Continuous functions are interval integrable
+- 13.36.7 Monotone and antitone functions are integral integrable
+- 13.36.8 Interval integrability of functions with even or odd parity
+- 13.36.9 Limits of intervals
+- 13.36.10 Interval integral: definition and basic properties
+- 13.36.11 Basic arithmetic
+- 13.36.12 Integral is an additive function of the interval
 
-### 13.38 The layer cake formula / Cavalieri's principle / tail probability formula
+### 13.37 The layer cake formula / Cavalieri's principle / tail probability formula
 
 *Source:* `Mathlib.MeasureTheory.Integral.Layercake` (580 lines; 0 definitions/instances, 12 results; Kalle Kytölä)
 
-- 13.38.1 See also
-- 13.38.2 Layercake formula
+- 13.37.1 See also
+- 13.37.2 Layercake formula
 
-### 13.39 The dominated convergence theorem
+### 13.38 The dominated convergence theorem
 
 *Source:* `Mathlib.MeasureTheory.Integral.DominatedConvergence` (721 lines; 0 definitions/instances, 35 results; Zhouhang Zhou, Yury Kudryashov, Patrick Massot, Louis (Yiyang) Liu)
 
-- 13.39.1 The Lebesgue dominated convergence theorem for the Bochner integral
-- 13.39.2 The Lebesgue dominated convergence theorem for interval integrals
+- 13.38.1 The Lebesgue dominated convergence theorem for the Bochner integral
+- 13.38.2 The Lebesgue dominated convergence theorem for interval integrals
 
-### 13.40 Integral average over an interval
+### 13.39 Integral average over an interval
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalAverage` (108 lines; 0 definitions/instances, 7 results; Yury Kudryashov, Louis (Yiyang) Liu)
 
-### 13.41 Some properties of the interval integral of `fun x ↦ slope f x (x + c)`, given a constant `c : ℝ`
+### 13.40 Some properties of the interval integral of `fun x ↦ slope f x (x + c)`, given a constant `c : ℝ`
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.Slope` (84 lines; 0 definitions/instances, 3 results; Yizheng Zhu)
 
-### 13.42 Integration with respect to the product measure
+### 13.41 Integration with respect to the product measure
 
 *Source:* `Mathlib.MeasureTheory.Integral.Prod` (649 lines; 0 definitions/instances, 66 results; Floris van Doorn)
 
-- 13.42.1 Measurability
-- 13.42.2 The product measure
-- 13.42.3 Integrability on a product
-- 13.42.4 The Bochner integral on a product
+- 13.41.1 Measurability
+- 13.41.2 The product measure
+- 13.41.3 Integrability on a product
+- 13.41.4 The Bochner integral on a product
 
-### 13.43 Integration with respect to a finite product of measures
+### 13.42 Integration with respect to a finite product of measures
 
 *Source:* `Mathlib.MeasureTheory.Integral.Pi` (161 lines; 0 definitions/instances, 13 results; Xavier Roblot)
 
-### 13.44 Integrals of periodic functions
+### 13.43 Integrals of periodic functions
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.Periodic` (471 lines; 8 definitions/instances, 30 results; Yury Kudryashov, Alex Kontorovich, Heather Macbeth)
 
-- 13.44.1 Measures and integrability on ℝ and on the circle
-- 13.44.2 Interval integrability of periodic functions
-- 13.44.3 Interval integrals of periodic functions
+- 13.43.1 Measures and integrability on ℝ and on the circle
+- 13.43.2 Interval integrability of periodic functions
+- 13.43.3 Interval integrals of periodic functions
 
-### 13.45 First and second mean value theorems for interval integrals
+### 13.44 First and second mean value theorems for interval integrals
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.MeanValue` (247 lines; 0 definitions/instances, 6 results; Louis (Yiyang) Liu, Joris Roos) · *cites* [zorich2015]
 
-### 13.46 Fundamental Theorem of Calculus
+### 13.45 Fundamental Theorem of Calculus
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus` (1279 lines; 9 definitions/instances, 63 results; Yury Kudryashov, Patrick Massot, Sébastien Gouëzel) · *cites* [rudin1987]
 
-- 13.46.1 FTC-1 for Lebesgue measure
-- 13.46.2 One-sided derivatives
-- 13.46.3 FTC for a locally finite measure
-- 13.46.4 FTC-2 and corollaries
-- 13.46.5 `intervalIntegral.FTCFilter` class
-- 13.46.6 Combining one-sided and two-sided derivatives
-- 13.46.7 Fundamental theorem of calculus, part 1, for any measure
-- 13.46.8 Fundamental theorem of calculus-1 for Lebesgue measure
-- 13.46.9 Fundamental theorem of calculus, part 2
-- 13.46.10 Automatic integrability for nonnegative derivatives
+- 13.45.1 FTC-1 for Lebesgue measure
+- 13.45.2 One-sided derivatives
+- 13.45.3 FTC for a locally finite measure
+- 13.45.4 FTC-2 and corollaries
+- 13.45.5 `intervalIntegral.FTCFilter` class
+- 13.45.6 Combining one-sided and two-sided derivatives
+- 13.45.7 Fundamental theorem of calculus, part 1, for any measure
+- 13.45.8 Fundamental theorem of calculus-1 for Lebesgue measure
+- 13.45.9 Fundamental theorem of calculus, part 2
+- 13.45.10 Automatic integrability for nonnegative derivatives
 
-### 13.47 Divergence theorem for Bochner integral
+### 13.46 Divergence theorem for Bochner integral
 
 *Source:* `Mathlib.MeasureTheory.Integral.DivergenceTheorem` (567 lines; 0 definitions/instances, 12 results; Yury Kudryashov)
 
-- 13.47.1 Divergence theorem for functions on `ℝⁿ⁺¹ = Fin (n + 1) → ℝ`.
+- 13.46.1 Divergence theorem for functions on `ℝⁿ⁺¹ = Fin (n + 1) → ℝ`.
 
-### 13.48 Lebesgue Differentiation Theorem (Interval Version)
+### 13.47 Lebesgue Differentiation Theorem (Interval Version)
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationThm` (86 lines; 0 definitions/instances, 2 results; Yizheng Zhu)
 
-### 13.49 Integral of a 1-form along a path
+### 13.48 Integral of a 1-form along a path
 
 *Source:* `Mathlib.MeasureTheory.Integral.CurveIntegral.Basic` (564 lines; 3 definitions/instances, 60 results; Yury Kudryashov)
 
-- 13.49.1 Naming
-- 13.49.2 Usage of `ContinuousLinearMap`s for 1-forms
-- 13.49.3 Differentiability assumptions
-- 13.49.4 Usage of an extra field
-- 13.49.5 Operations on paths
-- 13.49.6 Algebraic operations on the 1-form
-- 13.49.7 Derivative of the curve integral w.r.t. the right endpoint
+- 13.48.1 Naming
+- 13.48.2 Usage of `ContinuousLinearMap`s for 1-forms
+- 13.48.3 Differentiability assumptions
+- 13.48.4 Usage of an extra field
+- 13.48.5 Operations on paths
+- 13.48.6 Algebraic operations on the 1-form
+- 13.48.7 Derivative of the curve integral w.r.t. the right endpoint
 
-### 13.50 Fundamental theorem of calculus for `C^1` functions
+### 13.49 Fundamental theorem of calculus for `C^1` functions
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.ContDiff` (123 lines; 0 definitions/instances, 6 results; Sébastien Gouëzel)
 
-### 13.51 Displacement is at most the integral of the speed
+### 13.50 Displacement is at most the integral of the speed
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.DistLEIntegral` (206 lines; 0 definitions/instances, 6 results; Yury G. Kudryashov)
 
-### 13.52 `f'` is interval integrable for certain classes of functions `f`
+### 13.51 `f'` is interval integrable for certain classes of functions `f`
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.DerivIntegrable` (170 lines; 0 definitions/instances, 5 results; Yizheng Zhu)
 
-### 13.53 Fundamental theorem of calculus and integration by parts for absolutely continuous functions
+### 13.52 Fundamental theorem of calculus and integration by parts for absolutely continuous functions
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.AbsolutelyContinuousFun` (269 lines; 0 definitions/instances, 6 results; Yizheng Zhu)
 
-### 13.54 Integration by parts and by substitution
+### 13.53 Integration by parts and by substitution
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.IntegrationByParts` (565 lines; 0 definitions/instances, 33 results; Yury Kudryashov, Patrick Massot, Sébastien Gouëzel)
 
-- 13.54.1 Integration by substitution / Change of variables
+- 13.53.1 Integration by substitution / Change of variables
 
-### 13.55 The trapezoidal rule
+### 13.54 The trapezoidal rule
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntervalIntegral.TrapezoidalRule` (267 lines; 2 definitions/instances, 12 results; P. Michael Kielstra)
 
-### 13.56 Poincaré lemma for 1-forms
+### 13.55 Poincaré lemma for 1-forms
 
 *Source:* `Mathlib.MeasureTheory.Integral.CurveIntegral.Poincare` (408 lines; 0 definitions/instances, 10 results; Yury Kudryashov)
 
-### 13.57 Integral over a circle in `ℂ`
+### 13.56 Integral over a circle in `ℂ`
 
 *Source:* `Mathlib.MeasureTheory.Integral.CircleIntegral` (768 lines; 3 definitions/instances, 72 results; Yury Kudryashov)
 
-- 13.57.1 Facts about `circleMap`
-- 13.57.2 Integrability of a function on a circle
+- 13.56.1 Facts about `circleMap`
+- 13.56.2 Integrability of a function on a circle
 
-### 13.58 Circle integral transform
+### 13.57 Circle integral transform
 
 *Source:* `Mathlib.MeasureTheory.Integral.CircleTransform` (139 lines; 3 definitions/instances, 9 results; Chris Birkbeck)
 
-### 13.59 Circle Averages
+### 13.58 Circle Averages
 
 *Source:* `Mathlib.MeasureTheory.Integral.CircleAverage` (389 lines; 1 definitions/instances, 33 results; Stefan Kebekus)
 
-- 13.59.1 Definition
-- 13.59.2 Congruence Lemmata
-- 13.59.3 Continuity
-- 13.59.4 Constant Functions
-- 13.59.5 Inequalities
-- 13.59.6 Commutativity with Linear Maps
-- 13.59.7 Behaviour with Respect to Arithmetic Operations
+- 13.58.1 Definition
+- 13.58.2 Congruence Lemmata
+- 13.58.3 Continuity
+- 13.58.4 Constant Functions
+- 13.58.5 Inequalities
+- 13.58.6 Commutativity with Linear Maps
+- 13.58.7 Behaviour with Respect to Arithmetic Operations
 
-### 13.60 Integral over a torus in `ℂⁿ`
+### 13.59 Integral over a torus in `ℂⁿ`
 
 *Source:* `Mathlib.MeasureTheory.Integral.TorusIntegral` (243 lines; 3 definitions/instances, 20 results; Cuma Kökmen, Yury Kudryashov)
 
-- 13.60.1 `torusMap`, a parametrization of a torus
-- 13.60.2 Integrability of a function on a generalized torus
+- 13.59.1 `torusMap`, a parametrization of a torus
+- 13.59.2 Integrability of a function on a generalized torus
 
-### 13.61 Links between an integral and its "improper" version
+### 13.60 Links between an integral and its "improper" version
 
 *Source:* `Mathlib.MeasureTheory.Integral.IntegralEqImproper` (1480 lines; 1 definitions/instances, 132 results; Anatole Dedecker, Bhavik Mehta)
 
-- 13.61.1 Operations on `AECover`s
-- 13.61.2 Integration by parts
+- 13.60.1 Operations on `AECover`s
+- 13.60.2 Integration by parts
 
-### 13.62 Integrals against peak functions
+### 13.61 Integrals against peak functions
 
 *Source:* `Mathlib.MeasureTheory.Integral.PeakFunction` (470 lines; 0 definitions/instances, 9 results; Sébastien Gouëzel)
 
-- 13.62.1 General convergent result for integrals against a sequence of peak functions
-- 13.62.2 Peak functions of the form `x ↦ (c x) ^ n / ∫ (c y) ^ n`
-- 13.62.3 Peak functions of the form `x ↦ c ^ dim * φ (c x)`
+- 13.61.1 General convergent result for integrals against a sequence of peak functions
+- 13.61.2 Peak functions of the form `x ↦ (c x) ^ n / ∫ (c y) ^ n`
+- 13.61.3 Peak functions of the form `x ↦ c ^ dim * φ (c x)`
 
-### 13.63 Integrals with exponential decay at ∞
+### 13.62 Integrals with exponential decay at ∞
 
 *Source:* `Mathlib.MeasureTheory.Integral.ExpDecay` (71 lines; 0 definitions/instances, 4 results; David Loeffler)
 
-### 13.64 Integrals involving the Gamma function
+### 13.63 Integrals involving the Gamma function
 
 *Source:* `Mathlib.MeasureTheory.Integral.Gamma` (149 lines; 0 definitions/instances, 8 results; Xavier Roblot)
 
@@ -1331,402 +1325,393 @@
 
 *Source:* `Mathlib.MeasureTheory.Measure.Comap` (210 lines; 2 definitions/instances, 19 results; Yury Kudryashov, Rémy Degenne)
 
-### 16.20 Measure Space
-
-*Source:* `Mathlib.MeasureTheory.Measure.MeasureSpace` (18 lines; 0 definitions/instances, 0 results; Johannes Hölzl, Mario Carneiro)
-
-> ⚠ no module docstring — this section has no source narrative to start from.
-
-### 16.21 Restricting a measure to a subset or a subtype
+### 16.20 Restricting a measure to a subset or a subtype
 
 *Source:* `Mathlib.MeasureTheory.Measure.Restrict` (1175 lines; 4 definitions/instances, 166 results; Johannes Hölzl, Mario Carneiro)
 
-- 16.21.1 Restricting a measure
-- 16.21.2 Extensionality results
-- 16.21.3 Subtype of a measure space
-- 16.21.4 Volume on `s : Set α`
+- 16.20.1 Restricting a measure
+- 16.20.2 Extensionality results
+- 16.20.3 Subtype of a measure space
+- 16.20.4 Volume on `s : Set α`
 
-### 16.22 Mutually singular measures
+### 16.21 Mutually singular measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.MutuallySingular` (292 lines; 2 definitions/instances, 36 results; Kexing Ying, Yury Kudryashov)
 
-### 16.23 Classes for finite measures
+### 16.22 Classes for finite measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Typeclasses.Finite` (669 lines; 28 definitions/instances, 71 results; Johannes Hölzl, Mario Carneiro)
 
-### 16.24 Unsigned Hahn decomposition theorem
+### 16.23 Unsigned Hahn decomposition theorem
 
 *Source:* `Mathlib.MeasureTheory.Measure.Decomposition.Hahn` (200 lines; 1 definitions/instances, 3 results; Johannes Hölzl, Loic Simon)
 
-### 16.25 Subtraction of measures
+### 16.24 Subtraction of measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Sub` (160 lines; 2 definitions/instances, 14 results; Martin Zinkevich)
 
-### 16.26 Classes for s-finite measures
+### 16.25 Classes for s-finite measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Typeclasses.SFinite` (747 lines; 26 definitions/instances, 59 results; Johannes Hölzl, Mario Carneiro)
 
-### 16.27 Method of exhaustion
+### 16.26 Method of exhaustion
 
 *Source:* `Mathlib.MeasureTheory.Measure.Decomposition.Exhaustion` (354 lines; 6 definitions/instances, 21 results; Rémy Degenne)
 
-### 16.28 Restriction of a measure to a sub-σ-algebra
+### 16.27 Restriction of a measure to a sub-σ-algebra
 
 *Source:* `Mathlib.MeasureTheory.Measure.Trim` (162 lines; 3 definitions/instances, 23 results; Rémy Degenne)
 
-### 16.29 Measures having value zero on singletons
+### 16.28 Measures having value zero on singletons
 
 *Source:* `Mathlib.MeasureTheory.Measure.Typeclasses.NullSingletonClass` (162 lines; 2 definitions/instances, 28 results; Johannes Hölzl, Mario Carneiro)
 
-### 16.30 Classes for probability measures
+### 16.29 Classes for probability measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Typeclasses.Probability` (251 lines; 15 definitions/instances, 30 results; Johannes Hölzl, Mario Carneiro)
 
-### 16.31 Zero-one measures
+### 16.30 Zero-one measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Typeclasses.ZeroOne` (91 lines; 2 definitions/instances, 5 results; Gaëtan Serré)
 
-### 16.32 Measures as real-valued functions
+### 16.31 Measures as real-valued functions
 
 *Source:* `Mathlib.MeasureTheory.Measure.Real` (504 lines; 0 definitions/instances, 73 results; Sébastien Gouëzel)
 
-### 16.33 Almost everywhere measurable functions
+### 16.32 Almost everywhere measurable functions
 
 *Source:* `Mathlib.MeasureTheory.Measure.AEMeasurable` (607 lines; 1 definitions/instances, 76 results; Sébastien Gouëzel)
 
-### 16.34 s-finite measures can be written as `withDensity` of a finite measure
+### 16.33 s-finite measures can be written as `withDensity` of a finite measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.WithDensityFinite` (126 lines; 4 definitions/instances, 11 results; Rémy Degenne)
 
-### 16.35 Measured sets
+### 16.34 Measured sets
 
 *Source:* `Mathlib.MeasureTheory.Measure.MeasuredSets` (209 lines; 4 definitions/instances, 10 results; Sébastien Gouëzel)
 
-### 16.36 Quasi-Measure-Preserving Functions
+### 16.35 Quasi-Measure-Preserving Functions
 
 *Source:* `Mathlib.MeasureTheory.Measure.QuasiMeasurePreserving` (381 lines; 1 definitions/instances, 31 results; Johannes Hölzl, Mario Carneiro)
 
-- 16.36.1 Deprecated aliases for the former `MeasureTheory.Measure` namespace
+- 16.35.1 Deprecated aliases for the former `MeasureTheory.Measure` namespace
 
-### 16.37 Basic properties of the Dirac measure
+### 16.36 Basic properties of the Dirac measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.Dirac.Basic` (338 lines; 4 definitions/instances, 36 results; Johannes Hölzl)
 
-### 16.38 Dirac
-
-*Source:* `Mathlib.MeasureTheory.Measure.Dirac` (12 lines; 0 definitions/instances, 0 results; Johannes Hölzl)
-
-> ⚠ no module docstring — this section has no source narrative to start from.
-
-### 16.39 Counting measure
+### 16.37 Counting measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.Count` (195 lines; 4 definitions/instances, 26 results; Johannes Hölzl)
 
-### 16.40 Pre-variation of a subadditive set function
+### 16.38 Pre-variation of a subadditive set function
 
 *Source:* `Mathlib.MeasureTheory.Measure.PreVariation` (274 lines; 5 definitions/instances, 19 results; Oliver Butterley, Yoh Tanimoto) · *cites* [rudin1987]
 
-- 16.40.1 Pre-variation of a subadditive `ℝ≥0∞`-valued function
-- 16.40.2 Construction of measures from σ-subadditive functions
+- 16.38.1 Pre-variation of a subadditive `ℝ≥0∞`-valued function
+- 16.38.2 Construction of measures from σ-subadditive functions
 
-### 16.41 Measures positive on nonempty opens
+### 16.39 Measures positive on nonempty opens
 
 *Source:* `Mathlib.MeasureTheory.Measure.OpenPos` (276 lines; 2 definitions/instances, 38 results; Yury Kudryashov)
 
-- 16.41.1 Meagre sets and measure zero
+- 16.39.1 Meagre sets and measure zero
 
-### 16.42 Regular measures
+### 16.40 Regular measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Regular` (1202 lines; 33 definitions/instances, 72 results; Sébastien Gouëzel, Floris van Doorn, Yury Kudryashov) · *cites* [billingsley1999], [bogachev2007]
 
-- 16.42.1 Outer regular measures
-- 16.42.2 Weakly regular measures
-- 16.42.3 Inner regular measures
-- 16.42.4 Inner regular measures for finite measure sets with respect to compact sets
+- 16.40.1 Outer regular measures
+- 16.40.2 Weakly regular measures
+- 16.40.3 Inner regular measures
+- 16.40.4 Inner regular measures for finite measure sets with respect to compact sets
 
-### 16.43 Inner regularity of finite measures
+### 16.41 Inner regularity of finite measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.RegularityCompacts` (219 lines; 2 definitions/instances, 12 results; Rémy Degenne, Peter Pfaffelhuber)
 
-### 16.44 Stieltjes measures on the real line
+### 16.42 Stieltjes measures on the real line
 
 *Source:* `Mathlib.MeasureTheory.Measure.Stieltjes` (808 lines; 16 definitions/instances, 58 results; Johannes Hölzl, Yury Kudryashov, Sébastien Gouëzel)
 
-- 16.44.1 Implementation
-- 16.44.2 Basic properties of Stieltjes functions
-- 16.44.3 The outer measure associated to a Stieltjes function
-- 16.44.4 The measure associated to a Stieltjes function
+- 16.42.1 Implementation
+- 16.42.2 Basic properties of Stieltjes functions
+- 16.42.3 The outer measure associated to a Stieltjes function
+- 16.42.4 The measure associated to a Stieltjes function
 
-### 16.45 Support of a Measure
+### 16.43 Support of a Measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.Support` (270 lines; 1 definitions/instances, 37 results; Jon Bannon, Jireh Loreaux)
 
-### 16.46 Contents
+### 16.44 Contents
 
 *Source:* `Mathlib.MeasureTheory.Measure.Content` (439 lines; 9 definitions/instances, 37 results; Floris van Doorn)
 
-### 16.47 Continuity of the preimage of a set under a measure-preserving continuous function
+### 16.45 Continuity of the preimage of a set under a measure-preserving continuous function
 
 *Source:* `Mathlib.MeasureTheory.Measure.ContinuousPreimage` (132 lines; 0 definitions/instances, 2 results; Yury Kudryashov)
 
-### 16.48 Total variation distance
+### 16.46 Total variation distance
 
 *Source:* `Mathlib.MeasureTheory.Measure.TotalVariation.Defs` (270 lines; 2 definitions/instances, 35 results; Rémy Degenne)
 
-### 16.49 The Giry monad
+### 16.47 The Giry monad
 
 *Source:* `Mathlib.MeasureTheory.Measure.GiryMonad` (378 lines; 4 definitions/instances, 50 results; Johannes Hölzl)
 
-### 16.50 The product measure
+### 16.48 The product measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.Prod` (1307 lines; 31 definitions/instances, 129 results; Floris van Doorn)
 
-- 16.50.1 The product of specific measures
-- 16.50.2 The Lebesgue integral on a product
-- 16.50.3 Marginals of a measure defined on a product
+- 16.48.1 The product of specific measures
+- 16.48.2 The Lebesgue integral on a product
+- 16.48.3 Marginals of a measure defined on a product
 
-### 16.51 Tight sets of measures
+### 16.49 Tight sets of measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Tight` (165 lines; 1 definitions/instances, 10 results; Rémy Degenne, Josha Dekker, Arav Bhattacharyya)
 
-### 16.52 Measure with a given density with respect to another measure
+### 16.50 Measure with a given density with respect to another measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.WithDensity` (812 lines; 7 definitions/instances, 80 results; Mario Carneiro, Johannes Hölzl) · *cites* [tao2010], [wasserman2004]
 
-### 16.53 Haar measure
+### 16.51 Haar measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.Haar.Basic` (707 lines; 12 definitions/instances, 45 results; Floris van Doorn)
 
-- 16.53.1 Lemmas about `index`
-- 16.53.2 Lemmas about `prehaar`
-- 16.53.3 Lemmas about `haarProduct`
-- 16.53.4 Lemmas about `chaar`
-- 16.53.5 The Haar measure
+- 16.51.1 Lemmas about `index`
+- 16.51.2 Lemmas about `prehaar`
+- 16.51.3 Lemmas about `haarProduct`
+- 16.51.4 Lemmas about `chaar`
+- 16.51.5 The Haar measure
 
-### 16.54 Results about subtraction of finite measures
+### 16.52 Results about subtraction of finite measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.SubFinite` (96 lines; 0 definitions/instances, 3 results; Rémy Degenne)
 
-### 16.55 Lebesgue decomposition
+### 16.53 Lebesgue decomposition
 
 *Source:* `Mathlib.MeasureTheory.Measure.Decomposition.Lebesgue` (1107 lines; 22 definitions/instances, 79 results; Kexing Ying)
 
-### 16.56 Everywhere positive sets in measure spaces
+### 16.54 Everywhere positive sets in measure spaces
 
 *Source:* `Mathlib.MeasureTheory.Measure.EverywherePos` (318 lines; 2 definitions/instances, 17 results; Sébastien Gouëzel)
 
-- 16.56.1 Main definitions and results
+- 16.54.1 Main definitions and results
 
-### 16.57 Complex measure
+### 16.55 Complex measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.Complex` (127 lines; 6 definitions/instances, 5 results; Kexing Ying)
 
-### 16.58 Tight sets of measures in normed spaces
+### 16.56 Tight sets of measures in normed spaces
 
 *Source:* `Mathlib.MeasureTheory.Measure.TightNormed` (281 lines; 0 definitions/instances, 15 results; Rémy Degenne)
 
-### 16.59 Separable measure
+### 16.57 Separable measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.SeparableMeasure` (532 lines; 5 definitions/instances, 11 results; Etienne Marion)
 
-- 16.59.1 Definition of a measure-dense family, basic properties and sufficient conditions
-- 16.59.2 Definition of a separable measure space, sufficient condition
-- 16.59.3 A sufficient condition for $L^p$ spaces to be second-countable
+- 16.57.1 Definition of a measure-dense family, basic properties and sufficient conditions
+- 16.57.2 Definition of a separable measure space, sufficient condition
+- 16.57.3 A sufficient condition for $L^p$ spaces to be second-countable
 
-### 16.60 Additive Haar measure constructed from a basis
+### 16.58 Additive Haar measure constructed from a basis
 
 *Source:* `Mathlib.MeasureTheory.Measure.Haar.OfBasis` (321 lines; 8 definitions/instances, 18 results; Sébastien Gouëzel)
 
-### 16.61 Lebesgue measure on the real line and on `ℝⁿ`
+### 16.59 Lebesgue measure on the real line and on `ℝⁿ`
 
 *Source:* `Mathlib.MeasureTheory.Measure.Lebesgue.Basic` (691 lines; 7 definitions/instances, 68 results; Johannes Hölzl, Sébastien Gouëzel, Yury Kudryashov)
 
-- 16.61.1 Definition of the Lebesgue measure and lengths of intervals
-- 16.61.2 Volume of a box in `ℝⁿ`
-- 16.61.3 Images of the Lebesgue measure under multiplication in ℝ
-- 16.61.4 Images of the Lebesgue measure under translation/linear maps in ℝⁿ
+- 16.59.1 Definition of the Lebesgue measure and lengths of intervals
+- 16.59.2 Volume of a box in `ℝⁿ`
+- 16.59.3 Images of the Lebesgue measure under multiplication in ℝ
+- 16.59.4 Images of the Lebesgue measure under translation/linear maps in ℝⁿ
 
-### 16.62 Relationship between the Haar and Lebesgue measures
+### 16.60 Relationship between the Haar and Lebesgue measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar` (856 lines; 6 definitions/instances, 57 results; Floris van Doorn, Sébastien Gouëzel)
 
-- 16.62.1 The Lebesgue measure is a Haar measure on `ℝ` and on `ℝ^ι`.
-- 16.62.2 Strict subspaces have zero measure
-- 16.62.3 Applying a linear map rescales Haar measure by the determinant
-- 16.62.4 Basic properties of Haar measures on real vector spaces
-- 16.62.5 Measure of balls
-- 16.62.6 The Lebesgue measure associated to an alternating map
-- 16.62.7 Density points
+- 16.60.1 The Lebesgue measure is a Haar measure on `ℝ` and on `ℝ^ι`.
+- 16.60.2 Strict subspaces have zero measure
+- 16.60.3 Applying a linear map rescales Haar measure by the determinant
+- 16.60.4 Basic properties of Haar measures on real vector spaces
+- 16.60.5 Measure of balls
+- 16.60.6 The Lebesgue measure associated to an alternating map
+- 16.60.7 Density points
 
-### 16.63 Volume forms and measures on inner product spaces
+### 16.61 Volume forms and measures on inner product spaces
 
 *Source:* `Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace` (236 lines; 3 definitions/instances, 19 results; Sébastien Gouëzel)
 
-### 16.64 Lebesgue measure on `ℂ`
+### 16.62 Lebesgue measure on `ℂ`
 
 *Source:* `Mathlib.MeasureTheory.Measure.Lebesgue.Complex` (67 lines; 2 definitions/instances, 6 results; Yury Kudryashov)
 
-### 16.65 Spaces where indicators of closed sets have decreasing approximations by continuous functions
+### 16.63 Spaces where indicators of closed sets have decreasing approximations by continuous functions
 
 *Source:* `Mathlib.MeasureTheory.Measure.HasOuterApproxClosed` (285 lines; 3 definitions/instances, 15 results; Kalle Kytölä)
 
-### 16.66 Hausdorff measure and metric (outer) measures
+### 16.64 Hausdorff measure and metric (outer) measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Hausdorff` (1134 lines; 11 definitions/instances, 71 results; Yury Kudryashov) · *cites* [Federer1996]
 
-- 16.66.1 Basic properties
-- 16.66.2 Hausdorff measure in `ℝⁿ`
-- 16.66.3 Metric outer measures
-- 16.66.4 Constructors of metric outer measures
-- 16.66.5 Metric measures
-- 16.66.6 Hausdorff measure and Hausdorff dimension
-- 16.66.7 Hausdorff measure, Hausdorff dimension, and Hölder or Lipschitz continuous maps
-- 16.66.8 Antilipschitz maps do not decrease Hausdorff measures and dimension
-- 16.66.9 Isometries preserve the Hausdorff measure and Hausdorff dimension
-- 16.66.10 Hausdorff measure and Lebesgue measure
-- 16.66.11 Geometric results in affine spaces
+- 16.64.1 Basic properties
+- 16.64.2 Hausdorff measure in `ℝⁿ`
+- 16.64.3 Metric outer measures
+- 16.64.4 Constructors of metric outer measures
+- 16.64.5 Metric measures
+- 16.64.6 Hausdorff measure and Hausdorff dimension
+- 16.64.7 Hausdorff measure, Hausdorff dimension, and Hölder or Lipschitz continuous maps
+- 16.64.8 Antilipschitz maps do not decrease Hausdorff measures and dimension
+- 16.64.9 Isometries preserve the Hausdorff measure and Hausdorff dimension
+- 16.64.10 Hausdorff measure and Lebesgue measure
+- 16.64.11 Geometric results in affine spaces
 
-### 16.67 Radon-Nikodym theorem
+### 16.65 Radon-Nikodym theorem
 
 *Source:* `Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym` (672 lines; 0 definitions/instances, 61 results; Kexing Ying, Rémy Degenne)
 
-### 16.68 Haar measures on group extensions
+### 16.66 Haar measures on group extensions
 
 *Source:* `Mathlib.MeasureTheory.Measure.Haar.Extension` (277 lines; 6 definitions/instances, 9 results; Thomas Browning)
 
-### 16.69 Exponentially tilted measures
+### 16.67 Exponentially tilted measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Tilted` (379 lines; 2 definitions/instances, 34 results; Rémy Degenne)
 
-### 16.70 Log-likelihood Ratio
+### 16.68 Log-likelihood Ratio
 
 *Source:* `Mathlib.MeasureTheory.Measure.LogLikelihoodRatio` (258 lines; 1 definitions/instances, 25 results; Rémy Degenne)
 
-### 16.71 Finite measures
+### 16.69 Finite measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.FiniteMeasure` (1029 lines; 29 definitions/instances, 92 results; Kalle Kytölä) · *cites* [billingsley1999]
 
-- 16.71.1 Bounded convergence results for finite measures
-- 16.71.2 Weak convergence of finite measures with bounded continuous real-valued functions
+- 16.69.1 Bounded convergence results for finite measures
+- 16.69.2 Weak convergence of finite measures with bounded continuous real-valued functions
 
-### 16.72 Probability measures
+### 16.70 Probability measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.ProbabilityMeasure` (715 lines; 15 definitions/instances, 76 results; Kalle Kytölä) · *cites* [billingsley1999], [fritz2020]
 
-- 16.72.1 Normalization of finite measures to probability measures
+- 16.70.1 Normalization of finite measures to probability measures
 
-### 16.73 Dirac deltas as probability measures and embedding of a space into probability measures on it
+### 16.71 Dirac deltas as probability measures and embedding of a space into probability measures on it
 
 *Source:* `Mathlib.MeasureTheory.Measure.DiracProba` (188 lines; 4 definitions/instances, 15 results; Kalle Kytölä)
 
-### 16.74 Basic properties of Haar measures on real vector spaces
+### 16.72 Basic properties of Haar measures on real vector spaces
 
 *Source:* `Mathlib.MeasureTheory.Measure.Haar.NormedSpace` (242 lines; 1 definitions/instances, 23 results; Floris van Doorn, Sébastien Gouëzel)
 
-### 16.75 Haar quotient measure
+### 16.73 Haar quotient measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.Haar.Quotient` (467 lines; 1 definitions/instances, 13 results; Alex Kontorovich, Heather Macbeth)
 
-### 16.76 Characterization of a finite measure by the integrals of products of bounded functions
+### 16.74 Characterization of a finite measure by the integrals of products of bounded functions
 
 *Source:* `Mathlib.MeasureTheory.Measure.HasOuterApproxClosedProd` (333 lines; 0 definitions/instances, 15 results; Etienne Marion)
 
-### 16.77 Uniqueness of Haar measure in locally compact groups
+### 16.75 Uniqueness of Haar measure in locally compact groups
 
 *Source:* `Mathlib.MeasureTheory.Measure.Haar.Unique` (1081 lines; 5 definitions/instances, 33 results; Sébastien Gouëzel)
 
-- 16.77.1 Implementation
-- 16.77.2 Uniqueness of integrals of compactly supported functions
-- 16.77.3 Uniqueness of measure of sets with compact closure
-- 16.77.4 Uniqueness of measure of open sets
-- 16.77.5 Uniqueness of Haar measure under regularity assumptions.
+- 16.75.1 Implementation
+- 16.75.2 Uniqueness of integrals of compactly supported functions
+- 16.75.3 Uniqueness of measure of sets with compact closure
+- 16.75.4 Uniqueness of measure of open sets
+- 16.75.5 Uniqueness of Haar measure under regularity assumptions.
 
-### 16.78 Pushing a Haar measure by a linear map
+### 16.76 Pushing a Haar measure by a linear map
 
 *Source:* `Mathlib.MeasureTheory.Measure.Haar.Disintegration` (155 lines; 0 definitions/instances, 5 results; Sébastien Gouëzel)
 
-### 16.79 The distributive character of Haar measures
+### 16.77 The distributive character of Haar measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Haar.DistribChar` (99 lines; 1 definitions/instances, 7 results; Andrew Yang, Yaël Dillies, Javier López-Contreras)
 
-- 16.79.1 See also
+- 16.77.1 See also
 
-### 16.80 Scaling Haar measure by a continuous isomorphism
+### 16.78 Scaling Haar measure by a continuous isomorphism
 
 *Source:* `Mathlib.MeasureTheory.Measure.Haar.MulEquivHaarChar` (153 lines; 1 definitions/instances, 11 results; Kevin Buzzard)
 
-### 16.81 Properties of integration with respect to the Lebesgue measure
+### 16.79 Properties of integration with respect to the Lebesgue measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.Lebesgue.Integral` (120 lines; 0 definitions/instances, 6 results; Johannes Hölzl, Sébastien Gouëzel, Yury Kudryashov)
 
-- 16.81.1 Substituting `-x` for `x`
+- 16.79.1 Substituting `-x` for `x`
 
-### 16.82 Characterizations of weak convergence of finite measures and probability measures
+### 16.80 Characterizations of weak convergence of finite measures and probability measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.Portmanteau` (862 lines; 0 definitions/instances, 34 results; Kalle Kytölä) · *cites* [billingsley1999]
 
-- 16.82.1 Portmanteau: limsup condition for closed sets iff liminf condition for open sets
-- 16.82.2 Portmanteau: limit of measures of Borel sets whose boundary carries no mass in the limit
-- 16.82.3 Portmanteau implication: weak convergence implies a limsup condition for closed sets
-- 16.82.4 Portmanteau implication: limit condition for Borel sets implies limsup for closed sets
-- 16.82.5 Portmanteau implication: liminf condition for open sets implies weak convergence
+- 16.80.1 Portmanteau: limsup condition for closed sets iff liminf condition for open sets
+- 16.80.2 Portmanteau: limit of measures of Borel sets whose boundary carries no mass in the limit
+- 16.80.3 Portmanteau implication: weak convergence implies a limsup condition for closed sets
+- 16.80.4 Portmanteau implication: limit condition for Borel sets implies limsup for closed sets
+- 16.80.5 Portmanteau implication: liminf condition for open sets implies weak convergence
 
-### 16.83 The Lévy-Prokhorov distance on spaces of finite measures and probability measures
+### 16.81 The Lévy-Prokhorov distance on spaces of finite measures and probability measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.LevyProkhorovMetric` (704 lines; 11 definitions/instances, 34 results; Kalle Kytölä)
 
-- 16.83.1 Lévy-Prokhorov metric
-- 16.83.2 Equipping measures with the Lévy-Prokhorov metric
-- 16.83.3 The Lévy-Prokhorov topology is at least as fine as convergence in distribution
-- 16.83.4 On separable spaces the Lévy-Prokhorov distance metrizes convergence in distribution
+- 16.81.1 Lévy-Prokhorov metric
+- 16.81.2 Equipping measures with the Lévy-Prokhorov metric
+- 16.81.3 The Lévy-Prokhorov topology is at least as fine as convergence in distribution
+- 16.81.4 On separable spaces the Lévy-Prokhorov distance metrizes convergence in distribution
 
-### 16.84 Products of finite measures and probability measures
+### 16.82 Products of finite measures and probability measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.FiniteMeasurePi` (132 lines; 2 definitions/instances, 7 results; Sébastien Gouëzel)
 
-### 16.85 Products of finite measures and probability measures
+### 16.83 Products of finite measures and probability measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.FiniteMeasureProd` (191 lines; 2 definitions/instances, 20 results; Kalle Kytölä)
 
-### 16.86 Prokhorov theorem
+### 16.84 Prokhorov theorem
 
 *Source:* `Mathlib.MeasureTheory.Measure.Prokhorov` (726 lines; 1 definitions/instances, 11 results; Sébastien Gouëzel)
 
-- 16.86.1 Implementation
+- 16.84.1 Implementation
 
-### 16.87 Volume of balls
+### 16.85 Volume of balls
 
 *Source:* `Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls` (432 lines; 0 definitions/instances, 23 results; Xavier Roblot)
 
-### 16.88 Extensionality of finite measures
+### 16.86 Extensionality of finite measures
 
 *Source:* `Mathlib.MeasureTheory.Measure.FiniteMeasureExt` (84 lines; 0 definitions/instances, 2 results; Jakob Stiefel)
 
-### 16.89 Characteristic Function of a Finite Measure
+### 16.87 Characteristic Function of a Finite Measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic` (556 lines; 4 definitions/instances, 53 results; Jakob Stiefel, Rémy Degenne, Thomas Zhu)
 
-### 16.90 Integrals of characteristic functions
+### 16.88 Integrals of characteristic functions
 
 *Source:* `Mathlib.MeasureTheory.Measure.IntegralCharFun` (181 lines; 0 definitions/instances, 4 results; Rémy Degenne)
 
-### 16.91 Resolvent Transform of a Measure
+### 16.89 Resolvent Transform of a Measure
 
 *Source:* `Mathlib.MeasureTheory.Measure.ResolventTransform` (193 lines; 1 definitions/instances, 9 results; David Ledvinka)
 
-### 16.92 Integrals of functions of Radon-Nikodym derivatives
+### 16.90 Integrals of functions of Radon-Nikodym derivatives
 
 *Source:* `Mathlib.MeasureTheory.Measure.Decomposition.IntegralRNDeriv` (201 lines; 0 definitions/instances, 7 results; Rémy Degenne, Lorenzo Luccioli)
 
-### 16.93 Properties of the total variation distance
+### 16.91 Properties of the total variation distance
 
 *Source:* `Mathlib.MeasureTheory.Measure.TotalVariation.Basic` (181 lines; 0 definitions/instances, 12 results; Rémy Degenne)
 
-### 16.94 Taylor expansion of the characteristic function
+### 16.92 Taylor expansion of the characteristic function
 
 *Source:* `Mathlib.MeasureTheory.Measure.CharacteristicFunction.TaylorExpansion` (167 lines; 0 definitions/instances, 10 results; Thomas Zhu, Etienne Marion)
 
-### 16.95 Lévy's convergence theorem
+### 16.93 Lévy's convergence theorem
 
 *Source:* `Mathlib.MeasureTheory.Measure.LevyConvergence` (261 lines; 0 definitions/instances, 8 results; Rémy Degenne)
 
+## Not narrated
+
+Modules with no declarations (attribute, simp-set or tactic registration): `Mathlib.MeasureTheory.Integral.SetToL1`, `Mathlib.MeasureTheory.Measure.Dirac`, `Mathlib.MeasureTheory.Measure.MeasureSpace`.

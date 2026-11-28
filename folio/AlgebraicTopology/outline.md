@@ -1,6 +1,6 @@
 # Algebraic Topology — narrative outline
 
-> Linearised from the import graph of `Mathlib/AlgebraicTopology` at revision `c3e54ab` by `lean-library-ingest`. 167 modules, 3726 declarations (1411 with docstrings). Chapter order is a topological order of the chapter-level import DAG and section order a topological order of modules, ties broken elementary-first (smaller transitive import closure). Subsections are the headings of each module's own docstring. It is a proposal for an author: every section names the Lean module it narrates, which is its provenance.
+> Linearised from the import graph of `Mathlib/AlgebraicTopology` at revision `76aee2b` by `lean-library-ingest`. 166 modules, 3726 declarations (1411 with docstrings). Chapter order is a topological order of the chapter-level import DAG and section order a topological order of modules, ties broken elementary-first (smaller transitive import closure). Subsections are the headings of each module's own docstring. It is a proposal for an author: every section names the Lean module it narrates, which is its provenance.
 
 ## 1. Abstract Simplicial complexes
 
@@ -277,79 +277,75 @@
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.Compatibility` (282 lines; 13 definitions/instances, 9 results; Joël Riou)
 
-### 13.2 Notations for the Dold-Kan equivalence
-
-*Source:* `Mathlib.AlgebraicTopology.DoldKan.Notations` (31 lines; 0 definitions/instances, 0 results; Joël Riou)
-
-### 13.3 Construction of homotopies for the Dold-Kan correspondence
+### 13.2 Construction of homotopies for the Dold-Kan correspondence
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.Homotopies` (187 lines; 6 definitions/instances, 9 results; Joël Riou) · *cites* [dold1958], [goerss-jardine-2009]
 
-### 13.4 Study of face maps for the Dold-Kan correspondence
+### 13.3 Study of face maps for the Dold-Kan correspondence
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.Faces` (211 lines; 1 definitions/instances, 6 results; Joël Riou)
 
-### 13.5 Construction of projections for the Dold-Kan correspondence
+### 13.4 Construction of projections for the Dold-Kan correspondence
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.Projections` (207 lines; 4 definitions/instances, 19 results; Joël Riou)
 
-### 13.6 Construction of the projection `PInfty` for the Dold-Kan correspondence
+### 13.5 Construction of the projection `PInfty` for the Dold-Kan correspondence
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.PInfty` (214 lines; 4 definitions/instances, 21 results; Joël Riou)
 
-### 13.7 Decomposition of the Q endomorphisms
+### 13.6 Decomposition of the Q endomorphisms
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.Decomposition` (151 lines; 5 definitions/instances, 4 results; Joël Riou)
 
-### 13.8 Construction of functors N for the Dold-Kan correspondence
+### 13.7 Construction of functors N for the Dold-Kan correspondence
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.FunctorN` (80 lines; 3 definitions/instances, 2 results; Joël Riou)
 
-### 13.9 Behaviour of `P_infty` with respect to degeneracies
+### 13.8 Behaviour of `P_infty` with respect to degeneracies
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.Degeneracies` (197 lines; 1 definitions/instances, 10 results; Joël Riou)
 
-### 13.10 Construction of the inverse functor of the Dold-Kan equivalence
+### 13.9 Construction of the inverse functor of the Dold-Kan equivalence
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.FunctorGamma` (354 lines; 11 definitions/instances, 16 results; Joël Riou)
 
-### 13.11 Comparison with the normalized Moore complex functor
+### 13.10 Comparison with the normalized Moore complex functor
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.Normalized` (151 lines; 4 definitions/instances, 6 results; Joël Riou)
 
-### 13.12 The normalized Moore complex and the alternating face map complex are homotopy equivalent
+### 13.11 The normalized Moore complex and the alternating face map complex are homotopy equivalent
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.HomotopyEquivalence` (95 lines; 4 definitions/instances, 1 results; Joël Riou)
 
-### 13.13 N₁ and N₂ reflect isomorphisms
+### 13.12 N₁ and N₂ reflect isomorphisms
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.NReflectsIso` (126 lines; 2 definitions/instances, 1 results; Joël Riou)
 
-### 13.14 Split simplicial objects in preadditive categories
+### 13.13 Split simplicial objects in preadditive categories
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.SplitSimplicialObject` (354 lines; 11 definitions/instances, 16 results; Joël Riou)
 
-### 13.15 The counit isomorphism of the Dold-Kan equivalence
+### 13.14 The counit isomorphism of the Dold-Kan equivalence
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.GammaCompN` (195 lines; 5 definitions/instances, 10 results; Joël Riou)
 
-### 13.16 The unit isomorphism of the Dold-Kan equivalence
+### 13.15 The unit isomorphism of the Dold-Kan equivalence
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.NCompGamma` (257 lines; 7 definitions/instances, 6 results; Joël Riou)
 
-### 13.17 The Dold-Kan equivalence for additive categories.
+### 13.16 The Dold-Kan equivalence for additive categories.
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.EquivalenceAdditive` (70 lines; 3 definitions/instances, 0 results; Joël Riou)
 
-### 13.18 The Dold-Kan correspondence for pseudoabelian categories
+### 13.17 The Dold-Kan correspondence for pseudoabelian categories
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.EquivalencePseudoabelian` (160 lines; 7 definitions/instances, 8 results; Joël Riou)
 
-### 13.19 The Dold-Kan correspondence
+### 13.18 The Dold-Kan correspondence
 
 *Source:* `Mathlib.AlgebraicTopology.DoldKan.Equivalence` (177 lines; 4 definitions/instances, 1 results; Joël Riou) · *cites* [goerss-jardine-2009], [dold1958]
 
-- 13.19.1 Overall strategy of the proof of the correspondence
+- 13.18.1 Overall strategy of the proof of the correspondence
 
 ## 14. The singular simplicial set of a topological space and geometric realization of a simplicial set
 
@@ -735,3 +731,6 @@
 
 *Source:* `Mathlib.AlgebraicTopology.SingularHomology.HomotopyInvariance` (67 lines; 1 definitions/instances, 1 results; Joël Riou, Fabian Odermatt)
 
+## Not narrated
+
+Modules with no declarations (attribute, simp-set or tactic registration): `Mathlib.AlgebraicTopology.DoldKan.Notations`.

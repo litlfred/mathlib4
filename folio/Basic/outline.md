@@ -1,6 +1,6 @@
 # Basic — narrative outline
 
-> Linearised from the import graph of `Mathlib/Basic` at revision `c3e54ab` by `lean-library-ingest`. 52 modules, 2767 declarations (348 with docstrings). Chapter order is a topological order of the chapter-level import DAG and section order a topological order of modules, ties broken elementary-first (smaller transitive import closure). Subsections are the headings of each module's own docstring. It is a proposal for an author: every section names the Lean module it narrates, which is its provenance.
+> Linearised from the import graph of `Mathlib/Basic` at revision `76aee2b` by `lean-library-ingest`. 52 modules, 2767 declarations (348 with docstrings). Chapter order is a topological order of the chapter-level import DAG and section order a topological order of modules, ties broken elementary-first (smaller transitive import closure). Subsections are the headings of each module's own docstring. It is a proposal for an author: every section names the Lean module it narrates, which is its provenance.
 
 ## 1. `ExistsUnique`
 

@@ -1,6 +1,6 @@
 # Geometry — narrative outline
 
-> Linearised from the import graph of `Mathlib/Geometry` at revision `c3e54ab` by `lean-library-ingest`. 170 modules, 6125 declarations (2449 with docstrings). Chapter order is a topological order of the chapter-level import DAG and section order a topological order of modules, ties broken elementary-first (smaller transitive import closure). Subsections are the headings of each module's own docstring. It is a proposal for an author: every section names the Lean module it narrates, which is its provenance.
+> Linearised from the import graph of `Mathlib/Geometry` at revision `76aee2b` by `lean-library-ingest`. 168 modules, 6125 declarations (2449 with docstrings). Chapter order is a topological order of the chapter-level import DAG and section order a topological order of modules, ties broken elementary-first (smaller transitive import closure). Subsections are the headings of each module's own docstring. It is a proposal for an author: every section names the Lean module it narrates, which is its provenance.
 
 ## 1. Group
 
@@ -469,210 +469,204 @@
 
 *Source:* `Mathlib.Geometry.Manifold.IntegralCurve.Basic` (204 lines; 3 definitions/instances, 17 results; Winston Yin) · *cites* [lee2012]
 
-### 6.43 Smooth Section
-
-*Source:* `Mathlib.Geometry.Manifold.VectorBundle.SmoothSection` (11 lines; 0 definitions/instances, 0 results; Heather Macbeth, Floris van Doorn, Michael Rothgang)
-
-> ⚠ no module docstring — this section has no source narrative to start from.
-
-### 6.44 Translation and scaling of integral curves
+### 6.43 Translation and scaling of integral curves
 
 *Source:* `Mathlib.Geometry.Manifold.IntegralCurve.Transform` (156 lines; 0 definitions/instances, 16 results; Winston Yin) · *cites* [lee2012]
 
-- 6.44.1 Translation lemmas
-- 6.44.2 Scaling lemmas
+- 6.43.1 Translation lemmas
+- 6.43.2 Scaling lemmas
 
-### 6.45 Homs of `C^n` vector bundles over the same base space
+### 6.44 Homs of `C^n` vector bundles over the same base space
 
 *Source:* `Mathlib.Geometry.Manifold.VectorBundle.Hom` (516 lines; 2 definitions/instances, 27 results; Floris van Doorn)
 
-### 6.46 Immersions in the sense of differentials
+### 6.45 Immersions in the sense of differentials
 
 *Source:* `Mathlib.Geometry.Manifold.ImmersionDiff` (171 lines; 1 definitions/instances, 18 results; Michael Rothgang)
 
-- 6.46.1 Main definitions and results
+- 6.45.1 Main definitions and results
 
-### 6.47 Local frames in a vector bundle
+### 6.46 Local frames in a vector bundle
 
 *Source:* `Mathlib.Geometry.Manifold.VectorBundle.LocalFrame` (610 lines; 7 definitions/instances, 39 results; Patrick Massot, Michael Rothgang)
 
-- 6.47.1 Main definitions and results
-- 6.47.2 Note
-- 6.47.3 Determining smoothness of a section via its local frame coefficients
+- 6.46.1 Main definitions and results
+- 6.46.2 Note
+- 6.46.3 Determining smoothness of a section via its local frame coefficients
 
-### 6.48 Interactions between differentiability, smoothness and manifold derivatives
+### 6.47 Interactions between differentiability, smoothness and manifold derivatives
 
 *Source:* `Mathlib.Geometry.Manifold.ContMDiffMFDeriv` (613 lines; 1 definitions/instances, 27 results; Sébastien Gouëzel, Floris van Doorn)
 
-- 6.48.1 Definition of `C^n` functions between manifolds
-- 6.48.2 The derivative of a `C^(n+1)` function is `C^n`
-- 6.48.3 The tangent map of a `C^(n+1)` function is `C^n`
+- 6.47.1 Definition of `C^n` functions between manifolds
+- 6.47.2 The derivative of a `C^(n+1)` function is `C^n`
+- 6.47.3 The tangent map of a `C^(n+1)` function is `C^n`
 
-### 6.49 Derivation bundle
+### 6.48 Derivation bundle
 
 *Source:* `Mathlib.Geometry.Manifold.DerivationBundle` (175 lines; 14 definitions/instances, 5 results; Nicolò Cavalleri)
 
-### 6.50 The bundle of alternating maps between `C^n` vector bundles over the same base space is `C^n`
+### 6.49 The bundle of alternating maps between `C^n` vector bundles over the same base space is `C^n`
 
 *Source:* `Mathlib.Geometry.Manifold.VectorBundle.ContinuousAlternatingMap` (468 lines; 2 definitions/instances, 19 results; Sébastien Gouëzel)
 
-### 6.51 Interior and boundary of a manifold
+### 6.50 Interior and boundary of a manifold
 
 *Source:* `Mathlib.Geometry.Manifold.IsManifold.InteriorBoundary` (612 lines; 11 definitions/instances, 52 results; Michael Rothgang, Ben Eltschig)
 
-### 6.52 The tensoriality criterion
+### 6.51 The tensoriality criterion
 
 *Source:* `Mathlib.Geometry.Manifold.VectorBundle.Tensoriality` (294 lines; 3 definitions/instances, 9 results; Patrick Massot, Michael Rothgang, Heather Macbeth)
 
-### 6.53 Covariant derivatives
+### 6.52 Covariant derivatives
 
 *Source:* `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic` (512 lines; 12 definitions/instances, 19 results; Patrick Massot, Michael Rothgang, Heather Macbeth)
 
-- 6.53.1 Main definitions and constructions
-- 6.53.2 Local unbundled theory
-- 6.53.3 Changing set
-- 6.53.4 Computational properties
-- 6.53.5 Operations
-- 6.53.6 Bundled global covariant derivatives
-- 6.53.7 Operations
+- 6.52.1 Main definitions and constructions
+- 6.52.2 Local unbundled theory
+- 6.52.3 Changing set
+- 6.52.4 Computational properties
+- 6.52.5 Operations
+- 6.52.6 Bundled global covariant derivatives
+- 6.52.7 Operations
 
-### 6.54 Left invariant derivations
+### 6.53 Left invariant derivations
 
 *Source:* `Mathlib.Geometry.Manifold.Algebra.LeftInvariantDerivation` (264 lines; 19 definitions/instances, 27 results; Nicolò Cavalleri)
 
-### 6.55 Smooth immersions
+### 6.54 Smooth immersions
 
 *Source:* `Mathlib.Geometry.Manifold.Immersion` (1020 lines; 21 definitions/instances, 87 results; Michael Rothgang) · *cites* [roigdomingues1992]
 
-### 6.56 Riemannian vector bundles
+### 6.55 Riemannian vector bundles
 
 *Source:* `Mathlib.Geometry.Manifold.VectorBundle.Riemannian` (284 lines; 12 definitions/instances, 9 results; Sébastien Gouëzel)
 
-### 6.57 Smooth embeddings
+### 6.56 Smooth embeddings
 
 *Source:* `Mathlib.Geometry.Manifold.SmoothEmbedding` (117 lines; 1 definitions/instances, 7 results; Michael Rothgang)
 
-- 6.57.1 Main definitions and results
+- 6.56.1 Main definitions and results
 
-### 6.58 Vector fields in manifolds
+### 6.57 Vector fields in manifolds
 
 *Source:* `Mathlib.Geometry.Manifold.VectorField.Pullback` (659 lines; 6 definitions/instances, 54 results; Sébastien Gouëzel)
 
-- 6.58.1 Pullback of vector fields in manifolds
-- 6.58.2 Regularity of pullback of vector fields
+- 6.57.1 Pullback of vector fields in manifolds
+- 6.57.2 Regularity of pullback of vector fields
 
-### 6.59 Lie brackets of vector fields on manifolds
+### 6.58 Lie brackets of vector fields on manifolds
 
 *Source:* `Mathlib.Geometry.Manifold.VectorField.LieBracket` (1167 lines; 2 definitions/instances, 66 results; Sébastien Gouëzel)
 
-- 6.59.1 The Lie bracket of vector fields in manifolds
+- 6.58.1 The Lie bracket of vector fields in manifolds
 
-### 6.60 The Lie algebra of a Lie group
+### 6.59 The Lie algebra of a Lie group
 
 *Source:* `Mathlib.Geometry.Manifold.GroupLieAlgebra` (272 lines; 6 definitions/instances, 12 results; Sébastien Gouëzel)
 
-### 6.61 Metric connections
+### 6.60 Metric connections
 
 *Source:* `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric` (183 lines; 3 definitions/instances, 7 results; Patrick Massot, Michael Rothgang, Heather Macbeth)
 
-- 6.61.1 Main definitions and results
-- 6.61.2 Compatible connections
+- 6.60.1 Main definitions and results
+- 6.60.2 Compatible connections
 
-### 6.62 Torsion of an affine connection
+### 6.61 Torsion of an affine connection
 
 *Source:* `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Torsion` (157 lines; 3 definitions/instances, 11 results; Patrick Massot, Michael Rothgang, Heather Macbeth)
 
-- 6.62.1 Main definitions and results
-- 6.62.2 Torsion tensor of an unbundled covariant derivative on `TM` on a set `s`
-- 6.62.3 Torsion tensor of a bundled covariant derivative on `TM`
+- 6.61.1 Main definitions and results
+- 6.61.2 Torsion tensor of an unbundled covariant derivative on `TM` on a set `s`
+- 6.61.3 Torsion tensor of a bundled covariant derivative on `TM`
 
-### 6.63 The category of `C^n` manifolds modeled on `I`
+### 6.62 The category of `C^n` manifolds modeled on `I`
 
 *Source:* `Mathlib.Geometry.Manifold.Category.MfldCat.OfModel` (166 lines; 14 definitions/instances, 15 results; Jack McCarthy)
 
-### 6.64 (Unoriented) bordism theory
+### 6.63 (Unoriented) bordism theory
 
 *Source:* `Mathlib.Geometry.Manifold.Bordism` (261 lines; 14 definitions/instances, 8 results; Michael Rothgang)
 
-### 6.65 Constructing examples of manifolds over ℝ
+### 6.64 Constructing examples of manifolds over ℝ
 
 *Source:* `Mathlib.Geometry.Manifold.Instances.Real` (602 lines; 18 definitions/instances, 48 results; Sébastien Gouëzel)
 
-### 6.66 Manifold structure on real intervals
+### 6.65 Manifold structure on real intervals
 
 *Source:* `Mathlib.Geometry.Manifold.Instances.Icc` (234 lines; 3 definitions/instances, 11 results; Sébastien Gouëzel)
 
-### 6.67 The Levi-Civita connection on a Riemannian manifold
+### 6.66 The Levi-Civita connection on a Riemannian manifold
 
 *Source:* `Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.LeviCivita` (415 lines; 5 definitions/instances, 19 results; Patrick Massot, Michael Rothgang, Heather Macbeth)
 
-- 6.67.1 Main definitions and results
+- 6.66.1 Main definitions and results
 
-### 6.68 Manifold structure on the sphere
+### 6.67 Manifold structure on the sphere
 
 *Source:* `Mathlib.Geometry.Manifold.Instances.Sphere` (598 lines; 13 definitions/instances, 35 results; Heather Macbeth)
 
-- 6.68.1 Construction of the stereographic projection
-- 6.68.2 Charted space structure on the sphere
-- 6.68.3 Analytic manifold structure on the sphere
+- 6.67.1 Construction of the stereographic projection
+- 6.67.2 Charted space structure on the sphere
+- 6.67.3 Analytic manifold structure on the sphere
 
-### 6.69 Statement of the generalized Poincaré conjecture
+### 6.68 Statement of the generalized Poincaré conjecture
 
 *Source:* `Mathlib.Geometry.Manifold.PoincareConjecture` (44 lines; 1 definitions/instances, 0 results; Junyan Xu)
 
-### 6.70 The sheaf of smooth functions on a manifold
+### 6.69 The sheaf of smooth functions on a manifold
 
 *Source:* `Mathlib.Geometry.Manifold.Sheaf.Smooth` (425 lines; 27 definitions/instances, 13 results; Heather Macbeth, Adam Topaz)
 
-### 6.71 Smooth bump functions on a smooth manifold
+### 6.70 Smooth bump functions on a smooth manifold
 
 *Source:* `Mathlib.Geometry.Manifold.BumpFunction` (323 lines; 5 definitions/instances, 38 results; Yury Kudryashov)
 
-- 6.71.1 Smooth bump function
+- 6.70.1 Smooth bump function
 
-### 6.72 Smooth manifolds as locally ringed spaces
+### 6.71 Smooth manifolds as locally ringed spaces
 
 *Source:* `Mathlib.Geometry.Manifold.Sheaf.LocallyRingedSpace` (234 lines; 6 definitions/instances, 6 results; Heather Macbeth)
 
-### 6.73 Smooth partition of unity
+### 6.72 Smooth partition of unity
 
 *Source:* `Mathlib.Geometry.Manifold.PartitionOfUnity` (817 lines; 16 definitions/instances, 66 results; Yury Kudryashov)
 
-- 6.73.1 Covering by supports of smooth bump functions
+- 6.72.1 Covering by supports of smooth bump functions
 
-### 6.74 Approximation of continuous functions by smooth functions
+### 6.73 Approximation of continuous functions by smooth functions
 
 *Source:* `Mathlib.Geometry.Manifold.SmoothApprox` (137 lines; 0 definitions/instances, 4 results; Anatole Dedecker, Patrick Massot)
 
-### 6.75 Whitney embedding theorem
+### 6.74 Whitney embedding theorem
 
 *Source:* `Mathlib.Geometry.Manifold.WhitneyEmbedding` (140 lines; 1 definitions/instances, 8 results; Yury Kudryashov)
 
-### 6.76 Lengths of paths in manifolds
+### 6.75 Lengths of paths in manifolds
 
 *Source:* `Mathlib.Geometry.Manifold.Riemannian.PathELength` (375 lines; 2 definitions/instances, 18 results; Sébastien Gouëzel)
 
-### 6.77 Existence and uniqueness of integral curves
+### 6.76 Existence and uniqueness of integral curves
 
 *Source:* `Mathlib.Geometry.Manifold.IntegralCurve.ExistUnique` (288 lines; 0 definitions/instances, 10 results; Winston Yin) · *cites* [lee2012]
 
-### 6.78 Uniform time lemma for the global existence of integral curves
+### 6.77 Uniform time lemma for the global existence of integral curves
 
 *Source:* `Mathlib.Geometry.Manifold.IntegralCurve.UniformTime` (222 lines; 0 definitions/instances, 7 results; Winston Yin) · *cites* [lee2012]
 
-### 6.79 Riemannian manifolds
+### 6.78 Riemannian manifolds
 
 *Source:* `Mathlib.Geometry.Manifold.Riemannian.Basic` (564 lines; 10 definitions/instances, 13 results; Sébastien Gouëzel)
 
-- 6.79.1 Riemannian structure on an inner product vector space
-- 6.79.2 Constructing a distance from a Riemannian structure
+- 6.78.1 Riemannian structure on an inner product vector space
+- 6.78.2 Constructing a distance from a Riemannian structure
 
-### 6.80 Holomorphic functions on complex manifolds
+### 6.79 Holomorphic functions on complex manifolds
 
 *Source:* `Mathlib.Geometry.Manifold.Complex` (174 lines; 0 definitions/instances, 7 results; Heather Macbeth)
 
-- 6.80.1 Functions holomorphic on a set
-- 6.80.2 Functions holomorphic on the whole manifold
+- 6.79.1 Functions holomorphic on a set
+- 6.79.2 Functions holomorphic on the whole manifold
 
 ## 7. Euclidean
 
@@ -775,119 +769,116 @@
 
 *Source:* `Mathlib.Geometry.Euclidean.Incenter.Basic` (1378 lines; 11 definitions/instances, 159 results; Joseph Myers)
 
-### 7.24 Incenter
-
-*Source:* `Mathlib.Geometry.Euclidean.Incenter` (6 lines; 0 definitions/instances, 0 results)
-
-> ⚠ no module docstring — this section has no source narrative to start from.
-
-### 7.25 South and north poles of simplices.
+### 7.24 South and north poles of simplices.
 
 *Source:* `Mathlib.Geometry.Euclidean.Incenter.SouthPole` (240 lines; 3 definitions/instances, 25 results; Joseph Myers)
 
-### 7.26 Angles and orthogonal projection.
+### 7.25 Angles and orthogonal projection.
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Unoriented.Projection` (67 lines; 0 definitions/instances, 4 results; Joseph Myers)
 
-### 7.27 Norm of cross-products
+### 7.26 Norm of cross-products
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct` (49 lines; 0 definitions/instances, 2 results; Vedant Gupta, Thomas Browning, Eric Wieser)
 
-### 7.28 Oriented angles.
+### 7.27 Oriented angles.
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Oriented.Basic` (1095 lines; 1 definitions/instances, 130 results; Joseph Myers, Heather Macbeth)
 
-### 7.29 Rotations by oriented angles.
+### 7.28 Rotations by oriented angles.
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation` (441 lines; 2 definitions/instances, 49 results; Joseph Myers, Heather Macbeth)
 
-### 7.30 Oriented angles.
+### 7.29 Oriented angles.
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Oriented.Affine` (1029 lines; 2 definitions/instances, 120 results; Joseph Myers)
 
-### 7.31 Oriented angles in right-angled triangles.
+### 7.30 Oriented angles in right-angled triangles.
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Oriented.RightAngle` (758 lines; 0 definitions/instances, 81 results; Joseph Myers)
 
-### 7.32 Oriented angles and orthogonal projection.
+### 7.31 Oriented angles and orthogonal projection.
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Oriented.Projection` (70 lines; 0 definitions/instances, 4 results; Joseph Myers)
 
-### 7.33 Angle bisectors.
+### 7.32 Angle bisectors.
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Bisector` (354 lines; 0 definitions/instances, 12 results; Joseph Myers)
 
-### 7.34 Triangles
+### 7.33 Triangles
 
 *Source:* `Mathlib.Geometry.Euclidean.Triangle` (556 lines; 0 definitions/instances, 34 results; Joseph Myers, Manuel Candales)
 
-- 7.34.1 Geometrical results on triangles in real inner product spaces
-- 7.34.2 Geometrical results on triangles in Euclidean affine spaces
+- 7.33.1 Geometrical results on triangles in real inner product spaces
+- 7.33.2 Geometrical results on triangles in Euclidean affine spaces
 
-### 7.35 The Triangle Inequality for Angles
+### 7.34 The Triangle Inequality for Angles
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality` (293 lines; 1 definitions/instances, 15 results; Ilmārs Cīrulis, Alex Meiburg, Jovan Gerbscheid)
 
-### 7.36 Triangle congruence
+### 7.35 Triangle congruence
 
 *Source:* `Mathlib.Geometry.Euclidean.Congruence` (116 lines; 0 definitions/instances, 6 results; Jovan Gerbscheid, Chu Zheng)
 
-### 7.37 Triangle Similarity
+### 7.36 Triangle Similarity
 
 *Source:* `Mathlib.Geometry.Euclidean.Similarity` (147 lines; 0 definitions/instances, 4 results; Chu Zheng)
 
-### 7.38 Angles in circles and spheres
+### 7.37 Angles in circles and spheres
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Sphere` (622 lines; 0 definitions/instances, 41 results; Joseph Myers)
 
-### 7.39 Nine-point circle
+### 7.38 Nine-point circle
 
 *Source:* `Mathlib.Geometry.Euclidean.NinePointCircle` (263 lines; 2 definitions/instances, 22 results; Weiyi Wang)
 
-### 7.40 Derivative of the inversion
+### 7.39 Derivative of the inversion
 
 *Source:* `Mathlib.Geometry.Euclidean.Inversion.Calculus` (144 lines; 0 definitions/instances, 12 results; Yury Kudryashov)
 
-### 7.41 Power of a point (intersecting chords and secants)
+### 7.40 Power of a point (intersecting chords and secants)
 
 *Source:* `Mathlib.Geometry.Euclidean.Sphere.Power` (337 lines; 1 definitions/instances, 19 results; Manuel Candales, Benjamin Davidson, Li Jiale)
 
-- 7.41.1 Geometrical results on spheres in real inner product spaces
-- 7.41.2 Geometrical results on spheres in Euclidean affine spaces
+- 7.40.1 Geometrical results on spheres in real inner product spaces
+- 7.40.2 Geometrical results on spheres in Euclidean affine spaces
 
-### 7.42 Ptolemy's theorem
+### 7.41 Ptolemy's theorem
 
 *Source:* `Mathlib.Geometry.Euclidean.Sphere.Ptolemy` (77 lines; 0 definitions/instances, 1 results; Manuel Candales, Benjamin Davidson)
 
-### 7.43 Angles and incenters and excenters.
+### 7.42 Angles and incenters and excenters.
 
 *Source:* `Mathlib.Geometry.Euclidean.Angle.Incenter` (585 lines; 0 definitions/instances, 31 results; Joseph Myers)
 
-### 7.44 Volume measure for Euclidean geometry
+### 7.43 Volume measure for Euclidean geometry
 
 *Source:* `Mathlib.Geometry.Euclidean.Volume.Measure` (389 lines; 7 definitions/instances, 24 results; Weiyi Wang)
 
-- 7.44.1 `μHE[d]` is preserved through isometry
-- 7.44.2 Applying scalers to `μHE[d]`
-- 7.44.3 `μHE[d]` agree with the volume measure on inner product spaces
-- 7.44.4 `μHE[d]` on an affine space matches the volume measure on the associated inner product space.
-- 7.44.5 `μHE[d]` is preserved through subspace inclusion
-- 7.44.6 `μHE[d]` is translation invariant
-- 7.44.7 Integration formula for `μHE[d]`
+- 7.43.1 `μHE[d]` is preserved through isometry
+- 7.43.2 Applying scalers to `μHE[d]`
+- 7.43.3 `μHE[d]` agree with the volume measure on inner product spaces
+- 7.43.4 `μHE[d]` on an affine space matches the volume measure on the associated inner product space.
+- 7.43.5 `μHE[d]` is preserved through subspace inclusion
+- 7.43.6 `μHE[d]` is translation invariant
+- 7.43.7 Integration formula for `μHE[d]`
 
-### 7.45 Connect the algebraic definition and measure theory for the volume of a simplex
+### 7.44 Connect the algebraic definition and measure theory for the volume of a simplex
 
 *Source:* `Mathlib.Geometry.Euclidean.Volume.MeasureSimplex` (136 lines; 0 definitions/instances, 9 results; Weiyi Wang)
 
-### 7.46 Volume of a simplex
+### 7.45 Volume of a simplex
 
 *Source:* `Mathlib.Geometry.Euclidean.Volume.Basic` (91 lines; 0 definitions/instances, 7 results; Weiyi Wang)
 
-### 7.47 Incenters, excenters, and volumes of simplices
+### 7.46 Incenters, excenters, and volumes of simplices
 
 *Source:* `Mathlib.Geometry.Euclidean.Volume.Incenter` (113 lines; 1 definitions/instances, 10 results; Weiyi Wang)
 
-### 7.48 Area of a triangle
+### 7.47 Area of a triangle
 
 *Source:* `Mathlib.Geometry.Euclidean.Volume.Triangle` (98 lines; 0 definitions/instances, 5 results; Weiyi Wang, Matt Kempster)
 
+## Not narrated
+
+Modules with no declarations (attribute, simp-set or tactic registration): `Mathlib.Geometry.Euclidean.Incenter`, `Mathlib.Geometry.Manifold.VectorBundle.SmoothSection`.

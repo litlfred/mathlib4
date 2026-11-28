@@ -1,6 +1,6 @@
 # Set Theory — narrative outline
 
-> Linearised from the import graph of `Mathlib/SetTheory` at revision `c3e54ab` by `lean-library-ingest`. 57 modules, 3177 declarations (446 with docstrings). Chapter order is a topological order of the chapter-level import DAG and section order a topological order of modules, ties broken elementary-first (smaller transitive import closure). Subsections are the headings of each module's own docstring. It is a proposal for an author: every section names the Lean module it narrates, which is its provenance.
+> Linearised from the import graph of `Mathlib/SetTheory` at revision `76aee2b` by `lean-library-ingest`. 56 modules, 3177 declarations (446 with docstrings). Chapter order is a topological order of the chapter-level import DAG and section order a topological order of modules, ties broken elementary-first (smaller transitive import closure). Subsections are the headings of each module's own docstring. It is a proposal for an author: every section names the Lean module it narrates, which is its provenance.
 
 ## 1. A computable model of ZFA without infinity
 
@@ -260,83 +260,77 @@
 - 4.17.8 Properties of `compl`
 - 4.17.9 Extending an injection to an equiv
 
-### 4.18 Cofinality
-
-*Source:* `Mathlib.SetTheory.Cardinal.Cofinality` (8 lines; 0 definitions/instances, 0 results)
-
-> ⚠ no module docstring — this section has no source narrative to start from.
-
-### 4.19 Cofinality of an ordinal
+### 4.18 Cofinality of an ordinal
 
 *Source:* `Mathlib.SetTheory.Cardinal.Cofinality.Ordinal` (426 lines; 1 definitions/instances, 56 results; Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios)
 
-- 4.19.1 Cofinality of ordinals
-- 4.19.2 Cofinalities and suprema
-- 4.19.3 Cofinality arithmetic
-- 4.19.4 Results on sets
-- 4.19.5 Consequences of König's lemma
+- 4.18.1 Cofinality of ordinals
+- 4.18.2 Cofinalities and suprema
+- 4.18.3 Cofinality arithmetic
+- 4.18.4 Results on sets
+- 4.18.5 Consequences of König's lemma
 
-### 4.20 Cardinality of continuum
+### 4.19 Cardinality of continuum
 
 *Source:* `Mathlib.SetTheory.Cardinal.Continuum` (188 lines; 1 definitions/instances, 34 results; Yury Kudryashov)
 
-- 4.20.1 Inequalities
-- 4.20.2 Addition
-- 4.20.3 Multiplication
-- 4.20.4 Power
+- 4.19.1 Inequalities
+- 4.19.2 Addition
+- 4.19.3 Multiplication
+- 4.19.4 Power
 
-### 4.21 Ordinal arithmetic with cardinals
+### 4.20 Ordinal arithmetic with cardinals
 
 *Source:* `Mathlib.SetTheory.Cardinal.Ordinal` (267 lines; 0 definitions/instances, 31 results; Violeta Hernández Palacios)
 
-- 4.21.1 Cardinal operations with ordinal indices
-- 4.21.2 Cardinality of ordinals
-- 4.21.3 Initial ordinals are principal
+- 4.20.1 Cardinal operations with ordinal indices
+- 4.20.2 Cardinality of ordinals
+- 4.20.3 Initial ordinals are principal
 
-### 4.22 Regular cardinals
+### 4.21 Regular cardinals
 
 *Source:* `Mathlib.SetTheory.Cardinal.Regular` (404 lines; 3 definitions/instances, 72 results; Mario Carneiro, Floris van Doorn, Violeta Hernández Palacios, Nir Paz)
 
-- 4.22.1 Singular cardinals
-- 4.22.2 Inaccessible cardinals
+- 4.21.1 Singular cardinals
+- 4.21.2 Inaccessible cardinals
 
-### 4.23 Cardinal Divisibility
+### 4.22 Cardinal Divisibility
 
 *Source:* `Mathlib.SetTheory.Cardinal.Divisibility` (117 lines; 1 definitions/instances, 5 results; Eric Rodriguez)
 
-### 4.24 The property of being of cardinality less than a cardinal
+### 4.23 The property of being of cardinality less than a cardinal
 
 *Source:* `Mathlib.SetTheory.Cardinal.HasCardinalLT` (225 lines; 1 definitions/instances, 22 results; Joël Riou)
 
-### 4.25 Infinite pigeonhole principle
+### 4.24 Infinite pigeonhole principle
 
 *Source:* `Mathlib.SetTheory.Cardinal.Pigeonhole` (128 lines; 0 definitions/instances, 8 results; Mario Carneiro, Floris van Doorn)
 
-### 4.26 Cardinality of a set with a countable cover
+### 4.25 Cardinality of a set with a countable cover
 
 *Source:* `Mathlib.SetTheory.Cardinal.CountableCover` (107 lines; 0 definitions/instances, 4 results; Sébastien Gouëzel)
 
-### 4.27 Cardinality of direct limits
+### 4.26 Cardinality of direct limits
 
 *Source:* `Mathlib.SetTheory.Cardinal.DirectLimit` (96 lines; 0 definitions/instances, 4 results; Zikang Yu)
 
-### 4.28 Eventually constant monotone functions
+### 4.27 Eventually constant monotone functions
 
 *Source:* `Mathlib.SetTheory.Cardinal.EventuallyConst` (78 lines; 0 definitions/instances, 7 results; Violeta Hernández Palacios)
 
-### 4.29 Lemmas about `Nat.card` and `ENNReal`
+### 4.28 Lemmas about `Nat.card` and `ENNReal`
 
 *Source:* `Mathlib.SetTheory.Cardinal.ENNReal` (26 lines; 0 definitions/instances, 1 results; Yaël Dillies)
 
-### 4.30 Results on the cardinality of finitely supported functions and multisets.
+### 4.29 Results on the cardinality of finitely supported functions and multisets.
 
 *Source:* `Mathlib.SetTheory.Cardinal.Finsupp` (74 lines; 0 definitions/instances, 10 results; Violeta Hernández Palacios, Junyan Xu)
 
-### 4.31 Cardinality of the division ring generated by a set
+### 4.30 Cardinality of the division ring generated by a set
 
 *Source:* `Mathlib.SetTheory.Cardinal.Subfield` (94 lines; 3 definitions/instances, 4 results; Junyan Xu)
 
-### 4.32 Cardinalities of free constructions
+### 4.31 Cardinalities of free constructions
 
 *Source:* `Mathlib.SetTheory.Cardinal.Free` (152 lines; 9 definitions/instances, 11 results; Eric Wieser, Daniel Weber)
 
@@ -379,3 +373,6 @@
 
 *Source:* `Mathlib.SetTheory.ZFC.VonNeumann` (163 lines; 1 definitions/instances, 24 results; Violeta Hernández Palacios)
 
+## Not narrated
+
+Modules with no declarations (attribute, simp-set or tactic registration): `Mathlib.SetTheory.Cardinal.Cofinality`.
