@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="zh">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Theory</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-model-theory/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1xus5nn3x11.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1xus5nn3x11"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Model Theory</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-model-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-model-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-model-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../ru/mathlib-model-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-model-theory/index.html" hreflang="zh" lang="zh" aria-current="page">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 1 of 9 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">前言部分</a><ol><li><a href="#sec:introduction">引言</a></li></ol></li><li><a href="#chap:01-languages-structures-and-syntax">Languages, structures and syntax</a><ol><li><a href="#sec:01-languages-structures-and-syntax-overview">Overview</a></li><li><a href="#sec:01-languages-structures-and-syntax-modules">Modules</a></li></ol></li><li><a href="#chap:02-semantics-and-satisfiability">Semantics and satisfiability</a><ol><li><a href="#sec:02-semantics-and-satisfiability-overview">Overview</a></li><li><a href="#sec:02-semantics-and-satisfiability-modules">Modules</a></li></ol></li><li><a href="#chap:03-substructures-and-elementary-maps">Substructures and elementary maps</a><ol><li><a href="#sec:03-substructures-and-elementary-maps-overview">Overview</a></li><li><a href="#sec:03-substructures-and-elementary-maps-modules">Modules</a></li></ol></li><li><a href="#chap:04-theories-of-particular-structures">Theories of particular structures</a><ol><li><a href="#sec:04-theories-of-particular-structures-overview">Overview</a></li><li><a href="#sec:04-theories-of-particular-structures-modules">Modules</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>前言部分</h2>
+<p><a id="sec:introduction"></a></p>
+<h3>引言</h3>
+<p><a id="prose:introduction"></a>
+<strong>引言.</strong></p>
+<p>This volume narrates Mathlib's <code>ModelTheory</code> library at revision <code>22d79a1</code>: 34 modules arranged in 4 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
+<ul>
+<li>D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents</li>
+</ul>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/ModelTheory/structure.md"><code>folio/ModelTheory/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+<p><a id="chap:01-languages-structures-and-syntax"></a></p>
+<h2>Languages, structures and syntax</h2>
+<p><a id="sec:01-languages-structures-and-syntax-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-languages-structures-and-syntax-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 1.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Basics on First-Order Structures</strong> (<code>Mathlib.ModelTheory.Basic</code>): This file defines first-order languages and structures in the style of the <a href="https://flypitch.github.io/">Flypitch project</a>, as well as several important maps between structures.</li>
+<li><strong>Quantifier Complexity</strong> (<code>Mathlib.ModelTheory.Complexity</code>): This file defines quantifier complexity of first-order formulas, and constructs prenex normal forms.</li>
+<li><strong>Language Maps</strong> (<code>Mathlib.ModelTheory.LanguageMap</code>): Maps between first-order languages in the style of the <a href="https://flypitch.github.io/">Flypitch project</a>, as well as several important maps between structures.</li>
+<li><strong>Basics on First-Order Syntax</strong> (<code>Mathlib.ModelTheory.Syntax</code>): This file defines first-order terms, formulas, sentences, and theories in a style inspired by the <a href="https://flypitch.github.io/">Flypitch project</a>.</li>
+</ul>
+<p>The chapter gathers 6 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-languages-structures-and-syntax-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-languages-structures-and-syntax-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.ModelTheory.Basic</code></td>
+<td>Basics on First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Bundled</code></td>
+<td>Bundled First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Bundled.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Complexity</code></td>
+<td>Quantifier Complexity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Complexity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Encoding</code></td>
+<td>Encodings and Cardinality of First-Order Syntax</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Encoding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.LanguageMap</code></td>
+<td>Language Maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/LanguageMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Syntax</code></td>
+<td>Basics on First-Order Syntax</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Syntax.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-semantics-and-satisfiability"></a></p>
+<h2>Semantics and satisfiability</h2>
+<p><a id="sec:02-semantics-and-satisfiability-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-semantics-and-satisfiability-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 1–2.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Definable Sets</strong> (<code>Mathlib.ModelTheory.Definability</code>): This file defines what it means for a set over a first-order structure to be definable.</li>
+<li><strong>Equivalence of Formulas</strong> (<code>Mathlib.ModelTheory.Equivalence</code>): - <code>FirstOrder.Language.Theory.Imp</code>: <code>φ ⟹[T] ψ</code> indicates that <code>φ</code> implies <code>ψ</code> in models of <code>T</code>.</li>
+<li><strong>First-Order Satisfiability</strong> (<code>Mathlib.ModelTheory.Satisfiability</code>): This file deals with the satisfiability of first-order theories, as well as equivalence over them.</li>
+<li><strong>Basics on First-Order Semantics</strong> (<code>Mathlib.ModelTheory.Semantics</code>): This file defines the interpretations of first-order terms, formulas, sentences, and theories in a style inspired by the <a href="https://flypitch.github.io/">Flypitch project</a>.</li>
+</ul>
+<p>The chapter gathers 7 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-semantics-and-satisfiability-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-semantics-and-satisfiability-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.ModelTheory.Definability</code></td>
+<td>Definable Sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Definability.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Equivalence</code></td>
+<td>Equivalence of Formulas</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Equivalence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Satisfiability</code></td>
+<td>First-Order Satisfiability</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Satisfiability.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Semantics</code></td>
+<td>Basics on First-Order Semantics</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Semantics.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Skolem</code></td>
+<td>Skolem Functions and Downward Löwenheim–Skolem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Skolem.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Topology.Types</code></td>
+<td>Topology on the space of complete types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Topology/Types.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Types</code></td>
+<td>Type Spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Types.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-substructures-and-elementary-maps"></a></p>
+<h2>Substructures and elementary maps</h2>
+<p><a id="sec:03-substructures-and-elementary-maps-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-substructures-and-elementary-maps-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 2.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Direct Limits of First-Order Structures</strong> (<code>Mathlib.ModelTheory.DirectLimit</code>): This file constructs the direct limit of a directed system of first-order embeddings.</li>
+<li><strong>Fraïssé Classes and Fraïssé Limits</strong> (<code>Mathlib.ModelTheory.Fraisse</code>): This file pertains to the ages of countable first-order structures.</li>
+<li><strong>Partial Isomorphisms</strong> (<code>Mathlib.ModelTheory.PartialEquiv</code>): This file defines partial isomorphisms between first-order structures.</li>
+<li><strong>First-Order Substructures</strong> (<code>Mathlib.ModelTheory.Substructures</code>): This file defines substructures of first-order structures in a similar manner to the various substructures appearing in the algebra library.</li>
+</ul>
+<p>The chapter gathers 9 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-substructures-and-elementary-maps-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-substructures-and-elementary-maps-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.ModelTheory.DirectLimit</code></td>
+<td>Direct Limits of First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/DirectLimit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.ElementaryMaps</code></td>
+<td>Elementary Maps Between First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/ElementaryMaps.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.ElementarySubstructures</code></td>
+<td>Elementary Substructures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/ElementarySubstructures.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.FinitelyGenerated</code></td>
+<td>Finitely Generated First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/FinitelyGenerated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Fraisse</code></td>
+<td>Fraïssé Classes and Fraïssé Limits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Fraisse.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.PartialEquiv</code></td>
+<td>Partial Isomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/PartialEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Quotients</code></td>
+<td>Quotients of First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Quotients.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Substructures</code></td>
+<td>First-Order Substructures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Substructures.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Ultraproducts</code></td>
+<td>Ultraproducts and Łoś's Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Ultraproducts.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-theories-of-particular-structures"></a></p>
+<h2>Theories of particular structures</h2>
+<p><a id="sec:04-theories-of-particular-structures-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:04-theories-of-particular-structures-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 3.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>First-Order Language of Rings</strong> (<code>Mathlib.ModelTheory.Algebra.Ring.Basic</code>): This file defines the first-order language of rings, as well as defining instance of <code>Add</code>, <code>Mul</code>, etc.</li>
+<li><strong>Semilinear sets are closed under intersection, set difference and complement</strong> (<code>Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Basic</code>): This file proves that the semilinear sets in any commutative monoid are closed under intersection and set difference.</li>
+<li><strong>Linear and semilinear sets</strong> (<code>Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs</code>): This file defines linear and semilinear sets.</li>
+<li><strong>Ordered First-Ordered Structures</strong> (<code>Mathlib.ModelTheory.Order</code>): This file defines ordered first-order languages and structures, as well as their theories.</li>
+</ul>
+<p>The chapter gathers 12 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-theories-of-particular-structures-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:04-theories-of-particular-structures-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Field.Basic</code></td>
+<td>The First-Order Theory of Fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Field.CharP</code></td>
+<td>First-order theory of fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/CharP.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Field.IsAlgClosed</code></td>
+<td>The First-Order Theory of Algebraically Closed Fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/IsAlgClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Ring.Basic</code></td>
+<td>First-Order Language of Rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Ring.Definability</code></td>
+<td>Definable Subsets in the language of rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/Definability.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Ring.FreeCommRing</code></td>
+<td>Making a term in the language of rings from an element of the FreeCommRing</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/FreeCommRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Arithmetic.Presburger.Basic</code></td>
+<td>Presburger arithmetic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Arithmetic.Presburger.Definability</code></td>
+<td>Presburger definability and semilinear sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Definability.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Basic</code></td>
+<td>Semilinear sets are closed under intersection, set difference and complement</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs</code></td>
+<td>Linear and semilinear sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Graph</code></td>
+<td>First-Order Structures in Graph Theory</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Graph.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Order</code></td>
+<td>Ordered First-Ordered Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Order.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>

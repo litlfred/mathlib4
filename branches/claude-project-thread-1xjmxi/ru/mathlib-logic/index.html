@@ -1,0 +1,584 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-logic/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-logic/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-logic/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-logic/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-logic/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-logic/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-18bcnhs5he8.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-18bcnhs5he8"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Logic</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-logic/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-logic/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-logic/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../ru/mathlib-logic/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/mathlib-logic/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 1 of 13 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">Вводная часть</a><ol><li><a href="#sec:introduction">Введение</a></li></ol></li><li><a href="#chap:01-propositional-logic-and-basic-relations">Propositional logic and basic relations</a><ol><li><a href="#sec:01-propositional-logic-and-basic-relations-overview">Overview</a></li><li><a href="#sec:01-propositional-logic-and-basic-relations-modules">Modules</a></li></ol></li><li><a href="#chap:02-functions">Functions</a><ol><li><a href="#sec:02-functions-overview">Overview</a></li><li><a href="#sec:02-functions-modules">Modules</a></li></ol></li><li><a href="#chap:03-equivalences-between-types">Equivalences between types</a><ol><li><a href="#sec:03-equivalences-between-types-overview">Overview</a></li><li><a href="#sec:03-equivalences-between-types-modules">Modules</a></li></ol></li><li><a href="#chap:04-encodable-and-countable-types">Encodable and countable types</a><ol><li><a href="#sec:04-encodable-and-countable-types-overview">Overview</a></li><li><a href="#sec:04-encodable-and-countable-types-modules">Modules</a></li></ol></li><li><a href="#chap:05-size-of-types-universe-levels">Size of types (universe levels)</a><ol><li><a href="#sec:05-size-of-types-universe-levels-overview">Overview</a></li><li><a href="#sec:05-size-of-types-universe-levels-modules">Modules</a></li></ol></li><li><a href="#chap:06-g-del-s-incompleteness-and-the-hydra">Gödel's incompleteness, and the Hydra</a><ol><li><a href="#sec:06-g-del-s-incompleteness-and-the-hydra-overview">Overview</a></li><li><a href="#sec:06-g-del-s-incompleteness-and-the-hydra-modules">Modules</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>Вводная часть</h2>
+<p><a id="sec:introduction"></a></p>
+<h3>Введение</h3>
+<p><a id="prose:introduction"></a>
+<strong>Введение.</strong></p>
+<p>This volume narrates Mathlib's <code>Logic</code> library at revision <code>22d79a1</code>: 47 modules arranged in 6 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
+<ul>
+<li>Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006)</li>
+<li>The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY)</li>
+<li>best practice (definitions before use; one subject per chapter)</li>
+</ul>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/Logic/structure.md"><code>folio/Logic/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+<p><a id="chap:01-propositional-logic-and-basic-relations"></a></p>
+<h2>Propositional logic and basic relations</h2>
+<p><a id="sec:01-propositional-logic-and-basic-relations-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-propositional-logic-and-basic-relations-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. I, §1–§3.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Typeclasses for commuting heterogeneous operations</strong> (<code>Mathlib.Logic.OpClass</code>): The three classes in this file are for two-argument functions where one input is of type <code>α</code>, the output is of type <code>β</code> and the other input is of type <code>α</code> or <code>β</code>.</li>
+<li><strong>Relations holding pairwise</strong> (<code>Mathlib.Logic.Pairwise</code>): This file defines pairwise relations.</li>
+<li><strong>Relation closures</strong> (<code>Mathlib.Logic.Relation</code>): This file defines the reflexive, symmetric, transitive, reflexive transitive and equivalence closures of relations and proves some basic results on them.</li>
+</ul>
+<p>The chapter gathers 4 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-propositional-logic-and-basic-relations-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-propositional-logic-and-basic-relations-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.OpClass</code></td>
+<td>Typeclasses for commuting heterogeneous operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/OpClass.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Pairwise</code></td>
+<td>Relations holding pairwise</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Pairwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Relation</code></td>
+<td>Relation closures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Relation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Relator</code></td>
+<td>Relator for functions, pairs, sums, and lists.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Relator.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-functions"></a></p>
+<h2>Functions</h2>
+<p><a id="sec:02-functions-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-functions-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. II, §3.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Constant functions</strong> (<code>Mathlib.Logic.Function.Const</code>): This file defines <code>Function.IsConst</code>, the predicate that a function takes the same value at every pair of inputs, and its restricted variant <code>Function.IsConstOn</code>, the predicate that a function takes the same value at every pair of points of a given set.</li>
+</ul>
+<p>The chapter gathers 14 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-functions-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-functions-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.Embedding.Basic</code></td>
+<td>Injective functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Embedding/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Embedding.Set</code></td>
+<td>Interactions between embeddings and sets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Embedding/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Basic</code></td>
+<td>Miscellaneous function constructions and lemmas</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Coequalizer</code></td>
+<td>Coequalizer of a pair of functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Coequalizer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.CompTypeclasses</code></td>
+<td>Propositional typeclasses on several maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/CompTypeclasses.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Conjugate</code></td>
+<td>Semiconjugate and commuting maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Conjugate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Const</code></td>
+<td>Constant functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Const.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Defs</code></td>
+<td>General operations on functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.DependsOn</code></td>
+<td>Functions depending only on some variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/DependsOn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.FiberPartition</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/FiberPartition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.FromTypes</code></td>
+<td>Function types of a given heterogeneous arity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/FromTypes.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Iterate</code></td>
+<td>Iterations of a function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Iterate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.OfArity</code></td>
+<td>Function types of a given arity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/OfArity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.ULift</code></td>
+<td><code>ULift</code> and <code>PLift</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/ULift.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-equivalences-between-types"></a></p>
+<h2>Equivalences between types</h2>
+<p><a id="sec:03-equivalences-between-types-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-equivalences-between-types-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. II, §3 (bijections).</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Equivalence between types</strong> (<code>Mathlib.Logic.Equiv.Basic</code>): In this file we continue the work on equivalences begun in <code>Mathlib/Logic/Equiv/Defs.lean</code>, defining a lot of equivalences between various types and operations on these equivalences.</li>
+<li><strong>Equivalence between types</strong> (<code>Mathlib.Logic.Equiv.Defs</code>): In this file we define two types: * <code>Equiv α β</code> a.k.a.</li>
+<li><strong>Partial equivalences</strong> (<code>Mathlib.Logic.Equiv.PartialEquiv</code>): This file defines equivalences between subsets of given types.</li>
+<li><strong>Equivalences and sets</strong> (<code>Mathlib.Logic.Equiv.Set</code>): In this file we provide lemmas linking equivalences to sets.</li>
+</ul>
+<p>The chapter gathers 20 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-equivalences-between-types-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-equivalences-between-types-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Array</code></td>
+<td>Equivalences involving <code>Array</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Array.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Basic</code></td>
+<td>Equivalence between types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Bool</code></td>
+<td>Equivalences involving <code>Bool</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Bool.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Defs</code></td>
+<td>Equivalence between types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Embedding</code></td>
+<td>Equivalences on embeddings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Embedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Fin.Basic</code></td>
+<td>Equivalences for <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Fin/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Fin.Rotate</code></td>
+<td>Cyclic permutations on <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Fin/Rotate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Finset</code></td>
+<td><code>Encodable</code> and <code>Denumerable</code> instances for <code>Finset</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Fintype</code></td>
+<td>Equivalence between fintypes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Fintype.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Functor</code></td>
+<td>Functor and bifunctors can be applied to <code>Equiv</code>s.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Functor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.List</code></td>
+<td>Equivalences involving <code>List</code>-like types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Multiset</code></td>
+<td><code>Encodable</code> and <code>Denumerable</code> instances for <code>Multiset</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Nat</code></td>
+<td>Equivalences involving <code>ℕ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Option</code></td>
+<td>Equivalences for <code>Option α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Option.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Pairwise</code></td>
+<td>Interaction of equivalences with <code>Pairwise</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Pairwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.PartialEquiv</code></td>
+<td>Partial equivalences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/PartialEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Prod</code></td>
+<td>Equivalence between product types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Set</code></td>
+<td>Equivalences and sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Sigma</code></td>
+<td>Equivalences and sigma types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Sum</code></td>
+<td>Equivalence between sum types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Sum.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-encodable-and-countable-types"></a></p>
+<h2>Encodable and countable types</h2>
+<p><a id="sec:04-encodable-and-countable-types-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:04-encodable-and-countable-types-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §6.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Encodable types</strong> (<code>Mathlib.Logic.Encodable.Basic</code>): This file defines encodable (constructively countable) types as a typeclass.</li>
+<li><strong>Lattice operations on encodable types</strong> (<code>Mathlib.Logic.Encodable.Lattice</code>): Lemmas about lattice and set operations on encodable types This is a separate file, to avoid unnecessary imports in basic files.</li>
+<li><strong>Encodability of Pi types</strong> (<code>Mathlib.Logic.Encodable.Pi</code>): This file provides instances of <code>Encodable</code> for types of vectors and (dependent) functions: * <code>Encodable.List.Vector.encodable</code>: vectors of length <code>n</code> (represented by lists) are encodable * <code>Encodable.finArrow</code>: vectors of length <code>n</code> (represented by <code>Fin</code>-indexed functions) are encodable * `Encodabl</li>
+</ul>
+<p>The chapter gathers 3 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-encodable-and-countable-types-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:04-encodable-and-countable-types-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.Encodable.Basic</code></td>
+<td>Encodable types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Encodable/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Encodable.Lattice</code></td>
+<td>Lattice operations on encodable types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Encodable/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Encodable.Pi</code></td>
+<td>Encodability of Pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Encodable/Pi.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:05-size-of-types-universe-levels"></a></p>
+<h2>Size of types (universe levels)</h2>
+<p><a id="sec:05-size-of-types-universe-levels-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:05-size-of-types-universe-levels-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows best practice (definitions before use; one subject per chapter).</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Instances and theorems for <code>Small</code>.</strong> (<code>Mathlib.Logic.Small.Basic</code>): In particular we prove <code>small_of_injective</code> and <code>small_of_surjective</code>.</li>
+<li><strong>Small types</strong> (<code>Mathlib.Logic.Small.Defs</code>): A type is <code>w</code>-small if there exists an equivalence to some <code>S : Type w</code>.</li>
+<li><strong>Instances for <code>Small (List α)</code> and <code>Small (Vector α)</code>.</strong> (<code>Mathlib.Logic.Small.List</code>): These must not be in <code>Logic.Small.Basic</code> as this is very low in the import hierarchy, and is used by category theory files which do not need everything imported by <code>Data.Vector.Basic</code>.</li>
+</ul>
+<p>The chapter gathers 4 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:05-size-of-types-universe-levels-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:05-size-of-types-universe-levels-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.Small.Basic</code></td>
+<td>Instances and theorems for <code>Small</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Small.Defs</code></td>
+<td>Small types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Small.List</code></td>
+<td>Instances for <code>Small (List α)</code> and <code>Small (Vector α)</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Small.Set</code></td>
+<td>Results about <code>Small</code> on coerced sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/Set.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:06-g-del-s-incompleteness-and-the-hydra"></a></p>
+<h2>Gödel's incompleteness, and the Hydra</h2>
+<p><a id="sec:06-g-del-s-incompleteness-and-the-hydra-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY), Part "Incompleteness".</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Gödel's Beta Function Lemma</strong> (<code>Mathlib.Logic.Godel.GodelBetaFunction</code>): This file proves Gödel's Beta Function Lemma, used to prove the First Incompleteness Theorem.</li>
+<li><strong>Termination of a hydra game</strong> (<code>Mathlib.Logic.Hydra</code>): This file deals with the following version of the hydra game: each head of the hydra is labelled by an element in a type <code>α</code>, and when you cut off one head with label <code>a</code>, it grows back an arbitrary but finite number of heads, all labelled by elements smaller than <code>a</code> with respect to a well-founded</li>
+</ul>
+<p>The chapter gathers 2 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:06-g-del-s-incompleteness-and-the-hydra-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.Godel.GodelBetaFunction</code></td>
+<td>Gödel's Beta Function Lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Godel/GodelBetaFunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Hydra</code></td>
+<td>Termination of a hydra game</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Hydra.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>

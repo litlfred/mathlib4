@@ -1,0 +1,2211 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-order/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-order/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-order/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-order/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-order/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-order/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1gtz6y9q9r6.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1gtz6y9q9r6"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Order</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-order/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-order/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-order/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../ru/mathlib-order/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-order/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 1 of 23 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">Preliminares</a><ol><li><a href="#sec:introduction">Introducción</a></li></ol></li><li><a href="#chap:01-preorders-and-partial-orders">Preorders and partial orders</a><ol><li><a href="#sec:01-preorders-and-partial-orders-overview">Overview</a></li><li><a href="#sec:01-preorders-and-partial-orders-modules">Modules</a></li></ol></li><li><a href="#chap:02-monotone-maps-order-embeddings-and-isomorphisms">Monotone maps, order embeddings and isomorphisms</a><ol><li><a href="#sec:02-monotone-maps-order-embeddings-and-isomorphisms-overview">Overview</a></li><li><a href="#sec:02-monotone-maps-order-embeddings-and-isomorphisms-modules">Modules</a></li></ol></li><li><a href="#chap:03-bounds-maxima-and-minima">Bounds, maxima and minima</a><ol><li><a href="#sec:03-bounds-maxima-and-minima-overview">Overview</a></li><li><a href="#sec:03-bounds-maxima-and-minima-modules">Modules</a></li></ol></li><li><a href="#chap:04-intervals">Intervals</a><ol><li><a href="#sec:04-intervals-overview">Overview</a></li><li><a href="#sec:04-intervals-modules">Modules</a></li></ol></li><li><a href="#chap:05-well-founded-orders-and-well-orders">Well-founded orders and well-orders</a><ol><li><a href="#sec:05-well-founded-orders-and-well-orders-overview">Overview</a></li><li><a href="#sec:05-well-founded-orders-and-well-orders-modules">Modules</a></li></ol></li><li><a href="#chap:06-zorn-s-lemma-and-the-axiom-of-choice">Zorn's lemma and the axiom of choice</a><ol><li><a href="#sec:06-zorn-s-lemma-and-the-axiom-of-choice-overview">Overview</a></li><li><a href="#sec:06-zorn-s-lemma-and-the-axiom-of-choice-modules">Modules</a></li></ol></li><li><a href="#chap:07-lattices-and-semilattices">Lattices and semilattices</a><ol><li><a href="#sec:07-lattices-and-semilattices-overview">Overview</a></li><li><a href="#sec:07-lattices-and-semilattices-modules">Modules</a></li></ol></li><li><a href="#chap:08-complete-lattices">Complete lattices</a><ol><li><a href="#sec:08-complete-lattices-overview">Overview</a></li><li><a href="#sec:08-complete-lattices-modules">Modules</a></li></ol></li><li><a href="#chap:09-boolean-and-heyting-algebras">Boolean and Heyting algebras</a><ol><li><a href="#sec:09-boolean-and-heyting-algebras-overview">Overview</a></li><li><a href="#sec:09-boolean-and-heyting-algebras-modules">Modules</a></li></ol></li><li><a href="#chap:10-ideals-and-filters">Ideals and filters</a><ol><li><a href="#sec:10-ideals-and-filters-overview">Overview</a></li><li><a href="#sec:10-ideals-and-filters-modules">Modules</a></li></ol></li><li><a href="#chap:11-the-category-of-ordered-sets">The category of ordered sets</a><ol><li><a href="#sec:11-the-category-of-ordered-sets-overview">Overview</a></li><li><a href="#sec:11-the-category-of-ordered-sets-modules">Modules</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>Preliminares</h2>
+<p><a id="sec:introduction"></a></p>
+<h3>Introducción</h3>
+<p><a id="prose:introduction"></a>
+<strong>Introducción.</strong></p>
+<p>This volume narrates Mathlib's <code>Order</code> library at revision <code>22d79a1</code>: 335 modules arranged in 11 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
+<ul>
+<li>B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents</li>
+<li>Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006)</li>
+<li>E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition)</li>
+</ul>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/Order/structure.md"><code>folio/Order/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+<p><a id="chap:01-preorders-and-partial-orders"></a></p>
+<h2>Preorders and partial orders</h2>
+<p><a id="sec:01-preorders-and-partial-orders-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-preorders-and-partial-orders-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §1.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Basic definitions about <code>≤</code> and <code>&#x3C;</code></strong> (<code>Mathlib.Order.Basic</code>): This file proves basic results about orders, provides extensive dot notation, defines useful order classes and allows to transfer order instances.</li>
+<li><strong>Unbundled relation classes</strong> (<code>Mathlib.Order.RelClasses</code>): In this file we prove some properties of <code>Is*</code> classes defined in <code>Mathlib/Order/Defs/Unbundled.lean</code>.</li>
+<li><strong>Orders on a sum type</strong> (<code>Mathlib.Order.Sum.Order</code>): This file defines the disjoint sum and the linear (aka lexicographic) sum of two orders and provides relation instances for <code>Sum.LiftRel</code> and <code>Sum.Lex</code>.</li>
+<li><strong><code>WithBot</code>, <code>WithTop</code></strong> (<code>Mathlib.Order.WithBot</code>): Adding a <code>bot</code> or a <code>top</code> to an order.</li>
+</ul>
+<p>The chapter gathers 40 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-preorders-and-partial-orders-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-preorders-and-partial-orders-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Antisymmetrization</code></td>
+<td>Turning a preorder into a partial order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Antisymmetrization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Basic</code></td>
+<td>Basic definitions about <code>≤</code> and <code>&#x3C;</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Comparable</code></td>
+<td>Comparability and incomparability relations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Comparable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Compare</code></td>
+<td>Comparison</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Compare.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Copy</code></td>
+<td>Tooling to make copies of lattice structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Copy.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Defs.Lattice</code></td>
+<td>(Semi-)lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Defs/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Defs.LinearOrder</code></td>
+<td>Orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Defs/LinearOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Defs.PartialOrder</code></td>
+<td>Orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Defs/PartialOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Defs.Prop</code></td>
+<td>Order definitions for propositions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Defs/Prop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Defs.Unbundled</code></td>
+<td>Orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Defs/Unbundled.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Lex</code></td>
+<td>Type synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Notation</code></td>
+<td>Notation classes for lattice operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Notation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.OrderDual</code></td>
+<td>Order dual</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/OrderDual.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PSigma</code></td>
+<td>Lexicographic order on a sigma type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PSigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Part</code></td>
+<td>Monotonicity of monadic operations on <code>Part</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Part.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PiLex</code></td>
+<td>Lexicographic order on Pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PiLex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Preorder.Chain</code></td>
+<td>Chains and flags</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Preorder/Chain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Preorder.Finite</code></td>
+<td>Finite preorders and finite sets in a preorder</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Preorder/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Preorder.Finsupp</code></td>
+<td>Pointwise order on finitely supported functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Preorder/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Preorder.PairwiseChain</code></td>
+<td>Pairwise results for chains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Preorder/PairwiseChain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Prod.Lex.Basic</code></td>
+<td>Lexicographic order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Prod/Lex/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Prod.Lex.Hom</code></td>
+<td>Order homomorphism for <code>Prod.Lex</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Prod/Lex/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PropInstances</code></td>
+<td>The order on <code>Prop</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PropInstances.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Rel.GaloisConnection</code></td>
+<td>The Galois Connection Induced by a Relation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Rel/GaloisConnection.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.RelClasses</code></td>
+<td>Unbundled relation classes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/RelClasses.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Restriction</code></td>
+<td>Restriction of a function indexed by a preorder</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Restriction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Set</code></td>
+<td><code>Set.range</code> on <code>WithBot</code> and <code>WithTop</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SetNotation</code></td>
+<td>Notation classes for set supremum and infimum</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SetNotation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Shrink</code></td>
+<td>Order instances on Shrink</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Shrink.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sigma</code></td>
+<td>Orders on a sigma type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sigma.Lex</code></td>
+<td>Lexicographic order on a sigma type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sigma/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Std</code></td>
+<td>Converting Std order typeclasses into Mathlib ones</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Std.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sum.Lattice</code></td>
+<td>Lexicographic sum of lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sum/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sum.Order</code></td>
+<td>Orders on a sum type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sum/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.TypeTags</code></td>
+<td>Order-related type synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Types.Arithmetic</code></td>
+<td>Arithmetic on <code>OrderType</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Types/Arithmetic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Types.Defs</code></td>
+<td>Order types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Types/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ULift</code></td>
+<td>Ordered structures on <code>ULift.{v} α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ULift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.WithBot</code></td>
+<td><code>WithBot</code>, <code>WithTop</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WithBot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.WithBotTop</code></td>
+<td>Adding both <code>⊥</code> and <code>⊤</code> to a type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WithBotTop.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-monotone-maps-order-embeddings-and-isomorphisms"></a></p>
+<h2>Monotone maps, order embeddings and isomorphisms</h2>
+<p><a id="sec:02-monotone-maps-order-embeddings-and-isomorphisms-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §1, no. 5.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Order homomorphisms</strong> (<code>Mathlib.Order.Hom.Basic</code>): This file defines order homomorphisms, which are bundled monotone functions.</li>
+<li><strong>Complete lattice homomorphisms</strong> (<code>Mathlib.Order.Hom.CompleteLattice</code>): This file defines frame homomorphisms and complete lattice homomorphisms.</li>
+<li><strong>Monotonicity</strong> (<code>Mathlib.Order.Monotone.Basic</code>): This file defines (strictly) monotone/antitone functions.</li>
+<li><strong>Relation homomorphisms, embeddings, isomorphisms</strong> (<code>Mathlib.Order.RelIso.Basic</code>): This file defines relation homomorphisms, embeddings, isomorphisms and order embeddings and isomorphisms.</li>
+</ul>
+<p>The chapter gathers 23 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-monotone-maps-order-embeddings-and-isomorphisms-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Hom.Basic</code></td>
+<td>Order homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Hom.Bounded</code></td>
+<td>Bounded order homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/Bounded.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Hom.BoundedLattice</code></td>
+<td>Bounded lattice homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/BoundedLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Hom.CompleteLattice</code></td>
+<td>Complete lattice homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/CompleteLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Hom.Lattice</code></td>
+<td>Unbounded lattice homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Hom.Lex</code></td>
+<td>Lexicographic order and order isomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Hom.Order</code></td>
+<td>Lattice structure on order homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Hom.PowersetCard</code></td>
+<td>Finite sets of an ordered type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/PowersetCard.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Hom.Set</code></td>
+<td>Order homomorphisms and sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Hom.WithTopBot</code></td>
+<td>Adjoining <code>⊤</code> and <code>⊥</code> to order maps and lattice homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Hom/WithTopBot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Iterate</code></td>
+<td>Inequalities on iterates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Iterate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Monotone.Basic</code></td>
+<td>Monotonicity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Monotone/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Monotone.Defs</code></td>
+<td>Monotonicity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Monotone/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Monotone.Extension</code></td>
+<td>Extension of a monotone function from a set to the whole space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Monotone/Extension.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Monotone.Monovary</code></td>
+<td>Monovariance of functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Monotone/Monovary.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Monotone.MonovaryOrder</code></td>
+<td>Interpreting monovarying functions as monotone functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Monotone/MonovaryOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Monotone.Odd</code></td>
+<td>Monotonicity of odd functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Monotone/Odd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Monotone.Union</code></td>
+<td>Monotonicity on intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Monotone/Union.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.OrdContinuous</code></td>
+<td>Order continuity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/OrdContinuous.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.OrderIsoNat</code></td>
+<td>Relation embeddings from the naturals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/OrderIsoNat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.RelIso.Basic</code></td>
+<td>Relation homomorphisms, embeddings, isomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/RelIso/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.RelIso.Set</code></td>
+<td>Interactions between relation homomorphisms and sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/RelIso/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SemiconjSup</code></td>
+<td>Semiconjugate by <code>sSup</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SemiconjSup.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-bounds-maxima-and-minima"></a></p>
+<h2>Bounds, maxima and minima</h2>
+<p><a id="sec:03-bounds-maxima-and-minima-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-bounds-maxima-and-minima-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §1, nos. 7–9.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>⊤ and ⊥, bounded lattices and variants</strong> (<code>Mathlib.Order.BoundedOrder.Basic</code>): This file defines top and bottom elements (greatest and least elements) of a type, the bounded variants of different kinds of lattices, sets up the typeclass hierarchy between them and provides instances for <code>Prop</code> and <code>fun</code>.</li>
+<li><strong>Upper / lower bounds</strong> (<code>Mathlib.Order.Bounds.Basic</code>): In this file we prove various lemmas about upper/lower bounds of a set: monotonicity, behaviour under <code>∪</code>, <code>∩</code>, <code>insert</code>, and provide formulas for <code>∅</code>, <code>univ</code>, and intervals.</li>
+<li><strong>Definition of direct systems, inverse systems, and cardinalities in specific inverse systems</strong> (<code>Mathlib.Order.DirectedInverseSystem</code>): The first part of this file concerns directed systems: <code>DirectLimit</code> is defined as the quotient of the disjoint union (<code>Sigma</code> type) by an equivalence relation (<code>Setoid</code>): compare <code>CategoryTheory.Limits.Types.Quot</code>, which is a quotient by a plain relation.</li>
+<li><strong>Minimality and Maximality</strong> (<code>Mathlib.Order.Minimal</code>): This file proves basic facts about minimality and maximality of an element with respect to a predicate <code>P</code> on an ordered type <code>α</code>.</li>
+</ul>
+<p>The chapter gathers 16 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-bounds-maxima-and-minima-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-bounds-maxima-and-minima-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.BoundedOrder.Basic</code></td>
+<td>⊤ and ⊥, bounded lattices and variants</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/BoundedOrder/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.BoundedOrder.Lattice</code></td>
+<td>Bounded lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/BoundedOrder/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.BoundedOrder.Monotone</code></td>
+<td>Monotone functions on bounded orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/BoundedOrder/Monotone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Bounds.Basic</code></td>
+<td>Upper / lower bounds</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Bounds/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Bounds.Defs</code></td>
+<td>Definitions about upper/lower bounds</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Bounds/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Bounds.Image</code></td>
+<td>Images of upper/lower bounds under monotone functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Bounds/Image.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Bounds.Lattice</code></td>
+<td>Unions and intersections of bounds</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Bounds/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Bounds.OrderIso</code></td>
+<td>Order isomorphisms and bounds.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Bounds/OrderIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Cofinal</code></td>
+<td>Cofinal sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Cofinal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.DirSupClosed</code></td>
+<td>Sets closed under directed suprema</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/DirSupClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Directed</code></td>
+<td>Directed indexed families and sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Directed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.DirectedInverseSystem</code></td>
+<td>Definition of direct systems, inverse systems, and cardinalities in specific inverse systems</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/DirectedInverseSystem.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Max</code></td>
+<td>Minimal/maximal and bottom/top elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Max.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.MinMax</code></td>
+<td><code>max</code> and <code>min</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/MinMax.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Minimal</code></td>
+<td>Minimality and Maximality</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Minimal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SetIsMax</code></td>
+<td>Maximal elements of subsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SetIsMax.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-intervals"></a></p>
+<h2>Intervals</h2>
+<p><a id="sec:04-intervals-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:04-intervals-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents, chap. 1.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Intervals as finsets</strong> (<code>Mathlib.Order.Interval.Finset.Basic</code>): This file provides basic results about all the <code>Finset.Ixx</code>, which are defined in <code>Order.Interval.Finset.Defs</code>.</li>
+<li><strong>Locally finite orders</strong> (<code>Mathlib.Order.Interval.Finset.Defs</code>): This file defines locally finite orders.</li>
+<li><strong>Finite intervals in <code>Fin n</code></strong> (<code>Mathlib.Order.Interval.Finset.Fin</code>): This file proves that <code>Fin n</code> is a <code>LocallyFiniteOrder</code> and calculates the cardinality of its intervals as Finsets and Fintypes.</li>
+<li><strong>(Pre)images of set intervals under <code>Fin</code> operations</strong> (<code>Mathlib.Order.Interval.Set.Fin</code>): In this file we prove basic lemmas about preimages and images of the intervals under the following operations: - <code>Fin.val</code>, - <code>Fin.castLE</code> (preimages only), - <code>Fin.castAdd</code>, - <code>Fin.cast</code>, - <code>Fin.castSucc</code>, - <code>Fin.natAdd</code>, - <code>Fin.addNat</code>, - <code>Fin.succ</code>, - <code>Fin.rev</code>.</li>
+</ul>
+<p>The chapter gathers 50 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-intervals-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:04-intervals-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.CompleteLatticeIntervals</code></td>
+<td>Subtypes of conditionally complete linear orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLatticeIntervals.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Basic</code></td>
+<td>Order intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Basic</code></td>
+<td>Intervals as finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Box</code></td>
+<td>Decomposing a locally finite ordered ring into boxes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Box.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Defs</code></td>
+<td>Locally finite orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.DenselyOrdered</code></td>
+<td>Linear locally finite orders are densely ordered iff they are trivial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/DenselyOrdered.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Fin</code></td>
+<td>Finite intervals in <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Floor</code></td>
+<td>Membership in intervals via <code>Int.floor</code> / <code>Nat.floor</code> / <code>Int.ceil</code> / <code>Nat.ceil</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Floor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Gaps</code></td>
+<td>Gaps of disjoint closed intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Gaps.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Nat</code></td>
+<td>Finite intervals of naturals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.SuccPred</code></td>
+<td>Finset intervals in a successor-predecessor order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Lex</code></td>
+<td>The lexicographic order on intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Multiset</code></td>
+<td>Intervals as multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Basic</code></td>
+<td>Intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Card</code></td>
+<td>Cardinalities of intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Defs</code></td>
+<td>Intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Disjoint</code></td>
+<td>Extra lemmas about intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Disjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Fin</code></td>
+<td>(Pre)images of set intervals under <code>Fin</code> operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Final</code></td>
+<td>Final functors between intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Final.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Image</code></td>
+<td>Monotone functions on intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Image.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Infinite</code></td>
+<td>Infinitude of intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Infinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.InitialSeg</code></td>
+<td>Intervals as initial segments</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/InitialSeg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.IsoIoo</code></td>
+<td>Order isomorphism between a linear ordered field and <code>(-1, 1)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/IsoIoo.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Limit</code></td>
+<td>Limit elements in Set.Ici</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Limit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.LinearOrder</code></td>
+<td>Interval properties in linear orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/LinearOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Monotone</code></td>
+<td>Monotonicity on intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Monotone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Nat</code></td>
+<td>Finite intervals of naturals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.OrdConnected</code></td>
+<td>Order-connected sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/OrdConnected.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.OrdConnectedComponent</code></td>
+<td>Order connected components of a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/OrdConnectedComponent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.OrdConnectedLinear</code></td>
+<td>Order-connected subsets of linear orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/OrdConnectedLinear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.OrderEmbedding</code></td>
+<td>Preimages of intervals under order embeddings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/OrderEmbedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.OrderIso</code></td>
+<td>Lemmas about images of intervals under order isomorphisms.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/OrderIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Pi</code></td>
+<td>Intervals in <code>pi</code>-space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.ProjIcc</code></td>
+<td>Projection of a line onto a closed interval</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/ProjIcc.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.SuccOrder</code></td>
+<td>Successors in intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/SuccOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.SuccPred</code></td>
+<td>Set intervals in a successor-predecessor order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.SurjOn</code></td>
+<td>Monotone surjective functions are surjective on intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/SurjOn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Union</code></td>
+<td>Extra lemmas about unions of intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Union.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.UnorderedInterval</code></td>
+<td>Intervals without endpoints ordering</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/UnorderedInterval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.WithBotTop</code></td>
+<td>Intervals in <code>WithTop α</code> and <code>WithBot α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/WithBotTop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.LatticeIntervals</code></td>
+<td>Intervals in Lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/LatticeIntervals.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Basic</code></td>
+<td>Properties of unbundled upper/lower sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Closure</code></td>
+<td>Upper and lower closures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Closure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.CompleteLattice</code></td>
+<td>The complete lattice structure on <code>UpperSet</code>/<code>LowerSet</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/CompleteLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Fibration</code></td>
+<td>Upper/lower sets and fibrations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Fibration.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Hom</code></td>
+<td><code>UpperSet.Ici</code> etc. as <code>Sup</code>/<code>sSup</code>/<code>Inf</code>/<code>sInf</code>-homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.LocallyFinite</code></td>
+<td>Upper and lower sets in a locally finite order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/LocallyFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Principal</code></td>
+<td>Principal upper/lower sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Principal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Prod</code></td>
+<td>Upper and lower set product</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Relative</code></td>
+<td>Properties of relative upper/lower sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Relative.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:05-well-founded-orders-and-well-orders"></a></p>
+<h2>Well-founded orders and well-orders</h2>
+<p><a id="sec:05-well-founded-orders-and-well-orders-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:05-well-founded-orders-and-well-orders-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §2.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Krull dimension of a preordered set and height of an element</strong> (<code>Mathlib.Order.KrullDimension</code>): If <code>α</code> is a preordered set, then <code>krullDim α : WithBot ℕ∞</code> is defined to be `sup {n | a₀ &#x3C; a₁ &#x3C; ...</li>
+<li><strong>Series of a relation</strong> (<code>Mathlib.Order.RelSeries</code>): If <code>r</code> is a relation on <code>α</code> then a relation series of length <code>n</code> is a series <code>a_0, a_1, ..., a_n</code> such that <code>r a_i a_{i+1}</code> for all <code>i &#x3C; n</code></li>
+<li><strong>Successor and predecessor</strong> (<code>Mathlib.Order.SuccPred.Basic</code>): This file defines successor and predecessor orders.</li>
+<li><strong>Well-founded sets</strong> (<code>Mathlib.Order.WellFoundedSet</code>): This file introduces versions of <code>WellFounded</code> and <code>WellQuasiOrdered</code> for sets.</li>
+</ul>
+<p>The chapter gathers 36 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:05-well-founded-orders-and-well-orders-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:05-well-founded-orders-and-well-orders-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Cover</code></td>
+<td>The covering relation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Cover.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.Basic</code></td>
+<td><code>Fin n</code> forms a bounded linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.Clamp</code></td>
+<td>Lemmas about <code>Fin.clamp</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/Clamp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.Finset</code></td>
+<td>Order isomorphisms from Fin to finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.InsertNth</code></td>
+<td>Conditions for <code>Fin.insertNth</code> to be monotone or strictly monotone</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/InsertNth.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.Prod</code></td>
+<td>Properties of the order on a binary product of <code>Fin</code> types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.SuccAboveOrderIso</code></td>
+<td>The order isomorphism <code>Fin (n + 1) ≃o {i}ᶜ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/SuccAboveOrderIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.Tuple</code></td>
+<td>Order properties on tuples</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/Tuple.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.GameAdd</code></td>
+<td>Game addition relation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/GameAdd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Grade</code></td>
+<td>Graded orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Grade.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Height</code></td>
+<td>Maximal length of chains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Height.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.InitialSeg</code></td>
+<td>Initial and principal segments</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/InitialSeg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Int.ConditionallyCompleteOrder</code></td>
+<td><code>ℤ</code> forms a conditionally complete linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Int/ConditionallyCompleteOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Int.LeastGreatest</code></td>
+<td>Least upper bound and greatest lower bound properties for integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Int/LeastGreatest.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.KrullDimension</code></td>
+<td>Krull dimension of a preordered set and height of an element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/KrullDimension.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Nat</code></td>
+<td>The natural numbers form a linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.RelSeries</code></td>
+<td>Series of a relation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/RelSeries.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Archimedean</code></td>
+<td>Archimedean successor and predecessor</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Archimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Basic</code></td>
+<td>Successor and predecessor</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.CompleteLinearOrder</code></td>
+<td>Relation between <code>IsSuccPrelimit</code> and <code>iSup</code> in (conditionally) complete linear orders.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/CompleteLinearOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.ENat</code></td>
+<td><code>SuccOrder</code> structure on <code>ENat</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/ENat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Fin</code></td>
+<td><code>SuccOrder</code> and <code>PredOrder</code> of <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.InitialSeg</code></td>
+<td>Initial segments and successors</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/InitialSeg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Int</code></td>
+<td>Successors and predecessors of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.IntervalSucc</code></td>
+<td>Intervals <code>Ixx (f x) (f (Order.succ x))</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/IntervalSucc.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Limit</code></td>
+<td>Successor and predecessor limits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Limit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.LinearLocallyFinite</code></td>
+<td>Linear locally finite orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/LinearLocallyFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Nat</code></td>
+<td>Successors and predecessors of naturals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.PNat</code></td>
+<td>Order related instances for <code>ℕ+</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/PNat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Relation</code></td>
+<td>Relations on types with a <code>SuccOrder</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Relation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Tree</code></td>
+<td>Rooted trees</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Tree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.WithBot</code></td>
+<td>Successor function on <code>WithBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/WithBot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.TransfiniteIteration</code></td>
+<td>Transfinite iteration of a function <code>I → I</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/TransfiniteIteration.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.WellFounded</code></td>
+<td>Well-founded relations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WellFounded.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.WellFoundedSet</code></td>
+<td>Well-founded sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WellFoundedSet.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.WellQuasiOrder</code></td>
+<td>Well quasi-orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WellQuasiOrder.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:06-zorn-s-lemma-and-the-axiom-of-choice"></a></p>
+<h2>Zorn's lemma and the axiom of choice</h2>
+<p><a id="sec:06-zorn-s-lemma-and-the-axiom-of-choice-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §2, no. 4.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Bourbaki-Witt Theorem</strong> (<code>Mathlib.Order.BourbakiWitt</code>): This file proves the Bourbaki-Witt Theorem.</li>
+<li><strong>Kőnig's infinity lemma</strong> (<code>Mathlib.Order.KonigLemma</code>): Kőnig's infinity lemma is most often stated as a graph theory result: every infinite, locally finite connected graph contains an infinite path.</li>
+<li><strong>Nonempty finite chains in a partially ordered type</strong> (<code>Mathlib.Order.NonemptyFiniteChains</code>): Given a partially ordered type <code>X</code>, we introduce the type <code>NonemptyFiniteChains</code> of nonempty finite chains in <code>X</code>, i.e.</li>
+<li><strong>Zorn's lemmas</strong> (<code>Mathlib.Order.Zorn</code>): This file proves several formulations of Zorn's Lemma.</li>
+</ul>
+<p>The chapter gathers 6 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:06-zorn-s-lemma-and-the-axiom-of-choice-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.BourbakiWitt</code></td>
+<td>Bourbaki-Witt Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/BourbakiWitt.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.KonigLemma</code></td>
+<td>Kőnig's infinity lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/KonigLemma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.NonemptyFiniteChains</code></td>
+<td>Nonempty finite chains in a partially ordered type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/NonemptyFiniteChains.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.TeichmullerTukey</code></td>
+<td>Teichmuller-Tukey</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/TeichmullerTukey.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Zorn</code></td>
+<td>Zorn's lemmas</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Zorn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ZornAtoms</code></td>
+<td>Zorn lemma for (co)atoms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ZornAtoms.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:07-lattices-and-semilattices"></a></p>
+<h2>Lattices and semilattices</h2>
+<p><a id="sec:07-lattices-and-semilattices-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:07-lattices-and-semilattices-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents, chap. 2.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Atoms, Coatoms, and Simple Lattices</strong> (<code>Mathlib.Order.Atoms</code>): This module defines atoms, which are minimal non-<code>⊥</code> elements in bounded lattices, simple lattices, which are lattices with only two elements, and related ideas.</li>
+<li><strong>Basic properties of lattices</strong> (<code>Mathlib.Order.Lattice</code>): This file contains some basic results, alternative constructors and instances for (semi)lattices.</li>
+<li><strong>Finite partitions</strong> (<code>Mathlib.Order.Partition.Finpartition</code>): In this file, we define finite partitions.</li>
+<li><strong>Equivalence relations</strong> (<code>Mathlib.Order.Setoid.Basic</code>): This file defines the complete lattice of equivalence relations on a type, results about the inductively defined equivalence closure of a binary relation, and the analogues of some isomorphism theorems for quotients of arbitrary types.</li>
+</ul>
+<p>The chapter gathers 27 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:07-lattices-and-semilattices-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:07-lattices-and-semilattices-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Antichain</code></td>
+<td>Antichains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Antichain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Atoms</code></td>
+<td>Atoms, Coatoms, and Simple Lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Atoms.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Atoms.Finite</code></td>
+<td>Atoms, Coatoms, Simple Lattices, and Finiteness</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Atoms/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CountableSupClosed</code></td>
+<td>Sets closed under countable join/meet</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CountableSupClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Disjoint</code></td>
+<td>Disjointness and complements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Disjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Disjointed</code></td>
+<td>Making a sequence disjoint</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Disjointed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Extension.Linear</code></td>
+<td>Extend a partial order to a linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Extension/Linear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Extension.Well</code></td>
+<td>Extend a well-founded order to a well-order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Extension/Well.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Irreducible</code></td>
+<td>Irreducible and prime elements in an order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Irreducible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.JordanHolder</code></td>
+<td>Jordan-Hölder Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/JordanHolder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Lattice</code></td>
+<td>Basic properties of lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Lattice.Congruence</code></td>
+<td>Lattice Congruences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Lattice/Congruence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Lattice.Nat</code></td>
+<td>Conditionally complete linear order structure on <code>ℕ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Lattice/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ModularLattice</code></td>
+<td>Modular Lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ModularLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PartialSups</code></td>
+<td>The monotone sequence of partial supremums of a sequence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PartialSups.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Partition.Basic</code></td>
+<td>Partitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Partition/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Partition.Equipartition</code></td>
+<td>Finite equipartitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Partition/Equipartition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Partition.Finpartition</code></td>
+<td>Finite partitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Partition/Finpartition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Quotient</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Setoid.Basic</code></td>
+<td>Equivalence relations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Setoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Setoid.Partition</code></td>
+<td>Equivalence relations: partitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Setoid/Partition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Setoid.Partition.Card</code></td>
+<td>Cardinality of parts of partitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Setoid/Partition/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sublattice</code></td>
+<td>Sublattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sublattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SupClosed</code></td>
+<td>Sets closed under join/meet</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SupClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SupIndep</code></td>
+<td>Supremum independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SupIndep.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sym2</code></td>
+<td>Sorting the elements of <code>Sym2</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sym2.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SymmDiff</code></td>
+<td>Symmetric difference and bi-implication</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SymmDiff.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:08-complete-lattices"></a></p>
+<h2>Complete lattices</h2>
+<p><a id="sec:08-complete-lattices-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:08-complete-lattices-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents, chap. 2 and 7.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Compactness properties for complete lattices</strong> (<code>Mathlib.Order.CompactlyGenerated.Basic</code>): For complete lattices, there are numerous equivalent ways to express the fact that the relation <code>></code> is well-founded.</li>
+<li><strong>Theory of complete lattices</strong> (<code>Mathlib.Order.CompleteLattice.Basic</code>): This file contains basic results on complete lattices.</li>
+<li><strong>Formal concept analysis</strong> (<code>Mathlib.Order.Concept</code>): This file defines concept lattices.</li>
+<li><strong>Omega Complete Partial Orders</strong> (<code>Mathlib.Order.OmegaCompletePartialOrder</code>): An omega-complete partial order is a partial order with a supremum operation on increasing sequences indexed by natural numbers (which we call <code>ωSup</code>).</li>
+</ul>
+<p>The chapter gathers 37 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:08-complete-lattices-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:08-complete-lattices-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Circular</code></td>
+<td>Circular order hierarchy</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Circular.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Circular.ZMod</code></td>
+<td>The circular order on <code>ZMod n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Circular/ZMod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Closure</code></td>
+<td>Closure operators between preorders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Closure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompactlyGenerated.Basic</code></td>
+<td>Compactness properties for complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompactlyGenerated/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompactlyGenerated.Intervals</code></td>
+<td>Results about compactness properties for intervals in complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompactlyGenerated/Intervals.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteLattice.Basic</code></td>
+<td>Theory of complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLattice/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteLattice.Chain</code></td>
+<td>Hausdorff's maximality principle</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLattice/Chain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteLattice.Defs</code></td>
+<td>Definition of complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLattice/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteLattice.Finset</code></td>
+<td>Lattice operations on finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLattice/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteLattice.Group</code></td>
+<td>Complete lattices and groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLattice/Group.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteLattice.Lemmas</code></td>
+<td>Theory of complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLattice/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteLattice.MulticoequalizerDiagram</code></td>
+<td>Multicoequalizer diagrams in complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLattice/MulticoequalizerDiagram.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteLattice.PiLex</code></td>
+<td>Complete linear order instance on lexicographically ordered pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLattice/PiLex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteLattice.SetLike</code></td>
+<td><code>SetLike</code> instance for elements of <code>CompleteSublattice (Set X)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLattice/SetLike.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompletePartialOrder</code></td>
+<td>Complete Partial Orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompletePartialOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteSublattice</code></td>
+<td>Complete Sublattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteSublattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Completion</code></td>
+<td>Dedekind-MacNeille completion</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Completion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Concept</code></td>
+<td>Formal concept analysis</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Concept.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ConditionallyCompleteLattice.Basic</code></td>
+<td>Theory of conditionally complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ConditionallyCompleteLattice/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ConditionallyCompleteLattice.Defs</code></td>
+<td>Definitions of conditionally complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ConditionallyCompleteLattice/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ConditionallyCompleteLattice.Finset</code></td>
+<td>Conditionally complete lattices and finite sets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ConditionallyCompleteLattice/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ConditionallyCompleteLattice.Group</code></td>
+<td>Conditionally complete lattices and groups.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ConditionallyCompleteLattice/Group.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ConditionallyCompleteLattice.Indexed</code></td>
+<td>Indexed sup / inf in conditionally complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ConditionallyCompleteLattice/Indexed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ConditionallyCompleteLattice.WithTop</code></td>
+<td>Conditionally complete lattice structure on <code>WithTop</code> and <code>WithBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ConditionallyCompleteLattice/WithTop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ConditionallyCompletePartialOrder.Basic</code></td>
+<td>Basic results on conditionally complete partial orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ConditionallyCompletePartialOrder/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ConditionallyCompletePartialOrder.Defs</code></td>
+<td>Conditionally complete partial orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ConditionallyCompletePartialOrder/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ConditionallyCompletePartialOrder.Indexed</code></td>
+<td>Indexed sup / inf in conditionally complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ConditionallyCompletePartialOrder/Indexed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CountableDenseLinearOrder</code></td>
+<td>The back and forth method and countable dense linear orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CountableDenseLinearOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.FixedPoints</code></td>
+<td>Fixed point construction on complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/FixedPoints.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.GaloisConnection.Basic</code></td>
+<td>Galois connections, insertions and coinsertions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/GaloisConnection/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.GaloisConnection.Defs</code></td>
+<td>Galois connections, insertions and coinsertions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/GaloisConnection/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Nucleus</code></td>
+<td>Nucleus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Nucleus.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.OmegaCompletePartialOrder</code></td>
+<td>Omega Complete Partial Orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/OmegaCompletePartialOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ScottContinuity</code></td>
+<td>Scott continuity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ScottContinuity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ScottContinuity.Complete</code></td>
+<td>Scott continuity on complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ScottContinuity/Complete.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ScottContinuity.Prod</code></td>
+<td>Scott continuity on product spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ScottContinuity/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sublocale</code></td>
+<td>Sublocale</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sublocale.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:09-boolean-and-heyting-algebras"></a></p>
+<h2>Boolean and Heyting algebras</h2>
+<p><a id="sec:09-boolean-and-heyting-algebras-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:09-boolean-and-heyting-algebras-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents, chap. 4.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Basic properties of Boolean algebras</strong> (<code>Mathlib.Order.BooleanAlgebra.Basic</code>): This file provides some basic definitions, functions as well as lemmas for functions and type classes related to Boolean algebras as defined in <code>Mathlib/Order/BooleanAlgebra/Defs.lean</code>.</li>
+<li><strong>Boolean algebra of sets</strong> (<code>Mathlib.Order.BooleanAlgebra.Set</code>): This file proves that <code>Set α</code> is a Boolean algebra, and proves results about set difference and complement.</li>
+<li><strong>Frames, completely distributive lattices and complete Boolean algebras</strong> (<code>Mathlib.Order.CompleteBooleanAlgebra</code>): In this file we define and provide API for (co)frames, completely distributive lattices and complete Boolean algebras.</li>
+<li><strong>Heyting algebras</strong> (<code>Mathlib.Order.Heyting.Basic</code>): This file defines Heyting, co-Heyting and bi-Heyting algebras.</li>
+</ul>
+<p>The chapter gathers 12 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:09-boolean-and-heyting-algebras-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:09-boolean-and-heyting-algebras-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Birkhoff</code></td>
+<td>Birkhoff representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Birkhoff.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.BooleanAlgebra.Basic</code></td>
+<td>Basic properties of Boolean algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/BooleanAlgebra/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.BooleanAlgebra.Defs</code></td>
+<td>(Generalized) Boolean algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/BooleanAlgebra/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.BooleanAlgebra.Set</code></td>
+<td>Boolean algebra of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/BooleanAlgebra/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.BooleanGenerators</code></td>
+<td>Generators for Boolean algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/BooleanGenerators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.BooleanSubalgebra</code></td>
+<td>Boolean subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/BooleanSubalgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Booleanisation</code></td>
+<td>Adding complements to a generalized Boolean algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Booleanisation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CompleteBooleanAlgebra</code></td>
+<td>Frames, completely distributive lattices and complete Boolean algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteBooleanAlgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Heyting.Basic</code></td>
+<td>Heyting algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Heyting/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Heyting.Boundary</code></td>
+<td>Co-Heyting boundary</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Heyting/Boundary.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Heyting.Hom</code></td>
+<td>Heyting algebra morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Heyting/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Heyting.Regular</code></td>
+<td>Heyting regular elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Heyting/Regular.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:10-ideals-and-filters"></a></p>
+<h2>Ideals and filters</h2>
+<p><a id="sec:10-ideals-and-filters-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:10-ideals-and-filters-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents, chap. 10.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Theory of filters on sets</strong> (<code>Mathlib.Order.Filter.Basic</code>): A <em>filter</em> on a type <code>α</code> is a collection of sets of <code>α</code> which contains the whole <code>α</code>, is upwards-closed, and is stable under intersection.</li>
+<li><strong>Pointwise operations on filters</strong> (<code>Mathlib.Order.Filter.Pointwise</code>): This file defines pointwise operations on filters.</li>
+<li><strong>liminfs and limsups of functions and filters</strong> (<code>Mathlib.Order.LiminfLimsup</code>): Defines the liminf/limsup of a function taking values in a conditionally complete lattice, with respect to an arbitrary filter.</li>
+</ul>
+<p>The chapter gathers 68 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:10-ideals-and-filters-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:10-ideals-and-filters-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Archimedean</code></td>
+<td><code>Filter.atTop</code> filter and archimedean (semi)rings/fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Archimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Basic</code></td>
+<td>Basic results on <code>Filter.atTop</code> and <code>Filter.atBot</code> filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.BigOperators</code></td>
+<td>Two lemmas about limit of <code>Π b ∈ s, f b</code> along</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.CompleteLattice</code></td>
+<td><code>Filter.atTop</code> and <code>Filter.atBot</code> in (conditionally) complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/CompleteLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.CountablyGenerated</code></td>
+<td>Convergence to infinity and countably generated filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/CountablyGenerated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Defs</code></td>
+<td>Definition of <code>Filter.atTop</code> and <code>Filter.atBot</code> filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Disjoint</code></td>
+<td>Disjointness of <code>Filter.atTop</code> and <code>Filter.atBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Disjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Field</code></td>
+<td>Convergence to ±infinity in linear ordered (semi)fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Finite</code></td>
+<td>Finiteness and <code>Filter.atTop</code> and <code>Filter.atBot</code> filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Finset</code></td>
+<td><code>Filter.atTop</code> and <code>Filter.atBot</code> filters and finite sets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Floor</code></td>
+<td><code>a * c ^ n &#x3C; (n - d)!</code> holds true for sufficiently large <code>n</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Floor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Group</code></td>
+<td>Convergence to ±infinity in ordered commutative groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Group.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Interval</code></td>
+<td>Limits of intervals along filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Map</code></td>
+<td>Map and comap of <code>Filter.atTop</code> and <code>Filter.atBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Map.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.ModEq</code></td>
+<td>Numbers are frequently ModEq to fixed numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/ModEq.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Monoid</code></td>
+<td>Convergence to ±infinity in ordered commutative monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Monoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Prod</code></td>
+<td><code>Filter.atTop</code> and <code>Filter.atBot</code> filters on products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Ring</code></td>
+<td>Convergence to ±infinity in ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Tendsto</code></td>
+<td>Limits of <code>Filter.atTop</code> and <code>Filter.atBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Tendsto.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Bases.Basic</code></td>
+<td>Basic results on filter bases</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Bases/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Bases.Finite</code></td>
+<td>Finiteness results on filter bases</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Bases/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Basic</code></td>
+<td>Theory of filters on sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.CardinalInter</code></td>
+<td>Filters with a cardinal intersection property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/CardinalInter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Cocardinal</code></td>
+<td>The cocardinal filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Cocardinal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Cofinite</code></td>
+<td>The cofinite filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Cofinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.CountableInter</code></td>
+<td>Filters with countable intersection property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/CountableInter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.CountableSeparatingOn</code></td>
+<td>Filters with countable intersections and countable separating families</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/CountableSeparatingOn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.CountablyGenerated</code></td>
+<td>Countably generated filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/CountablyGenerated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Curry</code></td>
+<td>Curried Filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Curry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Defs</code></td>
+<td>Definitions about filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.ENNReal</code></td>
+<td>Limsup and liminf of reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/ENNReal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.EventuallyConst</code></td>
+<td>Functions that are eventually constant along a filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/EventuallyConst.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Extr</code></td>
+<td>Minimum and maximum w.r.t. a filter and on a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Extr.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.FilterProduct</code></td>
+<td>Ultraproducts</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/FilterProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Finite</code></td>
+<td>Results relating filters to finiteness</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Germ.Basic</code></td>
+<td>Germ of a function at a filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Germ/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Germ.OrderedMonoid</code></td>
+<td>Ordered monoid instances on the space of germs of a function at a filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Germ/OrderedMonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.IndicatorFunction</code></td>
+<td>Indicator function and filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/IndicatorFunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Interval</code></td>
+<td>Convergence of intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.IsBounded</code></td>
+<td>Lemmas about <code>Is(Co)Bounded(Under)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/IsBounded.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Ker</code></td>
+<td>Kernel of a filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Ker.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Lift</code></td>
+<td>Lift filters along filter and set functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Lift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.ListTraverse</code></td>
+<td>Properties of <code>Traversable.traverse</code> on <code>List</code>s and <code>Filter</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/ListTraverse.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Map</code></td>
+<td>Theorems about map and comap on filters.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Map.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.NAry</code></td>
+<td>N-ary maps of filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/NAry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Partial</code></td>
+<td><code>Tendsto</code> for relations and partial functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Partial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Pi</code></td>
+<td>(Co)product of a family of filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Pointwise</code></td>
+<td>Pointwise operations on filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Prod</code></td>
+<td>Product and coproduct filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Ring</code></td>
+<td>Lemmas about filters and ordered rings.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.SmallSets</code></td>
+<td>The filter of small sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/SmallSets.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Subsingleton</code></td>
+<td>Subsingleton filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Subsingleton.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Tendsto</code></td>
+<td>Convergence in terms of filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Tendsto.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.TendstoCofinite</code></td>
+<td>Functions tending to the cofinite filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/TendstoCofinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Ultrafilter.Basic</code></td>
+<td>Ultrafilters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Ultrafilter/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Ultrafilter.Cardinality</code></td>
+<td>Cardinality of Ultrafilters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Ultrafilter/Cardinality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Ultrafilter.Defs</code></td>
+<td>Ultrafilters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Ultrafilter/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.ZeroAndBoundedAtFilter</code></td>
+<td>Zero and Bounded at filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/ZeroAndBoundedAtFilter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Ideal</code></td>
+<td>Order ideals, cofinal sets, and the Rasiowa–Sikorski lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Ideal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.LiminfLimsup</code></td>
+<td>liminfs and limsups of functions and filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/LiminfLimsup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Northcott</code></td>
+<td>Northcott Functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Northcott.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PFilter</code></td>
+<td>Order filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PFilter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PrimeIdeal</code></td>
+<td>Prime ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PrimeIdeal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PrimeSeparator</code></td>
+<td>Separating prime filters and ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PrimeSeparator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Radical</code></td>
+<td>The radical of a lattice</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Radical.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SaddlePoint</code></td>
+<td>Saddle points of a map</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SaddlePoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SetAccumulate</code></td>
+<td>Accumulate</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SetAccumulate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SetDissipate</code></td>
+<td>Dissipate</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SetDissipate.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:11-the-category-of-ordered-sets"></a></p>
+<h2>The category of ordered sets</h2>
+<p><a id="sec:11-the-category-of-ordered-sets-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:11-the-category-of-ordered-sets-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), §1.1 (examples of categories).</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>The category of bounded lattices</strong> (<code>Mathlib.Order.Category.BddLat</code>): This file defines <code>BddLat</code>, the category of bounded lattices.</li>
+<li><strong>Nonempty finite linear orders</strong> (<code>Mathlib.Order.Category.NonemptyFinLinOrd</code>): This defines <code>NonemptyFinLinOrd</code>, the category of nonempty finite linear orders with monotone maps.</li>
+<li><strong>Category of partial orders</strong> (<code>Mathlib.Order.Category.PartOrd</code>): This defines <code>PartOrd</code>, the category of partial orders with monotone maps.</li>
+<li><strong>Category of partial orders, with order embeddings as morphisms</strong> (<code>Mathlib.Order.Category.PartOrdEmb</code>): This defines <code>PartOrdEmb</code>, the category of partial orders with order embeddings as morphisms.</li>
+</ul>
+<p>The chapter gathers 19 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:11-the-category-of-ordered-sets-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:11-the-category-of-ordered-sets-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Category.BddDistLat</code></td>
+<td>The category of bounded distributive lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/BddDistLat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.BddLat</code></td>
+<td>The category of bounded lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/BddLat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.BddOrd</code></td>
+<td>The category of bounded orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/BddOrd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.BoolAlg</code></td>
+<td>The category of Boolean algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/BoolAlg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.CompleteLat</code></td>
+<td>The category of complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/CompleteLat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.DistLat</code></td>
+<td>The category of distributive lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/DistLat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.FinBddDistLat</code></td>
+<td>The category of finite bounded distributive lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/FinBddDistLat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.FinBoolAlg</code></td>
+<td>The category of finite Boolean algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/FinBoolAlg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.FinPartOrd</code></td>
+<td>The category of finite partial orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/FinPartOrd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.Frm</code></td>
+<td>The category of frames</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/Frm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.HeytAlg</code></td>
+<td>The category of Heyting algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/HeytAlg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.Lat</code></td>
+<td>The category of lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/Lat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.LinOrd</code></td>
+<td>Category of linear orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/LinOrd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.NonemptyFinLinOrd</code></td>
+<td>Nonempty finite linear orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/NonemptyFinLinOrd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.OmegaCompletePartialOrder</code></td>
+<td>Category of types with an omega complete partial order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/OmegaCompletePartialOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.PartOrd</code></td>
+<td>Category of partial orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/PartOrd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.PartOrdEmb</code></td>
+<td>Category of partial orders, with order embeddings as morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/PartOrdEmb.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.Preord</code></td>
+<td>Category of preorders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/Preord.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Category.Semilat</code></td>
+<td>The categories of semilattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Category/Semilat.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>
