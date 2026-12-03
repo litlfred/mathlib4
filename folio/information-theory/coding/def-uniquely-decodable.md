@@ -1,0 +1,1 @@
+A code $S$ is **uniquely decodable** if any two finite lists of codewords with the same flattening are equal: $w_1 \cdots w_r = v_1 \cdots v_s$ with all $w_i, v_j \in S$ implies $r = s$ and $w_i = v_i$ for all $i$.

@@ -1,0 +1,1 @@
+Let $\phi : \mathbb{R} \to \mathbb{R}$, $\phi(x) = x \log x + 1 - x$, with the convention $0 \log 0 = 0$. The logarithm is the real logarithm of the library, which also sets $\log x = \log |x|$ for $x < 0$; only $x \ge 0$ is used.

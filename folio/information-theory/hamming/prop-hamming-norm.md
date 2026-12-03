@@ -1,0 +1,3 @@
+If each $\beta_i$ is an additive group, then $d_H(x, y) = \|x - y\|_H$. The weight vanishes only at $0$, and $\|k \cdot x\|_H = \|x\|_H$ when $b \mapsto k \cdot b$ is injective on each $\beta_i$. Hence the words, taken as the type synonym $\mathrm{Hamming}\,\beta$, form a normed group, abelian when the $\beta_i$ are, whose norm is the weight (as a real number) and whose metric is the Hamming distance.
+
+*Lean:* `hammingDist_eq_hammingNorm`, `hammingNorm_eq_zero`, `hammingNorm_smul`, `Hamming.dist_eq_hammingDist`, `Hamming.norm_eq_hammingNorm`, and the normed abelian group instance on the type `Hamming β`.

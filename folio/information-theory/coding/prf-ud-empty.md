@@ -1,0 +1,1 @@
+If the empty word $\varepsilon$ were a codeword, the lists $()$ and $(\varepsilon)$ would both flatten to $\varepsilon$, yet they are different lists. Injectivity of flattening is the definition restated. $\blacksquare$

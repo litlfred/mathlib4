@@ -1,0 +1,1 @@
+Processing data, deterministically or at random, cannot make two sources easier to distinguish. For the divergence this becomes an inequality, proved here in three forms: for measurable maps, for passing to a sub-$\sigma$-algebra, and for Markov kernels.

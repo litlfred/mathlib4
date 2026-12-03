@@ -1,0 +1,3 @@
+Suppose $w_1 \cdots w_r = v_1 \cdots v_s$ with all words codewords. We argue by induction on $r$. If either list is empty, the common flattening is empty, and the other list must be empty too, since no codeword is empty. Otherwise one of $w_1, v_1$ is a prefix of the other, because both begin the same word. By prefix-freeness $w_1 = v_1$. Cancelling it on the left leaves $w_2 \cdots w_r = v_2 \cdots v_s$, and the induction hypothesis applies.
+
+For the second statement, a prefix-free code containing $\varepsilon$ is $\{\varepsilon\}$, because $\varepsilon$ is a prefix of every word. So a code with two codewords does not contain it. $\blacksquare$

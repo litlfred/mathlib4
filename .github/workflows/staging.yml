@@ -1,0 +1,39 @@
+name: Staging preview
+
+# A before/after preview of this folio for every pull request, published to
+# branches/<branch>/ on gh-pages, with the ChangeSet (what changed, block by
+# block) beside it. A push to main publishes main's site at the gh-pages root:
+# the "before" side. The mechanics live in the platform's reusable workflow.
+#
+# The site is built by the platform's build-document-site.ts: one page per
+# document, with an anchor on every labelled block.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+  issue_comment:
+    types: [created, edited]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# What the reusable workflow needs, and no more: publish the preview, comment
+# on the pull request, and read its comments for the review page.
+permissions:
+  contents: write
+  pull-requests: write
+  issues: read
+
+jobs:
+  staging:
+    # The preview saves nothing to the Actions cache (see actionlint.yml, no-actions-cache).
+    cache-mode: none
+    uses: litlfred/folio-assistant/.github/workflows/folio-staging.yml@d2b0503723fee388be78189c3feb5e33d9111f06 # main, 2026-11-28
+    with:
+      build_command: 'bun run folio-assistant-core/scripts/build-document-site.ts --out _site'
+      site_dir: _site
+      folio_dir: folio
+      # Outside the checkout: the platform is checked out beside the folio and linked
+      # here. "." made the platform checkout replace the folio itself, since the
+      # folio mounts its layers rather than committing them.
+      platform_dir: ../folio-assistant
