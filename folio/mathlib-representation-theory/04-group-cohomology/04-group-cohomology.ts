@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "4",
   sections: [
     section({"title": "Overview", "label": "sec:04-group-cohomology-overview", "blocks": ["04-group-cohomology-overview"]}),
+    section({"title": "Definitions", "label": "sec:04-group-cohomology-definitions", "blocks": ["def-group-cohomology"]}),
     section({"title": "Modules", "label": "sec:04-group-cohomology-modules", "blocks": ["04-group-cohomology-modules"]}),
   ],
 });

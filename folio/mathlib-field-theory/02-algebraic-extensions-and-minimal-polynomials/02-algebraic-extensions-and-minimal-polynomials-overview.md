@@ -1,3 +1,5 @@
+An element is algebraic over $K$ when it is a root of a nonzero polynomial over $K$. Its minimal polynomial is the monic generator of the ideal of such polynomials.
+
 This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. V, §3–§4.
 
 Its principal modules describe themselves as follows.

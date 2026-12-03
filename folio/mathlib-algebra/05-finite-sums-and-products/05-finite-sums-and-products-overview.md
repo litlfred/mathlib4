@@ -1,3 +1,5 @@
+A finite family of elements of a commutative monoid has a well-defined product, independent of order and grouping. This chapter defines the notation $\sum_{i\in s} f(i)$ and $\prod_{i\in s} f(i)$ over finite sets and proves its rules of manipulation.
+
 This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §1, no. 2.
 
 Its principal modules describe themselves as follows.

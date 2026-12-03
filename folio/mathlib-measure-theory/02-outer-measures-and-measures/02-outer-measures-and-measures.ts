@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "2",
   sections: [
     section({"title": "Overview", "label": "sec:02-outer-measures-and-measures-overview", "blocks": ["02-outer-measures-and-measures-overview"]}),
+    section({"title": "Definitions", "label": "sec:02-outer-measures-and-measures-definitions", "blocks": ["def-measure"]}),
     section({"title": "Modules", "label": "sec:02-outer-measures-and-measures-modules", "blocks": ["02-outer-measures-and-measures-modules"]}),
   ],
 });

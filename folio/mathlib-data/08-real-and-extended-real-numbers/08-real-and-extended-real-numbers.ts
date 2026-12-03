@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "8",
   sections: [
     section({"title": "Overview", "label": "sec:08-real-and-extended-real-numbers-overview", "blocks": ["08-real-and-extended-real-numbers-overview"]}),
+    section({"title": "Definitions", "label": "sec:08-real-and-extended-real-numbers-definitions", "blocks": ["def-real"]}),
     section({"title": "Modules", "label": "sec:08-real-and-extended-real-numbers-modules", "blocks": ["08-real-and-extended-real-numbers-modules"]}),
   ],
 });

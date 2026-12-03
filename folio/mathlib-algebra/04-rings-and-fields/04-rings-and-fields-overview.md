@@ -1,3 +1,5 @@
+A ring carries two laws, addition and multiplication, linked by distributivity. A field is a commutative ring in which every nonzero element is invertible. The chapter also treats characteristic, Euclidean domains and rings with an involution.
+
 This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §8–§9.
 
 Its principal modules describe themselves as follows.

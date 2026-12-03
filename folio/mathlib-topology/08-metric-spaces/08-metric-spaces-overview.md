@@ -1,3 +1,5 @@
+A metric space measures distances between points. Every metric space is uniform, and the completeness of the reals is a property of this structure.
+
 This chapter is part of *Uniform and metric structures (Bourbaki, TG II and IX)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. IX, §2.
 
 Its principal modules describe themselves as follows.

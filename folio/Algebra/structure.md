@@ -18,7 +18,7 @@ The library's own curriculum maps (`docs/overview.yaml`, `docs/undergrad.yaml`) 
 
 ## 1. Laws of composition, monoids and groups
 
-*Source:* Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §1–§4 · 230 modules
+*Source:* Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §1–§4 · 195 modules
 
 - `Mathlib.Algebra.AddConstMap.Basic` — Maps (semi)conjugating a shift to a shift
 - `Mathlib.Algebra.AddConstMap.Equiv` — Equivalences conjugating `(· + a)` to `(· + b)`
@@ -51,26 +51,6 @@ The library's own curriculum maps (`docs/overview.yaml`, `docs/undergrad.yaml`) 
 - `Mathlib.Algebra.GCDMonoid.PUnit` — `PUnit` is a GCD monoid
 - `Mathlib.Algebra.GradedFunLike` — Class of grading-preserving functions and isomorphisms
 - `Mathlib.Algebra.GradedMonoid` — Additively-graded multiplicative structures
-- `Mathlib.Algebra.Group.Action.Basic` — More lemmas about group actions
-- `Mathlib.Algebra.Group.Action.Defs` — Definitions of group actions
-- `Mathlib.Algebra.Group.Action.End` — Interaction between actions and endomorphisms/automorphisms
-- `Mathlib.Algebra.Group.Action.Equidecomp` — Equidecompositions
-- `Mathlib.Algebra.Group.Action.Faithful` — Faithful group actions
-- `Mathlib.Algebra.Group.Action.FunLike` — `SMul` instances for `FunLike` types
-- `Mathlib.Algebra.Group.Action.Hom` — Homomorphisms and group actions
-- `Mathlib.Algebra.Group.Action.Opposite` — Scalar actions on and by `Mᵐᵒᵖ`
-- `Mathlib.Algebra.Group.Action.Option` — Option instances for additive and multiplicative actions
-- `Mathlib.Algebra.Group.Action.Pi` — Pi instances for multiplicative actions
-- `Mathlib.Algebra.Group.Action.Pointwise.Finset` — Pointwise actions of finsets
-- `Mathlib.Algebra.Group.Action.Pointwise.Set.Basic` — Pointwise actions on sets
-- `Mathlib.Algebra.Group.Action.Pointwise.Set.Finite` — Finiteness lemmas for pointwise operations on sets
-- `Mathlib.Algebra.Group.Action.Pretransitive` — Pretransitive group actions
-- `Mathlib.Algebra.Group.Action.Prod` — Prod instances for additive and multiplicative actions
-- `Mathlib.Algebra.Group.Action.Sigma` — Sigma instances for additive and multiplicative actions
-- `Mathlib.Algebra.Group.Action.Sum` — Sum instances for additive and multiplicative actions
-- `Mathlib.Algebra.Group.Action.TransferInstance` — Transfer algebraic structures across `Equiv`s
-- `Mathlib.Algebra.Group.Action.TypeTags` — Additive and Multiplicative for group actions
-- `Mathlib.Algebra.Group.Action.Units` — Group actions on and by `Mˣ`
 - `Mathlib.Algebra.Group.AddChar` — Characters from additive to multiplicative monoids
 - `Mathlib.Algebra.Group.Basic` — Basic lemmas about semigroups, monoids, and groups
 - `Mathlib.Algebra.Group.Center` — Centers of magmas and semigroups
@@ -137,21 +117,6 @@ The library's own curriculum maps (`docs/overview.yaml`, `docs/undergrad.yaml`) 
 - `Mathlib.Algebra.Group.Pi.Lemmas` — Extra lemmas about products of monoids and groups
 - `Mathlib.Algebra.Group.Pi.Torsion` — Torsion of products
 - `Mathlib.Algebra.Group.Pi.Units` — Units in pi types
-- `Mathlib.Algebra.Group.Pointwise.Finset.Basic` — Pointwise operations of finsets
-- `Mathlib.Algebra.Group.Pointwise.Finset.BigOperators` — Pointwise big operators on finsets
-- `Mathlib.Algebra.Group.Pointwise.Finset.Density` — Theorems about the density of pointwise operations on finsets.
-- `Mathlib.Algebra.Group.Pointwise.Finset.Interval` — Pointwise operations on intervals
-- `Mathlib.Algebra.Group.Pointwise.Finset.Scalar` — Pointwise operations of finsets
-- `Mathlib.Algebra.Group.Pointwise.Finset.SelfInv` — Self-inverse finsets
-- `Mathlib.Algebra.Group.Pointwise.Set.Basic` — Pointwise operations of sets
-- `Mathlib.Algebra.Group.Pointwise.Set.BigOperators` — Results about pointwise operations on sets and big operators.
-- `Mathlib.Algebra.Group.Pointwise.Set.Card` — Cardinalities of pointwise operations on sets
-- `Mathlib.Algebra.Group.Pointwise.Set.Finite` — Finiteness lemmas for pointwise operations on sets
-- `Mathlib.Algebra.Group.Pointwise.Set.Lattice` — Indexed unions and intersections of pointwise operations of sets
-- `Mathlib.Algebra.Group.Pointwise.Set.ListOfFn` — Pointwise operations with lists of sets
-- `Mathlib.Algebra.Group.Pointwise.Set.Scalar` — Pointwise scalar operations of sets
-- `Mathlib.Algebra.Group.Pointwise.Set.SelfInv` — Self-inverse sets
-- `Mathlib.Algebra.Group.Pointwise.Set.Small` — Small instances for pointwise operations
 - `Mathlib.Algebra.Group.PowIterate` — Powers on monoid of functions
 - `Mathlib.Algebra.Group.Prod` — Monoid, group etc. structures on `M × N`
 - `Mathlib.Algebra.Group.SelfInv` — Self-inverse elements
@@ -317,9 +282,44 @@ The library's own curriculum maps (`docs/overview.yaml`, `docs/undergrad.yaml`) 
 
 ## 3. Actions
 
-*Source:* Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §5 · 1 modules
+*Source:* Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §5 · 36 modules
 
 - `Mathlib.Algebra.GradedMulAction` — Additively-graded multiplicative action structures
+- `Mathlib.Algebra.Group.Action.Basic` — More lemmas about group actions
+- `Mathlib.Algebra.Group.Action.Defs` — Definitions of group actions
+- `Mathlib.Algebra.Group.Action.End` — Interaction between actions and endomorphisms/automorphisms
+- `Mathlib.Algebra.Group.Action.Equidecomp` — Equidecompositions
+- `Mathlib.Algebra.Group.Action.Faithful` — Faithful group actions
+- `Mathlib.Algebra.Group.Action.FunLike` — `SMul` instances for `FunLike` types
+- `Mathlib.Algebra.Group.Action.Hom` — Homomorphisms and group actions
+- `Mathlib.Algebra.Group.Action.Opposite` — Scalar actions on and by `Mᵐᵒᵖ`
+- `Mathlib.Algebra.Group.Action.Option` — Option instances for additive and multiplicative actions
+- `Mathlib.Algebra.Group.Action.Pi` — Pi instances for multiplicative actions
+- `Mathlib.Algebra.Group.Action.Pointwise.Finset` — Pointwise actions of finsets
+- `Mathlib.Algebra.Group.Action.Pointwise.Set.Basic` — Pointwise actions on sets
+- `Mathlib.Algebra.Group.Action.Pointwise.Set.Finite` — Finiteness lemmas for pointwise operations on sets
+- `Mathlib.Algebra.Group.Action.Pretransitive` — Pretransitive group actions
+- `Mathlib.Algebra.Group.Action.Prod` — Prod instances for additive and multiplicative actions
+- `Mathlib.Algebra.Group.Action.Sigma` — Sigma instances for additive and multiplicative actions
+- `Mathlib.Algebra.Group.Action.Sum` — Sum instances for additive and multiplicative actions
+- `Mathlib.Algebra.Group.Action.TransferInstance` — Transfer algebraic structures across `Equiv`s
+- `Mathlib.Algebra.Group.Action.TypeTags` — Additive and Multiplicative for group actions
+- `Mathlib.Algebra.Group.Action.Units` — Group actions on and by `Mˣ`
+- `Mathlib.Algebra.Group.Pointwise.Finset.Basic` — Pointwise operations of finsets
+- `Mathlib.Algebra.Group.Pointwise.Finset.BigOperators` — Pointwise big operators on finsets
+- `Mathlib.Algebra.Group.Pointwise.Finset.Density` — Theorems about the density of pointwise operations on finsets.
+- `Mathlib.Algebra.Group.Pointwise.Finset.Interval` — Pointwise operations on intervals
+- `Mathlib.Algebra.Group.Pointwise.Finset.Scalar` — Pointwise operations of finsets
+- `Mathlib.Algebra.Group.Pointwise.Finset.SelfInv` — Self-inverse finsets
+- `Mathlib.Algebra.Group.Pointwise.Set.Basic` — Pointwise operations of sets
+- `Mathlib.Algebra.Group.Pointwise.Set.BigOperators` — Results about pointwise operations on sets and big operators.
+- `Mathlib.Algebra.Group.Pointwise.Set.Card` — Cardinalities of pointwise operations on sets
+- `Mathlib.Algebra.Group.Pointwise.Set.Finite` — Finiteness lemmas for pointwise operations on sets
+- `Mathlib.Algebra.Group.Pointwise.Set.Lattice` — Indexed unions and intersections of pointwise operations of sets
+- `Mathlib.Algebra.Group.Pointwise.Set.ListOfFn` — Pointwise operations with lists of sets
+- `Mathlib.Algebra.Group.Pointwise.Set.Scalar` — Pointwise scalar operations of sets
+- `Mathlib.Algebra.Group.Pointwise.Set.SelfInv` — Self-inverse sets
+- `Mathlib.Algebra.Group.Pointwise.Set.Small` — Small instances for pointwise operations
 
 ## 4. Rings and fields
 

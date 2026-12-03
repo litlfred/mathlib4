@@ -1,3 +1,5 @@
+Divisibility, primes, congruences and arithmetic functions on the integers.
+
 This chapter is part of *Number theory*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
 
 Its principal modules describe themselves as follows.

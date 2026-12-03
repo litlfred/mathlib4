@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "4",
   sections: [
     section({"title": "Overview", "label": "sec:04-integration-overview", "blocks": ["04-integration-overview"]}),
+    section({"title": "Definitions", "label": "sec:04-integration-definitions", "blocks": ["def-bochner-integral"]}),
     section({"title": "Modules", "label": "sec:04-integration-modules", "blocks": ["04-integration-modules"]}),
   ],
 });

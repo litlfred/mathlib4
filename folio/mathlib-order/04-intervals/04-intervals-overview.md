@@ -1,3 +1,5 @@
+Intervals are the subsets $[a,b]$, $(a,b)$ and their half-open and unbounded variants. They are the basic sets of an ordered space.
+
 This chapter is part of *Ordered sets*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 1.
 
 Its principal modules describe themselves as follows.

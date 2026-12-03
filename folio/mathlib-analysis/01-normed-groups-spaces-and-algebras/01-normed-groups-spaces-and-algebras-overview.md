@@ -1,3 +1,5 @@
+A norm measures the size of vectors. Banach spaces are the complete normed spaces, and bounded linear maps between them form a normed space.
+
 This chapter is part of *Normed spaces (Bourbaki, EVT I–V; TS I)*. Its order of subjects follows Bourbaki, *Espaces vectoriels topologiques*, chap. I–V (Masson 1981; Springer 2007), chap. I.
 
 Its principal modules describe themselves as follows.

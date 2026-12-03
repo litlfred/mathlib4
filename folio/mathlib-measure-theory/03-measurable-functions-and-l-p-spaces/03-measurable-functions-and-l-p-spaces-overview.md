@@ -1,3 +1,5 @@
+Measurable functions are those whose preimages of measurable sets are measurable. The $L^p$ spaces are the quotients by almost-everywhere equality of functions with $\int|f|^p<\infty$.
+
 This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. IV, §3–§6.
 
 Its principal modules describe themselves as follows.

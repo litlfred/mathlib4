@@ -1,3 +1,5 @@
+Vector and signed measures take values in a vector space. The Radon–Nikodym and Lebesgue decomposition theorems compare measures.
+
 This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. VI.
 
 Its principal modules describe themselves as follows.

@@ -1,3 +1,5 @@
+An affine space is a set on which a vector space acts simply transitively. Projective space is the set of lines through the origin of a vector space.
+
 This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §9.
 
 Its principal modules describe themselves as follows.

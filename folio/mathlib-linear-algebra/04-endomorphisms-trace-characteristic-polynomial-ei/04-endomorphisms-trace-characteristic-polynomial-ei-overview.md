@@ -1,3 +1,5 @@
+An endomorphism of a finite free module has a trace and a characteristic polynomial, both independent of the basis. Cayley–Hamilton says the endomorphism is a root of its characteristic polynomial.
+
 This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VII, §5.
 
 Its principal modules describe themselves as follows.

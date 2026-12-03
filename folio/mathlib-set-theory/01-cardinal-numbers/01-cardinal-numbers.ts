@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "1",
   sections: [
     section({"title": "Overview", "label": "sec:01-cardinal-numbers-overview", "blocks": ["01-cardinal-numbers-overview"]}),
+    section({"title": "Definitions", "label": "sec:01-cardinal-numbers-definitions", "blocks": ["def-cardinal"]}),
     section({"title": "Modules", "label": "sec:01-cardinal-numbers-modules", "blocks": ["01-cardinal-numbers-modules"]}),
   ],
 });

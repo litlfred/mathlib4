@@ -1,3 +1,5 @@
+Holomorphic functions on open subsets of $\mathbb C$ satisfy Cauchy's integral formula, and are therefore analytic. Liouville's theorem and the maximum modulus principle follow.
+
 This chapter is part of *Complex and harmonic analysis*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
 
 Its principal modules describe themselves as follows.

@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "7",
   sections: [
     section({"title": "Overview", "label": "sec:07-analytic-functions-and-power-series-overview", "blocks": ["07-analytic-functions-and-power-series-overview"]}),
+    section({"title": "Definitions", "label": "sec:07-analytic-functions-and-power-series-definitions", "blocks": ["def-analytic-at"]}),
     section({"title": "Modules", "label": "sec:07-analytic-functions-and-power-series-modules", "blocks": ["07-analytic-functions-and-power-series-modules"]}),
   ],
 });

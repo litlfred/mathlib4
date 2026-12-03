@@ -1,3 +1,5 @@
+A monotone map preserves the order. Embeddings and isomorphisms preserve and reflect it.
+
 This chapter is part of *Ordered sets*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §1, no. 5.
 
 Its principal modules describe themselves as follows.

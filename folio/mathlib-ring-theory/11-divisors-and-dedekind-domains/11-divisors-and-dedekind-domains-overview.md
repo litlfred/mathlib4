@@ -1,3 +1,5 @@
+In a Dedekind domain the nonzero ideals factor uniquely into primes, even when elements do not. Rings of integers of number fields are the main examples.
+
 This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. VII.
 
 Its principal modules describe themselves as follows.

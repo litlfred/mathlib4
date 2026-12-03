@@ -1,3 +1,5 @@
+Normalised sums of independent identically distributed variables converge in distribution to a Gaussian.
+
 This chapter is part of *Probability (Durrett)*. Its order of subjects follows R. Durrett, *Probability: Theory and Examples* (CUP; author's free edition), chap. 3.
 
 Its principal modules describe themselves as follows.

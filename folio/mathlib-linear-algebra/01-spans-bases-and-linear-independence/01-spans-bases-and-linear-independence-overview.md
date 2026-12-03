@@ -1,3 +1,5 @@
+The span of a family is the set of its finite linear combinations. A basis is a linearly independent family that spans; over a field every vector space has one, and its cardinality is the dimension.
+
 This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §1 and §7.
 
 Its principal modules describe themselves as follows.

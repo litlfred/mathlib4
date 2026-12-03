@@ -1,3 +1,5 @@
+Matrices represent linear maps between free modules once bases are chosen. The determinant of a square matrix is multiplicative and detects invertibility over a commutative ring.
+
 This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §10; chap. III, §8.
 
 Its principal modules describe themselves as follows.

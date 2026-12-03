@@ -1,3 +1,5 @@
+A Coxeter group is presented by involutive generators with relations $(s_is_j)^{m_{ij}}=1$. Symmetric groups and Weyl groups are examples; length and reduced words are the main tools.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Groupes et algèbres de Lie*, chap. I–IX (Hermann 1971–75; Masson 1982; Springer 2006–07), chap. IV.
 
 Its principal modules describe themselves as follows.

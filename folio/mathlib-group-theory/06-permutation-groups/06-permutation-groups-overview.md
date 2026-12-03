@@ -1,3 +1,5 @@
+The permutations of a set form its symmetric group. Each permutation of a finite set factors into disjoint cycles, and the sign is a homomorphism to $\{\pm 1\}$ whose kernel is the alternating group.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §5, no. 7.
 
 Its principal modules describe themselves as follows.

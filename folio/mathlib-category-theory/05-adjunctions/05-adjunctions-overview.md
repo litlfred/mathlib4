@@ -1,3 +1,5 @@
+An adjunction is a pair of functors with a natural bijection of hom-sets. Left adjoints preserve colimits and right adjoints preserve limits.
+
 This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 4.
 
 Its principal modules describe themselves as follows.

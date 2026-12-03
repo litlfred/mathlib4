@@ -1,3 +1,5 @@
+A field extension $L/K$ makes $L$ a vector space over $K$, whose dimension is the degree. Degrees multiply in a tower $K\subseteq L\subseteq M$.
+
 This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. V, §1–§2.
 
 Its principal modules describe themselves as follows.

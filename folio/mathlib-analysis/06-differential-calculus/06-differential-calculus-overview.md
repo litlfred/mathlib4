@@ -1,3 +1,5 @@
+The derivative of a map between normed spaces is the continuous linear map that approximates it to first order. The chain rule, mean value theorem and inverse function theorem follow.
+
 This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007), chap. I.
 
 Its principal modules describe themselves as follows.

@@ -1,3 +1,5 @@
+A preorder is a reflexive and transitive relation; a partial order is also antisymmetric. Most other structures in the volume are partial orders with extra properties.
+
 This chapter is part of *Ordered sets*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §1.
 
 Its principal modules describe themselves as follows.

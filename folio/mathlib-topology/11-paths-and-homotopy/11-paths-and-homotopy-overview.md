@@ -1,3 +1,5 @@
+A path is a continuous map from $[0,1]$. Homotopy of paths gives the fundamental groupoid.
+
 This chapter is part of *Homotopy and bundles*. Its order of subjects follows Bourbaki, *Topologie algébrique*, chap. 1–4 (Springer 2016), chap. 1–4.
 
 Its principal modules describe themselves as follows.

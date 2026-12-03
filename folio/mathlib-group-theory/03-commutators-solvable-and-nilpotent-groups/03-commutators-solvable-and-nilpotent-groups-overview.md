@@ -1,3 +1,5 @@
+The commutator $[g,h]=ghg^{-1}h^{-1}$ measures how far $g$ and $h$ are from commuting. Iterating commutator subgroups gives the derived and central series, and their termination defines solvable and nilpotent groups.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §6.
 
 Its principal modules describe themselves as follows.

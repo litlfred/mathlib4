@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "8",
   sections: [
     section({"title": "Overview", "label": "sec:08-polynomials-in-one-variable-overview", "blocks": ["08-polynomials-in-one-variable-overview"]}),
+    section({"title": "Definitions", "label": "sec:08-polynomials-in-one-variable-definitions", "blocks": ["def-polynomial"]}),
     section({"title": "Modules", "label": "sec:08-polynomials-in-one-variable-modules", "blocks": ["08-polynomials-in-one-variable-modules"]}),
   ],
 });

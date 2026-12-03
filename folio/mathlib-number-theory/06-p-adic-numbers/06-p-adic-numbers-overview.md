@@ -1,3 +1,5 @@
+The $p$-adic numbers are the completion of $\mathbb Q$ for the $p$-adic absolute value. Hensel's lemma lifts roots modulo $p$.
+
 This chapter is part of *Number theory*. Its order of subjects follows J. S. Milne, *Algebraic Number Theory* (author's free notes), chap. 7.
 
 Its principal modules describe themselves as follows.

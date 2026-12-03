@@ -1,3 +1,5 @@
+A function is analytic when it is locally the sum of a convergent power series. Analytic functions are smooth and determined by their germ on a connected domain.
+
 This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows Bourbaki, *Variétés différentielles et analytiques. Fascicule de résultats* (Hermann 1967–71), §2–§3.
 
 Its principal modules describe themselves as follows.

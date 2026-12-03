@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "1",
   sections: [
     section({"title": "Overview", "label": "sec:01-submonoids-subgroups-and-generators-overview", "blocks": ["01-submonoids-subgroups-and-generators-overview"]}),
+    section({"title": "Definitions", "label": "sec:01-submonoids-subgroups-and-generators-definitions", "blocks": ["def-subgroup"]}),
     section({"title": "Modules", "label": "sec:01-submonoids-subgroups-and-generators-modules", "blocks": ["01-submonoids-subgroups-and-generators-modules"]}),
   ],
 });

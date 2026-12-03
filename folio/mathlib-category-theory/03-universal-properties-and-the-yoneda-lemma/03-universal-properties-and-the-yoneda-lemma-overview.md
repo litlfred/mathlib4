@@ -1,3 +1,5 @@
+The Yoneda lemma says an object is determined by the functor it represents. Every universal property is a statement about a representable functor.
+
 This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 2.
 
 Its principal modules describe themselves as follows.

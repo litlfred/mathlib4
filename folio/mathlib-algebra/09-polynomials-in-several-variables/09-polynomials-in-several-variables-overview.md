@@ -1,3 +1,5 @@
+Polynomials in a family of variables form the free commutative algebra on that family. The chapter treats degrees, homogeneous components, renaming of variables and symmetric polynomials.
+
 This chapter is part of *Polynomials (Bourbaki, Algèbre IV)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IV, §1.
 
 Its principal modules describe themselves as follows.

@@ -1,3 +1,5 @@
+Independent events and random variables are defined through product measures. The strong law of large numbers says sample means converge almost surely.
+
 This chapter is part of *Probability (Durrett)*. Its order of subjects follows R. Durrett, *Probability: Theory and Examples* (CUP; author's free edition), chap. 2.
 
 Its principal modules describe themselves as follows.

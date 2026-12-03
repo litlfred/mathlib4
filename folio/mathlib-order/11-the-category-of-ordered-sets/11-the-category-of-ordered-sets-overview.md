@@ -1,3 +1,5 @@
+Ordered sets and monotone maps form a category, as do lattices, Boolean algebras and frames with their homomorphisms.
+
 This chapter is part of *Lattices*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), §1.1 (examples of categories).
 
 Its principal modules describe themselves as follows.

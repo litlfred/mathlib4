@@ -1,3 +1,5 @@
+Localising a commutative monoid at a submonoid makes its elements invertible in a universal way. It is the monoid-level form of the localisation of rings.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. II, §1.
 
 Its principal modules describe themselves as follows.

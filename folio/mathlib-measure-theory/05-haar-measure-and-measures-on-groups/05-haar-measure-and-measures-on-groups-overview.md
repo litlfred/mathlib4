@@ -1,3 +1,5 @@
+Every locally compact group has a left-invariant measure, unique up to scalar. Lebesgue measure on $\mathbb R^n$ is the Haar measure of the additive group.
+
 This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. VII.
 
 Its principal modules describe themselves as follows.

@@ -1,3 +1,5 @@
+Modular forms are holomorphic functions on the upper half-plane satisfying a transformation law under a congruence subgroup.
+
 This chapter is part of *Number theory*. Its order of subjects follows J. S. Milne, *Modular Functions and Modular Forms* (author's free notes), chap. 1–4.
 
 Its principal modules describe themselves as follows.

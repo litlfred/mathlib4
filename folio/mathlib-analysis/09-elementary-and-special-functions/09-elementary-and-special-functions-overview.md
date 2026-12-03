@@ -1,3 +1,5 @@
+The exponential, logarithm, trigonometric and power functions are defined and their properties proved. Special functions such as Gamma and zeta follow.
+
 This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007), chap. III and VII.
 
 Its principal modules describe themselves as follows.

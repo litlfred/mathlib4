@@ -1,3 +1,5 @@
+A lattice has binary suprema and infima. Distributive and modular lattices are the important subclasses.
+
 This chapter is part of *Lattices*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 2.
 
 Its principal modules describe themselves as follows.

@@ -1,3 +1,5 @@
+Zorn's lemma gives maximal elements in partial orders whose chains are bounded. It is the form in which the axiom of choice is used across the library.
+
 This chapter is part of *Ordered sets*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §2, no. 4.
 
 Its principal modules describe themselves as follows.

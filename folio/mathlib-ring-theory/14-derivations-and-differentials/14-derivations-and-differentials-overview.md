@@ -1,3 +1,5 @@
+A derivation satisfies the Leibniz rule $D(xy)=xD(y)+yD(x)$. The module of Kähler differentials represents derivations.
+
 This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tag 00RM (differentials).
 
 Its principal modules describe themselves as follows.

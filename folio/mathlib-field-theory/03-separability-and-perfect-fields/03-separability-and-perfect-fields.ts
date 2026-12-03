@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "3",
   sections: [
     section({"title": "Overview", "label": "sec:03-separability-and-perfect-fields-overview", "blocks": ["03-separability-and-perfect-fields-overview"]}),
+    section({"title": "Definitions", "label": "sec:03-separability-and-perfect-fields-definitions", "blocks": ["def-separable-polynomial"]}),
     section({"title": "Modules", "label": "sec:03-separability-and-perfect-fields-modules", "blocks": ["03-separability-and-perfect-fields-modules"]}),
   ],
 });

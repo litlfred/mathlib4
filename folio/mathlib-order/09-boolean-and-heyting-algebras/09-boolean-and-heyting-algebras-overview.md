@@ -1,3 +1,5 @@
+A Heyting algebra is a lattice with an implication; a Boolean algebra is one in which every element has a complement. Subsets of a set form a Boolean algebra.
+
 This chapter is part of *Lattices*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 4.
 
 Its principal modules describe themselves as follows.

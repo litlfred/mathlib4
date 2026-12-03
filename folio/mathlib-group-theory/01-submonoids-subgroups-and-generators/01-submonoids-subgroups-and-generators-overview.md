@@ -1,3 +1,5 @@
+A subgroup is a subset closed under the group operations. The subgroups of a group form a complete lattice, so every subset generates a smallest subgroup containing it.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §4.
 
 Its principal modules describe themselves as follows.

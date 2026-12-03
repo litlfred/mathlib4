@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "1",
   sections: [
     section({"title": "Overview", "label": "sec:01-categories-overview", "blocks": ["01-categories-overview"]}),
+    section({"title": "Definitions", "label": "sec:01-categories-definitions", "blocks": ["def-category"]}),
     section({"title": "Modules", "label": "sec:01-categories-modules", "blocks": ["01-categories-modules"]}),
   ],
 });

@@ -1,3 +1,5 @@
+Polynomials in $X$ with coefficients in a ring $R$ form the free commutative $R$-algebra on one generator. The chapter develops degree, division with remainder, roots, derivatives and evaluation.
+
 This chapter is part of *Polynomials (Bourbaki, Algèbre IV)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IV, §1.
 
 Its principal modules describe themselves as follows.

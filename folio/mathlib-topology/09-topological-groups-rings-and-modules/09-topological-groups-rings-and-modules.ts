@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "9",
   sections: [
     section({"title": "Overview", "label": "sec:09-topological-groups-rings-and-modules-overview", "blocks": ["09-topological-groups-rings-and-modules-overview"]}),
+    section({"title": "Definitions", "label": "sec:09-topological-groups-rings-and-modules-definitions", "blocks": ["def-topological-group"]}),
     section({"title": "Modules", "label": "sec:09-topological-groups-rings-and-modules-modules", "blocks": ["09-topological-groups-rings-and-modules-modules"]}),
   ],
 });

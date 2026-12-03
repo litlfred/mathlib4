@@ -1,3 +1,5 @@
+Cyclic, dihedral, quaternion and other named groups are defined concretely, with their orders and subgroup structure.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
 
 Its principal modules describe themselves as follows.

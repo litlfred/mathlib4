@@ -1,3 +1,5 @@
+An ordered group is a group with an order that is preserved by the law of composition. Ordered rings and fields add the requirement that products of positive elements are positive, which is what makes the real numbers an ordered field.
+
 This chapter is part of *Ordered algebraic structures (Bourbaki, Algèbre VI)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VI, §1–§2.
 
 Its principal modules describe themselves as follows.

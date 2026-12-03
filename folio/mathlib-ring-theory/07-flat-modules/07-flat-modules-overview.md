@@ -1,3 +1,5 @@
+A module is flat when tensoring with it preserves injective maps. Flatness is the algebraic expression of a family varying continuously.
+
 This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. I.
 
 Its principal modules describe themselves as follows.

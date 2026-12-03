@@ -1,3 +1,5 @@
+The tensor algebra of a module is the free associative algebra on it. The exterior and symmetric algebras are its quotients by the alternating and commuting relations.
+
 This chapter is part of *Multilinear algebra (Bourbaki, Algèbre III)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. III, §5–§7.
 
 Its principal modules describe themselves as follows.

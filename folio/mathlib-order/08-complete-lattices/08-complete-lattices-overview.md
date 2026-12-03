@@ -1,3 +1,5 @@
+In a complete lattice every subset has a supremum and an infimum. Complete lattices have fixed points of monotone maps (Knaster–Tarski).
+
 This chapter is part of *Lattices*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 2 and 7.
 
 Its principal modules describe themselves as follows.

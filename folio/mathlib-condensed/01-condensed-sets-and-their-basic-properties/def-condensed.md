@@ -1,0 +1,3 @@
+A :defterm[condensed object]{#condensed} in a category $\mathcal C$ is a sheaf on the site of compact Hausdorff spaces with values in $\mathcal C$, for the coherent topology.
+
+In Mathlib: [`Condensed`](https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Condensed#doc).

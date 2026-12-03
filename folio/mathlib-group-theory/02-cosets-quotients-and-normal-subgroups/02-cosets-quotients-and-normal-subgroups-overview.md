@@ -1,3 +1,5 @@
+The cosets of a subgroup partition the group, and Lagrange's theorem relates their number, the index, to orders. When the subgroup is normal the cosets themselves form a group, the quotient.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §4, nos. 4–7.
 
 Its principal modules describe themselves as follows.

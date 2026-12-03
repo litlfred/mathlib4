@@ -1,3 +1,5 @@
+A number field is a finite extension of $\mathbb Q$. Its ring of integers is a Dedekind domain, with a finite class group.
+
 This chapter is part of *Number theory*. Its order of subjects follows J. S. Milne, *Algebraic Number Theory* (author's free notes), chap. 2–8.
 
 Its principal modules describe themselves as follows.

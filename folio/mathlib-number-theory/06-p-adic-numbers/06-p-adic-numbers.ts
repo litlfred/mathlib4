@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "6",
   sections: [
     section({"title": "Overview", "label": "sec:06-p-adic-numbers-overview", "blocks": ["06-p-adic-numbers-overview"]}),
+    section({"title": "Definitions", "label": "sec:06-p-adic-numbers-definitions", "blocks": ["def-padic"]}),
     section({"title": "Modules", "label": "sec:06-p-adic-numbers-modules", "blocks": ["06-p-adic-numbers-modules"]}),
   ],
 });

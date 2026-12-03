@@ -1,3 +1,5 @@
+The tensor product of two modules turns bilinear maps into linear ones. It is associative, commutative and distributes over direct sums, up to natural isomorphism.
+
 This chapter is part of *Multilinear algebra (Bourbaki, Algèbre III)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §3.
 
 Its principal modules describe themselves as follows.

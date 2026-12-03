@@ -1,3 +1,5 @@
+A chain complex is a sequence of maps whose consecutive composites vanish; its homology measures the failure of exactness. Derived functors measure how far a functor is from being exact.
+
 This chapter is part of *Homological algebra (Bourbaki, Algèbre X)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X.
 
 Its principal modules describe themselves as follows.

@@ -1,3 +1,5 @@
+A category has objects and morphisms with an associative composition and identities. Isomorphisms, monomorphisms and epimorphisms are defined in this generality.
+
 This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 1.
 
 Its principal modules describe themselves as follows.

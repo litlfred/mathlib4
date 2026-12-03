@@ -1,3 +1,5 @@
+Integrals over boxes defined by Riemann-style sums, with the Henstock–Kurzweil and McShane variants. They give a divergence theorem.
+
 This chapter is part of *Complex and harmonic analysis*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. IV.
 
 Its principal modules describe themselves as follows.

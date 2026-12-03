@@ -1,3 +1,5 @@
+A probability space is a measure space of total mass one. Random variables are measurable functions, and their distributions are the image measures.
+
 This chapter is part of *Probability (Durrett)*. Its order of subjects follows R. Durrett, *Probability: Theory and Examples* (CUP; author's free edition), chap. 1.
 
 Its principal modules describe themselves as follows.

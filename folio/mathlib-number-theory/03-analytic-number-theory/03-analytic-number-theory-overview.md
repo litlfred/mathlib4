@@ -1,3 +1,5 @@
+Dirichlet series and $L$-functions encode arithmetic information; their analytic properties give results such as Dirichlet's theorem on primes in progressions.
+
 This chapter is part of *Number theory*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
 
 Its principal modules describe themselves as follows.

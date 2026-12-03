@@ -1,3 +1,5 @@
+Limits and colimits are universal cones over a diagram. Products, equalisers, pullbacks and their duals are the basic cases.
+
 This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 3.
 
 Its principal modules describe themselves as follows.

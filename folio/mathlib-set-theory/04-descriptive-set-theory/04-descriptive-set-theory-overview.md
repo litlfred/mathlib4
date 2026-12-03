@@ -4,4 +4,4 @@ Its principal modules describe themselves as follows.
 
 - **Trees in the sense of descriptive set theory** (`Mathlib.SetTheory.Descriptive.Tree`): This file defines trees of depth `ω` in the sense of descriptive set theory as sets of finite sequences that are stable under taking prefixes.
 
-The chapter gathers 1 modules of `Mathlib.SetTheory`, listed with links to their Lean documentation at the end of the chapter.
+The chapter gathers one module of `Mathlib.SetTheory`, listed with links to their Lean documentation at the end of the chapter.

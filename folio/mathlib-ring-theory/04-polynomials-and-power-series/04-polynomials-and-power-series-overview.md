@@ -1,3 +1,5 @@
+Polynomial rings and formal power series rings are studied as rings: Hilbert's basis theorem, irreducibility criteria and Gauss's lemma.
+
 This chapter is part of *Algebras over a ring*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IV.
 
 Its principal modules describe themselves as follows.

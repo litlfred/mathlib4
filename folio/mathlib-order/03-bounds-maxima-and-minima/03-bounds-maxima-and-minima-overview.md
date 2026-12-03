@@ -1,3 +1,5 @@
+Upper and lower bounds, suprema and infima, and greatest and least elements are defined for arbitrary subsets.
+
 This chapter is part of *Ordered sets*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §1, nos. 7–9.
 
 Its principal modules describe themselves as follows.

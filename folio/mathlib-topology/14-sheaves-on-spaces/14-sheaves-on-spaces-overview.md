@@ -1,3 +1,5 @@
+A sheaf assigns data to open sets compatibly with restriction and gluing. Continuous functions on a space form a sheaf.
+
 This chapter is part of *Homotopy and bundles*. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tag 006A (sheaves on spaces).
 
 Its principal modules describe themselves as follows.

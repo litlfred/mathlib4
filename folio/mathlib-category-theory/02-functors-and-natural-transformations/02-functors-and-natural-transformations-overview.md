@@ -1,3 +1,5 @@
+Functors map one category to another; natural transformations compare functors. Equivalences of categories are functors invertible up to natural isomorphism.
+
 This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 1, §1.3–§1.7.
 
 Its principal modules describe themselves as follows.

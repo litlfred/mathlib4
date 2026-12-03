@@ -1,3 +1,5 @@
+A map is continuous when preimages of open sets are open. Homeomorphisms are the continuous bijections with continuous inverses.
+
 This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §2.
 
 Its principal modules describe themselves as follows.

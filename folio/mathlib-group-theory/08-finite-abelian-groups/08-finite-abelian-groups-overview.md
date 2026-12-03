@@ -1,3 +1,5 @@
+Every finite abelian group is a direct product of cyclic groups of prime-power order. The chapter proves this structure theorem and related facts on exponents.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VII, §4.
 
 Its principal modules describe themselves as follows.

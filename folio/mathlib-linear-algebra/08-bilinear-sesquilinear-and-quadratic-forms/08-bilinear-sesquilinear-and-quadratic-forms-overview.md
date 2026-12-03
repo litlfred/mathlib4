@@ -1,3 +1,5 @@
+A bilinear form pairs a module with itself into the ring of scalars. Quadratic forms, orthogonality and the Clifford algebra of a quadratic form are developed here.
+
 This chapter is part of *Forms (Bourbaki, Algèbre IX)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IX.
 
 Its principal modules describe themselves as follows.

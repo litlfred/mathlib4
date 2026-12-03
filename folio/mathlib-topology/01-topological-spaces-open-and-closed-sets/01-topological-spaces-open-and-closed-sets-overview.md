@@ -1,3 +1,5 @@
+A topology on a set specifies its open sets. Closure, interior, neighbourhoods and convergence of filters are defined from them.
+
 This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §1.
 
 Its principal modules describe themselves as follows.

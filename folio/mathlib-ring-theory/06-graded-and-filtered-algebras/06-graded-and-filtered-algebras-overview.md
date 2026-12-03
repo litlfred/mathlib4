@@ -1,3 +1,5 @@
+A graded algebra is a direct sum of pieces indexed by a monoid, with multiplication adding degrees. A filtration is the corresponding increasing family of subspaces.
+
 This chapter is part of *Algebras over a ring*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. III, §1–§2.
 
 Its principal modules describe themselves as follows.

@@ -1,3 +1,5 @@
+A group action lets a group move the points of a set. Orbits, stabilisers and the orbit–stabiliser relation are the basic counting tools, and the class equation follows from them.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §5.
 
 Its principal modules describe themselves as follows.

@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "2",
   sections: [
     section({"title": "Overview", "label": "sec:02-finite-sets-and-finite-types-overview", "blocks": ["02-finite-sets-and-finite-types-overview"]}),
+    section({"title": "Definitions", "label": "sec:02-finite-sets-and-finite-types-definitions", "blocks": ["def-finset", "def-fintype"]}),
     section({"title": "Modules", "label": "sec:02-finite-sets-and-finite-types-modules", "blocks": ["02-finite-sets-and-finite-types-modules"]}),
   ],
 });

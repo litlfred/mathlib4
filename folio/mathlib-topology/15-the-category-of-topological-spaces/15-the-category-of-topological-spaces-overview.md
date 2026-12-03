@@ -1,3 +1,5 @@
+Topological spaces and continuous maps form a category with all limits and colimits.
+
 This chapter is part of *Homotopy and bundles*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), §1.1.
 
 Its principal modules describe themselves as follows.

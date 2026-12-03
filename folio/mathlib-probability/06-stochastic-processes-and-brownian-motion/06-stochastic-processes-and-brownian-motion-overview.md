@@ -1,3 +1,5 @@
+A stochastic process is a family of random variables indexed by time. Brownian motion is the continuous process with independent Gaussian increments.
+
 This chapter is part of *Probability (Durrett)*. Its order of subjects follows R. Durrett, *Probability: Theory and Examples* (CUP; author's free edition), chap. 7–8.
 
 Its principal modules describe themselves as follows.

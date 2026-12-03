@@ -1,3 +1,5 @@
+For a prime $p$ dividing the order of a finite group, Sylow's theorems give the existence, conjugacy and number of maximal $p$-subgroups. The chapter also treats $p$-groups and the transfer homomorphism.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §6, no. 6.
 
 Its principal modules describe themselves as follows.

@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "9",
   sections: [
     section({"title": "Overview", "label": "sec:09-boolean-and-heyting-algebras-overview", "blocks": ["09-boolean-and-heyting-algebras-overview"]}),
+    section({"title": "Definitions", "label": "sec:09-boolean-and-heyting-algebras-definitions", "blocks": ["def-boolean-algebra"]}),
     section({"title": "Modules", "label": "sec:09-boolean-and-heyting-algebras-modules", "blocks": ["09-boolean-and-heyting-algebras-modules"]}),
   ],
 });

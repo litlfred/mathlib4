@@ -1,3 +1,5 @@
+A space is compact when every open cover has a finite subcover. Compactness is preserved by continuous images and by products.
+
 This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §9.
 
 Its principal modules describe themselves as follows.

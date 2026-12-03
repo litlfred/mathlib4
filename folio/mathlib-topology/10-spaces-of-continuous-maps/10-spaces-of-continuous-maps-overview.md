@@ -1,3 +1,5 @@
+Continuous maps between spaces form a space under the compact-open topology. Stone–Weierstrass describes dense subalgebras.
+
 This chapter is part of *Function spaces (Bourbaki, TG X)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. X.
 
 Its principal modules describe themselves as follows.

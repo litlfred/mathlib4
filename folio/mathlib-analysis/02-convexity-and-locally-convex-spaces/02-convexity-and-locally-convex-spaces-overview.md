@@ -1,3 +1,5 @@
+Convex sets and convex functions are defined in vector spaces over ordered fields. Locally convex spaces have a topology given by seminorms, and Hahn–Banach extends linear forms.
+
 This chapter is part of *Normed spaces (Bourbaki, EVT I–V; TS I)*. Its order of subjects follows Bourbaki, *Espaces vectoriels topologiques*, chap. I–V (Masson 1981; Springer 2007), chap. II.
 
 Its principal modules describe themselves as follows.

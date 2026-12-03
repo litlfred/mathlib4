@@ -1,3 +1,5 @@
+Additive categories have hom-groups and biproducts. Abelian categories add kernels and cokernels, and are the setting for homological algebra.
+
 This chapter is part of *Additional structure*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X, §1.
 
 Its principal modules describe themselves as follows.

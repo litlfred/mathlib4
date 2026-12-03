@@ -1,3 +1,5 @@
+A C*-algebra is a Banach algebra with an involution satisfying $\|x^*x\|=\|x\|^2$. Continuous functional calculus applies to its normal elements.
+
 This chapter is part of *Normed spaces (Bourbaki, EVT I–V; TS I)*. Its order of subjects follows Bourbaki, *Théories spectrales*, chap. I–II (Hermann 1967; Springer 2019), chap. I.
 
 Its principal modules describe themselves as follows.

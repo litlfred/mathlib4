@@ -1,3 +1,5 @@
+A $\sigma$-algebra is a family of subsets closed under complements and countable unions. The $\pi$–$\lambda$ theorem is the main tool for proving that two measures agree.
+
 This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows T. Tao, *An Introduction to Measure Theory* (AMS 2011; author's free edition), chap. 1.
 
 Its principal modules describe themselves as follows.

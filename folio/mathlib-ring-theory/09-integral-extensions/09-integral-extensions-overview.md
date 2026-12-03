@@ -1,3 +1,5 @@
+An element is integral over a ring when it is a root of a monic polynomial over it. Integral extensions satisfy going-up and lying-over, which relate their prime ideals.
+
 This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. V.
 
 Its principal modules describe themselves as follows.

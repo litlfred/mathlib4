@@ -1,3 +1,5 @@
+A valuation measures the size of elements of a field by values in an ordered group. Discrete valuation rings are the local rings of points on curves.
+
 This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. VI.
 
 Its principal modules describe themselves as follows.

@@ -1,3 +1,5 @@
+Étale, smooth and unramified morphisms are the algebraic analogues of local diffeomorphisms, submersions and immersions.
+
 This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tags 00U0, 00T1, 02G3.
 
 Its principal modules describe themselves as follows.

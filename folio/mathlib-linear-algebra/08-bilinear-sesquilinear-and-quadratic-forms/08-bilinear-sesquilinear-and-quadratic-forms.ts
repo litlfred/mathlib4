@@ -6,6 +6,7 @@ export default chapter({
   tabLabel: "8",
   sections: [
     section({"title": "Overview", "label": "sec:08-bilinear-sesquilinear-and-quadratic-forms-overview", "blocks": ["08-bilinear-sesquilinear-and-quadratic-forms-overview"]}),
+    section({"title": "Definitions", "label": "sec:08-bilinear-sesquilinear-and-quadratic-forms-definitions", "blocks": ["def-quadratic-form"]}),
     section({"title": "Modules", "label": "sec:08-bilinear-sesquilinear-and-quadratic-forms-modules", "blocks": ["08-bilinear-sesquilinear-and-quadratic-forms-modules"]}),
   ],
 });

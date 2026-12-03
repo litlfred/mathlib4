@@ -1,3 +1,5 @@
+The Lebesgue integral of a nonnegative function, and the Bochner integral of a Banach-valued one, satisfy monotone and dominated convergence. Fubini–Tonelli exchanges iterated integrals.
+
 This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. IV–V.
 
 Its principal modules describe themselves as follows.

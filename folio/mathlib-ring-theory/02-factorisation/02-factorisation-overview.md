@@ -1,3 +1,5 @@
+In a unique factorisation domain every nonzero non-unit is a product of irreducibles, unique up to order and units. Principal ideal domains are unique factorisation domains, and Noetherian rings are those whose ideals are finitely generated.
+
 This chapter is part of *Rings and ideals*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VII, §1; AC chap. VII, §3.
 
 Its principal modules describe themselves as follows.

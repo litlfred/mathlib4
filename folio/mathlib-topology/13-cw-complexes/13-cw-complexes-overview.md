@@ -1,3 +1,5 @@
+A CW complex is built by attaching cells of increasing dimension along their boundaries.
+
 This chapter is part of *Homotopy and bundles*. Its order of subjects follows A. Hatcher, *Algebraic Topology* (CUP 2002; author's free edition), chap. 0.
 
 Its principal modules describe themselves as follows.

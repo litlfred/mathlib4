@@ -1,3 +1,5 @@
+The Picard–Lindelöf theorem gives local existence and uniqueness of solutions to $\dot x=v(t,x)$ for Lipschitz $v$.
+
 This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007), chap. IV.
 
 Its principal modules describe themselves as follows.

@@ -1,3 +1,5 @@
+Quadratic reciprocity relates whether $p$ is a square modulo $q$ to whether $q$ is a square modulo $p$. Dirichlet characters generalise the Legendre symbol.
+
 This chapter is part of *Number theory*. Its order of subjects follows J. S. Milne, *Algebraic Number Theory* (author's free notes), chap. 1 (background).
 
 Its principal modules describe themselves as follows.

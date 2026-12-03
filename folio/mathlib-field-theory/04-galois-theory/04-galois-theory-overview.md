@@ -1,3 +1,5 @@
+For a finite Galois extension, intermediate fields correspond bijectively to subgroups of the Galois group. This is the fundamental theorem of Galois theory.
+
 This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. V, §10.
 
 Its principal modules describe themselves as follows.

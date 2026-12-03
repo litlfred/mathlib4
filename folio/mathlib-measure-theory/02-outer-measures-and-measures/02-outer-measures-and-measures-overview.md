@@ -1,3 +1,5 @@
+A measure assigns a size in $[0,\infty]$ to measurable sets, additively over countable disjoint unions. Carathéodory's construction produces measures from outer measures.
+
 This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. IV, §1.
 
 Its principal modules describe themselves as follows.

@@ -1,3 +1,5 @@
+Groups can be built from smaller ones by direct and semidirect products, extensions, free products and presentations by generators and relations.
+
 This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §6–§7.
 
 Its principal modules describe themselves as follows.

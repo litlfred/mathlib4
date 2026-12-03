@@ -1,3 +1,5 @@
+A group with zero is a monoid that becomes a group once an absorbing zero is set aside. The nonzero elements of a field under multiplication are the model case. Stating division and cancellation here once lets rings and fields reuse them.
+
 This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §9 (rings and fields).
 
 Its principal modules describe themselves as follows.

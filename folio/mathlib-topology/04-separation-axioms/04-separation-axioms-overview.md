@@ -1,3 +1,5 @@
+The separation axioms $T_0$ to $T_4$ say how well points and closed sets can be separated by open sets. Hausdorff spaces are those in which limits are unique.
+
 This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §8; chap. IX, §4.
 
 Its principal modules describe themselves as follows.
