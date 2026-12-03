@@ -1,0 +1,11 @@
+import { chapter, section } from "../../schema/builders";
+
+export default chapter({
+  title: "Complex analysis",
+  label: "chap:10-complex-analysis",
+  tabLabel: "10",
+  sections: [
+    section({"title": "Overview", "label": "sec:10-complex-analysis-overview", "blocks": ["10-complex-analysis-overview"]}),
+    section({"title": "Modules", "label": "sec:10-complex-analysis-modules", "blocks": ["10-complex-analysis-modules"]}),
+  ],
+});

@@ -1,0 +1,10 @@
+This chapter is part of *Homological algebra (Bourbaki, Algèbre X)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X.
+
+Its principal modules describe themselves as follows.
+
+- **Exact short complexes** (`Mathlib.Algebra.Homology.ShortComplex.Exact`): When `S : ShortComplex C`, this file defines a structure `S.Exact` which expresses the exactness of `S`, i.e.
+- **Homology of short complexes** (`Mathlib.Algebra.Homology.ShortComplex.Homology`): In this file, we shall define the homology of short complexes `S`, i.e.
+- **Left Homology of short complexes** (`Mathlib.Algebra.Homology.ShortComplex.LeftHomology`): Given a short complex `S : ShortComplex C`, which consists of two composable maps `f : X₁ ⟶ X₂` and `g : X₂ ⟶ X₃` such that `f ≫ g = 0`, we shall define here the "left homology" `S.leftHomology` of `S`.
+- **Right Homology of short complexes** (`Mathlib.Algebra.Homology.ShortComplex.RightHomology`): In this file, we define the dual notions to those defined in `Algebra.Homology.ShortComplex.LeftHomology`.
+
+The chapter gathers 160 modules of `Mathlib.Algebra`, listed with links to their Lean documentation at the end of the chapter.

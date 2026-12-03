@@ -1,0 +1,10 @@
+This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 3.
+
+Its principal modules describe themselves as follows.
+
+- **Final and initial functors** (`Mathlib.CategoryTheory.Limits.Final`): A functor `F : C ⥤ D` is final if for every `d : D`, the comma category of morphisms `d ⟶ F.obj c` is connected.
+- **Binary biproducts** (`Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts`): We introduce the notion of binary biproducts.
+- **Multi-(co)equalizers** (`Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer`): A *multiequalizer* is an equalizer of two morphisms between two products.
+- **Relation of morphism properties with limits** (`Mathlib.CategoryTheory.MorphismProperty.Limits`): The following predicates are introduces for morphism properties `P`: * `IsStableUnderBaseChange`: `P` is stable under base change if in all pullback   squares, the left map satisfies `P` if the right map satisfies it.
+
+The chapter gathers 304 modules of `Mathlib.CategoryTheory`, listed with links to their Lean documentation at the end of the chapter.

@@ -1,0 +1,11 @@
+import { chapter, section } from "../../schema/builders";
+
+export default chapter({
+  title: "Asymptotic comparison",
+  label: "chap:05-asymptotic-comparison",
+  tabLabel: "5",
+  sections: [
+    section({"title": "Overview", "label": "sec:05-asymptotic-comparison-overview", "blocks": ["05-asymptotic-comparison-overview"]}),
+    section({"title": "Modules", "label": "sec:05-asymptotic-comparison-modules", "blocks": ["05-asymptotic-comparison-modules"]}),
+  ],
+});
