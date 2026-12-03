@@ -1,0 +1,1212 @@
+# CategoryTheory — volume structure
+
+> Mathlib library `Mathlib.CategoryTheory` at revision `22d79a1`. 1142 modules. Each heading names its source; within a chapter, modules keep the import order of `outline.md`. This is an overlay: the library itself is unchanged.
+
+## Ruling
+
+Owner, 2026-12-03: *"I don't need approval on narrative for mathlib4 just go"*. Review of this structure is waived; it was chosen by the agent in the order of authority of `lean-library-ingestion` step 3 (Bourbaki first, then open-access textbooks, then best practice).
+
+## Sources
+
+- **A**: Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007)
+- **LEINSTER**: T. Leinster, *Basic Category Theory* (CUP 2014; arXiv:1612.09375, CC BY)
+- **RIEHL**: E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition)
+- **STACKS**: The Stacks Project (stacks.math.columbia.edu, GFDL)
+
+The library's own curriculum maps (`docs/overview.yaml`, `docs/undergrad.yaml`) are not a structural source; they are linked from the rendered Lean documentation.
+
+# Part 1. Categories, functors and natural transformations
+
+## 1. Categories
+
+*Source:* E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 1 · 148 modules
+
+- `Mathlib.CategoryTheory.Balanced` — Balanced categories
+- `Mathlib.CategoryTheory.Category.Basic` — Categories
+- `Mathlib.CategoryTheory.Category.Bipointed` — The category of bipointed types
+- `Mathlib.CategoryTheory.Category.Cat` — Category of categories
+- `Mathlib.CategoryTheory.Category.Cat.Adjunction` — Adjunctions related to Cat, the category of categories
+- `Mathlib.CategoryTheory.Category.Cat.AsSmall` — Functorially embedding `Cat` into the category of small categories
+- `Mathlib.CategoryTheory.Category.Cat.CartesianClosed` — Cartesian closed structure on `Cat`
+- `Mathlib.CategoryTheory.Category.Cat.Colimit` — The category of small categories has all small colimits.
+- `Mathlib.CategoryTheory.Category.Cat.Limit` — The category of small categories has all small limits.
+- `Mathlib.CategoryTheory.Category.Cat.Op` — The dualizing functor on `Cat`
+- `Mathlib.CategoryTheory.Category.Cat.Terminal` — Terminal categories
+- `Mathlib.CategoryTheory.Category.Factorisation` — The Factorisation Category of a Category
+- `Mathlib.CategoryTheory.Category.GaloisConnection` — Galois connections between preorders are adjunctions.
+- `Mathlib.CategoryTheory.Category.Init` — Category Theory Rule Set
+- `Mathlib.CategoryTheory.Category.KleisliCat` — The Kleisli construction on the Type category
+- `Mathlib.CategoryTheory.Category.Pairwise` — The category of "pairwise intersections".
+- `Mathlib.CategoryTheory.Category.PartialFun` — The category of types with partial functions
+- `Mathlib.CategoryTheory.Category.Pointed` — The category of pointed types
+- `Mathlib.CategoryTheory.Category.Preorder` — Preorders as categories
+- `Mathlib.CategoryTheory.Category.Quiv` — The category of quivers
+- `Mathlib.CategoryTheory.Category.ReflQuiv` — The category of refl quivers
+- `Mathlib.CategoryTheory.Category.RelCat` — Basics on the category of relations
+- `Mathlib.CategoryTheory.Category.TwoP` — The category of two-pointed types
+- `Mathlib.CategoryTheory.Category.ULift` — Basic API for ULift
+- `Mathlib.CategoryTheory.CodiscreteCategory` — Codiscrete categories
+- `Mathlib.CategoryTheory.ConcreteCategory.Basic` — Concrete categories
+- `Mathlib.CategoryTheory.ConcreteCategory.Bundled` — Bundled types
+- `Mathlib.CategoryTheory.ConcreteCategory.Elementwise` — Elementwise lemmas for concrete categories
+- `Mathlib.CategoryTheory.ConcreteCategory.EpiMono` — Epi and mono in concrete categories
+- `Mathlib.CategoryTheory.ConcreteCategory.Forget` — Forgetful functors
+- `Mathlib.CategoryTheory.ConcreteCategory.Notation` — Notation for bundling a type into a concrete category
+- `Mathlib.CategoryTheory.ConcreteCategory.ReflectsIso` — Forgetful functors that reflect isomorphisms
+- `Mathlib.CategoryTheory.ConcreteCategory.Representable` — Representable functors in concrete categories
+- `Mathlib.CategoryTheory.Conj` — Conjugate morphisms by isomorphisms
+- `Mathlib.CategoryTheory.Core` — The core of a category
+- `Mathlib.CategoryTheory.Countable` — Countable categories
+- `Mathlib.CategoryTheory.Discrete.Basic` — Discrete categories
+- `Mathlib.CategoryTheory.Discrete.StructuredArrow` — Structured arrows when the target category is discrete
+- `Mathlib.CategoryTheory.Discrete.SumsProducts` — Sums and products of discrete categories.
+- `Mathlib.CategoryTheory.Elementwise` — Use the `elementwise` attribute to create applied versions of lemmas.
+- `Mathlib.CategoryTheory.Endomorphism` — Endomorphisms
+- `Mathlib.CategoryTheory.EpiMono` — Facts about epimorphisms and monomorphisms.
+- `Mathlib.CategoryTheory.EqToHom` — Morphisms from equations between objects.
+- `Mathlib.CategoryTheory.EquivalenceRelation` — Equivalence relations
+- `Mathlib.CategoryTheory.EssentiallySmall` — Essentially small categories.
+- `Mathlib.CategoryTheory.ExtremalEpi` — Extremal epimorphisms
+- `Mathlib.CategoryTheory.FinCategory.AsType` — Finite categories are equivalent to categories in `Type 0`.
+- `Mathlib.CategoryTheory.FinCategory.Basic` — Finite categories
+- `Mathlib.CategoryTheory.FintypeCat` — The category of finite types.
+- `Mathlib.CategoryTheory.Groupoid` — Groupoids
+- `Mathlib.CategoryTheory.Groupoid.Basic` — Basic properties of groupoids
+- `Mathlib.CategoryTheory.Groupoid.Discrete` — Discrete categories are groupoids
+- `Mathlib.CategoryTheory.Groupoid.FreeGroupoid` — Free groupoid on a quiver
+- `Mathlib.CategoryTheory.Groupoid.FreeGroupoidOfCategory` — Free groupoid on a category
+- `Mathlib.CategoryTheory.Groupoid.Grpd.Basic` — Category of groupoids
+- `Mathlib.CategoryTheory.Groupoid.Subgroupoid` — Subgroupoid
+- `Mathlib.CategoryTheory.Groupoid.VertexGroup` — Vertex group
+- `Mathlib.CategoryTheory.HomCongr` — Conjugate morphisms by isomorphisms
+- `Mathlib.CategoryTheory.Idempotents.Basic` — Idempotent complete categories
+- `Mathlib.CategoryTheory.Idempotents.Biproducts` — Biproducts in the idempotent completion of a preadditive category
+- `Mathlib.CategoryTheory.Idempotents.FunctorCategories` — Idempotent completeness and functor categories
+- `Mathlib.CategoryTheory.Idempotents.FunctorExtension` — Extension of functors to the idempotent completion
+- `Mathlib.CategoryTheory.Idempotents.HomologicalComplex` — Idempotent completeness and homological complexes
+- `Mathlib.CategoryTheory.Idempotents.Karoubi` — The Karoubi envelope of a category
+- `Mathlib.CategoryTheory.Idempotents.KaroubiKaroubi` — Idempotence of the Karoubi envelope
+- `Mathlib.CategoryTheory.Idempotents.SimplicialObject` — Idempotent completeness of categories of simplicial objects
+- `Mathlib.CategoryTheory.InducedCategory` — Induced categories and full subcategories
+- `Mathlib.CategoryTheory.Iso` — Isomorphisms
+- `Mathlib.CategoryTheory.IsoCat` — Isomorphisms of categories
+- `Mathlib.CategoryTheory.IsomorphismClasses` — Objects of a category up to an isomorphism
+- `Mathlib.CategoryTheory.Join.Basic` — Joins of categories
+- `Mathlib.CategoryTheory.Join.Final` — (Co)Finality of the inclusions in joins of categories
+- `Mathlib.CategoryTheory.Join.Opposites` — Opposites of joins of categories
+- `Mathlib.CategoryTheory.Join.Pseudofunctor` — Pseudofunctoriality of categorical joins
+- `Mathlib.CategoryTheory.Join.Sum` — Embedding of `C ⊕ D` into `C ⋆ D`
+- `Mathlib.CategoryTheory.ObjectProperty.Basic` — Properties of objects in a category
+- `Mathlib.CategoryTheory.ObjectProperty.BinaryProductsClosure` — Closure under binary products
+- `Mathlib.CategoryTheory.ObjectProperty.ClosedUnderIsomorphisms` — Properties of objects which are closed under isomorphisms
+- `Mathlib.CategoryTheory.ObjectProperty.ClosureShift` — Closure operators and shifts
+- `Mathlib.CategoryTheory.ObjectProperty.ColimitsCardinalClosure` — Closure of a property of objects under colimits of bounded cardinality
+- `Mathlib.CategoryTheory.ObjectProperty.ColimitsClosure` — Closure of a property of objects under colimits of certain shapes
+- `Mathlib.CategoryTheory.ObjectProperty.ColimitsOfShape` — Objects that are colimits of objects satisfying a certain property
+- `Mathlib.CategoryTheory.ObjectProperty.Comma` — Properties of objects in comma categories
+- `Mathlib.CategoryTheory.ObjectProperty.CompleteLattice` — ObjectProperty is a complete lattice
+- `Mathlib.CategoryTheory.ObjectProperty.ContainsZero` — Properties of objects which hold for a zero object
+- `Mathlib.CategoryTheory.ObjectProperty.EpiMono` — Properties of objects that are closed under subobjects and quotients
+- `Mathlib.CategoryTheory.ObjectProperty.Equivalence` — Equivalence of full subcategories
+- `Mathlib.CategoryTheory.ObjectProperty.Extensions` — Properties of objects that are closed under extensions
+- `Mathlib.CategoryTheory.ObjectProperty.FiniteLimits` — Properties of objects that are closed under finite limits
+- `Mathlib.CategoryTheory.ObjectProperty.FiniteProducts` — Properties of objects that are stable under finite products
+- `Mathlib.CategoryTheory.ObjectProperty.FullSubcategory` — The full subcategory associated to a property of objects
+- `Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.ExactColimits` — Exact colimits and preservation of limits
+- `Mathlib.CategoryTheory.ObjectProperty.FunctorCategory.PreservesLimits` — Preservation of limits, as a property of objects in the functor category
+- `Mathlib.CategoryTheory.ObjectProperty.HasCardinalLT` — Properties of objects that are bounded by a cardinal
+- `Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Basic` — Finite resolutions by objects satisfying `P : ObjectProperty C`
+- `Mathlib.CategoryTheory.ObjectProperty.HasFiniteResolution.Projective` — `X` has a projective resolution of length `n` if and only if `X` has projective dimension `≤ n`
+- `Mathlib.CategoryTheory.ObjectProperty.Ind` — Ind and pro-properties
+- `Mathlib.CategoryTheory.ObjectProperty.InheritedFromHom` — Object properties transported along morphisms
+- `Mathlib.CategoryTheory.ObjectProperty.IsClosedUnderCardinalFilteredColimits` — Accessibly embedded full subcategories
+- `Mathlib.CategoryTheory.ObjectProperty.Kernels` — Objects that are (co)kernels of morphisms
+- `Mathlib.CategoryTheory.ObjectProperty.LimitsClosure` — Closure of a property of objects under limits of certain shapes
+- `Mathlib.CategoryTheory.ObjectProperty.LimitsOfShape` — Objects that are limits of objects satisfying a certain property
+- `Mathlib.CategoryTheory.ObjectProperty.Local` — Objects that are local with respect to a property of morphisms
+- `Mathlib.CategoryTheory.ObjectProperty.Opposite` — The opposite of a property of objects
+- `Mathlib.CategoryTheory.ObjectProperty.Orthogonal` — Orthogonal of a property of objects
+- `Mathlib.CategoryTheory.ObjectProperty.OrthogonalLimits` — Orthogonals are closed under (co)limits, quotients and subobjects
+- `Mathlib.CategoryTheory.ObjectProperty.Retract` — Properties of objects which are stable under retracts
+- `Mathlib.CategoryTheory.ObjectProperty.Shift` — Properties of objects on categories equipped with shift
+- `Mathlib.CategoryTheory.ObjectProperty.ShiftAdditive` — Properties of objects on preadditive categories equipped with shift
+- `Mathlib.CategoryTheory.ObjectProperty.SiteLocal` — Locality conditions on object properties
+- `Mathlib.CategoryTheory.ObjectProperty.Small` — Smallness of a property of objects
+- `Mathlib.CategoryTheory.ObjectProperty.Subobject` — Subobjects satisfying a property of objects
+- `Mathlib.CategoryTheory.Opposites` — Opposite categories
+- `Mathlib.CategoryTheory.PEmpty` — The empty category
+- `Mathlib.CategoryTheory.PUnit` — The category `Discrete PUnit`
+- `Mathlib.CategoryTheory.PathCategory.Basic` — The category paths on a quiver.
+- `Mathlib.CategoryTheory.PathCategory.MorphismProperty` — Properties of morphisms in a path category.
+- `Mathlib.CategoryTheory.Pi.Basic` — Categories of indexed families of objects.
+- `Mathlib.CategoryTheory.Pi.Monoidal` — The pointwise monoidal structure on the product of families of monoidal categories
+- `Mathlib.CategoryTheory.Products.Associator` — The associator equivalence for products of categories
+- `Mathlib.CategoryTheory.Products.Basic` — Cartesian products of categories
+- `Mathlib.CategoryTheory.Products.Bifunctor` — Lemmas about functors out of product categories.
+- `Mathlib.CategoryTheory.Products.Unitor` — The left/right unitor equivalences `1 × C ≌ C` and `C × 1 ≌ C`.
+- `Mathlib.CategoryTheory.Quotient` — Quotient category
+- `Mathlib.CategoryTheory.Quotient.Linear` — The quotient category is linear
+- `Mathlib.CategoryTheory.Quotient.LocallySmall` — Quotient categories are locally small
+- `Mathlib.CategoryTheory.Quotient.Preadditive` — The quotient category is preadditive
+- `Mathlib.CategoryTheory.Retract` — Retracts
+- `Mathlib.CategoryTheory.Sigma.Basic` — Disjoint union of categories
+- `Mathlib.CategoryTheory.Simple` — Simple objects
+- `Mathlib.CategoryTheory.SingleObj` — Single-object category
+- `Mathlib.CategoryTheory.Skeletal` — Skeleton of a category
+- `Mathlib.CategoryTheory.SmallRepresentatives` — Representatives of small categories
+- `Mathlib.CategoryTheory.Subterminal` — Subterminal objects
+- `Mathlib.CategoryTheory.Sums.Associator` — Associator for binary disjoint union of categories.
+- `Mathlib.CategoryTheory.Sums.Basic` — Binary disjoint unions of categories
+- `Mathlib.CategoryTheory.Sums.Products` — Functors out of sums of categories.
+- `Mathlib.CategoryTheory.Thin` — Thin categories
+- `Mathlib.CategoryTheory.Types.Basic` — The category `Type`.
+- `Mathlib.CategoryTheory.Types.Epimorphisms` — Stability properties of epimorphisms in `Type`
+- `Mathlib.CategoryTheory.Types.Monomorphisms` — Stability properties of monomorphisms in `Type`
+- `Mathlib.CategoryTheory.Types.Set` — The functor from `Set X` to types
+- `Mathlib.CategoryTheory.UnivLE` — Universe inequalities and essential surjectivity of `uliftFunctor`.
+- `Mathlib.CategoryTheory.Widesubcategory` — Wide subcategories
+- `Mathlib.CategoryTheory.WithTerminal.Basic` — `WithInitial` and `WithTerminal`
+- `Mathlib.CategoryTheory.WithTerminal.Cone` — Relations between `Cone`, `WithTerminal` and `Over`
+- `Mathlib.CategoryTheory.WithTerminal.FinCategory` — `WithTerminal C` and `WithInitial C` are finite whenever `C` is
+- `Mathlib.CategoryTheory.WithTerminal.Lemmas` — Further lemmas on `WithTerminal`
+
+## 2. Functors and natural transformations
+
+*Source:* E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 1, §1.3–§1.7 · 114 modules
+
+- `Mathlib.CategoryTheory.Action` — Actions as functors and as categories
+- `Mathlib.CategoryTheory.Action.Basic` — `Action V G`, the category of actions of a monoid `G` inside some category `V`.
+- `Mathlib.CategoryTheory.Action.Concrete` — Constructors for `Action V G` for some concrete categories
+- `Mathlib.CategoryTheory.Action.Continuous` — Topological subcategories of `Action V G`
+- `Mathlib.CategoryTheory.Action.Limits` — Categorical properties of `Action V G`
+- `Mathlib.CategoryTheory.Action.Monoidal` — Induced monoidal structure on `Action V G`
+- `Mathlib.CategoryTheory.CatCommSq` — 2-commutative squares of functors
+- `Mathlib.CategoryTheory.Center.Basic` — The center of a category
+- `Mathlib.CategoryTheory.Center.Linear` — Center of a linear category
+- `Mathlib.CategoryTheory.Center.Localization` — Localization of the center of a category
+- `Mathlib.CategoryTheory.Center.NegOnePow` — Powers of `-1` in the center of a preadditive category
+- `Mathlib.CategoryTheory.Center.Preadditive` — The center of an additive category
+- `Mathlib.CategoryTheory.CofilteredSystem` — Cofiltered systems
+- `Mathlib.CategoryTheory.CommSq` — Commutative squares
+- `Mathlib.CategoryTheory.Comma.Arrow` — The category of arrows
+- `Mathlib.CategoryTheory.Comma.Basic` — Comma categories
+- `Mathlib.CategoryTheory.Comma.CardinalArrow` — Cardinal of Arrow
+- `Mathlib.CategoryTheory.Comma.CatCommSq` — 2-commutative squares of categories of arrows
+- `Mathlib.CategoryTheory.Comma.Final` — Finality of Projections in Comma Categories
+- `Mathlib.CategoryTheory.Comma.LocallySmall` — Comma categories are locally small
+- `Mathlib.CategoryTheory.Comma.Over.Basic` — Over and under categories
+- `Mathlib.CategoryTheory.Comma.Over.OverClass` — Typeclasses for `S`-objects and `S`-morphisms
+- `Mathlib.CategoryTheory.Comma.Over.Pullback` — Adjunctions related to the over category
+- `Mathlib.CategoryTheory.Comma.Over.StrictInitial` — `Over X` when `C` has strict initial objects
+- `Mathlib.CategoryTheory.Comma.Presheaf.Basic` — Computation of `Over A` for a presheaf `A`
+- `Mathlib.CategoryTheory.Comma.Presheaf.Colimit` — Relative Yoneda preserves certain colimits
+- `Mathlib.CategoryTheory.Comma.StructuredArrow.Basic` — The category of "structured arrows"
+- `Mathlib.CategoryTheory.Comma.StructuredArrow.CommaMap` — Structured arrow categories on `Comma.map`
+- `Mathlib.CategoryTheory.Comma.StructuredArrow.Final` — Finality on Costructured Arrow categories
+- `Mathlib.CategoryTheory.Comma.StructuredArrow.Functor` — Structured Arrow Categories as strict functor to Cat
+- `Mathlib.CategoryTheory.Comma.StructuredArrow.Small` — Small sets in the category of structured arrows
+- `Mathlib.CategoryTheory.ComposableArrows.Basic` — Composable arrows
+- `Mathlib.CategoryTheory.ComposableArrows.Four` — API for compositions of four arrows
+- `Mathlib.CategoryTheory.ComposableArrows.One` — Functors to `ComposableArrows C 1`
+- `Mathlib.CategoryTheory.ComposableArrows.Three` — API for compositions of three arrows
+- `Mathlib.CategoryTheory.ComposableArrows.Two` — API for compositions of two arrows
+- `Mathlib.CategoryTheory.ConnectedComponents` — Connected components of a category
+- `Mathlib.CategoryTheory.Dialectica.Basic` — Dialectica category
+- `Mathlib.CategoryTheory.Dialectica.Monoidal` — The Dialectica category is symmetric monoidal
+- `Mathlib.CategoryTheory.DifferentialObject` — Differential objects in a category.
+- `Mathlib.CategoryTheory.DinatTrans` — Dinatural transformations
+- `Mathlib.CategoryTheory.Elements` — The category of elements
+- `Mathlib.CategoryTheory.Endofunctor.Algebra` — Algebras of endofunctors
+- `Mathlib.CategoryTheory.Equivalence` — Equivalence of categories
+- `Mathlib.CategoryTheory.Equivalence.Symmetry` — Functoriality of the symmetry of equivalences
+- `Mathlib.CategoryTheory.EssentialImage` — Essential image of a functor
+- `Mathlib.CategoryTheory.Functor.Basic` — Functors
+- `Mathlib.CategoryTheory.Functor.Category` — The category of functors and natural transformations between two fixed categories.
+- `Mathlib.CategoryTheory.Functor.Const` — The constant functor
+- `Mathlib.CategoryTheory.Functor.Currying` — Curry and uncurry, as functors.
+- `Mathlib.CategoryTheory.Functor.CurryingFour` — Currying of functors in four variables
+- `Mathlib.CategoryTheory.Functor.CurryingThree` — Currying of functors in three variables
+- `Mathlib.CategoryTheory.Functor.Derived.Adjunction` — Derived adjunction
+- `Mathlib.CategoryTheory.Functor.Derived.LeftDerived` — Left derived functors
+- `Mathlib.CategoryTheory.Functor.Derived.LeftDerivedTriangulated` — Left derived functors are triangulated
+- `Mathlib.CategoryTheory.Functor.Derived.LeftDerivedTwo` — Left derived bifunctors
+- `Mathlib.CategoryTheory.Functor.Derived.PointwiseLeftDerived` — Pointwise left derived functors
+- `Mathlib.CategoryTheory.Functor.Derived.PointwiseRightDerived` — Pointwise right derived functors
+- `Mathlib.CategoryTheory.Functor.Derived.RightDerived` — Right derived functors
+- `Mathlib.CategoryTheory.Functor.Derived.RightDerivedCommShift` — The right derived functor commutes with the shift
+- `Mathlib.CategoryTheory.Functor.Derived.RightDerivedComposition` — Comparison morphism for the composition of right derived functors
+- `Mathlib.CategoryTheory.Functor.Derived.RightDerivedCompositionCommShift` — Compatibility with shifts of the comparison morphism for the composition of right derived functors
+- `Mathlib.CategoryTheory.Functor.Derived.RightDerivedTriangulated` — Right derived functors are triangulated
+- `Mathlib.CategoryTheory.Functor.EpiMono` — Preservation and reflection of monomorphisms and epimorphisms
+- `Mathlib.CategoryTheory.Functor.Flat` — Representably flat functors
+- `Mathlib.CategoryTheory.Functor.FullyFaithful` — Full and faithful functors
+- `Mathlib.CategoryTheory.Functor.FunctorHom` — Internal hom in functor categories
+- `Mathlib.CategoryTheory.Functor.Functorial` — Unbundled functors, as a typeclass decorating the object-level function.
+- `Mathlib.CategoryTheory.Functor.Hom` — The hom functor
+- `Mathlib.CategoryTheory.Functor.KanExtension.Adjunction` — The Kan extension functor
+- `Mathlib.CategoryTheory.Functor.KanExtension.AdjunctionPreserves` — Adjoint functors preserve Kan extensions
+- `Mathlib.CategoryTheory.Functor.KanExtension.Basic` — Kan extensions
+- `Mathlib.CategoryTheory.Functor.KanExtension.Dense` — Dense functors
+- `Mathlib.CategoryTheory.Functor.KanExtension.DenseAt` — Canonical colimits, or functors that are dense at an object
+- `Mathlib.CategoryTheory.Functor.KanExtension.DenseAtCoyoneda` — The co-Yoneda embedding is dense
+- `Mathlib.CategoryTheory.Functor.KanExtension.DenseAtYoneda` — The Yoneda embedding is dense
+- `Mathlib.CategoryTheory.Functor.KanExtension.DenseIff` — Characterization of dense functors
+- `Mathlib.CategoryTheory.Functor.KanExtension.Pointwise` — Pointwise Kan extensions
+- `Mathlib.CategoryTheory.Functor.KanExtension.Preserves` — Preservation of Kan extensions
+- `Mathlib.CategoryTheory.Functor.KanExtension.RestrictedYoneda` — Pointwise left Kan extension along the Yoneda embedding
+- `Mathlib.CategoryTheory.Functor.KanExtension.StrongGenerator` — The range of a dense functor is a strong generator
+- `Mathlib.CategoryTheory.Functor.KanExtension.Yoneda` — `F.op.lan` is a pointwise left Kan extension
+- `Mathlib.CategoryTheory.Functor.OfSequence` — Functors from the category of the ordered set `ℕ`
+- `Mathlib.CategoryTheory.Functor.Quadrifunctor` — Quadrifunctors obtained by composition of multifunctors
+- `Mathlib.CategoryTheory.Functor.ReflectsIso.Balanced` — Balanced categories and functors reflecting isomorphisms
+- `Mathlib.CategoryTheory.Functor.ReflectsIso.Basic` — Functors which reflect isomorphisms
+- `Mathlib.CategoryTheory.Functor.ReflectsIso.Exact` — Exactness properties of functors which jointly reflect isomorphisms
+- `Mathlib.CategoryTheory.Functor.ReflectsIso.Jointly` — Families of functors which jointly reflect isomorphisms
+- `Mathlib.CategoryTheory.Functor.ReflectsIso.Limits` — Exactness of families of functors which jointly reflect isomorphisms
+- `Mathlib.CategoryTheory.Functor.RegularEpi` — The category of type-valued sheaves is a regular epi category
+- `Mathlib.CategoryTheory.Functor.Trifunctor` — Trifunctors obtained by composition of bifunctors
+- `Mathlib.CategoryTheory.Functor.TwoSquare` — 2-squares of functors
+- `Mathlib.CategoryTheory.Functor.TypeValuedFlat` — Type-valued flat functors
+- `Mathlib.CategoryTheory.Grothendieck` — The Grothendieck construction
+- `Mathlib.CategoryTheory.GuitartExact.Basic` — Guitart exact squares
+- `Mathlib.CategoryTheory.GuitartExact.HorizontalComposition` — Horizontal composition of Guitart exact squares
+- `Mathlib.CategoryTheory.GuitartExact.KanExtension` — Guitart exact squares and Kan extensions
+- `Mathlib.CategoryTheory.GuitartExact.Opposite` — The opposite of a Guitart exact square
+- `Mathlib.CategoryTheory.GuitartExact.Over` — Guitart exact squares involving `Over` categories
+- `Mathlib.CategoryTheory.GuitartExact.Prod` — External products of Guitart exact squares
+- `Mathlib.CategoryTheory.GuitartExact.Quotient` — Guitart exact squares and quotient categories
+- `Mathlib.CategoryTheory.GuitartExact.VerticalComposition` — Vertical composition of Guitart exact squares
+- `Mathlib.CategoryTheory.Inserter.Accessible` — Inserter categories are accessible
+- `Mathlib.CategoryTheory.Inserter.Basic` — Inserter categories
+- `Mathlib.CategoryTheory.Inserter.Limits` — (Co)limits of inserters
+- `Mathlib.CategoryTheory.IsConnected` — Connected category
+- `Mathlib.CategoryTheory.LocallyDirected` — Locally directed gluing
+- `Mathlib.CategoryTheory.NatIso` — Natural isomorphisms
+- `Mathlib.CategoryTheory.NatTrans` — Natural transformations
+- `Mathlib.CategoryTheory.Profunctor.Basic` — Profunctors
+- `Mathlib.CategoryTheory.Profunctor.Bicategory` — The Profunctor Bicategory
+- `Mathlib.CategoryTheory.Profunctor.Comp` — Composition of Profunctors
+- `Mathlib.CategoryTheory.Square` — The category of commutative squares
+- `Mathlib.CategoryTheory.Whiskering` — Whiskering
+
+## 3. Universal properties and the Yoneda lemma
+
+*Source:* E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 2 · 34 modules
+
+- `Mathlib.CategoryTheory.Generator.Abelian` — A complete abelian category with enough injectives and a separator has an injective coseparator
+- `Mathlib.CategoryTheory.Generator.Basic` — Separating and detecting sets
+- `Mathlib.CategoryTheory.Generator.HomologicalComplex` — Generators of the category of homological complexes
+- `Mathlib.CategoryTheory.Generator.Indization` — Separating set in the category of ind-objects
+- `Mathlib.CategoryTheory.Generator.Preadditive` — Separators in preadditive categories
+- `Mathlib.CategoryTheory.Generator.Presheaf` — Generators in the category of presheaves
+- `Mathlib.CategoryTheory.Generator.Sheaf` — Generators in the category of sheaves
+- `Mathlib.CategoryTheory.Generator.StrongGenerator` — Strong generators
+- `Mathlib.CategoryTheory.Generator.Type` — Generator of Type
+- `Mathlib.CategoryTheory.RepresentedBy` — `IsRepresentedBy` predicate
+- `Mathlib.CategoryTheory.RestrictedYoneda` — The restricted Yoneda functor
+- `Mathlib.CategoryTheory.ShrinkYoneda` — The Yoneda functor for locally small categories
+- `Mathlib.CategoryTheory.Subfunctor.Basic` — Subfunctor of types
+- `Mathlib.CategoryTheory.Subfunctor.Equalizer` — The equalizer of two morphisms of functors, as a subfunctor
+- `Mathlib.CategoryTheory.Subfunctor.Finite` — Subpresheaves that are generated by finitely many sections
+- `Mathlib.CategoryTheory.Subfunctor.Image` — The image of a subfunctor
+- `Mathlib.CategoryTheory.Subfunctor.OfSection` — The subpresheaf generated by a section
+- `Mathlib.CategoryTheory.Subfunctor.Sieves` — Sieves attached to subpresheaves
+- `Mathlib.CategoryTheory.Subfunctor.SubmonoidFunctor` — Functors of submonoids
+- `Mathlib.CategoryTheory.Subfunctor.Subobject` — Comparison between `Subfunctor`, `MonoOver` and `Subobject`
+- `Mathlib.CategoryTheory.Subobject.ArtinianObject` — Artinian objects
+- `Mathlib.CategoryTheory.Subobject.Basic` — Subobjects
+- `Mathlib.CategoryTheory.Subobject.Classifier.Defs` — Subobject Classifier
+- `Mathlib.CategoryTheory.Subobject.Comma` — Subobjects in the category of structured arrows
+- `Mathlib.CategoryTheory.Subobject.FactorThru` — Factoring through subobjects
+- `Mathlib.CategoryTheory.Subobject.HasCardinalLT` — Cardinality of Subobject
+- `Mathlib.CategoryTheory.Subobject.Lattice` — The lattice of subobjects
+- `Mathlib.CategoryTheory.Subobject.Limits` — Specific subobjects
+- `Mathlib.CategoryTheory.Subobject.MonoOver` — Monomorphisms over a fixed object
+- `Mathlib.CategoryTheory.Subobject.NoetherianObject` — Noetherian objects
+- `Mathlib.CategoryTheory.Subobject.Presheaf` — Subobjects presheaf
+- `Mathlib.CategoryTheory.Subobject.Types` — `Type u` is well-powered
+- `Mathlib.CategoryTheory.Subobject.WellPowered` — Well-powered categories
+- `Mathlib.CategoryTheory.Yoneda` — The Yoneda embedding
+
+## 4. Limits and colimits
+
+*Source:* E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 3 · 304 modules
+
+- `Mathlib.CategoryTheory.Adhesive.Basic` — Adhesive categories
+- `Mathlib.CategoryTheory.Adhesive.Over` — Adhesive structure on slice categories
+- `Mathlib.CategoryTheory.Adhesive.PushoutProduct` — Pushout-products in adhesive categories
+- `Mathlib.CategoryTheory.Adhesive.Subobject` — Subobjects in adhesive categories
+- `Mathlib.CategoryTheory.Distributive.Cartesian` — Distributive categories
+- `Mathlib.CategoryTheory.Distributive.Monoidal` — Distributive monoidal categories
+- `Mathlib.CategoryTheory.EffectiveEpi.Basic` — Effective epimorphisms
+- `Mathlib.CategoryTheory.EffectiveEpi.Comp` — Composition of effective epimorphisms
+- `Mathlib.CategoryTheory.EffectiveEpi.Coproduct` — Effective epimorphic families and coproducts
+- `Mathlib.CategoryTheory.EffectiveEpi.Enough` — Effectively enough objects in the image of a functor
+- `Mathlib.CategoryTheory.EffectiveEpi.Extensive` — Preserving and reflecting effective epis on extensive categories
+- `Mathlib.CategoryTheory.EffectiveEpi.Preserves` — Functors preserving effective epimorphisms
+- `Mathlib.CategoryTheory.Extensive` — Extensive categories
+- `Mathlib.CategoryTheory.Filtered.Basic` — Filtered categories
+- `Mathlib.CategoryTheory.Filtered.Connected` — Filtered categories are connected
+- `Mathlib.CategoryTheory.Filtered.CostructuredArrow` — Inferring Filteredness from Filteredness of Costructured Arrow Categories
+- `Mathlib.CategoryTheory.Filtered.Final` — Final functors with filtered (co)domain
+- `Mathlib.CategoryTheory.Filtered.FinallySmall` — Finally small filtered categories
+- `Mathlib.CategoryTheory.Filtered.Flat` — Pulling back filteredness along representably flat functors
+- `Mathlib.CategoryTheory.Filtered.Grothendieck` — Filteredness of Grothendieck construction
+- `Mathlib.CategoryTheory.Filtered.OfColimitCommutesFiniteLimit` — If colimits of shape `K` commute with finite limits, then `K` is filtered.
+- `Mathlib.CategoryTheory.Filtered.Small` — A functor from a small category to a filtered category factors through a small filtered category
+- `Mathlib.CategoryTheory.LiftingProperties.Adjunction` — Lifting properties and adjunction
+- `Mathlib.CategoryTheory.LiftingProperties.Basic` — Lifting properties
+- `Mathlib.CategoryTheory.LiftingProperties.Limits` — Lifting properties and (co)limits
+- `Mathlib.CategoryTheory.LiftingProperties.Over` — Lifting properties in Over categories
+- `Mathlib.CategoryTheory.LiftingProperties.ParametrizedAdjunction` — Lifting properties and parametrized adjunctions
+- `Mathlib.CategoryTheory.LiftingProperties.PushoutProduct` — Lifting properties and pushout-products / pullback-homs
+- `Mathlib.CategoryTheory.Limits.Bicones` — Bicones
+- `Mathlib.CategoryTheory.Limits.Chosen.End` — Chosen ends and coends
+- `Mathlib.CategoryTheory.Limits.ColimitLimit` — The morphism comparing a colimit of limits with the corresponding limit of colimits.
+- `Mathlib.CategoryTheory.Limits.Comma` — Limits and colimits in comma categories
+- `Mathlib.CategoryTheory.Limits.ConcreteCategory.Basic` — Facts about (co)limits of functors into concrete categories
+- `Mathlib.CategoryTheory.Limits.ConcreteCategory.Filtered` — Filtered colimits in concrete categories
+- `Mathlib.CategoryTheory.Limits.ConcreteCategory.WithAlgebraicStructures` — Colimits in ModuleCat
+- `Mathlib.CategoryTheory.Limits.ConeCategory` — Limits and the category of (co)cones
+- `Mathlib.CategoryTheory.Limits.Cones` — Cones and cocones
+- `Mathlib.CategoryTheory.Limits.Connected` — Connected limits
+- `Mathlib.CategoryTheory.Limits.ConstructLimitMap` — Morphisms between (co)filtered (co)limits
+- `Mathlib.CategoryTheory.Limits.Constructions.BinaryProducts` — Constructing binary product from pullbacks and terminal object.
+- `Mathlib.CategoryTheory.Limits.Constructions.EpiMono` — Relating monomorphisms and epimorphisms to limits and colimits
+- `Mathlib.CategoryTheory.Limits.Constructions.Equalizers` — Constructing equalizers from pullbacks and binary products.
+- `Mathlib.CategoryTheory.Limits.Constructions.EventuallyConstant` — Limits of eventually constant functors
+- `Mathlib.CategoryTheory.Limits.Constructions.Filtered` — Constructing colimits from finite colimits and filtered colimits
+- `Mathlib.CategoryTheory.Limits.Constructions.FiniteProductsOfBinaryProducts` — Constructing finite products from binary products and terminal.
+- `Mathlib.CategoryTheory.Limits.Constructions.LimitsOfProductsAndEqualizers` — Constructing limits from products and equalizers.
+- `Mathlib.CategoryTheory.Limits.Constructions.Over.Basic` — Limits in the over category
+- `Mathlib.CategoryTheory.Limits.Constructions.Over.Connected` — Connected limits in the over category
+- `Mathlib.CategoryTheory.Limits.Constructions.Over.Products` — Products in the over category
+- `Mathlib.CategoryTheory.Limits.Constructions.Pullbacks` — Constructing pullbacks from binary products and equalizers
+- `Mathlib.CategoryTheory.Limits.Constructions.WeaklyInitial` — Constructions related to weakly initial objects
+- `Mathlib.CategoryTheory.Limits.Constructions.WidePullbackOfTerminal` — Existence of wide pullbacks when the target object is terminal
+- `Mathlib.CategoryTheory.Limits.Constructions.ZeroObjects` — Limits involving zero objects
+- `Mathlib.CategoryTheory.Limits.Creates` — Creating (co)limits
+- `Mathlib.CategoryTheory.Limits.Elements` — Limits in the category of elements
+- `Mathlib.CategoryTheory.Limits.EpiMono` — Relation between mono/epi and pullback/pushout squares
+- `Mathlib.CategoryTheory.Limits.EssentiallySmall` — Limits over essentially small indexing categories
+- `Mathlib.CategoryTheory.Limits.ExactFunctor` — Bundled exact functors
+- `Mathlib.CategoryTheory.Limits.Filtered` — Filtered categories and limits
+- `Mathlib.CategoryTheory.Limits.FilteredColimitCommutesFiniteLimit` — Filtered colimits commute with finite limits.
+- `Mathlib.CategoryTheory.Limits.FilteredColimitCommutesProduct` — The IPC property
+- `Mathlib.CategoryTheory.Limits.Final` — Final and initial functors
+- `Mathlib.CategoryTheory.Limits.Final.Connected` — Characterization of connected categories using initial/final functors
+- `Mathlib.CategoryTheory.Limits.Final.ParallelPair` — Conditions for `parallelPair` to be initial
+- `Mathlib.CategoryTheory.Limits.Final.Type` — Action of an initial functor on sections
+- `Mathlib.CategoryTheory.Limits.FinallySmall` — Finally small categories
+- `Mathlib.CategoryTheory.Limits.FintypeCat` — (Co)limits in the category of finite types
+- `Mathlib.CategoryTheory.Limits.FormalCoproducts.Basic` — Formal Coproducts
+- `Mathlib.CategoryTheory.Limits.FormalCoproducts.Cech` — The Cech object for formal coproducts
+- `Mathlib.CategoryTheory.Limits.FormalCoproducts.ExtraDegeneracy` — Extradegeneracy for the Cech object
+- `Mathlib.CategoryTheory.Limits.Fubini` — A Fubini theorem for categorical (co)limits
+- `Mathlib.CategoryTheory.Limits.FullSubcategory` — Limits in full subcategories
+- `Mathlib.CategoryTheory.Limits.FunctorCategory.Basic` — (Co)limits in functor categories.
+- `Mathlib.CategoryTheory.Limits.FunctorCategory.BinaryBiproducts` — Biproducts in functor categories
+- `Mathlib.CategoryTheory.Limits.FunctorCategory.EpiMono` — Monomorphisms and epimorphisms in functor categories
+- `Mathlib.CategoryTheory.Limits.FunctorCategory.Filtered` — Functor categories have filtered colimits when the target category does
+- `Mathlib.CategoryTheory.Limits.FunctorCategory.Finite` — Functor categories have finite limits when the target category does
+- `Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Images` — The category of type-valued functors has images
+- `Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Kernels` — (Co)kernels in functor categories
+- `Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Products` — (Co)products in functor categories
+- `Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Pullbacks` — Pullbacks in functor categories
+- `Mathlib.CategoryTheory.Limits.FunctorCategory.Shapes.Terminal` — Initial and terminal objects in the category of functors
+- `Mathlib.CategoryTheory.Limits.FunctorToTypes` — Concrete description of (co)limits in functor categories
+- `Mathlib.CategoryTheory.Limits.HasExactLimitsOfShape` — Exact (co)limits
+- `Mathlib.CategoryTheory.Limits.HasLimits` — Existence of limits and colimits
+- `Mathlib.CategoryTheory.Limits.IndYoneda` — Ind- and pro- (co)yoneda lemmas
+- `Mathlib.CategoryTheory.Limits.Indization.Category` — The category of Ind-objects
+- `Mathlib.CategoryTheory.Limits.Indization.Equalizers` — Equalizers of ind-objects
+- `Mathlib.CategoryTheory.Limits.Indization.FilteredColimits` — Ind-objects are closed under filtered colimits
+- `Mathlib.CategoryTheory.Limits.Indization.IndObject` — Ind-objects
+- `Mathlib.CategoryTheory.Limits.Indization.LocallySmall` — There are only `v`-many natural transformations between Ind-objects
+- `Mathlib.CategoryTheory.Limits.Indization.ParallelPair` — Parallel pairs of natural transformations between ind-objects
+- `Mathlib.CategoryTheory.Limits.Indization.Products` — Ind-objects are closed under products
+- `Mathlib.CategoryTheory.Limits.IsConnected` — Colimits of connected index categories
+- `Mathlib.CategoryTheory.Limits.IsLimit` — Limits and colimits
+- `Mathlib.CategoryTheory.Limits.Lattice` — Limits in lattice categories are given by infimums and supremums.
+- `Mathlib.CategoryTheory.Limits.MonoCoprod` — Categories where inclusions into coproducts are monomorphisms
+- `Mathlib.CategoryTheory.Limits.MorphismProperty` — (Co)limits in subcategories of comma categories defined by morphism properties
+- `Mathlib.CategoryTheory.Limits.Opposites` — Limits in `C` give colimits in `Cᵒᵖ`.
+- `Mathlib.CategoryTheory.Limits.Over` — Limits and colimits in the over and under categories
+- `Mathlib.CategoryTheory.Limits.Pi` — Limits in the category of indexed families of objects.
+- `Mathlib.CategoryTheory.Limits.Preorder` — (Co)limits in a preorder category
+- `Mathlib.CategoryTheory.Limits.Presentation` — (Co)limit presentations
+- `Mathlib.CategoryTheory.Limits.Preserves.Basic` — Preservation and reflection of (co)limits.
+- `Mathlib.CategoryTheory.Limits.Preserves.Bifunctor` — Preservations of limits for bifunctors
+- `Mathlib.CategoryTheory.Limits.Preserves.BifunctorCokernel` — Action of bifunctors on cokernels
+- `Mathlib.CategoryTheory.Limits.Preserves.Creates.Finite` — Creation of finite limits
+- `Mathlib.CategoryTheory.Limits.Preserves.Creates.Opposites` — Limit creation properties of `Functor.op` and related constructions
+- `Mathlib.CategoryTheory.Limits.Preserves.Creates.Pullbacks` — Creation of limits and pullbacks
+- `Mathlib.CategoryTheory.Limits.Preserves.Filtered` — Preservation of filtered colimits and cofiltered limits.
+- `Mathlib.CategoryTheory.Limits.Preserves.Finite` — Preservation of finite (co)limits.
+- `Mathlib.CategoryTheory.Limits.Preserves.FunctorCategory` — Preservation of (co)limits in the functor category
+- `Mathlib.CategoryTheory.Limits.Preserves.Grothendieck` — Colimits on Grothendieck constructions preserving limits
+- `Mathlib.CategoryTheory.Limits.Preserves.Lattice` — Lattice Homs that Preserve Limits and Colimits
+- `Mathlib.CategoryTheory.Limits.Preserves.Limits` — Isomorphisms about functors which preserve (co)limits
+- `Mathlib.CategoryTheory.Limits.Preserves.Opposites` — Limit preservation properties of `Functor.op` and related constructions
+- `Mathlib.CategoryTheory.Limits.Preserves.Over` — Forgetful functor from `Over X` preserves cofiltered limits
+- `Mathlib.CategoryTheory.Limits.Preserves.Presheaf` — Finite-limit-preserving presheaves
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.AbelianImages` — Preservation of coimage-image comparisons
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts` — Preserving binary products
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Biproducts` — Preservation of biproducts
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Equalizers` — Preserving (co)equalizers
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Images` — Preserving images
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Kernels` — Preserving (co)kernels
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Multiequalizer` — Preservation of multicoequalizers
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Over` — If a functor preserves limits, so does the induced functor in the `Over` or `Under` category
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Preorder` — Preservation of well order continuous functors
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Products` — Preserving products
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Pullbacks` — Preserving pullbacks
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Square` — Preservation of pullback/pushout squares
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Terminal` — Preserving terminal object
+- `Mathlib.CategoryTheory.Limits.Preserves.Shapes.Zero` — Preservation of zero objects and zero morphisms
+- `Mathlib.CategoryTheory.Limits.Preserves.SigmaConst` — `sigmaConst.obj` preserves colimits
+- `Mathlib.CategoryTheory.Limits.Preserves.Ulift` — `ULift` creates small (co)limits
+- `Mathlib.CategoryTheory.Limits.Preserves.Yoneda` — Yoneda preserves certain colimits
+- `Mathlib.CategoryTheory.Limits.Presheaf` — Colimit of representables
+- `Mathlib.CategoryTheory.Limits.Set` — The functor from `Set X` to types preserves filtered colimits
+- `Mathlib.CategoryTheory.Limits.Shapes.BinaryBiproducts` — Binary biproducts
+- `Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts`
+- `Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryFan` — Binary fans and cofans
+- `Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.BinaryProducts` — Binary (co)products
+- `Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.ProdComparison` — Product comparison morphisms
+- `Mathlib.CategoryTheory.Limits.Shapes.BinaryProducts.WalkingPair` — Walking pairs
+- `Mathlib.CategoryTheory.Limits.Shapes.Biproducts` — Biproducts and binary biproducts
+- `Mathlib.CategoryTheory.Limits.Shapes.CombinedProducts` — Constructors for combining (co)fans
+- `Mathlib.CategoryTheory.Limits.Shapes.ConcreteCategory` — Limits in concrete categories
+- `Mathlib.CategoryTheory.Limits.Shapes.Connected` — Connected shapes
+- `Mathlib.CategoryTheory.Limits.Shapes.Countable` — Countable limits and colimits
+- `Mathlib.CategoryTheory.Limits.Shapes.Diagonal` — The diagonal object of a morphism.
+- `Mathlib.CategoryTheory.Limits.Shapes.DisjointCoproduct` — Disjoint coproducts
+- `Mathlib.CategoryTheory.Limits.Shapes.End` — Ends and coends
+- `Mathlib.CategoryTheory.Limits.Shapes.Equalizers` — Equalizers and coequalizers
+- `Mathlib.CategoryTheory.Limits.Shapes.Equivalence` — Transporting existence of specific limits across equivalences
+- `Mathlib.CategoryTheory.Limits.Shapes.FiniteLimits` — Categories with finite limits.
+- `Mathlib.CategoryTheory.Limits.Shapes.FiniteMultiequalizer` — Finiteness instances on multi-spans
+- `Mathlib.CategoryTheory.Limits.Shapes.FiniteProducts` — Categories with finite (co)products
+- `Mathlib.CategoryTheory.Limits.Shapes.FunctorToTypes` — Binary (co)products of type-valued functors
+- `Mathlib.CategoryTheory.Limits.Shapes.Grothendieck` — (Co)limits on the (strict) Grothendieck Construction
+- `Mathlib.CategoryTheory.Limits.Shapes.Images` — Categorical images
+- `Mathlib.CategoryTheory.Limits.Shapes.IsTerminal` — Initial and terminal objects in a category.
+- `Mathlib.CategoryTheory.Limits.Shapes.KernelPair` — Kernel pairs
+- `Mathlib.CategoryTheory.Limits.Shapes.Kernels` — Kernels and cokernels
+- `Mathlib.CategoryTheory.Limits.Shapes.Multiequalizer` — Multi-(co)equalizers
+- `Mathlib.CategoryTheory.Limits.Shapes.MultiequalizerPullback` — Multicoequalizers that are pushouts
+- `Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Basic` — Definitions and basic properties of normal monomorphisms and epimorphisms.
+- `Mathlib.CategoryTheory.Limits.Shapes.NormalMono.Equalizers` — Normal mono categories with finite products and kernels have all equalizers.
+- `Mathlib.CategoryTheory.Limits.Shapes.Opposites.Equalizers` — Equalizers and coequalizers in `C` and `Cᵒᵖ`
+- `Mathlib.CategoryTheory.Limits.Shapes.Opposites.Filtered` — Filtered colimits and cofiltered limits in `C` and `Cᵒᵖ`
+- `Mathlib.CategoryTheory.Limits.Shapes.Opposites.Kernels` — Kernels and cokernels in `C` and `Cᵒᵖ`
+- `Mathlib.CategoryTheory.Limits.Shapes.Opposites.Products` — Products and coproducts in `C` and `Cᵒᵖ`
+- `Mathlib.CategoryTheory.Limits.Shapes.Opposites.Pullbacks` — Pullbacks and pushouts in `C` and `Cᵒᵖ`
+- `Mathlib.CategoryTheory.Limits.Shapes.PiProd` — A product as a binary product
+- `Mathlib.CategoryTheory.Limits.Shapes.Preorder.Basic` — Limits and colimits indexed by preorders
+- `Mathlib.CategoryTheory.Limits.Shapes.Preorder.Fin` — Limits and colimits indexed by `Fin`
+- `Mathlib.CategoryTheory.Limits.Shapes.Preorder.HasIterationOfShape` — An assumption for constructions by transfinite induction
+- `Mathlib.CategoryTheory.Limits.Shapes.Preorder.PrincipalSeg` — Cocones associated to principal segments
+- `Mathlib.CategoryTheory.Limits.Shapes.Preorder.TransfiniteCompositionOfShape` — A structure to describe transfinite compositions
+- `Mathlib.CategoryTheory.Limits.Shapes.Preorder.WellOrderContinuous` — Continuity of functors from well-ordered types
+- `Mathlib.CategoryTheory.Limits.Shapes.Products` — Categorical (co)products
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Assoc` — Associativity of pullbacks
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.Basic` — Categorical pullbacks
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Categorical.CatCospanTransform` — Morphisms of categorical cospans.
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.ChosenPullback` — Chosen pullbacks
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Connected` — Pullbacks commute with connected limits
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Cospan` — Cospan & Span
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equalizer` — Equalizers as pullbacks of products
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Equifibered` — Equifibered natural transformation
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.EquifiberedLimits` — Functors equifibered over a fixed functor is closed under limits
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.HasPullback` — HasPullback
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Basic` — Pullback and pushout squares
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.BicartesianSq` — Bi-Cartesian squares
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Defs` — Pullback and pushout squares
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.IsPullback.Kernels` — Horizontal maps in a pullback square have the same kernel
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Iso` — The pullback of an isomorphism
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Mono` — Pullbacks and monomorphisms
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Pasting` — Pasting lemma
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackCone` — PullbackCone
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.PullbackObjObj` — Leibniz Constructions
+- `Mathlib.CategoryTheory.Limits.Shapes.Pullback.Square` — Commutative squares that are pushout or pullback squares
+- `Mathlib.CategoryTheory.Limits.Shapes.Reflexive` — Reflexive coequalizers
+- `Mathlib.CategoryTheory.Limits.Shapes.RegularMono` — Definitions and basic properties of regular monomorphisms and epimorphisms.
+- `Mathlib.CategoryTheory.Limits.Shapes.SequentialProduct` — ℕ-indexed products as sequential limits
+- `Mathlib.CategoryTheory.Limits.Shapes.SingleObj` — (Co)limits of functors out of `SingleObj M`
+- `Mathlib.CategoryTheory.Limits.Shapes.SplitCoequalizer` — Split coequalizers
+- `Mathlib.CategoryTheory.Limits.Shapes.SplitEqualizer` — Split Equalizers and Coequalizers
+- `Mathlib.CategoryTheory.Limits.Shapes.StrictInitial` — Strict initial objects
+- `Mathlib.CategoryTheory.Limits.Shapes.StrongEpi` — Strong epimorphisms
+- `Mathlib.CategoryTheory.Limits.Shapes.Terminal` — Initial and terminal objects in a category.
+- `Mathlib.CategoryTheory.Limits.Shapes.WideEqualizers` — Wide equalizers and wide coequalizers
+- `Mathlib.CategoryTheory.Limits.Shapes.WidePullbacks` — Wide pullbacks
+- `Mathlib.CategoryTheory.Limits.Shapes.ZeroMorphisms` — Zero morphisms and zero objects
+- `Mathlib.CategoryTheory.Limits.Shapes.ZeroObjects` — Zero objects
+- `Mathlib.CategoryTheory.Limits.Sifted` — Sifted categories
+- `Mathlib.CategoryTheory.Limits.Skeleton` — (Co)limits of the skeleton of a category
+- `Mathlib.CategoryTheory.Limits.SmallComplete` — Any small complete category is a preorder
+- `Mathlib.CategoryTheory.Limits.Types.CardinalFiltered` — κ-Filtered colimits in the category of types.
+- `Mathlib.CategoryTheory.Limits.Types.Coequalizers` — Coequalizers in Type
+- `Mathlib.CategoryTheory.Limits.Types.ColimitType` — The colimit type of a functor to types
+- `Mathlib.CategoryTheory.Limits.Types.ColimitTypeFiltered` — Filtered colimits of types
+- `Mathlib.CategoryTheory.Limits.Types.Colimits` — Colimits in the category of types
+- `Mathlib.CategoryTheory.Limits.Types.Coproducts` — Coproducts in `Type`
+- `Mathlib.CategoryTheory.Limits.Types.End` — Ends and coends in `Type`
+- `Mathlib.CategoryTheory.Limits.Types.Equalizers` — Equalizers in Type
+- `Mathlib.CategoryTheory.Limits.Types.Filtered` — Filtered colimits in the category of types.
+- `Mathlib.CategoryTheory.Limits.Types.Images` — Images in the category of types
+- `Mathlib.CategoryTheory.Limits.Types.Limits` — Limits in the category of types.
+- `Mathlib.CategoryTheory.Limits.Types.Multicoequalizer` — Multicoequalizers in the category of types
+- `Mathlib.CategoryTheory.Limits.Types.Multiequalizer` — Multiequalizers in Type
+- `Mathlib.CategoryTheory.Limits.Types.PreservesLimit` — Presheaves of types which preserves a limit
+- `Mathlib.CategoryTheory.Limits.Types.Products` — Products in `Type`
+- `Mathlib.CategoryTheory.Limits.Types.Pullbacks` — Pullbacks in the category of types
+- `Mathlib.CategoryTheory.Limits.Types.Pushouts` — Pushouts in `Type`
+- `Mathlib.CategoryTheory.Limits.Types.Yoneda` — Cones and limits
+- `Mathlib.CategoryTheory.Limits.Unit` — `Discrete PUnit` has limits and colimits
+- `Mathlib.CategoryTheory.Limits.VanKampen` — Universal colimits and van Kampen colimits
+- `Mathlib.CategoryTheory.Limits.WeakLimits.Basic` — Weak limits
+- `Mathlib.CategoryTheory.Limits.WeakLimits.WeakEqualizers` — Weak equalizers
+- `Mathlib.CategoryTheory.Limits.WeakLimits.WeakKernels` — Weak kernels
+- `Mathlib.CategoryTheory.Limits.WeakLimits.WeakPullbacks` — Weak pullbacks
+- `Mathlib.CategoryTheory.Limits.Weighted.HasWeightedLimit` — Weighted limits
+- `Mathlib.CategoryTheory.Limits.Weighted.PreservesLimit` — Weighted limits preserve limits on the weight variable
+- `Mathlib.CategoryTheory.Limits.Yoneda` — Limit properties relating to the (co)yoneda embedding.
+- `Mathlib.CategoryTheory.MorphismProperty.Basic` — Properties of morphisms
+- `Mathlib.CategoryTheory.MorphismProperty.Comma` — Subcategories of comma categories defined by morphism properties
+- `Mathlib.CategoryTheory.MorphismProperty.CommaSites` — Sites on `P.Over ⊤ X`
+- `Mathlib.CategoryTheory.MorphismProperty.Composition` — Compatibilities of properties of morphisms with respect to composition
+- `Mathlib.CategoryTheory.MorphismProperty.Concrete` — Morphism properties defined in concrete categories
+- `Mathlib.CategoryTheory.MorphismProperty.Descent` — Descent of morphism properties
+- `Mathlib.CategoryTheory.MorphismProperty.Factorization` — The factorization axiom
+- `Mathlib.CategoryTheory.MorphismProperty.FunctorCategory` — Stability properties of morphism properties on functor categories
+- `Mathlib.CategoryTheory.MorphismProperty.HasCardinalLT` — Properties of morphisms that are bounded by a cardinal
+- `Mathlib.CategoryTheory.MorphismProperty.Ind` — Ind and pro-properties
+- `Mathlib.CategoryTheory.MorphismProperty.IsInvertedBy` — Morphism properties that are inverted by a functor
+- `Mathlib.CategoryTheory.MorphismProperty.IsSmall` — Small classes of morphisms
+- `Mathlib.CategoryTheory.MorphismProperty.LiftingProperty` — Left and right lifting properties
+- `Mathlib.CategoryTheory.MorphismProperty.Limits` — Relation of morphism properties with limits
+- `Mathlib.CategoryTheory.MorphismProperty.Local` — Locality conditions on morphism properties
+- `Mathlib.CategoryTheory.MorphismProperty.LocalClosure` — Local closure of morphism properties
+- `Mathlib.CategoryTheory.MorphismProperty.LocalEpi` — Local epimorphisms with respect to an object property
+- `Mathlib.CategoryTheory.MorphismProperty.OfObjectProperty` — Morphism properties from object properties
+- `Mathlib.CategoryTheory.MorphismProperty.OverAdjunction` — Adjunction of pushforward and pullback in `P.Over Q X`
+- `Mathlib.CategoryTheory.MorphismProperty.Quotient` — Classes of morphisms induced on quotient categories
+- `Mathlib.CategoryTheory.MorphismProperty.Representable` — Relatively representable morphisms
+- `Mathlib.CategoryTheory.MorphismProperty.Retract` — Stability under retracts
+- `Mathlib.CategoryTheory.MorphismProperty.RetractArgument` — The retract argument
+- `Mathlib.CategoryTheory.MorphismProperty.TransfiniteComposition` — Classes of morphisms that are stable under transfinite composition
+- `Mathlib.CategoryTheory.MorphismProperty.WeakFactorizationSystem` — Weak factorization systems
+- `Mathlib.CategoryTheory.Noetherian` — Artinian and Noetherian categories
+- `Mathlib.CategoryTheory.Presentable.Adjunction` — Presentable objects and adjunctions
+- `Mathlib.CategoryTheory.Presentable.Basic` — Presentable objects
+- `Mathlib.CategoryTheory.Presentable.CardinalDirectedPoset` — The κ-accessible category of κ-directed posets
+- `Mathlib.CategoryTheory.Presentable.CardinalFilteredPresentation` — Presentable generators
+- `Mathlib.CategoryTheory.Presentable.CardinalPure` — Pure subobjects
+- `Mathlib.CategoryTheory.Presentable.ColimitPresentation` — Presentation of a colimit of objects equipped with a presentation
+- `Mathlib.CategoryTheory.Presentable.Comma` — Comma categories are accessible
+- `Mathlib.CategoryTheory.Presentable.Dense` — `κ`-presentable objects form a dense subcategory
+- `Mathlib.CategoryTheory.Presentable.Directed` — `κ`-filtered categories and `κ`-directed poset
+- `Mathlib.CategoryTheory.Presentable.EssentiallyLarge` — Accessible categories are essentially large
+- `Mathlib.CategoryTheory.Presentable.Finite` — Finitely Presentable Objects
+- `Mathlib.CategoryTheory.Presentable.IsCardinalFiltered` — κ-filtered category
+- `Mathlib.CategoryTheory.Presentable.IsDiscrete` — Presentable objects in discrete categories
+- `Mathlib.CategoryTheory.Presentable.Limits` — Colimits of presentable objects
+- `Mathlib.CategoryTheory.Presentable.LocallyPresentable` — Locally presentable and accessible categories
+- `Mathlib.CategoryTheory.Presentable.OrthogonalReflection` — The Orthogonal-reflection construction
+- `Mathlib.CategoryTheory.Presentable.PreservesCardinalPresentable` — Functors which preserve `κ`-presentable objects
+- `Mathlib.CategoryTheory.Presentable.Presheaf` — Categories of presheaves are locally presentable
+- `Mathlib.CategoryTheory.Presentable.Retracts` — Presentable objects are stable under retracts
+- `Mathlib.CategoryTheory.Presentable.SharplyLT.Basic` — Sharply smaller regular cardinals
+- `Mathlib.CategoryTheory.Presentable.SharplyLT.Lemmas` — Lemmas about sharply smaller regular cardinals
+- `Mathlib.CategoryTheory.Presentable.SolutionSetCondition` — Accessible functors satisfy the solution set condition
+- `Mathlib.CategoryTheory.Presentable.StrongGenerator` — Locally presentable categories and strong generators
+- `Mathlib.CategoryTheory.Presentable.Type` — Presentable objects in Type
+- `Mathlib.CategoryTheory.Presentable.Uniformization` — The uniformization theorem
+- `Mathlib.CategoryTheory.RegularCategory.Basic` — Regular categories
+- `Mathlib.CategoryTheory.SmallObject.Basic` — The small object argument
+- `Mathlib.CategoryTheory.SmallObject.Construction` — Construction for the small object argument
+- `Mathlib.CategoryTheory.SmallObject.IsCardinalForSmallObjectArgument` — Cardinals that are suitable for the small object argument
+- `Mathlib.CategoryTheory.SmallObject.Iteration.Basic` — Transfinite iterations of a successor structure
+- `Mathlib.CategoryTheory.SmallObject.Iteration.ExtendToSucc` — Extension of a functor from `Set.Iic j` to `Set.Iic (Order.succ j)`
+- `Mathlib.CategoryTheory.SmallObject.Iteration.FunctorOfCocone` — The functor from `Set.Iic j` deduced from a cocone
+- `Mathlib.CategoryTheory.SmallObject.Iteration.Nonempty` — Existence of the iteration of a successor structure
+- `Mathlib.CategoryTheory.SmallObject.TransfiniteCompositionLifting` — The left lifting property is stable under transfinite composition
+- `Mathlib.CategoryTheory.SmallObject.TransfiniteIteration` — The transfinite iteration of a successor structure
+- `Mathlib.CategoryTheory.SmallObject.WellOrderInductionData` — Limits of inverse systems indexed by well-ordered types
+
+## 5. Adjunctions
+
+*Source:* E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 4 · 26 modules
+
+- `Mathlib.CategoryTheory.Adjunction.Additive` — Adjunctions between additive functors.
+- `Mathlib.CategoryTheory.Adjunction.AdjointFunctorTheorems` — Adjoint functor theorem
+- `Mathlib.CategoryTheory.Adjunction.Basic` — Adjunctions between functors
+- `Mathlib.CategoryTheory.Adjunction.Comma` — Properties of comma categories relating to adjunctions
+- `Mathlib.CategoryTheory.Adjunction.CompositionIso` — Compatibilities for left adjoints from compatibilities satisfied by right adjoints
+- `Mathlib.CategoryTheory.Adjunction.Evaluation` — Adjunctions involving evaluation
+- `Mathlib.CategoryTheory.Adjunction.FullyFaithful` — Adjoints of fully faithful functors
+- `Mathlib.CategoryTheory.Adjunction.FullyFaithfulLimits` — Preservation of colimits and reflective adjunctions
+- `Mathlib.CategoryTheory.Adjunction.Lifting.Left` — Adjoint lifting
+- `Mathlib.CategoryTheory.Adjunction.Lifting.Right` — Adjoint lifting
+- `Mathlib.CategoryTheory.Adjunction.Limits` — Adjunctions and limits
+- `Mathlib.CategoryTheory.Adjunction.Mates` — Mate of natural transformations
+- `Mathlib.CategoryTheory.Adjunction.Opposites` — Opposite adjunctions
+- `Mathlib.CategoryTheory.Adjunction.Parametrized` — Adjunctions with a parameter
+- `Mathlib.CategoryTheory.Adjunction.ParametrizedLimits` — Parametrized adjunctions and limits
+- `Mathlib.CategoryTheory.Adjunction.PartialAdjoint` — Domain of definition of the partial left adjoint
+- `Mathlib.CategoryTheory.Adjunction.Quadruple` — Adjoint quadruples
+- `Mathlib.CategoryTheory.Adjunction.Reflective` — Reflective functors
+- `Mathlib.CategoryTheory.Adjunction.Restrict` — Restricting adjunctions
+- `Mathlib.CategoryTheory.Adjunction.Triple` — Adjoint triples
+- `Mathlib.CategoryTheory.Adjunction.Unique` — Uniqueness of adjoints
+- `Mathlib.CategoryTheory.Adjunction.Whiskering` — Whiskering of adjunctions
+- `Mathlib.CategoryTheory.LocallyCartesianClosed.ChosenPullbacksAlong` — Chosen pullbacks along a morphism
+- `Mathlib.CategoryTheory.LocallyCartesianClosed.ExponentiableMorphism` — Exponentiable morphisms
+- `Mathlib.CategoryTheory.LocallyCartesianClosed.Over` — Cartesian monoidal structure on slices induced by chosen pullbacks
+- `Mathlib.CategoryTheory.LocallyCartesianClosed.Sections` — The section functor as a right adjoint to the toOver functor
+
+## 6. Monads
+
+*Source:* E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 5 · 12 modules
+
+- `Mathlib.CategoryTheory.Monad.Adjunction` — Adjunctions and (co)monads
+- `Mathlib.CategoryTheory.Monad.Algebra` — Eilenberg-Moore (co)algebras for a (co)monad
+- `Mathlib.CategoryTheory.Monad.Basic` — Monads
+- `Mathlib.CategoryTheory.Monad.Coequalizer` — Special coequalizers associated to a monad
+- `Mathlib.CategoryTheory.Monad.Comonadicity` — Comonadicity theorems
+- `Mathlib.CategoryTheory.Monad.Equalizer` — Special equalizers associated to a comonad
+- `Mathlib.CategoryTheory.Monad.EquivMon` — The equivalence between `Monad C` and `Mon (C ⥤ C)`.
+- `Mathlib.CategoryTheory.Monad.Kleisli` — Kleisli category on a (co)monad
+- `Mathlib.CategoryTheory.Monad.Limits` — Limits and colimits in the category of (co)algebras
+- `Mathlib.CategoryTheory.Monad.Monadicity` — Monadicity theorems
+- `Mathlib.CategoryTheory.Monad.Products` — Algebras for the coproduct monad
+- `Mathlib.CategoryTheory.Monad.Types` — Convert from `Monad` (i.e. Lean's `Type`-based monads) to `CategoryTheory.Monad`
+
+# Part 2. Additional structure
+
+## 7. Monoidal and enriched categories
+
+*Source:* T. Leinster, *Basic Category Theory* (CUP 2014; arXiv:1612.09375, CC BY), Appendix; Riehl §3.7 · 161 modules
+
+- `Mathlib.CategoryTheory.Bicategory.Adjunction.Adj` — The bicategory of adjunctions in a bicategory
+- `Mathlib.CategoryTheory.Bicategory.Adjunction.Basic` — Adjunctions in bicategories
+- `Mathlib.CategoryTheory.Bicategory.Adjunction.Cat` — Adjunctions in `Cat`
+- `Mathlib.CategoryTheory.Bicategory.Adjunction.Mate` — Mates in bicategories
+- `Mathlib.CategoryTheory.Bicategory.Basic` — Bicategories
+- `Mathlib.CategoryTheory.Bicategory.CatEnriched` — The strict bicategory associated to a Cat-enriched category
+- `Mathlib.CategoryTheory.Bicategory.Coherence` — The coherence theorem for bicategories
+- `Mathlib.CategoryTheory.Bicategory.End` — Endomorphisms of an object in a bicategory, as a monoidal category.
+- `Mathlib.CategoryTheory.Bicategory.EqToHom` — `eqToHom` in bicategories
+- `Mathlib.CategoryTheory.Bicategory.Extension` — Extensions and lifts in bicategories
+- `Mathlib.CategoryTheory.Bicategory.Free` — Free bicategories
+- `Mathlib.CategoryTheory.Bicategory.Functor.Cat` — Pseudofunctors to Cat
+- `Mathlib.CategoryTheory.Bicategory.Functor.Cat.ObjectProperty` — Properties of objects in target categories of a pseudofunctor to `Cat`
+- `Mathlib.CategoryTheory.Bicategory.Functor.Lax` — Lax functors
+- `Mathlib.CategoryTheory.Bicategory.Functor.LocallyDiscrete` — Pseudofunctors from locally discrete bicategories
+- `Mathlib.CategoryTheory.Bicategory.Functor.Oplax` — Oplax functors
+- `Mathlib.CategoryTheory.Bicategory.Functor.Prelax` — Prelax functors
+- `Mathlib.CategoryTheory.Bicategory.Functor.Pseudofunctor` — Pseudofunctors
+- `Mathlib.CategoryTheory.Bicategory.Functor.StrictPseudofunctor` — Strict pseudofunctors
+- `Mathlib.CategoryTheory.Bicategory.Functor.StrictlyUnitary` — Strictly unitary lax functors and pseudofunctors
+- `Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Lax` — Bicategories of lax functors
+- `Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Oplax` — Bicategories of oplax functors
+- `Mathlib.CategoryTheory.Bicategory.FunctorBicategory.Pseudo` — The bicategory of pseudofunctors
+- `Mathlib.CategoryTheory.Bicategory.Grothendieck` — The Grothendieck and CoGrothendieck constructions
+- `Mathlib.CategoryTheory.Bicategory.InducedBicategory` — Induced bicategories
+- `Mathlib.CategoryTheory.Bicategory.Kan.Adjunction` — Adjunctions as Kan extensions
+- `Mathlib.CategoryTheory.Bicategory.Kan.HasKan` — Existence of Kan extensions and Kan lifts in bicategories
+- `Mathlib.CategoryTheory.Bicategory.Kan.IsKan` — Kan extensions and Kan lifts in bicategories
+- `Mathlib.CategoryTheory.Bicategory.LocallyDiscrete` — Locally discrete bicategories
+- `Mathlib.CategoryTheory.Bicategory.LocallyGroupoid` — (2,1)-categories
+- `Mathlib.CategoryTheory.Bicategory.Modification.Lax` — Modifications between transformations of lax functors
+- `Mathlib.CategoryTheory.Bicategory.Modification.Oplax` — Modifications between transformations of oplax functors
+- `Mathlib.CategoryTheory.Bicategory.Modification.Pseudo` — Modifications between transformations of pseudofunctors
+- `Mathlib.CategoryTheory.Bicategory.Monad.Basic` — Comonads in a bicategory
+- `Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Lax` — Transformations between lax functors
+- `Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Oplax` — Transformations between oplax functors
+- `Mathlib.CategoryTheory.Bicategory.NaturalTransformation.Pseudo` — Strong transformations of pseudofunctors
+- `Mathlib.CategoryTheory.Bicategory.Opposites` — Opposite bicategories
+- `Mathlib.CategoryTheory.Bicategory.Product` — Cartesian products of bicategories
+- `Mathlib.CategoryTheory.Bicategory.RetractArrow` — Retracts of 1-morphisms in bicategories
+- `Mathlib.CategoryTheory.Bicategory.SingleObj` — Promoting a monoidal category to a single object bicategory.
+- `Mathlib.CategoryTheory.Bicategory.Span.Basic` — Bicategories of spans in a category
+- `Mathlib.CategoryTheory.Bicategory.Strict.Basic` — Strict bicategories
+- `Mathlib.CategoryTheory.Bicategory.Strict.Pseudofunctor` — Pseudofunctors from strict bicategory
+- `Mathlib.CategoryTheory.Bicategory.Yoneda` — 2-Yoneda embedding
+- `Mathlib.CategoryTheory.CopyDiscardCategory.Basic` — Copy-Discard Categories
+- `Mathlib.CategoryTheory.CopyDiscardCategory.Cartesian` — Cartesian Categories as Copy-Discard Categories
+- `Mathlib.CategoryTheory.CopyDiscardCategory.Deterministic` — Deterministic Morphisms in Copy-Discard Categories
+- `Mathlib.CategoryTheory.CopyDiscardCategory.Widesubcategory` — Copy-discard structures on wide subcategories
+- `Mathlib.CategoryTheory.Enriched.Basic` — Enriched categories
+- `Mathlib.CategoryTheory.Enriched.EnrichedCat` — The bicategory of `V`-enriched categories
+- `Mathlib.CategoryTheory.Enriched.FunctorCategory` — Functor categories are enriched
+- `Mathlib.CategoryTheory.Enriched.HomCongr` — Congruence of enriched homs
+- `Mathlib.CategoryTheory.Enriched.Limits.HasConicalLimits` — Existence of conical limits
+- `Mathlib.CategoryTheory.Enriched.Limits.HasConicalProducts` — Existence of conical products
+- `Mathlib.CategoryTheory.Enriched.Limits.HasConicalPullbacks` — Existence of conical pullbacks
+- `Mathlib.CategoryTheory.Enriched.Limits.HasConicalTerminal` — Existence of conical terminal objects
+- `Mathlib.CategoryTheory.Enriched.Opposite` — The opposite category of an enriched category
+- `Mathlib.CategoryTheory.Enriched.Ordinary.Basic` — Enriched ordinary categories
+- `Mathlib.CategoryTheory.MarkovCategory.Basic` — Markov Categories
+- `Mathlib.CategoryTheory.MarkovCategory.Positive` — Positive Categories
+- `Mathlib.CategoryTheory.Monoidal.Action.Basic` — Actions from a monoidal category on a category
+- `Mathlib.CategoryTheory.Monoidal.Action.End` — Actions as monoidal functors to endofunctor categories
+- `Mathlib.CategoryTheory.Monoidal.Action.LinearFunctor` — Functors that are linear with respect to an action
+- `Mathlib.CategoryTheory.Monoidal.Action.Opposites` — Actions from the monoidal opposite of a category.
+- `Mathlib.CategoryTheory.Monoidal.Arrow` — Monoidal structure on the arrow category of a cartesian closed category.
+- `Mathlib.CategoryTheory.Monoidal.Bimod` — The category of bimodule objects over a pair of monoid objects.
+- `Mathlib.CategoryTheory.Monoidal.Bimon_` — The category of bimonoids in a braided monoidal category.
+- `Mathlib.CategoryTheory.Monoidal.Braided.Basic` — Braided and symmetric monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.Braided.Multifunctor` — Constructing braided categories from natural transformations between multifunctors
+- `Mathlib.CategoryTheory.Monoidal.Braided.Opposite` — Braided category structures on opposite categories
+- `Mathlib.CategoryTheory.Monoidal.Braided.PushoutObjObj` — Pushout-tensor-products and the braiding
+- `Mathlib.CategoryTheory.Monoidal.Braided.Reflection` — Day's reflection theorem
+- `Mathlib.CategoryTheory.Monoidal.Braided.Transport` — Transport a symmetric monoidal structure along an equivalence of categories
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.Basic` — Categories with chosen finite products
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.Cat` — Chosen finite products in `Cat`
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.CommGrp_` — Yoneda embedding of `CommGrp C`
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.CommMon_` — Yoneda embedding of `CommMon C`
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.Comon_` — Comonoid objects in a Cartesian monoidal category.
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.FunctorCategory` — Functor categories have chosen finite products
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.Grp` — Yoneda embedding of `Grp C`
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.GrpLimits` — Limits in `Grp C`
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.InfSemilattice` — The preorder category of a meet-semilattice with a greatest element is Cartesian monoidal
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.Mod` — Module objects in cartesian monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.Mon` — Yoneda embedding of `Mon C`
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.Normal` — Normal subgroup objects
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.Over` — `CartesianMonoidalCategory` for `Over X`
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.Ring` — Yoneda embedding of `RingCatObj C`
+- `Mathlib.CategoryTheory.Monoidal.Cartesian.ShrinkYoneda` — The Yoneda embedding for monoid objects for locally small categories
+- `Mathlib.CategoryTheory.Monoidal.Category` — Monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.Center` — Half braidings and the Drinfeld center of a monoidal category
+- `Mathlib.CategoryTheory.Monoidal.Closed.Basic` — Closed monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.Closed.Braided` — Closed braided monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.Closed.Cartesian` — Cartesian closed categories
+- `Mathlib.CategoryTheory.Monoidal.Closed.Enrichment` — A closed monoidal category is enriched in itself
+- `Mathlib.CategoryTheory.Monoidal.Closed.Functor` — Cartesian closed functors
+- `Mathlib.CategoryTheory.Monoidal.Closed.FunctorCategory.Basic` — Functor categories are monoidal closed
+- `Mathlib.CategoryTheory.Monoidal.Closed.FunctorCategory.Complete` — Functors into a complete monoidal closed category form a monoidal closed category.
+- `Mathlib.CategoryTheory.Monoidal.Closed.FunctorCategory.Groupoid` — Functors from a groupoid into a monoidal closed category form a monoidal closed category.
+- `Mathlib.CategoryTheory.Monoidal.Closed.FunctorToTypes` — Functors to Type are closed.
+- `Mathlib.CategoryTheory.Monoidal.Closed.Ideal` — Exponential ideals
+- `Mathlib.CategoryTheory.Monoidal.Closed.InternalCurrying` — The currying-uncurrying isomorphism between internal homs of a closed monoidal category
+- `Mathlib.CategoryTheory.Monoidal.Closed.Transport` — Transporting a closed monoidal structure along an equivalence of categories
+- `Mathlib.CategoryTheory.Monoidal.Closed.Types` — Cartesian closure of Type
+- `Mathlib.CategoryTheory.Monoidal.Closed.Zero` — A Cartesian closed category with zero object is trivial
+- `Mathlib.CategoryTheory.Monoidal.CoherenceLemmas` — Lemmas which are consequences of monoidal coherence
+- `Mathlib.CategoryTheory.Monoidal.CommComon_` — The category of commutative comonoids in a braided monoidal category.
+- `Mathlib.CategoryTheory.Monoidal.CommGrp_` — The category of commutative groups in a Cartesian monoidal category
+- `Mathlib.CategoryTheory.Monoidal.CommMon_` — The category of commutative monoids in a braided monoidal category.
+- `Mathlib.CategoryTheory.Monoidal.Comon_` — The category of comonoids in a monoidal category.
+- `Mathlib.CategoryTheory.Monoidal.Conv` — The convolution monoid.
+- `Mathlib.CategoryTheory.Monoidal.DayConvolution` — Day convolution monoidal structure
+- `Mathlib.CategoryTheory.Monoidal.DayConvolution.Braided` — Braidings for Day convolution
+- `Mathlib.CategoryTheory.Monoidal.DayConvolution.Closed` — Internal homs for day convolution
+- `Mathlib.CategoryTheory.Monoidal.DayConvolution.DayFunctor` — Day functors
+- `Mathlib.CategoryTheory.Monoidal.Discrete` — Monoids as discrete monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.End` — Endofunctors as a monoidal category.
+- `Mathlib.CategoryTheory.Monoidal.ExternalProduct.Basic` — External product of diagrams in a monoidal category
+- `Mathlib.CategoryTheory.Monoidal.ExternalProduct.KanExtension` — Preservation of pointwise left Kan extensions by external products
+- `Mathlib.CategoryTheory.Monoidal.Free.Basic` — The free monoidal category over a type
+- `Mathlib.CategoryTheory.Monoidal.Free.Coherence` — The monoidal coherence theorem
+- `Mathlib.CategoryTheory.Monoidal.Functor` — (Lax) monoidal functors
+- `Mathlib.CategoryTheory.Monoidal.Functor.Types` — Convert from `Applicative` to `CategoryTheory.Functor.LaxMonoidal`
+- `Mathlib.CategoryTheory.Monoidal.FunctorCategory` — Monoidal structure on `C ⥤ D` when `D` is monoidal.
+- `Mathlib.CategoryTheory.Monoidal.Grp` — The category of groups in a Cartesian monoidal category
+- `Mathlib.CategoryTheory.Monoidal.Hopf_` — The category of Hopf monoids in a braided monoidal category.
+- `Mathlib.CategoryTheory.Monoidal.Internal.FunctorCategory` — `Mon (C ⥤ D) ≌ C ⥤ Mon D`
+- `Mathlib.CategoryTheory.Monoidal.Internal.Limits` — Limits of monoid objects.
+- `Mathlib.CategoryTheory.Monoidal.Internal.Module` — `Mon (ModuleCat R) ≌ AlgCat R`
+- `Mathlib.CategoryTheory.Monoidal.Internal.Types.Basic` — `Mon Type u ≌ MonCat.{u}`
+- `Mathlib.CategoryTheory.Monoidal.Internal.Types.CommGrp_` — `CommGrp (Type u) ≌ CommGrpCat.{u}`
+- `Mathlib.CategoryTheory.Monoidal.Internal.Types.Grp` — `Grp (Type u) ≌ GrpCat.{u}`
+- `Mathlib.CategoryTheory.Monoidal.Limits.Basic` — `lim : (J ⥤ C) ⥤ C` is lax monoidal when `C` is a monoidal category.
+- `Mathlib.CategoryTheory.Monoidal.Limits.Cokernels` — Tensor products of cokernels
+- `Mathlib.CategoryTheory.Monoidal.Limits.Colimits` — Tensor product of colimits
+- `Mathlib.CategoryTheory.Monoidal.Limits.HasLimits` — Compatibility lemmas for limits and colimits in a monoidal category
+- `Mathlib.CategoryTheory.Monoidal.Limits.Preserves` — Miscellany about preservation of (co)limits in monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.Limits.Shapes.Pullback` — Pullbacks and pushouts in a monoidal category
+- `Mathlib.CategoryTheory.Monoidal.Linear` — Linear monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.Mod` — The category of module objects over a monoid object.
+- `Mathlib.CategoryTheory.Monoidal.Mon` — The category of monoids in a monoidal category.
+- `Mathlib.CategoryTheory.Monoidal.Multifunctor` — Constructing monoidal categories and monoidal functors from multifunctors
+- `Mathlib.CategoryTheory.Monoidal.NaturalTransformation` — Monoidal natural transformations
+- `Mathlib.CategoryTheory.Monoidal.OfHasFiniteProducts` — The natural monoidal structure on any category with finite (co)products.
+- `Mathlib.CategoryTheory.Monoidal.Opposite` — Monoidal opposites
+- `Mathlib.CategoryTheory.Monoidal.Opposite.Mon` — Monoid objects internal to monoidal opposites
+- `Mathlib.CategoryTheory.Monoidal.Preadditive` — Preadditive monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.PushoutProduct` — Leibniz constructions associated to monoidal categories.
+- `Mathlib.CategoryTheory.Monoidal.Rigid.Basic` — Rigid (autonomous) monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.Rigid.Braided` — Deriving `RigidCategory` instance for braided and left/right rigid categories.
+- `Mathlib.CategoryTheory.Monoidal.Rigid.Functor` — Dual Functors for Rigid Categories
+- `Mathlib.CategoryTheory.Monoidal.Rigid.FunctorCategory` — Functors from a groupoid into a right/left rigid category form a right/left rigid category.
+- `Mathlib.CategoryTheory.Monoidal.Rigid.OfEquivalence` — Transport rigid structures over a monoidal equivalence.
+- `Mathlib.CategoryTheory.Monoidal.Ring` — Ring objects in cartesian monoidal categories
+- `Mathlib.CategoryTheory.Monoidal.Skeleton` — The monoid on the skeleton of a monoidal category
+- `Mathlib.CategoryTheory.Monoidal.Subcategory` — Full monoidal subcategories
+- `Mathlib.CategoryTheory.Monoidal.Tor` — Tor, the left-derived functor of tensor product
+- `Mathlib.CategoryTheory.Monoidal.Transport` — Transport a monoidal structure along an equivalence.
+- `Mathlib.CategoryTheory.Monoidal.Types.Basic` — The category of types is a (symmetric) monoidal category
+- `Mathlib.CategoryTheory.Monoidal.Types.Coyoneda` — `(𝟙_ C ⟶ -)` is a lax monoidal functor to `Type`
+- `Mathlib.CategoryTheory.Monoidal.Widesubcategory` — Monoidal structures on wide subcategories
+
+## 8. Additive, abelian and triangulated categories
+
+*Source:* Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X, §1 · 201 modules
+
+- `Mathlib.CategoryTheory.Abelian.Basic` — Abelian categories
+- `Mathlib.CategoryTheory.Abelian.CommSq` — The exact sequence attached to a pushout square
+- `Mathlib.CategoryTheory.Abelian.DiagramLemmas.Four` — The four and five lemmas
+- `Mathlib.CategoryTheory.Abelian.DiagramLemmas.KernelCokernelComp` — Long exact sequence for the kernel and cokernel of a composition
+- `Mathlib.CategoryTheory.Abelian.EpiWithInjectiveKernel` — Epimorphisms with an injective kernel
+- `Mathlib.CategoryTheory.Abelian.Exact` — Exact sequences in abelian categories
+- `Mathlib.CategoryTheory.Abelian.Ext` — Ext
+- `Mathlib.CategoryTheory.Abelian.Flat.Basic` — Flat objects
+- `Mathlib.CategoryTheory.Abelian.FreydMitchell` — The Freyd-Mitchell embedding theorem
+- `Mathlib.CategoryTheory.Abelian.FunctorCategory` — If `D` is abelian, then the functor category `C ⥤ D` is also abelian.
+- `Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Basic` — Grothendieck Axioms
+- `Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Colim` — Exactness of colimits
+- `Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Connected` — Pulling back connected colimits
+- `Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.FunctorCategory` — AB axioms in functor categories
+- `Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Indization` — AB axioms in the category of ind-objects
+- `Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.PresheafOfModules` — The category of presheaves of modules is Grothendieck abelian
+- `Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Sheaf` — AB axioms in sheaf categories
+- `Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.SheafOfModules` — The category of sheaves of modules is Grothendieck abelian
+- `Mathlib.CategoryTheory.Abelian.GrothendieckAxioms.Types` — The category of types satisfies Grothendieck's AB5 axiom
+- `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Basic` — Grothendieck categories
+- `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ColimCoyoneda` — Morphisms to a colimit in a Grothendieck abelian category
+- `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Coseparator` — Grothendieck categories have a coseparator
+- `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.EnoughInjectives` — Grothendieck abelian categories have enough injectives
+- `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HasExt` — Ext in Grothendieck abelian categories
+- `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.HomologyFunctorAccessible` — The homology functor on a Grothendieck abelian category is accessible
+- `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ModuleEmbedding.GabrielPopescu` — The Gabriel-Popescu theorem
+- `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.ModuleEmbedding.Opposite` — Embedding opposites of Grothendieck categories
+- `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Monomorphisms` — Monomorphisms in Grothendieck abelian categories
+- `Mathlib.CategoryTheory.Abelian.GrothendieckCategory.Subobject` — Subobjects in Grothendieck abelian categories
+- `Mathlib.CategoryTheory.Abelian.Images` — The abelian image and coimage.
+- `Mathlib.CategoryTheory.Abelian.Indization` — The category of ind-objects is abelian
+- `Mathlib.CategoryTheory.Abelian.Injective.Basic` — Injective objects in abelian categories
+- `Mathlib.CategoryTheory.Abelian.Injective.Dimension` — Injective dimension
+- `Mathlib.CategoryTheory.Abelian.Injective.Ext` — Computing `Ext` using an injective resolution
+- `Mathlib.CategoryTheory.Abelian.Injective.Extend` — Injective resolutions as cochain complexes indexed by the integers
+- `Mathlib.CategoryTheory.Abelian.Injective.Resolution` — Abelian categories with enough injectives have injective resolutions
+- `Mathlib.CategoryTheory.Abelian.LeftDerived` — Left-derived functors
+- `Mathlib.CategoryTheory.Abelian.Monomorphisms` — Monomorphisms are stable under cobase change
+- `Mathlib.CategoryTheory.Abelian.NonPreadditive` — Every NonPreadditiveAbelian category is preadditive
+- `Mathlib.CategoryTheory.Abelian.Opposite` — The opposite of an abelian category is abelian.
+- `Mathlib.CategoryTheory.Abelian.OrthogonalClosed` — Orthogonals are closed under extensions, and Dickson's theorem
+- `Mathlib.CategoryTheory.Abelian.Preradical.Basic` — Preradicals
+- `Mathlib.CategoryTheory.Abelian.Preradical.Colon` — The colon construction on preradicals
+- `Mathlib.CategoryTheory.Abelian.Preradical.Radical` — Radicals
+- `Mathlib.CategoryTheory.Abelian.Projective.Basic` — Projective objects in abelian categories
+- `Mathlib.CategoryTheory.Abelian.Projective.Dimension` — Projective dimension
+- `Mathlib.CategoryTheory.Abelian.Projective.Ext` — Computing `Ext` using a projective resolution
+- `Mathlib.CategoryTheory.Abelian.Projective.Extend` — Projective resolutions as cochain complexes indexed by the integers
+- `Mathlib.CategoryTheory.Abelian.Projective.Resolution` — Abelian categories with enough projectives have projective resolutions
+- `Mathlib.CategoryTheory.Abelian.Pseudoelements` — Pseudoelements in abelian categories
+- `Mathlib.CategoryTheory.Abelian.Refinements` — Refinements
+- `Mathlib.CategoryTheory.Abelian.RightDerived` — Right-derived functors
+- `Mathlib.CategoryTheory.Abelian.SerreClass.Basic` — Serre classes
+- `Mathlib.CategoryTheory.Abelian.SerreClass.Bousfield` — Bousfield localizations with respect to Serre classes
+- `Mathlib.CategoryTheory.Abelian.SerreClass.Localization` — Localization with respect to a Serre class
+- `Mathlib.CategoryTheory.Abelian.SerreClass.MorphismProperty` — The class of isomorphisms modulo a Serre class
+- `Mathlib.CategoryTheory.Abelian.ShortExact` — Short Exact Sequences in Abelian Categories
+- `Mathlib.CategoryTheory.Abelian.Subcategory` — Subcategories of abelian categories
+- `Mathlib.CategoryTheory.Abelian.Subobject` — Equivalence between subobjects and quotients in an abelian category
+- `Mathlib.CategoryTheory.Abelian.TorsionTheory.Basic` — Torsion Theory
+- `Mathlib.CategoryTheory.Abelian.Transfer` — Transferring "abelian-ness" across a functor
+- `Mathlib.CategoryTheory.Abelian.Yoneda` — Fullness of restrictions of `preadditiveCoyonedaObj`
+- `Mathlib.CategoryTheory.Filtration.Basic` — Filtrations
+- `Mathlib.CategoryTheory.GradedObject` — The category of graded objects
+- `Mathlib.CategoryTheory.GradedObject.Associator` — The associator for actions of bifunctors on graded objects
+- `Mathlib.CategoryTheory.GradedObject.Bifunctor` — The action of bifunctors on graded objects
+- `Mathlib.CategoryTheory.GradedObject.Braiding` — The braided and symmetric category structures on graded objects
+- `Mathlib.CategoryTheory.GradedObject.Monoidal` — The monoidal category structures on graded objects
+- `Mathlib.CategoryTheory.GradedObject.Single` — The graded object in a single degree
+- `Mathlib.CategoryTheory.GradedObject.Trifunctor` — The action of trifunctors on graded objects
+- `Mathlib.CategoryTheory.GradedObject.Unitor` — The left and right unitors
+- `Mathlib.CategoryTheory.Linear.Basic` — Linear categories
+- `Mathlib.CategoryTheory.Linear.FunctorCategory` — Linear structure on functor categories
+- `Mathlib.CategoryTheory.Linear.LinearFunctor` — Linear Functors
+- `Mathlib.CategoryTheory.Linear.Yoneda` — The Yoneda embedding for `R`-linear categories
+- `Mathlib.CategoryTheory.Localization.Adjunction` — Localization of adjunctions
+- `Mathlib.CategoryTheory.Localization.Bifunctor` — Lifting of bifunctors
+- `Mathlib.CategoryTheory.Localization.Bousfield` — Bousfield localization
+- `Mathlib.CategoryTheory.Localization.BousfieldTransfiniteComposition` — ObjectProperty.isLocal is stable under transfinite compositions
+- `Mathlib.CategoryTheory.Localization.CalculusOfFractions` — Calculus of fractions
+- `Mathlib.CategoryTheory.Localization.CalculusOfFractions.ComposableArrows` — Essential surjectivity of the functor induced on composable arrows
+- `Mathlib.CategoryTheory.Localization.CalculusOfFractions.Fractions` — Lemmas on fractions
+- `Mathlib.CategoryTheory.Localization.CalculusOfFractions.OfAdjunction` — The calculus of fractions deduced from an adjunction
+- `Mathlib.CategoryTheory.Localization.CalculusOfFractions.Preadditive` — The preadditive category structure on the localized category
+- `Mathlib.CategoryTheory.Localization.Composition` — Composition of localization functors
+- `Mathlib.CategoryTheory.Localization.Construction` — Construction of the localized category
+- `Mathlib.CategoryTheory.Localization.DerivabilityStructure.Basic` — Derivability structures
+- `Mathlib.CategoryTheory.Localization.DerivabilityStructure.Constructor` — Constructor for derivability structures
+- `Mathlib.CategoryTheory.Localization.DerivabilityStructure.Derives` — Deriving functors using a derivability structure
+- `Mathlib.CategoryTheory.Localization.DerivabilityStructure.DerivesTriangulated` — Triangulated derived functors using derivability structures
+- `Mathlib.CategoryTheory.Localization.DerivabilityStructure.OfFunctorialResolutions` — Functorial resolutions give derivability structures
+- `Mathlib.CategoryTheory.Localization.DerivabilityStructure.OfLocalizedEquivalences` — Derivability structures deduced from localized equivalences
+- `Mathlib.CategoryTheory.Localization.DerivabilityStructure.PointwiseLeftDerived` — Existence of pointwise left derived functors via derivability structures
+- `Mathlib.CategoryTheory.Localization.DerivabilityStructure.PointwiseRightDerived` — Existence of pointwise right derived functors via derivability structures
+- `Mathlib.CategoryTheory.Localization.DerivabilityStructure.Product` — Product of derivability structures
+- `Mathlib.CategoryTheory.Localization.Equivalence` — Localization functors are preserved through equivalences
+- `Mathlib.CategoryTheory.Localization.FiniteProducts` — The localized category has finite products
+- `Mathlib.CategoryTheory.Localization.HasLocalization` — Morphism properties equipped with a localized category
+- `Mathlib.CategoryTheory.Localization.HomEquiv` — Bijections between morphisms in two localized categories
+- `Mathlib.CategoryTheory.Localization.Linear` — Localization of linear categories
+- `Mathlib.CategoryTheory.Localization.LocalizerMorphism` — Morphisms of localizers
+- `Mathlib.CategoryTheory.Localization.LocallySmall` — Locally small localizations
+- `Mathlib.CategoryTheory.Localization.Monoidal.Basic` — Localization of monoidal categories
+- `Mathlib.CategoryTheory.Localization.Monoidal.Braided` — Localization of symmetric monoidal categories
+- `Mathlib.CategoryTheory.Localization.Monoidal.Functor` — Universal property of localized monoidal categories
+- `Mathlib.CategoryTheory.Localization.OfQuotient` — Certain quotient categories are localizations
+- `Mathlib.CategoryTheory.Localization.Opposite` — Localization of the opposite category
+- `Mathlib.CategoryTheory.Localization.Pi` — Localization of product categories
+- `Mathlib.CategoryTheory.Localization.Preadditive` — Localization of natural transformations to preadditive categories
+- `Mathlib.CategoryTheory.Localization.Predicate` — Predicate for localized categories
+- `Mathlib.CategoryTheory.Localization.Prod` — Localization of product categories
+- `Mathlib.CategoryTheory.Localization.Quadrifunctor` — Lifting of quadrifunctors
+- `Mathlib.CategoryTheory.Localization.Quotient` — Localization of quotient categories
+- `Mathlib.CategoryTheory.Localization.Resolution` — Resolutions for a morphism of localizers
+- `Mathlib.CategoryTheory.Localization.SmallHom` — Shrinking morphisms in localized categories
+- `Mathlib.CategoryTheory.Localization.SmallShiftedHom` — Shrinking morphisms in localized categories equipped with shifts
+- `Mathlib.CategoryTheory.Localization.StructuredArrow` — Induction principles for structured and costructured arrows
+- `Mathlib.CategoryTheory.Localization.Triangulated` — Localization of triangulated categories
+- `Mathlib.CategoryTheory.Localization.Trifunctor` — Lifting of trifunctors
+- `Mathlib.CategoryTheory.Preadditive.AdditiveFunctor` — Additive Functors
+- `Mathlib.CategoryTheory.Preadditive.Basic` — Preadditive categories
+- `Mathlib.CategoryTheory.Preadditive.Biproducts` — Basic facts about biproducts in preadditive categories.
+- `Mathlib.CategoryTheory.Preadditive.CommGrp_` — Commutative group objects in additive categories.
+- `Mathlib.CategoryTheory.Preadditive.Comma` — The comma category is preadditive
+- `Mathlib.CategoryTheory.Preadditive.EilenbergMoore` — Preadditive structure on algebras over a monad
+- `Mathlib.CategoryTheory.Preadditive.EndoFunctor` — Preadditive structure on algebras over a monad
+- `Mathlib.CategoryTheory.Preadditive.FreydCategory.Homotopy` — Homotopies in the arrow category
+- `Mathlib.CategoryTheory.Preadditive.FreydCategory.RightFreyd` — The right Freyd category
+- `Mathlib.CategoryTheory.Preadditive.FunctorCategory` — Preadditive structure on functor categories
+- `Mathlib.CategoryTheory.Preadditive.HomOrthogonal` — Hom orthogonal families.
+- `Mathlib.CategoryTheory.Preadditive.Indization` — The category of ind-objects is preadditive
+- `Mathlib.CategoryTheory.Preadditive.Injective.Basic` — Injective objects and categories with enough injectives
+- `Mathlib.CategoryTheory.Preadditive.Injective.InjectiveObject` — The full subcategory of injective objects
+- `Mathlib.CategoryTheory.Preadditive.Injective.LiftingProperties` — Characterization of injective objects in terms of lifting properties
+- `Mathlib.CategoryTheory.Preadditive.Injective.Preserves` — Preservation of injective objects
+- `Mathlib.CategoryTheory.Preadditive.Injective.Resolution` — Injective resolutions
+- `Mathlib.CategoryTheory.Preadditive.LeftExact` — Left exactness of functors between preadditive categories
+- `Mathlib.CategoryTheory.Preadditive.LiftToFinset` — Additional results about the `liftToFinset` construction
+- `Mathlib.CategoryTheory.Preadditive.Mat` — Matrices over a category.
+- `Mathlib.CategoryTheory.Preadditive.OfBiproducts` — Constructing a semiadditive structure from binary biproducts
+- `Mathlib.CategoryTheory.Preadditive.Opposite` — If `C` is preadditive, `Cᵒᵖ` has a natural preadditive structure.
+- `Mathlib.CategoryTheory.Preadditive.Projective.Basic` — Projective objects and categories with enough projectives
+- `Mathlib.CategoryTheory.Preadditive.Projective.Internal` — Internal projectivity
+- `Mathlib.CategoryTheory.Preadditive.Projective.LiftingProperties` — Characterization of projective objects in terms of lifting properties
+- `Mathlib.CategoryTheory.Preadditive.Projective.Preserves` — Preservation of projective objects
+- `Mathlib.CategoryTheory.Preadditive.Projective.Resolution` — Projective resolutions
+- `Mathlib.CategoryTheory.Preadditive.Schur` — Schur's lemma
+- `Mathlib.CategoryTheory.Preadditive.SingleObj` — `SingleObj α` is preadditive when `α` is a ring.
+- `Mathlib.CategoryTheory.Preadditive.Transfer` — Pulling back a preadditive structure along a fully faithful functor
+- `Mathlib.CategoryTheory.Preadditive.Yoneda.Basic` — The Yoneda embedding for preadditive categories
+- `Mathlib.CategoryTheory.Preadditive.Yoneda.Injective` — Injective objects
+- `Mathlib.CategoryTheory.Preadditive.Yoneda.Limits` — The Yoneda embedding for preadditive categories preserves limits
+- `Mathlib.CategoryTheory.Preadditive.Yoneda.Projective` — Projective objects
+- `Mathlib.CategoryTheory.Shift.Adjunction` — Adjoints commute with shifts
+- `Mathlib.CategoryTheory.Shift.Basic` — Shift
+- `Mathlib.CategoryTheory.Shift.CommShift` — Functors which commute with shifts
+- `Mathlib.CategoryTheory.Shift.CommShiftTwo` — Commutation with shifts of functors in two variables
+- `Mathlib.CategoryTheory.Shift.Induced` — Shift induced from a category to another
+- `Mathlib.CategoryTheory.Shift.InducedShiftSequence` — Induced shift sequences
+- `Mathlib.CategoryTheory.Shift.Linear` — Localization of the linearity of the shift functors
+- `Mathlib.CategoryTheory.Shift.Localization` — The shift induced on a localized category
+- `Mathlib.CategoryTheory.Shift.Opposite` — The (naive) shift on the opposite category
+- `Mathlib.CategoryTheory.Shift.Pullback` — The pullback of a shift by a monoid morphism
+- `Mathlib.CategoryTheory.Shift.Quotient` — The shift on a quotient category
+- `Mathlib.CategoryTheory.Shift.ShiftSequence` — Sequences of functors from a category equipped with a shift
+- `Mathlib.CategoryTheory.Shift.ShiftedHom` — Shifted morphisms
+- `Mathlib.CategoryTheory.Shift.ShiftedHomOpposite` — Shifted morphisms in the opposite category
+- `Mathlib.CategoryTheory.Shift.SingleFunctors` — Functors from a category to a category with a shift
+- `Mathlib.CategoryTheory.Shift.SingleFunctorsLift` — Lift of a "single functor" to a full subcategory
+- `Mathlib.CategoryTheory.Shift.Twist` — Twisting a shift
+- `Mathlib.CategoryTheory.Triangulated.Adjunction` — The adjoint functor is triangulated
+- `Mathlib.CategoryTheory.Triangulated.Basic` — Triangles
+- `Mathlib.CategoryTheory.Triangulated.Functor` — Triangulated functors
+- `Mathlib.CategoryTheory.Triangulated.Generators` — Generators in triangulated categories
+- `Mathlib.CategoryTheory.Triangulated.HomologicalFunctor` — Homological functors
+- `Mathlib.CategoryTheory.Triangulated.LocalizingSubcategory` — Localizing subcategories
+- `Mathlib.CategoryTheory.Triangulated.Opposite.Basic` — The shift on the opposite category of a pretriangulated category
+- `Mathlib.CategoryTheory.Triangulated.Opposite.Functor` — Opposites of functors between pretriangulated categories,
+- `Mathlib.CategoryTheory.Triangulated.Opposite.OpOp` — The triangulated equivalence `Cᵒᵖᵒᵖ ≌ C`.
+- `Mathlib.CategoryTheory.Triangulated.Opposite.Pretriangulated` — The pretriangulated structure on the opposite category
+- `Mathlib.CategoryTheory.Triangulated.Opposite.Subcategory` — The opposite of a triangulated subcategory
+- `Mathlib.CategoryTheory.Triangulated.Opposite.Triangle` — Triangles in the opposite category of a (pre)triangulated category
+- `Mathlib.CategoryTheory.Triangulated.Opposite.Triangulated` — The opposite of a triangulated category is triangulated
+- `Mathlib.CategoryTheory.Triangulated.Orthogonal` — Orthogonal of triangulated subcategories
+- `Mathlib.CategoryTheory.Triangulated.Pretriangulated` — Pretriangulated Categories
+- `Mathlib.CategoryTheory.Triangulated.Rotate` — Rotate
+- `Mathlib.CategoryTheory.Triangulated.SpectralObject` — Spectral objects in triangulated categories
+- `Mathlib.CategoryTheory.Triangulated.Subcategory` — Triangulated subcategories
+- `Mathlib.CategoryTheory.Triangulated.TStructure.AbelianSubcategory` — Abelian subcategories of triangulated categories
+- `Mathlib.CategoryTheory.Triangulated.TStructure.Basic` — t-structures on triangulated categories
+- `Mathlib.CategoryTheory.Triangulated.TStructure.ETrunc` — Truncations for a t-structure
+- `Mathlib.CategoryTheory.Triangulated.TStructure.Heart` — The heart of a t-structure
+- `Mathlib.CategoryTheory.Triangulated.TStructure.Induced` — Induced t-structures
+- `Mathlib.CategoryTheory.Triangulated.TStructure.SpectralObject` — Spectral objects attached to t-structures
+- `Mathlib.CategoryTheory.Triangulated.TStructure.TExact` — t-exact functors
+- `Mathlib.CategoryTheory.Triangulated.TStructure.TruncLEGT` — Truncations for a t-structure
+- `Mathlib.CategoryTheory.Triangulated.TStructure.TruncLTGE` — Truncations for a t-structure
+- `Mathlib.CategoryTheory.Triangulated.TriangleShift` — The shift on the category of triangles
+- `Mathlib.CategoryTheory.Triangulated.Triangulated` — Triangulated Categories
+- `Mathlib.CategoryTheory.Triangulated.WeakKernels` — Weak kernels in pretriangulated categories
+- `Mathlib.CategoryTheory.Triangulated.Yoneda` — The Yoneda functors are homological
+
+## 9. Sites, sheaves and topoi
+
+*Source:* The Stacks Project (stacks.math.columbia.edu, GFDL), Chapter "Sites and Sheaves" (Tag 00UZ) · 142 modules
+
+- `Mathlib.CategoryTheory.FiberedCategory.BasedCategory` — The bicategory of based categories
+- `Mathlib.CategoryTheory.FiberedCategory.Cartesian` — Cartesian morphisms
+- `Mathlib.CategoryTheory.FiberedCategory.Cocartesian` — Co-Cartesian morphisms
+- `Mathlib.CategoryTheory.FiberedCategory.Fiber` — Fibers of functors
+- `Mathlib.CategoryTheory.FiberedCategory.Fibered` — Fibered categories
+- `Mathlib.CategoryTheory.FiberedCategory.Grothendieck` — The Grothendieck construction gives a fibered category
+- `Mathlib.CategoryTheory.FiberedCategory.HasFibers` — Fibers of functors
+- `Mathlib.CategoryTheory.FiberedCategory.HomLift` — HomLift
+- `Mathlib.CategoryTheory.Galois.Action` — Induced functor to finite `Aut F`-sets
+- `Mathlib.CategoryTheory.Galois.Basic` — Definition and basic properties of Galois categories
+- `Mathlib.CategoryTheory.Galois.ContAction` — The Galois category of finite sets with a continuous action of a topological group
+- `Mathlib.CategoryTheory.Galois.Decomposition` — Decomposition of objects into connected components and applications
+- `Mathlib.CategoryTheory.Galois.Equivalence` — Fiber functors induce an equivalence of categories
+- `Mathlib.CategoryTheory.Galois.EssSurj` — Essential surjectivity of fiber functors
+- `Mathlib.CategoryTheory.Galois.Examples` — Examples of Galois categories and fiber functors
+- `Mathlib.CategoryTheory.Galois.Full` — Fiber functors are (faithfully) full
+- `Mathlib.CategoryTheory.Galois.FullSubcategory` — Full subcategories of Galois categories
+- `Mathlib.CategoryTheory.Galois.GaloisObjects` — Galois objects in Galois categories
+- `Mathlib.CategoryTheory.Galois.IsFundamentalgroup` — Universal property of fundamental group
+- `Mathlib.CategoryTheory.Galois.Prorepresentability` — Pro-Representability of fiber functors
+- `Mathlib.CategoryTheory.Galois.Topology` — Topology of fundamental group
+- `Mathlib.CategoryTheory.GlueData` — Gluing data
+- `Mathlib.CategoryTheory.Sites.Abelian` — Category of sheaves is abelian
+- `Mathlib.CategoryTheory.Sites.Adjunction` — Adjunctions between categories of sheaves
+- `Mathlib.CategoryTheory.Sites.Canonical` — The canonical topology on a category
+- `Mathlib.CategoryTheory.Sites.CartesianClosed` — Sheaf categories are Cartesian closed
+- `Mathlib.CategoryTheory.Sites.CartesianMonoidal` — Chosen finite products on sheaves
+- `Mathlib.CategoryTheory.Sites.Closed` — Closed sieves
+- `Mathlib.CategoryTheory.Sites.Coherent.Basic` — The Coherent, Regular and Extensive Grothendieck Topologies
+- `Mathlib.CategoryTheory.Sites.Coherent.CoherentSheaves` — Sheaves for the coherent topology
+- `Mathlib.CategoryTheory.Sites.Coherent.CoherentTopology` — Description of the covering sieves of the coherent topology
+- `Mathlib.CategoryTheory.Sites.Coherent.Comparison` — Connections between the regular, extensive and coherent topologies
+- `Mathlib.CategoryTheory.Sites.Coherent.Equivalence` — Coherence and equivalence of categories
+- `Mathlib.CategoryTheory.Sites.Coherent.ExtensiveColimits` — Colimits in categories of extensive sheaves
+- `Mathlib.CategoryTheory.Sites.Coherent.ExtensiveSheaves` — Sheaves for the extensive topology
+- `Mathlib.CategoryTheory.Sites.Coherent.ExtensiveTopology` — Description of the covering sieves of the extensive topology
+- `Mathlib.CategoryTheory.Sites.Coherent.LocallySurjective` — Locally surjective morphisms of coherent sheaves
+- `Mathlib.CategoryTheory.Sites.Coherent.ReflectsPrecoherent` — Reflecting the property of being precoherent
+- `Mathlib.CategoryTheory.Sites.Coherent.ReflectsPreregular` — Reflecting the property of being preregular
+- `Mathlib.CategoryTheory.Sites.Coherent.RegularSheaves` — Sheaves for the regular topology
+- `Mathlib.CategoryTheory.Sites.Coherent.RegularTopology` — Description of the covering sieves of the regular topology
+- `Mathlib.CategoryTheory.Sites.Coherent.SequentialLimit` — Limits of epimorphisms in coherent topoi
+- `Mathlib.CategoryTheory.Sites.Coherent.SheafComparison` — Categories of coherent sheaves
+- `Mathlib.CategoryTheory.Sites.CompatiblePlus` — Compatibility of the plus construction with functors
+- `Mathlib.CategoryTheory.Sites.CompatibleSheafification` — Compatibility of sheafification with functors
+- `Mathlib.CategoryTheory.Sites.ConcreteSheafification` — Sheafification
+- `Mathlib.CategoryTheory.Sites.ConstantSheaf` — The constant sheaf
+- `Mathlib.CategoryTheory.Sites.Continuous` — Continuous functors between sites.
+- `Mathlib.CategoryTheory.Sites.CoproductSheafCondition` — The sheaf condition and universal coproducts
+- `Mathlib.CategoryTheory.Sites.CoverLifting` — Cocontinuous functors between sites.
+- `Mathlib.CategoryTheory.Sites.CoverPreserving` — Cover-preserving functors between sites.
+- `Mathlib.CategoryTheory.Sites.Coverage` — Coverages
+- `Mathlib.CategoryTheory.Sites.CoversTop`
+- `Mathlib.CategoryTheory.Sites.CoversTop.Basic` — Objects which cover the terminal object
+- `Mathlib.CategoryTheory.Sites.CoversTop.Over` — CoversTop in over-categories
+- `Mathlib.CategoryTheory.Sites.DenseSubsite.Basic` — Dense subsites
+- `Mathlib.CategoryTheory.Sites.DenseSubsite.InducedTopology` — Induced Topology
+- `Mathlib.CategoryTheory.Sites.DenseSubsite.OneHypercoverDense` — Equivalence of categories of sheaves with a dense subsite that is 1-hypercover dense
+- `Mathlib.CategoryTheory.Sites.DenseSubsite.SheafEquiv` — The equivalence of categories of sheaves of a dense subsite
+- `Mathlib.CategoryTheory.Sites.Descent.DescentData` — Descent data
+- `Mathlib.CategoryTheory.Sites.Descent.DescentDataAsCoalgebra` — Descent data as coalgebras
+- `Mathlib.CategoryTheory.Sites.Descent.DescentDataPrime` — Descent data when we have pullbacks
+- `Mathlib.CategoryTheory.Sites.Descent.IsPrestack` — Prestacks: descent of morphisms
+- `Mathlib.CategoryTheory.Sites.Descent.IsStack` — Stacks: effectiveness of descent
+- `Mathlib.CategoryTheory.Sites.Descent.Precoverage` — Characterization of (pre)stacks for a precoverage
+- `Mathlib.CategoryTheory.Sites.EffectiveEpimorphic` — Effective epimorphic sieves
+- `Mathlib.CategoryTheory.Sites.EpiMono` — Morphisms of sheaves factor as a locally surjective followed by a locally injective morphism
+- `Mathlib.CategoryTheory.Sites.EqualizerSheafCondition` — The equalizer diagram sheaf condition for a presieve
+- `Mathlib.CategoryTheory.Sites.Equivalence` — Equivalences of sheaf categories
+- `Mathlib.CategoryTheory.Sites.Finite` — The Finite Pretopology
+- `Mathlib.CategoryTheory.Sites.GlobalSections` — Global sections of sheaves
+- `Mathlib.CategoryTheory.Sites.Grothendieck` — Grothendieck topologies
+- `Mathlib.CategoryTheory.Sites.Hypercover.Homotopy` — The category of `1`-hypercovers up to homotopy
+- `Mathlib.CategoryTheory.Sites.Hypercover.IsSheaf` — Characterization of sheaves using 1-hypercovers
+- `Mathlib.CategoryTheory.Sites.Hypercover.One` — 1-hypercovers
+- `Mathlib.CategoryTheory.Sites.Hypercover.Saturate` — Saturation of a `0`-hypercover
+- `Mathlib.CategoryTheory.Sites.Hypercover.SheafOfTypes` — `1`-hypercovers and (pre)sheaves of types
+- `Mathlib.CategoryTheory.Sites.Hypercover.Subcanonical` — Covers in subcanonical topologies
+- `Mathlib.CategoryTheory.Sites.Hypercover.Zero` — 0-hypercovers
+- `Mathlib.CategoryTheory.Sites.Hypercover.ZeroFamily` — Defining precoverages via pre-`0`-hypercovers
+- `Mathlib.CategoryTheory.Sites.InducedTopology` — Induced topologies
+- `Mathlib.CategoryTheory.Sites.IsSheafFor` — The sheaf condition for a presieve
+- `Mathlib.CategoryTheory.Sites.JointlySurjective` — The jointly surjective precoverage
+- `Mathlib.CategoryTheory.Sites.LeftExact` — Left exactness of sheafification
+- `Mathlib.CategoryTheory.Sites.Limits` — Limits and colimits of sheaves
+- `Mathlib.CategoryTheory.Sites.LocalProperties` — Local properties of sheaves
+- `Mathlib.CategoryTheory.Sites.LocalSite` — Local sites
+- `Mathlib.CategoryTheory.Sites.Localization` — The sheaf category as a localized category
+- `Mathlib.CategoryTheory.Sites.LocallyBijective` — Locally bijective morphisms of presheaves
+- `Mathlib.CategoryTheory.Sites.LocallyFullyFaithful` — Locally fully faithful functors into sites
+- `Mathlib.CategoryTheory.Sites.LocallyInjective` — Locally injective morphisms of (pre)sheaves
+- `Mathlib.CategoryTheory.Sites.LocallySurjective` — Locally surjective morphisms
+- `Mathlib.CategoryTheory.Sites.MayerVietorisSquare` — Mayer-Vietoris squares
+- `Mathlib.CategoryTheory.Sites.Monoidal` — Monoidal category structure on categories of sheaves
+- `Mathlib.CategoryTheory.Sites.MorphismProperty` — The site induced by a morphism property
+- `Mathlib.CategoryTheory.Sites.NonabelianCohomology.H1` — The cohomology of a sheaf of groups in degree 1
+- `Mathlib.CategoryTheory.Sites.Over` — Localization
+- `Mathlib.CategoryTheory.Sites.Plus` — The plus construction for presheaves.
+- `Mathlib.CategoryTheory.Sites.Point.Basic` — Points of a site
+- `Mathlib.CategoryTheory.Sites.Point.Category` — The category of points of a site
+- `Mathlib.CategoryTheory.Sites.Point.Comap` — Inverse image of a point by a continuous functor
+- `Mathlib.CategoryTheory.Sites.Point.Conservative` — Conservative families of points
+- `Mathlib.CategoryTheory.Sites.Point.IsMonoidalW` — Monoidal structure on sheaves using enough points
+- `Mathlib.CategoryTheory.Sites.Point.Map` — The image of a point by a cocontinuous functor
+- `Mathlib.CategoryTheory.Sites.Point.Monoidal` — Fiber functors are monoidal
+- `Mathlib.CategoryTheory.Sites.Point.OfIsCofiltered` — Alternative constructor for points
+- `Mathlib.CategoryTheory.Sites.Point.Over` — Points of `Over` sites
+- `Mathlib.CategoryTheory.Sites.Point.Presheaf` — Points of presheaf toposes
+- `Mathlib.CategoryTheory.Sites.Point.Skyscraper` — Skyscraper sheaves
+- `Mathlib.CategoryTheory.Sites.Precoverage` — Precoverages
+- `Mathlib.CategoryTheory.Sites.Precoverage.Generates` — Generators of a Grothendieck topology
+- `Mathlib.CategoryTheory.Sites.Precoverage.Subsheaf` — Sheafification of subpresheafs for precoverages
+- `Mathlib.CategoryTheory.Sites.PrecoverageToGrothendieck` — Grothendieck topology generated by a precoverage
+- `Mathlib.CategoryTheory.Sites.Preserves` — Sheaves preserve products
+- `Mathlib.CategoryTheory.Sites.PreservesLimits` — Preservation of (co)limits by the sheaf Yoneda functor
+- `Mathlib.CategoryTheory.Sites.PreservesLocallyBijective` — Preserving and reflecting local injectivity and surjectivity
+- `Mathlib.CategoryTheory.Sites.PreservesSheafification` — Functors which preserve sheafification
+- `Mathlib.CategoryTheory.Sites.Pretopology` — Grothendieck pretopologies
+- `Mathlib.CategoryTheory.Sites.PseudofunctorSheafOver` — Sheaves on Over categories, as a pseudofunctor
+- `Mathlib.CategoryTheory.Sites.Pullback` — Pullback of sheaves
+- `Mathlib.CategoryTheory.Sites.RegularEpi` — The category of type-valued sheaves is a regular epi category
+- `Mathlib.CategoryTheory.Sites.Sheaf` — Sheaves taking values in a category
+- `Mathlib.CategoryTheory.Sites.SheafCohomology.Basic` — Sheaf cohomology
+- `Mathlib.CategoryTheory.Sites.SheafCohomology.Cech` — Cech cohomology
+- `Mathlib.CategoryTheory.Sites.SheafCohomology.ExactSequences` — Long exact sequence for sheaf cohomology
+- `Mathlib.CategoryTheory.Sites.SheafCohomology.MayerVietoris` — The Mayer-Vietoris exact sequence in sheaf cohomology
+- `Mathlib.CategoryTheory.Sites.SheafHom` — Internal hom of sheaves
+- `Mathlib.CategoryTheory.Sites.SheafOfTypes` — Sheaves of types on a Grothendieck topology
+- `Mathlib.CategoryTheory.Sites.Sheafification` — Sheafification
+- `Mathlib.CategoryTheory.Sites.Sieves`
+- `Mathlib.CategoryTheory.Sites.Sieves.Basic` — Sieves
+- `Mathlib.CategoryTheory.Sites.Sieves.Functoriality` — Functoriality of presieves and sieves
+- `Mathlib.CategoryTheory.Sites.Sieves.Presheaf` — The presheaf associated to a sieve
+- `Mathlib.CategoryTheory.Sites.Sieves.Presieve` — Presieves
+- `Mathlib.CategoryTheory.Sites.Sieves.Shrink` — Shrinking sieve functors
+- `Mathlib.CategoryTheory.Sites.Spaces` — Grothendieck topology on a topological space
+- `Mathlib.CategoryTheory.Sites.Subcanonical` — Subcanonical Grothendieck topologies
+- `Mathlib.CategoryTheory.Sites.SubcanonicalOver` — Topology on `Over X` is subcanonical if the base is
+- `Mathlib.CategoryTheory.Sites.Subsheaf` — Subsheaf of types
+- `Mathlib.CategoryTheory.Sites.Types` — Grothendieck Topology and Sheaves on the Category of Types
+- `Mathlib.CategoryTheory.Sites.Whiskering` — Whiskering sheaves by a functor
+- `Mathlib.CategoryTheory.Topos.Sheaf` — (Elementary) Sheaf Topos
+
+# Unplaced
+
+0 modules no source above places; grouped by directory, flagged so a fallback is not mistaken for a choice.
+

@@ -1,0 +1,909 @@
+# Analysis — volume structure
+
+> Mathlib library `Mathlib.Analysis` at revision `22d79a1`. 820 modules. Each heading names its source; within a chapter, modules keep the import order of `outline.md`. This is an overlay: the library itself is unchanged.
+
+## Ruling
+
+Owner, 2026-12-03: *"I don't need approval on narrative for mathlib4 just go"*. Review of this structure is waived; it was chosen by the agent in the order of authority of `lean-library-ingestion` step 3 (Bourbaki first, then open-access textbooks, then best practice).
+
+## Sources
+
+- **BP**: best practice (definitions before use; one subject per chapter)
+- **EVT**: Bourbaki, *Espaces vectoriels topologiques*, chap. I–V (Masson 1981; Springer 2007)
+- **FVR**: Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007)
+- **INT**: Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007)
+- **TS**: Bourbaki, *Théories spectrales*, chap. I–II (Hermann 1967; Springer 2019)
+- **VAR**: Bourbaki, *Variétés différentielles et analytiques. Fascicule de résultats* (Hermann 1967–71)
+
+The library's own curriculum maps (`docs/overview.yaml`, `docs/undergrad.yaml`) are not a structural source; they are linked from the rendered Lean documentation.
+
+# Part 1. Normed spaces (Bourbaki, EVT I–V; TS I)
+
+## 1. Normed groups, spaces and algebras
+
+*Source:* Bourbaki, *Espaces vectoriels topologiques*, chap. I–V (Masson 1981; Springer 2007), chap. I · 200 modules
+
+- `Mathlib.Analysis.AbsoluteValue.Equivalence` — Equivalence of real-valued absolute values
+- `Mathlib.Analysis.FunctionalSpaces.BesselPotentialSpace` — Bessel potential spaces
+- `Mathlib.Analysis.FunctionalSpaces.SobolevInequality` — Gagliardo-Nirenberg-Sobolev inequality
+- `Mathlib.Analysis.Matrix.GelfandRadius` — Golfand radius of matrices
+- `Mathlib.Analysis.Matrix.Hermitian` — Hermitian matrices over ℝ and ℂ
+- `Mathlib.Analysis.Matrix.HermitianFunctionalCalculus` — Continuous Functional Calculus for Hermitian Matrices
+- `Mathlib.Analysis.Matrix.LDL` — LDL decomposition
+- `Mathlib.Analysis.Matrix.MeasurableSpace` — Measurable space structure on Matrices
+- `Mathlib.Analysis.Matrix.Normed` — Matrices as a normed space
+- `Mathlib.Analysis.Matrix.Order` — The partial order on matrices
+- `Mathlib.Analysis.Matrix.PosDef` — Spectrum of positive (semi)definite matrices
+- `Mathlib.Analysis.Matrix.Spectrum` — Spectral theory of Hermitian matrices
+- `Mathlib.Analysis.Normed.Affine.AddTorsor` — Torsors of normed space actions.
+- `Mathlib.Analysis.Normed.Affine.AddTorsorBases` — Bases in normed affine spaces.
+- `Mathlib.Analysis.Normed.Affine.AsymptoticCone` — Asymptotic cones in normed spaces
+- `Mathlib.Analysis.Normed.Affine.Ceva` — Ceva's theorem.
+- `Mathlib.Analysis.Normed.Affine.ContinuousAffineMap` — Norm on the continuous affine maps between normed vector spaces.
+- `Mathlib.Analysis.Normed.Affine.Convex` — Simplices in normed affine spaces
+- `Mathlib.Analysis.Normed.Affine.Isometry` — Affine isometries
+- `Mathlib.Analysis.Normed.Affine.MazurUlam` — Mazur-Ulam Theorem
+- `Mathlib.Analysis.Normed.Affine.Simplex` — Simplices in torsors over normed spaces.
+- `Mathlib.Analysis.Normed.Algebra.Basic` — Normed algebras
+- `Mathlib.Analysis.Normed.Algebra.DualNumber` — Results on `DualNumber R` related to the norm
+- `Mathlib.Analysis.Normed.Algebra.Exponential` — Exponential in a Banach algebra
+- `Mathlib.Analysis.Normed.Algebra.GelfandFormula` — Gelfand's formula and other results on the spectrum in complex Banach algebras
+- `Mathlib.Analysis.Normed.Algebra.GelfandMazur` — A (new?) proof of the Gelfand-Mazur Theorem
+- `Mathlib.Analysis.Normed.Algebra.GelfandRadius` — The Gelfand radius in a normed ring
+- `Mathlib.Analysis.Normed.Algebra.Logarithm` — The logarithm in a topological algebra
+- `Mathlib.Analysis.Normed.Algebra.MatrixExponential` — Lemmas about the matrix exponential
+- `Mathlib.Analysis.Normed.Algebra.QuaternionExponential` — Lemmas about `NormedSpace.exp` on `Quaternion`s
+- `Mathlib.Analysis.Normed.Algebra.Spectrum` — The spectrum of elements in a complete normed algebra
+- `Mathlib.Analysis.Normed.Algebra.TrivSqZeroExt` — Results on `TrivSqZeroExt R M` related to the norm
+- `Mathlib.Analysis.Normed.Algebra.Ultra` — Normed algebra preserves ultrametricity
+- `Mathlib.Analysis.Normed.Algebra.Unitization` — Unitization norms
+- `Mathlib.Analysis.Normed.Algebra.UnitizationL1` — Unitization equipped with the $L^1$ norm
+- `Mathlib.Analysis.Normed.Field.Approximation` — Approximate roots and polynomials in a normed field
+- `Mathlib.Analysis.Normed.Field.Basic` — Normed division rings and fields
+- `Mathlib.Analysis.Normed.Field.Dense` — Transfer algebraic properties from dense subfields
+- `Mathlib.Analysis.Normed.Field.Instances` — A normed field is a completable topological field
+- `Mathlib.Analysis.Normed.Field.Krasner` — Krasner's Lemma
+- `Mathlib.Analysis.Normed.Field.Lemmas` — Normed fields
+- `Mathlib.Analysis.Normed.Field.ProperSpace` — Proper nontrivially normed fields
+- `Mathlib.Analysis.Normed.Field.TransferInstance` — Transfer normed algebraic structures across `Equiv`s
+- `Mathlib.Analysis.Normed.Field.Ultra` — Conditions to have an ultrametric norm on a division ring
+- `Mathlib.Analysis.Normed.Field.UnitBall` — Algebraic structures on unit balls and spheres
+- `Mathlib.Analysis.Normed.Field.WithAbs` — WithAbs for fields
+- `Mathlib.Analysis.Normed.Group.AddCircle` — The additive circle as a normed group
+- `Mathlib.Analysis.Normed.Group.AddTorsor` — Torsors of additive normed group actions.
+- `Mathlib.Analysis.Normed.Group.BallSphere` — Negation on spheres and balls
+- `Mathlib.Analysis.Normed.Group.Basic` — (Semi)normed groups: basic theory
+- `Mathlib.Analysis.Normed.Group.Bounded` — Boundedness in normed groups
+- `Mathlib.Analysis.Normed.Group.CocompactMap` — Cocompact maps in normed groups
+- `Mathlib.Analysis.Normed.Group.Completeness` — Completeness of normed groups
+- `Mathlib.Analysis.Normed.Group.Completion` — Completion of a normed group
+- `Mathlib.Analysis.Normed.Group.Constructions` — Product of normed groups and other constructions
+- `Mathlib.Analysis.Normed.Group.Continuity` — Continuity of the norm on (semi)normed groups
+- `Mathlib.Analysis.Normed.Group.ControlledClosure` — Extending a backward bound on a normed group homomorphism from a dense set
+- `Mathlib.Analysis.Normed.Group.Defs` — (Semi)normed groups: definitions
+- `Mathlib.Analysis.Normed.Group.FunctionSeries` — Continuity of series of functions
+- `Mathlib.Analysis.Normed.Group.Hom` — Normed groups homomorphisms
+- `Mathlib.Analysis.Normed.Group.HomCompletion` — Completion of normed group homs
+- `Mathlib.Analysis.Normed.Group.Indicator` — Indicator function and (e)norm
+- `Mathlib.Analysis.Normed.Group.InfiniteSum` — Infinite sums in (semi)normed groups
+- `Mathlib.Analysis.Normed.Group.Int` — ℤ as a normed group
+- `Mathlib.Analysis.Normed.Group.Lemmas` — Further lemmas about normed groups
+- `Mathlib.Analysis.Normed.Group.NullSubmodule` — The null subgroup in a seminormed commutative group
+- `Mathlib.Analysis.Normed.Group.Pointwise` — Properties of pointwise addition of sets in normed groups
+- `Mathlib.Analysis.Normed.Group.Quotient` — Quotients of seminormed groups
+- `Mathlib.Analysis.Normed.Group.RadialFunction` — Radial functions
+- `Mathlib.Analysis.Normed.Group.Rat` — ℚ as a normed group
+- `Mathlib.Analysis.Normed.Group.Real` — Norms on `ℝ` and `ℝ≥0`
+- `Mathlib.Analysis.Normed.Group.SemiNormedGrp` — The category of seminormed groups
+- `Mathlib.Analysis.Normed.Group.SemiNormedGrp.Completion` — Completions of normed groups
+- `Mathlib.Analysis.Normed.Group.SemiNormedGrp.Kernels` — Kernels and cokernels in SemiNormedGrp₁ and SemiNormedGrp
+- `Mathlib.Analysis.Normed.Group.Seminorm` — Group seminorms
+- `Mathlib.Analysis.Normed.Group.SeparationQuotient` — Lifts of maps to separation quotients of seminormed groups
+- `Mathlib.Analysis.Normed.Group.Subgroup` — Subgroups of normed (semi)groups
+- `Mathlib.Analysis.Normed.Group.Submodule` — Submodules of normed groups
+- `Mathlib.Analysis.Normed.Group.Tannery` — Tannery's theorem
+- `Mathlib.Analysis.Normed.Group.Ultra` — Ultrametric norms
+- `Mathlib.Analysis.Normed.Group.Uniform` — Normed groups are uniform groups
+- `Mathlib.Analysis.Normed.Group.ZeroAtInfty` — ZeroAtInftyContinuousMapClass in normed additive groups
+- `Mathlib.Analysis.Normed.Lp.Finsupp` — Direct sum of metric spaces
+- `Mathlib.Analysis.Normed.Lp.LpEquiv` — Equivalences among $L^p$ spaces
+- `Mathlib.Analysis.Normed.Lp.Matrix` — Matrices are isomorphic with linear maps between Lp spaces
+- `Mathlib.Analysis.Normed.Lp.MeasurableSpace` — Measurable space structure on `WithLp`
+- `Mathlib.Analysis.Normed.Lp.PiLp` — `L^p` distance on finite products of metric spaces
+- `Mathlib.Analysis.Normed.Lp.ProdLp` — `L^p` distance on products of two metric spaces
+- `Mathlib.Analysis.Normed.Lp.SmoothApprox` — Density of smooth compactly supported functions in `Lp`
+- `Mathlib.Analysis.Normed.Lp.WithLp` — The `WithLp` type synonym
+- `Mathlib.Analysis.Normed.Lp.lpHolder` — Hölder's inequality for `lp` spaces
+- `Mathlib.Analysis.Normed.Lp.lpSpace` — ℓp space
+- `Mathlib.Analysis.Normed.Module.Alternating.Basic` — Operator norm on the space of continuous alternating maps
+- `Mathlib.Analysis.Normed.Module.Alternating.Curry` — Currying continuous alternating forms
+- `Mathlib.Analysis.Normed.Module.Alternating.Uncurry.Fin` — Uncurrying continuous alternating maps
+- `Mathlib.Analysis.Normed.Module.Ball.Action` — Multiplicative actions of/on balls and spheres
+- `Mathlib.Analysis.Normed.Module.Ball.Homeomorph` — (Local) homeomorphism between a normed space and a ball
+- `Mathlib.Analysis.Normed.Module.Ball.Pointwise` — Properties of pointwise scalar multiplication of sets in normed spaces.
+- `Mathlib.Analysis.Normed.Module.Ball.RadialEquiv` — Homeomorphism between a normed space and sphere times `(0, +∞)`
+- `Mathlib.Analysis.Normed.Module.Bases` — Schauder Bases and Generalized Bases
+- `Mathlib.Analysis.Normed.Module.Basic` — Normed spaces
+- `Mathlib.Analysis.Normed.Module.Complemented` — Complemented subspaces of Banach spaces
+- `Mathlib.Analysis.Normed.Module.Completion` — Normed space structure on the completion of a normed space
+- `Mathlib.Analysis.Normed.Module.Connected` — Connectedness of subsets of vector spaces
+- `Mathlib.Analysis.Normed.Module.ContinuousInverse` — Continuous linear maps with a continuous left/right inverse
+- `Mathlib.Analysis.Normed.Module.Convex` — Metric properties of convex sets in normed spaces
+- `Mathlib.Analysis.Normed.Module.DoubleDual` — The double dual of a normed space
+- `Mathlib.Analysis.Normed.Module.Dual` — Polar sets in the strong dual of a normed space
+- `Mathlib.Analysis.Normed.Module.Extr` — (Local) maximums in a normed space
+- `Mathlib.Analysis.Normed.Module.FiniteDimension` — Finite-dimensional normed spaces over complete fields
+- `Mathlib.Analysis.Normed.Module.HahnBanach` — Hahn-Banach extension theorem
+- `Mathlib.Analysis.Normed.Module.MStructure` — M-structure
+- `Mathlib.Analysis.Normed.Module.Multilinear.Basic` — Operator norm on the space of continuous multilinear maps
+- `Mathlib.Analysis.Normed.Module.Multilinear.Curry` — Currying and uncurrying continuous multilinear maps
+- `Mathlib.Analysis.Normed.Module.MultipliableUniformlyOn` — Uniform convergence of products of functions
+- `Mathlib.Analysis.Normed.Module.Normalize` — Normalized vector
+- `Mathlib.Analysis.Normed.Module.PiTensorProduct.InjectiveSeminorm` — Injective seminorm on the tensor of a finite family of normed spaces.
+- `Mathlib.Analysis.Normed.Module.PiTensorProduct.ProjectiveSeminorm` — Projective seminorm on the tensor of a finite family of normed spaces.
+- `Mathlib.Analysis.Normed.Module.RCLike.Basic` — Normed spaces over R or C
+- `Mathlib.Analysis.Normed.Module.RCLike.Extend` — Norm properties of the extension of continuous `ℝ`-linear functionals to `𝕜`-linear functionals
+- `Mathlib.Analysis.Normed.Module.RCLike.Real` — Basic facts about real (semi)normed spaces
+- `Mathlib.Analysis.Normed.Module.Ray` — Rays in a real normed vector space
+- `Mathlib.Analysis.Normed.Module.RieszLemma` — Applications of the Hausdorff distance in normed spaces
+- `Mathlib.Analysis.Normed.Module.Seminorm.Basic` — Seminorms
+- `Mathlib.Analysis.Normed.Module.Seminorm.Norm` — The norm as a seminorm
+- `Mathlib.Analysis.Normed.Module.Shrink` — Transfer normed algebraic structures from `α` to `Shrink α`
+- `Mathlib.Analysis.Normed.Module.Span` — The span of a single vector
+- `Mathlib.Analysis.Normed.Module.TransferInstance` — Transfer normed algebraic structures across `Equiv`s or `AddEquiv`s
+- `Mathlib.Analysis.Normed.Module.WeakDual` — Weak dual of normed space
+- `Mathlib.Analysis.Normed.MulAction` — Lemmas for `IsBoundedSMul` over normed additive groups
+- `Mathlib.Analysis.Normed.Operator.Asymptotics` — Asymptotic statements about the operator norm
+- `Mathlib.Analysis.Normed.Operator.Banach` — Banach open mapping theorem
+- `Mathlib.Analysis.Normed.Operator.BanachSteinhaus` — The Banach-Steinhaus theorem: Uniform Boundedness Principle
+- `Mathlib.Analysis.Normed.Operator.Basic` — Operator norm on the space of continuous linear maps
+- `Mathlib.Analysis.Normed.Operator.Bilinear` — Operator norm: bilinear maps
+- `Mathlib.Analysis.Normed.Operator.BoundedLinearMaps` — Bounded linear maps
+- `Mathlib.Analysis.Normed.Operator.Compact.Basic` — Compact operators
+- `Mathlib.Analysis.Normed.Operator.Compact.FiniteDimension` — Compact operators and finite dimensional spaces
+- `Mathlib.Analysis.Normed.Operator.Compact.FredholmAlternative` — Spectral theory of compact operators
+- `Mathlib.Analysis.Normed.Operator.CompleteCodomain` — Completeness of spaces of linear and multilinear maps
+- `Mathlib.Analysis.Normed.Operator.Completeness` — Operators on complete normed spaces
+- `Mathlib.Analysis.Normed.Operator.Conformal` — Conformal Linear Maps
+- `Mathlib.Analysis.Normed.Operator.ContinuousAlgEquiv` — Continuous (star-)algebra equivalences between continuous endomorphisms are (isometrically) inner
+- `Mathlib.Analysis.Normed.Operator.ContinuousLinearMap` — Constructions of continuous linear maps between (semi-)normed spaces
+- `Mathlib.Analysis.Normed.Operator.Extend` — Extension of continuous linear maps on Banach spaces
+- `Mathlib.Analysis.Normed.Operator.Fredholm.Basic` — Fredholm operators between topological vector spaces
+- `Mathlib.Analysis.Normed.Operator.Fredholm.Open` — The set of Fredholm operators is open, and the index is locally constant
+- `Mathlib.Analysis.Normed.Operator.LinearIsometry` — (Semi-)linear isometries
+- `Mathlib.Analysis.Normed.Operator.Mul` — Results about operator norms in normed algebras
+- `Mathlib.Analysis.Normed.Operator.NNNorm` — Operator norm as an `NNNorm`
+- `Mathlib.Analysis.Normed.Operator.NormedSpace` — Operator norm for maps on normed spaces
+- `Mathlib.Analysis.Normed.Operator.Perturbation.StrictByFinite` — Strict linear maps with closed range are closed under finite-rank perturbation
+- `Mathlib.Analysis.Normed.Operator.Prod` — Operator norm: Cartesian products
+- `Mathlib.Analysis.Normed.Order.Hom.Basic` — Constructing (semi)normed groups from (semi)normed homs
+- `Mathlib.Analysis.Normed.Order.Hom.Ultra` — Constructing nonarchimedean (ultrametric) normed groups from nonarchimedean normed homs
+- `Mathlib.Analysis.Normed.Order.Lattice` — Normed lattice ordered groups
+- `Mathlib.Analysis.Normed.Order.UpperLower` — Upper/lower/order-connected sets in normed groups
+- `Mathlib.Analysis.Normed.Ring.Basic` — Normed rings
+- `Mathlib.Analysis.Normed.Ring.Finite` — Finite order elements in normed rings.
+- `Mathlib.Analysis.Normed.Ring.InfiniteProd` — Infinite products in normed rings
+- `Mathlib.Analysis.Normed.Ring.InfiniteSum` — Multiplying two infinite sums in a normed ring
+- `Mathlib.Analysis.Normed.Ring.Int` — The integers as normed ring
+- `Mathlib.Analysis.Normed.Ring.Lemmas` — Normed rings
+- `Mathlib.Analysis.Normed.Ring.TransferInstance` — Transfer normed algebraic structures across `Equiv`s
+- `Mathlib.Analysis.Normed.Ring.Ultra` — Ultrametric norms on rings where the norm of one is one
+- `Mathlib.Analysis.Normed.Ring.Units` — The group of units of a complete normed ring
+- `Mathlib.Analysis.Normed.Ring.WithAbs` — `WithAbs` type synonym
+- `Mathlib.Analysis.Normed.Unbundled.AlgebraNorm` — Algebra norms
+- `Mathlib.Analysis.Normed.Unbundled.FiniteExtension` — Basis.norm
+- `Mathlib.Analysis.Normed.Unbundled.GelfandRadiusNorm` — The Gelfand radius as an algebra norm
+- `Mathlib.Analysis.Normed.Unbundled.InvariantExtension` — algNormOfAlgEquiv and invariantExtension
+- `Mathlib.Analysis.Normed.Unbundled.IsPowMulFaithful` — Equivalent power-multiplicative norms
+- `Mathlib.Analysis.Normed.Unbundled.IsPowMulTrivial` — Triviality of power-multiplicative algebra norms
+- `Mathlib.Analysis.Normed.Unbundled.IsPowMulUnique` — Uniqueness of power-multiplicative norms
+- `Mathlib.Analysis.Normed.Unbundled.RingSeminorm` — Seminorms and norms on rings
+- `Mathlib.Analysis.Normed.Unbundled.SeminormFromBounded` — seminormFromBounded
+- `Mathlib.Analysis.Normed.Unbundled.SeminormFromConst` — SeminormFromConst
+- `Mathlib.Analysis.Normed.Unbundled.SmoothingSeminorm` — smoothingSeminorm
+- `Mathlib.Analysis.Normed.Unbundled.SpectralNorm` — The spectral norm and the norm extension theorem
+- `Mathlib.Analysis.Quaternion` — Quaternions as a normed algebra
+- `Mathlib.Analysis.RCLike.Basic` — `RCLike`: a typeclass for ℝ or ℂ
+- `Mathlib.Analysis.RCLike.BoundedContinuous` — Results on bounded continuous functions with `RCLike` values
+- `Mathlib.Analysis.RCLike.ContinuousMap` — Mapping `C(X, ℝ)` to `C(X, 𝕜)` and back
+- `Mathlib.Analysis.RCLike.Extend` — Extending an `ℝ`-linear functional to a `𝕜`-linear functional
+- `Mathlib.Analysis.RCLike.Inner` — L2 inner product of finite sequences
+- `Mathlib.Analysis.RCLike.Lemmas` — Further lemmas about `RCLike`
+- `Mathlib.Analysis.RCLike.Sqrt` — Square root on `RCLike`
+- `Mathlib.Analysis.RCLike.TangentCone` — Relationships between unique differentiability over `ℝ` and `ℂ`
+- `Mathlib.Analysis.Rat.NatSqrt.Real` — Rational approximations to square roots of naturals
+- `Mathlib.Analysis.Real.Cardinality` — The cardinality of the reals
+- `Mathlib.Analysis.Real.Hyperreal` — Construction of the hyperreal numbers as an ultraproduct of real sequences
+- `Mathlib.Analysis.Real.OfDigits` — Representation of reals in positional system
+- `Mathlib.Analysis.Real.Pi.Bounds` — Pi
+- `Mathlib.Analysis.Real.Pi.Chudnovsky` — Chudnovsky's formula for π
+- `Mathlib.Analysis.Real.Pi.Irrational` — `Real.pi` is irrational
+- `Mathlib.Analysis.Real.Pi.Leibniz` — Leibniz's series for `π`
+- `Mathlib.Analysis.Real.Pi.Wallis` — The Wallis formula for Pi
+- `Mathlib.Analysis.Real.Spectrum` — Some lemmas on the spectrum and quasispectrum of elements and positivity
+- `Mathlib.Analysis.Real.Sqrt` — Square root of a real number
+- `Mathlib.Analysis.Seminorm`
+
+## 2. Convexity and locally convex spaces
+
+*Source:* Bourbaki, *Espaces vectoriels topologiques*, chap. I–V (Masson 1981; Springer 2007), chap. II · 86 modules
+
+- `Mathlib.Analysis.Convex.AmpleSet` — Ample subsets of real vector spaces
+- `Mathlib.Analysis.Convex.Approximation` — Approximation to convex functions
+- `Mathlib.Analysis.Convex.Basic` — Convex sets
+- `Mathlib.Analysis.Convex.Between` — Betweenness in affine spaces
+- `Mathlib.Analysis.Convex.BetweenList` — Betweenness for lists of points.
+- `Mathlib.Analysis.Convex.Birkhoff` — Birkhoff's theorem
+- `Mathlib.Analysis.Convex.Body` — Convex bodies
+- `Mathlib.Analysis.Convex.Caratheodory` — Carathéodory's convexity theorem
+- `Mathlib.Analysis.Convex.Combination` — Convex combinations
+- `Mathlib.Analysis.Convex.Cone.Basic` — Proper cones
+- `Mathlib.Analysis.Convex.Cone.Closure` — Closure of cones
+- `Mathlib.Analysis.Convex.Cone.Dual` — The topological dual of a cone and Farkas' lemma
+- `Mathlib.Analysis.Convex.Cone.Extension` — Extension theorems
+- `Mathlib.Analysis.Convex.Cone.InnerDual` — Inner dual cone of a set
+- `Mathlib.Analysis.Convex.Cone.TensorProduct` — Tensor Products of Pointed Cones
+- `Mathlib.Analysis.Convex.Continuous` — Convex functions are continuous
+- `Mathlib.Analysis.Convex.ContinuousLinearEquiv` — (Pre)images of strict convex sets under continuous linear equivalences
+- `Mathlib.Analysis.Convex.Contractible` — A convex set is contractible
+- `Mathlib.Analysis.Convex.Deriv` — Convexity of functions and derivatives
+- `Mathlib.Analysis.Convex.DoublyStochasticMatrix` — Doubly stochastic matrices
+- `Mathlib.Analysis.Convex.EGauge` — The Minkowski functional, normed field version
+- `Mathlib.Analysis.Convex.Exposed` — Exposed sets
+- `Mathlib.Analysis.Convex.Extrema` — Minima and maxima of convex functions
+- `Mathlib.Analysis.Convex.Extreme` — Extreme sets
+- `Mathlib.Analysis.Convex.Function` — Convex and concave functions
+- `Mathlib.Analysis.Convex.FunctionTopology` — Topological properties of the set of convex/concave functions
+- `Mathlib.Analysis.Convex.Gauge` — The Minkowski functional
+- `Mathlib.Analysis.Convex.GaugeRescale` — "Gauge rescale" homeomorphism between convex sets
+- `Mathlib.Analysis.Convex.Hull` — Convex hull
+- `Mathlib.Analysis.Convex.Independent` — Convex independence
+- `Mathlib.Analysis.Convex.Integral` — Jensen's inequality for integrals
+- `Mathlib.Analysis.Convex.Intrinsic` — Intrinsic frontier and interior
+- `Mathlib.Analysis.Convex.Jensen` — Jensen's inequality and maximum principle for convex functions
+- `Mathlib.Analysis.Convex.Join` — Convex join
+- `Mathlib.Analysis.Convex.KreinMilman` — The Krein-Milman theorem
+- `Mathlib.Analysis.Convex.LinearIsometry` — (Strict) convexity and linear isometries
+- `Mathlib.Analysis.Convex.Measure` — Convex sets are null-measurable
+- `Mathlib.Analysis.Convex.MetricSpace` — Convex spaces with compatible metric structure
+- `Mathlib.Analysis.Convex.Mul` — Product of convex functions
+- `Mathlib.Analysis.Convex.NNReal` — Specific lemmas about convexity over `ℝ≥0`
+- `Mathlib.Analysis.Convex.PartitionOfUnity` — Partition of unity and convex sets
+- `Mathlib.Analysis.Convex.PathConnected` — Segment between 2 points as a bundled path
+- `Mathlib.Analysis.Convex.Piecewise` — Convex and concave piecewise functions
+- `Mathlib.Analysis.Convex.Quasiconvex` — Quasiconvex and quasiconcave functions
+- `Mathlib.Analysis.Convex.Radon` — Radon's theorem on convex sets
+- `Mathlib.Analysis.Convex.Segment` — Segments in vector spaces
+- `Mathlib.Analysis.Convex.Side` — Sides of affine subspaces
+- `Mathlib.Analysis.Convex.SimplicialComplex.AffineIndependentUnion` — Simplicial complexes from affinely independent points
+- `Mathlib.Analysis.Convex.SimplicialComplex.Basic` — Simplicial complexes
+- `Mathlib.Analysis.Convex.Slope` — Slopes of convex functions
+- `Mathlib.Analysis.Convex.SpecificFunctions.Basic` — Collection of convex functions
+- `Mathlib.Analysis.Convex.SpecificFunctions.Deriv` — Collection of convex functions
+- `Mathlib.Analysis.Convex.SpecificFunctions.Pow` — Convexity properties of `rpow`
+- `Mathlib.Analysis.Convex.Star` — Star-convex sets
+- `Mathlib.Analysis.Convex.StdSimplex` — The standard simplex
+- `Mathlib.Analysis.Convex.StoneSeparation` — Stone's separation theorem
+- `Mathlib.Analysis.Convex.Strict` — Strictly convex sets
+- `Mathlib.Analysis.Convex.Strict.Extreme` — Extreme points of (strictly convex) sets
+- `Mathlib.Analysis.Convex.StrictCombination` — Convex combinations in strictly convex sets and spaces.
+- `Mathlib.Analysis.Convex.StrictConvexBetween` — Betweenness in affine spaces for strictly convex spaces
+- `Mathlib.Analysis.Convex.StrictConvexSpace` — Strictly convex spaces
+- `Mathlib.Analysis.Convex.Strong` — Uniformly and strongly convex functions
+- `Mathlib.Analysis.Convex.Topology` — Topological properties of convex sets
+- `Mathlib.Analysis.Convex.TotallyBounded` — Totally Bounded sets and Convex Hulls
+- `Mathlib.Analysis.Convex.TriangleEquality` — Triangle equality for finite sums
+- `Mathlib.Analysis.Convex.Uniform` — Uniformly convex spaces
+- `Mathlib.Analysis.Convex.Visible` — Points in sight
+- `Mathlib.Analysis.LocallyConvex.AbsConvex` — Absolutely convex sets
+- `Mathlib.Analysis.LocallyConvex.AbsConvexOpen` — Absolutely convex open sets
+- `Mathlib.Analysis.LocallyConvex.Asymptotics` — Asymptotics for locally convex topological vector spaces
+- `Mathlib.Analysis.LocallyConvex.BalancedCoreHull` — Balanced Core and Balanced Hull
+- `Mathlib.Analysis.LocallyConvex.Barrelled` — Barrelled spaces and the Banach-Steinhaus theorem / Uniform Boundedness Principle
+- `Mathlib.Analysis.LocallyConvex.Basic` — Local convexity
+- `Mathlib.Analysis.LocallyConvex.Bounded` — Von Neumann Boundedness
+- `Mathlib.Analysis.LocallyConvex.ContinuousOfBounded` — Continuity and Von Neumann boundedness
+- `Mathlib.Analysis.LocallyConvex.HahnBanach` — Hahn-Banach theorem for polynormable spaces
+- `Mathlib.Analysis.LocallyConvex.Montel` — Montel spaces
+- `Mathlib.Analysis.LocallyConvex.PointwiseConvergence` — The topology of pointwise convergence is locally convex
+- `Mathlib.Analysis.LocallyConvex.Polar` — Polar set
+- `Mathlib.Analysis.LocallyConvex.SeparatingDual` — Spaces with separating dual
+- `Mathlib.Analysis.LocallyConvex.Separation` — Separation Hahn-Banach theorem
+- `Mathlib.Analysis.LocallyConvex.StrongTopology` — Local convexity of the strong topology
+- `Mathlib.Analysis.LocallyConvex.WeakDual` — Weak Dual in Topological Vector Spaces
+- `Mathlib.Analysis.LocallyConvex.WeakOperatorTopology` — The weak operator topology
+- `Mathlib.Analysis.LocallyConvex.WeakSpace` — Closures of convex sets in locally convex spaces
+- `Mathlib.Analysis.LocallyConvex.WithSeminorms` — Topology induced by a family of seminorms
+
+## 3. Inner product spaces
+
+*Source:* Bourbaki, *Espaces vectoriels topologiques*, chap. I–V (Masson 1981; Springer 2007), chap. V · 56 modules
+
+- `Mathlib.Analysis.InnerProductSpace.Abs` — Absolute value
+- `Mathlib.Analysis.InnerProductSpace.Adjoint` — Adjoint of operators on Hilbert spaces
+- `Mathlib.Analysis.InnerProductSpace.Affine` — Normed affine spaces over an inner product space
+- `Mathlib.Analysis.InnerProductSpace.Basic` — Properties of inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.Calculus` — Calculus in inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.CanonicalTensor` — Canonical tensors in real inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.Coalgebra` — Finite-dimensional inner product space with a (co)algebra structure
+- `Mathlib.Analysis.InnerProductSpace.Completion` — Completion of an inner product space
+- `Mathlib.Analysis.InnerProductSpace.ConformalLinearMap` — Conformal maps between inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.Continuous` — Continuity of inner product
+- `Mathlib.Analysis.InnerProductSpace.Convex` — Convexity properties of inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.Defs` — Inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.Dual` — The Fréchet-Riesz representation theorem
+- `Mathlib.Analysis.InnerProductSpace.EuclideanDist` — Euclidean distance on a finite-dimensional space
+- `Mathlib.Analysis.InnerProductSpace.ExteriorPower` — Inner product space structure on exterior powers
+- `Mathlib.Analysis.InnerProductSpace.GramMatrix` — Gram Matrices
+- `Mathlib.Analysis.InnerProductSpace.GramSchmidtOrtho` — Gram-Schmidt Orthogonalization and Orthonormalization
+- `Mathlib.Analysis.InnerProductSpace.Harmonic.Basic` — Harmonic Functions
+- `Mathlib.Analysis.InnerProductSpace.Harmonic.Constructions` — Construction of Harmonic Functions
+- `Mathlib.Analysis.InnerProductSpace.Harmonic.HarmonicContOnCl` — Functions Harmonic on a Domain and Continuous on Its Closure
+- `Mathlib.Analysis.InnerProductSpace.JointEigenspace` — Joint eigenspaces of commuting symmetric operators
+- `Mathlib.Analysis.InnerProductSpace.Laplacian` — The Laplacian
+- `Mathlib.Analysis.InnerProductSpace.LaxMilgram` — The Lax-Milgram Theorem
+- `Mathlib.Analysis.InnerProductSpace.LinearMap` — Linear maps on inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.LinearPMap` — Partially defined linear operators on Hilbert spaces
+- `Mathlib.Analysis.InnerProductSpace.MeanErgodic` — Von Neumann Mean Ergodic Theorem in a Hilbert Space
+- `Mathlib.Analysis.InnerProductSpace.MulOpposite` — Inner product space on `Hᵐᵒᵖ`
+- `Mathlib.Analysis.InnerProductSpace.NormDet` — Norm determinant of a linear map
+- `Mathlib.Analysis.InnerProductSpace.NormPow` — Properties about the powers of the norm
+- `Mathlib.Analysis.InnerProductSpace.OfNorm` — Inner product space derived from a norm
+- `Mathlib.Analysis.InnerProductSpace.Orientation` — Orientations of real inner product spaces.
+- `Mathlib.Analysis.InnerProductSpace.Orthogonal` — Orthogonal complements of submodules
+- `Mathlib.Analysis.InnerProductSpace.Orthonormal` — Orthonormal sets
+- `Mathlib.Analysis.InnerProductSpace.PiL2` — `L²` inner product space structure on finite products of inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.Positive` — Positive operators
+- `Mathlib.Analysis.InnerProductSpace.ProdL2` — `L²` inner product space structure on products of inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.Projection.Basic` — The orthogonal projection
+- `Mathlib.Analysis.InnerProductSpace.Projection.FiniteDimensional` — Orthogonal projections in finite-dimensional spaces
+- `Mathlib.Analysis.InnerProductSpace.Projection.Minimal` — Existence of minimizers (Hilbert projection theorem)
+- `Mathlib.Analysis.InnerProductSpace.Projection.Reflection` — Reflection
+- `Mathlib.Analysis.InnerProductSpace.Projection.Submodule` — Subspaces associated with orthogonal projections
+- `Mathlib.Analysis.InnerProductSpace.Rayleigh` — The Rayleigh quotient
+- `Mathlib.Analysis.InnerProductSpace.Reproducing` — Reproducing Kernel Hilbert Spaces
+- `Mathlib.Analysis.InnerProductSpace.Reproducing.Operations` — Operations on RKHS
+- `Mathlib.Analysis.InnerProductSpace.Semisimple` — Semisimple operators on inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.SingularValues` — Singular values for finite-dimensional linear maps
+- `Mathlib.Analysis.InnerProductSpace.Spectrum` — Spectral theory of self-adjoint operators
+- `Mathlib.Analysis.InnerProductSpace.StandardSubspace` — Standard subspaces of a Hilbert space
+- `Mathlib.Analysis.InnerProductSpace.StarOrder` — Continuous linear maps on a Hilbert space are a `StarOrderedRing`
+- `Mathlib.Analysis.InnerProductSpace.Subspace` — Subspaces of inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.Symmetric` — Symmetric linear maps in an inner product space
+- `Mathlib.Analysis.InnerProductSpace.TensorProduct` — Inner product space structure on tensor product spaces
+- `Mathlib.Analysis.InnerProductSpace.Trace` — Traces in inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.TwoDim` — Oriented two-dimensional real inner product spaces
+- `Mathlib.Analysis.InnerProductSpace.WeakOperatorTopology` — The weak operator topology in Hilbert spaces
+- `Mathlib.Analysis.InnerProductSpace.l2Space` — Hilbert sum of a family of inner product spaces
+
+## 4. C*-algebras and operator algebras
+
+*Source:* Bourbaki, *Théories spectrales*, chap. I–II (Hermann 1967; Springer 2019), chap. I · 48 modules
+
+- `Mathlib.Analysis.CStarAlgebra.ApproximateUnit` — Nonnegative contractions in a C⋆-algebra form an approximate unit
+- `Mathlib.Analysis.CStarAlgebra.Basic` — Normed star rings and algebras
+- `Mathlib.Analysis.CStarAlgebra.CStarMatrix` — Matrices with entries in a C⋆-algebra
+- `Mathlib.Analysis.CStarAlgebra.Classes` — Classes of C⋆-algebras
+- `Mathlib.Analysis.CStarAlgebra.Commutative.PosPart` — monotonicity of `a ↦ a⁺` on commuting elements in a C⋆-algebra
+- `Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap` — Completely positive maps
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic` — Continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute` — Commuting with applications of the continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity` — Continuity of the continuous functional calculus in each variable
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances` — Instances of the continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Integral` — Integrals and the continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric` — Isometric continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital` — The continuous functional calculus for non-unital algebras
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Note` — Documentation concerning the continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order` — Facts about star-ordered rings that depend on the continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Pi` — The continuous functional calculus on product types
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection` — Continuous functional calculus and projections
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range` — Range of the continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.RealImaginaryPart` — Interactions of the continuous functional calculus with the real and imaginary part
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Restrict` — Restriction of the continuous functional calculus to a scalar subring
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Transfer` — Transfer instances of the continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unique` — Uniqueness of the continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital` — The continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unitary` — Conditions on unitary elements imposed by the continuous functional calculus
+- `Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap` — `E →L[ℂ] E` as a C⋆-algebra
+- `Mathlib.Analysis.CStarAlgebra.ContinuousMap` — C⋆-algebras of continuous functions
+- `Mathlib.Analysis.CStarAlgebra.Exponential` — The exponential map from selfadjoint to unitary
+- `Mathlib.Analysis.CStarAlgebra.Extreme` — Extreme points of the closed unit ball in C⋆-algebras
+- `Mathlib.Analysis.CStarAlgebra.Fuglede` — The Fuglede–Putnam–Rosenblum theorem
+- `Mathlib.Analysis.CStarAlgebra.GelfandDuality` — Gelfand Duality
+- `Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal` — The GNS (Gelfand-Naimark-Segal) construction
+- `Mathlib.Analysis.CStarAlgebra.Hom` — Properties of C⋆-algebra homomorphisms
+- `Mathlib.Analysis.CStarAlgebra.Matrix` — Analytic properties of the `star` operation on matrices
+- `Mathlib.Analysis.CStarAlgebra.Module.Constructions` — Constructions of Hilbert C⋆-modules
+- `Mathlib.Analysis.CStarAlgebra.Module.Defs` — Hilbert C⋆-modules
+- `Mathlib.Analysis.CStarAlgebra.Module.Synonym` — Type synonym for types with a `CStarModule` structure
+- `Mathlib.Analysis.CStarAlgebra.Multiplier` — Multiplier Algebra of a C⋆-algebra
+- `Mathlib.Analysis.CStarAlgebra.PositiveLinearFunctional` — Characterization of positive continuous linear functionals on C⋆-algebras
+- `Mathlib.Analysis.CStarAlgebra.PositiveLinearMap` — Positive linear maps in C⋆-algebras
+- `Mathlib.Analysis.CStarAlgebra.Projection` — Projections in C⋆-algebras
+- `Mathlib.Analysis.CStarAlgebra.SpecialFunctions.PosPart` — C⋆-algebraic facts about `a⁺` and `a⁻`.
+- `Mathlib.Analysis.CStarAlgebra.Spectrum` — Spectral properties in C⋆-algebras
+- `Mathlib.Analysis.CStarAlgebra.Unitary.Connected` — The unitary group in a unital C⋆-algebra is locally path connected
+- `Mathlib.Analysis.CStarAlgebra.Unitary.Maps` — Unitary maps in C⋆-algebras
+- `Mathlib.Analysis.CStarAlgebra.Unitary.Span` — Unitary elements span C⋆-algebras
+- `Mathlib.Analysis.CStarAlgebra.Unitization` — The minimal unitization of a C⋆-algebra
+- `Mathlib.Analysis.CStarAlgebra.lpSpace` — `lp ∞ A` as a C⋆-algebra
+- `Mathlib.Analysis.VonNeumannAlgebra.Basic` — Von Neumann algebras
+
+# Part 2. Functions of a real variable (Bourbaki, FVR)
+
+## 5. Asymptotic comparison
+
+*Source:* Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007), chap. V · 27 modules
+
+- `Mathlib.Analysis.Asymptotics.Arith` — Arithmetic operations on asymptotic relations
+- `Mathlib.Analysis.Asymptotics.AsymptoticEquivalent` — Asymptotic equivalence
+- `Mathlib.Analysis.Asymptotics.Basic` — Basic properties of asymptotic relations
+- `Mathlib.Analysis.Asymptotics.Completion` — Asymptotics in the completion of a normed space
+- `Mathlib.Analysis.Asymptotics.Defs` — Asymptotics
+- `Mathlib.Analysis.Asymptotics.ExpGrowth` — Exponential growth
+- `Mathlib.Analysis.Asymptotics.Lemmas` — Further basic lemmas about asymptotics
+- `Mathlib.Analysis.Asymptotics.LinearGrowth` — Linear growth
+- `Mathlib.Analysis.Asymptotics.Prod` — Asymptotic relations and product types
+- `Mathlib.Analysis.Asymptotics.Ring` — Ring and field operations on asymptotic relations
+- `Mathlib.Analysis.Asymptotics.SpecificAsymptotics` — A collection of specific asymptotic results
+- `Mathlib.Analysis.Asymptotics.SuperpolynomialDecay` — Super-Polynomial Function Decay
+- `Mathlib.Analysis.Asymptotics.TVS` — Asymptotics in a Topological Vector Space
+- `Mathlib.Analysis.Asymptotics.Theta` — Asymptotic equivalence up to a constant
+- `Mathlib.Analysis.Oscillation` — Oscillation
+- `Mathlib.Analysis.PSeries` — Convergence of `p`-series
+- `Mathlib.Analysis.PSeriesComplex` — Convergence of `p`-series (complex case)
+- `Mathlib.Analysis.SpecificLimits.ArithmeticGeometric` — Arithmetic-geometric sequences
+- `Mathlib.Analysis.SpecificLimits.Basic` — A collection of specific limit computations
+- `Mathlib.Analysis.SpecificLimits.Fibonacci` — The ratio of consecutive Fibonacci numbers
+- `Mathlib.Analysis.SpecificLimits.FloorPow` — Results on discretized exponentials
+- `Mathlib.Analysis.SpecificLimits.Normed` — A collection of specific limit computations
+- `Mathlib.Analysis.SpecificLimits.RCLike` — A collection of specific limit computations for `RCLike`
+- `Mathlib.Analysis.Subadditive` — Convergence of subadditive sequences
+- `Mathlib.Analysis.SumIntegralComparisons` — Comparing sums and integrals
+- `Mathlib.Analysis.SumIntegralExpDecay` — Bounds for sums and integrals of `x ^ k * exp (-c * x)`
+- `Mathlib.Analysis.SumOverResidueClass` — Sums over residue classes
+
+## 6. Differential calculus
+
+*Source:* Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007), chap. I · 132 modules
+
+- `Mathlib.Analysis.BoundedVariation` — Almost everywhere differentiability of functions with locally bounded variation
+- `Mathlib.Analysis.Calculus.AbsolutelyMonotone` — Absolutely monotone functions
+- `Mathlib.Analysis.Calculus.AddTorsor.AffineMap` — Smooth affine maps
+- `Mathlib.Analysis.Calculus.AddTorsor.Coord` — Barycentric coordinates are smooth
+- `Mathlib.Analysis.Calculus.BumpFunction.Basic` — Infinitely smooth "bump" functions
+- `Mathlib.Analysis.Calculus.BumpFunction.Convolution` — Convolution with a bump function
+- `Mathlib.Analysis.Calculus.BumpFunction.FiniteDimension` — Bump functions in finite-dimensional vector spaces
+- `Mathlib.Analysis.Calculus.BumpFunction.InnerProduct` — Smooth bump functions in inner product spaces
+- `Mathlib.Analysis.Calculus.BumpFunction.Normed` — Normed bump function
+- `Mathlib.Analysis.Calculus.BumpFunction.SmoothApprox` — Density of smooth functions in the space of continuous functions
+- `Mathlib.Analysis.Calculus.Conformal.InnerProduct` — Conformal maps between inner product spaces
+- `Mathlib.Analysis.Calculus.Conformal.NormedSpace` — Conformal Maps
+- `Mathlib.Analysis.Calculus.ContDiff.Basic` — Basic properties of continuously-differentiable functions
+- `Mathlib.Analysis.Calculus.ContDiff.Bounds` — Bounds on higher derivatives
+- `Mathlib.Analysis.Calculus.ContDiff.CPolynomial` — Higher smoothness of continuously polynomial functions
+- `Mathlib.Analysis.Calculus.ContDiff.Comp` — Higher differentiability of composition
+- `Mathlib.Analysis.Calculus.ContDiff.Convolution` — Differentiability of a convolution of functions
+- `Mathlib.Analysis.Calculus.ContDiff.Defs` — Higher differentiability
+- `Mathlib.Analysis.Calculus.ContDiff.Deriv` — Higher differentiability in one dimension
+- `Mathlib.Analysis.Calculus.ContDiff.FTaylorSeries` — Iterated derivatives of a function
+- `Mathlib.Analysis.Calculus.ContDiff.FaaDiBruno` — Faa di Bruno formula
+- `Mathlib.Analysis.Calculus.ContDiff.FiniteDimension` — Higher differentiability in finite dimensions.
+- `Mathlib.Analysis.Calculus.ContDiff.Operations` — Higher differentiability of usual operations
+- `Mathlib.Analysis.Calculus.ContDiff.Polynomial` — Higher smoothness of polynomials
+- `Mathlib.Analysis.Calculus.ContDiff.RCLike` — Higher differentiability over `ℝ` or `ℂ`
+- `Mathlib.Analysis.Calculus.ContDiff.RestrictScalars` — Restricting Scalars in Iterated Fréchet Derivatives
+- `Mathlib.Analysis.Calculus.ContDiff.WithLp` — Derivatives on `WithLp`
+- `Mathlib.Analysis.Calculus.ContDiffHolder.Pointwise` — Continuously `k` times differentiable functions with pointwise Hölder continuous derivatives
+- `Mathlib.Analysis.Calculus.DSlope` — Slope of a differentiable function
+- `Mathlib.Analysis.Calculus.Darboux` — Darboux's theorem
+- `Mathlib.Analysis.Calculus.Deriv.Abs` — Derivative of the absolute value
+- `Mathlib.Analysis.Calculus.Deriv.Add` — One-dimensional derivatives of sums etc
+- `Mathlib.Analysis.Calculus.Deriv.AffineMap` — Derivatives of affine maps
+- `Mathlib.Analysis.Calculus.Deriv.Basic` — One-dimensional derivatives
+- `Mathlib.Analysis.Calculus.Deriv.Comp` — One-dimensional derivatives of compositions of functions
+- `Mathlib.Analysis.Calculus.Deriv.CompMul` — Derivative of `x ↦ f (cx)`
+- `Mathlib.Analysis.Calculus.Deriv.Inv` — Derivatives of `x ↦ x⁻¹` and `f x / g x`
+- `Mathlib.Analysis.Calculus.Deriv.Inverse` — Inverse function theorem - the easy half
+- `Mathlib.Analysis.Calculus.Deriv.Linear` — Derivatives of continuous linear maps from the base field
+- `Mathlib.Analysis.Calculus.Deriv.MeanValue` — Mean value theorem
+- `Mathlib.Analysis.Calculus.Deriv.Mul` — Derivative of `f x * g x`
+- `Mathlib.Analysis.Calculus.Deriv.Pi` — One-dimensional derivatives on pi-types.
+- `Mathlib.Analysis.Calculus.Deriv.Polynomial` — Derivatives of polynomials
+- `Mathlib.Analysis.Calculus.Deriv.Pow` — Derivative of `(f x) ^ n`, `n : ℕ`
+- `Mathlib.Analysis.Calculus.Deriv.Prod` — Derivatives of functions taking values in product types
+- `Mathlib.Analysis.Calculus.Deriv.Shift` — Invariance of the derivative under translation
+- `Mathlib.Analysis.Calculus.Deriv.Slope` — Derivative as the limit of the slope
+- `Mathlib.Analysis.Calculus.Deriv.Star` — Star operations on derivatives
+- `Mathlib.Analysis.Calculus.Deriv.Support` — Support of the derivative of a function
+- `Mathlib.Analysis.Calculus.Deriv.ZPow` — Derivatives of `x ^ m`, `m : ℤ`
+- `Mathlib.Analysis.Calculus.DerivativeTest` — The First- and Second-Derivative Tests
+- `Mathlib.Analysis.Calculus.DiffContOnCl` — Functions differentiable on a domain and continuous on its closure
+- `Mathlib.Analysis.Calculus.DifferentialForm.Basic` — Exterior derivative of a differential form on a normed space
+- `Mathlib.Analysis.Calculus.DifferentialForm.VectorField` — Evaluation of the derivative of differential forms on vector fields
+- `Mathlib.Analysis.Calculus.FDeriv.Add` — Additive operations on derivatives
+- `Mathlib.Analysis.Calculus.FDeriv.Affine` — The derivative of continuous affine maps
+- `Mathlib.Analysis.Calculus.FDeriv.Analytic` — Fréchet derivatives of analytic functions.
+- `Mathlib.Analysis.Calculus.FDeriv.Basic` — The Fréchet derivative: basic properties
+- `Mathlib.Analysis.Calculus.FDeriv.Bilinear` — The derivative of bounded bilinear maps
+- `Mathlib.Analysis.Calculus.FDeriv.Comp` — The derivative of a composition (chain rule)
+- `Mathlib.Analysis.Calculus.FDeriv.CompCLM` — Multiplicative operations on derivatives
+- `Mathlib.Analysis.Calculus.FDeriv.Congr` — The Fréchet derivative: congruence properties
+- `Mathlib.Analysis.Calculus.FDeriv.Const` — Fréchet derivative of constant functions
+- `Mathlib.Analysis.Calculus.FDeriv.ContinuousAlternatingMap` — Derivatives of operations on continuous alternating maps
+- `Mathlib.Analysis.Calculus.FDeriv.ContinuousMultilinearMap` — Derivatives of operations on continuous multilinear maps
+- `Mathlib.Analysis.Calculus.FDeriv.Defs` — The Fréchet derivative: definition
+- `Mathlib.Analysis.Calculus.FDeriv.Equiv` — The derivative of a linear equivalence
+- `Mathlib.Analysis.Calculus.FDeriv.Extend` — Extending differentiability to the boundary
+- `Mathlib.Analysis.Calculus.FDeriv.Linear` — The derivative of bounded linear maps
+- `Mathlib.Analysis.Calculus.FDeriv.Measurable` — Derivative is measurable
+- `Mathlib.Analysis.Calculus.FDeriv.Mul` — Multiplicative operations on derivatives
+- `Mathlib.Analysis.Calculus.FDeriv.Norm` — Differentiability of the norm in a real normed vector space
+- `Mathlib.Analysis.Calculus.FDeriv.OfCompLeft` — Inverse function theorem, the "easy half"
+- `Mathlib.Analysis.Calculus.FDeriv.Partial` — Partial derivatives
+- `Mathlib.Analysis.Calculus.FDeriv.Pi` — Derivatives on pi-types.
+- `Mathlib.Analysis.Calculus.FDeriv.Pow` — Fréchet Derivative of `f x ^ n`, `n : ℕ`
+- `Mathlib.Analysis.Calculus.FDeriv.Prod` — Derivative of the Cartesian product of functions
+- `Mathlib.Analysis.Calculus.FDeriv.RestrictScalars` — The derivative of the scalar restriction of a linear map
+- `Mathlib.Analysis.Calculus.FDeriv.Star` — Star operations on derivatives
+- `Mathlib.Analysis.Calculus.FDeriv.Symmetric` — Symmetry of the second derivative
+- `Mathlib.Analysis.Calculus.FDeriv.WithLp` — Derivatives on `WithLp`
+- `Mathlib.Analysis.Calculus.FormalMultilinearSeries` — Formal multilinear series
+- `Mathlib.Analysis.Calculus.Gradient.Basic` — Gradient
+- `Mathlib.Analysis.Calculus.Implicit` — Implicit function theorem
+- `Mathlib.Analysis.Calculus.ImplicitContDiff` — Implicit function theorem
+- `Mathlib.Analysis.Calculus.ImplicitFunction.Bivariate` — Implicit function theorem — curried bivariate
+- `Mathlib.Analysis.Calculus.ImplicitFunction.ProdDomain` — Implicit function theorem — domain a product space
+- `Mathlib.Analysis.Calculus.InverseFunctionTheorem.Analytic` — Analyticity of local inverses
+- `Mathlib.Analysis.Calculus.InverseFunctionTheorem.ApproximatesLinearOn` — Non-linear maps close to affine maps
+- `Mathlib.Analysis.Calculus.InverseFunctionTheorem.ContDiff` — Inverse function theorem, `C^r` case
+- `Mathlib.Analysis.Calculus.InverseFunctionTheorem.Deriv` — Inverse function theorem, 1D case
+- `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FDeriv` — Inverse function theorem
+- `Mathlib.Analysis.Calculus.InverseFunctionTheorem.FiniteDimensional` — A lemma about `ApproximatesLinearOn` that needs `FiniteDimensional`
+- `Mathlib.Analysis.Calculus.IteratedDeriv.Analytic` — Iterated derivatives of analytic functions with power factors
+- `Mathlib.Analysis.Calculus.IteratedDeriv.ConvergenceOnBall` — Taylor series converges to function on whole ball
+- `Mathlib.Analysis.Calculus.IteratedDeriv.Defs` — One-dimensional iterated derivatives
+- `Mathlib.Analysis.Calculus.IteratedDeriv.FaaDiBruno` — Iterated derivatives of compositions
+- `Mathlib.Analysis.Calculus.IteratedDeriv.Lemmas` — One-dimensional iterated derivatives
+- `Mathlib.Analysis.Calculus.IteratedDeriv.WithinZpow` — Derivatives of `x ^ m`, `m : ℤ` within an open set
+- `Mathlib.Analysis.Calculus.LHopital` — L'Hôpital's rule for 0/0 indeterminate forms
+- `Mathlib.Analysis.Calculus.LagrangeMultipliers` — Lagrange multipliers
+- `Mathlib.Analysis.Calculus.LineDeriv.Basic` — Line derivatives
+- `Mathlib.Analysis.Calculus.LineDeriv.IntegrationByParts` — Integration by parts for line derivatives
+- `Mathlib.Analysis.Calculus.LineDeriv.Measurable` — Measurability of the line derivative
+- `Mathlib.Analysis.Calculus.LineDeriv.QuadraticMap` — Quadratic forms are line (Gateaux) differentiable
+- `Mathlib.Analysis.Calculus.LocalExtr.Basic` — Local extrema of differentiable functions
+- `Mathlib.Analysis.Calculus.LocalExtr.LineDeriv` — Local extremum and line derivatives
+- `Mathlib.Analysis.Calculus.LocalExtr.Polynomial` — Rolle's Theorem for polynomials
+- `Mathlib.Analysis.Calculus.LocalExtr.Rolle` — Rolle's Theorem
+- `Mathlib.Analysis.Calculus.LogDeriv` — Logarithmic Derivatives
+- `Mathlib.Analysis.Calculus.LogDerivUniformlyOn` — The Logarithmic derivative of an infinite product
+- `Mathlib.Analysis.Calculus.MeanValue` — The mean value inequality and equalities
+- `Mathlib.Analysis.Calculus.Monotone` — Differentiability of monotone functions
+- `Mathlib.Analysis.Calculus.ParametricCircleIntegral` — Derivatives of parametric circle integrals
+- `Mathlib.Analysis.Calculus.ParametricIntegral` — Derivatives of integrals depending on parameters
+- `Mathlib.Analysis.Calculus.ParametricIntervalIntegral` — Derivatives of interval integrals depending on parameters
+- `Mathlib.Analysis.Calculus.Rademacher` — Rademacher's theorem: a Lipschitz function is differentiable almost everywhere
+- `Mathlib.Analysis.Calculus.SmoothSeries` — Smoothness of series
+- `Mathlib.Analysis.Calculus.TangentCone.Basic` — Basic properties of tangent cones and sets with unique differentiability property
+- `Mathlib.Analysis.Calculus.TangentCone.Defs` — Tangent cone
+- `Mathlib.Analysis.Calculus.TangentCone.DimOne` — Unique differentiability property of a set in the base field
+- `Mathlib.Analysis.Calculus.TangentCone.Pi` — Indexed product of sets with unique differentiability property
+- `Mathlib.Analysis.Calculus.TangentCone.Prod` — Product of sets with unique differentiability property
+- `Mathlib.Analysis.Calculus.TangentCone.ProperSpace` — Tangent cone in a proper space
+- `Mathlib.Analysis.Calculus.TangentCone.Real` — Unique differentiability property in real normed spaces
+- `Mathlib.Analysis.Calculus.TangentCone.Seq` — Tangent cone points as limits of sequences
+- `Mathlib.Analysis.Calculus.Taylor` — Taylor's theorem
+- `Mathlib.Analysis.Calculus.TaylorIntegral` — Taylor's formula with an integral remainder in higher dimensions
+- `Mathlib.Analysis.Calculus.UniformLimitsDeriv` — Swapping limits and derivatives via uniform convergence
+- `Mathlib.Analysis.Calculus.VectorField` — Vector fields in vector spaces
+- `Mathlib.Analysis.ConstantSpeed` — Constant speed
+- `Mathlib.Analysis.Hofer` — Hofer's lemma
+
+## 7. Analytic functions and power series
+
+*Source:* Bourbaki, *Variétés différentielles et analytiques. Fascicule de résultats* (Hermann 1967–71), §2–§3 · 38 modules
+
+- `Mathlib.Analysis.Analytic.Basic` — Analytic functions
+- `Mathlib.Analysis.Analytic.Binomial` — Binomial Series
+- `Mathlib.Analysis.Analytic.CPolynomial` — Properties of continuously polynomial functions
+- `Mathlib.Analysis.Analytic.CPolynomialDef` — Continuously polynomial functions
+- `Mathlib.Analysis.Analytic.ChangeOrigin` — Changing origin in a power series
+- `Mathlib.Analysis.Analytic.Composition` — Composition of analytic functions
+- `Mathlib.Analysis.Analytic.Constructions` — Various ways to combine analytic functions
+- `Mathlib.Analysis.Analytic.ConvergenceRadius` — Radius of convergence of a power series
+- `Mathlib.Analysis.Analytic.Inverse` — Inverse of analytic functions
+- `Mathlib.Analysis.Analytic.IsolatedZeros` — Principle of isolated zeros
+- `Mathlib.Analysis.Analytic.IteratedFDeriv` — The iterated derivative of an analytic function
+- `Mathlib.Analysis.Analytic.Linear` — Linear functions are analytic
+- `Mathlib.Analysis.Analytic.OfScalars` — Scalar series
+- `Mathlib.Analysis.Analytic.Order` — Vanishing Order of Analytic Functions
+- `Mathlib.Analysis.Analytic.Polynomial` — Polynomials are analytic
+- `Mathlib.Analysis.Analytic.RadiusLiminf` — Representation of `FormalMultilinearSeries.radius` as a `liminf`
+- `Mathlib.Analysis.Analytic.Uniqueness` — Uniqueness principle for analytic functions
+- `Mathlib.Analysis.Analytic.WithLp` — Analyticity on `WithLp`
+- `Mathlib.Analysis.Analytic.Within` — Properties of analyticity restricted to a set
+- `Mathlib.Analysis.Meromorphic.Basic` — Meromorphic functions
+- `Mathlib.Analysis.Meromorphic.Complex` — The Gamma function is meromorphic
+- `Mathlib.Analysis.Meromorphic.Divisor` — The Divisor of a meromorphic function
+- `Mathlib.Analysis.Meromorphic.FactorizedRational` — Factorized Rational Functions
+- `Mathlib.Analysis.Meromorphic.IsolatedZeros` — Principles of Isolated Zeros and Identity Principles for Meromorphic Functions
+- `Mathlib.Analysis.Meromorphic.LogDeriv` — Meromorphic API for the Logarithmic Derivative
+- `Mathlib.Analysis.Meromorphic.NormalForm` — Normal form of meromorphic functions and continuous extension
+- `Mathlib.Analysis.Meromorphic.Order` — Orders of Meromorphic Functions
+- `Mathlib.Analysis.Meromorphic.RCLike` — Meromorphic Functions over the Real and Complex Numbers
+- `Mathlib.Analysis.Meromorphic.TrailingCoefficient` — The Trailing Coefficient of a Meromorphic Function
+- `Mathlib.Analysis.Polynomial.Basic` — Asymptotics of polynomial and rational functions
+- `Mathlib.Analysis.Polynomial.CauchyBound` — Cauchy's bound on polynomial roots.
+- `Mathlib.Analysis.Polynomial.CauchyIndex` — The Cauchy index of a rational function
+- `Mathlib.Analysis.Polynomial.Factorization` — Factorization of monic polynomials of given degree
+- `Mathlib.Analysis.Polynomial.Fourier` — Fourier Coefficients of Polynomials
+- `Mathlib.Analysis.Polynomial.MahlerMeasure` — Mahler measure of complex polynomials
+- `Mathlib.Analysis.Polynomial.Norm` — Sup Norm of Polynomials
+- `Mathlib.Analysis.Polynomial.Order` — Eventual sign of polynomials
+- `Mathlib.Analysis.Polynomial.SignRight` — The sign of a polynomial immediately to the right of a point
+
+## 8. Differential equations
+
+*Source:* Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007), chap. IV · 6 modules
+
+- `Mathlib.Analysis.ODE.Basic` — Integral curves of vector fields on a normed vector space
+- `Mathlib.Analysis.ODE.DiscreteGronwall` — Discrete Grönwall inequality
+- `Mathlib.Analysis.ODE.ExistUnique` — Existence and uniqueness of solutions to ODEs
+- `Mathlib.Analysis.ODE.Gronwall` — Grönwall's inequality
+- `Mathlib.Analysis.ODE.PicardLindelof` — Picard-Lindelöf (Cauchy-Lipschitz) Theorem
+- `Mathlib.Analysis.ODE.Transform` — Translation and scaling of integral curves
+
+## 9. Elementary and special functions
+
+*Source:* Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007), chap. III and VII · 108 modules
+
+- `Mathlib.Analysis.MeanInequalities` — Mean value inequalities
+- `Mathlib.Analysis.MeanInequalitiesPow` — Mean value inequalities
+- `Mathlib.Analysis.SpecialFunctions.Arcosh` — Inverse of the cosh function
+- `Mathlib.Analysis.SpecialFunctions.ArithmeticGeometricMean` — The arithmetic-geometric mean
+- `Mathlib.Analysis.SpecialFunctions.Arsinh` — Inverse of the sinh function
+- `Mathlib.Analysis.SpecialFunctions.Artanh` — Inverse of the tanh function
+- `Mathlib.Analysis.SpecialFunctions.Bernstein` — Bernstein approximations and Weierstrass' theorem
+- `Mathlib.Analysis.SpecialFunctions.Bessel` — Bessel function
+- `Mathlib.Analysis.SpecialFunctions.BinaryEntropy` — Properties of Shannon q-ary entropy and binary entropy functions
+- `Mathlib.Analysis.SpecialFunctions.Choose` — Binomial coefficients and factorial variants
+- `Mathlib.Analysis.SpecialFunctions.CompareExp` — Growth estimates on `x ^ y` for complex `x`, `y`
+- `Mathlib.Analysis.SpecialFunctions.Complex.Analytic` — Various complex special functions are analytic
+- `Mathlib.Analysis.SpecialFunctions.Complex.Arctan` — Complex arctangent
+- `Mathlib.Analysis.SpecialFunctions.Complex.Arg` — The argument of a complex number.
+- `Mathlib.Analysis.SpecialFunctions.Complex.Circle` — Maps on the unit circle
+- `Mathlib.Analysis.SpecialFunctions.Complex.CircleAddChar` — Additive characters valued in the unit circle
+- `Mathlib.Analysis.SpecialFunctions.Complex.CircleMap` — circleMap
+- `Mathlib.Analysis.SpecialFunctions.Complex.Log` — The complex `log` function
+- `Mathlib.Analysis.SpecialFunctions.Complex.LogBounds` — Estimates for the complex logarithm
+- `Mathlib.Analysis.SpecialFunctions.Complex.LogDeriv` — Differentiability of the complex `log` function
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Abs` — Absolute value defined via the continuous functional calculus
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Basic` — The exponential and logarithm based on the continuous functional calculus
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Order` — Order properties of the operator logarithm
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Basic` — The positive (and negative) parts of a selfadjoint element in a C⋆-algebra
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.PosPart.Isometric` — Facts about `CFC.posPart` and `CFC.negPart` involving norms
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Basic` — Real powers defined via the continuous functional calculus
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.ConjSqrt` — Conjugating by the square root of a positive element in a C⋆-algebra
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.IntegralRepresentation` — Integral representations of `rpow`
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Isometric` — Properties of `rpow` and `sqrt` over an algebra with an isometric CFC
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Measurable` — Measurability of `sqrt` over an algebra with an isometric CFC
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.Order` — Order properties of `CFC.rpow`
+- `Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.Rpow.RingInverseOrder` — Order properties of `Ring.inverse` in C⋆-algebras
+- `Mathlib.Analysis.SpecialFunctions.Elliptic.Weierstrass` — Weierstrass `℘` functions
+- `Mathlib.Analysis.SpecialFunctions.Exp` — Complex and real exponential
+- `Mathlib.Analysis.SpecialFunctions.ExpDeriv` — Complex and real exponential
+- `Mathlib.Analysis.SpecialFunctions.Exponential` — Calculus results on exponential in a Banach algebra
+- `Mathlib.Analysis.SpecialFunctions.FrullaniIntegral` — Frullani's integral
+- `Mathlib.Analysis.SpecialFunctions.Gamma.Basic` — The Gamma function
+- `Mathlib.Analysis.SpecialFunctions.Gamma.Beta` — The Beta function, and further properties of the Gamma function
+- `Mathlib.Analysis.SpecialFunctions.Gamma.BohrMollerup` — Convexity properties of the Gamma function
+- `Mathlib.Analysis.SpecialFunctions.Gamma.Deligne` — Deligne's archimedean Gamma-factors
+- `Mathlib.Analysis.SpecialFunctions.Gamma.Deriv` — Derivative of the Gamma function
+- `Mathlib.Analysis.SpecialFunctions.Gamma.Digamma` — The digamma function
+- `Mathlib.Analysis.SpecialFunctions.Gaussian.FourierTransform` — Fourier transform of the Gaussian
+- `Mathlib.Analysis.SpecialFunctions.Gaussian.GaussianIntegral` — Gaussian integral
+- `Mathlib.Analysis.SpecialFunctions.Gaussian.PoissonSummation` — Poisson summation applied to the Gaussian
+- `Mathlib.Analysis.SpecialFunctions.ImproperIntegrals` — Evaluation of specific improper integrals
+- `Mathlib.Analysis.SpecialFunctions.Integrability.Basic` — Integrability of Special Functions
+- `Mathlib.Analysis.SpecialFunctions.Integrability.Log` — Integrability of Functions Prominently Involving the Logarithm
+- `Mathlib.Analysis.SpecialFunctions.Integrability.PosLog` — Integrability of Functions Prominently Involving `log⁺`
+- `Mathlib.Analysis.SpecialFunctions.Integrals.Basic` — Integration of specific interval integrals
+- `Mathlib.Analysis.SpecialFunctions.Integrals.Log` — Integrals of Functions Prominently Involving the Logarithm
+- `Mathlib.Analysis.SpecialFunctions.Integrals.PosLog` — Representation of `log⁺` as a Circle Average
+- `Mathlib.Analysis.SpecialFunctions.JapaneseBracket` — Japanese Bracket
+- `Mathlib.Analysis.SpecialFunctions.Log.Base` — Real logarithm base `b`
+- `Mathlib.Analysis.SpecialFunctions.Log.Basic` — Real logarithm
+- `Mathlib.Analysis.SpecialFunctions.Log.Deriv` — Derivative and series expansion of real logarithm
+- `Mathlib.Analysis.SpecialFunctions.Log.ENNRealLog` — Extended Nonnegative Real Logarithm
+- `Mathlib.Analysis.SpecialFunctions.Log.ENNRealLogExp` — Properties of the extended logarithm and exponential
+- `Mathlib.Analysis.SpecialFunctions.Log.ERealExp` — Extended Nonnegative Real Exponential
+- `Mathlib.Analysis.SpecialFunctions.Log.InvLog` — Multiplicative inverse and iteration of real logarithm
+- `Mathlib.Analysis.SpecialFunctions.Log.Monotone` — Logarithm Tonality
+- `Mathlib.Analysis.SpecialFunctions.Log.NegMulLog` — The functions `x ↦ x * log x` and `x ↦ - x * log x`
+- `Mathlib.Analysis.SpecialFunctions.Log.PosLog` — The Positive Part of the Logarithm
+- `Mathlib.Analysis.SpecialFunctions.Log.RpowTendsto` — The logarithm as a limit of powers
+- `Mathlib.Analysis.SpecialFunctions.Log.Sum` — Bounds on the partial sums of the logarithm
+- `Mathlib.Analysis.SpecialFunctions.Log.Summable` — Summability of logarithms
+- `Mathlib.Analysis.SpecialFunctions.MulExpNegMulSq` — Definition of `mulExpNegMulSq` and properties
+- `Mathlib.Analysis.SpecialFunctions.MulExpNegMulSqIntegral` — Properties of the integral of `mulExpNegMulSq`
+- `Mathlib.Analysis.SpecialFunctions.NonIntegrable` — Non-integrable functions
+- `Mathlib.Analysis.SpecialFunctions.OrdinaryHypergeometric` — Ordinary hypergeometric function in a Banach algebra
+- `Mathlib.Analysis.SpecialFunctions.Pochhammer` — Pochhammer polynomials
+- `Mathlib.Analysis.SpecialFunctions.PolarCoord` — Polar coordinates
+- `Mathlib.Analysis.SpecialFunctions.PolynomialExp` — Limits of `P(x) / e ^ x` for a polynomial `P`
+- `Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics` — Limits and asymptotics of power functions at `+∞`
+- `Mathlib.Analysis.SpecialFunctions.Pow.Complex` — Power function on `ℂ`
+- `Mathlib.Analysis.SpecialFunctions.Pow.Continuity` — Continuity of power functions
+- `Mathlib.Analysis.SpecialFunctions.Pow.Deriv` — Derivatives of power function on `ℂ`, `ℝ`, `ℝ≥0`, and `ℝ≥0∞`
+- `Mathlib.Analysis.SpecialFunctions.Pow.Integral` — The integral of the real power of a nonnegative function
+- `Mathlib.Analysis.SpecialFunctions.Pow.NNReal` — Power function on `ℝ≥0` and `ℝ≥0∞`
+- `Mathlib.Analysis.SpecialFunctions.Pow.NthRootLemmas` — Lemmas about `Nat.nthRoot`
+- `Mathlib.Analysis.SpecialFunctions.Pow.Real` — Power function on `ℝ`
+- `Mathlib.Analysis.SpecialFunctions.RegularizedHypergeometric` — Generalized hypergeometric function
+- `Mathlib.Analysis.SpecialFunctions.Sigmoid` — Sigmoid function
+- `Mathlib.Analysis.SpecialFunctions.SmoothTransition` — Infinitely smooth transition function
+- `Mathlib.Analysis.SpecialFunctions.Sqrt` — Smoothness of `Real.sqrt`
+- `Mathlib.Analysis.SpecialFunctions.Stirling` — Stirling's formula
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Angle` — The type of angles
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Arctan` — The `arctan` function.
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.ArctanDeriv` — Derivatives of the `tan` and `arctan` functions.
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Basic` — Trigonometric functions
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds` — Polynomial bounds for trigonometric functions
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic` — Multiple angle formulas in terms of Chebyshev polynomials
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.ChebyshevGauss` — Chebyshev polynomials over the reals: Chebyshev–Gauss
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Extremal` — Chebyshev polynomials over the reals: some extremal properties
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Orthogonality` — Chebyshev polynomials over the reals: orthogonality
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.RootsExtrema` — Chebyshev polynomials over the reals: roots and extrema
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Complex` — Complex trigonometric functions
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.ComplexDeriv` — Complex trigonometric functions
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Cotangent` — Cotangent
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Deriv` — Differentiability of trigonometric functions
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.DerivHyp` — Differentiability of hyperbolic trigonometric functions
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.EulerSineProd` — Euler's infinite product for the sine function
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Inverse` — Inverse trigonometric functions.
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.InverseDeriv` — derivatives of the inverse trigonometric functions
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Meromorphic` — Meromorphicity of `Complex.tan` and `Complex.tanh`
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Series` — Trigonometric functions as sums of infinite series
+- `Mathlib.Analysis.SpecialFunctions.Trigonometric.Sinc` — Sinc function
+
+# Part 3. Complex and harmonic analysis
+
+## 10. Complex analysis
+
+*Source:* best practice (definitions before use; one subject per chapter) · 73 modules
+
+- `Mathlib.Analysis.Complex.AbelLimit` — Abel's limit theorem
+- `Mathlib.Analysis.Complex.AbsMax` — Maximum modulus principle
+- `Mathlib.Analysis.Complex.Angle` — Angle between complex numbers
+- `Mathlib.Analysis.Complex.Arg` — Rays in the complex numbers
+- `Mathlib.Analysis.Complex.Asymptotics` — Lemmas about asymptotics and the natural embedding `ℝ → ℂ`
+- `Mathlib.Analysis.Complex.Basic` — Normed space structure on `ℂ`.
+- `Mathlib.Analysis.Complex.BorelCaratheodory` — Borel-Carathéodory theorem
+- `Mathlib.Analysis.Complex.BranchLogRoot` — Branches of logarithm and `n`th root on simply connected domains
+- `Mathlib.Analysis.Complex.CanonicalDecomposition` — Canonical Decomposition
+- `Mathlib.Analysis.Complex.Cardinality` — The cardinality of the complex numbers
+- `Mathlib.Analysis.Complex.CauchyIntegral` — Cauchy integral formula
+- `Mathlib.Analysis.Complex.Circle` — The circle
+- `Mathlib.Analysis.Complex.Conformal` — Conformal maps between complex vector spaces
+- `Mathlib.Analysis.Complex.Convex` — Theorems about convexity on the complex plane
+- `Mathlib.Analysis.Complex.CoveringMap` — Covering maps involving the complex plane
+- `Mathlib.Analysis.Complex.Exponential` — Exponential Function
+- `Mathlib.Analysis.Complex.ExponentialBounds` — Bounds on specific values of the exponential
+- `Mathlib.Analysis.Complex.Hadamard` — Hadamard three-lines Theorem
+- `Mathlib.Analysis.Complex.HalfPlane` — Half-planes in ℂ are open
+- `Mathlib.Analysis.Complex.Harmonic.Analytic` — Analyticity of Harmonic Functions
+- `Mathlib.Analysis.Complex.Harmonic.Liouville` — Liouville's Theorem for Harmonic Functions on the Complex Plane
+- `Mathlib.Analysis.Complex.Harmonic.MeanValue` — The Mean Value Property of Vector-Valued Harmonic Functions
+- `Mathlib.Analysis.Complex.Harmonic.Poisson` — Poisson Integral Formula
+- `Mathlib.Analysis.Complex.HasPrimitives` — Primitives of Holomorphic Functions
+- `Mathlib.Analysis.Complex.IntegerCompl` — Integer Complement
+- `Mathlib.Analysis.Complex.IsIntegral` — Integral elements of ℂ
+- `Mathlib.Analysis.Complex.Isometry` — Isometries of the Complex Plane
+- `Mathlib.Analysis.Complex.JensenFormula` — Jensen's Formula of Complex Analysis
+- `Mathlib.Analysis.Complex.Liouville` — Liouville's theorem
+- `Mathlib.Analysis.Complex.LocallyUniformLimit` — Locally uniform limits of holomorphic functions
+- `Mathlib.Analysis.Complex.MeanValue` — The Mean Value Property of Complex Differentiable Functions
+- `Mathlib.Analysis.Complex.Norm` — Norm on the complex numbers
+- `Mathlib.Analysis.Complex.OpenMapping` — The open mapping theorem for holomorphic functions
+- `Mathlib.Analysis.Complex.OperatorNorm` — The basic continuous linear maps associated to `ℂ`
+- `Mathlib.Analysis.Complex.Order` — The partial order on the complex numbers
+- `Mathlib.Analysis.Complex.Periodic` — Periodic holomorphic functions
+- `Mathlib.Analysis.Complex.PhragmenLindelof` — Phragmen-Lindelöf principle
+- `Mathlib.Analysis.Complex.Poisson` — Poisson Integral Formula
+- `Mathlib.Analysis.Complex.Polynomial.Basic` — The fundamental theorem of algebra
+- `Mathlib.Analysis.Complex.Polynomial.GaussLucas` — Gauss-Lucas Theorem
+- `Mathlib.Analysis.Complex.Polynomial.UnitTrinomial` — Irreducibility of unit trinomials
+- `Mathlib.Analysis.Complex.Positivity` — Nonnegativity of values of holomorphic functions
+- `Mathlib.Analysis.Complex.ReImTopology` — Closure, interior, and frontier of preimages under `re` and `im`
+- `Mathlib.Analysis.Complex.RealDeriv` — Real differentiability of complex-differentiable functions
+- `Mathlib.Analysis.Complex.RemovableSingularity` — Removable singularity theorem
+- `Mathlib.Analysis.Complex.RiemannMapping` — Riemann mapping theorem
+- `Mathlib.Analysis.Complex.Schwarz` — Schwarz lemma
+- `Mathlib.Analysis.Complex.Spectrum` — Some lemmas on the spectrum and quasispectrum of elements and positivity on `ℂ`
+- `Mathlib.Analysis.Complex.SqrtDeriv` — Derivatives of `Complex.sqrt`
+- `Mathlib.Analysis.Complex.SummableUniformlyOn` — Differentiability of uniformly convergent series sums of functions
+- `Mathlib.Analysis.Complex.TaylorSeries` — Convergence of Taylor series of holomorphic functions
+- `Mathlib.Analysis.Complex.Tietze` — Finite-dimensional topological vector spaces over `ℝ` satisfy the Tietze extension property
+- `Mathlib.Analysis.Complex.Trigonometric` — Trigonometric and hyperbolic trigonometric functions
+- `Mathlib.Analysis.Complex.UnitDisc.Basic` — Poincaré disc
+- `Mathlib.Analysis.Complex.UpperHalfPlane.Basic` — The upper half plane
+- `Mathlib.Analysis.Complex.UpperHalfPlane.Exp` — Exp on the upper half plane
+- `Mathlib.Analysis.Complex.UpperHalfPlane.FixedPoints` — Fixed points of isometries of the upper half-plane
+- `Mathlib.Analysis.Complex.UpperHalfPlane.FunctionsBoundedAtInfty` — Bounded at infinity
+- `Mathlib.Analysis.Complex.UpperHalfPlane.Manifold` — Manifold structure on the upper half plane.
+- `Mathlib.Analysis.Complex.UpperHalfPlane.Measure` — Invariant measure on the upper half-plane
+- `Mathlib.Analysis.Complex.UpperHalfPlane.Metric` — Metric on the upper half-plane
+- `Mathlib.Analysis.Complex.UpperHalfPlane.MoebiusAction` — Group action on the upper half-plane
+- `Mathlib.Analysis.Complex.UpperHalfPlane.ProperAction` — Transitivity and properness of actions
+- `Mathlib.Analysis.Complex.UpperHalfPlane.Topology` — Topology on the upper half plane
+- `Mathlib.Analysis.Complex.ValueDistribution.Cartan` — Cartan's Formula
+- `Mathlib.Analysis.Complex.ValueDistribution.CharacteristicFunction` — The Characteristic Function of Value Distribution Theory
+- `Mathlib.Analysis.Complex.ValueDistribution.FirstMainTheorem` — The First Main Theorem of Value Distribution Theory
+- `Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Asymptotic` — Asymptotic Behavior of the Logarithmic Counting Function
+- `Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Basic` — The Logarithmic Counting Function of Value Distribution Theory
+- `Mathlib.Analysis.Complex.ValueDistribution.LogCounting.Truncated` — Truncated Divisors and Truncated Counting Functions
+- `Mathlib.Analysis.Complex.ValueDistribution.Proximity.Basic` — The Proximity Function of Value Distribution Theory
+- `Mathlib.Analysis.Complex.ValueDistribution.Proximity.IntegralPresentation` — Integral Presentation of the Proximity Function
+- `Mathlib.Analysis.Complex.ValueDistribution.SecondMainTheorem` — The Second Main Theorem of Value Distribution Theory
+
+## 11. Fourier analysis, convolution and transforms
+
+*Source:* Bourbaki, *Théories spectrales*, chap. I–II (Hermann 1967; Springer 2019), chap. II · 33 modules
+
+- `Mathlib.Analysis.AperiodicOrder.Delone.Basic` — Delone sets
+- `Mathlib.Analysis.Convolution` — Convolution of functions
+- `Mathlib.Analysis.Distribution.AEEqOfIntegralContDiff` — Functions which vanish as distributions vanish as functions
+- `Mathlib.Analysis.Distribution.ContDiffMapSupportedIn` — Continuously differentiable functions supported in a given compact set
+- `Mathlib.Analysis.Distribution.DerivNotation` — Type classes for derivatives and the Laplacian
+- `Mathlib.Analysis.Distribution.Distribution` — Distributions
+- `Mathlib.Analysis.Distribution.FourierMultiplier` — Fourier multiplier on Schwartz functions and tempered distributions
+- `Mathlib.Analysis.Distribution.SchwartzSpace.Basic` — Schwartz space
+- `Mathlib.Analysis.Distribution.SchwartzSpace.CompactSupport` — Compactly supported functions are dense in Schwartz space
+- `Mathlib.Analysis.Distribution.SchwartzSpace.Deriv` — Derivatives of Schwartz functions
+- `Mathlib.Analysis.Distribution.SchwartzSpace.Fourier` — Fourier transform on Schwartz functions
+- `Mathlib.Analysis.Distribution.Sobolev` — Sobolev tempered distributions
+- `Mathlib.Analysis.Distribution.Support` — Support of distributions
+- `Mathlib.Analysis.Distribution.TemperateGrowth` — Functions and measures of temperate growth
+- `Mathlib.Analysis.Distribution.TemperedDistribution` — TemperedDistribution
+- `Mathlib.Analysis.Distribution.TestFunction` — Continuously differentiable functions with compact support
+- `Mathlib.Analysis.Fourier.AddCircle` — Fourier analysis on the additive circle
+- `Mathlib.Analysis.Fourier.AddCircleMulti` — Multivariate Fourier series
+- `Mathlib.Analysis.Fourier.BoundedContinuousFunctionChar` — Definition of BoundedContinuousFunction.char
+- `Mathlib.Analysis.Fourier.Convolution` — The Fourier transform of the convolution
+- `Mathlib.Analysis.Fourier.FiniteAbelian.Orthogonality` — Orthogonality of characters of a finite abelian group
+- `Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality` — Pontryagin duality for finite abelian groups
+- `Mathlib.Analysis.Fourier.FourierTransform` — The Fourier transform
+- `Mathlib.Analysis.Fourier.FourierTransformDeriv` — Derivatives of the Fourier transform
+- `Mathlib.Analysis.Fourier.Inversion` — Fourier inversion formula
+- `Mathlib.Analysis.Fourier.LpSpace` — The Fourier transform on $L^p$
+- `Mathlib.Analysis.Fourier.Notation` — Type classes for the Fourier transform
+- `Mathlib.Analysis.Fourier.PoissonSummation` — Poisson's summation formula
+- `Mathlib.Analysis.Fourier.RiemannLebesgueLemma` — The Riemann-Lebesgue Lemma
+- `Mathlib.Analysis.Fourier.ZMod` — Fourier theory on `ZMod N`
+- `Mathlib.Analysis.LConvolution` — Convolution of functions using the Lebesgue integral
+- `Mathlib.Analysis.MellinInversion` — Mellin inversion formula
+- `Mathlib.Analysis.MellinTransform` — The Mellin transform
+
+## 12. Box integrals
+
+*Source:* Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. IV · 13 modules
+
+- `Mathlib.Analysis.BoxIntegral.Basic` — Integrals of Riemann, Henstock-Kurzweil, and McShane
+- `Mathlib.Analysis.BoxIntegral.Box.Basic` — Rectangular boxes in `ℝⁿ`
+- `Mathlib.Analysis.BoxIntegral.Box.SubboxInduction` — Induction on subboxes
+- `Mathlib.Analysis.BoxIntegral.DivergenceTheorem` — Divergence integral for Henstock-Kurzweil integral
+- `Mathlib.Analysis.BoxIntegral.Integrability` — McShane integrability vs Bochner integrability
+- `Mathlib.Analysis.BoxIntegral.Partition.Additive` — Box additive functions
+- `Mathlib.Analysis.BoxIntegral.Partition.Basic` — Partitions of rectangular boxes in `ℝⁿ`
+- `Mathlib.Analysis.BoxIntegral.Partition.Filter` — Filters used in box-based integrals
+- `Mathlib.Analysis.BoxIntegral.Partition.Measure` — Box-additive functions defined by measures
+- `Mathlib.Analysis.BoxIntegral.Partition.Split` — Split a box along one or more hyperplanes
+- `Mathlib.Analysis.BoxIntegral.Partition.SubboxInduction` — Induction on subboxes
+- `Mathlib.Analysis.BoxIntegral.Partition.Tagged` — Tagged partitions
+- `Mathlib.Analysis.BoxIntegral.UnitPartition` — Unit Partition
+
+# Unplaced
+
+0 modules no source above places; grouped by directory, flagged so a fallback is not mistaken for a choice.
+

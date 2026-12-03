@@ -1,0 +1,70 @@
+The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.
+
+| Module | Subject | Lean |
+|---|---|---|
+| `Mathlib.NumberTheory.ClassNumber.AdmissibleAbs` | Admissible absolute value on the integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ClassNumber/AdmissibleAbs.html) |
+| `Mathlib.NumberTheory.ClassNumber.AdmissibleAbsoluteValue` | Admissible absolute values | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ClassNumber/AdmissibleAbsoluteValue.html) |
+| `Mathlib.NumberTheory.ClassNumber.AdmissibleCardPowDegree` | Admissible absolute values on polynomials | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ClassNumber/AdmissibleCardPowDegree.html) |
+| `Mathlib.NumberTheory.ClassNumber.Finite` | Class numbers of global fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ClassNumber/Finite.html) |
+| `Mathlib.NumberTheory.ClassNumber.FunctionField` | Class numbers of function fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ClassNumber/FunctionField.html) |
+| `Mathlib.NumberTheory.Cyclotomic.Basic` | Cyclotomic extensions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/Basic.html) |
+| `Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter` | The cyclotomic character | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/CyclotomicCharacter.html) |
+| `Mathlib.NumberTheory.Cyclotomic.Discriminant` | Discriminant of cyclotomic fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/Discriminant.html) |
+| `Mathlib.NumberTheory.Cyclotomic.Gal` | Galois group of cyclotomic extensions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/Gal.html) |
+| `Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots` | Primitive roots in cyclotomic fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/PrimitiveRoots.html) |
+| `Mathlib.NumberTheory.FunctionField` | Function fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FunctionField.html) |
+| `Mathlib.NumberTheory.FundamentalDiscriminant` | Fundamental discriminants | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FundamentalDiscriminant.html) |
+| `Mathlib.NumberTheory.KummerDedekind` | Kummer-Dedekind theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/KummerDedekind.html) |
+| `Mathlib.NumberTheory.LocalField.Basic` | Definition of (Non-archimedean) local fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LocalField/Basic.html) |
+| `Mathlib.NumberTheory.NumberField.AdeleRing` | The adele ring of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/AdeleRing.html) |
+| `Mathlib.NumberTheory.NumberField.Basic` | Number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Basic.html) |
+| `Mathlib.NumberTheory.NumberField.CMField` | CM-extension of number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CMField.html) |
+| `Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic` | Canonical embedding of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/Basic.html) |
+| `Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody` | Convex Bodies | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.html) |
+| `Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCone` | Fundamental Cone | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/FundamentalCone.html) |
+| `Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne` | Fundamental Cone: set of elements of norm ≤ 1 | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/NormLeOne.html) |
+| `Mathlib.NumberTheory.NumberField.CanonicalEmbedding.PolarCoord` | Polar coordinate change of variables for the mixed space of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/PolarCoord.html) |
+| `Mathlib.NumberTheory.NumberField.ClassNumber` | Class numbers of number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/ClassNumber.html) |
+| `Mathlib.NumberTheory.NumberField.Completion.FinitePlace` | Finite places of number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Completion/FinitePlace.html) |
+| `Mathlib.NumberTheory.NumberField.Completion.InfinitePlace` | The completion of a number field at an infinite place | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Completion/InfinitePlace.html) |
+| `Mathlib.NumberTheory.NumberField.Completion.LiesOverInstances` | `LiesOver` instances for completions of number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Completion/LiesOverInstances.html) |
+| `Mathlib.NumberTheory.NumberField.Completion.Ramification` | Ramification theory of completions of number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Completion/Ramification.html) |
+| `Mathlib.NumberTheory.NumberField.Cyclotomic.Basic` | Ring of integers of cyclotomic fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.html) |
+| `Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings` | Cyclotomic extensions of `ℚ` are totally complex number fields. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Embeddings.html) |
+| `Mathlib.NumberTheory.NumberField.Cyclotomic.Galois` | Galois theory for cyclotomic fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Galois.html) |
+| `Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal` | Ideals in cyclotomic fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.html) |
+| `Mathlib.NumberTheory.NumberField.Cyclotomic.PID` | Cyclotomic fields whose ring of integers is a PID. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/PID.html) |
+| `Mathlib.NumberTheory.NumberField.Cyclotomic.Three` | Third Cyclotomic Field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Three.html) |
+| `Mathlib.NumberTheory.NumberField.DedekindZeta` | The Dedekind zeta function of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/DedekindZeta.html) |
+| `Mathlib.NumberTheory.NumberField.DirichletDensity` | Dirichlet density of a set of prime ideals | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/DirichletDensity.html) |
+| `Mathlib.NumberTheory.NumberField.Discriminant.Basic` | Number field discriminant | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Discriminant/Basic.html) |
+| `Mathlib.NumberTheory.NumberField.Discriminant.Defs` | Number field discriminant | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Discriminant/Defs.html) |
+| `Mathlib.NumberTheory.NumberField.Discriminant.Different` | (Absolute) Discriminant and Different Ideal | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Discriminant/Different.html) |
+| `Mathlib.NumberTheory.NumberField.EquivReindex` | Reindexed basis | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/EquivReindex.html) |
+| `Mathlib.NumberTheory.NumberField.ExistsRamified` | Every number field has a ramified prime over `ℚ` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/ExistsRamified.html) |
+| `Mathlib.NumberTheory.NumberField.FiniteAdeleRing` | The finite adele ring of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/FiniteAdeleRing.html) |
+| `Mathlib.NumberTheory.NumberField.FractionalIdeal` | Fractional ideals of number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/FractionalIdeal.html) |
+| `Mathlib.NumberTheory.NumberField.HeckeLFunction` | Hecke L-Functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/HeckeLFunction.html) |
+| `Mathlib.NumberTheory.NumberField.House` | House of an algebraic number | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/House.html) |
+| `Mathlib.NumberTheory.NumberField.Ideal.Asymptotics` | Asymptotics on integral ideals of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Ideal/Asymptotics.html) |
+| `Mathlib.NumberTheory.NumberField.Ideal.Basic` | Basic results on integral ideals of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Ideal/Basic.html) |
+| `Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind` | Kummer-Dedekind criterion for the splitting of prime numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Ideal/KummerDedekind.html) |
+| `Mathlib.NumberTheory.NumberField.InfiniteAdeleRing` | The infinite adele ring of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/InfiniteAdeleRing.html) |
+| `Mathlib.NumberTheory.NumberField.InfinitePlace.Basic` | Infinite places of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/InfinitePlace/Basic.html) |
+| `Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings` | Embeddings of number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/InfinitePlace/Embeddings.html) |
+| `Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification` | Ramification of infinite places of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/InfinitePlace/Ramification.html) |
+| `Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex` | Totally real and totally complex number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/InfinitePlace/TotallyRealComplex.html) |
+| `Mathlib.NumberTheory.NumberField.Norm` | Norm in number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Norm.html) |
+| `Mathlib.NumberTheory.NumberField.ProductFormula` | The Product Formula for number fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/ProductFormula.html) |
+| `Mathlib.NumberTheory.NumberField.Units.Basic` | Units of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Units/Basic.html) |
+| `Mathlib.NumberTheory.NumberField.Units.DirichletTheorem` | Dirichlet theorem on the group of units of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.html) |
+| `Mathlib.NumberTheory.NumberField.Units.Regulator` | Regulator of a number field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Units/Regulator.html) |
+| `Mathlib.NumberTheory.Ostrowski` | Ostrowski’s Theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Ostrowski.html) |
+| `Mathlib.NumberTheory.RamificationInertia.Basic` | Ramification index and inertia degree | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Basic.html) |
+| `Mathlib.NumberTheory.RamificationInertia.Galois` | Ramification theory in Galois extensions of Dedekind domains | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Galois.html) |
+| `Mathlib.NumberTheory.RamificationInertia.HilbertTheory` | Decomposition and inertia rings | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/HilbertTheory.html) |
+| `Mathlib.NumberTheory.RamificationInertia.Inertia` | Ramification index and inertia degree | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Inertia.html) |
+| `Mathlib.NumberTheory.RamificationInertia.Ramification` | Ramification index | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Ramification.html) |
+| `Mathlib.NumberTheory.RamificationInertia.Unramified` | Unramified and ramification index | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Unramified.html) |
+| `Mathlib.NumberTheory.RamificationInertia.Valuation` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Valuation.html) |
+| `Mathlib.NumberTheory.RatFunc.Ostrowski` | Ostrowski's theorem for `K(X)` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RatFunc/Ostrowski.html) |
