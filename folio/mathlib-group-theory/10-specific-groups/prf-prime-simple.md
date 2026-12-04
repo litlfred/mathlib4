@@ -1,0 +1,1 @@
+By Lagrange's theorem a :refterm[subgroup]{#subgroup} has order $1$ or $p$, so it is trivial or everything, and in particular so is every :refterm[normal subgroup]{#normal-subgroup}. Any element other than the identity generates a subgroup of order greater than $1$, which must be the whole [group](../mathlib-algebra/index.html#term-group), so the group is cyclic.

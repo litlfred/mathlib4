@@ -1,0 +1,1 @@
+[Groups](../mathlib-algebra/index.html#term-group) are assembled from smaller ones by products and coproducts, and more generally by extensions. The modules of this thread construct free products and amalgamated products, HNN extensions, semidirect and wreath products and group extensions, and define residually finite groups, which are detected by their finite quotients.

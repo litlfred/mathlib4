@@ -1,0 +1,1 @@
+Odd length of reflections is the first step towards the theory of inversions, which records the reflections that a reduced word crosses. Another consequence of the length function is that every nontrivial element can be shortened by some generator.

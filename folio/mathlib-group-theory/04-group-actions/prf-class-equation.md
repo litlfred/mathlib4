@@ -1,0 +1,1 @@
+Let $G$ act on itself by conjugation. The orbits are the conjugacy classes, so $G$ is their disjoint union, and an element forms a class by itself exactly when it commutes with everything, that is, when it lies in the centre.

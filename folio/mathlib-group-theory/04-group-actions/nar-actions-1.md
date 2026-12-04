@@ -1,0 +1,1 @@
+An action of a [group](../mathlib-algebra/index.html#term-group) on a set splits the set into orbits, and each point has a stabiliser, the :refterm[subgroup]{#subgroup} fixing it. The cosets of the stabiliser are in bijection with the orbit, which turns Lagrange's theorem into a counting principle for actions.

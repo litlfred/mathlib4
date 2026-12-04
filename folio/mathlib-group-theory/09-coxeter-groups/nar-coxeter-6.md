@@ -1,0 +1,1 @@
+The modules of this thread define Coxeter matrices of all [finite types](../mathlib-data/index.html#term-fintype), Coxeter systems, length, reduced words, descents, reflections and inversion sequences.

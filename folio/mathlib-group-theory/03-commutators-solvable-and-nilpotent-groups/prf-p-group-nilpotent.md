@@ -1,0 +1,1 @@
+A nontrivial finite $p$-group has a nontrivial centre, by the class equation of chapter 4, as recorded in chapter 5. The quotient by the centre is a smaller $p$-group, nilpotent by induction, and a [group](../mathlib-algebra/index.html#term-group) whose quotient by a central :refterm[subgroup]{#subgroup} is nilpotent is itself nilpotent, because the upper central series lifts.

@@ -1,0 +1,1 @@
+Since the :refterm[Sylow subgroups]{#sylow-subgroup} form a single conjugacy class, their number is the index of a normaliser and divides the order of the [group](../mathlib-algebra/index.html#term-group). The third theorem adds a congruence, and together these numerical constraints often force a Sylow :refterm[subgroup]{#subgroup} to be normal.

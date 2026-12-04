@@ -1,0 +1,1 @@
+The Schur–Zassenhaus theorem splits many extensions of finite [groups](../mathlib-algebra/index.html#term-group). The modules of this thread prove it, together with the transfer homomorphism and Burnside's normal complement theorem, and Schreier's lemma on generators of :refterm[subgroups]{#subgroup} of finite index.

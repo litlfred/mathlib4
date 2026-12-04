@@ -1,0 +1,1 @@
+A [group](../mathlib-algebra/index.html#term-group) is solvable when repeated commutator :refterm[subgroups]{#subgroup} eventually become trivial. The class of :refterm[solvable groups]{#solvable-group} is closed under the basic constructions, and closure under extensions is the property that lets one prove solvability one layer at a time.

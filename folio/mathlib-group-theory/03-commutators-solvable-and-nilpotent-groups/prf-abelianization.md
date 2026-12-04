@@ -1,0 +1,1 @@
+The abelianisation is defined as the quotient by the commutator :refterm[subgroup]{#subgroup}, so its [kernel](../mathlib-probability/index.html#term-kernel) is that subgroup. A homomorphism $f$ to a [commutative group](../mathlib-algebra/index.html#term-commutative-group) sends $[g,h]$ to $[f(g), f(h)] = 1$, so it kills $[G,G]$ and factors through the quotient.

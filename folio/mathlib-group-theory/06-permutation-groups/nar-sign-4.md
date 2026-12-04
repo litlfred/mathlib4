@@ -1,0 +1,1 @@
+Transpositions are enough to build every permutation, which is the fact that makes the sign computable and that determines the sign from its value on transpositions. The proof moves one point at a time into place.

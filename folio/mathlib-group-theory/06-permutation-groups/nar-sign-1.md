@@ -1,0 +1,1 @@
+Every permutation of a [finite set](../mathlib-data/index.html#term-finset) is a product of transpositions, and although the product is not unique, its parity is. The :refterm[sign of a permutation]{#sign-of-permutation} records that parity and is a homomorphism to $\{\pm 1\}$.
