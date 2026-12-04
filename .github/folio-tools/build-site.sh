@@ -32,3 +32,32 @@ if [ -d "$STAGE/site/en/lean" ]; then
   rm -rf "$OUT/en/lean"
   cp -r "$STAGE/site/en/lean" "$OUT/en/lean"
 fi
+
+# A volume preview builds every volume, but only its own volume's exposition is
+# on its branch: the others are still the generated stubs. On a volume branch,
+# send each other volume to the preview of its own branch, keeping the path and
+# the anchor (owner, 2026-12-04: cross-volume links go to each volume's own
+# preview). On master, or any other branch, nothing is redirected.
+BRANCH="${FOLIO_PREVIEW_BRANCH:-${GITHUB_HEAD_REF:-${GITHUB_REF_NAME:-}}}"
+PREVIEWS="${FOLIO_PREVIEW_BASE:-https://litlfred.github.io/mathlib4/branches}"
+case "$BRANCH" in
+  claude/project-thread-nlpr8f) OWN=information-theory ;;
+  claude/project-thread-nlpr8f-*) OWN="mathlib-${BRANCH#claude/project-thread-nlpr8f-}" ;;
+  *) OWN= ;;
+esac
+if [ -n "$OWN" ]; then
+  find "$OUT" -maxdepth 2 -type d \( -name 'mathlib-*' -o -name information-theory \) | while read -r dir; do
+    vol=$(basename "$dir"); [ "$vol" = "$OWN" ] && continue
+    if [ "$vol" = information-theory ]; then slug=claude-project-thread-nlpr8f; else slug="claude-project-thread-nlpr8f-${vol#mathlib-}"; fi
+    find "$dir" -name '*.html' | while read -r page; do
+      rel="${page#"$OUT"/}"; target="$PREVIEWS/$slug/$rel"
+      cat > "$page" <<HTML
+<!doctype html><html><head><meta charset="utf-8"><title>Moved to its own preview</title>
+<meta http-equiv="refresh" content="0; url=$target">
+<script>location.replace("$target" + location.hash);</script></head>
+<body><p>This volume's exposition is on its own preview: <a href="$target">$target</a>.</p></body></html>
+HTML
+    done
+  done
+  echo "build-site: other volumes redirect to their own previews (own: $OWN)"
+fi
