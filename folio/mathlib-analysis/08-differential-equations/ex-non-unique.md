@@ -1,0 +1,1 @@
+The problem $y' = 2\sqrt{|y|}$, $y(0) = 0$ has two solutions on $[0, 1]$: $y = 0$ and $y = t^2$ (since $(t^2)' = 2t = 2\sqrt{t^2}$). The right-hand side is continuous but not Lipschitz near $y = 0$, so the uniqueness theorem does not apply.

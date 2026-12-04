@@ -22,5 +22,6 @@ export default paper({
     chapterRef({ dir: "10-complex-analysis" }),
     chapterRef({ dir: "11-fourier-analysis-convolution-and-transforms" }),
     chapterRef({ dir: "12-box-integrals" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

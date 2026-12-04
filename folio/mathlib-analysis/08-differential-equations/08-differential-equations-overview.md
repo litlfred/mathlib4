@@ -1,3 +1,7 @@
+Picard (1890) and Lindelöf (1894) proved that an ordinary differential equation $y' = v(t, y)$ with $v$ Lipschitz in $y$ has a unique local solution, by iterating the integral equation $y(t) = y_0 + \int_{t_0}^t v(s, y(s))\,ds$. Uniqueness follows from Grönwall's inequality.
+
+**Key results.** [The Picard–Lindelöf theorem](#thm:picard-lindelof); [Uniqueness of solutions](#thm:ode-unique).
+
 The Picard–Lindelöf theorem gives local existence and uniqueness of solutions to $\dot x=v(t,x)$ for Lipschitz $v$.
 
 This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007), chap. IV.

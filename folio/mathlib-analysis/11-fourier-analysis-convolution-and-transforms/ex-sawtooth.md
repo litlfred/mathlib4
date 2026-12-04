@@ -1,0 +1,1 @@
+On the circle of length $1$ take $f(x) = x - \tfrac12$ for $0 \le x < 1$. Its Fourier coefficients are $\hat f(0) = 0$ and $\hat f(n) = \frac{i}{2\pi n}$ for $n \neq 0$, and $\int_0^1 (x - \frac12)^2\,dx = \frac1{12}$. Parseval gives $2\sum_{n \geq 1}\frac{1}{4\pi^2 n^2} = \frac{1}{12}$.

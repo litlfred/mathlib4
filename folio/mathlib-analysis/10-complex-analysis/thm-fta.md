@@ -1,0 +1,5 @@
+Every non-constant complex polynomial has a root.
+
+*Lean:* `Complex.exists_root`.
+
+*See also:* the algebraic side, root counting and splitting of polynomials, in [Algebra, polynomials in one variable](../mathlib-algebra/index.html#chap:08-polynomials-in-one-variable), and algebraically closed fields in [Field theory](../mathlib-field-theory/index.html#chap:02-algebraic-extensions-and-minimal-polynomials).

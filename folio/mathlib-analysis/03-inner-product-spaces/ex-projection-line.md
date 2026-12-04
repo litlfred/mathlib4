@@ -1,0 +1,1 @@
+In $\mathbb{R}^2$, the closest point to $u = (3, 1)$ on the line $K = \{t(1,1)\}$ is $v = \frac{\langle u, (1,1)\rangle}{2}(1,1) = (2, 2)$, and $u - v = (1, -1)$ is orthogonal to the line. The distance is $\sqrt{2}$.
