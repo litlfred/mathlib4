@@ -2,7 +2,7 @@ CW complexes, introduced by J. H. C. Whitehead (1949), are spaces built by attac
 
 A CW complex is built by attaching cells of increasing dimension along their boundaries.
 
-This chapter is part of *Homotopy and bundles*. Its order of subjects follows A. Hatcher, *Algebraic Topology* (CUP 2002; author's free edition), chap. 0.
+This chapter is part of *Homotopy and bundles*. Its order of subjects follows *Algebraic Topology* \cite[chap. 0]{hatcher-at}.
 
 It follows one thread, [cw complexes](#sec:13-cw-complexes-cw). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

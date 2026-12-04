@@ -4,7 +4,7 @@ Homotopy theory studies continuous maps up to continuous deformation. Poincaré 
 
 A path is a continuous map from $[0,1]$. Homotopy of paths gives the fundamental groupoid.
 
-This chapter is part of *Homotopy and bundles*. Its order of subjects follows Bourbaki, *Topologie algébrique*, chap. 1–4 (Springer 2016), chap. 1–4.
+This chapter is part of *Homotopy and bundles*. Its order of subjects follows *Topologie algébrique* \cite[chap. 1–4 (Springer 2016), chap. 1–4]{bourbaki-ta}.
 
 It follows 2 threads in turn: [paths and homotopies](#sec:11-paths-and-homotopy-homotopy) and [covering spaces](#sec:11-paths-and-homotopy-covering). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

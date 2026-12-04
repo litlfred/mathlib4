@@ -4,7 +4,7 @@ Spaces of continuous functions are where topology meets analysis. Weierstrass (1
 
 Continuous maps between spaces form a space under the compact-open topology. Stone–Weierstrass describes dense subalgebras.
 
-This chapter is part of *Function spaces (Bourbaki, TG X)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. X.
+This chapter is part of *Function spaces (Bourbaki, TG X)*. Its order of subjects follows *Topologie générale* \cite[chap. X]{bourbaki-tg,bourbaki-topology-en}.
 
 It follows 3 threads in turn: [continuous maps and the compact-open topology](#sec:10-spaces-of-continuous-maps-cmaps), [uniform approximation and compactness](#sec:10-spaces-of-continuous-maps-approximation) and [convenient categories of spaces](#sec:10-spaces-of-continuous-maps-convenient). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

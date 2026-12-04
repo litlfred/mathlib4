@@ -4,7 +4,7 @@ Fréchet's thesis (1906) introduced metric spaces, sets with a distance satisfyi
 
 A metric space measures distances between points. Every metric space is uniform, and the completeness of the reals is a property of this structure.
 
-This chapter is part of *Uniform and metric structures (Bourbaki, TG II and IX)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. IX, §2.
+This chapter is part of *Uniform and metric structures (Bourbaki, TG II and IX)*. Its order of subjects follows *Topologie générale* \cite[chap. IX, §2]{bourbaki-tg,bourbaki-topology-en}.
 
 It follows 5 threads in turn: [metric spaces and completeness](#sec:08-metric-spaces-metric), [lipschitz maps, isometries and contractions](#sec:08-metric-spaces-maps), [polish spaces and cantor schemes](#sec:08-metric-spaces-polish), [hausdorff dimension and gromov–hausdorff distance](#sec:08-metric-spaces-geometry) and [metrisability and dimension](#sec:08-metric-spaces-metrizable). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

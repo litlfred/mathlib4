@@ -4,7 +4,7 @@ Abstract topological spaces can be pathological: points need not be closed, and 
 
 The separation axioms $T_0$ to $T_4$ say how well points and closed sets can be separated by open sets. Hausdorff spaces are those in which limits are unique.
 
-This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §8; chap. IX, §4.
+This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows *Topologie générale* \cite[chap. I, §8; chap. IX, §4]{bourbaki-tg,bourbaki-topology-en}.
 
 It follows 2 threads in turn: [the separation axioms](#sec:04-separation-axioms-axioms) and [continuous functions on normal spaces](#sec:04-separation-axioms-functions). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

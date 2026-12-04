@@ -4,7 +4,7 @@ Some notions, such as uniform continuity, Cauchy sequences and completeness, nee
 
 A uniform structure says when points are uniformly close. It is what is needed to talk about Cauchy filters, completeness and uniform continuity without a metric.
 
-This chapter is part of *Uniform and metric structures (Bourbaki, TG II and IX)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. II.
+This chapter is part of *Uniform and metric structures (Bourbaki, TG II and IX)*. Its order of subjects follows *Topologie générale* \cite[chap. II]{bourbaki-tg,bourbaki-topology-en}.
 
 It follows 4 threads in turn: [uniform structures](#sec:07-uniform-spaces-uniform), [cauchy filters, completeness and completion](#sec:07-uniform-spaces-complete), [uniform convergence and equicontinuity](#sec:07-uniform-spaces-convergence) and [bornologies](#sec:07-uniform-spaces-bornology). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -2,7 +2,7 @@ A sheaf assigns data to each open set of a space, compatibly with restriction, s
 
 A sheaf assigns data to open sets compatibly with restriction and gluing. Continuous functions on a space form a sheaf.
 
-This chapter is part of *Homotopy and bundles*. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tag 006A (sheaves on spaces).
+This chapter is part of *Homotopy and bundles*. Its order of subjects follows the Stacks Project \cite[Tag 006A (sheaves on spaces)]{stacks}.
 
 It follows 2 threads in turn: [presheaves and stalks](#sec:14-sheaves-on-spaces-presheaves) and [the sheaf condition](#sec:14-sheaves-on-spaces-sheaf-condition). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

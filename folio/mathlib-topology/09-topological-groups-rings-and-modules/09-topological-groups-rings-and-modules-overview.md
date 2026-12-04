@@ -2,7 +2,7 @@ Topological groups, groups with compatible topologies, appear wherever symmetry 
 
 A topological group is a group in which the operations are continuous. Topological rings, fields and modules are defined the same way.
 
-This chapter is part of *Topological algebra (Bourbaki, TG III)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. III.
+This chapter is part of *Topological algebra (Bourbaki, TG III)*. Its order of subjects follows *Topologie générale* \cite[chap. III]{bourbaki-tg,bourbaki-topology-en}.
 
 It follows 5 threads in turn: [topological groups](#sec:09-topological-groups-rings-and-modules-groups), [infinite sums](#sec:09-topological-groups-rings-and-modules-sums), [topological rings, fields and valuations](#sec:09-topological-groups-rings-and-modules-rings), [topological modules and affine spaces](#sec:09-topological-groups-rings-and-modules-modules) and [the standard spaces](#sec:09-topological-groups-rings-and-modules-instances). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

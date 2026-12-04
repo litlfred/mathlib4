@@ -4,7 +4,7 @@ Compactness is the topological substitute for finiteness. Heine and Borel found 
 
 A space is compact when every open cover has a finite subcover. Compactness is preserved by continuous images and by products.
 
-This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §9.
+This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows *Topologie générale* \cite[chap. I, §9]{bourbaki-tg,bourbaki-topology-en}.
 
 It follows 4 threads in turn: [compact sets](#sec:05-compactness-compact), [local compactness and its variants](#sec:05-compactness-local), [compactifications](#sec:05-compactness-compactifications) and [the Baire category theorem](#sec:05-compactness-baire). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

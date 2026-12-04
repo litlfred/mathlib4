@@ -2,7 +2,7 @@ A fibre bundle is a space that looks locally like a product $U \times F$ but may
 
 A fibre bundle is locally a product of a base with a fixed fibre. Vector bundles are those whose fibres are vector spaces.
 
-This chapter is part of *Homotopy and bundles*. Its order of subjects follows Bourbaki, *Variétés différentielles et analytiques. Fascicule de résultats* (Hermann 1967–71), §6–§7.
+This chapter is part of *Homotopy and bundles*. Its order of subjects follows *Variétés différentielles et analytiques* \cite[§6–§7]{bourbaki-var}.
 
 It follows 2 threads in turn: [fibre bundles](#sec:12-fibre-and-vector-bundles-fibre) and [vector bundles](#sec:12-fibre-and-vector-bundles-vector). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

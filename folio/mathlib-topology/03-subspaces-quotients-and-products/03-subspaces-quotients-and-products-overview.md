@@ -2,7 +2,7 @@ New spaces are built from old ones in three ways: by taking a subset with the in
 
 Subsets, quotients and products of spaces receive the initial or final topologies for the natural maps. Tychonoff's theorem says products of compact spaces are compact.
 
-This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §3–§4.
+This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows *Topologie générale* \cite[chap. I, §3–§4]{bourbaki-tg,bourbaki-topology-en}.
 
 It follows one thread, [subspaces, quotients, products and sums](#sec:03-subspaces-quotients-and-products-constructions). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
