@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -187,7 +208,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>Algebraic Topology</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>c2966ba950</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/148be154ba111cda6c5148fafcd8ed28fc8c7aaa"><code>148be154ba</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -239,7 +260,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Algebraic topology replaces spaces by algebraic objects that do not change under continuous deformation. The first such object is the fundamental groupoid <code class="language-math math-inline">\pi_1(X)</code>: its objects are the points of <code class="language-math math-inline">X</code>, and its morphisms from <code class="language-math math-inline">x</code> to <code class="language-math math-inline">y</code> are paths from <code class="language-math math-inline">x</code> to <code class="language-math math-inline">y</code> up to homotopy with fixed endpoints. Working with the groupoid rather than with a single fundamental group avoids choosing a base point, and the group <code class="language-math math-inline">\pi_1(X, x)</code> is recovered as the automorphisms of <code class="language-math math-inline">x</code>. This chapter proves that the groupoid is well defined, that it is a functor which sends homotopic maps to isomorphic functors and homotopy equivalences to equivalences of groupoids, that it preserves products, and characterises the simply connected spaces, those whose groupoid is trivial.</p>
 <p><strong>Key results.</strong> <a href="#thm:path-assoc">Composition of path classes is associative</a>; <a href="#thm:change-of-basepoint">Change of base point</a>; <a href="#thm:homotopic-maps">Homotopic maps induce isomorphic functors</a>; <a href="#thm:homotopy-equivalence">Homotopy invariance of the fundamental groupoid</a>; <a href="#thm:product">The fundamental groupoid of a product</a>; <a href="#thm:simply-connected-iff">Characterisations of simple connectivity</a>; <a href="#thm:contractible">Contractible spaces are simply connected</a>.</p>
-<p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows Bourbaki, <em>Topologie algébrique</em>, chap. 1–4 (Springer 2016), chap. 2–3.</p>
+<p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows <em>Topologie algébrique</em> <span class="cite" data-keys="bourbaki-ta">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ta/">Bourbaki 2016</a>, chap. 1–4 (Springer 2016), chap. 2–3]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:01-the-fundamental-groupoid-groupoid">paths, homotopy classes and the groupoid</a>, <a href="#sec:01-the-fundamental-groupoid-functoriality">functoriality and homotopy invariance</a> and <a href="#sec:01-the-fundamental-groupoid-simply-connected">simply connected spaces</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 6 modules of <code>Mathlib.AlgebraicTopology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -503,7 +524,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Simplicial objects are the combinatorial model of spaces. A simplicial set has a set of <code class="language-math math-inline">n</code>-simplices for each <code class="language-math math-inline">n</code>, with face maps that take the boundary pieces of a simplex and degeneracy maps that regard a simplex as a flattened simplex of one dimension higher; all of this is packaged as a contravariant functor on the simplex category <code class="language-math math-inline">\Delta</code> of finite ordinals <code class="language-math math-inline">[n] = \{0 &#x3C; \dots &#x3C; n\}</code> and monotone maps. The chapter first studies <code class="language-math math-inline">\Delta</code> itself, its generating faces and degeneracies and the relations between them. It then shows how an extra degeneracy makes an augmented simplicial object contractible, introduces horns and the Kan and inner-horn filling conditions that single out the simplicial sets behaving like spaces and like categories, and ends with the nerve of a category and the singular simplicial set of a space, the two bridges between simplicial sets and the rest of mathematics.</p>
 <p><strong>Key results.</strong> <a href="#thm:epi-mono">Epimorphisms and monomorphisms of the simplex category</a>; <a href="#thm:simplicial-identity">The simplicial identities</a>; <a href="#thm:extra-degeneracy">An extra degeneracy gives a contraction</a>; <a href="#thm:nerve-quasicategory">The nerve of a category is a quasicategory</a>; <a href="#thm:nerve-adjunction">The nerve and the homotopy category</a>; <a href="#thm:kan-fundamental-groupoid">The fundamental groupoid of a Kan complex</a>; <a href="#thm:singular-adjunction">Geometric realisation and the singular simplicial set</a>.</p>
-<p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows P. Goerss, J. Jardine, <em>Simplicial Homotopy Theory</em> (Birkhäuser 1999), table of contents, chap. I.</p>
+<p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows <em>Simplicial Homotopy Theory</em> <span class="cite" data-keys="goerss-jardine">[<a href="../../en/folio-assistant-core/bibliography/references/goerss-jardine/">Goerss and Jardine 1999</a>, chap. I]</span>.</p>
 <p>It follows 5 threads in turn: <a href="#sec:02-simplicial-objects-simplex-category">the simplex category</a>, <a href="#sec:02-simplicial-objects-simplicial-objects">simplicial objects and extra degeneracies</a>, <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>, <a href="#sec:02-simplicial-objects-kan-quasicategories">kan complexes, quasicategories and anodyne maps</a> and <a href="#sec:02-simplicial-objects-nerves-realisation">nerves, the homotopy category and spaces</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 111 modules of <code>Mathlib.AlgebraicTopology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1352,7 +1373,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>A simplicial object in an additive category becomes a chain complex by taking the alternating sum of the face maps as differential, and the simplicial identities make this differential square to zero. This is the construction behind simplicial and singular homology, and the Dold–Kan correspondence shows that it loses no information: in an abelian category, or more generally an idempotent-complete additive one, simplicial objects are the same as chain complexes in non-negative degrees. The chapter proves this, compares the alternating face map complex with its normalised subcomplex, and then specialises to the singular chain complex of a topological space, whose homology is a homotopy invariant that satisfies the Eilenberg–Steenrod axioms.</p>
 <p><strong>Key results.</strong> <a href="#thm:d-squared">The alternating face map complex</a>; <a href="#thm:normalised">The normalised complex is homotopy equivalent</a>; <a href="#thm:dold-kan">The Dold–Kan correspondence</a>; <a href="#thm:singular-homotopy">Homotopy invariance of singular homology</a>; <a href="#thm:h-zero">Singular homology in degree zero</a>.</p>
-<p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows P. Goerss, J. Jardine, <em>Simplicial Homotopy Theory</em> (Birkhäuser 1999), table of contents, chap. III.</p>
+<p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows <em>Simplicial Homotopy Theory</em> <span class="cite" data-keys="goerss-jardine">[<a href="../../en/folio-assistant-core/bibliography/references/goerss-jardine/">Goerss and Jardine 1999</a>, chap. III]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:03-chain-complexes-from-simplicial-objects-alternating">the alternating face map and Moore complexes</a>, <a href="#sec:03-chain-complexes-from-simplicial-objects-dold-kan">the Dold–Kan correspondence</a> and <a href="#sec:03-chain-complexes-from-simplicial-objects-singular">singular homology and the eilenberg–steenrod axioms</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 25 modules of <code>Mathlib.AlgebraicTopology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1669,7 +1690,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>A model category is a category with three classes of maps, the weak equivalences, the fibrations and the cofibrations, satisfying axioms abstracted by Quillen from the homotopy theory of spaces and of chain complexes. The weak equivalences are the maps one wants to invert; the other two classes are a tool that makes the inverted category, the homotopy category, computable. The chapter states the axioms, shows that the lifting properties follow from fewer hypotheses, defines left and right homotopies through cylinders and path objects and proves that they agree between cofibrant and fibrant objects, and derives the fundamental lemma, which identifies morphisms in the homotopy category with homotopy classes of maps between bifibrant objects.</p>
 <p><strong>Key results.</strong> <a href="#thm:joyal-trick">The Joyal trick</a>; <a href="#thm:left-right-homotopy">Left and right homotopy agree</a>; <a href="#thm:whitehead">Whitehead’s theorem</a>; <a href="#thm:fundamental-lemma">The fundamental lemma of homotopical algebra</a>; <a href="#thm:ken-brown">Ken Brown’s lemma</a>; <a href="#thm:reedy">The Reedy structure of the simplex category</a>.</p>
-<p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows P. Goerss, J. Jardine, <em>Simplicial Homotopy Theory</em> (Birkhäuser 1999), table of contents, chap. II.</p>
+<p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows <em>Simplicial Homotopy Theory</em> <span class="cite" data-keys="goerss-jardine">[<a href="../../en/folio-assistant-core/bibliography/references/goerss-jardine/">Goerss and Jardine 1999</a>, chap. II]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:04-model-categories-axioms">the axioms and their consequences</a>, <a href="#sec:04-model-categories-homotopy">homotopies and the homotopy category</a> and <a href="#sec:04-model-categories-cells-reedy">cell complexes and reedy categories</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 25 modules of <code>Mathlib.AlgebraicTopology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
