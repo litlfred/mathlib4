@@ -4,7 +4,7 @@ The law of large numbers says that averages concentrate at the mean; the central
 
 Normalised sums of independent identically distributed variables converge in distribution to a Gaussian.
 
-This chapter is part of *Probability (Durrett)*. Its order of subjects follows R. Durrett, *Probability: Theory and Examples* (CUP; author's free edition), chap. 3.
+This chapter is part of *Probability (Durrett)*. Its order of subjects follows *Probability: Theory and Examples* \cite[chap. 3]{durrett-pte}.
 
 It follows one thread, [convergence in distribution and the central limit theorem](#sec:03-central-limit-theorems-clt). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

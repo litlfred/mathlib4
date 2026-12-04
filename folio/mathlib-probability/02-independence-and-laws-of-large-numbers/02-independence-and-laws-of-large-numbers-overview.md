@@ -4,7 +4,7 @@ Independence is what separates probability from general measure theory. Two even
 
 Independent events and random variables are defined through product measures. The strong law of large numbers says sample means converge almost surely.
 
-This chapter is part of *Probability (Durrett)*. Its order of subjects follows R. Durrett, *Probability: Theory and Examples* (CUP; author's free edition), chap. 2.
+This chapter is part of *Probability (Durrett)*. Its order of subjects follows *Probability: Theory and Examples* \cite[chap. 2]{durrett-pte}.
 
 It follows 2 threads in turn: [independence](#sec:02-independence-and-laws-of-large-numbers-independence) and [moments and concentration](#sec:02-independence-and-laws-of-large-numbers-moments). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -4,7 +4,7 @@ Conditional probability given an event of positive probability is elementary, bu
 
 Conditional expectation is the orthogonal projection onto the square-integrable functions measurable for a sub-$\sigma$-algebra. Markov kernels describe conditional distributions.
 
-This chapter is part of *Probability (Durrett)*. Its order of subjects follows R. Durrett, *Probability: Theory and Examples* (CUP; author's free edition), chap. 4.1.
+This chapter is part of *Probability (Durrett)*. Its order of subjects follows *Probability: Theory and Examples* \cite[chap. 4.1]{durrett-pte}.
 
 It follows 3 threads in turn: [conditional expectation and conditional distributions](#sec:04-conditional-expectation-and-kernels-conditioning), [markov kernels and their composition](#sec:04-conditional-expectation-and-kernels-kernels) and [disintegration](#sec:04-conditional-expectation-and-kernels-disintegration). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

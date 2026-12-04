@@ -4,7 +4,7 @@ Kolmogorov (1933) placed probability inside measure theory: a probability space 
 
 A probability space is a measure space of total mass one. Random variables are measurable functions, and their distributions are the image measures.
 
-This chapter is part of *Probability (Durrett)*. Its order of subjects follows R. Durrett, *Probability: Theory and Examples* (CUP; author's free edition), chap. 1.
+This chapter is part of *Probability (Durrett)*. Its order of subjects follows *Probability: Theory and Examples* \cite[chap. 1]{durrett-pte}.
 
 It follows 2 threads in turn: [probability spaces, laws and conditional probability](#sec:01-probability-spaces-and-distributions-foundations) and [the standard distributions](#sec:01-probability-spaces-and-distributions-distributions). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
