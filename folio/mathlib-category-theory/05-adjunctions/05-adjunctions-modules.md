@@ -1,4 +1,4 @@
-The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.
+The modules of this chapter, in import order; the section [How the modules fit together](#sec:05-adjunctions-guide) explains what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.
 
 | Module | Subject | Lean |
 |---|---|---|
