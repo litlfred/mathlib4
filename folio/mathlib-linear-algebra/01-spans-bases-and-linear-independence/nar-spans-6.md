@@ -1,0 +1,1 @@
+For finite-dimensional spaces bases are entirely explicit and are found by row reduction, as in chapter 3. The modules of this thread define :refterm[spans]{#span}, linear combinations, independence and bases, together with the standard bases of products and direct sums.

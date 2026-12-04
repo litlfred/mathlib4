@@ -1,0 +1,1 @@
+The Jordan–Chevalley decomposition is the linear-algebra input to the structure theory of Lie [algebras](../mathlib-algebra/index.html#term-algebra) in the [algebra volume](../mathlib-algebra/index.html). The modules of this thread define semisimple endomorphisms and prove the decomposition by Newton's method.

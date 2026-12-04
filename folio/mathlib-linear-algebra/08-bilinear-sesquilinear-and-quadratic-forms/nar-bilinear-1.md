@@ -1,0 +1,1 @@
+A bilinear form is a scalar-valued function of two vectors that is linear in each, and the dot product is the model. A form defines a notion of orthogonality, and the first aim is to find bases of mutually orthogonal vectors.

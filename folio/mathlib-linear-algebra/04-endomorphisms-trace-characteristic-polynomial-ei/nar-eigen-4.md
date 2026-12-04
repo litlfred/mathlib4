@@ -1,0 +1,1 @@
+Computing eigenvalues is therefore a matter of finding the roots of a [polynomial](../mathlib-algebra/index.html#term-polynomial). The :refterm[characteristic polynomial]{#char-poly} also satisfies a remarkable identity: substituting the [matrix](../mathlib-data/index.html#term-matrix) for the variable gives zero, so the matrix is a root of its own characteristic polynomial.

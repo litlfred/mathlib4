@@ -1,0 +1,1 @@
+Write $Q$ as $\sum_i w_i x_i^2$ by the previous theorem. Every nonzero [real](../mathlib-data/index.html#term-real) number is $\pm$ a square, so replacing $v_i$ by $v_i/\sqrt{|w_i|}$ turns the weight $w_i$ into its sign. That the numbers of signs do not depend on the :refterm[basis]{#basis} is the next theorem.

@@ -1,0 +1,1 @@
+A root system has too many roots to be handled directly, and a base reduces it to a small set of simple roots from which every root is an integer combination. The pairings between simple roots form the Cartan [matrix](../mathlib-data/index.html#term-matrix), which determines the root system.

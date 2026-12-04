@@ -1,0 +1,1 @@
+This decomposition is the first step towards the Jordan normal form, and it is the reason linear algebra over $\mathbb{C}$ is simpler than over $\mathbb{R}$. A rotation of the plane shows that the hypothesis cannot be dropped, since it has no [real](../mathlib-data/index.html#term-real) eigenvalues.

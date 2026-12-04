@@ -1,0 +1,1 @@
+In elementary geometry no point of the plane is special, yet linear algebra needs an origin. An affine space restores the symmetry: it is a set of points on which a vector space acts by translations, so that differences of points are vectors and combinations of points with weights summing to one are points.

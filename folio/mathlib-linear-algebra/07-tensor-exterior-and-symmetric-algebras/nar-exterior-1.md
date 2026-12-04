@@ -1,0 +1,1 @@
+The degree-$n$ part of the exterior [algebra](../mathlib-algebra/index.html#term-algebra), the $n$-th exterior power, is universal for alternating multilinear maps in $n$ variables. Over a free [module](../mathlib-algebra/index.html#term-module) it is free, and its dimension is a binomial coefficient.

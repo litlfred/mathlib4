@@ -1,12 +1,11 @@
+Linear algebra studies [modules](../mathlib-algebra/index.html#term-module) over a [ring](../mathlib-algebra/index.html#term-ring), and above all vector spaces over a [field](../mathlib-algebra/index.html#term-field), through the linear maps between them. The first notions are those that let one describe a space by finitely many coordinates: the :refterm[span]{#span} of a set, the smallest submodule containing it; :refterm[linear independence]{#linear-independence}, the absence of nontrivial relations; and a :refterm[basis]{#basis}, an [independent](../mathlib-probability/index.html#term-independent) spanning family, which identifies the space with a space of finitely supported coordinate functions. Over a field every space has a basis, any two bases have the same cardinality, and that cardinality, the dimension, is the invariant that classifies vector spaces up to isomorphism. Over a general ring these facts can fail, and Mathlib states each one under the weakest hypothesis on the ring that makes it true, such as the strong rank condition. The chapter then turns to the rank of a linear map and the rank–nullity theorem, which links the dimensions of [kernel](../mathlib-probability/index.html#term-kernel) and image and is the source of most dimension counts in the rest of the volume.
+
+**Key results.** [Every vector space has a basis](#thm:free-of-division-ring); [Independent families are no larger than spanning sets](#thm:independent-le-span); [Invariance of dimension](#thm:invariance-of-dimension); [The rank–nullity theorem](#thm:rank-nullity).
+
 The span of a family is the set of its finite linear combinations. A basis is a linearly independent family that spans; over a field every vector space has one, and its cardinality is the dimension.
 
-This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §1 and §7.
+This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows *Algèbre* \cite[chap. II, §1 and §7]{bourbaki-alg,bourbaki-algebra-en}.
 
-Its principal modules describe themselves as follows.
-
-- **Linear independence** (`Mathlib.LinearAlgebra.LinearIndependent.Lemmas`): This file collects consequences of linear (in)dependence and includes specialized tests for specific families of vectors, requiring more theory to state.
-- **Partially defined linear maps** (`Mathlib.LinearAlgebra.LinearPMap`): A `LinearPMap σ E F` or `E →ₛₗ.[σ] F` is a semilinear map from a submodule of `E` to `F` with a ring homomorphism `σ` between the scalars.
-- **Products of modules** (`Mathlib.LinearAlgebra.Prod`): This file defines constructors for linear maps whose domains or codomains are products.
-- **The span of a set of vectors, as a submodule** (`Mathlib.LinearAlgebra.Span.Basic`): * `Submodule.span s` is defined to be the smallest submodule containing the set `s`.
+It follows 3 threads in turn: [spans, linear combinations and bases](#sec:01-spans-bases-and-linear-independence-spans), [rank, dimension and free modules](#sec:01-spans-bases-and-linear-independence-dimension) and [quotients, isomorphisms and projections](#sec:01-spans-bases-and-linear-independence-quotients). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 89 modules of `Mathlib.LinearAlgebra`, listed with links to their Lean documentation at the end of the chapter.

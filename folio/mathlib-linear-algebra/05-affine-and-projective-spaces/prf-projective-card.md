@@ -1,0 +1,1 @@
+The vector space $V \cong k^n$ has $q^n$ elements, so $q^n - 1$ nonzero vectors. Each point of $\mathbb{P}(V)$ is a line through the origin, and its nonzero vectors are the $q - 1$ nonzero multiples of any one of them. The nonzero vectors are therefore partitioned into classes of size $q - 1$, and the number of classes is $(q^n - 1)/(q - 1)$, the sum of the geometric series.

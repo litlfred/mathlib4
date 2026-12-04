@@ -1,0 +1,1 @@
+The :refterm[tensor product]{#tensor-product} is the monoidal structure of the [category](../mathlib-category-theory/index.html#term-category) of modules studied in the [category theory volume](../mathlib-category-theory/index.html). The modules of this thread construct it, prove its associativity and its behaviour on bases, quotients and submodules, and develop base change.

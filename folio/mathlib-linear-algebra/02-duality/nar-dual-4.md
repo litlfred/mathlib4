@@ -1,0 +1,1 @@
+Duality translates subspaces into systems of equations: a subspace $W$ corresponds to its annihilator, the functionals vanishing on it, and a subspace is cut out by the functionals that annihilate it. In finite dimension the two descriptions have complementary dimensions.

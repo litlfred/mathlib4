@@ -1,0 +1,1 @@
+Applying the inequality in both directions to two bases shows that they have the same number of elements. Mathlib isolates the property of the [ring](../mathlib-algebra/index.html#term-ring) that makes this work, invariant :refterm[basis]{#basis} number, and proves it for every nonzero [commutative ring](../mathlib-algebra/index.html#term-commutative-ring).

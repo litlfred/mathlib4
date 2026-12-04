@@ -1,0 +1,1 @@
+The relation $v^2 = Q(v)$ implies $vw + wv = 2B(v, w)$, where $B$ is the polar form of $Q$, so orthogonal vectors anticommute. With a negative definite form this produces familiar number systems, as the following example shows.

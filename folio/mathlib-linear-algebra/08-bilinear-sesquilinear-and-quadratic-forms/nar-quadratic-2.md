@@ -1,0 +1,1 @@
+Mathlib defines :refterm[quadratic forms]{#quadratic-form} over arbitrary [rings](../mathlib-algebra/index.html#term-ring), where they are not determined by a bilinear form, because the case of characteristic $2$ matters in number theory. When $2$ is invertible, though, the polar form makes it possible to diagonalise, starting with an orthogonal :refterm[basis]{#basis}.

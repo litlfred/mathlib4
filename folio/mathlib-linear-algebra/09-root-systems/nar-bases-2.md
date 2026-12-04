@@ -1,0 +1,1 @@
+The classification of irreducible root systems by Dynkin diagrams is a classification of possible Cartan matrices. The modules of this thread define bases and prove they exist, define Cartan matrices, and construct the Lie [algebra](../mathlib-algebra/index.html#term-algebra) of a root system by Geck's construction.
