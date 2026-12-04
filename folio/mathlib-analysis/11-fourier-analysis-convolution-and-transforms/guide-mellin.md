@@ -1,5 +1,5 @@
 The Mellin transform $\int_0^\infty f(t) t^{s-1}\,dt$ is the Fourier transform for the multiplicative [group](../mathlib-algebra/index.html#term-group) of positive [reals](../mathlib-data/index.html#term-real), with its own inversion formula; it connects the Gamma function to zeta and L-functions in the number-theory volume.
 
-Among the other modules of this part, the ones most imported elsewhere treat the Mellin transform in [`MellinTransform`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/MellinTransform.html); mellin inversion formula in [`MellinInversion`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/MellinInversion.html).
+Among the other modules of this part, the ones most imported elsewhere treat the Mellin transform in :refterm[`MellinTransform`]{#mod-mathlib-analysis-mellintransform}; mellin inversion formula in :refterm[`MellinInversion`]{#mod-mathlib-analysis-mellininversion}.
 
 Judging by what these modules import, this part rests on [the Fourier transform](#sec:11-fourier-analysis-convolution-and-transforms-fourier), [integrals of elementary functions](#sec:09-elementary-and-special-functions-integrals), [higher derivatives and smoothness](#sec:06-differential-calculus-contdiff); it is in turn used by [the Gamma function and its relatives](#sec:09-elementary-and-special-functions-gamma).
