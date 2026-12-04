@@ -6,11 +6,6 @@ Convex sets and convex functions are defined in vector spaces over ordered field
 
 This chapter is part of *Normed spaces (Bourbaki, EVT I–V; TS I)*. Its order of subjects follows Bourbaki, *Espaces vectoriels topologiques*, chap. I–V (Masson 1981; Springer 2007), chap. II.
 
-Its principal modules describe themselves as follows.
-
-- **Betweenness in affine spaces** (`Mathlib.Analysis.Convex.Between`): This file defines notions of a point in an affine space being between two given points.
-- **Convex and concave functions** (`Mathlib.Analysis.Convex.Function`): This file defines convex and concave functions in vector spaces and proves the finite Jensen inequality.
-- **Sides of affine subspaces** (`Mathlib.Analysis.Convex.Side`): This file defines notions of two points being on the same or opposite sides of an affine subspace.
-- **Topology induced by a family of seminorms** (`Mathlib.Analysis.LocallyConvex.WithSeminorms`): * `SeminormFamily.basisSets`: The set of open seminorm balls for a family of seminorms.
+It follows 4 threads in turn: [convex sets, hulls and combinations](#sec:02-convexity-and-locally-convex-spaces-sets), [convex functions and jensen's inequality](#sec:02-convexity-and-locally-convex-spaces-functions), [convexity meets topology and the norm](#sec:02-convexity-and-locally-convex-spaces-topology) and [locally convex spaces and separation](#sec:02-convexity-and-locally-convex-spaces-lcs). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 86 modules of `Mathlib.Analysis`, listed with links to their Lean documentation at the end of the chapter.

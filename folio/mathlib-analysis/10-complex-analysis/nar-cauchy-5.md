@@ -1,0 +1,1 @@
+Liouville's theorem also proves a statement from algebra. If a non-constant polynomial $p$ had no root, $1/p$ would be entire and bounded, hence constant, which is impossible; this is the fundamental theorem of algebra.

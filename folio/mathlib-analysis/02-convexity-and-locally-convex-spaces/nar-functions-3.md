@@ -1,0 +1,1 @@
+The mean inequalities of chapter 9 and the entropy bounds of the information-theory volume follow the same pattern. The modules below supply the convexity of specific functions and the slope and derivative criteria used to verify it.

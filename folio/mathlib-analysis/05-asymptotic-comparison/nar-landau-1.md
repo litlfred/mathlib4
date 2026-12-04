@@ -1,0 +1,1 @@
+Analysis compares functions by growth rather than by value. Landau's big O notation says that one function is eventually bounded by a constant multiple of another, and Mathlib states it along a filter.

@@ -1,0 +1,1 @@
+The identity theorem is what makes analytic continuation unique, so a function such as Gamma or zeta has only one extension. The modules below develop power series, radius of convergence, composition and inverses.

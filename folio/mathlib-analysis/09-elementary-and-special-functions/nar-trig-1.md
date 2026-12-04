@@ -1,0 +1,1 @@
+The number $\pi$ is defined in Mathlib as twice the first positive zero of cosine, which is itself a power series. Its first numerical properties have to be proved from that definition, starting with a lower bound.

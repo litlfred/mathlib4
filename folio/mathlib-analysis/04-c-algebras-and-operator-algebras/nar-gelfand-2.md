@@ -1,0 +1,1 @@
+Gelfand duality turns commutative C*-algebras into compact Hausdorff spaces, which is the starting point of noncommutative geometry. States and the GNS construction treat the general, noncommutative case below.

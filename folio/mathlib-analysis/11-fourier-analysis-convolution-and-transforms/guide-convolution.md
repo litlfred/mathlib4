@@ -1,0 +1,5 @@
+Convolution $(f * g)(x) = \int f(t) g(x - t)\,dt$ smooths: the convolution of an integrable function with a smooth bump is smooth, which is how approximations by smooth functions are built. The modules define it for a bilinear pairing, so scalar, vector-valued and $L^p$ versions share one development.
+
+Among the other modules of this part, the ones most imported elsewhere treat convolution of functions in [`Convolution`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Convolution.html); convolution of functions using the Lebesgue integral in [`LConvolution`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/LConvolution.html).
+
+Judging by what these modules import, this part is in turn used by [higher derivatives and smoothness](#sec:06-differential-calculus-contdiff), [the Gamma function and its relatives](#sec:09-elementary-and-special-functions-gamma), [the Fourier transform](#sec:11-fourier-analysis-convolution-and-transforms-fourier); it draws on the [Measure theory](../mathlib-measure-theory/index.html#chap:front-matter) volume.

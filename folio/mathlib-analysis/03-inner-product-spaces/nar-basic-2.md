@@ -1,0 +1,1 @@
+Not every norm comes from an inner product; by the Jordan–von Neumann theorem, exactly those satisfying the parallelogram law do. The first and most used consequence of an inner product is the Cauchy–Schwarz inequality.

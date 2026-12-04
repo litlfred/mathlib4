@@ -1,0 +1,1 @@
+Separation is the engine behind duality in locally convex spaces: it shows that closed convex sets are intersections of half-spaces and that there are enough functionals to make weak topologies Hausdorff. The modules below build those topologies on it.

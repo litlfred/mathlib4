@@ -1,0 +1,1 @@
+For maps between normed spaces there is no single intermediate point, but the mean value inequality still holds. The modules of this thread prove both versions together with Rolle, Darboux, l'Hôpital and the extremum tests.

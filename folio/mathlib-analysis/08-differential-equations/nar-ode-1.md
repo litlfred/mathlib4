@@ -1,0 +1,1 @@
+A differential equation $y' = v(t, y)$ with an initial value asks for a curve whose derivative is prescribed at each point. Lipschitz control of $v$ is enough to produce a solution by successive approximation.

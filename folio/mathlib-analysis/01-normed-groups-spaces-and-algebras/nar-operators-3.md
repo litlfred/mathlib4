@@ -1,0 +1,1 @@
+Uniform boundedness is used to show that pointwise limits of continuous linear maps are continuous, and that a Fourier series of some continuous function diverges at a point. The modules of this thread develop the operator norm and these consequences.

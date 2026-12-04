@@ -6,8 +6,7 @@ export default chapter({
   tabLabel: "8",
   sections: [
     section({"title": "Overview", "label": "sec:08-differential-equations-overview", "blocks": ["08-differential-equations-overview"]}),
-    section({"title": "Key results", "label": "sec:08-differential-equations-key-results", "blocks": ["thm-picard-lindelof", "thm-ode-unique", "prf-ode-unique"]}),
-    section({"title": "Examples", "label": "sec:08-differential-equations-examples", "blocks": ["ex-non-unique"]}),
+    section({"title": "Existence, uniqueness and Gronwall", "label": "sec:08-differential-equations-ode", "blocks": ["nar-ode-1", "thm-picard-lindelof", "nar-ode-2", "thm-ode-unique", "prf-ode-unique", "nar-ode-3", "ex-non-unique", "nar-ode-4", "guide-ode"]}),
     section({"title": "Modules", "label": "sec:08-differential-equations-modules", "blocks": ["08-differential-equations-modules"]}),
   ],
 });

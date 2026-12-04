@@ -6,11 +6,6 @@ A C*-algebra is a Banach algebra with an involution satisfying $\|x^*x\|=\|x\|^2
 
 This chapter is part of *Normed spaces (Bourbaki, EVT I–V; TS I)*. Its order of subjects follows Bourbaki, *Théories spectrales*, chap. I–II (Hermann 1967; Springer 2019), chap. I.
 
-Its principal modules describe themselves as follows.
-
-- **Matrices with entries in a C⋆-algebra** (`Mathlib.Analysis.CStarAlgebra.CStarMatrix`): This file creates a type copy of `Matrix m n A` called `CStarMatrix m n A` meant for matrices with entries in a C⋆-algebra `A`.
-- **Continuity of the continuous functional calculus in each variable** (`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity`): The continuous functional calculus is a map which takes a pair `a : A` (`A` is a C⋆-algebra) and a function `f : C(spectrum R a, R)` where `a` satisfies some predicate `p`, depending on `R` and returns another element of the algebra `A`.
-- **The continuous functional calculus for non-unital algebras** (`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital`): This file defines a generic API for the *continuous functional calculus* in *non-unital* algebras which is suitable in a wide range of settings.
-- **The continuous functional calculus** (`Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital`): This file defines a generic API for the *continuous functional calculus* which is suitable in a wide range of settings.
+It follows 3 threads in turn: [c*-algebras](#sec:04-c-algebras-and-operator-algebras-cstar), [gelfand duality and states](#sec:04-c-algebras-and-operator-algebras-gelfand) and [the continuous functional calculus](#sec:04-c-algebras-and-operator-algebras-cfc). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 48 modules of `Mathlib.Analysis`, listed with links to their Lean documentation at the end of the chapter.

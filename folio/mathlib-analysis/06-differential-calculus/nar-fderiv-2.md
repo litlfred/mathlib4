@@ -1,0 +1,1 @@
+For a function of one real variable the Fréchet derivative is multiplication by the usual derivative, and for maps between Euclidean spaces it is the Jacobian matrix. Its most important property is that it respects composition.

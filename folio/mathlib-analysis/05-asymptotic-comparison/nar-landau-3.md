@@ -1,0 +1,1 @@
+With the criterion one compares concrete functions by exhibiting a constant and a set of large arguments on which the bound holds, rather than reasoning about the filter directly. The example shows that every polynomial is dominated by an exponential along `atTop`, a fact used constantly when estimating error terms and remainders.

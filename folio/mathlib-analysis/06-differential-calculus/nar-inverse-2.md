@@ -1,0 +1,1 @@
+The inverse function theorem and the implicit function theorem derived from it are the local tools behind submanifolds and charts in the geometry volume. The modules below prove them for approximately linear, $C^n$ and analytic maps.

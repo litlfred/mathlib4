@@ -1,0 +1,1 @@
+Smooth functions can still behave badly, since their Taylor series need not converge to them; analytic functions cannot. A function is analytic at a point when a convergent power series centred there represents it on a neighbourhood.

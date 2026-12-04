@@ -6,11 +6,6 @@ Holomorphic functions on open subsets of $\mathbb C$ satisfy Cauchy's integral f
 
 This chapter is part of *Complex and harmonic analysis*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
 
-Its principal modules describe themselves as follows.
-
-- **Cauchy integral formula** (`Mathlib.Analysis.Complex.CauchyIntegral`): In this file we prove the Cauchy-Goursat theorem and the Cauchy integral formula for integrals over circles.
-- **Exponential Function** (`Mathlib.Analysis.Complex.Exponential`): This file contains the definitions of the real and complex exponential function.
-- **Phragmen-Lindelöf principle** (`Mathlib.Analysis.Complex.PhragmenLindelof`): In this file we prove several versions of the Phragmen-Lindelöf principle, a version of the maximum modulus principle for an unbounded domain.
-- **Trigonometric and hyperbolic trigonometric functions** (`Mathlib.Analysis.Complex.Trigonometric`): This file contains the definitions of the sine, cosine, tangent, hyperbolic sine, hyperbolic cosine, and hyperbolic tangent functions.
+It follows 4 threads in turn: [the complex plane as a normed field](#sec:10-complex-analysis-basics), [cauchy's integral formula and its consequences](#sec:10-complex-analysis-cauchy), [the upper half-plane](#sec:10-complex-analysis-uhp) and [value distribution](#sec:10-complex-analysis-nevanlinna). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 73 modules of `Mathlib.Analysis`, listed with links to their Lean documentation at the end of the chapter.

@@ -1,0 +1,1 @@
+Stirling's formula turns questions about factorials and binomial coefficients into questions about elementary functions, which is how it enters combinatorics and probability. It is already accurate for small $n$, and the example compares the approximation with $10!$ and finds a relative error below one percent.

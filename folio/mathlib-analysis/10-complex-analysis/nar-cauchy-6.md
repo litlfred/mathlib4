@@ -1,0 +1,1 @@
+This analytic proof complements the algebraic theory of roots and splitting fields in the algebra and field-theory volumes. The modules of this thread develop the maximum principle, removable singularities and the Schwarz lemma.

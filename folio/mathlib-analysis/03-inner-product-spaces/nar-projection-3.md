@@ -1,0 +1,1 @@
+Projection onto the kernel of a functional produces a vector representing that functional, which identifies a Hilbert space with its own dual. This identification fails in a general Banach space, where the dual can be genuinely larger, and it is the reason Hilbert spaces behave so much like Euclidean space.

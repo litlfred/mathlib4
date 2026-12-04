@@ -1,0 +1,1 @@
+Once normed spaces are in place, the maps between them are the bounded linear operators. Completeness, through the Baire category theorem, makes them far more rigid than arbitrary linear maps, and the first instance is the open mapping theorem.
