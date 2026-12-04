@@ -14,5 +14,8 @@ export default theorem({
   },
   "proofs": [
     "prf:dpi"
+  ],
+  "tags": [
+    "key-result"
   ]
 });

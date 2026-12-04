@@ -10,5 +10,8 @@ export default proposition({
   "lean": {
     "ref": "mathlib:hammingDist_eq_hammingNorm",
     "validation": "external"
-  }
+  },
+  "tags": [
+    "key-result"
+  ]
 });

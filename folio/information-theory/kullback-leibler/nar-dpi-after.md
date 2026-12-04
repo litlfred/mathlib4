@@ -1,0 +1,1 @@
+The data processing inequality is the formal statement that no processing of data can make two sources easier to tell apart. Together with Gibbs' inequality it gives the lower bound on code length discussed in the next chapter.

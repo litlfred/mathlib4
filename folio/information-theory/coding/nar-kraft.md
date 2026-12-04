@@ -1,0 +1,1 @@
+Kraft stated the inequality first, and only for prefix-free codes. With the theorem that prefix-free codes are uniquely decodable it follows from McMillan's, and in that form it also covers infinite codes.

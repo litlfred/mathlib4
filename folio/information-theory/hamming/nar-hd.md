@@ -1,0 +1,1 @@
+Counting the positions in which two words differ is the natural way to count transmission errors. For this count to support the geometric reasoning of coding theory, with balls around codewords, it should be a genuine metric.

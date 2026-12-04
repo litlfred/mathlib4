@@ -12,5 +12,8 @@ export default theorem({
   },
   "proofs": [
     "prf:gibbs"
+  ],
+  "tags": [
+    "key-result"
   ]
 });

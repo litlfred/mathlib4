@@ -1,0 +1,3 @@
+The binary repetition code of length $3$ has codewords $000$ and $111$, at Hamming distance $3$. Send one of them and let the channel flip at most one letter, producing $y$. Decode $y$ to the codeword nearest to it. This is always the codeword sent. Indeed, if $c$ was sent then $d_H(y, c) \le 1$, and for the other codeword $c'$ the [triangle inequality](#prop:hamming-metric) gives
+$$d_H(y, c') \ge d_H(c, c') - d_H(c, y) \ge 3 - 1 = 2 > d_H(y, c).$$
+The same argument shows that any code whose codewords are pairwise at distance at least $2t+1$ corrects $t$ errors. The minimum distance of a code and this correction property are not yet defined in the library; the example uses only the metric axioms it proves.

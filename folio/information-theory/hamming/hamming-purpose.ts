@@ -2,5 +2,9 @@ import { prose } from "../../schema/builders";
 
 export default prose({
   "label": "prose:hamming-purpose",
-  "uses": []
+  "uses": [
+    "prop:hamming-metric",
+    "prop:hamming-norm",
+    "ex:repetition-code"
+  ]
 });

@@ -1,0 +1,15 @@
+- S. M. Ali and S. D. Silvey, A general class of coefficients of divergence of one distribution from another, *J. Roy. Statist. Soc. Ser. B* **28** (1966), 131–142.
+- T. M. Cover and J. A. Thomas, *Elements of Information Theory*, 2nd ed., Wiley, 2006.
+- I. Csiszár, Information-type measures of difference of probability distributions and indirect observations, *Studia Sci. Math. Hungar.* **2** (1967), 299–318.
+- J. W. Gibbs, *Elementary Principles in Statistical Mechanics*, Yale University Press, 1902.
+- W. T. Gowers, B. Green, F. Manners and T. Tao, On a conjecture of Marton, arXiv:2311.05762, 2023; Lean formalisation, the PFR project, 2023.
+- R. W. Hamming, Error detecting and error correcting codes, *Bell System Tech. J.* **29** (1950), 147–160.
+- D. A. Huffman, A method for the construction of minimum-redundancy codes, *Proc. IRE* **40** (1952), 1098–1101.
+- J. Karush, A simple proof of an inequality of McMillan, *IRE Trans. Inform. Theory* **7** (1961), 118.
+- L. G. Kraft, *A device for quantizing, grouping, and coding amplitude-modulated pulses*, M.S. thesis, MIT, 1949.
+- S. Kullback and R. A. Leibler, On information and sufficiency, *Ann. Math. Statist.* **22** (1951), 79–86.
+- F. J. MacWilliams and N. J. A. Sloane, *The Theory of Error-Correcting Codes*, North-Holland, 1977.
+- B. McMillan, Two inequalities implied by unique decipherability, *IRE Trans. Inform. Theory* **2** (1956), 115–116.
+- Y. Polyanskiy and Y. Wu, *Information Theory: From Coding to Learning*, Cambridge University Press, 2025.
+- C. E. Shannon, A mathematical theory of communication, *Bell System Tech. J.* **27** (1948), 379–423 and 623–656.
+- The mathlib Community, The Lean mathematical library, *Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs* (2020), 367–381. Modules `Mathlib.InformationTheory.*` at revision `c3e54ab`.

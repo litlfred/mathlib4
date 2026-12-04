@@ -13,5 +13,8 @@ export default corollary({
   },
   "proofs": [
     "prf:kraft"
+  ],
+  "tags": [
+    "key-result"
   ]
 });

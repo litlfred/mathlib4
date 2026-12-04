@@ -1,0 +1,1 @@
+The function $\phi$ is the integrand that turns a density ratio into a divergence. What makes it suitable is its shape: it is convex, vanishes at $1$ and is positive elsewhere, which the next proposition establishes.

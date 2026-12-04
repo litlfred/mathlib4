@@ -12,5 +12,8 @@ export default proposition({
   },
   "proofs": [
     "prf:hamming-metric"
+  ],
+  "tags": [
+    "key-result"
   ]
 });

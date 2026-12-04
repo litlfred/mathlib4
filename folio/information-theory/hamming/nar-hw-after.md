@@ -1,0 +1,1 @@
+For words over an additive group, weight and distance are two views of one quantity, since the positions where $x$ and $y$ differ are the positions where $x - y$ is nonzero. The next result makes this precise.

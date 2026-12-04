@@ -1,0 +1,1 @@
+On $X = \{0, 1\}$ let $\mu = \delta_0$ and $\nu = \delta_1$. Then $\nu\{0\} = 0 < \mu\{0\}$, so $\mu$ is not absolutely continuous with respect to $\nu$, and $\mathrm{KL}(\mu\,\|\,\nu) = \infty$. An observation of $0$ rules out $\nu$ with certainty, and the divergence records this as an infinite amount of discriminating information.

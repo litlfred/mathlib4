@@ -1,0 +1,1 @@
+Being a metric, the Hamming distance lets one speak of balls of radius $t$ around codewords, and a code corrects $t$ errors when those balls are disjoint. It is also natural to ask how the distance behaves when each coordinate is transformed.
