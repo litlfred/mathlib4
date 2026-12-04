@@ -1,0 +1,1 @@
+Induction on $n$. For $n = 0$ both sides are $f$. For the step, $f \circ g_a^{n+1} = f \circ g_a \circ g_a^n = g_b \circ f \circ g_a^n$, and the induction hypothesis turns this into $g_b \circ g_b^n \circ f = g_b^{n+1} \circ f$.

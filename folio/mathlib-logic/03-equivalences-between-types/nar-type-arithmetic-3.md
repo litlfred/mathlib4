@@ -1,0 +1,1 @@
+For infinite types the arithmetic differs from that of numbers, because a type can be equivalent to its own double. The natural numbers are the basic instance, and Mathlib gives the equivalence explicitly rather than by choice.

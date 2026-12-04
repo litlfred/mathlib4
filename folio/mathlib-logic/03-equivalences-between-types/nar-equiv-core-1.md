@@ -1,0 +1,1 @@
+In type theory one rarely asks whether two types are equal, because equality of types is too strong to be useful. One asks instead for an equivalence, a function together with an inverse, and treats equivalent types as interchangeable.

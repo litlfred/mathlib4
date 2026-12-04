@@ -16,5 +16,6 @@ export default paper({
     chapterRef({ dir: "04-encodable-and-countable-types" }),
     chapterRef({ dir: "05-size-of-types-universe-levels" }),
     chapterRef({ dir: "06-g-del-s-incompleteness-and-the-hydra" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

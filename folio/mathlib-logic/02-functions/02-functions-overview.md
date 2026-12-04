@@ -1,10 +1,9 @@
-This chapter is part of *Formal language and logic*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. II, §3.
+Functions are the morphisms of the [category](../mathlib-category-theory/index.html#term-category) of types, and the elementary vocabulary of mathematics, :refterm[injective]{#injective}, :refterm[surjective]{#surjective}, bijective, invertible, iterated, conjugate, is about them. Mathlib's `Logic.Function` modules prove the facts that every later library uses: that bijections are the functions with two-sided inverses, that an injective function has a left inverse once the axiom of choice is available, that iterates compose as powers do, and that a map intertwining two dynamical systems intertwines their iterates. The same modules contain the diagonal argument, in Lawvere's general form and in Cantor's two special cases, which is the root of the size results of chapters 4 and 5 and of the incompleteness phenomena of chapter 6. Embeddings, coequalizers of pairs of functions and the partition of a set into fibres complete the chapter.
 
-Its principal modules describe themselves as follows.
+**Key results.** [Bijections are invertible functions](#thm:bijective-inverse); [Injective functions have left inverses](#thm:left-inverse-invfun); [Lawvere’s fixed-point theorem for types](#thm:lawvere); [Cantor’s theorem](#thm:cantor); [Semiconjugacies pass to iterates](#thm:semiconj-iterate).
 
-- **Injective functions** (`Mathlib.Logic.Embedding.Basic`).
-- **Miscellaneous function constructions and lemmas** (`Mathlib.Logic.Function.Basic`).
-- **Constant functions** (`Mathlib.Logic.Function.Const`): This file defines `Function.IsConst`, the predicate that a function takes the same value at every pair of inputs, and its restricted variant `Function.IsConstOn`, the predicate that a function takes the same value at every pair of points of a given set.
-- **General operations on functions** (`Mathlib.Logic.Function.Defs`).
+This chapter is part of *Formal language and logic*. Its order of subjects follows *Théorie des ensembles* \cite[chap. II, §3]{bourbaki-ens,bourbaki-sets-en}.
+
+It follows 3 threads in turn: [injections, surjections and inverses](#sec:02-functions-basic-functions), [iteration and conjugacy](#sec:02-functions-iteration) and [embeddings, coequalizers and fibres](#sec:02-functions-embeddings). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 14 modules of `Mathlib.Logic`, listed with links to their Lean documentation at the end of the chapter.

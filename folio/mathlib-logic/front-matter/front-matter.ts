@@ -5,6 +5,7 @@ export default chapter({
   label: "chap:front-matter",
   tabLabel: "FM",
   sections: [
+    section({"title": "Abstract", "label": "sec:logic-abstract", "blocks": ["abstract"]}),
     section({"title": "Introduction", "label": "sec:introduction", "blocks": ["introduction"]}),
   ],
 });

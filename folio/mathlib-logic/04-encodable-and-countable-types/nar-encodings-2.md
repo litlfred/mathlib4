@@ -1,0 +1,1 @@
+Many uses need a specific listing that can be computed and inverted, such as enumerating the elements of a type to search for one with a given property. An encodable type carries such a listing, and its encoding is automatically :refterm[injective]{#injective}.

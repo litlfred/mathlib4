@@ -1,0 +1,1 @@
+Injectivity says that a function loses no information, so that its input can be recovered from its output. The dual condition says that no output is missed, so that every output can be traced back to some input.

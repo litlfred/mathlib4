@@ -1,0 +1,1 @@
+A semiconjugacy therefore carries whole orbits of one system to orbits of the other, which lets a complicated system be studied through a simpler one. The doubling map on the circle is the classical example.

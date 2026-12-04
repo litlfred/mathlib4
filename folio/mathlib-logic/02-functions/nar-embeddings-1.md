@@ -1,0 +1,1 @@
+Beyond single functions, the library packages :refterm[injective functions]{#injective} as embeddings, forms coequalizers of pairs of functions, and splits a domain into fibres. These constructions are used to compare sizes and to build quotients, and the modules of this thread provide them.

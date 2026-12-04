@@ -1,0 +1,1 @@
+To speak about computations inside arithmetic, Gödel needed to quantify over finite sequences of numbers using a language with only addition and multiplication. His solution codes a sequence by remainders modulo pairwise coprime numbers, and the first step is choosing those numbers.

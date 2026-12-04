@@ -1,0 +1,1 @@
+A list is a length $n$ together with a vector of length $n$, so $\mathrm{List}\,\alpha \simeq \Sigma_{n}\, \alpha^n$. Each $\alpha^n$ is a finite product of small types, and a sigma type over the small type $\mathbb{N}$ with small fibres is small.

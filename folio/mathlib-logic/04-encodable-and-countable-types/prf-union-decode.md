@@ -1,0 +1,1 @@
+$\mathrm{decode}_2(n)$ is the element with code $n$, if there is one, and is empty otherwise. Each $b$ appears exactly once, at $n = \mathrm{encode}(b)$, so both unions contain the same sets, and indices where decoding fails contribute the empty set.

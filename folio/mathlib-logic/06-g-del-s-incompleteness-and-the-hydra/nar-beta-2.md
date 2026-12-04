@@ -1,0 +1,1 @@
+With moduli of the form $(i + 1) d + 1$ for a suitable factorial $d$, the Chinese remainder theorem produces one number whose remainders are the entries of the sequence. This is the beta function lemma.

@@ -1,0 +1,1 @@
+Take $d = s!$ where $s$ exceeds $k$ and every $l_i$. For $i < j < k$, $j - i$ divides $s!$, so the moduli $(i + 1) s! + 1$ are pairwise coprime by the previous lemma, and each is larger than $l_i$. The Chinese remainder theorem gives $c$ with $c \equiv l_i$ modulo the $i$-th modulus, and since $l_i$ is smaller than the modulus, the remainder is $l_i$.

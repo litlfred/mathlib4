@@ -1,0 +1,1 @@
+A function with both properties is a bijection, and in a type theory it is natural to ask for its inverse as a function. The two notions agree: a bijection is exactly a function with a two-sided inverse.

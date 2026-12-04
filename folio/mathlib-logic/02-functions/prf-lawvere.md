@@ -1,0 +1,1 @@
+The diagonal function $a \mapsto g(f(a)(a))$ is a function $\alpha \to \beta$, so by surjectivity it equals $f(a_0)$ for some $a_0$. Evaluating at $a_0$ gives $f(a_0)(a_0) = g(f(a_0)(a_0))$, so $f(a_0)(a_0)$ is a fixed point of $g$.

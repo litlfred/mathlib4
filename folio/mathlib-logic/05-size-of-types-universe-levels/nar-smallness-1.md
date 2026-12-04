@@ -1,0 +1,1 @@
+Lean's universes keep every type from containing itself, but they also mean that two types can have the same size while living at different levels. Smallness records that a type is equivalent to one at a lower level, and its basic property is that it passes to subtypes.

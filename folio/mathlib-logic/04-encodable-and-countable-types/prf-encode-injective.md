@@ -1,0 +1,1 @@
+An encoding comes with $\mathrm{decode} : \mathbb{N} \to \mathrm{Option}\, \alpha$ satisfying $\mathrm{decode}(\mathrm{encode}(a)) = \mathrm{some}\, a$. If $\mathrm{encode}(a) = \mathrm{encode}(b)$, applying decode gives $\mathrm{some}\, a = \mathrm{some}\, b$, so $a = b$.
