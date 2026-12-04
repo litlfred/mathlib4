@@ -2,7 +2,7 @@ Big-O notation, introduced by Bachmann (1894) and popularised by Landau, says th
 
 Big-O and little-o compare functions along a filter, which covers limits at a point, at infinity and along sequences.
 
-This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007), chap. V.
+This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows *Fonctions d'une variable réelle* \cite[chap. V]{bourbaki-fvr,bourbaki-frv-en}.
 
 It follows 2 threads in turn: [landau notation](#sec:05-asymptotic-comparison-landau) and [specific limits and series](#sec:05-asymptotic-comparison-limits). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

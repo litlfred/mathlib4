@@ -4,7 +4,7 @@ The derivative is the best linear approximation. Fréchet's definition, a contin
 
 The derivative of a map between normed spaces is the continuous linear map that approximates it to first order. The chain rule, mean value theorem and inverse function theorem follow.
 
-This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows Bourbaki, *Fonctions d'une variable réelle* (Hermann 1976; Springer 2007), chap. I.
+This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows *Fonctions d'une variable réelle* \cite[chap. I]{bourbaki-fvr,bourbaki-frv-en}.
 
 It follows 4 threads in turn: [the Fréchet derivative](#sec:06-differential-calculus-fderiv), [mean value theorems and their consequences](#sec:06-differential-calculus-meanvalue), [higher derivatives and smoothness](#sec:06-differential-calculus-contdiff) and [inverse and implicit functions](#sec:06-differential-calculus-inverse). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

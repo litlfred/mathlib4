@@ -4,7 +4,7 @@ An analytic function is locally the sum of a convergent power series. Analytic f
 
 A function is analytic when it is locally the sum of a convergent power series. Analytic functions are smooth and determined by their germ on a connected domain.
 
-This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows Bourbaki, *Variétés différentielles et analytiques. Fascicule de résultats* (Hermann 1967–71), §2–§3.
+This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows *Variétés différentielles et analytiques* \cite[§2–§3]{bourbaki-var}.
 
 It follows 3 threads in turn: [power series and analytic functions](#sec:07-analytic-functions-and-power-series-series), [meromorphic functions and divisors](#sec:07-analytic-functions-and-power-series-meromorphic) and [polynomials as functions](#sec:07-analytic-functions-and-power-series-polynomials). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

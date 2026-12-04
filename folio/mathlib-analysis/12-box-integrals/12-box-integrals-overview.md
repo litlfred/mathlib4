@@ -4,7 +4,7 @@ Box integrals are Riemann-type integrals over rectangular boxes, defined by limi
 
 Integrals over boxes defined by Riemann-style sums, with the Henstock–Kurzweil and McShane variants. They give a divergence theorem.
 
-This chapter is part of *Complex and harmonic analysis*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. IV.
+This chapter is part of *Complex and harmonic analysis*. Its order of subjects follows *Intégration* \cite[chap. IV]{bourbaki-int,bourbaki-integration-en}.
 
 It follows one thread, [boxes, partitions and the box integral](#sec:12-box-integrals-boxes). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
