@@ -1,1 +1,1 @@
-The decisive step in the theory is to treat programs as data. Mathlib defines an inductive type of codes whose constructors mirror the generators of partial recursion, and every partial recursive function is the evaluation of some code.
+The decisive step in the theory is to treat programs as data. Mathlib defines an inductive type of codes whose constructors mirror the generators of partial recursion, and every :refterm[partial recursive function]{#partrec} is the evaluation of some code.

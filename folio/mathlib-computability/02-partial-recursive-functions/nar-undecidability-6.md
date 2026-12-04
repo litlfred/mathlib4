@@ -1,1 +1,1 @@
-These results are the template for undecidability proofs across mathematics, from the word problem for groups to Hilbert's tenth problem. The modules of this thread define computable and enumerable predicates and prove the theorems of Turing, Rice and Post.
+These results are the template for undecidability proofs across mathematics, from the word problem for [groups](../mathlib-algebra/index.html#term-group) to Hilbert's tenth problem. The modules of this thread define computable and enumerable predicates and prove the theorems of Turing, Rice and Post.

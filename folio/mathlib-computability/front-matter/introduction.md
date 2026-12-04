@@ -1,6 +1,6 @@
 ## Motivation
 
-Computability theory asks which functions can be computed at all, and the surprise of the 1930s was that the question has a sharp answer independent of the model chosen: recursive functions, lambda terms and Turing machines compute the same functions. Once programs are data, a few general principles, a universal program, specialisation and self-reference, imply that no program decides halting and that every nontrivial semantic property of programs is undecidable. The same library contains the finite-memory end of the subject, automata and formal languages, and the first steps of complexity, so that it spans what can be computed, what can be computed with little memory, and how fast.
+Computability theory asks which functions can be computed at all, and the surprise of the 1930s was that the question has a sharp answer [independent](../mathlib-probability/index.html#term-independent) of the model chosen: recursive functions, lambda terms and Turing machines compute the same functions. Once programs are data, a few general principles, a universal program, specialisation and self-reference, imply that no program decides halting and that every nontrivial semantic property of programs is undecidable. The same library contains the finite-memory end of the subject, automata and formal languages, and the first steps of complexity, so that it [spans](../mathlib-linear-algebra/index.html#term-span) what can be computed, what can be computed with little memory, and how fast.
 
 ## Key results
 
@@ -16,10 +16,10 @@ Chapter 1 sets up encodings and primitive recursion, and chapter 2 builds partia
 
 - [Logic](../mathlib-logic/index.html#chap:front-matter): encodable types supply the numeric codes of chapter 1, and the diagonal argument there is the recursion theorem of chapter 2 in its general form.
 - [Model theory](../mathlib-model-theory/index.html#chap:front-matter): first-order theories and their models are the setting in which undecidability of theories and incompleteness are stated.
-- [Set theory](../mathlib-set-theory/index.html#chap:front-matter): ordinals measure the growth of hierarchies of fast-growing functions extending Ackermann's function.
+- [Set theory](../mathlib-set-theory/index.html#chap:front-matter): [ordinals](../mathlib-set-theory/index.html#term-ordinal) measure the growth of hierarchies of fast-growing functions extending Ackermann's function.
 - [Combinatorics](../mathlib-combinatorics/index.html#chap:front-matter): words, the pigeonhole principle behind the pumping lemma and counting arguments recur in automata theory.
-- [Analysis](../mathlib-analysis/index.html#chap:front-matter): the asymptotic notation and sum estimates of chapter 5 come from the analysis of real functions.
-- [Group theory](../mathlib-group-theory/index.html#chap:front-matter): the word problem for finitely presented groups is the classical undecidable problem outside logic.
+- [Analysis](../mathlib-analysis/index.html#chap:front-matter): the asymptotic notation and sum estimates of chapter 5 come from the analysis of [real](../mathlib-data/index.html#term-real) functions.
+- [Group theory](../mathlib-group-theory/index.html#chap:front-matter): the word problem for finitely presented [groups](../mathlib-algebra/index.html#term-group) is the classical undecidable problem outside logic.
 
 ## How this volume is made
 
