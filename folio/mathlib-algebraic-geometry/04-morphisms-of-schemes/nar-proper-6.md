@@ -1,0 +1,1 @@
+Proper morphisms with finite fibres should be finite, as a compact covering with finite fibres is a finite covering. Zariski's main theorem is the structural result behind this, describing a quasi-finite morphism as an open part of a finite one.

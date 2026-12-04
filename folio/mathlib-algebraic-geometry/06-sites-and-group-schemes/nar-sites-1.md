@@ -1,0 +1,1 @@
+The Zariski topology is too coarse for many purposes: it has no analogue of the inverse function theorem, and its cohomology of constant sheaves is trivial on irreducible :refterm[schemes]{#scheme}. Grothendieck topologies replace open covers by flat, étale or other covering families, and the finest useful one is the fpqc topology.

@@ -1,0 +1,1 @@
+The modules of this thread define presheaves and sheaves of modules on a :refterm[scheme]{#scheme} and the sheaf attached to a [module](../mathlib-algebra/index.html#term-module), using the module theory of the [ring theory volume](../mathlib-ring-theory/index.html).

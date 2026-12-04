@@ -1,0 +1,1 @@
+The global sections of the sheaf attached to a [module](../mathlib-algebra/index.html#term-module) are the module itself, and this is part of an [adjunction](../mathlib-category-theory/index.html#term-adjunction), exactly as the global sections theorem of chapter 1 is part of the adjunction between [rings](../mathlib-algebra/index.html#term-ring) and :refterm[schemes]{#scheme}.

@@ -1,0 +1,1 @@
+Full faithfulness singles out a class of :refterm[schemes]{#scheme} that is equivalent to the opposite of [rings](../mathlib-algebra/index.html#term-ring). These are the schemes for which the unit of the [adjunction](../mathlib-category-theory/index.html#term-adjunction) is an isomorphism, and they are the building blocks from which all schemes are glued.

@@ -1,0 +1,1 @@
+:refterm[Affine schemes]{#affine-scheme} are the local models, and a general :refterm[scheme]{#scheme} is a space that looks locally like one of them. The definition is the same pattern as that of a manifold, with spectra in place of open balls.

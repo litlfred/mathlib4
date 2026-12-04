@@ -1,0 +1,1 @@
+On a curve a rational function has finitely many zeros and poles, each with a multiplicity, and their formal sum is its divisor. In higher dimension the zeros and poles are subvarieties of codimension one, and the multiplicity is measured in the local [ring](../mathlib-algebra/index.html#term-ring) at their generic point.

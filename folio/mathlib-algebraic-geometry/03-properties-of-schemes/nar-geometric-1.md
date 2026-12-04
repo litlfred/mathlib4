@@ -1,0 +1,1 @@
+Over a [field](../mathlib-algebra/index.html#term-field) that is not algebraically closed, a property of a :refterm[scheme]{#scheme} can be lost after extending the field: the spectrum of a quadratic extension is :refterm[integral]{#integral-scheme} over the base field but splits into two points over its closure. Geometric properties are those that survive every field extension.

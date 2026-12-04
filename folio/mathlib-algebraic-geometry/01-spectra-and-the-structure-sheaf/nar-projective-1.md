@@ -1,0 +1,1 @@
+:refterm[Affine schemes]{#affine-scheme} are never compact in the algebro-geometric sense, which is properness, except for [finite sets](../mathlib-data/index.html#term-finset) of points. Projective varieties are the compact objects of the theory, and they arise from graded [rings](../mathlib-algebra/index.html#term-ring) through the projective spectrum.

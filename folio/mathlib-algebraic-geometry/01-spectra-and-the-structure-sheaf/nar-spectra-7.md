@@ -1,0 +1,1 @@
+With :refterm[affine schemes]{#affine-scheme} defined, the dictionary between geometry and algebra can be stated as an equivalence of [categories](../mathlib-category-theory/index.html#term-category): every algebraic statement about [rings](../mathlib-algebra/index.html#term-ring) becomes a geometric statement about affine :refterm[schemes]{#scheme}, with arrows reversed.

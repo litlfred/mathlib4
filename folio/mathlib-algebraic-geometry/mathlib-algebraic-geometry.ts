@@ -17,5 +17,6 @@ export default paper({
     chapterRef({ dir: "05-modules-cycles-and-orders-of-vanishing" }),
     chapterRef({ dir: "06-sites-and-group-schemes" }),
     chapterRef({ dir: "07-elliptic-curves" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

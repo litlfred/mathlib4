@@ -1,0 +1,1 @@
+Smooth morphisms are the algebraic analogue of submersions, and étale morphisms the analogue of local diffeomorphisms. The definitions go through presentations of [algebras](../mathlib-algebra/index.html#term-algebra) by equations with invertible Jacobian, and the two notions are related as the analogy predicts.

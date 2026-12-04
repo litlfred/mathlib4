@@ -1,0 +1,1 @@
+The standard example of a non-separated :refterm[scheme]{#scheme} is the :refterm[affine]{#affine-scheme} line with its origin doubled, the analogue of the non-Hausdorff line with two origins in topology, and the criterion detects it immediately.
