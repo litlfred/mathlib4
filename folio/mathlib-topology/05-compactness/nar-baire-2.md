@@ -1,1 +1,1 @@
-The theorem holds in complete metric spaces and in locally compact Hausdorff spaces, so in particular on the real line. One elementary consequence concerns the rationals and irrationals, and shows how Baire's theorem proves impossibility results.
+The theorem holds in complete :refterm[metric spaces]{#metric-space} and in locally compact :refterm[Hausdorff spaces]{#hausdorff}, so in particular on the [real](../mathlib-data/index.html#term-real) line. One elementary consequence concerns the rationals and irrationals, and shows how Baire's theorem proves impossibility results.

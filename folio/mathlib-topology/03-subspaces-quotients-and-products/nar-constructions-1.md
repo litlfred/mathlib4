@@ -1,1 +1,1 @@
-New spaces are made from old ones by restricting to subsets, gluing points together and taking products. In each case the topology is the one that makes the evident maps continuous and nothing more, which yields a universal property.
+New spaces are made from old ones by restricting to subsets, gluing points together and taking products. In each case the topology is the one that makes the evident maps :refterm[continuous]{#continuous} and nothing more, which yields a universal property.

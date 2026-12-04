@@ -1,4 +1,4 @@
-Continuity was first made precise for real functions by Bolzano and Cauchy, with $\varepsilon$ and $\delta$. In a topological space there are no distances, and the definition becomes a statement about open sets: preimages of open sets are open. Homeomorphisms, continuous bijections with continuous inverse, are the isomorphisms of topology.
+Continuity was first made precise for [real](../mathlib-data/index.html#term-real) functions by Bolzano and Cauchy, with $\varepsilon$ and $\delta$. In a :refterm[topological space]{#topological-space} there are no distances, and the definition becomes a statement about open sets: preimages of open sets are open. Homeomorphisms, :refterm[continuous]{#continuous} bijections with continuous inverse, are the isomorphisms of topology.
 
 A map is continuous when preimages of open sets are open. Homeomorphisms are the continuous bijections with continuous inverses.
 

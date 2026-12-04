@@ -1,1 +1,1 @@
-The example shows the universal property of the quotient at work: a continuous map out of a quotient is the same as a continuous map that respects the identification. The modules below build induced, coinduced, product and sum topologies in the same way.
+The example shows the universal property of the quotient at work: a :refterm[continuous map]{#continuous} out of a quotient is the same as a continuous map that respects the identification. The modules below build induced, coinduced, product and sum topologies in the same way.

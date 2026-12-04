@@ -1,1 +1,1 @@
-Separating points by disjoint open sets is exactly what is needed to make limits unique. The proof is a short argument with filters, and it is the reason Mathlib can speak of the limit of a function in a Hausdorff space.
+Separating points by disjoint open sets is exactly what is needed to make [limits](../mathlib-category-theory/index.html#term-limit) unique. The proof is a short argument with [filters](../mathlib-order/index.html#term-filter), and it is the reason Mathlib can speak of the limit of a function in a :refterm[Hausdorff space]{#hausdorff}.

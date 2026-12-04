@@ -1,1 +1,1 @@
-Uniform continuity is what makes Riemann sums converge and lets continuous functions on compact intervals be approximated by step functions. On a non-compact space it can fail even for very simple functions.
+Uniform continuity is what makes Riemann sums converge and lets :refterm[continuous]{#continuous} functions on compact intervals be approximated by step functions. On a non-compact space it can fail even for very simple functions.

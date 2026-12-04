@@ -1,1 +1,1 @@
-In the [analysis volume](../mathlib-analysis/index.html) the same theorem, applied to an integral operator on a space of continuous functions, proves the Picard–Lindelöf theorem for differential equations. The modules below study Lipschitz maps, isometries and contractions.
+In the [analysis volume](../mathlib-analysis/index.html) the same theorem, applied to an integral operator on a space of :refterm[continuous]{#continuous} functions, proves the Picard–Lindelöf theorem for differential equations. The modules below study Lipschitz maps, isometries and contractions.

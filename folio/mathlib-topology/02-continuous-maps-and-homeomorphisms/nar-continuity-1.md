@@ -1,1 +1,1 @@
-Having defined spaces by their open sets, one needs maps that respect them. The definition generalises the epsilon-delta continuity of real functions by asking only that preimages of open sets be open.
+Having defined spaces by their open sets, one needs maps that respect them. The definition generalises the epsilon-delta continuity of [real](../mathlib-data/index.html#term-real) functions by asking only that preimages of open sets be open.

@@ -1,1 +1,1 @@
-The definition is easiest to understand through a set that fails it. An open interval admits an open cover with no finite subcover, and correspondingly continuous functions on it can be unbounded or miss their infimum.
+The definition is easiest to understand through a set that fails it. An open interval admits an open cover with no finite subcover, and correspondingly :refterm[continuous]{#continuous} functions on it can be unbounded or miss their infimum.

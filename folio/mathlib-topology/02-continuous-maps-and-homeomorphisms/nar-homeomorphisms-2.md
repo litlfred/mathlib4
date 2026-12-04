@@ -1,1 +1,1 @@
-The failure comes from the domain not being compact; chapter 5 proves that a continuous bijection from a compact space to a Hausdorff space is always a homeomorphism. The modules below set up homeomorphisms and their partial versions, the charts of manifolds.
+The failure comes from the domain not being compact; chapter 5 proves that a :refterm[continuous]{#continuous} bijection from a compact space to a :refterm[Hausdorff space]{#hausdorff} is always a homeomorphism. The modules below set up homeomorphisms and their partial versions, the charts of manifolds.

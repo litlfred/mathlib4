@@ -1,1 +1,1 @@
-Stone saw that only two properties of the polynomials are used: they form an algebra, and they separate points. The theorem then holds on any compact Hausdorff space.
+Stone saw that only two properties of the [polynomials](../mathlib-algebra/index.html#term-polynomial) are used: they form an algebra, and they separate points. The theorem then holds on any compact :refterm[Hausdorff space]{#hausdorff}.

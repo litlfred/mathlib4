@@ -3,11 +3,11 @@
 - N. Bourbaki, *Topologie générale*, chap. I–X. Hermann 1971–74; Springer 2007.
 - M. Fréchet, Sur quelques points du calcul fonctionnel. *Rend. Circ. Mat. Palermo* 22 (1906), 1–74.
 - A. Hatcher, *Algebraic Topology*. Cambridge University Press 2002.
-- F. Hausdorff, *Grundzüge der Mengenlehre*. Leipzig 1914.
+- F. :refterm[Hausdorff]{#hausdorff}, *Grundzüge der Mengenlehre*. Leipzig 1914.
 - J. Leray, L'anneau d'homologie d'une représentation. *C. R. Acad. Sci. Paris* 222 (1946), 1366–1368.
 - H. Poincaré, Analysis situs. *J. École Polytechnique* 1 (1895), 1–121.
 - N. Steenrod, *The Topology of Fibre Bundles*. Princeton 1951.
-- M. H. Stone, Applications of the theory of Boolean rings to general topology. *Trans. AMS* 41 (1937), 375–481.
+- M. H. Stone, Applications of the theory of Boolean [rings](../mathlib-algebra/index.html#term-ring) to general topology. *Trans. AMS* 41 (1937), 375–481.
 - A. Tychonoff, Über die topologische Erweiterung von Räumen. *Math. Ann.* 102 (1930), 544–561.
 - P. Urysohn, Über die Mächtigkeit der zusammenhängenden Mengen. *Math. Ann.* 94 (1925), 262–295.
 - A. Weil, *Sur les espaces à structure uniforme et sur la topologie générale*. Hermann 1937.

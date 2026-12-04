@@ -1,4 +1,4 @@
-A space is connected when it cannot be split into two disjoint nonempty open sets. Path-connected spaces are connected.
+A space is connected when it cannot be split into two disjoint [nonempty](../mathlib-basic/index.html#term-nonempty) open sets. Path-connected spaces are connected.
 
 This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows *Topologie générale* \cite[chap. I, §11]{bourbaki-tg,bourbaki-topology-en}.
 

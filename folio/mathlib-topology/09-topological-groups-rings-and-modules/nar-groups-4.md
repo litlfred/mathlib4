@@ -1,1 +1,1 @@
-Total disconnectedness of $\mathbb{Q}_p$ is what makes $p$-adic analysis so different from real analysis. The modules below develop topological groups, their uniform structures, completions and duals.
+Total disconnectedness of $\mathbb{Q}_p$ is what makes $p$-adic analysis so different from real analysis. The modules below develop :refterm[topological groups]{#topological-group}, their uniform structures, completions and duals.

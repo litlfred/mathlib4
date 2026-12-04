@@ -1,1 +1,1 @@
-Normal spaces are those in which disjoint closed sets have disjoint open neighbourhoods. Urysohn discovered in 1925 that this purely set-theoretic condition already guarantees continuous real functions separating the two sets.
+Normal spaces are those in which disjoint closed sets have disjoint open neighbourhoods. Urysohn discovered in 1925 that this purely set-theoretic condition already guarantees :refterm[continuous]{#continuous} [real](../mathlib-data/index.html#term-real) functions separating the two sets.

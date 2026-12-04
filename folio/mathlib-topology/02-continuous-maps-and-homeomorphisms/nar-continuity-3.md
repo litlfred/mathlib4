@@ -1,1 +1,1 @@
-Pointwise continuity is how most continuous functions are recognised in practice, since sums, products and composites of maps continuous at a point are continuous there. The modules below develop these closure properties and continuity on subsets.
+Pointwise continuity is how most :refterm[continuous]{#continuous} functions are recognised in practice, since sums, products and composites of maps continuous at a point are continuous there. The modules below develop these closure properties and continuity on subsets.

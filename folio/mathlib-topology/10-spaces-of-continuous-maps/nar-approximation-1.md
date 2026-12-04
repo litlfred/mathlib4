@@ -1,1 +1,1 @@
-The continuous functions on an interval form a space of their own, complete for the uniform norm. Weierstrass showed in 1885 that the polynomials are dense in it.
+The :refterm[continuous]{#continuous} functions on an interval form a space of their own, complete for the uniform norm. Weierstrass showed in 1885 that the [polynomials](../mathlib-algebra/index.html#term-polynomial) are dense in it.

@@ -1,1 +1,1 @@
-Connectedness formalises the idea of a space in one piece. The definition is negative, saying that the space cannot be split into two disjoint nonempty open sets, and that makes it well suited to proofs by contradiction.
+Connectedness formalises the idea of a space in one piece. The definition is negative, saying that the space cannot be split into two disjoint [nonempty](../mathlib-basic/index.html#term-nonempty) open sets, and that makes it well suited to proofs by contradiction.

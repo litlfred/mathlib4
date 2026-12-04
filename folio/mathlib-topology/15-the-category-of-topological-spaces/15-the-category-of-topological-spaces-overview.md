@@ -1,4 +1,4 @@
-Topological spaces and continuous maps form a category with all limits and colimits.
+:refterm[Topological spaces]{#topological-space} and :refterm[continuous maps]{#continuous} form a category with all [limits](../mathlib-category-theory/index.html#term-limit) and colimits.
 
 This chapter is part of *Homotopy and bundles*. Its order of subjects follows *Category Theory in Context* \cite[§1.1]{riehl-context}.
 

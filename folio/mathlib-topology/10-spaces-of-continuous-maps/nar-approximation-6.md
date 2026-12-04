@@ -1,1 +1,1 @@
-Arzelà–Ascoli is the compactness tool for spaces of functions, used to construct solutions of differential equations by Peano's method and minimisers in the calculus of variations. The modules below develop bounded continuous functions and their subspaces.
+Arzelà–Ascoli is the compactness tool for spaces of functions, used to construct solutions of differential equations by Peano's method and minimisers in the calculus of variations. The modules below develop bounded :refterm[continuous]{#continuous} functions and their subspaces.

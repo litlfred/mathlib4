@@ -1,4 +1,4 @@
-New spaces are built from old ones in three ways: by taking a subset with the induced topology, by gluing points together with the quotient topology, and by forming products. Each topology is the coarsest or finest that makes the relevant maps continuous, so each is characterised by a universal property, which is how Mathlib defines them, as induced and coinduced topologies.
+New spaces are built from old ones in three ways: by taking a subset with the induced topology, by gluing points together with the quotient topology, and by forming products. Each topology is the coarsest or finest that makes the relevant maps :refterm[continuous]{#continuous}, so each is characterised by a universal property, which is how Mathlib defines them, as induced and coinduced topologies.
 
 Subsets, quotients and products of spaces receive the initial or final topologies for the natural maps. Tychonoff's theorem says products of compact spaces are compact.
 
