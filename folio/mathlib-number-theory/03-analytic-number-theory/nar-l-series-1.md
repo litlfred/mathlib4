@@ -1,1 +1,1 @@
-The Riemann zeta function $\zeta(s) = \sum n^{-s}$ encodes the integers, and unique factorisation turns it into a product over the primes. This identity, discovered by Euler for real $s$, is the bridge between the integers and complex analysis.
+The Riemann zeta function $\zeta(s) = \sum n^{-s}$ encodes the integers, and unique factorisation turns it into a product over the primes. This identity, discovered by Euler for [real](../mathlib-data/index.html#term-real) $s$, is the bridge between the integers and complex analysis.

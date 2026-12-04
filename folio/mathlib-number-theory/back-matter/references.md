@@ -1,7 +1,7 @@
 - T. M. Apostol, *Introduction to Analytic Number Theory*. Undergraduate Texts in Mathematics, Springer 1976.
 - G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, 6th ed. Oxford University Press 2008.
 - K. Ireland and M. Rosen, *A Classical Introduction to Modern Number Theory*, 2nd ed. Graduate Texts in Mathematics 84, Springer 1990.
-- N. Koblitz, *p-adic Numbers, p-adic Analysis, and Zeta-Functions*, 2nd ed. Graduate Texts in Mathematics 58, Springer 1984.
+- N. Koblitz, *:refterm[p-adic Numbers]{#padic}, p-adic Analysis, and Zeta-Functions*, 2nd ed. Graduate Texts in Mathematics 58, Springer 1984.
 - J. S. Milne, *Algebraic Number Theory*, course notes, https://www.jmilne.org/math/CourseNotes/ant.html.
 - J. Neukirch, *Algebraic Number Theory*. Grundlehren 322, Springer 1999.
 - J.-P. Serre, *A Course in Arithmetic*. Graduate Texts in Mathematics 7, Springer 1973.

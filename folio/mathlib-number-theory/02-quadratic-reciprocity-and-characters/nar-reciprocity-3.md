@@ -1,1 +1,1 @@
-Reciprocity is remarkable because the two questions, whether $q$ is a square modulo $p$ and whether $p$ is a square modulo $q$, have no evident connection. Together with multiplicativity it computes any Legendre symbol by repeated reduction, as in the examples below.
+Reciprocity is remarkable because the two questions, whether $q$ is a square modulo $p$ and whether $p$ is a square modulo $q$, have no evident connection. Together with multiplicativity it computes any :refterm[Legendre symbol]{#legendre-symbol} by repeated reduction, as in the examples below.

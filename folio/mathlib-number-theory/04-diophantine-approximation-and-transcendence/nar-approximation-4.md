@@ -1,1 +1,1 @@
-The pigeonhole principle behind Dirichlet's theorem also produces small integer solutions of underdetermined linear systems. This is Siegel's lemma, which constructs the auxiliary polynomials with small coefficients at the heart of most transcendence proofs.
+The pigeonhole principle behind Dirichlet's theorem also produces small integer solutions of underdetermined linear systems. This is Siegel's lemma, which constructs the auxiliary [polynomials](../mathlib-algebra/index.html#term-polynomial) with small coefficients at the heart of most transcendence proofs.

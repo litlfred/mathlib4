@@ -1,1 +1,1 @@
-Fermat's theorem says that every element of the group of units is a root of $X^{p-1} - 1$. Multiplying all those roots together, or pairing each residue with its inverse, gives a congruence for the factorial of $p - 1$ that Wilson stated and Lagrange proved.
+Fermat's theorem says that every element of the [group](../mathlib-algebra/index.html#term-group) of units is a root of $X^{p-1} - 1$. Multiplying all those roots together, or pairing each residue with its inverse, gives a congruence for the factorial of $p - 1$ that Wilson stated and Lagrange proved.

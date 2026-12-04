@@ -1,1 +1,1 @@
-Completing $\mathbb{Q}$ for the usual absolute value gives the reals; completing for a $p$-adic one gives a new field in which congruences modulo all powers of $p$ become a single equation.
+Completing $\mathbb{Q}$ for the usual absolute value gives the [reals](../mathlib-data/index.html#term-real); completing for a $p$-adic one gives a new field in which congruences modulo all powers of $p$ become a single equation.

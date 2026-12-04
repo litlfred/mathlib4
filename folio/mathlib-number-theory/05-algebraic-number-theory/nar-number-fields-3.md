@@ -1,1 +1,1 @@
-The Minkowski bound reduces the class group to finitely many ideals that can be listed by hand. For the Gaussian integers the bound is below two, which settles the question at once, as the example computes.
+The Minkowski bound reduces the class [group](../mathlib-algebra/index.html#term-group) to finitely many [ideals](../mathlib-ring-theory/index.html#term-ideal) that can be listed by hand. For the Gaussian integers the bound is below two, which settles the question at once, as the example computes.

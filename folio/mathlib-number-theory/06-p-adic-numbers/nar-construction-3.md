@@ -1,1 +1,1 @@
-Like the reals, the $p$-adic numbers contain the rationals as a dense subfield, which is what it means to be a completion. Every $p$-adic number is therefore a limit of rationals, a fact used to transfer identities from $\mathbb{Q}$.
+Like the [reals](../mathlib-data/index.html#term-real), the $p$-adic numbers contain the rationals as a dense subfield, which is what it means to be a completion. Every $p$-adic number is therefore a [limit](../mathlib-category-theory/index.html#term-limit) of rationals, a fact used to transfer identities from $\mathbb{Q}$.
