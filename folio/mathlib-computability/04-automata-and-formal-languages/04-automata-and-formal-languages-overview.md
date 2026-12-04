@@ -2,7 +2,7 @@ Between finite programs and Turing machines sit models with limited memory, and 
 
 **Key results.** [The subset construction](#thm:subset-construction); [The pumping lemma](#thm:pumping); [Regular languages are closed under complement and union](#thm:regular-compl); [The Myhill–Nerode theorem](#thm:myhill-nerode); [Matching regular expressions by derivatives](#thm:rmatch); [Context-free languages are closed under reversal](#thm:cfl-reverse).
 
-This chapter is part of *Computability*. Its order of subjects follows The Open Logic Project, *Sets, Logic, Computation* (CC BY), Part "Computability" (languages).
+This chapter is part of *Computability*. Its order of subjects follows *Sets, Logic, Computation* \cite[Part "Computability" (languages)]{openlogic-slc}.
 
 It follows 5 threads in turn: [languages](#sec:04-automata-and-formal-languages-languages), [finite automata](#sec:04-automata-and-formal-languages-dfa-nfa), [regular expressions](#sec:04-automata-and-formal-languages-regex), [the Myhill–Nerode theorem](#sec:04-automata-and-formal-languages-myhill) and [context-free grammars](#sec:04-automata-and-formal-languages-cfg). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

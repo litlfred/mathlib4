@@ -2,7 +2,7 @@ To say that a function on lists, trees or formulas is computable one first has t
 
 **Key results.** [Two definitions of primitive recursion agree](#thm:prim-iff); [Course-of-values recursion](#thm:strong-rec); [Ackermann’s function dominates primitive recursion](#thm:ack-dominates); [Ackermann’s function is not primitive recursive](#thm:ack-not-primrec); [Ackermann’s function is computable](#thm:ack-computable).
 
-This chapter is part of *Computability*. Its order of subjects follows The Open Logic Project, *Sets, Logic, Computation* (CC BY), Part "Computability", Recursive functions.
+This chapter is part of *Computability*. Its order of subjects follows *Sets, Logic, Computation* \cite[Part "Computability", Recursive functions]{openlogic-slc}.
 
 It follows 3 threads in turn: [encodings of data](#sec:01-encodings-and-primitive-recursion-encodings), [primitive recursive functions](#sec:01-encodings-and-primitive-recursion-primrec) and [ackermann’s function](#sec:01-encodings-and-primitive-recursion-ackermann). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -2,7 +2,7 @@ Primitive recursion always terminates, and that is its limitation: a model of co
 
 **Key results.** [Unbounded search is computable](#thm:rfind); [Every partial recursive function has a code](#thm:exists-code); [The universal function](#thm:universal); [The s-m-n theorem](#thm:smn); [Kleene’s recursion theorem](#thm:fixed-point); [The halting problem is undecidable](#thm:halting); [Rice’s theorem](#thm:rice); [Post’s theorem](#thm:post); [Non-halting is not enumerable](#thm:halting-not-re); [Many-one reducibility](#thm:many-one); [Computable means reducible to everything](#thm:turing-reducible).
 
-This chapter is part of *Computability*. Its order of subjects follows The Open Logic Project, *Sets, Logic, Computation* (CC BY), Part "Computability", Recursive functions.
+This chapter is part of *Computability*. Its order of subjects follows *Sets, Logic, Computation* \cite[Part "Computability", Recursive functions]{openlogic-slc}.
 
 It follows 4 threads in turn: [partial recursive and computable functions](#sec:02-partial-recursive-functions-partrec), [codes, the universal function and self-reference](#sec:02-partial-recursive-functions-codes), [decidability, enumerability and the halting problem](#sec:02-partial-recursive-functions-undecidability) and [reducibility and degrees](#sec:02-partial-recursive-functions-degrees). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -2,7 +2,7 @@ Turing's machines are the model that made the Church–Turing thesis convincing:
 
 **Key results.** [Compiling structured machines to basic ones](#thm:tm1-to-tm0); [Partial recursion as a language of list programs](#thm:topartrec-code); [Two-stack machines compute every partial recursive function](#thm:partrec-to-tm2).
 
-This chapter is part of *Computability*. Its order of subjects follows The Open Logic Project, *Sets, Logic, Computation* (CC BY), Part "Turing machines".
+This chapter is part of *Computability*. Its order of subjects follows *Sets, Logic, Computation* \cite[Part "Turing machines"]{openlogic-slc}.
 
 It follows 3 threads in turn: [machine models](#sec:03-turing-machines-tm-models), [from partial recursion to machines](#sec:03-turing-machines-partrec-to-tm) and [computability and polynomial time for machines](#sec:03-turing-machines-computable). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
