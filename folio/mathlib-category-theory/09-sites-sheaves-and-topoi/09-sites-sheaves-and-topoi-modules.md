@@ -54,7 +54,7 @@ The modules of this chapter, in import order; the threads of the [overview](#sec
 | `Mathlib.CategoryTheory.Sites.CoverLifting` | Cocontinuous functors between sites. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/CoverLifting.html) |
 | `Mathlib.CategoryTheory.Sites.CoverPreserving` | Cover-preserving functors between sites. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/CoverPreserving.html) |
 | `Mathlib.CategoryTheory.Sites.Coverage` | Coverages | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/Coverage.html) |
-| `Mathlib.CategoryTheory.Sites.CoversTop` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/CoversTop.html) |
+| `Mathlib.CategoryTheory.Sites.CoversTop` | Deprecated since 2026-05-01: superseded by `CategoryTheory.Sites.CoversTop.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/CoversTop.html) |
 | `Mathlib.CategoryTheory.Sites.CoversTop.Basic` | Objects which cover the terminal object | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/CoversTop/Basic.html) |
 | `Mathlib.CategoryTheory.Sites.CoversTop.Over` | CoversTop in over-categories | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/CoversTop/Over.html) |
 | `Mathlib.CategoryTheory.Sites.DenseSubsite.Basic` | Dense subsites | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/DenseSubsite/Basic.html) |
@@ -131,7 +131,7 @@ The modules of this chapter, in import order; the threads of the [overview](#sec
 | `Mathlib.CategoryTheory.Sites.SheafHom` | Internal hom of sheaves | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/SheafHom.html) |
 | `Mathlib.CategoryTheory.Sites.SheafOfTypes` | Sheaves of types on a Grothendieck topology | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/SheafOfTypes.html) |
 | `Mathlib.CategoryTheory.Sites.Sheafification` | Sheafification | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/Sheafification.html) |
-| `Mathlib.CategoryTheory.Sites.Sieves` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/Sieves.html) |
+| `Mathlib.CategoryTheory.Sites.Sieves` | Deprecated since 2026-08-21: superseded by `CategoryTheory.Sites.Sieves.Basic`, `CategoryTheory.Sites.Sieves.Functoriality`, `CategoryTheory.Sites.Sieves.Presheaf`, `CategoryTheory.Sites.Sieves.Presieve`, `CategoryTheory.Sites.Sieves.Shrink` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/Sieves.html) |
 | `Mathlib.CategoryTheory.Sites.Sieves.Basic` | Sieves | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/Sieves/Basic.html) |
 | `Mathlib.CategoryTheory.Sites.Sieves.Functoriality` | Functoriality of presieves and sieves | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/Sieves/Functoriality.html) |
 | `Mathlib.CategoryTheory.Sites.Sieves.Presheaf` | The presheaf associated to a sieve | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Sites/Sieves/Presheaf.html) |
