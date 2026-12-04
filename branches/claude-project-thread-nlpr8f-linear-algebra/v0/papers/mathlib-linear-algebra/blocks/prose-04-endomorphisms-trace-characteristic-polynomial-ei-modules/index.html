@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,102 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:04-endomorphisms-trace-characteristic-polynomial-ei-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-linear-algebra/blocks/prose-04-endomorphisms-trace-characteristic-polynomial-ei-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-linear-algebra/#prose:04-endomorphisms-trace-characteristic-polynomial-ei-modules">en/mathlib-linear-algebra/#prose:04-endomorphisms-trace-characteristic-polynomial-ei-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.LinearAlgebra.AnnihilatingPolynomial</code></td>
+<td>Annihilating Ideal</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/AnnihilatingPolynomial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Charpoly.BaseChange</code></td>
+<td>The characteristic polynomial of base change</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Charpoly/BaseChange.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Charpoly.Basic</code></td>
+<td>Characteristic polynomial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Charpoly/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Charpoly.ToMatrix</code></td>
+<td>Characteristic polynomial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Charpoly/ToMatrix.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Eigenspace.Basic</code></td>
+<td>Eigenvectors and eigenvalues</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Eigenspace/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Eigenspace.Charpoly</code></td>
+<td>Eigenvalues are the roots of the characteristic polynomial.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Eigenspace/Charpoly.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Eigenspace.ContinuousLinearMap</code></td>
+<td>Eigenspaces of continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Eigenspace/ContinuousLinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Eigenspace.Matrix</code></td>
+<td>Eigenvalues, Eigenvectors and Spectrum for Matrices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Eigenspace/Matrix.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Eigenspace.Minpoly</code></td>
+<td>Eigenvalues are the roots of the minimal polynomial.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Eigenspace/Minpoly.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Eigenspace.Pi</code></td>
+<td>Simultaneous eigenvectors and eigenvalues for families of endomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Eigenspace/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Eigenspace.Semisimple</code></td>
+<td>Eigenspaces of semisimple linear endomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Eigenspace/Semisimple.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Eigenspace.Triangularizable</code></td>
+<td>Triangularizable linear endomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Eigenspace/Triangularizable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Eigenspace.Zero</code></td>
+<td>Results on the eigenvalue 0</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Eigenspace/Zero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.JordanChevalley</code></td>
+<td>Jordan-Chevalley-Dunford decomposition</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/JordanChevalley.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Semisimple</code></td>
+<td>Semisimple linear endomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Semisimple.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Trace</code></td>
+<td>Trace of a linear map</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Trace.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-linear-algebra/04-endomorphisms-trace-characteristic-polynomial-ei/04-endomorphisms-trace-characteristic-polynomial-ei-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-linear-algebra/04-endomorphisms-trace-characteristic-polynomial-ei/04-endomorphisms-trace-characteristic-polynomial-ei-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:04-endomorphisms-trace-characteristic-polynomial-ei-modules</dd>

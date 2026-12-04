@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,467 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:01-spans-bases-and-linear-independence-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-linear-algebra/blocks/prose-01-spans-bases-and-linear-independence-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-linear-algebra/#prose:01-spans-bases-and-linear-independence-modules">en/mathlib-linear-algebra/#prose:01-spans-bases-and-linear-independence-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.Basic</code></td>
+<td>Basic results on bases</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.Bilinear</code></td>
+<td>Lemmas about bilinear maps with a basis over each argument</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Bilinear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.Cardinality</code></td>
+<td>Results relating bases and cardinality.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Cardinality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.Defs</code></td>
+<td>Bases</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.Exact</code></td>
+<td>Basis from a split exact sequence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Exact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.Fin</code></td>
+<td>Bases indexed by <code>Fin</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.Flag</code></td>
+<td>Flag of submodules defined by a basis</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Flag.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.MulOpposite</code></td>
+<td>Basis of an opposite space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/MulOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.Prod</code></td>
+<td>Bases for the product of modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.SMul</code></td>
+<td>Bases and scalar multiplication</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/SMul.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.Submodule</code></td>
+<td>Bases of submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/Submodule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Basis.VectorSpace</code></td>
+<td>Bases in a vector space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Basis/VectorSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Center</code></td>
+<td>Center of the algebra of linear endomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Center.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Countable</code></td>
+<td>Countable modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Countable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.DFinsupp</code></td>
+<td>Properties of the module <code>Π₀ i, M i</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/DFinsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.Basic</code></td>
+<td>Dimension of modules and vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.Constructions</code></td>
+<td>Rank of various constructions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/Constructions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.DivisionRing</code></td>
+<td>Dimension of vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/DivisionRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.Domain</code></td>
+<td>Rank theorems over domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/Domain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.ErdosKaplansky</code></td>
+<td>Erdős-Kaplansky theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/ErdosKaplansky.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.Finite</code></td>
+<td>Conditions for rank to be finite</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.Finrank</code></td>
+<td>Finite dimension of vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/Finrank.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.Free</code></td>
+<td>Rank of free modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/Free.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.FreeAndStrongRankCondition</code></td>
+<td>Some results on free modules over rings satisfying strong rank condition</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/FreeAndStrongRankCondition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.LinearMap</code></td>
+<td>The rank of a linear map</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/LinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.Localization</code></td>
+<td>Rank of localization</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/Localization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.OrzechProperty</code></td>
+<td>Bases of modules and the Orzech property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/OrzechProperty.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.RankNullity</code></td>
+<td>The rank nullity theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/RankNullity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.StrongRankCondition</code></td>
+<td>Lemmas about rank and <code>finrank</code> in rings satisfying strong rank condition.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/StrongRankCondition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.Subsingleton</code></td>
+<td>Dimension of trivial modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/Subsingleton.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.Torsion.Basic</code></td>
+<td>Rank and torsion</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/Torsion/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Dimension.Torsion.Finite</code></td>
+<td>Results relating rank and torsion.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Dimension/Torsion/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.DirectSum.Basis</code></td>
+<td>Bases for direct sum of modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/DirectSum/Basis.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.DirectSum.Finite</code></td>
+<td>A finite direct sum of finite modules is finite</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/DirectSum/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.DirectSum.Finsupp</code></td>
+<td>Results on finitely supported functions.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/DirectSum/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.DirectSum.TensorProduct</code></td>
+<td>Tensor products of direct sums</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/DirectSum/TensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FiniteDimensional.Basic</code></td>
+<td>Finite-dimensional vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FiniteDimensional/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FiniteDimensional.Defs</code></td>
+<td>Finite-dimensional vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FiniteDimensional/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FiniteDimensional.Lemmas</code></td>
+<td>Finite-dimensional vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FiniteDimensional/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FiniteSpan</code></td>
+<td>Additional results about finite spanning sets in linear algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FiniteSpan.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Finsupp.Defs</code></td>
+<td>Properties of the module <code>α →₀ M</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Finsupp/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Finsupp.LSum</code></td>
+<td>Sums as a linear map</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Finsupp/LSum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Finsupp.LinearCombination</code></td>
+<td><code>Finsupp.linearCombination</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Finsupp/LinearCombination.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Finsupp.Pi</code></td>
+<td>Properties of the module <code>α →₀ M</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Finsupp/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Finsupp.Span</code></td>
+<td>Finitely supported functions and spans</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Finsupp/Span.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Finsupp.SumProd</code></td>
+<td><code>Finsupp</code>s and sum/product types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Finsupp/SumProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Finsupp.Supported</code></td>
+<td><code>Finsupp</code>s supported on a given submodule</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Finsupp/Supported.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Finsupp.VectorSpace</code></td>
+<td>Linear structures on function with finite support <code>ι →₀ M</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Finsupp/VectorSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FixedSubmodule</code></td>
+<td>The fixed submodule of a linear map</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FixedSubmodule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.Basic</code></td>
+<td>Free modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.Determinant</code></td>
+<td>Determinants in free (finite) modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/Determinant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.Finite.Basic</code></td>
+<td>Finite and free modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/Finite/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.Finite.CardQuotient</code></td>
+<td>Cardinal of quotient of free finite <code>ℤ</code>-modules by submodules of full rank</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/Finite/CardQuotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.Finite.Matrix</code></td>
+<td>Finite and free modules using matrices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/Finite/Matrix.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.Finite.Quotient</code></td>
+<td>Quotient of submodules of full rank in free finite modules over PIDs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/Finite/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.IdealQuotient</code></td>
+<td>Ideals in free modules over PIDs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/IdealQuotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.Int</code></td>
+<td>Index of submodules of free ℤ-modules (considered as an <code>AddSubgroup</code>).</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.ModN</code></td>
+<td>Quotienting out a free <code>ℤ</code>-module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/ModN.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.Norm</code></td>
+<td>Norms on free modules over principal ideal domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/Norm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.PID</code></td>
+<td>Free modules over PID</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/PID.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.FreeModule.StrongRankCondition</code></td>
+<td>Strong rank condition for commutative rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/FreeModule/StrongRankCondition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Goursat</code></td>
+<td>Goursat's lemma for submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Goursat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.InvariantBasisNumber</code></td>
+<td>Invariant basis number property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/InvariantBasisNumber.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Isomorphisms</code></td>
+<td>Isomorphism theorems for modules.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Isomorphisms.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.LeftExact</code></td>
+<td>The Left Exactness of Hom</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/LeftExact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.LinearDisjoint</code></td>
+<td>Linearly disjoint submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/LinearDisjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.LinearIndependent.Algebra</code></td>
+<td>Linear independence and algebra maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/LinearIndependent/Algebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.LinearIndependent.BaseChange</code></td>
+<td>Base change for linear independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/LinearIndependent/BaseChange.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.LinearIndependent.Basic</code></td>
+<td>Linear independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/LinearIndependent/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.LinearIndependent.Defs</code></td>
+<td>Linear independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/LinearIndependent/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.LinearIndependent.Lemmas</code></td>
+<td>Linear independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/LinearIndependent/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.LinearPMap</code></td>
+<td>Partially defined linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/LinearPMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.PID</code></td>
+<td>Linear maps of modules with coefficients in a principal ideal domain</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/PID.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Pi</code></td>
+<td>Pi types of modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Prod</code></td>
+<td>Products of modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Projection</code></td>
+<td>Projection to a subspace</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Projection.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Quotient.Basic</code></td>
+<td>Quotients by submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Quotient/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Quotient.Bilinear</code></td>
+<td>Lifting bilinear forms to quotients</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Quotient/Bilinear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Quotient.Card</code></td>
+<td>Results about the cardinality of a quotient module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Quotient/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Quotient.Defs</code></td>
+<td>Quotients by submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Quotient/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Quotient.Pi</code></td>
+<td>Submodule quotients and direct sums</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Quotient/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.SModEq.Basic</code></td>
+<td>modular equivalence for submodule</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/SModEq/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.SModEq.Pointwise</code></td>
+<td>Pointwise lemmas for modular equivalence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/SModEq/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.SModEq.Pow</code></td>
+<td>Lemmas about SModEq related to powers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/SModEq/Pow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Span.Basic</code></td>
+<td>The span of a set of vectors, as a submodule</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Span/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Span.Defs</code></td>
+<td>The span of a set of vectors, as a submodule</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Span/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Span.TensorProduct</code></td>
+<td>The interaction of linear span and tensor product for mixed scalars.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Span/TensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.StdBasis</code></td>
+<td>The standard basis</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/StdBasis.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.Unimodular</code></td>
+<td>Unimodular elements and completion to a basis</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Unimodular.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-linear-algebra/01-spans-bases-and-linear-independence/01-spans-bases-and-linear-independence-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-linear-algebra/01-spans-bases-and-linear-independence/01-spans-bases-and-linear-independence-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:01-spans-bases-and-linear-independence-modules</dd>

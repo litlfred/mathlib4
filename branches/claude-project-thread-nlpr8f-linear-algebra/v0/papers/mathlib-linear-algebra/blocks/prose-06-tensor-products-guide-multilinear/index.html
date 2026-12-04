@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:06-tensor-products-guide-multilinear</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-linear-algebra/blocks/prose-06-tensor-products-guide-multilinear</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-linear-algebra/#prose:06-tensor-products-guide-multilinear">en/mathlib-linear-algebra/#prose:06-tensor-products-guide-multilinear</a>.</p>
+<section class="fa-node-text">
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/BilinearMap.html"><code>BilinearMap</code></a> develops bilinear maps as linear maps into a module of linear maps, and the <code>Multilinear</code> modules develop maps linear in each of finitely many variables, their currying, and bases of spaces of multilinear maps. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/PiTensorProduct.html"><code>PiTensorProduct</code></a> constructs the tensor product of an arbitrary family of modules, universal for multilinear maps, and its companions compute its bases, its duals and its behaviour on direct sums, while <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/TensorPower/Basic.html"><code>TensorPower.Basic</code></a> defines the tensor powers <code class="language-math math-inline">M^{\otimes n}</code> from which the tensor algebra of chapter 7 is built, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/TensorPower/Symmetric.html"><code>TensorPower.Symmetric</code></a> the symmetric tensor powers.</p>
+<p>Among the other modules of this part, the ones most imported elsewhere treat tensor product of an indexed family of modules over commutative semirings in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/PiTensorProduct/Basic.html"><code>PiTensorProduct.Basic</code></a>; multilinear maps in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Multilinear/Basic.html"><code>Multilinear.Basic</code></a>; currying of multilinear maps in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Multilinear/Curry.html"><code>Multilinear.Curry</code></a>; interactions between finitely-supported functions and multilinear maps in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Multilinear/DFinsupp.html"><code>Multilinear.DFinsupp</code></a>; constructions relating multilinear maps and tensor products in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Multilinear/TensorProduct.html"><code>Multilinear.TensorProduct</code></a>; tensor products of finitely supported functions in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/PiTensorProduct/DFinsupp.html"><code>PiTensorProduct.DFinsupp</code></a>. The remaining 12 are listed in the module table at the end of the chapter.</p>
+<p>Judging by what these modules import, this part rests on <a href="../../../../../en/mathlib-linear-algebra/#sec:01-spans-bases-and-linear-independence-spans">spans, linear combinations and bases</a>, <a href="../../../../../en/mathlib-linear-algebra/#sec:01-spans-bases-and-linear-independence-dimension">rank, dimension and free modules</a>, <a href="../../../../../en/mathlib-linear-algebra/#sec:06-tensor-products-tensor">tensor products of modules</a>, <a href="../../../../../en/mathlib-linear-algebra/#sec:02-duality-dual">dual spaces and perfect pairings</a>; it is in turn used by <a href="../../../../../en/mathlib-linear-algebra/#sec:07-tensor-exterior-and-symmetric-algebras-exterior">alternating maps and exterior powers</a>, <a href="../../../../../en/mathlib-linear-algebra/#sec:07-tensor-exterior-and-symmetric-algebras-algebras">tensor, symmetric and exterior algebras</a>, <a href="../../../../../en/mathlib-linear-algebra/#sec:08-bilinear-sesquilinear-and-quadratic-forms-bilinear">bilinear and sesquilinear forms</a>, <a href="../../../../../en/mathlib-linear-algebra/#sec:01-spans-bases-and-linear-independence-spans">spans, linear combinations and bases</a>; it draws on the <a href="../../../../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../../../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../../../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a>, <a href="../../../../../en/mathlib-logic/index.html#chap:front-matter">Logic</a> volumes.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-linear-algebra/06-tensor-products/guide-multilinear.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-linear-algebra/06-tensor-products/guide-multilinear.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:06-tensor-products-guide-multilinear</dd>

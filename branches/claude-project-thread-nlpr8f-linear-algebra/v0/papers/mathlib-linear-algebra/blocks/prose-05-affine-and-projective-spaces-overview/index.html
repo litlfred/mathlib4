@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,16 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:05-affine-and-projective-spaces-overview</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-linear-algebra/blocks/prose-05-affine-and-projective-spaces-overview</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-linear-algebra/#prose:05-affine-and-projective-spaces-overview">en/mathlib-linear-algebra/#prose:05-affine-and-projective-spaces-overview</a>.</p>
+<section class="fa-node-text">
+<p>An affine space is a vector space that has forgotten its origin: points cannot be added, but they can be subtracted to give vectors, and a vector can be added to a point. This is the natural setting of elementary geometry, where lines and planes need not pass through a chosen origin. Mathlib models it as a torsor of a module and develops affine maps, affine subspaces, affine combinations such as barycentres, and affine independence, the right notion of general position for points. Projective space is the other way of completing linear algebra to geometry: the projective space <code class="language-math math-inline">\mathbb{P}(V)</code> is the set of lines through the origin of <code class="language-math math-inline">V</code>, in which any two distinct lines in a plane meet. Mathlib constructs projectivisations, their subspaces, collinearity and independence, and counts the points of projective spaces over finite fields. The chapter's results connect both geometries back to linear algebra.</p>
+<p><strong>Key results.</strong> <a href="../../../../../en/mathlib-linear-algebra/#thm:affine-independence">Affine independence is linear independence of differences</a>; <a href="../../../../../en/mathlib-linear-algebra/#thm:projective-card">The number of points of a finite projective space</a>.</p>
+<p>An affine space is a set on which a vector space acts simply transitively. Projective space is the set of lines through the origin of a vector space.</p>
+<p>This chapter is part of <em>Linear algebra (Bourbaki, Algèbre II)</em>. Its order of subjects follows <em>Algèbre</em> <span class="cite" data-keys="bourbaki-alg bourbaki-algebra-en">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bourbaki-alg/">Bourbaki 1970</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bourbaki-algebra-en/">Bourbaki 1989</a>, chap. II, §9]</span>.</p>
+<p>It follows 2 threads in turn: <a href="../../../../../en/mathlib-linear-algebra/#sec:05-affine-and-projective-spaces-affine">affine spaces</a> and <a href="../../../../../en/mathlib-linear-algebra/#sec:05-affine-and-projective-spaces-projective">projective spaces and orientations</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 43 modules of <code>Mathlib.LinearAlgebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-linear-algebra/05-affine-and-projective-spaces/05-affine-and-projective-spaces-overview.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-linear-algebra/05-affine-and-projective-spaces/05-affine-and-projective-spaces-overview.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:05-affine-and-projective-spaces-overview</dd>

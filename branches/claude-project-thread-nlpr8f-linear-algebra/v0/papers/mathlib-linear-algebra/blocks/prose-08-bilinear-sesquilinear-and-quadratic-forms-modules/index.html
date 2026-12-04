@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,222 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:08-bilinear-sesquilinear-and-quadratic-forms-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-linear-algebra/blocks/prose-08-bilinear-sesquilinear-and-quadratic-forms-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-linear-algebra/#prose:08-bilinear-sesquilinear-and-quadratic-forms-modules">en/mathlib-linear-algebra/#prose:08-bilinear-sesquilinear-and-quadratic-forms-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.LinearAlgebra.BilinearForm.Basic</code></td>
+<td>Bilinear form</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/BilinearForm/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.BilinearForm.DualLattice</code></td>
+<td>Dual submodule with respect to a bilinear form.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/BilinearForm/DualLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.BilinearForm.Hom</code></td>
+<td>Bilinear form and linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/BilinearForm/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.BilinearForm.Isometry</code></td>
+<td>Isometric linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/BilinearForm/Isometry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.BilinearForm.IsometryEquiv</code></td>
+<td>Isometric equivalences with respect to bilinear forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/BilinearForm/IsometryEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.BilinearForm.Orthogonal</code></td>
+<td>Bilinear form</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/BilinearForm/Orthogonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.BilinearForm.Properties</code></td>
+<td>Bilinear form</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/BilinearForm/Properties.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.BilinearForm.TensorProduct</code></td>
+<td>The bilinear form on a tensor product</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/BilinearForm/TensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.BaseChange</code></td>
+<td>The base change of a clifford algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/BaseChange.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.Basic</code></td>
+<td>Clifford Algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.CategoryTheory</code></td>
+<td>Category-theoretic interpretations of <code>CliffordAlgebra</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/CategoryTheory.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.Conjugation</code></td>
+<td>Conjugations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/Conjugation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.Contraction</code></td>
+<td>Contraction in Clifford Algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/Contraction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.Equivs</code></td>
+<td>Other constructions isomorphic to Clifford Algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/Equivs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.Even</code></td>
+<td>The universal property of the even subalgebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/Even.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.EvenEquiv</code></td>
+<td>Isomorphisms with the even subalgebra of a Clifford algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/EvenEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.Fold</code></td>
+<td>Recursive computation rules for the Clifford algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/Fold.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.Grading</code></td>
+<td>Results about the grading structure of the clifford algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/Grading.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.Inversion</code></td>
+<td>Results about inverses in Clifford algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/Inversion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.Prod</code></td>
+<td>Clifford algebras of a direct sum of two vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.SpinGroup</code></td>
+<td>The Pin group and the Spin group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/SpinGroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.CliffordAlgebra.Star</code></td>
+<td>Star structure on <code>CliffordAlgebra</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/CliffordAlgebra/Star.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.AlgClosed</code></td>
+<td>Quadratic forms over an algebraically closed field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/AlgClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.Basic</code></td>
+<td>Quadratic maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.Basis</code></td>
+<td>Constructing a bilinear map from a quadratic map, given a basis</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/Basis.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.Dual</code></td>
+<td>Quadratic form structures related to <code>Module.Dual</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/Dual.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.Isometry</code></td>
+<td>Isometric linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/Isometry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.IsometryEquiv</code></td>
+<td>Isometric equivalences with respect to quadratic forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/IsometryEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.Prod</code></td>
+<td>Quadratic form on product and pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat</code></td>
+<td>The category of quadratic modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/QuadraticModuleCat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat.Monoidal</code></td>
+<td>The monoidal category structure on quadratic R-modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/QuadraticModuleCat/Monoidal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.QuadraticModuleCat.Symmetric</code></td>
+<td>The monoidal structure on <code>QuadraticModuleCat</code> is symmetric.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/QuadraticModuleCat/Symmetric.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.Radical</code></td>
+<td>The radical of a quadratic form</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/Radical.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.Real</code></td>
+<td>Real quadratic forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.Signature</code></td>
+<td>Signature of a quadratic form</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/Signature.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.TensorProduct</code></td>
+<td>The quadratic form on a tensor product</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/TensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.QuadraticForm.TensorProduct.Isometries</code></td>
+<td>Linear equivalences of tensor products as isometries</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/QuadraticForm/TensorProduct/Isometries.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.SesquilinearForm.Basic</code></td>
+<td>Sesquilinear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/SesquilinearForm/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.SesquilinearForm.Orthogonal</code></td>
+<td>Orthogonal complement</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/SesquilinearForm/Orthogonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.LinearAlgebra.SesquilinearForm.Star</code></td>
+<td>Sesquilinear forms over a star ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/SesquilinearForm/Star.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-linear-algebra/08-bilinear-sesquilinear-and-quadratic-forms/08-bilinear-sesquilinear-and-quadratic-forms-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-linear-algebra/08-bilinear-sesquilinear-and-quadratic-forms/08-bilinear-sesquilinear-and-quadratic-forms-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:08-bilinear-sesquilinear-and-quadratic-forms-modules</dd>
