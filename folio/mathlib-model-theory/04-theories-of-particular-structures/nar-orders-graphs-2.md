@@ -1,0 +1,1 @@
+Completeness says that every model satisfies the same sentences as $\mathbb{Q}$, including uncountable ones such as $\mathbb{R}$. The example below compares the two orders and shows what completeness does not say.

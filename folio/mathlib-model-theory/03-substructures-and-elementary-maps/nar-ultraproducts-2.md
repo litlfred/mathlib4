@@ -1,0 +1,1 @@
+Applied to copies of a single structure, Łoś's theorem gives an elementary extension, the ultrapower. For the real field this is the hyperreal line of nonstandard analysis, which the next example constructs.

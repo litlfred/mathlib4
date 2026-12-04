@@ -1,0 +1,1 @@
+Every algebraic object of Mathlib becomes a structure for a suitable language, and the maps of the algebra library become homomorphisms of structures. The example below does this for rings and shows which properties can be written as sentences.

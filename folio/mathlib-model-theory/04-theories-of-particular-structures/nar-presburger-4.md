@@ -1,0 +1,1 @@
+The richness of full arithmetic, where Gödel's incompleteness theorems apply, is the subject of the [logic volume](../mathlib-logic/index.html). The modules of this thread define Presburger arithmetic and semilinear sets and prove the characterisation of definable sets.

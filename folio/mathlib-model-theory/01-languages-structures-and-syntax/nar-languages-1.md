@@ -1,0 +1,1 @@
+Groups, rings, orders and graphs differ in their operations and relations but not in the way statements about them are built. A first-order language records only which symbols are available and how many arguments each takes.

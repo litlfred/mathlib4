@@ -1,0 +1,1 @@
+`Encoding` writes each formula as a finite list of symbols, variables and quantifiers, and decoding the list recovers the formula, so encoding is injective (`listEncode_sigma_injective`). The finite lists over a set of size $\kappa$ number at most $\max(\aleph_0, \kappa)$.

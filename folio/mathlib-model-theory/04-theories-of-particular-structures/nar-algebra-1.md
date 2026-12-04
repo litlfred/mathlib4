@@ -1,0 +1,1 @@
+For algebraically closed fields categoricity holds in every uncountable cardinality, because such a field is determined by its characteristic and its transcendence degree, which equals its size once that is uncountable.

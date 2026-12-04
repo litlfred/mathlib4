@@ -1,0 +1,1 @@
+The principle reduces questions about $\mathbb{C}$ to finite fields, where counting arguments are available. The classical application is Ax and Grothendieck's theorem on polynomial maps, which is trivial for finite sets and true over every algebraically closed field.

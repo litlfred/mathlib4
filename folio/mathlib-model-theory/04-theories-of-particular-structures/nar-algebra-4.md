@@ -1,0 +1,1 @@
+No direct algebraic proof of Ax–Grothendieck is as short, and the same transfer method proves many results in algebraic geometry. The modules of this thread define the languages of rings and fields, express polynomials as terms and prove the completeness of $\mathrm{ACF}_p$.

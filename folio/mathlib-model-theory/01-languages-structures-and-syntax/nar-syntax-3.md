@@ -1,0 +1,1 @@
+This bound is why the Löwenheim–Skolem theorems of chapter 2 can produce models of size $\max(\aleph_0, |L|)$. The modules of this thread define terms, formulas and sentences, their complexity classes and their encodings.

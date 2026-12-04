@@ -1,0 +1,15 @@
+- J. Ax, The elementary theory of finite fields. *Ann. of Math.* 88 (1968), 239–271.
+- C. C. Chang and H. J. Keisler, *Model Theory*. North-Holland, 3rd ed. 1990.
+- R. Fraïssé, Sur l'extension aux relations de quelques propriétés des ordres. *Ann. Sci. ÉNS* 71 (1954), 363–388.
+- S. Ginsburg and E. H. Spanier, Semigroups, Presburger formulas, and languages. *Pacific J. Math.* 16 (1966), 285–296.
+- W. Hodges, *Model Theory*. Cambridge University Press 1993.
+- J. Łoś, Quelques remarques, théorèmes et problèmes sur les classes définissables d'algèbres. *Mathematical Interpretation of Formal Systems*, North-Holland 1955, 98–113.
+- A. Macintyre and A. J. Wilkie, On the decidability of the real exponential field. *Kreiseliana*, A K Peters 1996, 441–467.
+- D. Marker, *Model Theory: An Introduction*. Springer 2002.
+- M. Morley, The number of countable models. *J. Symbolic Logic* 35 (1970), 14–18.
+- M. Morley, Categoricity in power. *Trans. Amer. Math. Soc.* 114 (1965), 514–538.
+- M. Presburger, Über die Vollständigkeit eines gewissen Systems der Arithmetik ganzer Zahlen. *Comptes Rendus du I congrès des Mathématiciens des Pays Slaves*, Warsaw 1929, 92–101.
+- A. Tarski and R. L. Vaught, Arithmetical extensions of relational systems. *Compositio Math.* 13 (1957), 81–102.
+- R. L. Vaught, Denumerable models of complete theories. *Infinitistic Methods*, Pergamon 1961, 303–321.
+- The Flypitch project, A formal proof of the independence of the continuum hypothesis. *CPP 2020*, 79–95.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

@@ -1,0 +1,1 @@
+Compactness is the source of most limitations of first-order logic. Its first consequence is that no first-order theory can force its models to be finite, or its groups to be torsion, as the following example shows.

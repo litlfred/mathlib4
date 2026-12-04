@@ -1,0 +1,1 @@
+Substructures satisfy the same quantifier-free formulas as the ambient structure, but not the same formulas in general. An elementary substructure is one for which all formulas agree, and Tarski and Vaught gave a test that only needs witnesses for existential formulas.

@@ -1,0 +1,1 @@
+The test is what makes the Skolem hull of chapter 2 elementary, and it is the standard way to show that a construction of models preserves the theory. The modules of this thread define elementary embeddings and substructures.

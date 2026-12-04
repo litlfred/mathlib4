@@ -1,0 +1,1 @@
+A substructure is a subset closed under the operations, and like subgroups and subrings substructures form a complete lattice with a closure operator. The modules of this thread define them, finitely and countably generated structures, and quotients by congruences.

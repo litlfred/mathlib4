@@ -1,0 +1,1 @@
+A language says nothing about what its symbols mean. Meaning is supplied by a structure, which assigns to each function symbol an actual function and to each relation symbol an actual relation on a chosen type.

@@ -1,0 +1,1 @@
+The sets that formulas can describe in a structure are its definable sets, and the possible behaviours of a new element over a set of parameters are its complete types. Both are the vocabulary of stability theory. The modules of this thread define definable sets, complete types and the topology on types.

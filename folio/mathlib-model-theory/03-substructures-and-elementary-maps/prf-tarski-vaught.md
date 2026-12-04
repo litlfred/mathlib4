@@ -1,0 +1,1 @@
+Show by induction on formulas that $S \models \psi(\bar{a})$ if and only if $M \models \psi(\bar{a})$ for tuples in $S$. Atomic formulas agree because $S$ is closed under the functions of $L$, and the connectives pass through the induction. For $\exists y\, \varphi$ the direction from $S$ to $M$ is clear, and the hypothesis provides a witness in $S$ for the converse.

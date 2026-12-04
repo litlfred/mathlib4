@@ -1,0 +1,1 @@
+The first theory to which the general results apply is that of dense linear orders without endpoints. By chapter 3 its countable models are Fraïssé limits of the finite linear orders, so they are all isomorphic to $\mathbb{Q}$.

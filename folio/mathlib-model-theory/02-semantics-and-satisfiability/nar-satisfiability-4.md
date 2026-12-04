@@ -1,0 +1,1 @@
+Compactness makes models large. To make them small, Skolem functions supply witnesses for every existential formula, and closing a set under them gives an elementary substructure of any prescribed infinite size.

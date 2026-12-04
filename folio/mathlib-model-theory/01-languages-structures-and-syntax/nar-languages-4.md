@@ -1,0 +1,1 @@
+The modules of this thread define languages, structures and the maps between them, translations between languages, and the expansion by constants that lets formulas mention elements of a structure as parameters.

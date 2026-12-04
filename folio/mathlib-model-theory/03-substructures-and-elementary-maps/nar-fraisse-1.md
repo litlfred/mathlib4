@@ -1,0 +1,1 @@
+A countable structure can be built as the union of a chain of finitely generated pieces. Fraïssé showed that if the class of pieces has the amalgamation property, there is a countable structure, its limit, in which every isomorphism between finite pieces extends to an automorphism, and that this structure is unique.
