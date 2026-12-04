@@ -2,7 +2,7 @@ Convexity links geometry with inequalities. Jensen's inequality (1906) turns con
 
 **Key results.** [Jensen's inequality](#thm:jensen); [Separation of convex sets](#thm:separation).
 
-Convex sets and convex functions are defined in vector spaces over ordered fields. Locally convex spaces have a topology given by seminorms, and Hahn–Banach extends linear forms.
+Convex sets and convex functions are defined in vector spaces over ordered [fields](../mathlib-algebra/index.html#term-field). Locally convex spaces have a topology given by seminorms, and Hahn–Banach extends linear forms.
 
 This chapter is part of *:refterm[Normed spaces]{#normed-space} (Bourbaki, EVT I–V; TS I)*. Its order of subjects follows *Espaces vectoriels topologiques* \cite[chap. II]{bourbaki-evt,bourbaki-tvs-en}.
 

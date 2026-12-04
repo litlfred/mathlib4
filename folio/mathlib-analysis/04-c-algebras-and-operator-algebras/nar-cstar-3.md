@@ -1,1 +1,1 @@
-[Matrix](../mathlib-data/index.html#term-matrix) algebras are the finite-dimensional C*-algebras, and every finite-dimensional C*-algebra is a direct sum of them. The modules below develop the general theory: unitization, projections, unitaries and Hilbert modules.
+[Matrix](../mathlib-data/index.html#term-matrix) [algebras](../mathlib-algebra/index.html#term-algebra) are the finite-dimensional C*-algebras, and every finite-dimensional C*-algebra is a direct sum of them. The modules below develop the general theory: unitization, projections, unitaries and Hilbert modules.

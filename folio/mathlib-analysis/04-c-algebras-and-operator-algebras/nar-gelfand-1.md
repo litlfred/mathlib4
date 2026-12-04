@@ -1,1 +1,1 @@
-Commutative C*-algebras have a complete description: each one is an algebra of [continuous](../mathlib-topology/index.html#term-continuous) functions. The Gelfand transform realises this by sending an element to the function it induces on the characters.
+Commutative C*-algebras have a complete description: each one is an [algebra](../mathlib-algebra/index.html#term-algebra) of [continuous](../mathlib-topology/index.html#term-continuous) functions. The Gelfand transform realises this by sending an element to the function it induces on the characters.
