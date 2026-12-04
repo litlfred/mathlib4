@@ -1,4 +1,4 @@
-Sums over the support of a finitely supported function, the operation behind polynomials and linear combinations, and the finiteness of the support of a product of functions.
+Sums over the support of a finitely supported function, the operation behind :refterm[polynomials]{#polynomial} and linear combinations, and the finiteness of the support of a product of functions.
 
 Among the other modules of this part, the ones most imported elsewhere treat big operators for finsupps in [`BigOperators.Finsupp.Basic`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Finsupp/Basic.html); make `fun_prop` work for finite (multiplicative) support in [`FiniteSupport.Defs`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FiniteSupport/Defs.html); `Finsupp.sum` and `Finsupp.prod` over `Fin` in [`BigOperators.Finsupp.Fin`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BigOperators/Finsupp/Fin.html); make `fun_prop` work for finite (multiplicative) support in [`FiniteSupport.Basic`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FiniteSupport/Basic.html).
 

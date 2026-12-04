@@ -1,1 +1,1 @@
-So an algebra is a module and a ring at once, and either description determines the other. The complex numbers and the real matrices show the two descriptions side by side.
+So an :refterm[algebra]{#algebra} is a :refterm[module]{#module} and a :refterm[ring]{#ring} at once, and either description determines the other. The complex numbers and the [real](../mathlib-data/index.html#term-real) matrices show the two descriptions side by side.

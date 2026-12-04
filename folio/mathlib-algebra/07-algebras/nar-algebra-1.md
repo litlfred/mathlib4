@@ -1,1 +1,1 @@
-The complex numbers over the reals, matrices over a field and polynomials over a ring are rings that also carry scalars from a commutative ring. An algebra records both structures and how they fit.
+The complex numbers over the [reals](../mathlib-data/index.html#term-real), matrices over a :refterm[field]{#field} and :refterm[polynomials]{#polynomial} over a :refterm[ring]{#ring} are rings that also carry scalars from a :refterm[commutative ring]{#commutative-ring}. An :refterm[algebra]{#algebra} records both structures and how they fit.

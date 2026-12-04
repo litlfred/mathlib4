@@ -1,8 +1,8 @@
-A module is a vector space whose scalars come from a ring instead of a field. The same axioms cover vector spaces (scalars in a field), abelian groups (scalars in $\mathbb{Z}$) and representations of a group $G$ (scalars in the group ring). Linear algebra over fields is developed in the Linear Algebra volume; here the module axioms themselves are set up.
+A :refterm[module]{#module} is a vector space whose scalars come from a :refterm[ring]{#ring} instead of a :refterm[field]{#field}. The same axioms cover vector spaces (scalars in a field), abelian :refterm[groups]{#group} (scalars in $\mathbb{Z}$) and [representations](../mathlib-representation-theory/index.html#term-representation) of a group $G$ (scalars in the group ring). Linear algebra over fields is developed in the [Linear Algebra volume](../mathlib-linear-algebra/index.html); here the module axioms themselves are set up.
 
 **Key results.** [Distributivity of scalar multiplication](#lem:smul-add).
 
-A module over a ring is a commutative group on which the ring acts by scalars. Vector spaces are the modules over a field. The chapter covers direct sums, exact sequences and the five lemma.
+A module over a ring is a :refterm[commutative group]{#commutative-group} on which the ring acts by scalars. Vector spaces are the modules over a field. The chapter covers direct sums, exact sequences and the five lemma.
 
 This chapter is part of *Linear algebra over a ring (Bourbaki, Algèbre II–III)*. Its order of subjects follows *Algèbre* \cite[chap. II, §1–§2]{bourbaki-alg,bourbaki-algebra-en}.
 

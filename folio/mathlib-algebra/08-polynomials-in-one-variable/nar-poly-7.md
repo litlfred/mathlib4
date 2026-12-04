@@ -1,1 +1,1 @@
-The hypothesis on zero divisors cannot be dropped. In a ring with zero divisors a polynomial can have more roots than its degree, as the squares modulo eight show.
+The hypothesis on zero divisors cannot be dropped. In a :refterm[ring]{#ring} with zero divisors a :refterm[polynomial]{#polynomial} can have more roots than its degree, as the squares modulo eight show.

@@ -1,1 +1,1 @@
-Inverses make equations solvable: $ax = b$ has the unique solution $x = a^{-1}b$. Many groups met in practice also have a commutative law, and they get their own name because their theory is much simpler.
+Inverses make equations solvable: $ax = b$ has the unique solution $x = a^{-1}b$. Many :refterm[groups]{#group} met in practice also have a commutative law, and they get their own name because their theory is much simpler.

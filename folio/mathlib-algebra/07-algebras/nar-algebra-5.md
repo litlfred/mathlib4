@@ -1,1 +1,1 @@
-Polynomial rings, the main examples of chapters 8 and 9, are the free algebras, and subalgebras and monoid algebras in the threads below are built on this definition.
+:refterm[Polynomial rings]{#polynomial}, the main examples of chapters 8 and 9, are the free :refterm[algebras]{#algebra}, and subalgebras and :refterm[monoid]{#monoid} algebras in the threads below are built on this definition.

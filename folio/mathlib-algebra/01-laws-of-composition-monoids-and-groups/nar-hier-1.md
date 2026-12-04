@@ -1,1 +1,1 @@
-Algebra starts from a set with one law of composition. Asking only that the law be associative and have a neutral element already covers numbers under addition or multiplication, words under concatenation and functions under composition; this is a monoid.
+:refterm[Algebra]{#algebra} starts from a set with one law of composition. Asking only that the law be associative and have a neutral element already covers numbers under addition or multiplication, words under concatenation and functions under composition; this is a :refterm[monoid]{#monoid}.

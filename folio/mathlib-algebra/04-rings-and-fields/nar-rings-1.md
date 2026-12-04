@@ -1,1 +1,1 @@
-Integers, polynomials and matrices all have both an addition and a multiplication tied together by the distributive law. A ring is the common structure, combining the group of chapter 1 with the monoid of chapter 1.
+Integers, :refterm[polynomials]{#polynomial} and matrices all have both an addition and a multiplication tied together by the distributive law. A :refterm[ring]{#ring} is the common structure, combining the :refterm[group]{#group} of chapter 1 with the :refterm[monoid]{#monoid} of chapter 1.

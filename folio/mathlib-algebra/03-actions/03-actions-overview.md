@@ -1,8 +1,8 @@
-Groups are met in practice as groups of transformations: symmetries of a polygon, invertible matrices acting on vectors, permutations acting on positions. An *action* records this: each $g$ moves each point $x$ to $g \cdot x$, compatibly with the group law. The compatibility law below is what makes a group a group of transformations.
+:refterm[Groups]{#group} are met in practice as groups of transformations: symmetries of a polygon, invertible matrices acting on vectors, permutations acting on positions. An *action* records this: each $g$ moves each point $x$ to $g \cdot x$, compatibly with the group law. The compatibility law below is what makes a group a group of transformations.
 
 **Key results.** [Compatibility of an action](#lem:smul-smul).
 
-A monoid acts on a set when each of its elements moves the points of the set, compatibly with the law of composition. Scalar multiplication on a module and the action of a group on its own subsets are both actions in this sense.
+A :refterm[monoid]{#monoid} acts on a set when each of its elements moves the points of the set, compatibly with the law of composition. Scalar multiplication on a :refterm[module]{#module} and the action of a group on its own subsets are both actions in this sense.
 
 This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §5]{bourbaki-alg,bourbaki-algebra-en}.
 

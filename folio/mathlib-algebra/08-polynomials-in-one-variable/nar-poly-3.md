@@ -1,1 +1,1 @@
-Additivity of degree makes the polynomial ring over an integral domain itself an integral domain. It also makes long division possible, since each step lowers the degree of what remains to be divided.
+Additivity of degree makes the :refterm[polynomial ring]{#polynomial} over an integral domain itself an integral domain. It also makes long division possible, since each step lowers the degree of what remains to be divided.

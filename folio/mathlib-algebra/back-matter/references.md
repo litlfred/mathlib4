@@ -4,9 +4,9 @@
 - A.-L. Cauchy, *Cours d'analyse de l'École royale polytechnique*, 1821, note II.
 - R. Descartes, *La Géométrie*, 1637, book III.
 - D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd ed. Wiley 2004.
-- G. Gardam, A counterexample to the unit conjecture for group rings. *Annals of Mathematics* 194 (2021), 967–979.
-- J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*. Springer GTM 9, 1972.
-- I. Kaplansky, *Fields and Rings*. University of Chicago Press 1969.
+- G. Gardam, A counterexample to the unit conjecture for :refterm[group]{#group} :refterm[rings]{#ring}. *Annals of Mathematics* 194 (2021), 967–979.
+- J. E. Humphreys, *Introduction to Lie :refterm[Algebras]{#algebra} and Representation Theory*. Springer GTM 9, 1972.
+- I. Kaplansky, *:refterm[Fields]{#field} and Rings*. University of Chicago Press 1969.
 - O.-H. Keller, Ganze Cremona-Transformationen. *Monatshefte für Mathematik und Physik* 47 (1939), 299–306.
 - S. Lang, *Algebra*, revised 3rd ed. Springer GTM 211, 2002.
 - E. Riehl, *Category Theory in Context*. Dover 2016.

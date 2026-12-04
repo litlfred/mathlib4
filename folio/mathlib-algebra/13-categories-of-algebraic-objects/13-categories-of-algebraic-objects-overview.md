@@ -1,6 +1,6 @@
-Groups, rings and modules each form a category: objects together with the structure-preserving maps between them. Viewing them so makes constructions such as kernels, products and free objects instances of general limits and adjunctions (Riehl, *Category Theory in Context*, chap. 3–4), and lets the homological algebra of the previous chapter apply to modules over any ring.
+:refterm[Groups]{#group}, :refterm[rings]{#ring} and :refterm[modules]{#module} each form a category: objects together with the structure-preserving maps between them. Viewing them so makes constructions such as [kernels](../mathlib-probability/index.html#term-kernel), products and free objects instances of general [limits](../mathlib-category-theory/index.html#term-limit) and [adjunctions](../mathlib-category-theory/index.html#term-adjunction) (Riehl, *Category Theory in Context*, chap. 3–4), and lets the homological algebra of the previous chapter apply to modules over any ring.
 
-Groups, rings, modules and algebras each form a category. Placing them in this setting gives limits, colimits and adjunctions such as the free–forgetful pair.
+Groups, rings, modules and :refterm[algebras]{#algebra} each form a category. Placing them in this setting gives limits, colimits and adjunctions such as the free–forgetful pair.
 
 This chapter is part of *Homological algebra (Bourbaki, Algèbre X)*. Its order of subjects follows *Category Theory in Context* \cite[§1.1 (examples)]{riehl-context}.
 
