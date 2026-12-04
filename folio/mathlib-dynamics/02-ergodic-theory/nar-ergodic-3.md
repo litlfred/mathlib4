@@ -1,0 +1,1 @@
+The basic examples are rotations of the circle. A rotation by a rational angle is periodic and preserves many sets, while a rotation by an irrational angle has dense orbits and is :refterm[ergodic]{#ergodic} for Lebesgue [measure](../mathlib-measure-theory/index.html#term-measure).

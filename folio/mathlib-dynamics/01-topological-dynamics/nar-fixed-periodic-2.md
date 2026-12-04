@@ -1,0 +1,1 @@
+Every point of period $n$ is also periodic with period $2n$, $3n$ and so on, so a :refterm[periodic point]{#periodic-point} has many periods. They are all controlled by the smallest one, the minimal period, which divides every other.

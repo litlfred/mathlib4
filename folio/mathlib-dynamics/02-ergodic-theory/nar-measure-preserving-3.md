@@ -1,0 +1,1 @@
+Recurrence is the reason why a gas confined to a box eventually returns close to its initial state, Zermelo's objection to Boltzmann. The modules of this thread develop measure-preserving and conservative maps and their Radon–Nikodym theory.

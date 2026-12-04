@@ -1,0 +1,1 @@
+For each set $U$ of a [countable](../mathlib-logic/index.html#term-countable) family separating points, the set $g^{-1}(U)$ is invariant up to null sets, so by ergodicity it is null or conull. The conull ones determine a single value $c$ that $g$ takes almost everywhere.

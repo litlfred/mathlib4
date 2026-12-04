@@ -1,0 +1,1 @@
+Divisibility is what makes :refterm[periodic points]{#periodic-point} [countable](../mathlib-logic/index.html#term-countable) by Möbius inversion: the points of minimal period exactly $n$ are those of period $n$ minus those of smaller periods dividing $n$. The doubling map of the circle shows the count in action.

@@ -1,0 +1,1 @@
+Topological entropy turns the qualitative question of how complicated a system is into a number: the growth rate of the number of orbit segments of length $n$ that can be told apart at a fixed resolution. Rotations have entropy zero and the doubling map has entropy $\log 2$, and the modules of this thread define it.

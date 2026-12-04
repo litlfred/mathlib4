@@ -1,0 +1,1 @@
+On fixed vectors the averages are constant. On vectors of the form $y - Ty$ they telescope to $(y - T^n y)/n \to 0$. A contraction has the fixed space orthogonal to the closure of the range of $1 - T$, and the two together [span](../mathlib-linear-algebra/index.html#term-span) the space, so continuity extends the convergence everywhere.
