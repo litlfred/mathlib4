@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -94,7 +171,8 @@ addEventListener("DOMContentLoaded", () => {
   .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
 </style>
 
-<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-18bcnhs5he8.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-16r49u0jpy.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -103,31 +181,37 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-18bcnhs5he8"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-16r49u0jpy"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <h1>Condensed Mathematics</h1>
-<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-condensed/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-condensed/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-condensed/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-condensed/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-condensed/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/mathlib-condensed/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
-<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 22 of 62 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>5da61483b0</code>)</span></p>
+</div>
 <nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">Вводная часть</a><ol><li><a href="#sec:condensed-abstract">Abstract</a></li><li><a href="#sec:introduction">Введение</a></li></ol></li><li><a href="#chap:01-condensed-sets-and-their-basic-properties">Condensed sets and their basic properties</a><ol><li><a href="#sec:01-condensed-sets-and-their-basic-properties-overview">Overview</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-site">Condensed objects and the sheaf condition</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-spaces">Topological spaces as condensed sets</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-discrete">Discrete condensed sets</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-exactness">Epimorphisms and exactness</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-modules">Modules</a></li></ol></li><li><a href="#chap:02-condensed-abelian-groups-and-solid-modules">Condensed abelian groups and solid modules</a><ol><li><a href="#sec:02-condensed-abelian-groups-and-solid-modules-overview">Overview</a></li><li><a href="#sec:02-condensed-abelian-groups-and-solid-modules-condensed-modules">Condensed modules</a></li><li><a href="#sec:02-condensed-abelian-groups-and-solid-modules-solid">Solid modules</a></li><li><a href="#sec:02-condensed-abelian-groups-and-solid-modules-modules">Modules</a></li></ol></li><li><a href="#chap:03-light-condensed-sets">Light condensed sets</a><ol><li><a href="#sec:03-light-condensed-sets-overview">Overview</a></li><li><a href="#sec:03-light-condensed-sets-light-basics">Light condensed objects</a></li><li><a href="#sec:03-light-condensed-sets-light-spaces">Light condensed sets and sequential spaces</a></li><li><a href="#sec:03-light-condensed-sets-light-modules">Light condensed modules</a></li><li><a href="#sec:03-light-condensed-sets-modules">Modules</a></li></ol></li><li><a href="#chap:condensed-back-matter">Open problems and references</a><ol><li><a href="#sec:condensed-open-problems">Open problems</a></li><li><a href="#sec:condensed-references">References</a></li></ol></li></ol>
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Вводная часть</a></summary><ol><li><a href="#sec:condensed-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Введение</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-condensed-sets-and-their-basic-properties"><span class="fa-num">2</span> Condensed sets and their basic properties</a></summary><ol><li><a href="#sec:01-condensed-sets-and-their-basic-properties-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-site"><span class="fa-num">2.2</span> Condensed objects and the sheaf condition</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-spaces"><span class="fa-num">2.3</span> Topological spaces as condensed sets</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-discrete"><span class="fa-num">2.4</span> Discrete condensed sets</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-exactness"><span class="fa-num">2.5</span> Epimorphisms and exactness</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-modules"><span class="fa-num">2.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-condensed-abelian-groups-and-solid-modules"><span class="fa-num">3</span> Condensed abelian groups and solid modules</a></summary><ol><li><a href="#sec:02-condensed-abelian-groups-and-solid-modules-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-condensed-abelian-groups-and-solid-modules-condensed-modules"><span class="fa-num">3.2</span> Condensed modules</a></li><li><a href="#sec:02-condensed-abelian-groups-and-solid-modules-solid"><span class="fa-num">3.3</span> Solid modules</a></li><li><a href="#sec:02-condensed-abelian-groups-and-solid-modules-modules"><span class="fa-num">3.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-light-condensed-sets"><span class="fa-num">4</span> Light condensed sets</a></summary><ol><li><a href="#sec:03-light-condensed-sets-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-light-condensed-sets-light-basics"><span class="fa-num">4.2</span> Light condensed objects</a></li><li><a href="#sec:03-light-condensed-sets-light-spaces"><span class="fa-num">4.3</span> Light condensed sets and sequential spaces</a></li><li><a href="#sec:03-light-condensed-sets-light-modules"><span class="fa-num">4.4</span> Light condensed modules</a></li><li><a href="#sec:03-light-condensed-sets-modules"><span class="fa-num">4.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:condensed-back-matter"><span class="fa-num">5</span> Open problems and references</a></summary><ol><li><a href="#sec:condensed-open-problems"><span class="fa-num">5.1</span> Open problems</a></li><li><a href="#sec:condensed-references"><span class="fa-num">5.2</span> References</a></li></ol></details></li></ol>
+</details>
 </nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-condensed/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-condensed/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-condensed/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-condensed/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-condensed/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/mathlib-condensed/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 21 of 62 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>Вводная часть</h2>
+<h2><span class="fa-num">1</span> Вводная часть</h2>
 <p><a id="sec:condensed-abstract"></a></p>
-<h3>Abstract</h3>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
 <p><a id="prose:condensed-abstract"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Abstract.</strong></p>
 <p>This volume is an expository guide to the <code>Condensed</code> library of Mathlib. Following Scholze's <em>Lectures on Condensed Mathematics</em> and Clausen and Scholze's lectures on light condensed sets, it treats condensed sets and their relation to topological spaces, condensed modules and solid modules, and light condensed sets and modules. Each chapter says why its subject matters, states its key results with links to the Lean proofs (the comparison of sites, the embedding of compactly generated spaces, the characterisation of discrete objects and epimorphisms, and the internal projectivity of the free module on a convergent sequence) and works examples by hand. Everything stated as a theorem is proved in Mathlib at revision <code>22d79a1</code>.</p>
 </div>
 <p><a id="sec:introduction"></a></p>
-<h3>Введение</h3>
-<p><a id="prose:introduction"></a>
-<strong>Введение.</strong></p>
+<h3><span class="fa-num">1.2</span> Введение</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
 <h2>Motivation</h2>
 <p>Topology and algebra do not mix well: topological abelian groups do not form an abelian category, so homological algebra cannot be applied to them directly. Condensed mathematics, developed by Clausen and Scholze from 2018 and independently by Barwick and Haine as pyknotic objects, replaces a topological space by the functor of its continuous maps from compact Hausdorff spaces. Condensed sets contain compactly generated spaces, and condensed abelian groups form an abelian category with exact products and filtered colimits. Mathlib's <code>Condensed</code> library builds this theory and its light variant.</p>
 <h2>Key results</h2>
@@ -149,14 +233,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are P. Scholze, <em>Lectures on Condensed Mathematics</em> (free notes, 2019); best practice (definitions before use; one subject per chapter).</p>
 <p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/Condensed/structure.md"><code>folio/Condensed/structure.md</code></a>.</p>
 <p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+</div>
 <p><a id="chap:01-condensed-sets-and-their-basic-properties"></a></p>
-<h2>Condensed sets and their basic properties</h2>
+<h2><span class="fa-num">2</span> Condensed sets and their basic properties</h2>
 <p><a id="sec:01-condensed-sets-and-their-basic-properties-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-condensed-sets-and-their-basic-properties-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Topological abelian groups do not form an abelian category. The identity map from <code class="language-math math-inline">\mathbb{R}</code> with the discrete topology to <code class="language-math math-inline">\mathbb{R}</code> with its usual topology is a bijective continuous homomorphism that is not an isomorphism, so it has zero kernel and zero cokernel without being invertible. Clausen and Scholze replaced topological spaces by condensed sets: functors that record, for every compact Hausdorff space <code class="language-math math-inline">S</code>, the set of continuous maps from <code class="language-math math-inline">S</code> into the would-be space, glued by the sheaf condition. Condensed sets contain compactly generated spaces as a full subcategory, and condensed abelian groups form an abelian category with good exactness properties. Mathlib defines condensed objects in any category, describes the sheaf condition explicitly, compares sheaves on compact Hausdorff, profinite and extremally disconnected spaces, relates condensed sets to topological spaces, and characterises the discrete condensed sets and the epimorphisms.</p>
 <p><strong>Key results.</strong> <a href="#thm:stonean-equivalence">Condensed objects are sheaves on extremally disconnected spaces</a>; <a href="#thm:epi-stonean">Epimorphisms are surjective on extremally disconnected spaces</a>; <a href="#thm:compactly-generated">Compactly generated spaces are condensed sets</a>; <a href="#thm:discrete-tfae">Discrete condensed sets</a>.</p>
 <p>This chapter is part of <em>Condensed mathematics</em>. Its order of subjects follows P. Scholze, <em>Lectures on Condensed Mathematics</em> (free notes, 2019), Lectures I–II.</p>
@@ -164,7 +248,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 15 modules of <code>Mathlib.Condensed</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:01-condensed-sets-and-their-basic-properties-site"></a></p>
-<h3>Condensed objects and the sheaf condition</h3>
+<h3><span class="fa-num">2.2</span> Condensed objects and the sheaf condition</h3>
 <p><a id="prose:01-condensed-sets-and-their-basic-properties-nar-site-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -172,7 +256,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:condensed"></a>
-<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#definition" title="Every определение in this document">Определение</a> <strong>condensed object.</strong> A <dfn class="defterm" id="term-condensed">condensed object</dfn> in a category <code class="language-math math-inline">\mathcal C</code> is a sheaf on the site of compact Hausdorff spaces with values in <code class="language-math math-inline">\mathcal C</code>, for the coherent topology.</p>
+<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#definition" title="Every определение 2.1 in this document">Определение 2.1</a> <strong>condensed object.</strong> A <dfn class="defterm" id="term-condensed">condensed object</dfn> in a category <code class="language-math math-inline">\mathcal C</code> is a sheaf on the site of compact Hausdorff spaces with values in <code class="language-math math-inline">\mathcal C</code>, for the coherent topology.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Condensed#doc"><code>Condensed</code></a>.</p>
 </div>
 <p><a id="prose:01-condensed-sets-and-their-basic-properties-nar-site-2"></a></p>
@@ -182,7 +266,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:stonean-equivalence"></a>
-<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Condensed objects are sheaves on extremally disconnected spaces.</strong> Restriction along the inclusion of extremally disconnected compact Hausdorff spaces into all compact Hausdorff spaces is an equivalence between coherent sheaves on extremally disconnected spaces and condensed objects. The same holds with profinite sets in place of extremally disconnected spaces (<code>Condensed.ProfiniteCompHaus.equivalence</code>).</p>
+<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема 2.2 in this document">Теорема 2.2</a> <strong>Condensed objects are sheaves on extremally disconnected spaces.</strong> Restriction along the inclusion of extremally disconnected compact Hausdorff spaces into all compact Hausdorff spaces is an equivalence between coherent sheaves on extremally disconnected spaces and condensed objects. The same holds with profinite sets in place of extremally disconnected spaces (<code>Condensed.ProfiniteCompHaus.equivalence</code>).</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>Condensed.StoneanCompHaus.equivalence</code>.</p>
 </div>
@@ -204,7 +288,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-condensed-abelian-groups-and-solid-modules-condensed-modules">condensed modules</a>; it is in turn used by <a href="#sec:01-condensed-sets-and-their-basic-properties-exactness">epimorphisms and exactness</a>, <a href="#sec:01-condensed-sets-and-their-basic-properties-spaces">topological spaces as condensed sets</a>, <a href="#sec:01-condensed-sets-and-their-basic-properties-discrete">discrete condensed sets</a>, <a href="#sec:02-condensed-abelian-groups-and-solid-modules-condensed-modules">condensed modules</a>; it draws on the <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a> volumes.</p>
 </div>
 <p><a id="sec:01-condensed-sets-and-their-basic-properties-spaces"></a></p>
-<h3>Topological spaces as condensed sets</h3>
+<h3><span class="fa-num">2.3</span> Topological spaces as condensed sets</h3>
 <p><a id="prose:01-condensed-sets-and-their-basic-properties-nar-spaces-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -212,7 +296,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:compactly-generated"></a>
-<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Compactly generated spaces are condensed sets.</strong> The functor sending a topological space <code class="language-math math-inline">X</code> to the condensed set <code class="language-math math-inline">S \mapsto C(S, X)</code> is fully faithful on compactly generated spaces. It has a left adjoint <code class="language-math math-inline">X \mapsto X(*)</code>, the underlying set with the quotient topology from all maps out of compact Hausdorff spaces.</p>
+<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема 2.3 in this document">Теорема 2.3</a> <strong>Compactly generated spaces are condensed sets.</strong> The functor sending a topological space <code class="language-math math-inline">X</code> to the condensed set <code class="language-math math-inline">S \mapsto C(S, X)</code> is fully faithful on compactly generated spaces. It has a left adjoint <code class="language-math math-inline">X \mapsto X(*)</code>, the underlying set with the quotient topology from all maps out of compact Hausdorff spaces.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CondensedSet.fullyFaithfulCompactlyGeneratedToCondensedSet</code>.</p>
 </div>
@@ -228,7 +312,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:real-line"></a>
-<span class="fa-block-kind">Пример</span> <strong>The real line as a condensed set.</strong> The real line gives the condensed set <code class="language-math math-inline">\underline{\mathbb{R}}</code> with <code class="language-math math-inline">\underline{\mathbb{R}}(S) = C(S, \mathbb{R})</code>, and its underlying set <code class="language-math math-inline">\underline{\mathbb{R}}(*)</code> is <code class="language-math math-inline">\mathbb{R}</code>. The same set with the discrete topology gives <code class="language-math math-inline">\underline{\mathbb{R}_{\mathrm{disc}}}(S)</code>, the locally constant maps <code class="language-math math-inline">S \to \mathbb{R}</code>, which is the discrete condensed set on <code class="language-math math-inline">\mathbb{R}</code>. The identity map <code class="language-math math-inline">\underline{\mathbb{R}_{\mathrm{disc}}} \to \underline{\mathbb{R}}</code> is a bijection on points but not an isomorphism: on <code class="language-math math-inline">S = \mathbb{N} \cup \{\infty\}</code> the convergent sequence <code class="language-math math-inline">1/n \to 0</code> is a section of <code class="language-math math-inline">\underline{\mathbb{R}}</code> that is not locally constant. Both spaces are compactly generated, so the condensed sets remember exactly the topologies.</p>
+<span class="fa-block-kind">Пример 2.4</span> <strong>The real line as a condensed set.</strong> The real line gives the condensed set <code class="language-math math-inline">\underline{\mathbb{R}}</code> with <code class="language-math math-inline">\underline{\mathbb{R}}(S) = C(S, \mathbb{R})</code>, and its underlying set <code class="language-math math-inline">\underline{\mathbb{R}}(*)</code> is <code class="language-math math-inline">\mathbb{R}</code>. The same set with the discrete topology gives <code class="language-math math-inline">\underline{\mathbb{R}_{\mathrm{disc}}}(S)</code>, the locally constant maps <code class="language-math math-inline">S \to \mathbb{R}</code>, which is the discrete condensed set on <code class="language-math math-inline">\mathbb{R}</code>. The identity map <code class="language-math math-inline">\underline{\mathbb{R}_{\mathrm{disc}}} \to \underline{\mathbb{R}}</code> is a bijection on points but not an isomorphism: on <code class="language-math math-inline">S = \mathbb{N} \cup \{\infty\}</code> the convergent sequence <code class="language-math math-inline">1/n \to 0</code> is a section of <code class="language-math math-inline">\underline{\mathbb{R}}</code> that is not locally constant. Both spaces are compactly generated, so the condensed sets remember exactly the topologies.</p>
 </div>
 <p><a id="prose:01-condensed-sets-and-their-basic-properties-nar-spaces-3"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -243,7 +327,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-condensed-sets-and-their-basic-properties-site">condensed objects and the sheaf condition</a>, <a href="#sec:01-condensed-sets-and-their-basic-properties-exactness">epimorphisms and exactness</a>; it is in turn used by <a href="#sec:01-condensed-sets-and-their-basic-properties-discrete">discrete condensed sets</a>, <a href="#sec:02-condensed-abelian-groups-and-solid-modules-solid">solid modules</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volumes.</p>
 </div>
 <p><a id="sec:01-condensed-sets-and-their-basic-properties-discrete"></a></p>
-<h3>Discrete condensed sets</h3>
+<h3><span class="fa-num">2.4</span> Discrete condensed sets</h3>
 <p><a id="prose:01-condensed-sets-and-their-basic-properties-nar-discrete-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -251,7 +335,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:discrete-tfae"></a>
-<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Discrete condensed sets.</strong> For a condensed set <code class="language-math math-inline">X</code> the following are equivalent: <code class="language-math math-inline">X</code> is discrete, that is, the constant sheaf on a set; the counit of the adjunction between discrete and underlying sets is an isomorphism at <code class="language-math math-inline">X</code>; <code class="language-math math-inline">X(S)</code> is the set of locally constant maps from <code class="language-math math-inline">S</code> to <code class="language-math math-inline">X(*)</code> for every <code class="language-math math-inline">S</code>; and for every profinite set <code class="language-math math-inline">S = \lim_i S_i</code> with <code class="language-math math-inline">S_i</code> finite, <code class="language-math math-inline">X(S) = \operatorname{colim}_i X(S_i)</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема 2.5 in this document">Теорема 2.5</a> <strong>Discrete condensed sets.</strong> For a condensed set <code class="language-math math-inline">X</code> the following are equivalent: <code class="language-math math-inline">X</code> is discrete, that is, the constant sheaf on a set; the counit of the adjunction between discrete and underlying sets is an isomorphism at <code class="language-math math-inline">X</code>; <code class="language-math math-inline">X(S)</code> is the set of locally constant maps from <code class="language-math math-inline">S</code> to <code class="language-math math-inline">X(*)</code> for every <code class="language-math math-inline">S</code>; and for every profinite set <code class="language-math math-inline">S = \lim_i S_i</code> with <code class="language-math math-inline">S_i</code> finite, <code class="language-math math-inline">X(S) = \operatorname{colim}_i X(S_i)</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CondensedSet.isDiscrete_tfae</code>.</p>
 </div>
@@ -273,7 +357,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-condensed-sets-and-their-basic-properties-site">condensed objects and the sheaf condition</a>, <a href="#sec:01-condensed-sets-and-their-basic-properties-spaces">topological spaces as condensed sets</a>, <a href="#sec:02-condensed-abelian-groups-and-solid-modules-condensed-modules">condensed modules</a>; it draws on the <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a> volumes.</p>
 </div>
 <p><a id="sec:01-condensed-sets-and-their-basic-properties-exactness"></a></p>
-<h3>Epimorphisms and exactness</h3>
+<h3><span class="fa-num">2.5</span> Epimorphisms and exactness</h3>
 <p><a id="prose:01-condensed-sets-and-their-basic-properties-nar-exactness-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -281,7 +365,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:epi-stonean"></a>
-<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Epimorphisms are surjective on extremally disconnected spaces.</strong> A morphism <code class="language-math math-inline">f : X \to Y</code> of condensed sets is an epimorphism if and only if <code class="language-math math-inline">f(S) : X(S) \to Y(S)</code> is surjective for every extremally disconnected space <code class="language-math math-inline">S</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема 2.6 in this document">Теорема 2.6</a> <strong>Epimorphisms are surjective on extremally disconnected spaces.</strong> A morphism <code class="language-math math-inline">f : X \to Y</code> of condensed sets is an epimorphism if and only if <code class="language-math math-inline">f(S) : X(S) \to Y(S)</code> is surjective for every extremally disconnected space <code class="language-math math-inline">S</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CondensedSet.epi_iff_surjective_on_stonean</code>.</p>
 </div>
@@ -303,11 +387,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-condensed-sets-and-their-basic-properties-site">condensed objects and the sheaf condition</a>, <a href="#sec:02-condensed-abelian-groups-and-solid-modules-condensed-modules">condensed modules</a>; it is in turn used by <a href="#sec:01-condensed-sets-and-their-basic-properties-spaces">topological spaces as condensed sets</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
 </div>
 <p><a id="sec:01-condensed-sets-and-their-basic-properties-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.6</span> Modules</h3>
 <p><a id="prose:01-condensed-sets-and-their-basic-properties-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -397,13 +480,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:02-condensed-abelian-groups-and-solid-modules"></a></p>
-<h2>Condensed abelian groups and solid modules</h2>
+<h2><span class="fa-num">3</span> Condensed abelian groups and solid modules</h2>
 <p><a id="sec:02-condensed-abelian-groups-and-solid-modules-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-condensed-abelian-groups-and-solid-modules-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The reason for condensed sets is algebra. A condensed <code class="language-math math-inline">R</code>-module is a sheaf of <code class="language-math math-inline">R</code>-modules on compact Hausdorff spaces, and condensed modules form an abelian category, unlike topological modules, in which the cokernel of the map from discrete to Euclidean <code class="language-math math-inline">\mathbb{R}</code> is a nonzero object with no points. Free condensed modules exist, so that every condensed set generates a module, and the category satisfies Grothendieck's axioms AB5 and AB4*, which make derived functors behave. Solid modules are the condensed analogue of complete modules: Clausen and Scholze use them to do non-archimedean analysis with the tools of commutative algebra. Mathlib defines condensed modules, the free–forgetful adjunction, the solidification of profinite sets and the predicate of being solid.</p>
 <p><strong>Key results.</strong> <a href="#thm:free-forget">Free condensed modules</a>.</p>
 <p>This chapter is part of <em>Condensed mathematics</em>. Its order of subjects follows P. Scholze, <em>Lectures on Condensed Mathematics</em> (free notes, 2019), Lectures V–VI.</p>
@@ -411,7 +493,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 2 modules of <code>Mathlib.Condensed</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:02-condensed-abelian-groups-and-solid-modules-condensed-modules"></a></p>
-<h3>Condensed modules</h3>
+<h3><span class="fa-num">3.2</span> Condensed modules</h3>
 <p><a id="prose:02-condensed-abelian-groups-and-solid-modules-nar-condensed-modules-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -419,7 +501,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:free-forget"></a>
-<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Free condensed modules.</strong> For a ring <code class="language-math math-inline">R</code>, the forgetful functor from condensed <code class="language-math math-inline">R</code>-modules to condensed sets has a left adjoint <code class="language-math math-inline">X \mapsto R[X]</code>, the free condensed <code class="language-math math-inline">R</code>-module on <code class="language-math math-inline">X</code>. Condensed <code class="language-math math-inline">R</code>-modules form an abelian category.</p>
+<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема 3.1 in this document">Теорема 3.1</a> <strong>Free condensed modules.</strong> For a ring <code class="language-math math-inline">R</code>, the forgetful functor from condensed <code class="language-math math-inline">R</code>-modules to condensed sets has a left adjoint <code class="language-math math-inline">X \mapsto R[X]</code>, the free condensed <code class="language-math math-inline">R</code>-module on <code class="language-math math-inline">X</code>. Condensed <code class="language-math math-inline">R</code>-modules form an abelian category.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>Condensed.freeForgetAdjunction</code>.</p>
 </div>
@@ -435,7 +517,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:real-quotient"></a>
-<span class="fa-block-kind">Пример</span> <strong>A cokernel with no points.</strong> Let <code class="language-math math-inline">Q</code> be the cokernel of the map of condensed abelian groups <code class="language-math math-inline">\underline{\mathbb{R}_{\mathrm{disc}}} \to \underline{\mathbb{R}}</code> of chapter 1. On the point the map is the identity of <code class="language-math math-inline">\mathbb{R}</code>, so <code class="language-math math-inline">Q(*) = 0</code>. But <code class="language-math math-inline">Q</code> is not zero: on <code class="language-math math-inline">S = \mathbb{N} \cup \{\infty\}</code> the section <code class="language-math math-inline">1/n \to 0</code> of <code class="language-math math-inline">\underline{\mathbb{R}}</code> is not locally constant, and this persists after refining <code class="language-math math-inline">S</code> by a surjection, so its class in <code class="language-math math-inline">Q(S)</code> is nonzero. In topological groups this cokernel would be <code class="language-math math-inline">\mathbb{R}</code> modulo all of <code class="language-math math-inline">\mathbb{R}</code>, which is zero; the condensed cokernel keeps the information that the two topologies differ.</p>
+<span class="fa-block-kind">Пример 3.2</span> <strong>A cokernel with no points.</strong> Let <code class="language-math math-inline">Q</code> be the cokernel of the map of condensed abelian groups <code class="language-math math-inline">\underline{\mathbb{R}_{\mathrm{disc}}} \to \underline{\mathbb{R}}</code> of chapter 1. On the point the map is the identity of <code class="language-math math-inline">\mathbb{R}</code>, so <code class="language-math math-inline">Q(*) = 0</code>. But <code class="language-math math-inline">Q</code> is not zero: on <code class="language-math math-inline">S = \mathbb{N} \cup \{\infty\}</code> the section <code class="language-math math-inline">1/n \to 0</code> of <code class="language-math math-inline">\underline{\mathbb{R}}</code> is not locally constant, and this persists after refining <code class="language-math math-inline">S</code> by a surjection, so its class in <code class="language-math math-inline">Q(S)</code> is nonzero. In topological groups this cokernel would be <code class="language-math math-inline">\mathbb{R}</code> modulo all of <code class="language-math math-inline">\mathbb{R}</code>, which is zero; the condensed cokernel keeps the information that the two topologies differ.</p>
 </div>
 <p><a id="prose:02-condensed-abelian-groups-and-solid-modules-nar-condensed-modules-3"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -450,7 +532,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-condensed-sets-and-their-basic-properties-site">condensed objects and the sheaf condition</a>; it is in turn used by <a href="#sec:01-condensed-sets-and-their-basic-properties-site">condensed objects and the sheaf condition</a>, <a href="#sec:01-condensed-sets-and-their-basic-properties-discrete">discrete condensed sets</a>, <a href="#sec:01-condensed-sets-and-their-basic-properties-exactness">epimorphisms and exactness</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a> volumes.</p>
 </div>
 <p><a id="sec:02-condensed-abelian-groups-and-solid-modules-solid"></a></p>
-<h3>Solid modules</h3>
+<h3><span class="fa-num">3.3</span> Solid modules</h3>
 <p><a id="prose:02-condensed-abelian-groups-and-solid-modules-nar-solid-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -458,7 +540,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:solid"></a>
-<span class="fa-block-kind">Пример</span> <strong>Solid modules.</strong> For a profinite set <code class="language-math math-inline">S = \lim_i S_i</code> with <code class="language-math math-inline">S_i</code> finite, the solidification <code class="language-math math-inline">R[S]^{\blacksquare} = \lim_i R[S_i]</code> is the right Kan extension of the free module functor from finite sets (<code>profiniteSolid</code>), and there is a natural map <code class="language-math math-inline">R[S] \to R[S]^{\blacksquare}</code>. A condensed <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">M</code> is solid when every map <code class="language-math math-inline">R[S] \to M</code> extends uniquely to <code class="language-math math-inline">R[S]^{\blacksquare}</code>. For <code class="language-math math-inline">R = \mathbb{Z}</code>, <code class="language-math math-inline">R[S]^{\blacksquare}</code> is the module of <code class="language-math math-inline">\mathbb{Z}</code>-valued measures on <code class="language-math math-inline">S</code>, so a solid module is one in which every measure on a profinite set can be integrated, the condensed version of completeness.</p>
+<span class="fa-block-kind">Пример 3.3</span> <strong>Solid modules.</strong> For a profinite set <code class="language-math math-inline">S = \lim_i S_i</code> with <code class="language-math math-inline">S_i</code> finite, the solidification <code class="language-math math-inline">R[S]^{\blacksquare} = \lim_i R[S_i]</code> is the right Kan extension of the free module functor from finite sets (<code>profiniteSolid</code>), and there is a natural map <code class="language-math math-inline">R[S] \to R[S]^{\blacksquare}</code>. A condensed <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">M</code> is solid when every map <code class="language-math math-inline">R[S] \to M</code> extends uniquely to <code class="language-math math-inline">R[S]^{\blacksquare}</code>. For <code class="language-math math-inline">R = \mathbb{Z}</code>, <code class="language-math math-inline">R[S]^{\blacksquare}</code> is the module of <code class="language-math math-inline">\mathbb{Z}</code>-valued measures on <code class="language-math math-inline">S</code>, so a solid module is one in which every measure on a profinite set can be integrated, the condensed version of completeness.</p>
 </div>
 <p><a id="prose:02-condensed-abelian-groups-and-solid-modules-nar-solid-2"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -473,11 +555,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-condensed-sets-and-their-basic-properties-spaces">topological spaces as condensed sets</a>, <a href="#sec:01-condensed-sets-and-their-basic-properties-site">condensed objects and the sheaf condition</a>.</p>
 </div>
 <p><a id="sec:02-condensed-abelian-groups-and-solid-modules-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.4</span> Modules</h3>
 <p><a id="prose:02-condensed-abelian-groups-and-solid-modules-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -502,13 +583,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:03-light-condensed-sets"></a></p>
-<h2>Light condensed sets</h2>
+<h2><span class="fa-num">4</span> Light condensed sets</h2>
 <p><a id="sec:03-light-condensed-sets-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-light-condensed-sets-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Condensed sets are indexed by all compact Hausdorff spaces, which raises set-theoretic issues: the category of test spaces is large, and Mathlib manages it through universe levels. Light condensed sets, introduced by Clausen and Scholze in 2023, are sheaves only on light profinite sets, the metrisable ones, which are countable limits of finite sets. This site is essentially small, sequential limits replace arbitrary ones, and the convergent sequence <code class="language-math math-inline">\mathbb{N} \cup \{\infty\}</code> becomes the basic test object. Mathlib develops light condensed sets and modules in parallel with chapters 1 and 2, compares them with sequential spaces, gives light condensed modules a closed symmetric monoidal structure, characterises epimorphisms and internal projectivity, and proves that the free module on the convergent sequence is internally projective.</p>
 <p><strong>Key results.</strong> <a href="#thm:sequential">Sequential spaces are light condensed sets</a>; <a href="#thm:light-epi">Epimorphisms of light condensed sets</a>; <a href="#thm:sequence-projective">The free module on a convergent sequence is internally projective</a>.</p>
 <p>This chapter is part of <em>Condensed mathematics</em>. Its order of subjects follows best practice (definitions before use; one subject per chapter).</p>
@@ -516,7 +596,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 15 modules of <code>Mathlib.Condensed</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:03-light-condensed-sets-light-basics"></a></p>
-<h3>Light condensed objects</h3>
+<h3><span class="fa-num">4.2</span> Light condensed objects</h3>
 <p><a id="prose:03-light-condensed-sets-nar-light-basics-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -530,7 +610,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:03-light-condensed-sets-light-modules">light condensed modules</a>, <a href="#sec:03-light-condensed-sets-light-spaces">light condensed sets and sequential spaces</a>; it is in turn used by <a href="#sec:03-light-condensed-sets-light-modules">light condensed modules</a>, <a href="#sec:01-condensed-sets-and-their-basic-properties-discrete">discrete condensed sets</a>, <a href="#sec:03-light-condensed-sets-light-spaces">light condensed sets and sequential spaces</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volumes.</p>
 </div>
 <p><a id="sec:03-light-condensed-sets-light-spaces"></a></p>
-<h3>Light condensed sets and sequential spaces</h3>
+<h3><span class="fa-num">4.3</span> Light condensed sets and sequential spaces</h3>
 <p><a id="prose:03-light-condensed-sets-nar-light-spaces-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -538,7 +618,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:convergent-sequence"></a>
-<span class="fa-block-kind">Пример</span> <strong>The convergent sequence as a test object.</strong> The light profinite set <code class="language-math math-inline">\mathbb{N} \cup \{\infty\}</code> is the one-point compactification of <code class="language-math math-inline">\mathbb{N}</code>, the limit of the finite sets <code class="language-math math-inline">\{0, \dots, n, \infty\}</code> in which all points beyond <code class="language-math math-inline">n</code> are sent to <code class="language-math math-inline">\infty</code>. A map from it to a space <code class="language-math math-inline">X</code> is a sequence in <code class="language-math math-inline">X</code> together with a limit, so for a light condensed set <code class="language-math math-inline">X</code> the set <code class="language-math math-inline">X(\mathbb{N} \cup \{\infty\})</code> is its set of convergent sequences. Sequential spaces are exactly the spaces whose topology is determined by their convergent sequences, which is why they embed fully faithfully, and the internal projectivity of <code class="language-math math-inline">R[\mathbb{N} \cup \{\infty\}]</code> is the input for the light version of the theory of solid modules.</p>
+<span class="fa-block-kind">Пример 4.1</span> <strong>The convergent sequence as a test object.</strong> The light profinite set <code class="language-math math-inline">\mathbb{N} \cup \{\infty\}</code> is the one-point compactification of <code class="language-math math-inline">\mathbb{N}</code>, the limit of the finite sets <code class="language-math math-inline">\{0, \dots, n, \infty\}</code> in which all points beyond <code class="language-math math-inline">n</code> are sent to <code class="language-math math-inline">\infty</code>. A map from it to a space <code class="language-math math-inline">X</code> is a sequence in <code class="language-math math-inline">X</code> together with a limit, so for a light condensed set <code class="language-math math-inline">X</code> the set <code class="language-math math-inline">X(\mathbb{N} \cup \{\infty\})</code> is its set of convergent sequences. Sequential spaces are exactly the spaces whose topology is determined by their convergent sequences, which is why they embed fully faithfully, and the internal projectivity of <code class="language-math math-inline">R[\mathbb{N} \cup \{\infty\}]</code> is the input for the light version of the theory of solid modules.</p>
 </div>
 <p><a id="prose:03-light-condensed-sets-nar-light-spaces-2"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -547,7 +627,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:sequential"></a>
-<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Sequential spaces are light condensed sets.</strong> The functor sending a topological space <code class="language-math math-inline">X</code> to the light condensed set <code class="language-math math-inline">S \mapsto C(S, X)</code> is fully faithful on sequential spaces.</p>
+<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема 4.2 in this document">Теорема 4.2</a> <strong>Sequential spaces are light condensed sets.</strong> The functor sending a topological space <code class="language-math math-inline">X</code> to the light condensed set <code class="language-math math-inline">S \mapsto C(S, X)</code> is fully faithful on sequential spaces.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>LightCondSet.fullyFaithfulSequentialToLightCondSet</code>.</p>
 </div>
@@ -569,7 +649,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:03-light-condensed-sets-light-basics">light condensed objects</a>, <a href="#sec:01-condensed-sets-and-their-basic-properties-spaces">topological spaces as condensed sets</a>; it is in turn used by <a href="#sec:03-light-condensed-sets-light-basics">light condensed objects</a>; it draws on the <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volume.</p>
 </div>
 <p><a id="sec:03-light-condensed-sets-light-modules"></a></p>
-<h3>Light condensed modules</h3>
+<h3><span class="fa-num">4.4</span> Light condensed modules</h3>
 <p><a id="prose:03-light-condensed-sets-nar-light-modules-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -577,7 +657,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:light-epi"></a>
-<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Epimorphisms of light condensed sets.</strong> A morphism <code class="language-math math-inline">f : X \to Y</code> of light condensed sets is an epimorphism if and only if it is locally surjective: for every light profinite <code class="language-math math-inline">S</code> and <code class="language-math math-inline">y \in Y(S)</code> there are a surjection <code class="language-math math-inline">S' \to S</code> of light profinite sets and <code class="language-math math-inline">x \in X(S')</code> with <code class="language-math math-inline">f(x)</code> equal to the restriction of <code class="language-math math-inline">y</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема 4.3 in this document">Теорема 4.3</a> <strong>Epimorphisms of light condensed sets.</strong> A morphism <code class="language-math math-inline">f : X \to Y</code> of light condensed sets is an epimorphism if and only if it is locally surjective: for every light profinite <code class="language-math math-inline">S</code> and <code class="language-math math-inline">y \in Y(S)</code> there are a surjection <code class="language-math math-inline">S' \to S</code> of light profinite sets and <code class="language-math math-inline">x \in X(S')</code> with <code class="language-math math-inline">f(x)</code> equal to the restriction of <code class="language-math math-inline">y</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>LightCondSet.epi_iff_locallySurjective_on_lightProfinite</code>.</p>
 </div>
@@ -593,7 +673,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:sequence-projective"></a>
-<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>The free module on a convergent sequence is internally projective.</strong> For every ring <code class="language-math math-inline">R</code>, the free light condensed <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">R[\mathbb{N} \cup \{\infty\}]</code> is internally projective: the internal hom out of it preserves epimorphisms.</p>
+<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#theorem" title="Every теорема 4.4 in this document">Теорема 4.4</a> <strong>The free module on a convergent sequence is internally projective.</strong> For every ring <code class="language-math math-inline">R</code>, the free light condensed <code class="language-math math-inline">R</code>-module <code class="language-math math-inline">R[\mathbb{N} \cup \{\infty\}]</code> is internally projective: the internal hom out of it preserves epimorphisms.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>LightCondensed.internallyProjective_free_natUnionInfty</code>.</p>
 </div>
@@ -615,11 +695,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:03-light-condensed-sets-light-basics">light condensed objects</a>; it is in turn used by <a href="#sec:03-light-condensed-sets-light-basics">light condensed objects</a>, <a href="#sec:01-condensed-sets-and-their-basic-properties-discrete">discrete condensed sets</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volumes.</p>
 </div>
 <p><a id="sec:03-light-condensed-sets-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.5</span> Modules</h3>
 <p><a id="prose:03-light-condensed-sets-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -709,24 +788,22 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:condensed-back-matter"></a></p>
-<h2>Open problems and references</h2>
+<h2><span class="fa-num">5</span> Open problems and references</h2>
 <p><a id="sec:condensed-open-problems"></a></p>
-<h3>Open problems</h3>
+<h3><span class="fa-num">5.1</span> Open problems</h3>
 <p><a id="prose:condensed-open-problems"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Open problems.</strong></p>
 <p>The first item is a direction of current research rather than a precise conjecture. The other two are gaps in the library, not in mathematics. None is used in this volume.</p>
 <p><strong>Analytic geometry.</strong> Clausen and Scholze propose to found complex and non-archimedean analytic geometry on analytic rings and analytic stacks, condensed rings with a chosen category of complete modules, and announced a six-functor formalism for them in lectures from 2023. Its complete write-up and its applications, for instance to the geometrisation of the local Langlands correspondence, are ongoing work.</p>
 <p><strong>The Liquid Tensor Experiment in Mathlib.</strong> The main theorem of the Liquid Tensor Experiment, that <code class="language-math math-inline">p</code>-liquid real vector spaces form an abelian category with good tensor products, was verified in Lean 3 in 2022. It has not been ported to Lean 4 and is not part of Mathlib.</p>
 <p><strong>Solidity of free solid modules.</strong> The library defines the solidification <code class="language-math math-inline">R[S]^{\blacksquare}</code> and the predicate of being solid, but does not yet prove that <code class="language-math math-inline">\mathbb{Z}[S]^{\blacksquare}</code> is solid, the basic theorem of Scholze's Lecture V (a <code>TODO</code> in <code>Solid</code>).</p>
 </div>
 <p><a id="sec:condensed-references"></a></p>
-<h3>References</h3>
+<h3><span class="fa-num">5.2</span> References</h3>
 <p><a id="prose:condensed-references"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>References.</strong></p>
 <ul>
 <li>C. Barwick and P. Haine, Pyknotic objects, I. Basic notions. arXiv:1904.09966 (2019).</li>
 <li>D. Clausen and P. Scholze, Lectures on analytic geometry. Notes, Bonn 2019.</li>
