@@ -1,6 +1,6 @@
 - L. Bachelier, Théorie de la spéculation. *Ann. Sci. École Norm. Sup.* 17 (1900), 21–86.
 - J. Bernoulli, *Ars conjectandi*. Basel 1713.
-- P. Billingsley, *Probability and Measure*. Wiley, 3rd ed. 1995.
+- P. Billingsley, *Probability and [Measure](../mathlib-measure-theory/index.html#term-measure)*. Wiley, 3rd ed. 1995.
 - J. L. Doob, *Stochastic Processes*. Wiley 1953.
 - R. Durrett, *Probability: Theory and Examples*. Cambridge University Press, 5th ed. 2019 (author's free edition).
 - N. Etemadi, An elementary proof of the strong law of large numbers. *Z. Wahrsch. verw. Gebiete* 55 (1981), 119–122.

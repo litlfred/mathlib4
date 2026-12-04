@@ -1,1 +1,1 @@
-For random variables, independence makes expectations of products factor. This is the computation behind variances of sums and characteristic functions of sums, and it follows from the fact that the joint law is a product measure.
+For random variables, independence makes expectations of products factor. This is the computation behind variances of sums and characteristic functions of sums, and it follows from the fact that the joint law is a product [measure](../mathlib-measure-theory/index.html#term-measure).

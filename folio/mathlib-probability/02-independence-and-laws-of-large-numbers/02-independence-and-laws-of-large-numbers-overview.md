@@ -2,7 +2,7 @@ Independence is what separates probability from general measure theory. Two even
 
 **Key results.** [Kolmogorov's zero-one law](#thm:zero-one); [The strong law of large numbers](#thm:strong-law).
 
-Independent events and random variables are defined through product measures. The strong law of large numbers says sample means converge almost surely.
+Independent events and random variables are defined through product [measures](../mathlib-measure-theory/index.html#term-measure). The strong law of large numbers says sample means converge almost surely.
 
 This chapter is part of *Probability (Durrett)*. Its order of subjects follows *Probability: Theory and Examples* \cite[chap. 2]{durrett-pte}.
 
