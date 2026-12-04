@@ -2,7 +2,7 @@ Zermelo–Fraenkel set theory with choice is the standard foundation of mathemat
 
 **Key results.** [The axiom of regularity](#thm:regularity); [The universe is not a set](#thm:universe-not-set); [The Burali-Forti paradox in ZFC](#thm:burali-forti-zfc).
 
-This chapter is part of *Cardinals and ordinals*. Its order of subjects follows The Open Logic Project, *Sets, Logic, Computation* (CC BY), Part "Sets".
+This chapter is part of *Cardinals and ordinals*. Its order of subjects follows *Sets, Logic, Computation* \cite[Part "Sets"]{openlogic-slc}.
 
 It follows one thread, [a model of zfc](#sec:03-models-of-set-theory-zfc). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

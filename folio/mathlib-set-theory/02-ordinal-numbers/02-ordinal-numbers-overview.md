@@ -2,7 +2,7 @@ Ordinals measure the length of well-ordered processes. Cantor introduced them to
 
 **Key results.** [The Burali-Forti paradox](#thm:burali-forti); [Division with remainder for ordinals](#thm:ordinal-division); [The Cantor normal form](#thm:cantor-normal-form); [Normal functions have fixed points](#thm:normal-fixed-point).
 
-This chapter is part of *Cardinals and ordinals*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §2 (well-ordered sets), exercises.
+This chapter is part of *Cardinals and ordinals*. Its order of subjects follows *Théorie des ensembles* \cite[chap. III, §2 (well-ordered sets), exercises]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows 3 threads in turn: [ordinals and their arithmetic](#sec:02-ordinal-numbers-ordinals), [normal forms and ordinal notations](#sec:02-ordinal-numbers-normal-forms) and [normal functions, fixed points and the veblen hierarchy](#sec:02-ordinal-numbers-fixed-points). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
