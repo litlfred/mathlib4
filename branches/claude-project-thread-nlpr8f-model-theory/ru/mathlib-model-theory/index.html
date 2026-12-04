@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -187,7 +208,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>Model Theory</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>a00dfb0b2f</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/5236eec2a11e70c4085e662caf10a1f671884e39"><code>5236eec2a1</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -244,7 +265,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Model theory studies mathematical structures through the sentences that are true in them. A group, a ring, an ordered set or a graph is a set with operations and relations, and a first-order language names those operations and relations so that properties such as commutativity, density or the existence of inverses become formulas. Fixing the language first is what allows one theorem to be applied to every kind of structure at once. Mathlib follows the Flypitch project: a language is a family of function and relation symbols indexed by arity, a structure interprets them, terms and formulas are inductive types with de Bruijn bound variables, and formulas can be put in prenex normal form and counted.</p>
 <p><strong>Key results.</strong> <a href="#thm:prenex-normal-form">Prenex normal form</a>; <a href="#thm:count-formulas">Counting formulas</a>.</p>
-<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 1.</p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows <em>Model Theory: An Introduction</em> <span class="cite" data-keys="marker-model-theory">[<a href="../../en/folio-assistant-core/bibliography/references/marker-model-theory/">Marker 2002</a>, chap. 1]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:01-languages-structures-and-syntax-languages">languages, structures and maps</a> and <a href="#sec:01-languages-structures-and-syntax-syntax">terms, formulas and their complexity</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 6 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -394,7 +415,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Once formulas are defined, the basic relation of model theory is satisfaction: a structure <code class="language-math math-inline">M</code> is a model of a sentence <code class="language-math math-inline">\varphi</code> when <code class="language-math math-inline">\varphi</code> is true in <code class="language-math math-inline">M</code>, and a model of a theory when it satisfies all its sentences. Two questions follow. Which theories have models at all, and how large can those models be? The compactness theorem answers the first by reducing satisfiability to finite pieces, and the Löwenheim–Skolem theorems answer the second by showing that a first-order theory cannot control the infinite size of its models. Together they give the Łoś–Vaught test for completeness. Mathlib also defines definable sets, the sets cut out by formulas, and the space of complete types.</p>
 <p><strong>Key results.</strong> <a href="#thm:compactness">The compactness theorem</a>; <a href="#thm:downward-ls">The downward Löwenheim–Skolem theorem</a>; <a href="#thm:lowenheim-skolem">The Löwenheim–Skolem theorem</a>; <a href="#thm:los-vaught">The Łoś–Vaught test</a>.</p>
-<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 1–2.</p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows <em>Model Theory: An Introduction</em> <span class="cite" data-keys="marker-model-theory">[<a href="../../en/folio-assistant-core/bibliography/references/marker-model-theory/">Marker 2002</a>, chap. 1–2]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:02-semantics-and-satisfiability-semantics">satisfaction and equivalence</a>, <a href="#sec:02-semantics-and-satisfiability-satisfiability">compactness and löwenheim–skolem</a> and <a href="#sec:02-semantics-and-satisfiability-definability">definable sets and types</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 7 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -594,7 +615,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>A substructure of <code class="language-math math-inline">M</code> is a subset closed under the functions of the language, and it satisfies the same quantifier-free formulas as <code class="language-math math-inline">M</code> at its elements. The stronger notion is an elementary substructure, which satisfies the same first-order formulas with parameters, and comparing structures by elementary maps is the main tool of model theory. Three constructions produce structures with prescribed properties: the Tarski–Vaught test recognises elementary substructures, ultraproducts average a family of structures along an ultrafilter, and Fraïssé limits glue finitely generated structures into a countable homogeneous one. Mathlib proves all three and the uniqueness of Fraïssé limits by a back-and-forth argument.</p>
 <p><strong>Key results.</strong> <a href="#thm:tarski-vaught">The Tarski–Vaught test</a>; <a href="#thm:los">Łoś's theorem</a>; <a href="#thm:fraisse-unique">Uniqueness of Fraïssé limits</a>.</p>
-<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 2.</p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows <em>Model Theory: An Introduction</em> <span class="cite" data-keys="marker-model-theory">[<a href="../../en/folio-assistant-core/bibliography/references/marker-model-theory/">Marker 2002</a>, chap. 2]</span>.</p>
 <p>It follows 4 threads in turn: <a href="#sec:03-substructures-and-elementary-maps-substructures">substructures and quotients</a>, <a href="#sec:03-substructures-and-elementary-maps-elementary">elementary maps and substructures</a>, <a href="#sec:03-substructures-and-elementary-maps-ultraproducts">ultraproducts</a> and <a href="#sec:03-substructures-and-elementary-maps-fraisse">direct limits and fraïssé limits</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 9 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -792,7 +813,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>The general theorems become powerful when applied to theories of familiar structures. Dense linear orders and algebraically closed fields are categorical in some cardinality, so the Łoś–Vaught test shows they are complete, and completeness transfers statements between models: the Lefschetz principle moves algebraic statements between characteristic zero and characteristic <code class="language-math math-inline">p</code>, and Ax–Grothendieck turns the trivial fact that an injection of a finite set is a bijection into a theorem about polynomial maps of <code class="language-math math-inline">\mathbb{C}^n</code>. In the other direction, Presburger arithmetic, the theory of <code class="language-math math-inline">(\mathbb{N}, +)</code>, has definable sets simple enough to describe completely, which shows that multiplication is not definable from addition.</p>
 <p><strong>Key results.</strong> <a href="#thm:dlo-categorical">Countable dense linear orders are isomorphic</a>; <a href="#thm:acf-categorical">Algebraically closed fields are uncountably categorical</a>; <a href="#thm:lefschetz">The Lefschetz principle</a>; <a href="#thm:ax-grothendieck">The Ax–Grothendieck theorem</a>; <a href="#thm:presburger-semilinear">Presburger-definable sets are semilinear</a>; <a href="#thm:mul-not-definable">Multiplication is not definable from addition</a>.</p>
-<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 3.</p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows <em>Model Theory: An Introduction</em> <span class="cite" data-keys="marker-model-theory">[<a href="../../en/folio-assistant-core/bibliography/references/marker-model-theory/">Marker 2002</a>, chap. 3]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:04-theories-of-particular-structures-algebra">rings and fields</a>, <a href="#sec:04-theories-of-particular-structures-presburger">presburger arithmetic</a> and <a href="#sec:04-theories-of-particular-structures-orders-graphs">orders and graphs</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 12 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
