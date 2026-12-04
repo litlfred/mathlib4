@@ -1,0 +1,1 @@
+Turing's model of computation is a finite control moving over an unbounded tape. Mathlib defines it in several variants of increasing convenience and compiles each variant to the previous one, so that proofs can be written for the convenient machines and transferred to the basic ones.

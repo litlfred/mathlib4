@@ -1,0 +1,1 @@
+Computability is about functions on natural numbers, but programs manipulate lists, trees and formulas, and machines read strings of symbols. The first step is therefore to encode data, and Mathlib uses two kinds of encoding: codes as natural numbers for recursion theory, and strings over a finite alphabet for machines.

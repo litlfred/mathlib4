@@ -1,0 +1,1 @@
+Closure under reversal is one of the few closure properties of context-free languages currently in Mathlib. The module of this thread defines grammars, derivations and generated languages, on which pushdown automata and parsing algorithms can later be built.

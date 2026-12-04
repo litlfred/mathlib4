@@ -1,0 +1,1 @@
+Context-free grammars generate languages by rewriting nonterminal symbols, and they describe the syntax of programming languages and of arithmetic expressions. They are strictly more powerful than automata, since the grammar $S \to aSb \mid \varepsilon$ generates the language of words $a^n b^n$.

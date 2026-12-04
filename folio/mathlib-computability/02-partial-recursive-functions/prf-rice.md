@@ -1,0 +1,1 @@
+Let $\mathrm{eval}\, a \in C$ and $\mathrm{eval}\, b \notin C$. By the recursion theorem build a code $c$ that tests whether its own evaluation lies in $C$ and then behaves like $b$ if so and like $a$ if not. Then $\mathrm{eval}\, c \in C$ if and only if $\mathrm{eval}\, c = \mathrm{eval}\, b \notin C$, a contradiction.

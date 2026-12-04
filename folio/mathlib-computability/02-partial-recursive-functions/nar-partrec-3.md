@@ -1,0 +1,1 @@
+The Church–Turing thesis asserts that these partial recursive functions are exactly the functions computable by any mechanical procedure, and chapter 3 proves one half of the evidence for it, that Turing machines compute them. The modules of this thread give the definitions and closure properties.

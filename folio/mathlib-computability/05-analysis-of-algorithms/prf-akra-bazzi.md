@@ -1,0 +1,1 @@
+The function $n^p(1 + \sum_{u<n} g(u)/u^{p+1})$ is compared with $T$ by strong induction on $n$, separately for the upper and the lower bound. The perturbations of $r_i$ are absorbed by a smoothing factor $1 \pm 1/\log n$ that the induction carries along, and the polynomial growth of $g$ makes the sum of $g$ over a range $[b n, n]$ comparable to $n\, g(n)$.

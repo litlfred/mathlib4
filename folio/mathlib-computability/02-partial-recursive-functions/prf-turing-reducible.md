@@ -1,0 +1,1 @@
+A program that never consults its oracle computes a partial computable function, and every partial computable function has such a program. Conversely, reducibility to the everywhere undefined function, whose oracle answers nothing, can only produce partial computable functions, by induction on the oracle program.

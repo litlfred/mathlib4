@@ -1,0 +1,1 @@
+A divide-and-conquer algorithm reduces a problem of size $n$ to smaller problems of sizes about $b_i n$ and pays a cost $g(n)$ to split and combine. Its running time satisfies a recurrence whose solution, up to constants, is given by a single formula.

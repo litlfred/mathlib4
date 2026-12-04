@@ -1,0 +1,1 @@
+Nondeterministic automata may follow several transitions at once and accept if any branch does, which often makes them much smaller. They are no more powerful: an automaton on sets of states simulates all branches together.

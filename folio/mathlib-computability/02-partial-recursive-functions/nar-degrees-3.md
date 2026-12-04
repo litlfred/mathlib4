@@ -1,0 +1,1 @@
+A more permissive notion allows a program to query the new problem as an oracle any number of times. This Turing reducibility orders all problems into degrees of unsolvability, and the computable functions form the bottom degree.

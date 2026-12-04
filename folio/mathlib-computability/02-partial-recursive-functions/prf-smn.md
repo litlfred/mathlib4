@@ -1,0 +1,1 @@
+The code $\mathrm{curry}\, c\, m$ is the composition of $c$ with the code for $n \mapsto \langle m, n \rangle$, which pairs the constant code for $m$ with the identity. Building this code from $c$ and $m$ uses only the constructors, so it is primitive recursive on codes.

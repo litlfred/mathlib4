@@ -1,0 +1,1 @@
+Rice's theorem settles at once many questions about program analysis. The following example applies it to totality, the question whether a program halts on every input, which is undecidable even though every total program can be recognised as such by running it.

@@ -1,0 +1,1 @@
+Reading the first $|\sigma|$ letters of $x$ passes through $|\sigma| + 1$ states, so by the pigeonhole principle a state repeats. Let $b$ be the nonempty piece read between the two visits; reading $b$ returns the automaton to the same state, so it can be omitted or repeated without changing the state reached at the end of $x$.

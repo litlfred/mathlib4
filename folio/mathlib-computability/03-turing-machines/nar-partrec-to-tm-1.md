@@ -1,0 +1,1 @@
+To show that machines compute every partial recursive function, Mathlib passes through an intermediate language of programs on lists of numbers. Partial recursive functions translate into this language directly, by induction on their construction.

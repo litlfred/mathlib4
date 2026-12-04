@@ -1,10 +1,9 @@
+Turing's machines are the model that made the Church–Turing thesis convincing: a finite control reading and writing symbols on an unbounded tape is evidently mechanical, and Turing argued that any procedure a human computer can follow can be carried out by one. Proving that machines compute exactly the partial recursive functions is a long series of simulations, each translating one model into a slightly more primitive one, and Mathlib formalises every step. The chapter's models are Post–Turing machines with one tape (TM0 and TM1), machines with several stacks (TM2), and an intermediate functional language of codes acting on lists; the simulations preserve the result of a run, and their composition shows that every partial recursive function is computed by a two-stack machine. The same machines carry the definition of polynomial time, the first step towards complexity theory.
+
+**Key results.** [Compiling structured machines to basic ones](#thm:tm1-to-tm0); [Partial recursion as a language of list programs](#thm:topartrec-code); [Two-stack machines compute every partial recursive function](#thm:partrec-to-tm2).
+
 This chapter is part of *Computability*. Its order of subjects follows The Open Logic Project, *Sets, Logic, Computation* (CC BY), Part "Turing machines".
 
-Its principal modules describe themselves as follows.
-
-- **Modelling partial recursive functions using Turing machines** (`Mathlib.Computability.TuringMachine.Config`): The files `Config` and `ToPartrec` define a simplified basis for partial recursive functions, and a `Turing.TM2` model Turing machine for evaluating these functions.
-- **Turing machines** (`Mathlib.Computability.TuringMachine.PostTuringMachine`): The files `PostTuringMachine.lean` and `StackTuringMachine.lean` define a sequence of simple machine languages, starting with Turing machines and working up to more complex languages based on Wang B-machines.
-- **Turing machines** (`Mathlib.Computability.TuringMachine.StackTuringMachine`): The files `PostTuringMachine.lean` and `StackTuringMachine.lean` define a sequence of simple machine languages, starting with Turing machines and working up to more complex languages based on Wang B-machines.
-- **Modelling partial recursive functions using Turing machines** (`Mathlib.Computability.TuringMachine.ToPartrec`): The files `Config` and `ToPartrec` define a simplified basis for partial recursive functions, and a `Turing.TM2` model Turing machine for evaluating these functions.
+It follows 3 threads in turn: [machine models](#sec:03-turing-machines-tm-models), [from partial recursion to machines](#sec:03-turing-machines-partrec-to-tm) and [computability and polynomial time for machines](#sec:03-turing-machines-computable). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 7 modules of `Mathlib.Computability`, listed with links to their Lean documentation at the end of the chapter.

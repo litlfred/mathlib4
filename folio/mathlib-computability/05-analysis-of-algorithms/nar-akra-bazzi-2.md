@@ -1,0 +1,1 @@
+The theorem reduces the analysis to two computations: solving $\sum_i a_i b_i^p = 1$ for the exponent $p$, and estimating one sum. Mergesort is the standard example, with two halves and a linear merge.

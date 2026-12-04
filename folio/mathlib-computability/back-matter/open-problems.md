@@ -1,0 +1,5 @@
+**P versus NP.** Mathlib defines polynomial-time computation by Turing machines (`Turing.TM2ComputableInPolyTime`) but not yet the classes P and NP. Whether every problem whose solutions can be checked in polynomial time can be solved in polynomial time is the central open problem of complexity theory, and a formal statement in Mathlib would need nondeterministic machines and polynomial-time reductions.
+
+**Post's problem in Lean.** Friedberg and Muchnik showed that there are recursively enumerable sets strictly between the computable sets and the halting set in Turing degree, by the priority method. Mathlib has Turing reducibility and degrees but not this construction, which is a test of how well the library supports infinite-injury style arguments.
+
+**The busy beaver function.** The values $\Sigma(n)$ of the maximal number of steps of a halting $n$-state two-symbol machine grow faster than every computable function. The value for five states, $47{,}176{,}870$, was established in 2024 by the bbchallenge collaboration with a proof checked in Coq; $\Sigma(6)$ is unknown and is known to encode open problems of Collatz type.

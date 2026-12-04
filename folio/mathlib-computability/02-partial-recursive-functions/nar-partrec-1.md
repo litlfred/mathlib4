@@ -1,0 +1,1 @@
+Adding one operation to primitive recursion, the search for the least argument at which a test succeeds, gives a class of functions that is closed under every construction known to be mechanical. The price is partiality: a search may never succeed, and then the function is undefined.

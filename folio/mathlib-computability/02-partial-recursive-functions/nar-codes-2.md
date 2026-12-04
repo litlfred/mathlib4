@@ -1,0 +1,1 @@
+Codes are encodable, so they can be inputs to programs. The question is then whether evaluation of codes is itself computable, and it is: a single universal program interprets every code, which is the theoretical form of an interpreter.

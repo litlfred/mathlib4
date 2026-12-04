@@ -1,0 +1,1 @@
+Self-reference is what makes the negative results of the next thread work: each of them builds a program that consults a supposed decision procedure about itself and then does the opposite. The module of this thread contains codes, evaluation and the recursion theorem.

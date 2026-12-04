@@ -1,0 +1,1 @@
+The proof relies on asymptotic analysis from the [analysis volume](../mathlib-analysis/index.html), in particular the $\Theta$ notation and estimates for sums by integrals. The modules of this thread set up the recurrence and prove the theorem.

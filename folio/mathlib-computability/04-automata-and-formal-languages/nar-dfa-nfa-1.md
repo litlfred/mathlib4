@@ -1,0 +1,1 @@
+The simplest machine that reads a word is a finite automaton, which keeps only a state from a finite set and updates it letter by letter. The languages such automata accept are the regular languages, the most robust class in the theory.

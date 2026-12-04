@@ -1,0 +1,1 @@
+Unbounded search is part of the definition for functions on natural numbers. The first result transfers it to functions between encodable types, which is the form in which it is used in the rest of the chapter.

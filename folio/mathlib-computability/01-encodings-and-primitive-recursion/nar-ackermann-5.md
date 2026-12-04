@@ -1,0 +1,1 @@
+So primitive recursion is a proper subclass of the computable functions, and an unbounded loop is needed to reach all of them. The module of this thread proves these facts, and chapter 2 introduces the unbounded search that closes the gap.

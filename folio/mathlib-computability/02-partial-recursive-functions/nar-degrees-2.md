@@ -1,0 +1,1 @@
+The example below uses a reduction between two variants of the halting problem. The pattern, specialising programs with the s-m-n theorem so that a question about one input becomes a question about another, recurs in most undecidability proofs.

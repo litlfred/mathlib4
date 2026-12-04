@@ -1,0 +1,1 @@
+Since a finite automaton has finitely many states, reading a long word forces it to repeat a state, and the part of the word read in between can be repeated or omitted. This gives a necessary condition for a language to be regular.

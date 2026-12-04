@@ -1,0 +1,1 @@
+Practical definitions often refer to all earlier values of a function, not only the previous one, as when a sequence is defined by a sum over its past. Such definitions stay primitive recursive, because the list of all earlier values can be carried along.

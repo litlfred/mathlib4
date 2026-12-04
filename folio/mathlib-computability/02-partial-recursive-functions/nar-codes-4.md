@@ -1,0 +1,1 @@
+Combining universality and specialisation with the diagonal argument of the [logic volume](../mathlib-logic/index.html) gives Kleene's recursion theorem: every computable transformation of programs has a fixed point up to behaviour. A program may therefore be written as if it had access to its own code.
