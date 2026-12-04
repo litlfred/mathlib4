@@ -1,0 +1,1 @@
+The product $d(a, p)\, d(b, p)$ is the power of $p$ with respect to the circle, which Mathlib also treats for secants from external points. The power of a point leads to the most elegant metric relation in a cyclic quadrilateral, Ptolemy's theorem.

@@ -1,0 +1,1 @@
+Translate so that $c = 0$; then $x' = R^2 x/\|x\|^2$ and $y' = R^2 y/\|y\|^2$. Expanding $\|x' - y'\|^2 = R^4 \big(\|x\|^{-2} - 2\langle x, y\rangle \|x\|^{-2}\|y\|^{-2} + \|y\|^{-2}\big)$ and putting it over the common denominator $\|x\|^2 \|y\|^2$ gives $R^4 \|x - y\|^2/(\|x\|^2\|y\|^2)$.

@@ -1,0 +1,1 @@
+The extended law of sines shows that the ratio of a side to the sine of the opposite angle is the diameter of the circumcircle. Equal inscribed angles also make the triangles cut out by two chords similar, which gives the theorem on intersecting chords.

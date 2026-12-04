@@ -1,0 +1,3 @@
+A :defterm[locally ringed space]{#locally-ringed-space} is a [topological space](../mathlib-topology/index.html#term-topological-space) $X$ with a sheaf $\mathcal{O}_X$ of [commutative rings](../mathlib-algebra/index.html#term-commutative-ring) all of whose stalks $\mathcal{O}_{X,x}$ are local [rings](../mathlib-algebra/index.html#term-ring). A morphism $(f, f^\#) : X \to Y$ is a [continuous map](../mathlib-topology/index.html#term-continuous) with a map of sheaves $\mathcal{O}_Y \to f_* \mathcal{O}_X$ whose induced maps on stalks $\mathcal{O}_{Y, f(x)} \to \mathcal{O}_{X, x}$ are local homomorphisms.
+
+*Lean:* `AlgebraicGeometry.LocallyRingedSpace`.

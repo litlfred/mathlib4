@@ -1,0 +1,1 @@
+Partitions of unity are used to build Riemannian metrics, to extend locally defined functions, to approximate [continuous maps](../mathlib-topology/index.html#term-continuous) by smooth ones, and above all to compare an abstract manifold with a submanifold of Euclidean space, which is Whitney's theorem.

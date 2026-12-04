@@ -1,0 +1,1 @@
+Convex sets are closed under arbitrary intersections, since a combination of points of every set in a family lies in every set of the family. Hence the intersection of all convex sets containing $s$ is convex, contains $s$, and is contained in every convex set containing $s$. Mathlib defines `convexHull` as the closure operator of this Moore family and reads off the formula.

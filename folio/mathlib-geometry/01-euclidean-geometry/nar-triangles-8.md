@@ -1,0 +1,1 @@
+The law of cosines also controls distances to points on a side. Writing it for the two triangles into which a cevian divides a triangle and eliminating the common angle gives Stewart's theorem, which computes the length of any median or angle bisector.

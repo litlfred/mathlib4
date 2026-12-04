@@ -1,0 +1,1 @@
+For $E = \mathbb{R}^2$ the sphere theorem gives the circle as an analytic one-dimensional manifold with two charts, stereographic projections from the north and south poles. Their transition map on the overlap $\mathbb{R} \setminus \{0\}$ is $t \mapsto 1/t$, which is analytic away from $0$.

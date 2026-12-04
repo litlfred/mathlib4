@@ -1,0 +1,1 @@
+Manifolds are not closed under quotients, subspaces and mapping spaces, and diffeology is one of several frameworks that repair this. Instead of charts it records which maps from Euclidean spaces are smooth.

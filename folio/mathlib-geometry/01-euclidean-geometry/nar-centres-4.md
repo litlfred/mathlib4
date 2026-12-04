@@ -1,0 +1,1 @@
+On the Euler line, midway between the circumcentre and the orthocentre, lies the centre of a further circle. Feuerbach and Poncelet found that it passes through nine notable points of the triangle, and the altitude feet are the hardest of them.

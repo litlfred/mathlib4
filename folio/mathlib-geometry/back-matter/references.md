@@ -1,0 +1,8 @@
+- M. Berger, *Geometry I, II*. Springer Universitext 1987.
+- H. S. M. Coxeter and S. L. Greitzer, *Geometry Revisited*. Mathematical Association of America 1967.
+- R. Hartshorne, *Algebraic Geometry*, chapter II. Graduate Texts in Mathematics 52, Springer 1977.
+- P. Iglesias-Zemmour, *Diffeology*. Mathematical Surveys and Monographs 185, American Mathematical Society 2013.
+- J. M. Lee, *Introduction to :refterm[Smooth Manifolds]{#smooth-manifold}*, 2nd ed. Graduate Texts in Mathematics 218, Springer 2013.
+- R. T. Rockafellar, *Convex Analysis*. Princeton University Press 1970.
+- R. Schneider, *Convex Bodies: The Brunn–Minkowski Theory*, 2nd ed. Cambridge University Press 2014.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

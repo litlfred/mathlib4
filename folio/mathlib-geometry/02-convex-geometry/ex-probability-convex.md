@@ -1,0 +1,1 @@
+Probability distributions on a set form a :refterm[convex space]{#convex-space}: a mixture of distributions with weights $\lambda_i$ is the distribution $\sum_i \lambda_i \mu_i$. This is the reason the definition is phrased with distributions rather than with pairs of points, since the combinations used in probability are rarely binary.

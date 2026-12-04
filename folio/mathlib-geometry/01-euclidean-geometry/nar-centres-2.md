@@ -1,0 +1,1 @@
+The circumcentre, the centroid and the orthocentre were long studied separately, until Euler found in 1765 that they always lie on one line. Mathlib obtains this from an exact vector identity, valid for simplices through the Monge point.

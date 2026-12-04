@@ -1,0 +1,1 @@
+Whitney's embedding shows that the abstract definition of a manifold captures nothing more than the submanifolds of Euclidean space, at least for compact manifolds. The modules of this thread define smooth maps and their derivatives, diffeomorphisms, immersions and submersions, bump functions and partitions of unity.

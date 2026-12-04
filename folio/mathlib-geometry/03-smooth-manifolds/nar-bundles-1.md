@@ -1,0 +1,1 @@
+Vector [fields](../mathlib-algebra/index.html#term-field) are sections of the tangent bundle, and following a vector field is the geometric content of an ordinary differential equation. The Picard–Lindelöf theorem of the [analysis volume](../mathlib-analysis/index.html), applied in charts, gives local integral curves.

@@ -1,0 +1,1 @@
+Circles enter through the notion of points at a common distance from a centre. Mathlib works with spheres in any dimension, so the definition below covers circles in the plane and spheres in space, and the theorems that need a plane say so in their hypotheses.

@@ -1,0 +1,1 @@
+A :refterm[charted space]{#charted-space} carries no differential structure until the transition maps between overlapping charts are required to be smooth. Mathlib [measures](../mathlib-measure-theory/index.html#term-measure) smoothness through a model with corners, so that manifolds with boundary and corners fit the same definition.

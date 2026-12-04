@@ -1,0 +1,1 @@
+The condition on morphisms says that pulling back preserves vanishing at a point, which for [continuous](../mathlib-topology/index.html#term-continuous) or smooth functions is automatic but for general ringed spaces must be imposed. It is exactly what makes stalk maps local.

@@ -1,0 +1,1 @@
+The law of cosines relates the sides to one angle at a time. The law of sines relates two angles to the opposite sides at once, and it follows from the cosine law by the identity $\sin^2 = 1 - \cos^2$ and a symmetric computation of the area.

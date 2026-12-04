@@ -1,0 +1,1 @@
+Choose geodesic words $l_1$ and $l_2$ for $g$ and $h$, words of length $|g|$ and $|h|$. Their concatenation represents $gh$ and has length $|g| + |h|$, so the shortest word for $gh$ is at most that long. Inverting a word reverses it and inverts each letter without changing its length, which gives $|g^{-1}| = |g|$ and the symmetry of the metric.

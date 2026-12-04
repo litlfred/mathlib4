@@ -1,0 +1,1 @@
+:refterm[Inversion]{#inversion} in a circle exchanges the inside and the outside and fixes the circle, and it is the transformation that turns many problems about circles into problems about lines. It is defined for spheres of any dimension.

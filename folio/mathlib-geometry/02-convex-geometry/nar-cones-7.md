@@ -1,0 +1,1 @@
+The gap between the two [tensor products](../mathlib-linear-algebra/index.html#term-tensor-product) is a [measure](../mathlib-measure-theory/index.html#term-measure) of how far a cone is from being simplicial, and in quantum information it separates separable from entangled states. The example contrasts the orthant with the cone of positive semidefinite matrices.

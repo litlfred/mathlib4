@@ -1,0 +1,1 @@
+With a point at the midpoint, Stewart's theorem becomes Apollonius' formula for the length of a median. The modules of this thread set up Euclidean affine spaces, oriented and unoriented angles, the triangle theorems, congruence and similarity, and volumes of simplices.

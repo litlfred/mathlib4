@@ -1,0 +1,1 @@
+Write $x = p_1 - p_2$ and $y = p_3 - p_2$, so that $p_1 - p_3 = x - y$. Expanding, $\|x - y\|^2 = \|x\|^2 + \|y\|^2 - 2\langle x, y\rangle$, so the identity holds exactly when $\langle x, y \rangle = 0$, which is the definition of a right angle between $x$ and $y$.
