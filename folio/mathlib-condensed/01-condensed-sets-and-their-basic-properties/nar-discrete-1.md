@@ -1,0 +1,1 @@
+At the other extreme from Euclidean spaces are discrete condensed sets, which carry no topology at all. They can be described in several ways that turn out to agree, and Mathlib proves the equivalence of all of them.

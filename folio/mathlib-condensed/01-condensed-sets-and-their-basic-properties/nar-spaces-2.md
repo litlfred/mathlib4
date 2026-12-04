@@ -1,0 +1,1 @@
+Compactly generated spaces include metrisable and locally compact Hausdorff spaces, so nearly every space of analysis embeds. The example below compares the real line with its discrete version, which have the same points but different condensed sets.

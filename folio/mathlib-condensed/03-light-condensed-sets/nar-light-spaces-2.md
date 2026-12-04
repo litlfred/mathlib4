@@ -1,0 +1,1 @@
+Because a light condensed set is probed only by convergent sequences, its comparison with topological spaces is the light analogue of the embedding of compactly generated spaces in chapter 1, with sequential spaces in their place.

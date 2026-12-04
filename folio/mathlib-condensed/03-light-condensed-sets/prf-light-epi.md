@@ -1,0 +1,1 @@
+In any category of sheaves the epimorphisms are the locally surjective morphisms. For the coherent topology on light profinite sets a covering family can be replaced by a single continuous surjection, since a finite disjoint union of light profinite sets is light profinite, which gives the stated form.

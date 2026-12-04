@@ -1,0 +1,1 @@
+Light condensed objects use only the light profinite sets, the limits of sequences of finite sets, as test spaces. This makes the site essentially small, which removes the set-theoretic care that general condensed sets require. The modules of this thread define light condensed objects, their sheafification and their explicit sheaf condition.

@@ -1,0 +1,1 @@
+With fewer test spaces, light condensed sets see only convergent sequences, and the topological spaces they capture fully are the sequential ones. The basic test object is the convergent sequence itself.

@@ -1,0 +1,1 @@
+A topological space $X$ is determined, when it is compactly generated, by the continuous maps into it from compact Hausdorff spaces. Condensed mathematics takes this family of maps as the primary object and asks only that it glue correctly.

@@ -1,0 +1,1 @@
+Free modules on extremally disconnected sets are compact projective generators, which is how derived functors are computed. The module of this thread defines condensed modules and the free–forgetful adjunction.

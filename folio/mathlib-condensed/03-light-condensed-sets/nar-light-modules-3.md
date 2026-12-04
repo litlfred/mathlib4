@@ -1,0 +1,1 @@
+This result is the starting point for the light version of solid modules. The modules of this thread define light condensed modules, their closed monoidal structure, the internal projectivity criterion and the exactness properties, with monoidal categories from the [category theory volume](../mathlib-category-theory/index.html).

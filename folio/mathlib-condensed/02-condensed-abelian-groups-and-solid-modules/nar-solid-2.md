@@ -1,0 +1,1 @@
+Solid modules form an abelian subcategory closed under limits and colimits, with a tensor product of its own, and in Scholze's lectures this is the setting of non-archimedean analysis. The module of this thread defines solidification and solid modules.

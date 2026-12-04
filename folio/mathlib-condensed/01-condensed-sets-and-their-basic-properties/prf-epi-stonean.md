@@ -1,0 +1,1 @@
+By the equivalence, $f$ is an epimorphism of sheaves on extremally disconnected spaces, and epimorphisms of sheaves are the locally surjective morphisms. On extremally disconnected spaces every covering by a continuous surjection splits, since $S$ is projective, so a section that lifts locally lifts globally, and local surjectivity is surjectivity.

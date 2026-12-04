@@ -1,0 +1,1 @@
+Free condensed modules are too large for analysis, just as the free abelian group on a topological space ignores its topology. Clausen and Scholze replace them by their limits over finite quotients, which gives a notion of completeness for condensed modules.

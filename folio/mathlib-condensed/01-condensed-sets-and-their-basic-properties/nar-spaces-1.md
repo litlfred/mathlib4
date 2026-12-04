@@ -1,0 +1,1 @@
+Every topological space gives a condensed set by its continuous maps from compact Hausdorff spaces. Conversely the points of a condensed set carry a natural topology, and the two constructions are adjoint.

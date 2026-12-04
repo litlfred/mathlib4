@@ -13,5 +13,6 @@ export default paper({
     chapterRef({ dir: "01-condensed-sets-and-their-basic-properties" }),
     chapterRef({ dir: "02-condensed-abelian-groups-and-solid-modules" }),
     chapterRef({ dir: "03-light-condensed-sets" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });
