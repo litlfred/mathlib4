@@ -1,0 +1,1 @@
+The sumset $A + B$ of two finite sets of an abelian group records all their pairwise sums, and its size measures how much additive structure they share. The first general inequality between the sizes of different sumsets behaves like a triangle inequality.

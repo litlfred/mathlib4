@@ -1,0 +1,10 @@
+- M. Aigner and G. M. Ziegler, *Proofs from THE BOOK*, 6th ed. Springer 2018.
+- N. Alon, Combinatorial Nullstellensatz. *Combinatorics, Probability and Computing* 8 (1999), 7–29.
+- B. Bollobás, *Modern Graph Theory*. Graduate Texts in Mathematics 184, Springer 1998.
+- R. Diestel, *Graph Theory*, 5th ed. Graduate Texts in Mathematics 173, Springer 2017.
+- R. L. Graham, B. L. Rothschild and J. H. Spencer, *Ramsey Theory*, 2nd ed. Wiley 1990.
+- J. Oxley, *Matroid Theory*, 2nd ed. Oxford University Press 2011.
+- R. P. Stanley, *Enumerative Combinatorics*, vol. 1, 2nd ed. Cambridge University Press 2012.
+- T. Tao and V. Vu, *Additive Combinatorics*. Cambridge University Press 2006.
+- Y. Zhao, *Graph Theory and Additive Combinatorics*. Cambridge University Press 2023.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

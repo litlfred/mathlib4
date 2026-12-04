@@ -1,0 +1,1 @@
+Dense graphs that are not extremal can still be studied through their large-scale structure. Szemerédi's regularity lemma shows that every graph is, up to a small error, a bounded union of random-like bipartite pieces.

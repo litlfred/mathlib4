@@ -1,0 +1,1 @@
+For finite bases, the exchange axiom gives, for $e \in B_1 \setminus B_2$, some $f \in B_2 \setminus B_1$ with $B_1 - e + f$ a base; repeating decreases $|B_1 \setminus B_2|$ while preserving $|B_1|$, until $B_1 = B_2$. Mathlib proves more generally that $|B_1 \setminus B_2| = |B_2 \setminus B_1|$, which also handles infinite bases.

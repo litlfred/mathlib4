@@ -1,0 +1,1 @@
+The modules of this thread define partitions and their generating functions, prove Euler's pentagonal number theorem, and set up Young diagrams and tableaux, which index the representations of symmetric groups in the [representation theory volume](../mathlib-representation-theory/index.html).

@@ -1,0 +1,1 @@
+Mathlib derives it from a multiple elimination statement proved with the closure operator: $e$ lies in the closure of $C_2 \setminus \{e\}$, so $(C_1 \cup C_2) \setminus \{e\}$ spans $C_1$, and since $C_1 \setminus \{f\}$ is independent but $C_1$ is not, $f$ lies in the closure of $(C_1 \cup C_2) \setminus \{e, f\}$, which yields a circuit through $f$ avoiding $e$.

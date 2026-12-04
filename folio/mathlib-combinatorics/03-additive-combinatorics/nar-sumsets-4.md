@@ -1,0 +1,1 @@
+The modules of this thread define doubling constants, additive energy and Freiman homomorphisms, prove the Ruzsa and Plünnecke inequalities and the covering lemma, and study approximate subgroups and sets of small tripling.

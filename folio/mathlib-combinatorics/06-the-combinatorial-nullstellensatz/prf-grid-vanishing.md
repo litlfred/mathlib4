@@ -1,0 +1,1 @@
+Induct on the number of variables. Write $P$ as a polynomial in the last variable $x_n$ with coefficients polynomials in the others. For each point of the smaller grid, the resulting one-variable polynomial has degree less than $|S_n|$ and vanishes on $S_n$, so all its coefficients vanish; by induction each coefficient polynomial is zero.

@@ -1,0 +1,1 @@
+Each time the trail passes through $w$ it uses two edges at $w$, one to enter and one to leave, and every edge at $w$ is used exactly once. So the degree of $w$ is even, except that the first edge leaves $u$ without having entered and the last enters $v$ without leaving, which changes the parity at $u$ and at $v$ unless $u = v$.

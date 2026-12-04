@@ -1,0 +1,1 @@
+Apply the Hales–Jewett theorem to $S^\iota$ with the colouring $v \mapsto C(\sum_i v_i)$. A monochromatic line with $a$ moving coordinates and fixed coordinates summing to $b$ maps $x \in S$ to a point whose coordinates sum to $a x + b$, so these elements all have the same colour.

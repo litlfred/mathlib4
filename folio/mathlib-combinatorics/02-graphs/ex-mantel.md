@@ -1,0 +1,1 @@
+For $r = 2$ Turán's theorem is Mantel's theorem of 1907: a triangle-free graph on $n$ vertices has at most $\lfloor n^2/4 \rfloor$ edges, with equality only for the complete bipartite graph with parts of sizes $\lfloor n/2 \rfloor$ and $\lceil n/2 \rceil$. For $n = 5$ the bound is $6$, attained by $K_{2,3}$, while the $5$-cycle is triangle-free with only $5$ edges.

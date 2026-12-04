@@ -1,0 +1,1 @@
+Hindman's theorem asks for more than a progression: an infinite sequence all of whose finite sums of distinct terms have the same colour. No elementary proof is known to be short, and Mathlib follows the proof of Galvin and Glazer with idempotent ultrafilters from the [order volume](../mathlib-order/index.html).

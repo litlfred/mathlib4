@@ -1,0 +1,1 @@
+The polynomial method proves combinatorial statements by encoding a configuration as a polynomial. The first step is that a polynomial of low degree in each variable cannot vanish on a large grid without being zero, which generalises the fact that a nonzero one-variable polynomial has at most its degree as number of roots.

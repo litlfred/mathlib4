@@ -1,0 +1,1 @@
+An element $x$ of the union belongs to $S_j$ exactly for $j$ in some nonempty set $K \subseteq s$, and it is counted on the right once for each nonempty $J \subseteq K$, with sign $(-1)^{|J|+1}$. Since $\sum_{J \subseteq K} (-1)^{|J|} = (1 - 1)^{|K|} = 0$, the nonempty subsets contribute $1$ in total.

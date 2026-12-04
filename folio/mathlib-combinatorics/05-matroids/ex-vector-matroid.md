@@ -1,0 +1,1 @@
+The columns of a matrix over a field, with the linearly independent subsets as independent sets, form a matroid whose rank is the rank of the matrix. The edges of a graph, with the forests as independent sets, form the graphic matroid, whose bases on a connected graph are the spanning trees, of size $n - 1$ by the tree theorem of chapter 2, and whose circuits are the cycles.

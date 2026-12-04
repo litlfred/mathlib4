@@ -1,0 +1,1 @@
+The partitions of $5$ into odd parts are $5$, $3 + 1 + 1$ and $1 + 1 + 1 + 1 + 1$, and those into distinct parts are $5$, $4 + 1$ and $3 + 2$. Glaisher's bijection merges equal parts in pairs: $1 + 1 + 1 + 1 + 1$ becomes $2 + 2 + 1$ and then $4 + 1$, and $3 + 1 + 1$ becomes $3 + 2$.

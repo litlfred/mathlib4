@@ -1,0 +1,1 @@
+In the cyclic group $\mathbb{Z}/p$ of prime order there are no proper subgroups to absorb sums, and sumsets are always large. The precise lower bound is the oldest theorem of additive combinatorics, proved by Cauchy in 1813 and rediscovered by Davenport.

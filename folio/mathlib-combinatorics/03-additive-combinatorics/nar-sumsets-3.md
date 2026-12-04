@@ -1,0 +1,1 @@
+Plünnecke's inequality is the first step towards Freiman's theorem, which describes the sets with small doubling, and progressions and subgroups are the examples that motivate it, as the example explains.

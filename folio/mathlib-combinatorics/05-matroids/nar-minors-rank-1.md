@@ -1,0 +1,1 @@
+The rank function assigns to each subset the size of its largest independent subset. For vectors it is the dimension of the span, and its key property is submodularity, the inequality that also governs entropy and cut functions.

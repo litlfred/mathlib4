@@ -1,0 +1,1 @@
+Recursive structure is the fourth principle. Objects that split into two smaller objects of the same kind, such as binary trees split at the root, are counted by a convolution recurrence, and the Catalan numbers are the basic example.

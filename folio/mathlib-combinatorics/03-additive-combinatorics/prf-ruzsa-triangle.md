@@ -1,0 +1,1 @@
+For each element $x$ of $A - C$ choose a representation $x = a - c$. The map $(x, b) \mapsto (a - b, c - b)$ from $(A - C) \times B$ to $(A - B) \times (C - B)$ is injective, since the pair determines $x$ as the difference of its coordinates, and then $a$, $c$ and $b$.

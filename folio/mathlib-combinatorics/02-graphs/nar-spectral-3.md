@@ -1,0 +1,1 @@
+The Laplacian matrix subtracts adjacency from degree, and its quadratic form measures how much a function on the vertices varies along edges. Its kernel sees connectivity exactly, which is the starting point of spectral graph theory in the [linear algebra volume](../mathlib-linear-algebra/index.html).

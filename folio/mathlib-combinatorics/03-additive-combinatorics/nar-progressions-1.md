@@ -1,0 +1,1 @@
+Dense sets of integers are expected to contain additive patterns, and the simplest is a three-term arithmetic progression $a, a + d, a + 2d$. The sets that avoid them are named first, since the main question is how large they can be.

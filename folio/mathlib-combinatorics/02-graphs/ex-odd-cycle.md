@@ -1,0 +1,1 @@
+The cycle $C_n$ on $n$ vertices is bipartite exactly when $n$ is even: for even $n$ alternate the two colours around the cycle, and for odd $n$ the cycle itself is a closed walk of odd length. Trees have no cycles at all and are therefore always bipartite.

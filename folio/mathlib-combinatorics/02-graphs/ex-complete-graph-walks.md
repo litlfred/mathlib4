@@ -1,0 +1,1 @@
+The adjacency matrix of $K_n$ is $J - I$, with $J$ the all-ones matrix. Since $J^2 = nJ$, one computes $(J - I)^k = \frac{(n-1)^k - (-1)^k}{n} J + (-1)^k I$, so the number of closed walks of length $k$ at a vertex is $\frac{(n-1)^k + (-1)^k (n-1)}{n}$. For $n = 3$ and $k = 3$ this gives $2$, the two orientations of the triangle.

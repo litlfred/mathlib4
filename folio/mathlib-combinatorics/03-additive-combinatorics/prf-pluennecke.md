@@ -1,0 +1,1 @@
+Petridis's lemma is the key step: choose a nonempty $X \subseteq A$ minimising $|X + B|/|X|$, with minimum $K' \le K$; then $|X + B + C| \le K' |X + C|$ for every $C$, by induction on $|C|$. Iterating gives $|X + nB| \le K^n |X|$, and the Ruzsa triangle inequality combines a sum with $m$ copies and one with $n$ copies into the difference set.

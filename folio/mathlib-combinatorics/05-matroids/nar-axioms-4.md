@@ -1,0 +1,1 @@
+Complements of bases are again the bases of a matroid, the dual matroid, and this duality has no analogue for general independence systems. It is one of the reasons matroids are the right abstraction.

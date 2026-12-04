@@ -1,0 +1,1 @@
+Induct on $n$. A walk of length $n + 1$ from $u$ to $v$ is a step from $u$ to a neighbour $w$ followed by a walk of length $n$ from $w$ to $v$, so the count is $\sum_w A_{uw} (A^n)_{wv} = (A^{n+1})_{uv}$.

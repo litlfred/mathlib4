@@ -1,0 +1,1 @@
+Give each finite set of values the discrete topology. By Tychonoff's theorem the product of these finite sets is compact, and the sets $\{f : \exists t \supseteq s, f|_s = g_t|_s\}$ are closed and have the finite intersection property, since $g_{s_1 \cup \cdots \cup s_k}$ belongs to the sets for $s_1, \dots, s_k$. Any point in their intersection is the required $\chi$.

@@ -1,0 +1,1 @@
+The removal lemma is the bridge to additive combinatorics: chapter 3 deduces Roth's theorem on arithmetic progressions from it. The modules of this thread prove Turán's theorem, the regularity lemma, triangle counting and the removal lemma.

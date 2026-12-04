@@ -1,0 +1,1 @@
+The list consisting of $n - 1$ copies of $0$ and $n - 1$ copies of $1$ in $\mathbb{Z}/n$ has $2n - 2$ elements, and any $n$ of them contain $k$ ones with $1 \le k \le n - 1$, whose sum $k$ is not zero. So the Erdős–Ginzburg–Ziv theorem is sharp.

@@ -1,0 +1,1 @@
+The quadratic form of the Laplacian is $x^{\mathsf T} L x = \sum_{\{u,v\} \text{ edge}} (x_u - x_v)^2$, so $Lx = 0$ exactly when $x$ is constant along every edge, hence constant on each connected component. The indicator vectors of the components therefore form a basis of the kernel.

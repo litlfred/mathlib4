@@ -1,0 +1,1 @@
+Each edge $\{u, v\}$ is counted once in the degree of $u$ and once in the degree of $v$; Mathlib counts the darts, the oriented edges, once by their starting vertex and once by their underlying edge. Reducing the identity modulo $2$ shows that the sum of the odd degrees is even, so there is an even number of them (`SimpleGraph.even_card_odd_degree_vertices`).

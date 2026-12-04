@@ -1,0 +1,1 @@
+The integers whose base-$3$ digits are only $0$ and $1$ form a 3AP-free set: in $a + c = 2b$ no carries occur, so $a$ and $c$ agree digit by digit with $b$. Below $3^k$ this gives $2^k = N^{\log_3 2} \approx N^{0.63}$ elements, a polynomial density loss, while Behrend's spheres lose only a factor $e^{-c\sqrt{\log N}}$.

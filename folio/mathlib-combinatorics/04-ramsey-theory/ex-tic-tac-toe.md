@@ -1,0 +1,1 @@
+Take $\alpha = \{1, 2, 3\}$ and two colours. The board $\alpha^\iota$ is a tic-tac-toe board in dimension $|\iota|$, and combinatorial lines are winning lines such as $(x, 2, x)$, though not every geometric line is combinatorial. The theorem says that in high enough dimension the game cannot end in a draw, so the first player wins by strategy stealing.
