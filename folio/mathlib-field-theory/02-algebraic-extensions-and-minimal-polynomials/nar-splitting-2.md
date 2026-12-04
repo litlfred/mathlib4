@@ -1,0 +1,1 @@
+Uniqueness up to isomorphism is the right notion here, since the isomorphism is not unique: its different choices are exactly the automorphisms that Galois theory studies in chapter 4. The modules of this thread define and construct splitting fields.

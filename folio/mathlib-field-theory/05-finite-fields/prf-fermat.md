@@ -1,0 +1,1 @@
+For $a \ne 0$, the order of $a$ in the group $K^\times$ of order $q - 1$ divides $q - 1$, by Lagrange's theorem in the group theory volume, so $a^{q-1} = 1$ and $a^q = a$. For $a = 0$ the equation is trivial.

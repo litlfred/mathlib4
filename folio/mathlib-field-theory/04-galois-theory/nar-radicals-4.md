@@ -1,0 +1,1 @@
+To show that a particular polynomial is not solvable by radicals one must compute its Galois group, and for quintics with exactly three real roots this is a short argument with complex conjugation and Cauchy's theorem.

@@ -1,0 +1,1 @@
+With the count in hand, the fixed fields of chapter 1 and the automorphism groups of this chapter become inverse to each other. This is the fundamental theorem of Galois theory, which turns the lattice of intermediate fields into the lattice of subgroups of a finite group.

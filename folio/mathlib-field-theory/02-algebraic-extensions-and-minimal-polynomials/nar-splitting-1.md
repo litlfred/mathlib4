@@ -1,0 +1,1 @@
+To speak of all the roots of a polynomial one needs a field that contains them. A splitting field is the smallest such field, and its existence and uniqueness are what make the Galois group of a polynomial well defined.

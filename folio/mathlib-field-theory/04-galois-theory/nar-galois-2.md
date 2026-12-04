@@ -1,0 +1,1 @@
+Mathlib states the definition as a conjunction of two conditions studied earlier in the volume, and recovers the classical characterisations from it, so that one can verify whichever is most convenient in a given situation.

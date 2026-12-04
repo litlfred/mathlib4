@@ -1,0 +1,1 @@
+The modules of this thread define intermediate fields and adjunction, relate adjoined fields to adjoined algebras, prove the finiteness results along towers, and define relative degrees, linear disjointness and the prime subfield.

@@ -16,5 +16,6 @@ export default paper({
     chapterRef({ dir: "04-galois-theory" }),
     chapterRef({ dir: "05-finite-fields" }),
     chapterRef({ dir: "06-rational-functions-and-differential-fields" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

@@ -1,0 +1,1 @@
+A primitive element turns an extension into $K[X]/(f)$ for a single polynomial $f$, which is how fields are represented in computer algebra. The example finds one for the biquadratic field explicitly and recovers the generators from it.

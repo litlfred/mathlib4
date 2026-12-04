@@ -1,0 +1,1 @@
+The rational function field $K(X)$ is the simplest field that is not algebraic over $K$, and every finitely generated field contains copies of it. Its subfields are surprisingly restricted, as Lüroth discovered in 1876.

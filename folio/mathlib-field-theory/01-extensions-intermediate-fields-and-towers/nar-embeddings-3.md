@@ -1,0 +1,1 @@
+The modules of this thread prove Artin's lemma, extend embeddings across algebraic extensions, count embeddings of infinite extensions, and determine which cardinalities a field can have, completing the general theory of extensions.

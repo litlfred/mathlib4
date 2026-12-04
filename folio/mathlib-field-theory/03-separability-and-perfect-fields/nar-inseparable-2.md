@@ -1,0 +1,1 @@
+Fields of characteristic zero and finite fields are perfect, which is why separability rarely appears in number theory and coding theory. The example shows the Frobenius map at work in the field with nine elements.

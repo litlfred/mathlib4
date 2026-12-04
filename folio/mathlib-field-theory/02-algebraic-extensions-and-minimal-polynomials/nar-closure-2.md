@@ -1,0 +1,1 @@
+The construction depends on choices of maximal ideals, so one needs to know that the result does not. Algebraic closures, like splitting fields, are unique up to an isomorphism that fixes the base field.

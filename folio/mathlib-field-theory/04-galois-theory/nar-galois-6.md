@@ -1,0 +1,1 @@
+The Galois group acts on the extension as a group of linear maps, so the extension is a representation of the group over the base field. The normal basis theorem identifies which representation it is: the regular one.

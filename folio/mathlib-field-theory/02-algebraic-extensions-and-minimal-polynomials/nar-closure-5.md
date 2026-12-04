@@ -1,0 +1,1 @@
+The classification also says that all algebraically closed fields of a given characteristic satisfy the same first-order sentences. This transfer principle, from the [model theory volume](../mathlib-model-theory/index.html), proves a theorem about polynomial maps by reducing it to finite fields.

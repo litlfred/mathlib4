@@ -1,0 +1,1 @@
+Since a field with $q$ elements is the splitting field of $X^q - X$, the uniqueness of splitting fields from chapter 2 shows that it is determined by its size. This completes the classification of finite fields.

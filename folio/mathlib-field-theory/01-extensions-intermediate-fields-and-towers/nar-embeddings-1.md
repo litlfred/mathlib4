@@ -1,0 +1,1 @@
+Extensions also arise from symmetry. When a group acts on a field by automorphisms, the elements fixed by every group element form a subfield, and the extension of that fixed field is controlled by the group. Artin's lemma makes this precise for finite groups.

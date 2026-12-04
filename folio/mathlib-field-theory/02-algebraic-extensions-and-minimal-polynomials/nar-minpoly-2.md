@@ -1,0 +1,1 @@
+The minimal polynomial exists because the polynomials vanishing at the element form an ideal of $K[X]$, a principal ideal domain, and it generates this ideal. Two properties follow at once from that description, and they are used throughout the volume.

@@ -1,0 +1,1 @@
+Geometrically, Lüroth's theorem says that a curve that is the image of a nonconstant map from the projective line is itself a projective line. The example computes generators for some subfields, as the theorem says one is always enough.

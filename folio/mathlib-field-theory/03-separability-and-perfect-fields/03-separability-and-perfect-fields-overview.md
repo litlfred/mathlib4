@@ -1,12 +1,11 @@
+A polynomial is separable when its roots in a splitting field are distinct, and an algebraic element is separable when its minimal polynomial is. Over the rationals every irreducible polynomial is separable, so the notion is invisible in a first course; it matters in positive characteristic, where $X^p - t$ over $\mathbb{F}_p(t)$ is irreducible and has a single root of multiplicity $p$. Separability is what makes the counting of Galois theory work: a finite extension has at most as many embeddings into an algebraic closure as its degree, with equality exactly when it is separable. Fields over which every algebraic extension is separable are called perfect, and they include every field of characteristic zero and every finite field. Mathlib develops separable polynomials and extensions, separable and inseparable degrees, separable and perfect closures, purely inseparable extensions, and separably generated extensions, which lie between separability and transcendence.
+
+**Key results.** [An irreducible polynomial is separable iff its derivative is nonzero](#thm:separable-iff-derivative); [Over a perfect field every irreducible polynomial is separable](#thm:perfect-separable); [The separable degree is multiplicative in towers](#thm:separable-degree-tower); [A finite extension is separable iff its separable degree equals its degree](#thm:separable-degree-eq).
+
 A polynomial is separable when it has no repeated roots. Every algebraic extension of a perfect field, such as a field of characteristic zero or a finite field, is separable.
 
 This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. V, §7–§8.
 
-Its principal modules describe themselves as follows.
-
-- **`IsPerfectClosure` predicate** (`Mathlib.FieldTheory.IsPerfectClosure`): This file contains `IsPerfectClosure` which asserts that `L` is a perfect closure of `K` under a ring homomorphism `i : K →+* L`, as well as its basic properties.
-- **Basic results about purely inseparable extensions** (`Mathlib.FieldTheory.PurelyInseparable.Basic`): This file contains basic definitions and results about purely inseparable extensions.
-- **Separable polynomials** (`Mathlib.FieldTheory.Separable`): We define a polynomial to be separable if it is coprime with its derivative.
-- **Separable degree** (`Mathlib.FieldTheory.SeparableDegree`): This file contains basics about the separable degree of a field extension.
+It follows 2 threads in turn: [separable polynomials and the separable degree](#sec:03-separability-and-perfect-fields-separable) and [perfect fields and purely inseparable extensions](#sec:03-separability-and-perfect-fields-inseparable). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 14 modules of `Mathlib.FieldTheory`, listed with links to their Lean documentation at the end of the chapter.

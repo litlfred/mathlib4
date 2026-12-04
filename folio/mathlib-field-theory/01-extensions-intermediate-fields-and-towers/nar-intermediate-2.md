@@ -1,0 +1,1 @@
+Intermediate fields form a complete lattice, whose meet is intersection and whose join is the compositum. Every intermediate field is in particular a vector space over $K$, and the dimensions of these spaces are the degrees that measure how large the extensions are. The first theorem about degrees says how they combine along a tower.

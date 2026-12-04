@@ -1,0 +1,1 @@
+The infinite theory is how number theory studies all extensions of a field at once, through the absolute Galois group of the [number theory volume](../mathlib-number-theory/index.html). The modules of this thread define the Krull topology, prove that Galois groups are profinite and prove the infinite fundamental theorem.

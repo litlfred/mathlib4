@@ -1,0 +1,1 @@
+The theorem reduces questions about fields to questions about finite groups, which can be answered by the methods of the [group theory volume](../mathlib-group-theory/index.html). The splitting field of $X^3 - 2$ is the standard first example of the correspondence.

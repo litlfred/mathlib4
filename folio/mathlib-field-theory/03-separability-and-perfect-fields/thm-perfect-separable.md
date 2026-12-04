@@ -1,0 +1,3 @@
+If $K$ is a perfect field, every irreducible polynomial over $K$ is separable. Fields of characteristic zero are perfect (`PerfectField.ofCharZero`), and so are finite fields (`PerfectField.ofFinite`).
+
+*Lean:* `PerfectField.separable_of_irreducible`.

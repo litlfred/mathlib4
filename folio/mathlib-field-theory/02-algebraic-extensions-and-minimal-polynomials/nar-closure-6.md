@@ -1,0 +1,1 @@
+The modules of this thread define algebraically closed fields and algebraic closures, construct them, classify them, prove the spectral mapping theorem and the Ax–Grothendieck theorem, and introduce real closed fields.

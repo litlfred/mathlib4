@@ -1,0 +1,1 @@
+Normal bases are used in arithmetic over finite fields, where the Frobenius automorphism acts on them by a cyclic shift. The modules of this thread define Galois extensions and Galois groups of polynomials, and prove the fundamental and normal basis theorems.

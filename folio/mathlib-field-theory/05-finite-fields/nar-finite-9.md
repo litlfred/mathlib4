@@ -1,0 +1,1 @@
+The modules of this thread prove the structure of finite fields and their extensions, construct Galois fields, study polynomial functions, traces and valuations, and prove the Chevalley–Warning theorem.

@@ -1,0 +1,1 @@
+Since $E/F$ is separable, by chapter 3 it has $[E : F]$ distinct $F$-embeddings into an algebraic closure. Since it is normal, each embedding has image $E$, because it sends every element to a root of the same minimal polynomial, all of whose roots lie in $E$. So the embeddings are automorphisms of $E$, and there are $[E : F]$ of them.

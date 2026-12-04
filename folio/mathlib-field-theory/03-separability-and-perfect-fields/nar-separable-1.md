@@ -1,0 +1,1 @@
+Galois theory counts automorphisms, and the count works only when polynomials have distinct roots. A polynomial with this property is separable, and the definition Mathlib uses can be checked without knowing the roots.

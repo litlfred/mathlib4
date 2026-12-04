@@ -1,0 +1,1 @@
+Arithmetic in finite fields also counts solutions of equations. The Chevalley–Warning theorem shows that systems of polynomial equations with few variables relative to their degree have a number of solutions divisible by the characteristic.
