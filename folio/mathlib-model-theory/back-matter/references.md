@@ -1,4 +1,4 @@
-- J. Ax, The elementary theory of finite fields. *Ann. of Math.* 88 (1968), 239–271.
+- J. Ax, The elementary theory of finite [fields](../mathlib-algebra/index.html#term-field). *Ann. of Math.* 88 (1968), 239–271.
 - C. C. Chang and H. J. Keisler, *Model Theory*. North-Holland, 3rd ed. 1990.
 - R. Fraïssé, Sur l'extension aux relations de quelques propriétés des ordres. *Ann. Sci. ÉNS* 71 (1954), 363–388.
 - S. Ginsburg and E. H. Spanier, Semigroups, Presburger formulas, and languages. *Pacific J. Math.* 16 (1966), 285–296.

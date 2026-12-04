@@ -1,6 +1,6 @@
 ## Motivation
 
-Model theory studies the relation between sentences and the :refterm[structures]{#structure} that satisfy them. Its basic theorems are about first-order logic in general, but its strength is in applications: once a theory is shown to be complete, a statement can be proved in whichever of its models is most convenient. Mathlib's `ModelTheory` library builds first-order syntax and semantics for arbitrary languages, proves the compactness and Löwenheim–Skolem theorems, and applies them to dense linear orders, algebraically closed fields and Presburger arithmetic.
+Model theory studies the relation between sentences and the :refterm[structures]{#structure} that satisfy them. Its basic theorems are about first-order logic in general, but its strength is in applications: once a theory is shown to be complete, a statement can be proved in whichever of its models is most convenient. Mathlib's `ModelTheory` library builds first-order syntax and semantics for arbitrary languages, proves the compactness and Löwenheim–Skolem theorems, and applies them to dense linear orders, algebraically closed [fields](../mathlib-algebra/index.html#term-field) and Presburger arithmetic.
 
 ## Key results
 
