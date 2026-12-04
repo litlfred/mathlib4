@@ -4,7 +4,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 |---|---|---|
 | `Mathlib.Data.Fin.Basic` | The finite type with `n` elements | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Basic.html) |
 | `Mathlib.Data.Fin.Embedding` | Embeddings of `Fin n` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Embedding.html) |
-| `Mathlib.Data.Fin.EquivOfInjective` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/EquivOfInjective.html) |
+| `Mathlib.Data.Fin.EquivOfInjective` | Deprecated since 2026-08-26: superseded by `Data.Fin.SuccPred`, `Logic.Equiv.Set` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/EquivOfInjective.html) |
 | `Mathlib.Data.Fin.Fin2` | Inductive type variant of `Fin` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Fin2.html) |
 | `Mathlib.Data.Fin.FlagRange` | Range of `f : Fin (n + 1) → α` as a `Flag` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/FlagRange.html) |
 | `Mathlib.Data.Fin.Init` | Basic operations on bounded natural numbers. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Init.html) |
@@ -12,7 +12,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.Fin.Pigeonhole` | Pigeonhole-like results for Fin | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Pigeonhole.html) |
 | `Mathlib.Data.Fin.Rev` | Reverse on `Fin n` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Rev.html) |
 | `Mathlib.Data.Fin.SuccPred` | Successors and predecessor operations of `Fin n` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/SuccPred.html) |
-| `Mathlib.Data.Fin.SuccPredOrder` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/SuccPredOrder.html) |
+| `Mathlib.Data.Fin.SuccPredOrder` | Deprecated since 2026-09-30: superseded by `Order.SuccPred.Fin` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/SuccPredOrder.html) |
 | `Mathlib.Data.Fin.Tuple.Basic` | Operation on tuples | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Basic.html) |
 | `Mathlib.Data.Fin.Tuple.BubbleSortInduction` | "Bubble sort" induction | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/BubbleSortInduction.html) |
 | `Mathlib.Data.Fin.Tuple.Curry` | Currying and uncurrying of n-ary functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Curry.html) |
@@ -107,7 +107,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.Fintype.Sigma` | fintype instances for sigma types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Sigma.html) |
 | `Mathlib.Data.Fintype.Sort` | Sorting a finite type | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Sort.html) |
 | `Mathlib.Data.Fintype.Sum` | Fintypes and sum types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Sum.html) |
-| `Mathlib.Data.Fintype.Units` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Units.html) |
+| `Mathlib.Data.Fintype.Units` | Deprecated since 2026-06-05: superseded by `Algebra.GroupWithZero.Units.Fintype` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Units.html) |
 | `Mathlib.Data.Fintype.Vector` | `Vector α n` and `Sym α n` are fintypes when `α` is. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Vector.html) |
 | `Mathlib.Data.Fintype.WithTopBot` | Fintype instances for `WithTop α` and `WithBot α` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/WithTopBot.html) |
 | `Mathlib.Data.Multiset.AddSub` | Sum and difference of multisets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/AddSub.html) |
@@ -128,7 +128,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.Multiset.Lattice` | Lattice operations on multisets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Lattice.html) |
 | `Mathlib.Data.Multiset.MapFold` | Mapping and folding multisets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/MapFold.html) |
 | `Mathlib.Data.Multiset.NatAntidiagonal` | Antidiagonals in ℕ × ℕ as multisets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/NatAntidiagonal.html) |
-| `Mathlib.Data.Multiset.OrderedMonoid` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/OrderedMonoid.html) |
+| `Mathlib.Data.Multiset.OrderedMonoid` | Deprecated since 2026-09-30: superseded by `Algebra.Order.Monoid.Multiset` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/OrderedMonoid.html) |
 | `Mathlib.Data.Multiset.Pairwise` | Pairwise relations on a multiset | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Pairwise.html) |
 | `Mathlib.Data.Multiset.Pi` | The Cartesian product of multisets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Pi.html) |
 | `Mathlib.Data.Multiset.Powerset` | The powerset of a multiset | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Powerset.html) |
@@ -147,4 +147,4 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.Sym.Sym2.Card` | Cardinality of `Sym2` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Sym2/Card.html) |
 | `Mathlib.Data.Sym.Sym2.Finsupp` | Finitely supported functions from the symmetric square | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Sym2/Finsupp.html) |
 | `Mathlib.Data.Sym.Sym2.Init` | Sym2 Rule Set | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Sym2/Init.html) |
-| `Mathlib.Data.Sym.Sym2.Order` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Sym2/Order.html) |
+| `Mathlib.Data.Sym.Sym2.Order` | Deprecated since 2026-09-30: superseded by `Order.Sym2` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Sym2/Order.html) |

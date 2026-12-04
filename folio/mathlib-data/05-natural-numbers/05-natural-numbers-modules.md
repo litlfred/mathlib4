@@ -8,7 +8,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.ENat.Lattice` | Extended natural numbers form a complete linear order | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/Lattice.html) |
 | `Mathlib.Data.ENat.Monoid` | `LinearOrderedAddCommMonoidWithTop` structure on `ENat` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/Monoid.html) |
 | `Mathlib.Data.ENat.Pow` | Powers of extended natural numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/Pow.html) |
-| `Mathlib.Data.ENat.SuccOrder` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/SuccOrder.html) |
+| `Mathlib.Data.ENat.SuccOrder` | Deprecated since 2026-09-30: superseded by `Order.SuccPred.ENat` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/SuccOrder.html) |
 | `Mathlib.Data.Nat.Basic` | Basic operations on the natural numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Basic.html) |
 | `Mathlib.Data.Nat.BinaryRec` | Binary recursion on `Nat` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/BinaryRec.html) |
 | `Mathlib.Data.Nat.BitIndices` | Bit Indices | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/BitIndices.html) |
@@ -25,7 +25,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.Nat.Cast.Pi` | Cast of natural numbers to function types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Pi.html) |
 | `Mathlib.Data.Nat.Cast.Prod` | The product of two `AddMonoidWithOne`s. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Prod.html) |
 | `Mathlib.Data.Nat.Cast.SetInterval` | Images of intervals under `Nat.cast : ℕ → ℤ` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/SetInterval.html) |
-| `Mathlib.Data.Nat.Cast.Synonym` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Synonym.html) |
+| `Mathlib.Data.Nat.Cast.Synonym` | Deprecated since 2026-05-30: superseded by `Data.Nat.Cast.Defs`, `Order.Lex`, `Order.OrderDual` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Synonym.html) |
 | `Mathlib.Data.Nat.Cast.WithTop` | Lemma about the coercion `ℕ → WithBot ℕ`. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/WithTop.html) |
 | `Mathlib.Data.Nat.ChineseRemainder` | Chinese Remainder Theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ChineseRemainder.html) |
 | `Mathlib.Data.Nat.Choose.Basic` | Binomial coefficients | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Basic.html) |
@@ -68,7 +68,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.Nat.GCD.Prime` | Lemmas related to `Nat.Prime` and `lcm` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/GCD/Prime.html) |
 | `Mathlib.Data.Nat.Hyperoperation` | Hyperoperation sequence | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Hyperoperation.html) |
 | `Mathlib.Data.Nat.Init` | Basic operations on the natural numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Init.html) |
-| `Mathlib.Data.Nat.Lattice` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Lattice.html) |
+| `Mathlib.Data.Nat.Lattice` | Deprecated since 2026-06-09: superseded by `Order.Lattice.Nat` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Lattice.html) |
 | `Mathlib.Data.Nat.Log` | Natural number logarithms | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Log.html) |
 | `Mathlib.Data.Nat.MaxPowDiv` | The maximal power of one natural number dividing another | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/MaxPowDiv.html) |
 | `Mathlib.Data.Nat.MaxPrimeFac` | Greatest prime factor of a natural number | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/MaxPrimeFac.html) |
@@ -94,7 +94,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.Nat.Size` | Lemmas about `Nat.size` and `Nat.shiftLeft` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Size.html) |
 | `Mathlib.Data.Nat.Sqrt` | Properties of the natural number square root function. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Sqrt.html) |
 | `Mathlib.Data.Nat.Squarefree` | Lemmas about squarefreeness of natural numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Squarefree.html) |
-| `Mathlib.Data.Nat.SuccPred` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/SuccPred.html) |
+| `Mathlib.Data.Nat.SuccPred` | Deprecated since 2026-09-30: superseded by `Order.SuccPred.Nat` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/SuccPred.html) |
 | `Mathlib.Data.Nat.Totient` | Euler's totient function | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Totient.html) |
 | `Mathlib.Data.Nat.Upto` | `Nat.Upto` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Upto.html) |
 | `Mathlib.Data.Nat.WithBot` | `WithBot ℕ` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/WithBot.html) |
@@ -110,6 +110,6 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.PNat.Find` | Explicit least witnesses to existentials on positive natural numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Find.html) |
 | `Mathlib.Data.PNat.Interval` | Finite intervals of positive naturals | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Interval.html) |
 | `Mathlib.Data.PNat.Notation` | Definition and notation for positive natural numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Notation.html) |
-| `Mathlib.Data.PNat.Order` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Order.html) |
+| `Mathlib.Data.PNat.Order` | Deprecated since 2026-09-30: superseded by `Order.SuccPred.PNat` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Order.html) |
 | `Mathlib.Data.PNat.Prime` | Primality and GCD on pnat | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Prime.html) |
 | `Mathlib.Data.PNat.Xgcd` | Euclidean algorithm for ℕ | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Xgcd.html) |

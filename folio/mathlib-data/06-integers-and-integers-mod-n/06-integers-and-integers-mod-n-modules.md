@@ -2,7 +2,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 
 | Module | Subject | Lean |
 |---|---|---|
-| `Mathlib.Data.Int.AbsoluteValue` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/AbsoluteValue.html) |
+| `Mathlib.Data.Int.AbsoluteValue` | Deprecated since 2026-09-30: superseded by `Algebra.Order.AbsoluteValue.Int` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/AbsoluteValue.html) |
 | `Mathlib.Data.Int.Associated` | Associated elements and the integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Associated.html) |
 | `Mathlib.Data.Int.Basic` | Basic operations on the integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Basic.html) |
 | `Mathlib.Data.Int.Bitwise` | Bitwise operations on integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Bitwise.html) |
@@ -14,14 +14,14 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.Int.Cast.Pi` | Cast of integers to function types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Cast/Pi.html) |
 | `Mathlib.Data.Int.Cast.Prod` | The product of two `AddGroupWithOne`s. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Cast/Prod.html) |
 | `Mathlib.Data.Int.CharZero` | Injectivity of `Int.Cast` into characteristic zero rings and fields. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/CharZero.html) |
-| `Mathlib.Data.Int.ConditionallyCompleteOrder` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/ConditionallyCompleteOrder.html) |
+| `Mathlib.Data.Int.ConditionallyCompleteOrder` | Deprecated since 2026-09-30: superseded by `Order.Int.ConditionallyCompleteOrder` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/ConditionallyCompleteOrder.html) |
 | `Mathlib.Data.Int.DivMod` | Basic lemmas about division and modulo for integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/DivMod.html) |
 | `Mathlib.Data.Int.Fib.Basic` | Fibonacci numbers extended onto the integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Fib/Basic.html) |
 | `Mathlib.Data.Int.Fib.Lemmas` | Cassini and Catalan identities for the Fibonacci numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Fib/Lemmas.html) |
 | `Mathlib.Data.Int.GCD` | Extended GCD and divisibility over ℤ | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/GCD.html) |
 | `Mathlib.Data.Int.Init` | Basic operations on the integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Init.html) |
 | `Mathlib.Data.Int.Interval` | Finite intervals of integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Interval.html) |
-| `Mathlib.Data.Int.LeastGreatest` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/LeastGreatest.html) |
+| `Mathlib.Data.Int.LeastGreatest` | Deprecated since 2026-09-30: superseded by `Order.Int.LeastGreatest` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/LeastGreatest.html) |
 | `Mathlib.Data.Int.Lemmas` | Miscellaneous lemmas about the integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Lemmas.html) |
 | `Mathlib.Data.Int.Log` | Integer logarithms in a field with respect to a natural base | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Log.html) |
 | `Mathlib.Data.Int.ModEq` | Congruences modulo an integer | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/ModEq.html) |
@@ -33,8 +33,8 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Data.Int.Order.Units` | Lemmas about units in `ℤ`, which interact with the order structure. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Order/Units.html) |
 | `Mathlib.Data.Int.Range` | Intervals in ℤ | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Range.html) |
 | `Mathlib.Data.Int.Sqrt` | Square root of integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Sqrt.html) |
-| `Mathlib.Data.Int.Star` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Star.html) |
-| `Mathlib.Data.Int.SuccPred` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/SuccPred.html) |
+| `Mathlib.Data.Int.Star` | Deprecated since 2026-09-30: superseded by `Algebra.Order.Star.Int` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Star.html) |
+| `Mathlib.Data.Int.SuccPred` | Deprecated since 2026-09-30: superseded by `Order.SuccPred.Int` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/SuccPred.html) |
 | `Mathlib.Data.Int.WithZero` | WithZero | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/WithZero.html) |
 | `Mathlib.Data.ZMod.Aut` | Automorphism Group of `ZMod`. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/Aut.html) |
 | `Mathlib.Data.ZMod.Basic` | Integers mod `n` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/Basic.html) |
