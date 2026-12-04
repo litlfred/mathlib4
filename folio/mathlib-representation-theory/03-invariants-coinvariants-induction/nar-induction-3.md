@@ -1,0 +1,1 @@
+Coinduction is the second way to promote a representation, by equivariant functions on the larger group, and it is adjoint to restriction on the other side. Shapiro's lemma of chapter 4 rests on this adjunction.

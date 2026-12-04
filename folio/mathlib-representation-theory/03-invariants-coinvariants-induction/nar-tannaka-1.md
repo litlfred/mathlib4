@@ -1,0 +1,1 @@
+Representations of a group can be studied without reference to the group, as a category with tensor products. Tannaka duality says that no information is lost: a finite group is recovered from its category of finite-dimensional representations together with the functor forgetting the action.

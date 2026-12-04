@@ -1,0 +1,1 @@
+Group cohomology is defined from cochains, functions on tuples of group elements with values in a representation, together with a coboundary operator that makes them into a complex. The cohomology of this complex is the cohomology of the group with coefficients in the representation.

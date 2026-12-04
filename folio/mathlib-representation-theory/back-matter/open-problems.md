@@ -1,0 +1,5 @@
+**Brauer's and Artin's induction theorems.** Every character of a finite group is an integral combination of characters induced from elementary subgroups (Brauer) and a rational combination of characters induced from cyclic subgroups (Artin). They are the bridge from local to global information about characters and are not yet in Mathlib; Frobenius reciprocity and the inner product of characters of chapters 2 and 3 are the ingredients.
+
+**Modular representation theory.** When the characteristic divides the group order, Maschke's theorem fails and representations no longer decompose into irreducibles. Brauer's theory of blocks and decomposition numbers describes what happens, and many basic questions remain open, among them Alperin's weight conjecture and Broué's abelian defect group conjecture.
+
+**Finiteness of the Tate–Shafarevich group.** Mathlib defines the Tate–Shafarevich group of a Galois module in chapter 4. For the Galois module of an elliptic curve over $\mathbb{Q}$ its finiteness is conjectured and known only when the analytic rank is at most one; it is part of the Birch and Swinnerton-Dyer conjecture.

@@ -1,0 +1,1 @@
+With these adjunctions, a character of a large group can be computed from characters of its subgroups. The modules of this thread define induction and coinduction and prove the three statements above.

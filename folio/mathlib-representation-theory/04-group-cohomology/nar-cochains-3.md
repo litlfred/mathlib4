@@ -1,0 +1,1 @@
+Mathlib also identifies group cohomology with $\mathrm{Ext}$ groups in the category of representations, through the standard resolution of the trivial representation, so that general [homological algebra](../mathlib-category-theory/index.html) applies. The modules of this thread give cochains, resolutions, homology and Tate cohomology.

@@ -1,0 +1,1 @@
+The test, together with the inner products with known irreducible characters, decomposes a given representation. The example applies it to the permutation representation of $S_3$ on three coordinates.

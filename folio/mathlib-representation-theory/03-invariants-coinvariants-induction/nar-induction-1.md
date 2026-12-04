@@ -1,0 +1,1 @@
+A representation of a subgroup can be promoted to a representation of the whole group by induction, and a representation of the group restricts to the subgroup. Frobenius discovered in 1898 that these two operations are adjoint, which lets a question about the large group be answered on the subgroup.

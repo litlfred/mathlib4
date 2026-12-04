@@ -1,0 +1,1 @@
+The modules of this thread build the standard representations, the constructions that combine them, and the translation of a representation into a module over the group algebra $k[G]$, which lets the theory of modules over rings be applied to groups. They also define the maps between representations that commute with the action.

@@ -1,0 +1,1 @@
+By Dedekind's independence of characters, the distinct automorphisms $h$ are linearly independent over $L$, so there is $z \in L$ with $\alpha = \sum_h f(h)\, h(z) \neq 0$. Applying $g$ and using the cocycle identity gives $g(\alpha) = \sum_h g(f(h))\, gh(z) = f(g)^{-1} \sum_h f(gh)\, gh(z) = f(g)^{-1} \alpha$, so $\beta = \alpha^{-1}$ satisfies $g(\beta)/\beta = f(g)$.

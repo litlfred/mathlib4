@@ -1,0 +1,1 @@
+Algebraic closure cannot be dropped from this statement. A rotation of the real plane has no real eigenvector, and the next example shows a two-dimensional irreducible representation of a cyclic group over the real numbers that splits once complex numbers are allowed.

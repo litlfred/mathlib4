@@ -1,0 +1,1 @@
+A $G$-map $f : \mathrm{Res}\, B \to A$ gives the $H$-map $b \mapsto (h \mapsto f(h b))$, whose values satisfy the defining condition of coinduction because $f$ is $G$-equivariant. Conversely evaluation at the identity recovers $f$.

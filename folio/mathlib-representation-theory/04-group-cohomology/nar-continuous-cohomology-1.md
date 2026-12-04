@@ -1,0 +1,1 @@
+Galois groups of infinite extensions are profinite, and their cohomology is computed with continuous cochains. The modules of this thread define continuous cohomology and the Tate–Shafarevich group of a Galois module, the subgroup of cohomology classes that vanish locally everywhere, which measures the failure of a local-to-global principle.

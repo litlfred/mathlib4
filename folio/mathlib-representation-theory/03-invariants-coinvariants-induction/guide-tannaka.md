@@ -1,0 +1,3 @@
+[`Tannaka`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Tannaka.html) proves Tannaka duality for finite groups over an integral domain: a finite group is isomorphic to the group of monoidal natural automorphisms of the forgetful functor from its finite-dimensional representations to modules. It shows that a group can be recovered from its category of representations together with the forgetful functor, the starting point of the reconstruction theorems for algebraic groups and of the theory of Tannakian categories.
+
+Judging by what these modules import, this part rests on [categories of representations](#sec:01-representations-and-their-morphisms-categories).

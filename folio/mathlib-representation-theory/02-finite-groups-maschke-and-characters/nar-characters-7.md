@@ -1,0 +1,1 @@
+Characters have strong arithmetic properties as well. Their values are sums of roots of unity, hence algebraic integers, which is the starting point of Burnside's proof that groups of order $p^a q^b$ are solvable.

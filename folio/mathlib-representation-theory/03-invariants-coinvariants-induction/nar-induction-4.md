@@ -1,0 +1,1 @@
+For a subgroup of finite index the two constructions coincide, so that induction is adjoint to restriction on both sides. This is the situation of finite groups, where the two notions are usually not distinguished.

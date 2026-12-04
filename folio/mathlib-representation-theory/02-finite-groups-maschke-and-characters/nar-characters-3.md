@@ -1,0 +1,1 @@
+Combining this with Schur's lemma from chapter 1 shows that the irreducible characters are orthonormal for this inner product. Distinct irreducible representations therefore have distinct characters, and every representation is determined up to isomorphism by its character.

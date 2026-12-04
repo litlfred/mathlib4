@@ -1,10 +1,9 @@
+A group is understood through the ways it acts, and the most tractable actions are linear: a representation lets each group element act by an invertible linear map on a vector space, so that questions about the group become questions of linear algebra. Representations of finite groups organise the character theory of chapter 2, representations of Galois groups are the coefficients of the cohomology of chapter 4, and representations of Lie groups are the symmetries of quantum mechanics. Mathlib works with representations in two languages, as homomorphisms $\rho : G \to \mathrm{End}_k(V)$ and as modules over the group algebra $k[G]$, and moves between them freely; it also packages representations into categories. The first structural fact is Schur's lemma, which says that irreducible representations admit very few morphisms, and it governs everything that follows.
+
+**Key results.** [Schur’s lemma](#thm:schur); [Schur’s lemma over an algebraically closed field](#thm:schur-closed); [Irreducible representations of commutative groups are one-dimensional](#thm:abelian-one-dim).
+
 This chapter is part of *Representation theory*. Its order of subjects follows P. Etingof et al., *Introduction to Representation Theory* (AMS 2011; arXiv:0901.0827), chap. 2.
 
-Its principal modules describe themselves as follows.
-
-- **Monoid representations** (`Mathlib.RepresentationTheory.Basic`): This file introduces monoid representations and their characters and defines a few ways to construct representations.
-- **Continuous representations** (`Mathlib.RepresentationTheory.Continuous.Basic`): This file defines continuous representations of a monoid `G` on a `R`-module `V` and related basic results.
-- **Intertwining maps** (`Mathlib.RepresentationTheory.Intertwining`): This file gives defines intertwining maps of representations (aka equivariant linear maps).
-- **`Rep k G` is the category of `k`-linear representations of `G`.** (`Mathlib.RepresentationTheory.Rep.Basic`): Given a `G`-representation `ρ` on a module `V`, you can construct the bundled representation as `Rep.of ρ`.
+It follows 4 threads in turn: [representations and intertwining maps](#sec:01-representations-and-their-morphisms-representations), [irreducible and semisimple representations](#sec:01-representations-and-their-morphisms-irreducible), [categories of representations](#sec:01-representations-and-their-morphisms-categories) and [continuous representations](#sec:01-representations-and-their-morphisms-continuous). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 16 modules of `Mathlib.RepresentationTheory`, listed with links to their Lean documentation at the end of the chapter.

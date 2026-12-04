@@ -1,0 +1,1 @@
+With the long exact sequence and Shapiro's lemma, cohomology can often be computed by reduction to subgroups and to simpler coefficients. The modules of this thread prove both statements, for cohomology and for homology.

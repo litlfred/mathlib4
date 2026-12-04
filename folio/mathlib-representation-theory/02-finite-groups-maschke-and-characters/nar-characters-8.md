@@ -1,0 +1,1 @@
+The modules of this thread prove these properties of characters over a general field, under the hypothesis that the order of the group is invertible where it is needed, and the criteria for irreducibility.

@@ -1,0 +1,1 @@
+The theorem is the finite case of a principle that extends to compact groups and to algebraic groups, where it underlies the theory of Tannakian categories and motivic Galois groups. The module of this thread contains the proof for finite groups.

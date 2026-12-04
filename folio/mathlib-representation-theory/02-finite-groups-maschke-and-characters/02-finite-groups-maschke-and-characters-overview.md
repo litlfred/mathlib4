@@ -1,9 +1,9 @@
+For a finite group whose order is invertible in the field, representation theory is as clean as linear algebra over a field: every representation is a direct sum of irreducible ones, and an irreducible representation is determined by a single function on the group, its character, the trace of the action. This is Frobenius's theory, and it turns questions about representations into computations with finitely many numbers arranged in a character table. The theory is used throughout algebra, from Burnside's theorem that groups of order $p^a q^b$ are solvable to the structure of quantum systems with symmetry, and it is the model for the representation theory of compact groups. Mathlib proves Maschke's theorem, defines characters and proves the orthogonality relations and the criterion for irreducibility by the norm of a character.
+
+**Key results.** [Maschke’s theorem](#thm:maschke); [The average of a character counts invariants](#thm:average-char); [The inner product of characters](#thm:char-inner); [Orthonormality of irreducible characters](#thm:orthonormal); [Irreducibility is detected by the character](#thm:norm-one); [Characters are algebraic integers](#thm:char-integral).
+
 This chapter is part of *Representation theory*. Its order of subjects follows P. Etingof et al., *Introduction to Representation Theory* (AMS 2011; arXiv:0901.0827), chap. 4.
 
-Its principal modules describe themselves as follows.
-
-- **Characters of representations** (`Mathlib.RepresentationTheory.Character`): This file introduces characters of representation and proves basic lemmas about how characters behave under various operations on representations.
-- **Applications of Maschke's theorem** (`Mathlib.RepresentationTheory.FinGroupCharZero`): This proves some properties of representations that follow from Maschke's theorem.
-- **Maschke's theorem** (`Mathlib.RepresentationTheory.Maschke`): We prove **Maschke's theorem** for finite groups, in the formulation that every submodule of a `k[G]` module has a complement, when `k` is a field with `Fintype.card G` invertible in `k`.
+It follows 2 threads in turn: [maschke’s theorem](#sec:02-finite-groups-maschke-and-characters-maschke) and [characters and orthogonality](#sec:02-finite-groups-maschke-and-characters-characters). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 3 modules of `Mathlib.RepresentationTheory`, listed with links to their Lean documentation at the end of the chapter.

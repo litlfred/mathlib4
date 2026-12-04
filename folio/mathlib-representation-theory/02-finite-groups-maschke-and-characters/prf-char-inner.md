@@ -1,0 +1,1 @@
+Apply the previous theorem to the representation of $G$ on $\mathrm{Hom}_k(V, W)$ by conjugation, whose invariants are the intertwining maps. Its character at $g$ is $\chi_\sigma(g)\, \chi_\rho(g^{-1})$, by the formula for the character of a tensor product with a dual.

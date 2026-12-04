@@ -1,0 +1,1 @@
+Mathlib defines the induced representation as the coinvariants of $k[H] \otimes_k A$, that is, as $k[H] \otimes_{k[G]} A$. A map out of a tensor product over $k[G]$ is determined by its values on the elements $1 \otimes a$, which gives the map to $\mathrm{Hom}_G(A, \mathrm{Res}\, B)$, and every $G$-map extends uniquely by $H$-linearity.

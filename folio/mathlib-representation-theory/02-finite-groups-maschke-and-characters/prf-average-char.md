@@ -1,0 +1,1 @@
+The operator $e = \frac{1}{|G|} \sum_g \rho(g)$ is a projection of $V$ onto $V^G$, by the averaging of chapter 3. The trace of a projection is the dimension of its image, and the trace of $e$ is the average of the character.

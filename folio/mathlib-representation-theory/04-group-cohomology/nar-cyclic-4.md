@@ -1,0 +1,1 @@
+For a cyclic extension the computation for cyclic groups turns the vanishing into Hilbert's original statement about elements of norm one, an important step in the theory of [field extensions](../mathlib-field-theory/index.html) and of Kummer theory.

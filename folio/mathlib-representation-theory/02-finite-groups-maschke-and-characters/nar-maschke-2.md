@@ -1,0 +1,1 @@
+The hypothesis on the characteristic is essential, because the proof divides by the order of the group. In characteristic $p$ a cyclic group of order $p$ already has a representation with a stable line and no stable complement.

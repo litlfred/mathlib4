@@ -14,5 +14,6 @@ export default paper({
     chapterRef({ dir: "02-finite-groups-maschke-and-characters" }),
     chapterRef({ dir: "03-invariants-coinvariants-induction" }),
     chapterRef({ dir: "04-group-cohomology" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

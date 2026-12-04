@@ -1,0 +1,1 @@
+By Maschke's theorem $V \cong \bigoplus_i V_i^{m_i}$ with distinct irreducible $V_i$, so $\chi_V = \sum_i m_i \chi_{V_i}$. Orthonormality gives $\frac{1}{|G|} \sum_g \chi_V(g) \chi_V(g^{-1}) = \sum_i m_i^2$, which equals $1$ exactly when $V$ is a single irreducible. Mathlib proves it through the equivalent statement that the endomorphisms of $V$ form a one-dimensional space.
