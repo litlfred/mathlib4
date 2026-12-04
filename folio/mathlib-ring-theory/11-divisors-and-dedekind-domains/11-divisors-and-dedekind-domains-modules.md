@@ -2,10 +2,10 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 
 | Module | Subject | Lean |
 |---|---|---|
-| `Mathlib.RingTheory.ClassGroup` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/ClassGroup.html) |
+| `Mathlib.RingTheory.ClassGroup` | Deprecated since 2026-06-02: superseded by `RingTheory.ClassGroup.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/ClassGroup.html) |
 | `Mathlib.RingTheory.ClassGroup.Basic` | The ideal class group | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/ClassGroup/Basic.html) |
 | `Mathlib.RingTheory.ClassGroup.ExtendedHom` | Class group map induced by an extension of domains | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/ClassGroup/ExtendedHom.html) |
-| `Mathlib.RingTheory.DedekindDomain.AdicValuation` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/DedekindDomain/AdicValuation.html) |
+| `Mathlib.RingTheory.DedekindDomain.AdicValuation` | Deprecated since 2026-10-09: superseded by `RingTheory.DedekindDomain.AdicValuation.Completion`, `RingTheory.DedekindDomain.AdicValuation.Valuation` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/DedekindDomain/AdicValuation.html) |
 | `Mathlib.RingTheory.DedekindDomain.AdicValuation.Completion` | Completions of Dedekind domains with respect to adic valuations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/DedekindDomain/AdicValuation/Completion.html) |
 | `Mathlib.RingTheory.DedekindDomain.AdicValuation.Ramification` | Ramification theory for valuations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/DedekindDomain/AdicValuation/Ramification.html) |
 | `Mathlib.RingTheory.DedekindDomain.AdicValuation.Valuation` | Adic valuations on Dedekind domains | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/DedekindDomain/AdicValuation/Valuation.html) |
