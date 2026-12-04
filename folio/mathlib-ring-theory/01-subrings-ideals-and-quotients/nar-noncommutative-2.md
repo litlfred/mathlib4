@@ -1,0 +1,1 @@
+The Wedderburn–Artin theorem reduces semisimple rings to division rings, and for finite rings the division rings themselves turn out to be commutative. This is Wedderburn's little theorem, whose proof counts conjugacy classes using cyclotomic polynomials.

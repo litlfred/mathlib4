@@ -1,0 +1,1 @@
+A coalgebra dualises an algebra: instead of combining two elements into one it splits one element into a sum of tensors. Coalgebras arise as the duals of finite-dimensional algebras and as the structures carried by group algebras and algebras of functions on groups.

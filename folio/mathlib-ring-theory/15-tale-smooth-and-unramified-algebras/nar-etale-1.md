@@ -1,0 +1,1 @@
+Étale algebras are those where infinitesimal lifts exist and are unique, the algebraic counterpart of local diffeomorphisms. Since existence of lifts is smoothness and uniqueness is unramifiedness, étale means smooth and unramified.

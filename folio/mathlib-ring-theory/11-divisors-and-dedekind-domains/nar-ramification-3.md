@@ -1,0 +1,1 @@
+The same three behaviours, splitting, inertia and ramification, govern every Galois extension of number fields, which the number theory volume studies through decomposition and inertia groups. The modules of this thread define ramification indices and inertia degrees.

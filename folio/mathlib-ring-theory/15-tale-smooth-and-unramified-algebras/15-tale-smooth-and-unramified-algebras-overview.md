@@ -1,12 +1,11 @@
+Smooth, unramified and étale algebras are the algebraic forms of submersions, immersions and local diffeomorphisms. Grothendieck defined them by lifting properties against square-zero extensions: an algebra is formally smooth when homomorphisms into $B/J$ with $J^2 = 0$ lift to $B$, formally unramified when such lifts are unique, and formally étale when they exist and are unique; smooth, unramified and étale add the condition of finite presentation. Unramified algebras are those with vanishing Kähler differentials, and étale ones are those both smooth and unramified. Over a field, an algebra is étale exactly when it is a finite product of finite separable field extensions, so étale algebras generalise separable extensions, and smooth algebras over a field are the coordinate rings of smooth varieties. Smooth algebras are flat, and they have locally a standard form as quotients of polynomial rings by equations with invertible Jacobian, which is the algebraic implicit function theorem. Mathlib develops all three notions with their stability properties, presentations and the cotangent complex in low degrees, standard smooth and standard étale algebras, and the loci where an algebra is smooth or étale.
+
+**Key results.** [Étale means smooth and unramified](#thm:etale-smooth-unramified); [Smooth algebras are flat](#thm:smooth-flat); [Étale algebras over a field are separable](#thm:etale-field).
+
 Étale, smooth and unramified morphisms are the algebraic analogues of local diffeomorphisms, submersions and immersions.
 
 This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tags 00U0, 00T1, 02G3.
 
-Its principal modules describe themselves as follows.
-
-- **Etale local structure of finite maps** (`Mathlib.RingTheory.Etale.QuasiFinite`): We construct etale neighborhoods that split fibers of finite algebras.
-- **Naive cotangent complex associated to a presentation.** (`Mathlib.RingTheory.Extension.Cotangent.Basic`): Given a presentation `0 → I → R[x₁,...,xₙ] → S → 0` (or equivalently a closed embedding `S ↪ Aⁿ` defined by `I`), we may define the (naive) cotangent complex `I/I² → ⨁ᵢ S dxᵢ → Ω[S/R] → 0`.
-- **Generators of algebras** (`Mathlib.RingTheory.Extension.Generators`): - `Algebra.Generators`: Given a type `ι` of variables, a family of generators of an `R`-algebra   `S` consists of   1.
-- **Submersive presentations** (`Mathlib.RingTheory.Extension.Presentation.Submersive`): In this file we define `PreSubmersivePresentation`.
+It follows 3 threads in turn: [presentations and the cotangent complex](#sec:15-tale-smooth-and-unramified-algebras-presentations), [smooth algebras](#sec:15-tale-smooth-and-unramified-algebras-smooth) and [étale and unramified algebras](#sec:15-tale-smooth-and-unramified-algebras-etale). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 44 modules of `Mathlib.RingTheory`, listed with links to their Lean documentation at the end of the chapter.

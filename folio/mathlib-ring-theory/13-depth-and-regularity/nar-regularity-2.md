@@ -1,0 +1,1 @@
+The variables of a polynomial ring form the basic regular sequence, while their order matters outside the local setting, as the example below shows. The length of a maximal regular sequence is the depth, bounded above by the dimension.

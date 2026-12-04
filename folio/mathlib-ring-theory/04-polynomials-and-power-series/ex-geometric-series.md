@@ -1,0 +1,1 @@
+In $R[[X]]$ the series $1 - X$ has constant term $1$, so it is a unit, with inverse $1 + X + X^2 + \cdots$, as the coefficient-by-coefficient recursion shows. On the other hand $X$ is not a unit, and $R[[X]]$ over a field $k$ is a local ring with maximal ideal $(X)$: every series outside $(X)$ is invertible. Inverting $X$ as well gives the field of Laurent series $k((X))$.

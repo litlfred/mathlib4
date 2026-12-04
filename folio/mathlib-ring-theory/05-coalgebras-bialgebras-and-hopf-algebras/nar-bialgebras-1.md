@@ -1,0 +1,1 @@
+In a bialgebra the comultiplication is an algebra map, and the elements whose comultiplication is $g \otimes g$ play the role of group elements. Distinct group-like elements are linearly independent, by the same argument that proves independence of characters.

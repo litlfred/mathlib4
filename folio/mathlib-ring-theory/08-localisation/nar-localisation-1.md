@@ -1,0 +1,1 @@
+Localisation inverts a multiplicative set of elements, generalising the construction of the rationals from the integers. It is the algebraic version of restricting to an open set or to a neighbourhood of a point, and Mathlib characterises it by a universal property.

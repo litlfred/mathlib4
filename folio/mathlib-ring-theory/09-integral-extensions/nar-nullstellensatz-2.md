@@ -1,0 +1,1 @@
+Noether normalisation implies that a finitely generated algebra over a field which is itself a field is a finite extension. Over an algebraically closed field this gives Hilbert's Nullstellensatz, the dictionary between radical ideals and algebraic sets.

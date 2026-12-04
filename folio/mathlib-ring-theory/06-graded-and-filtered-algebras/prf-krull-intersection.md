@@ -1,0 +1,1 @@
+Let $N = \bigcap_n I^n$. By the Artin–Rees lemma, $N = I^{n} \cap N = I^{n-k}(I^k \cap N) \subseteq IN$ for large $n$, so $N = IN$. Since $I$ lies in the maximal ideal, which is the Jacobson radical of the local ring, and $N$ is finitely generated, Nakayama's lemma from chapter 1 gives $N = 0$.

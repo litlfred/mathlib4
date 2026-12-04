@@ -1,0 +1,1 @@
+An element is integral exactly when the subring it generates is a finitely generated module, and this characterisation shows that integral elements are closed under sums and products and that integrality is transitive in towers.

@@ -1,0 +1,1 @@
+For a polynomial ring the differentials are free on the $dX_i$, and for a quotient they are cut out by the differentials of the relations, as the example below computes for a plane curve. The modules of this thread construct derivations and Kähler differentials and prove the Jacobi–Zariski sequence.

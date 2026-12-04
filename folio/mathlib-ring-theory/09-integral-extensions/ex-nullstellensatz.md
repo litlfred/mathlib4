@@ -1,0 +1,1 @@
+Over $\mathbb{R}$ the polynomial $X^2 + 1$ has no zeros, so every polynomial vanishes on its zero locus, yet $1$ is not in the radical of $(X^2 + 1)$, which is a maximal ideal with residue field $\mathbb{C}$. Over $\mathbb{C}$ the theorem applies: the polynomial $X$ vanishes on the zero set $\{0\}$ of $X^2$, and indeed $X^2 \in (X^2)$, while $X \notin (X^2)$.

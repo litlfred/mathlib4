@@ -1,0 +1,1 @@
+Geometrically a primary decomposition writes the zero set of an ideal as a union of irreducible pieces, possibly with embedded components that carry extra infinitesimal structure. The following example exhibits an ideal of a polynomial ring with such an embedded component.

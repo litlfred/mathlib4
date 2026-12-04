@@ -1,0 +1,1 @@
+Localising at a prime therefore produces a local ring whose primes are those contained in the given one, which explains the name. The localisations of the integers, worked out below, include the rationals and the rings with denominators prime to a given prime.

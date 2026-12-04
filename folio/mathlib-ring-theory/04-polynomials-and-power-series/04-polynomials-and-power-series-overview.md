@@ -1,12 +1,11 @@
+Polynomial rings are the free commutative algebras, and almost every finitely generated algebra is a quotient of one, so their ideal theory controls the rest. The basic finiteness theorem is Hilbert's basis theorem: polynomial rings over Noetherian rings are Noetherian, which reduces every system of polynomial equations to finitely many. Factorisation also passes to polynomial rings, by Gauss's lemma on the content of a product, and the practical tests for irreducibility, such as Eisenstein's criterion and reduction modulo a prime, come with it. Symmetric polynomials are polynomials in the elementary symmetric ones, which is the algebra behind Vieta's formulas and Newton's identities. Formal power series are the completion of the polynomial ring at the origin; their units are the series with invertible constant term, and the Weierstrass preparation theorem relates them back to polynomials. The chapter also contains cyclotomic polynomials and roots of unity, the classical orthogonal families, Hahn and Laurent series, Gröbner bases, and Witt vectors, the rings that lift perfect fields of characteristic $p$ to characteristic zero.
+
+**Key results.** [Hilbert’s basis theorem](#thm:hilbert-basis); [Polynomials over a unique factorisation domain](#thm:gauss-ufd); [Eisenstein’s criterion](#thm:eisenstein); [Cyclotomic polynomials are irreducible](#thm:cyclotomic-irreducible); [The fundamental theorem of symmetric polynomials](#thm:symmetric-polynomials); [Units of a power series ring](#thm:power-series-units).
+
 Polynomial rings and formal power series rings are studied as rings: Hilbert's basis theorem, irreducibility criteria and Gauss's lemma.
 
 This chapter is part of *Algebras over a ring*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IV.
 
-Its principal modules describe themselves as follows.
-
-- **Laurent Series** (`Mathlib.RingTheory.LaurentSeries`): In this file we define `LaurentSeries R`, the formal Laurent series over `R`, here an *arbitrary* type with a zero.
-- **Degree, leading coefficient and leading term of polynomials with respect to a monomial order** (`Mathlib.RingTheory.MvPolynomial.MonomialOrder`): We consider a type `σ` of indeterminates and a commutative semiring `R` and a monomial order `m : MonomialOrder σ`.
-- **Chebyshev polynomials** (`Mathlib.RingTheory.Polynomial.Chebyshev`): The Chebyshev polynomials are families of polynomials indexed by `ℤ`, with integral coefficients.
-- **Resultant of two polynomials** (`Mathlib.RingTheory.Polynomial.Resultant.Basic`): This file contains basic facts about resultant of two polynomials over commutative rings.
+It follows 4 threads in turn: [polynomials in one variable](#sec:04-polynomials-and-power-series-polynomials), [polynomials in several variables](#sec:04-polynomials-and-power-series-multivariate), [power series](#sec:04-polynomials-and-power-series-power-series) and [witt vectors](#sec:04-polynomials-and-power-series-witt). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 144 modules of `Mathlib.RingTheory`, listed with links to their Lean documentation at the end of the chapter.

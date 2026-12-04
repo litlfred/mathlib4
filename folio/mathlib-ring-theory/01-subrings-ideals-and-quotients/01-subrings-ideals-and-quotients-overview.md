@@ -1,12 +1,11 @@
+Ring theory studies a ring through its ideals. An ideal is exactly the kernel of a ring homomorphism, so ideals and quotient rings are two views of the same thing, and the properties of a quotient $R/I$ are properties of the ideal $I$: the quotient is a field when $I$ is maximal and a domain when $I$ is prime. The first theme of this chapter is the supply of such ideals, guaranteed by Krull's theorem, and the ways of combining them, the sums, products, intersections and radicals that make the ideals of a ring a lattice with a multiplication. The second theme is finiteness: finitely generated modules and algebras, Noetherian and Artinian rings, and the Jacobson radical, through which Nakayama's lemma turns statements modulo an ideal into statements about the module itself. The third theme is the prime spectrum, the topological space of prime ideals, on which a commutative ring becomes a ring of functions; it is the bridge to algebraic geometry. The chapter also contains the noncommutative structure theory, simple and semisimple rings and the Wedderburn–Artin theorem, and the arithmetic of integers modulo $n$.
+
+**Key results.** [Every proper ideal lies in a maximal ideal](#thm:krull-maximal); [The Chinese remainder theorem](#thm:chinese-remainder); [Prime avoidance](#thm:prime-avoidance); [Nakayama’s lemma](#thm:nakayama); [Noetherian modules have primary decompositions](#thm:lasker); [Artinian rings are the Noetherian rings of dimension zero](#thm:hopkins-levitzki); [The Wedderburn–Artin theorem](#thm:wedderburn-artin); [Wedderburn’s little theorem](#thm:little-wedderburn).
+
 An ideal is a submodule of a ring over itself, and the quotient by an ideal is again a ring. Prime and maximal ideals are the ones whose quotients are domains and fields.
 
 This chapter is part of *Rings and ideals*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §8.
 
-Its principal modules describe themselves as follows.
-
-- **Maps on modules and ideals** (`Mathlib.RingTheory.Ideal.Maps`): Main definitions include `Ideal.map`, `Ideal.comap`, `RingHom.ker`, `Module.annihilator` and `Submodule.annihilator`.
-- **More operations on modules and ideals** (`Mathlib.RingTheory.Ideal.Operations`).
-- **More operations on modules and ideals related to quotients** (`Mathlib.RingTheory.Ideal.Quotient.Operations`): - `RingHom.quotientKerEquivRange` : the **first isomorphism theorem** for commutative rings.
-- **The Zariski topology on the prime spectrum of a commutative (semi)ring** (`Mathlib.RingTheory.Spectrum.Prime.Topology`): We denote subsets of (semi)rings with `s`, `s'`, etc...
+It follows 5 threads in turn: [ideals, primes and decomposition](#sec:01-subrings-ideals-and-quotients-ideals), [finiteness conditions](#sec:01-subrings-ideals-and-quotients-finiteness), [the spectrum and properties of ring maps](#sec:01-subrings-ideals-and-quotients-spectrum), [simple and semisimple rings](#sec:01-subrings-ideals-and-quotients-noncommutative) and [special rings and arithmetic invariants](#sec:01-subrings-ideals-and-quotients-arithmetic). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 231 modules of `Mathlib.RingTheory`, listed with links to their Lean documentation at the end of the chapter.

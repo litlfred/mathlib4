@@ -1,0 +1,1 @@
+Factorisation of integers into prime powers has an analogue for ideals in Noetherian rings, although prime powers must be replaced by primary ideals and uniqueness only holds in a weaker sense. This is the Lasker–Noether theorem, which Mathlib proves for submodules of Noetherian modules.

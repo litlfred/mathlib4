@@ -1,0 +1,1 @@
+Applied to the group algebra of a group, these two theorems show that the group-like elements are exactly the group elements, so that the group can be recovered from its Hopf algebra, as the example below explains.

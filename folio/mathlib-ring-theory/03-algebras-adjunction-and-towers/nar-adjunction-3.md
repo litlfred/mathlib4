@@ -1,0 +1,1 @@
+Adjoining roots is how the [field theory volume](../mathlib-field-theory/index.html) builds splitting fields and algebraic closures. The modules of this thread define generated subalgebras, adjoined roots and power bases, and treat algebras in towers.

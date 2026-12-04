@@ -1,0 +1,1 @@
+Polynomial rings are the free commutative algebras, and the first question about them is whether they inherit good properties from their coefficients. Hilbert's basis theorem answers it for the Noetherian property, and its proof considers the ideal of leading coefficients.

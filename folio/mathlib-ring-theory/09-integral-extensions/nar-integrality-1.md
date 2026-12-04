@@ -1,0 +1,1 @@
+Integrality extends to rings the notion of an algebraic element: an element is integral over a subring when it is a root of a monic polynomial with coefficients there. The definition is chosen so that integral elements behave like algebraic integers.

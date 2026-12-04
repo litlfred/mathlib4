@@ -1,0 +1,1 @@
+The most important flat modules after free ones are localisations. Inverting elements is an exact operation, which makes every localisation flat over the original ring and lets local information be compared with global information.

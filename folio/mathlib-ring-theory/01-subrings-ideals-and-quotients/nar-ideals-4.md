@@ -1,0 +1,1 @@
+Maximal ideals are prime, since every field is a domain, but a ring need not obviously have any. That it always does, as soon as it is nonzero, is a consequence of Zorn's lemma applied to the chain of proper ideals containing a given one.

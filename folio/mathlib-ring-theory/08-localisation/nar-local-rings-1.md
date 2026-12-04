@@ -1,0 +1,1 @@
+Localising at a prime produces a local ring, a ring with a single maximal ideal whose quotient is the residue field. Local rings are where most of commutative algebra is done, because Nakayama's lemma and linear algebra over the residue field are available there.

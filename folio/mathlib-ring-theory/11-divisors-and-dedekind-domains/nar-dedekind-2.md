@@ -1,0 +1,1 @@
+The three conditions of the definition are equivalent to a single algebraic one, that every nonzero fractional ideal has an inverse. This reformulation is what makes the group of fractional ideals available.

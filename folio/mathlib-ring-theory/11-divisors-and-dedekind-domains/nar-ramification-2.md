@@ -1,0 +1,1 @@
+In the Gaussian integers a rational prime either splits into two primes, stays prime or ramifies, according to its residue modulo four, and the example below checks that $e$ and $f$ add up correctly in each case. The modules of this thread define the two invariants and prove the identity.

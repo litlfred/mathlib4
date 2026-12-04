@@ -1,0 +1,1 @@
+An element is algebraic over a field when it satisfies a nonzero polynomial, and a family is algebraically independent when it satisfies none. A maximal independent family is a transcendence basis, and every extension has one.

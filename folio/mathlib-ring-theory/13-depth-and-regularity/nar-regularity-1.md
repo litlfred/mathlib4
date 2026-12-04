@@ -1,0 +1,1 @@
+A sequence of elements is regular on a module when each acts injectively on the quotient by the earlier ones. Regular sequences in the maximal ideal of a Noetherian local ring can be permuted, so the notion depends only on the set of elements.

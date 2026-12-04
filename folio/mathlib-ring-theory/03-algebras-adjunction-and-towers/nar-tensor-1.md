@@ -1,0 +1,1 @@
+The tensor product of two commutative algebras is their coproduct, and it is how scalars are extended along a ring map. It extends the tensor product of modules from the [linear algebra volume](../mathlib-linear-algebra/index.html) and is the basic operation of base change used throughout the rest of the volume.

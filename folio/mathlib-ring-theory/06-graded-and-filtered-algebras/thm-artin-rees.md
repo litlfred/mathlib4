@@ -1,0 +1,3 @@
+Let $R$ be a Noetherian ring, $I$ an ideal, $M$ a finitely generated module and $N \subseteq M$ a submodule. There is $k$ such that $I^n M \cap N = I^{n-k}(I^k M \cap N)$ for all $n \ge k$.
+
+*Lean:* `Ideal.exists_pow_inf_eq_pow_smul`.

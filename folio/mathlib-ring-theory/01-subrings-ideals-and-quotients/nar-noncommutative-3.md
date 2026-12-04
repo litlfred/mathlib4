@@ -1,0 +1,1 @@
+Together the two theorems show that a finite semisimple ring is a product of matrix rings over finite fields. The modules of this thread treat simple and semisimple modules and rings, Morita equivalence, matrix algebras, free rings and rings without identity.

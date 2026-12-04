@@ -1,0 +1,1 @@
+Regularity is the algebraic notion of smoothness for points, and chapter 15 relates it to the smoothness of algebras. The modules of this thread define regular elements and sequences, depth and regular local rings.

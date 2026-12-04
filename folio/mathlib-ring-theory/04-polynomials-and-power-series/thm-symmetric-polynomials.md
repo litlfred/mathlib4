@@ -1,0 +1,3 @@
+The symmetric polynomials in $n$ variables over a commutative ring $R$ form a polynomial ring on the elementary symmetric polynomials $e_1, \dots, e_n$: the map $R[Y_1, \dots, Y_n] \to R[X_1, \dots, X_n]^{S_n}$, $Y_k \mapsto e_k$, is an isomorphism.
+
+*Lean:* `MvPolynomial.esymmAlgEquiv`.

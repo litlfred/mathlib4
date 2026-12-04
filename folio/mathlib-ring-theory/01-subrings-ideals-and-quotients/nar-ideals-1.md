@@ -1,0 +1,1 @@
+Commutative algebra studies a ring through its ideals, the subsets closed under addition and under multiplication by arbitrary elements. They are exactly the kernels of ring homomorphisms, so the quotient rings of a ring and its ideals are the same information, and Mathlib defines them as submodules of the ring over itself.

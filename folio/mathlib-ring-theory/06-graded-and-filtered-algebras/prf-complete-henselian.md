@@ -1,0 +1,1 @@
+Let $a_0$ satisfy $f(a_0) \in I$ with $f'(a_0)$ a unit modulo $I$. Newton's iteration $a_{n+1} = a_n - f(a_n)/f'(a_n)$ is defined because $f'(a_n) \equiv f'(a_0)$ remains a unit, and Taylor expansion gives $f(a_{n+1}) \in I^{2^{n+1}}$. The sequence is Cauchy in the $I$-adic topology, so it converges by completeness to a root $a$ with $a \equiv a_0$ modulo $I$.

@@ -1,0 +1,1 @@
+Kähler differentials are the algebraic cotangent bundle, and chapter 15 uses them to characterise smooth and unramified algebras. The modules of this thread construct the differentials, compute them for polynomial rings and base changes, and relate derivations to square-zero extensions.

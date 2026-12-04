@@ -1,0 +1,1 @@
+Most theorems of commutative algebra need a finiteness hypothesis, and the two most important are finite generation of modules and the Noetherian condition that every ideal is finitely generated. The first gives the single most used lemma of the subject, which detects a zero module modulo the Jacobson radical.

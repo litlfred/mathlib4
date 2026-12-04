@@ -1,0 +1,1 @@
+Noncommutative rings enter commutative algebra through matrix rings, endomorphism rings and group algebras, and their structure theory begins with the semisimple case. A ring is semisimple when every module is a direct sum of simple modules, and these rings are completely classified.

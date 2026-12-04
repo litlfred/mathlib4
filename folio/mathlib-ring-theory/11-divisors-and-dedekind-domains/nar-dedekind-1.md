@@ -1,0 +1,1 @@
+Unique factorisation of elements fails in many rings of integers, and Dedekind restored it by passing to ideals. The rings in which this works are the Noetherian integrally closed domains of dimension at most one, which are now named after him.

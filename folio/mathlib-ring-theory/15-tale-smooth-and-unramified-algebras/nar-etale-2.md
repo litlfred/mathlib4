@@ -1,0 +1,1 @@
+Over a field the étale algebras can be listed: they are the finite products of finite separable field extensions. This is why étale algebras are the higher-dimensional replacement for separable extensions in Galois theory.

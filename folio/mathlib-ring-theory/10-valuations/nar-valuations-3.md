@@ -1,0 +1,1 @@
+The elements of valuation at most one form a ring, and in such a ring divisibility is a total preorder: for two elements, one always divides the other. Conversely every domain with this property is the ring of integers of a valuation on its fraction field.

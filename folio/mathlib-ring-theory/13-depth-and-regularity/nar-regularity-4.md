@@ -1,0 +1,1 @@
+The local ring of a curve at a node has dimension one but needs two generators for its maximal ideal, so it is not regular, as the example below shows. The modules of this thread treat regular sequences, depth and regular local rings.

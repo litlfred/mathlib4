@@ -1,0 +1,1 @@
+If $r/1 = 0$ in $R_{\mathfrak m}$, some element outside $\mathfrak m$ kills $r$, so the annihilator of $r$ is not contained in $\mathfrak m$. If this holds for every maximal ideal, the annihilator is contained in no maximal ideal, so by Krull's theorem of chapter 1 it is the whole ring. Hence $1 \cdot r = 0$.

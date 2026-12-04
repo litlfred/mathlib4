@@ -1,0 +1,1 @@
+Witt vectors build from a ring of characteristic $p$ a ring of characteristic zero whose reduction modulo $p$ recovers it when the original ring is perfect, the way the $p$-adic integers arise from the field with $p$ elements. Their construction rests on universal polynomials with integer coefficients.

@@ -1,0 +1,1 @@
+Over a transcendence basis the extension is algebraic, and the cardinality of any basis, the transcendence degree, measures how many independent variables the extension contains. For the function field of a variety it is the dimension, as the following example illustrates.

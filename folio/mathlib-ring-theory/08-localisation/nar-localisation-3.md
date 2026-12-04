@@ -1,0 +1,1 @@
+The universal property determines the ideal theory of a localisation. Its prime ideals are the extensions of the primes of the original ring that do not meet the multiplicative set, and this correspondence is an order isomorphism.

@@ -1,0 +1,1 @@
+A property is local when it can be checked after localising at every prime. The simplest example is the vanishing of an element or a module, since anything that becomes zero everywhere locally is already zero.

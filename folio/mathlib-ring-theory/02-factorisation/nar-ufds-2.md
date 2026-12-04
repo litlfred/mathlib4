@@ -1,0 +1,1 @@
+Unique factorisation fails in general rings of integers, and the classical counterexample has two genuinely different factorisations of six, which chapter 11 repairs by passing from elements to ideals.

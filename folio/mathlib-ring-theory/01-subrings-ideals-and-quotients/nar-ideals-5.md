@@ -1,0 +1,1 @@
+Once enough maximal ideals are available, the next question is how a ring decomposes with respect to several of them. Pairwise coprime ideals behave like coprime integers, and the quotient by their intersection splits as a product of the separate quotients.

@@ -1,0 +1,1 @@
+Principal ideal domains thus play the role of curves. Polynomial rings over a field in $n$ variables have dimension $n$, as the example below explains, so that dimension agrees with transcendence degree for finitely generated domains.

@@ -1,0 +1,3 @@
+Let $A$ be a finitely generated algebra over a field $k$. There are $s \ge 0$ and an injective $k$-algebra homomorphism $k[X_1, \dots, X_s] \to A$ making $A$ a finite module over the polynomial ring.
+
+*Lean:* `exists_finite_inj_algHom_of_fg`.

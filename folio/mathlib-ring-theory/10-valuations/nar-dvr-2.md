@@ -1,0 +1,1 @@
+Since a Dedekind domain is locally a discrete valuation ring, these characterisations are what chapter 11 uses to pass between ideals of a Dedekind domain and valuations. The modules of this thread define discrete valuation rings and the order of vanishing.

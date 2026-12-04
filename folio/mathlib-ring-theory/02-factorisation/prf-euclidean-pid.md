@@ -1,0 +1,1 @@
+Let $I$ be a nonzero ideal and $a \in I$ a nonzero element of smallest size. For $b \in I$, divide: $b = qa + r$ with $r = 0$ or $r$ smaller than $a$. Since $r = b - qa \in I$, minimality forces $r = 0$, so $a$ divides $b$ and $I = (a)$.

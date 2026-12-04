@@ -1,0 +1,1 @@
+The criterion applies directly to many polynomials and, after a change of variable, to some that do not satisfy it at first sight, as the example below shows for a cyclotomic polynomial of prime index.

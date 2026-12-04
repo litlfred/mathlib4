@@ -1,0 +1,1 @@
+The example below checks which algebras of small degree over a field are étale, with inseparable extensions and nonreduced algebras failing. The connection with separability is taken from the [field theory volume](../mathlib-field-theory/index.html), and the modules of this thread develop étale and unramified algebras.

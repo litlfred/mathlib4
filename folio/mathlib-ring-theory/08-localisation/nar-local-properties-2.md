@@ -1,0 +1,1 @@
+Exactness, injectivity, reducedness, being integrally closed and many other properties are local in the same way, which is what allows them to be checked on an open cover of a scheme. The modules of this thread set up the framework and prove these instances.

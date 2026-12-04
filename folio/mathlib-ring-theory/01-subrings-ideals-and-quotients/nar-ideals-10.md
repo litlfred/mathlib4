@@ -1,0 +1,1 @@
+The modules of this thread set up the lattice of ideals and its operations, primes and their minimal and associated forms, quotients, radicals and nilpotents, and the two-sided ideals of noncommutative rings.

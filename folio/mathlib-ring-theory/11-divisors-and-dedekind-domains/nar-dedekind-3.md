@@ -1,0 +1,1 @@
+With inverses available, the nonzero ideals form a cancellative monoid, and one can show that every ideal is a product of primes in a unique way. This is the theorem that replaces unique factorisation of elements.

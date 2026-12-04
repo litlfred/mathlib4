@@ -1,0 +1,1 @@
+Maximal ideals correspond to the closed points of the spectrum and to the simple quotients of the ring. The weaker notion of a prime ideal keeps only the property that a product lies in the ideal when one of its factors does, which is what an irreducible subvariety requires.

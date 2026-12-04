@@ -1,0 +1,1 @@
+Existence of factorisations into irreducibles is common, but uniqueness needs irreducible elements to be prime. In a principal ideal domain an irreducible element generates a maximal ideal and hence a prime one, so both halves hold.

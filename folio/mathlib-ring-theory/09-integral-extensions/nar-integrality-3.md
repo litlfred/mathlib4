@@ -1,0 +1,1 @@
+The integral closure of the integers in a number field is its ring of integers, and for the Gaussian rationals it is the Gaussian integers, as the example below verifies. Integral extensions also have a strong relation between their prime ideals and those of the base.

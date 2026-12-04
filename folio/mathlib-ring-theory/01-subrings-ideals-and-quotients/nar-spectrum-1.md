@@ -1,0 +1,1 @@
+The prime ideals of a ring form a topological space, the spectrum, in which the closed sets are the loci where the elements of an ideal vanish. Its construction turns every ring homomorphism into a continuous map in the opposite direction, which is the starting point of algebraic geometry.

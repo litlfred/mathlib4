@@ -1,0 +1,1 @@
+The group algebra is the guiding example, but the same definitions cover algebras of functions on finite groups, universal enveloping algebras and quantum groups, and the modules of this thread treat their morphisms, convolution products, tensor products and quotients.

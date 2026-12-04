@@ -1,0 +1,1 @@
+Graded algebras decompose as direct sums of homogeneous pieces indexed by degree, as polynomial rings do, and they are the algebraic side of projective geometry. Filtered algebras weaken the decomposition to an increasing family of subspaces, and divided powers supply the formal substitute for $x^n/n!$ needed in positive characteristic.
