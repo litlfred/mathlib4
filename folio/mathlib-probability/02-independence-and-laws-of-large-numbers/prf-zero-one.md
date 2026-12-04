@@ -1,0 +1,1 @@
+A tail event $t$ is independent of $\mathcal{F}_1, \dots, \mathcal{F}_n$ for every $n$, hence of the $\sigma$-algebra they all generate, which contains $t$ itself. So $\mu(t) = \mu(t \cap t) = \mu(t)^2$.

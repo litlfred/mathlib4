@@ -1,0 +1,1 @@
+Bounds on paths lead to convergence. A process that converges cannot cross a fixed interval infinitely often, and Doob showed that for submartingales bounded in $L^1$ the expected number of crossings is finite, so they converge almost surely.

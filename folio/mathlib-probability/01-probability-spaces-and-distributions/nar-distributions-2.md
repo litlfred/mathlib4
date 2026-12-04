@@ -1,0 +1,1 @@
+Rare events among many independent trials are governed instead by the Poisson distribution: when the number of trials grows and the success probability shrinks so that the expected number of successes stays fixed, the binomial law converges to the Poisson law.

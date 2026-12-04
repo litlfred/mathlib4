@@ -1,0 +1,1 @@
+Both proofs rest on Lévy's continuity theorem and the theory of weak convergence in the [measure theory volume](../mathlib-measure-theory/index.html), and on the Fourier transform of the [analysis volume](../mathlib-analysis/index.html). The modules of this chapter prove the theorem and the device.

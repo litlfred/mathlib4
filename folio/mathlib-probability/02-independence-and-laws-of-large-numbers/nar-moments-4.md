@@ -1,0 +1,1 @@
+The strong law is what justifies estimating an expectation by an average of observations. Integrability cannot be dropped, as the Cauchy distribution shows: its averages have the same law as a single observation.

@@ -1,0 +1,1 @@
+Self-similarity, independent increments and continuity of paths are the starting point of stochastic calculus and of the connection with the heat equation in the [analysis volume](../mathlib-analysis/index.html). The modules of this thread construct Brownian motion and prove its invariances.

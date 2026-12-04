@@ -16,5 +16,6 @@ export default paper({
     chapterRef({ dir: "04-conditional-expectation-and-kernels" }),
     chapterRef({ dir: "05-martingales" }),
     chapterRef({ dir: "06-stochastic-processes-and-brownian-motion" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

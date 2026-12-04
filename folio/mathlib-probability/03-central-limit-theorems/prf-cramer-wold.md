@@ -1,0 +1,1 @@
+The characteristic function of $X_n$ at $u$ is that of the real variable $\langle u, X_n \rangle$ at $1$, so convergence of all one-dimensional projections is convergence of the characteristic functions, and Lévy's continuity theorem applies.

@@ -1,0 +1,1 @@
+Independence is the notion that gives probability its own character: events or random variables are independent when the probability of a joint occurrence factorises. Mathlib defines it once, for families of $\sigma$-algebras with respect to a kernel.

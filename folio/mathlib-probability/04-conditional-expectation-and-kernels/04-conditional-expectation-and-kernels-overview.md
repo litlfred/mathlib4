@@ -1,12 +1,11 @@
+Conditional probability given an event of positive probability is elementary, but one also needs to condition on the value of a continuous random variable, an event of probability zero. Kolmogorov solved this with conditional expectation, defined by the Radon–Nikodym theorem, and its measure-valued version is the conditional distribution. Mathlib organises this through Markov kernels, measurable families of measures $\kappa(x)$: kernels compose like stochastic matrices, describe conditional distributions and Markov chains, and on standard Borel spaces every joint distribution disintegrates into a marginal and a kernel. The same language serves Bayesian statistics, with posteriors, risk and Bayes estimators.
+
+**Key results.** [Disintegration of measures](#thm:disintegration).
+
 Conditional expectation is the orthogonal projection onto the square-integrable functions measurable for a sub-$\sigma$-algebra. Markov kernels describe conditional distributions.
 
 This chapter is part of *Probability (Durrett)*. Its order of subjects follows R. Durrett, *Probability: Theory and Examples* (CUP; author's free edition), chap. 4.1.
 
-Its principal modules describe themselves as follows.
-
-- **Map of a kernel by a measurable function** (`Mathlib.Probability.Kernel.Composition.MapComap`): We define the map and comap of a kernel along a measurable function, as well as some often useful particular cases.
-- **Kernel density** (`Mathlib.Probability.Kernel.Disintegration.Density`): Let `κ : Kernel α (γ × β)` and `ν : Kernel α γ` be two finite kernels with `Kernel.fst κ ≤ ν`, where `γ` has a countably generated σ-algebra (true in particular for standard Borel spaces).
-- **Ionescu-Tulcea theorem** (`Mathlib.Probability.Kernel.IonescuTulcea.Traj`): This file proves the *Ionescu-Tulcea theorem*.
-- **Radon-Nikodym derivative and Lebesgue decomposition for kernels** (`Mathlib.Probability.Kernel.RadonNikodym`): Let `α` and `γ` be two measurable spaces, where either `α` is countable or `γ` is countably generated.
+It follows 3 threads in turn: [conditional expectation and conditional distributions](#sec:04-conditional-expectation-and-kernels-conditioning), [markov kernels and their composition](#sec:04-conditional-expectation-and-kernels-kernels) and [disintegration](#sec:04-conditional-expectation-and-kernels-disintegration). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 53 modules of `Mathlib.Probability`, listed with links to their Lean documentation at the end of the chapter.

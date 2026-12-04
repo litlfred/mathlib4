@@ -1,0 +1,1 @@
+The standard distributions are the building blocks of every model, and the Gaussian is the one the limit theorems single out. Its characteristic function, the Fourier transform of its law, has a closed form that the central limit theorem of chapter 3 relies on.

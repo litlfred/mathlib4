@@ -1,0 +1,1 @@
+A Markov kernel assigns to each point a probability measure, measurably in the point; it is the continuous analogue of a stochastic matrix. Kernels describe transitions of Markov chains, conditional distributions and statistical models, and composing them is integrating out the intermediate variable.

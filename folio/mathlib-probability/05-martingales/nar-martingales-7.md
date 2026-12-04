@@ -1,0 +1,1 @@
+Applied to the conditional expectations of a fixed variable along a filtration, the convergence theorem shows that predictions converge to the truth as information accumulates. This is Lévy's upward theorem.

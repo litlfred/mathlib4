@@ -1,0 +1,1 @@
+For random vectors, convergence in distribution can be reduced to the real case by testing against linear functionals. This is the Cramér–Wold device, which gives the multivariate central limit theorem from the one-dimensional one.

@@ -1,0 +1,1 @@
+The conditional kernel is the conditional distribution of the second coordinate given the first, defined for almost every value even when that value has probability zero. For Gaussian pairs it can be written down explicitly.

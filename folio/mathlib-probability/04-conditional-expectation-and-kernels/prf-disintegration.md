@@ -1,0 +1,1 @@
+For $\Omega = \mathbb{R}$ Mathlib builds the conditional distribution function $x \mapsto F_x(t)$ from Radon–Nikodym derivatives at rational $t$, regularises it into a measurable family of distribution functions, and takes the associated Stieltjes measures. A standard Borel space embeds measurably in $\mathbb{R}$, which reduces the general case to this one.

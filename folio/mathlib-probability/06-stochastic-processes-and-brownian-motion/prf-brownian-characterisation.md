@@ -1,0 +1,1 @@
+A Gaussian vector is determined by its mean and covariance matrix, so the finite-dimensional laws of $X$ are the centred Gaussian laws with covariance $\min(s, t)$, which is what defines pre-Brownian motion.

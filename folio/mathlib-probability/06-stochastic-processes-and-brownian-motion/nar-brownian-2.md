@@ -1,0 +1,1 @@
+From the covariance $\min(s, t)$ one reads off the distribution of increments and their independence, which the example computes. These are the defining properties of Brownian motion in most textbooks.

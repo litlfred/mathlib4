@@ -1,0 +1,1 @@
+Write $\binom{n}{k} p_n^k = \frac{n(n-1)\cdots(n-k+1)}{n^k} \cdot \frac{(n p_n)^k}{k!}$; the first factor tends to $1$ and the second to $r^k/k!$, while $(1 - p_n)^{n-k} \to e^{-r}$ because $n \log(1 - p_n) \to -r$.
