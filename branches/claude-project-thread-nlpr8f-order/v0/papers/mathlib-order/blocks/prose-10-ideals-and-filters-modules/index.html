@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,362 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:10-ideals-and-filters-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-order/blocks/prose-10-ideals-and-filters-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-order/#prose:10-ideals-and-filters-modules">en/mathlib-order/#prose:10-ideals-and-filters-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Archimedean</code></td>
+<td><code>Filter.atTop</code> filter and archimedean (semi)rings/fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Archimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Basic</code></td>
+<td>Basic results on <code>Filter.atTop</code> and <code>Filter.atBot</code> filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.BigOperators</code></td>
+<td>Two lemmas about limit of <code>Π b ∈ s, f b</code> along</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.CompleteLattice</code></td>
+<td><code>Filter.atTop</code> and <code>Filter.atBot</code> in (conditionally) complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/CompleteLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.CountablyGenerated</code></td>
+<td>Convergence to infinity and countably generated filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/CountablyGenerated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Defs</code></td>
+<td>Definition of <code>Filter.atTop</code> and <code>Filter.atBot</code> filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Disjoint</code></td>
+<td>Disjointness of <code>Filter.atTop</code> and <code>Filter.atBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Disjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Field</code></td>
+<td>Convergence to ±infinity in linear ordered (semi)fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Finite</code></td>
+<td>Finiteness and <code>Filter.atTop</code> and <code>Filter.atBot</code> filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Finset</code></td>
+<td><code>Filter.atTop</code> and <code>Filter.atBot</code> filters and finite sets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Floor</code></td>
+<td><code>a * c ^ n &#x3C; (n - d)!</code> holds true for sufficiently large <code>n</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Floor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Group</code></td>
+<td>Convergence to ±infinity in ordered commutative groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Group.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Interval</code></td>
+<td>Limits of intervals along filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Map</code></td>
+<td>Map and comap of <code>Filter.atTop</code> and <code>Filter.atBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Map.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.ModEq</code></td>
+<td>Numbers are frequently ModEq to fixed numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/ModEq.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Monoid</code></td>
+<td>Convergence to ±infinity in ordered commutative monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Monoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Prod</code></td>
+<td><code>Filter.atTop</code> and <code>Filter.atBot</code> filters on products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Ring</code></td>
+<td>Convergence to ±infinity in ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.AtTopBot.Tendsto</code></td>
+<td>Limits of <code>Filter.atTop</code> and <code>Filter.atBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/AtTopBot/Tendsto.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Bases.Basic</code></td>
+<td>Basic results on filter bases</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Bases/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Bases.Finite</code></td>
+<td>Finiteness results on filter bases</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Bases/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Basic</code></td>
+<td>Theory of filters on sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.CardinalInter</code></td>
+<td>Filters with a cardinal intersection property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/CardinalInter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Cocardinal</code></td>
+<td>The cocardinal filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Cocardinal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Cofinite</code></td>
+<td>The cofinite filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Cofinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.CountableInter</code></td>
+<td>Filters with countable intersection property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/CountableInter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.CountableSeparatingOn</code></td>
+<td>Filters with countable intersections and countable separating families</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/CountableSeparatingOn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.CountablyGenerated</code></td>
+<td>Countably generated filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/CountablyGenerated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Curry</code></td>
+<td>Curried Filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Curry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Defs</code></td>
+<td>Definitions about filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.ENNReal</code></td>
+<td>Limsup and liminf of reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/ENNReal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.EventuallyConst</code></td>
+<td>Functions that are eventually constant along a filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/EventuallyConst.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Extr</code></td>
+<td>Minimum and maximum w.r.t. a filter and on a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Extr.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.FilterProduct</code></td>
+<td>Ultraproducts</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/FilterProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Finite</code></td>
+<td>Results relating filters to finiteness</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Germ.Basic</code></td>
+<td>Germ of a function at a filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Germ/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Germ.OrderedMonoid</code></td>
+<td>Ordered monoid instances on the space of germs of a function at a filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Germ/OrderedMonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.IndicatorFunction</code></td>
+<td>Indicator function and filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/IndicatorFunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Interval</code></td>
+<td>Convergence of intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.IsBounded</code></td>
+<td>Lemmas about <code>Is(Co)Bounded(Under)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/IsBounded.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Ker</code></td>
+<td>Kernel of a filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Ker.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Lift</code></td>
+<td>Lift filters along filter and set functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Lift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.ListTraverse</code></td>
+<td>Properties of <code>Traversable.traverse</code> on <code>List</code>s and <code>Filter</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/ListTraverse.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Map</code></td>
+<td>Theorems about map and comap on filters.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Map.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.NAry</code></td>
+<td>N-ary maps of filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/NAry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Partial</code></td>
+<td><code>Tendsto</code> for relations and partial functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Partial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Pi</code></td>
+<td>(Co)product of a family of filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Pointwise</code></td>
+<td>Pointwise operations on filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Prod</code></td>
+<td>Product and coproduct filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Ring</code></td>
+<td>Lemmas about filters and ordered rings.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.SmallSets</code></td>
+<td>The filter of small sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/SmallSets.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Subsingleton</code></td>
+<td>Subsingleton filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Subsingleton.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Tendsto</code></td>
+<td>Convergence in terms of filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Tendsto.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.TendstoCofinite</code></td>
+<td>Functions tending to the cofinite filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/TendstoCofinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Ultrafilter.Basic</code></td>
+<td>Ultrafilters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Ultrafilter/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Ultrafilter.Cardinality</code></td>
+<td>Cardinality of Ultrafilters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Ultrafilter/Cardinality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.Ultrafilter.Defs</code></td>
+<td>Ultrafilters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/Ultrafilter/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Filter.ZeroAndBoundedAtFilter</code></td>
+<td>Zero and Bounded at filter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Filter/ZeroAndBoundedAtFilter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Ideal</code></td>
+<td>Order ideals, cofinal sets, and the Rasiowa–Sikorski lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Ideal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.LiminfLimsup</code></td>
+<td>liminfs and limsups of functions and filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/LiminfLimsup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Northcott</code></td>
+<td>Northcott Functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Northcott.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PFilter</code></td>
+<td>Order filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PFilter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PrimeIdeal</code></td>
+<td>Prime ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PrimeIdeal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PrimeSeparator</code></td>
+<td>Separating prime filters and ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PrimeSeparator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Radical</code></td>
+<td>The radical of a lattice</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Radical.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SaddlePoint</code></td>
+<td>Saddle points of a map</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SaddlePoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SetAccumulate</code></td>
+<td>Accumulate</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SetAccumulate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SetDissipate</code></td>
+<td>Dissipate</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SetDissipate.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-order/10-ideals-and-filters/10-ideals-and-filters-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-order/10-ideals-and-filters/10-ideals-and-filters-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:10-ideals-and-filters-modules</dd>

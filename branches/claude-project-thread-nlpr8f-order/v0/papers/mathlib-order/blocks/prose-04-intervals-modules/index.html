@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,272 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:04-intervals-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-order/blocks/prose-04-intervals-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-order/#prose:04-intervals-modules">en/mathlib-order/#prose:04-intervals-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.CompleteLatticeIntervals</code></td>
+<td>Subtypes of conditionally complete linear orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CompleteLatticeIntervals.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Basic</code></td>
+<td>Order intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Basic</code></td>
+<td>Intervals as finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Box</code></td>
+<td>Decomposing a locally finite ordered ring into boxes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Box.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Defs</code></td>
+<td>Locally finite orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.DenselyOrdered</code></td>
+<td>Linear locally finite orders are densely ordered iff they are trivial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/DenselyOrdered.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Fin</code></td>
+<td>Finite intervals in <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Floor</code></td>
+<td>Membership in intervals via <code>Int.floor</code> / <code>Nat.floor</code> / <code>Int.ceil</code> / <code>Nat.ceil</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Floor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Gaps</code></td>
+<td>Gaps of disjoint closed intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Gaps.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.Nat</code></td>
+<td>Finite intervals of naturals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Finset.SuccPred</code></td>
+<td>Finset intervals in a successor-predecessor order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Finset/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Lex</code></td>
+<td>The lexicographic order on intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Multiset</code></td>
+<td>Intervals as multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Basic</code></td>
+<td>Intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Card</code></td>
+<td>Cardinalities of intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Defs</code></td>
+<td>Intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Disjoint</code></td>
+<td>Extra lemmas about intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Disjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Fin</code></td>
+<td>(Pre)images of set intervals under <code>Fin</code> operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Final</code></td>
+<td>Final functors between intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Final.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Image</code></td>
+<td>Monotone functions on intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Image.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Infinite</code></td>
+<td>Infinitude of intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Infinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.InitialSeg</code></td>
+<td>Intervals as initial segments</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/InitialSeg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.IsoIoo</code></td>
+<td>Order isomorphism between a linear ordered field and <code>(-1, 1)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/IsoIoo.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Limit</code></td>
+<td>Limit elements in Set.Ici</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Limit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.LinearOrder</code></td>
+<td>Interval properties in linear orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/LinearOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Monotone</code></td>
+<td>Monotonicity on intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Monotone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Nat</code></td>
+<td>Finite intervals of naturals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.OrdConnected</code></td>
+<td>Order-connected sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/OrdConnected.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.OrdConnectedComponent</code></td>
+<td>Order connected components of a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/OrdConnectedComponent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.OrdConnectedLinear</code></td>
+<td>Order-connected subsets of linear orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/OrdConnectedLinear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.OrderEmbedding</code></td>
+<td>Preimages of intervals under order embeddings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/OrderEmbedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.OrderIso</code></td>
+<td>Lemmas about images of intervals under order isomorphisms.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/OrderIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Pi</code></td>
+<td>Intervals in <code>pi</code>-space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.ProjIcc</code></td>
+<td>Projection of a line onto a closed interval</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/ProjIcc.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.SuccOrder</code></td>
+<td>Successors in intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/SuccOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.SuccPred</code></td>
+<td>Set intervals in a successor-predecessor order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.SurjOn</code></td>
+<td>Monotone surjective functions are surjective on intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/SurjOn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.Union</code></td>
+<td>Extra lemmas about unions of intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/Union.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.UnorderedInterval</code></td>
+<td>Intervals without endpoints ordering</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/UnorderedInterval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Interval.Set.WithBotTop</code></td>
+<td>Intervals in <code>WithTop α</code> and <code>WithBot α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Interval/Set/WithBotTop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.LatticeIntervals</code></td>
+<td>Intervals in Lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/LatticeIntervals.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Basic</code></td>
+<td>Properties of unbundled upper/lower sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Closure</code></td>
+<td>Upper and lower closures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Closure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.CompleteLattice</code></td>
+<td>The complete lattice structure on <code>UpperSet</code>/<code>LowerSet</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/CompleteLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Fibration</code></td>
+<td>Upper/lower sets and fibrations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Fibration.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Hom</code></td>
+<td><code>UpperSet.Ici</code> etc. as <code>Sup</code>/<code>sSup</code>/<code>Inf</code>/<code>sInf</code>-homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.LocallyFinite</code></td>
+<td>Upper and lower sets in a locally finite order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/LocallyFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Principal</code></td>
+<td>Principal upper/lower sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Principal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Prod</code></td>
+<td>Upper and lower set product</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.UpperLower.Relative</code></td>
+<td>Properties of relative upper/lower sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/UpperLower/Relative.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-order/04-intervals/04-intervals-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-order/04-intervals/04-intervals-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:04-intervals-modules</dd>

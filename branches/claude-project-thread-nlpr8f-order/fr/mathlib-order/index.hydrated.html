@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -187,7 +208,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>Order</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>b3fedf25f8</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/e98b14ea9dcc25336ff5ef742ff0e4daaf3a54ba"><code>e98b14ea9d</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -240,7 +261,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Order theory studies sets equipped with a notion of one element being below another. A preorder is a reflexive and transitive relation, a partial order is an antisymmetric preorder, and a linear order is a partial order in which any two elements are comparable. These axioms are satisfied by inclusion of sets, divisibility of integers, the usual order of numbers, refinement of partitions and specialisation of points of a topological space, and much of mathematics consists of ordered structures. Mathlib sets up the hierarchy of order classes once, with order duals, products, lexicographic orders and sums, and every later chapter refines it.</p>
 <p><strong>Key results.</strong> <a href="#thm:antisymmetrization">The antisymmetrization of a preorder</a>.</p>
 <p>A preorder is a reflexive and transitive relation; a partial order is also antisymmetric. Most other structures in the volume are partial orders with extra properties.</p>
-<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §1.</p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. III, §1]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:01-preorders-and-partial-orders-hierarchy">the hierarchy of order classes</a> and <a href="#sec:01-preorders-and-partial-orders-constructions">duals, products, sums and order types</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 40 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -544,7 +565,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The maps between ordered sets that respect the order are the monotone ones, and they come in several strengths: monotone maps preserve <code class="language-math math-inline">\le</code>, strictly monotone ones preserve <code class="language-math math-inline">&#x3C;</code>, order embeddings also reflect <code class="language-math math-inline">\le</code>, and order isomorphisms are bijective order embeddings. Every order-theoretic notion is invariant under order isomorphism, and many constructions of the volume, from intervals to fixed points, are stated as properties of monotone maps. The chapter also treats relation embeddings and isomorphisms, the generalisation to arbitrary relations used for well-orders, and the classical fact that sequences have monotone subsequences.</p>
 <p><strong>Key results.</strong> <a href="#thm:monotone-subsequence">Every sequence has a monotone subsequence</a>.</p>
 <p>A monotone map preserves the order. Embeddings and isomorphisms preserve and reflect it.</p>
-<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §1, no. 5.</p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. III, §1, no. 5]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:02-monotone-maps-order-embeddings-and-isomorphisms-morphisms">order homomorphisms and isomorphisms</a> and <a href="#sec:02-monotone-maps-order-embeddings-and-isomorphisms-monotone">monotone functions</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 23 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -763,7 +784,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>An upper bound of a set is an element above all of its elements, and a least upper bound, or supremum, is an upper bound below every other one. Suprema and infima are the basic operations of order theory: lattices are the orders in which finite sets have them, complete lattices those in which all sets do, and the completeness axiom of the real numbers asks for suprema of bounded sets. Alongside them stand maximal and minimal elements, which are not above or below any other element, greatest and least elements, which are comparable with everything, and directed sets, in which every pair has an upper bound in the set, the indexing sets of limits and colimits.</p>
 <p><strong>Key results.</strong> <a href="#thm:lub-unique">Least upper bounds are unique</a>.</p>
 <p>Upper and lower bounds, suprema and infima, and greatest and least elements are defined for arbitrary subsets.</p>
-<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §1, nos. 7–9.</p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. III, §1, nos. 7–9]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:03-bounds-maxima-and-minima-bounds">bounds, suprema, maxima and minima</a> and <a href="#sec:03-bounds-maxima-and-minima-directed">directed and cofinal sets</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 16 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -937,7 +958,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Intervals are the simplest subsets of an ordered set: <code class="language-math math-inline">[a, b]</code>, <code class="language-math math-inline">[a, b)</code>, <code class="language-math math-inline">(a, b]</code>, <code class="language-math math-inline">(a, b)</code> and their unbounded versions. They are defined for every preorder, and in a locally finite order such as <code class="language-math math-inline">\mathbb{N}</code> or <code class="language-math math-inline">\mathbb{Z}</code> they are finite sets that can be counted and summed over. Order-connected sets, which contain every interval between two of their points, generalise intervals, and upper and lower sets, closed upwards or downwards, are the open and closed sets of the order topologies used in topology and the ideals of chapter 10.</p>
 <p><strong>Key results.</strong> <a href="#thm:nat-card-icc">Counting integers in an interval</a>; <a href="#thm:icc-union">Gluing intervals</a>; <a href="#thm:ord-connected-inter">Intersections of order-connected sets</a>.</p>
 <p>Intervals are the subsets <code class="language-math math-inline">[a,b]</code>, <code class="language-math math-inline">(a,b)</code> and their half-open and unbounded variants. They are the basic sets of an ordered space.</p>
-<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents, chap. 1.</p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows <em>Introduction to Lattices and Order</em> <span class="cite" data-keys="davey-priestley">[<a href="../../en/folio-assistant-core/bibliography/references/davey-priestley/">Davey and Priestley 2002</a>, chap. 1]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:04-intervals-set-intervals">intervals as sets</a>, <a href="#sec:04-intervals-finite-intervals">locally finite orders</a> and <a href="#sec:04-intervals-upper-lower">upper and lower sets</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 50 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1316,7 +1337,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>A relation is well-founded when every nonempty subset has a minimal element, which is exactly what makes induction along it valid.</p>
-<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §2.</p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. III, §2]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:05-well-founded-orders-and-well-orders-well-founded">well-founded orders and well-orders</a> and <a href="#sec:05-well-founded-orders-and-well-orders-succ-pred">successors, covers, grading and dimension</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 36 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1638,7 +1659,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Zorn's lemma is the form of the axiom of choice used in algebra and analysis: to produce a maximal object, check that every chain of objects has an upper bound. It gives bases of vector spaces, maximal ideals, algebraic closures, the Hahn–Banach theorem and ultrafilters. Mathlib proves it from the axiom of choice and also the classical equivalent forms: Hausdorff's maximal chain principle, the Teichmüller–Tukey lemma for families of finite character, and the Bourbaki–Witt fixed point theorem, which needs no choice at all. Kőnig's lemma on infinite finitely branching trees is a weak form of choice that appears in compactness arguments.</p>
 <p><strong>Key results.</strong> <a href="#thm:hausdorff-maximal">Hausdorff’s maximality principle</a>; <a href="#thm:teichmuller-tukey">The Teichmüller–Tukey lemma</a>; <a href="#thm:bourbaki-witt">The Bourbaki–Witt theorem</a>; <a href="#thm:konig">Kőnig’s lemma</a>.</p>
 <p>Zorn's lemma gives maximal elements in partial orders whose chains are bounded. It is the form in which the axiom of choice is used across the library.</p>
-<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §2, no. 4.</p>
+<p>This chapter is part of <em>Ordered sets</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. III, §2, no. 4]</span>.</p>
 <p>It follows one thread, <a href="#sec:06-zorn-s-lemma-and-the-axiom-of-choice-choice">zorn’s lemma and its equivalents</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 6 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1806,7 +1827,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>A lattice is a partial order in which every pair of elements has a supremum <code class="language-math math-inline">x \sqcup y</code> and an infimum <code class="language-math math-inline">x \sqcap y</code>, and lattices can equally be described algebraically by these two operations and the absorption laws. Subsets, subgroups, subspaces, ideals, topologies and partitions all form lattices, and the identities they satisfy distinguish them: subsets form a distributive lattice, subspaces and normal subgroups a modular one, and arbitrary subgroups neither. The chapter treats distributive and modular lattices, atoms and coatoms, disjointness and independence, partitions, composition series and the Jordan–Hölder theorem, and the extension of partial orders to linear ones.</p>
 <p><strong>Key results.</strong> <a href="#thm:szpilrajn">Szpilrajn’s extension theorem</a>; <a href="#thm:diamond">The diamond isomorphism</a>; <a href="#thm:jordan-holder">The Jordan–Hölder theorem</a>.</p>
 <p>A lattice has binary suprema and infima. Distributive and modular lattices are the important subclasses.</p>
-<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents, chap. 2.</p>
+<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows <em>Introduction to Lattices and Order</em> <span class="cite" data-keys="davey-priestley">[<a href="../../en/folio-assistant-core/bibliography/references/davey-priestley/">Davey and Priestley 2002</a>, chap. 2]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:07-lattices-and-semilattices-lattices">lattices and their elements</a>, <a href="#sec:07-lattices-and-semilattices-extensions">linear extensions and composition series</a> and <a href="#sec:07-lattices-and-semilattices-partitions">equivalence relations and partitions</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 27 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -2091,7 +2112,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>A complete lattice is a partial order in which every subset has a supremum and an infimum. Power sets, subgroups, closed subsets, topologies and filters all form complete lattices, and their completeness is what makes the constructions of mathematics by generation and closure work. The chapter proves the Knaster–Tarski and Kleene fixed point theorems, which underlie inductive definitions and the semantics of recursion, develops Galois connections, the order-theoretic form of adjunctions, and closure operators, treats conditionally complete lattices such as the real numbers, and proves Cantor's theorem that countable dense linear orders without endpoints are all isomorphic to the rationals.</p>
 <p><strong>Key results.</strong> <a href="#thm:knaster-tarski">The Knaster–Tarski fixed point theorem</a>; <a href="#thm:kleene">Kleene’s fixed point theorem</a>; <a href="#thm:galois-sup">Left adjoints preserve suprema</a>; <a href="#thm:cantor-dense">Cantor’s back-and-forth theorem</a>.</p>
 <p>In a complete lattice every subset has a supremum and an infimum. Complete lattices have fixed points of monotone maps (Knaster–Tarski).</p>
-<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents, chap. 2 and 7.</p>
+<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows <em>Introduction to Lattices and Order</em> <span class="cite" data-keys="davey-priestley">[<a href="../../en/folio-assistant-core/bibliography/references/davey-priestley/">Davey and Priestley 2002</a>, chap. 2 and 7]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:08-complete-lattices-complete">complete and conditionally complete lattices</a> and <a href="#sec:08-complete-lattices-fixed-points">fixed points, galois connections and closure</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 37 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -2428,7 +2449,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Boolean algebras are the algebras of classical logic and of sets: bounded distributive lattices in which every element has a complement. Heyting algebras are their intuitionistic generalisation, where complement is replaced by a relative pseudocomplement <code class="language-math math-inline">a \Rightarrow b</code>, the largest element whose meet with <code class="language-math math-inline">a</code> is below <code class="language-math math-inline">b</code>; they are the algebras of open sets of a topological space and of intuitionistic logic. The chapter proves the identities of both kinds of algebra, studies the regular elements of a Heyting algebra, which form a Boolean algebra, and proves Birkhoff's representation theorem, which describes every finite distributive lattice by its join-irreducible elements.</p>
 <p><strong>Key results.</strong> <a href="#thm:heyting-adjunction">Implication is right adjoint to meet</a>; <a href="#thm:de-morgan">De Morgan’s law</a>; <a href="#thm:birkhoff">Birkhoff’s representation theorem</a>.</p>
 <p>A Heyting algebra is a lattice with an implication; a Boolean algebra is one in which every element has a complement. Subsets of a set form a Boolean algebra.</p>
-<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents, chap. 4.</p>
+<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows <em>Introduction to Lattices and Order</em> <span class="cite" data-keys="davey-priestley">[<a href="../../en/folio-assistant-core/bibliography/references/davey-priestley/">Davey and Priestley 2002</a>, chap. 4]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:09-boolean-and-heyting-algebras-boolean">boolean algebras and birkhoff duality</a> and <a href="#sec:09-boolean-and-heyting-algebras-heyting">heyting algebras</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 12 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -2624,7 +2645,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>An order ideal is a nonempty lower set closed under joins, and a filter is the dual notion. Filters on the power set of a set are the language Mathlib uses for limits: a sequence converges when the preimages of the neighbourhoods of its limit belong to the filter of cofinite sets, and every notion of limit in analysis and topology is phrased with filters. The chapter develops filters, their bases, the filters at infinity and the eventual properties they express, ultrafilters, which decide every subset, and the prime ideals of distributive lattices, which separate ideals from filters and give the representation theorems of Stone and Priestley.</p>
 <p><strong>Key results.</strong> <a href="#thm:ultrafilter-exists">The ultrafilter lemma</a>; <a href="#thm:prime-separation">Separating filters from ideals by prime ideals</a>.</p>
 <p>Filters are upward-closed families closed under finite meets. They are the order-theoretic tool behind limits in topology.</p>
-<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows B. A. Davey, H. A. Priestley, <em>Introduction to Lattices and Order</em> (CUP 2002), table of contents, chap. 10.</p>
+<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows <em>Introduction to Lattices and Order</em> <span class="cite" data-keys="davey-priestley">[<a href="../../en/folio-assistant-core/bibliography/references/davey-priestley/">Davey and Priestley 2002</a>, chap. 10]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:10-ideals-and-filters-filters">filters and limits</a> and <a href="#sec:10-ideals-and-filters-ideals">order ideals, prime ideals and related constructions</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 68 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -3084,7 +3105,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Ordered sets and their monotone maps form categories, and so do lattices, distributive lattices, Boolean algebras, Heyting algebras, frames and complete lattices with their homomorphisms. Placing them in the category theory framework makes the constructions of earlier chapters into functors, such as order duality and the passage from a preorder to its antisymmetrization, and makes Stone-type dualities statements about equivalences of categories. Each category comes with its forgetful functors, and the chapter records the adjunctions between them.</p>
 <p><strong>Key results.</strong> <a href="#thm:antisymmetrization-adjoint">Antisymmetrization is left adjoint to the forgetful functor</a>.</p>
 <p>Ordered sets and monotone maps form a category, as do lattices, Boolean algebras and frames with their homomorphisms.</p>
-<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), §1.1 (examples of categories).</p>
+<p>This chapter is part of <em>Lattices</em>. Its order of subjects follows <em>Category Theory in Context</em> <span class="cite" data-keys="riehl-context">[<a href="../../en/folio-assistant-core/bibliography/references/riehl-context/">Riehl 2016</a>, §1.1 (examples of categories)]</span>.</p>
 <p>It follows one thread, <a href="#sec:11-the-category-of-ordered-sets-categories">categories of ordered structures</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 19 modules of <code>Mathlib.Order</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>

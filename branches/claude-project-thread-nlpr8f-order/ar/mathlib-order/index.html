@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -198,7 +219,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <h1>Order</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>b3fedf25f8</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/e98b14ea9dcc25336ff5ef742ff0e4daaf3a54ba"><code>e98b14ea9d</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -743,7 +764,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <div class="fa-blk" data-blk="prose:order-references"></div>
 
 </main>
-<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:order-abstract":0,"prose:introduction":0,"prose:01-preorders-and-partial-orders-overview":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-1":0,"def:partial-order":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-2":0,"thm:antisymmetrization":0,"prf:antisymmetrization":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-3":0,"ex:divisibility":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-4":0,"ex:lex":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-5":0,"prose:01-preorders-and-partial-orders-guide-hierarchy":0,"prose:01-preorders-and-partial-orders-nar-constructions-1":0,"prose:01-preorders-and-partial-orders-guide-constructions":0,"prose:01-preorders-and-partial-orders-modules":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-overview":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-1":0,"thm:monotone-subsequence":0,"prf:monotone-subsequence":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-2":0,"ex:bolzano":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-3":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-guide-morphisms":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-1":0,"def:monotone":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-2":0,"ex:order-iso":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-3":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-guide-monotone":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-modules":0,"prose:03-bounds-maxima-and-minima-overview":0,"prose:03-bounds-maxima-and-minima-nar-bounds-1":0,"thm:lub-unique":0,"prf:lub-unique":0,"prose:03-bounds-maxima-and-minima-nar-bounds-2":0,"ex:sup-open-interval":0,"prose:03-bounds-maxima-and-minima-nar-bounds-3":0,"ex:maximal-not-greatest":0,"prose:03-bounds-maxima-and-minima-nar-bounds-4":1,"prose:03-bounds-maxima-and-minima-guide-bounds":1,"prose:03-bounds-maxima-and-minima-nar-directed-1":1,"prose:03-bounds-maxima-and-minima-guide-directed":1,"prose:03-bounds-maxima-and-minima-modules":1,"prose:04-intervals-overview":1,"prose:04-intervals-nar-set-intervals-1":1,"thm:icc-union":1,"prf:icc-union":1,"prose:04-intervals-nar-set-intervals-2":1,"thm:ord-connected-inter":1,"prf:ord-connected-inter":1,"prose:04-intervals-nar-set-intervals-3":1,"ex:intervals-reals":1,"prose:04-intervals-nar-set-intervals-4":1,"prose:04-intervals-guide-set-intervals":1,"prose:04-intervals-nar-finite-intervals-1":1,"thm:nat-card-icc":1,"prf:nat-card-icc":1,"prose:04-intervals-nar-finite-intervals-2":1,"prose:04-intervals-guide-finite-intervals":1,"prose:04-intervals-nar-upper-lower-1":1,"prose:04-intervals-guide-upper-lower":1,"prose:04-intervals-modules":1,"prose:05-well-founded-orders-and-well-orders-overview":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-1":1,"thm:wf-no-descending":1,"prf:wf-no-descending":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-2":1,"ex:integers-not-wf":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-3":1,"thm:strict-mono-id-le":1,"prf:strict-mono-id-le":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-4":1,"thm:well-order-comparison":1,"prf:well-order-comparison":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-5":1,"thm:dickson":1,"prf:dickson":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-6":1,"ex:dickson-lemma":2,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-7":2,"prose:05-well-founded-orders-and-well-orders-guide-well-founded":2,"prose:05-well-founded-orders-and-well-orders-nar-succ-pred-1":2,"prose:05-well-founded-orders-and-well-orders-guide-succ-pred":2,"prose:05-well-founded-orders-and-well-orders-modules":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-overview":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-1":2,"def:zorn":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-2":2,"thm:hausdorff-maximal":2,"prf:hausdorff-maximal":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-3":2,"thm:teichmuller-tukey":2,"prf:teichmuller-tukey":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-4":2,"ex:zorn-basis":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-5":2,"thm:bourbaki-witt":2,"prf:bourbaki-witt":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-6":2,"thm:konig":2,"prf:konig":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-7":2,"ex:konig-tree":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-8":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-guide-choice":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-modules":2,"prose:07-lattices-and-semilattices-overview":2,"prose:07-lattices-and-semilattices-nar-lattices-1":2,"def:lattice":2,"prose:07-lattices-and-semilattices-nar-lattices-2":2,"thm:diamond":2,"prf:diamond":2,"prose:07-lattices-and-semilattices-nar-lattices-3":2,"ex:n5-m3":2,"prose:07-lattices-and-semilattices-nar-lattices-4":2,"prose:07-lattices-and-semilattices-guide-lattices":2,"prose:07-lattices-and-semilattices-nar-extensions-1":2,"thm:szpilrajn":2,"prf:szpilrajn":3,"prose:07-lattices-and-semilattices-nar-extensions-2":3,"thm:jordan-holder":3,"prf:jordan-holder":3,"prose:07-lattices-and-semilattices-nar-extensions-3":3,"ex:subgroup-lattice":3,"prose:07-lattices-and-semilattices-nar-extensions-4":3,"prose:07-lattices-and-semilattices-guide-extensions":3,"prose:07-lattices-and-semilattices-nar-partitions-1":3,"prose:07-lattices-and-semilattices-guide-partitions":3,"prose:07-lattices-and-semilattices-modules":3,"prose:08-complete-lattices-overview":3,"prose:08-complete-lattices-nar-complete-1":3,"def:complete-lattice":3,"prose:08-complete-lattices-nar-complete-2":3,"thm:cantor-dense":3,"prf:cantor-dense":3,"prose:08-complete-lattices-nar-complete-3":3,"ex:rationals-dyadic":3,"prose:08-complete-lattices-nar-complete-4":3,"prose:08-complete-lattices-guide-complete":3,"prose:08-complete-lattices-nar-fixed-points-1":3,"thm:knaster-tarski":3,"prf:knaster-tarski":3,"prose:08-complete-lattices-nar-fixed-points-2":3,"thm:kleene":3,"prf:kleene":3,"prose:08-complete-lattices-nar-fixed-points-3":3,"ex:inductive-definition":3,"prose:08-complete-lattices-nar-fixed-points-4":3,"thm:galois-sup":3,"prf:galois-sup":3,"prose:08-complete-lattices-nar-fixed-points-5":3,"prose:08-complete-lattices-guide-fixed-points":3,"prose:08-complete-lattices-modules":3,"prose:09-boolean-and-heyting-algebras-overview":3,"prose:09-boolean-and-heyting-algebras-nar-boolean-1":3,"def:boolean-algebra":3,"prose:09-boolean-and-heyting-algebras-nar-boolean-2":3,"thm:birkhoff":3,"prf:birkhoff":4,"prose:09-boolean-and-heyting-algebras-nar-boolean-3":4,"ex:finite-boolean":4,"prose:09-boolean-and-heyting-algebras-nar-boolean-4":4,"thm:de-morgan":4,"prf:de-morgan":4,"prose:09-boolean-and-heyting-algebras-nar-boolean-5":4,"prose:09-boolean-and-heyting-algebras-guide-boolean":4,"prose:09-boolean-and-heyting-algebras-nar-heyting-1":4,"thm:heyting-adjunction":4,"prf:heyting-adjunction":4,"prose:09-boolean-and-heyting-algebras-nar-heyting-2":4,"ex:open-sets":4,"prose:09-boolean-and-heyting-algebras-nar-heyting-3":4,"prose:09-boolean-and-heyting-algebras-guide-heyting":4,"prose:09-boolean-and-heyting-algebras-modules":4,"prose:10-ideals-and-filters-overview":4,"prose:10-ideals-and-filters-nar-filters-1":4,"def:filter":4,"prose:10-ideals-and-filters-nar-filters-2":4,"ex:cofinite-filter":4,"prose:10-ideals-and-filters-nar-filters-3":4,"thm:ultrafilter-exists":4,"prf:ultrafilter-exists":4,"prose:10-ideals-and-filters-nar-filters-4":4,"prose:10-ideals-and-filters-guide-filters":4,"prose:10-ideals-and-filters-nar-ideals-1":4,"thm:prime-separation":4,"prf:prime-separation":4,"prose:10-ideals-and-filters-nar-ideals-2":4,"ex:stone":4,"prose:10-ideals-and-filters-nar-ideals-3":4,"prose:10-ideals-and-filters-guide-ideals":4,"prose:10-ideals-and-filters-modules":4,"prose:11-the-category-of-ordered-sets-overview":4,"prose:11-the-category-of-ordered-sets-nar-categories-1":4,"thm:antisymmetrization-adjoint":4,"prf:antisymmetrization-adjoint":4,"prose:11-the-category-of-ordered-sets-nar-categories-2":4,"ex:dual-functor":4,"prose:11-the-category-of-ordered-sets-nar-categories-3":5,"prose:11-the-category-of-ordered-sets-guide-categories":5,"prose:11-the-category-of-ordered-sets-modules":5,"prose:order-open-problems":5,"prose:order-references":5},"ids":{"term-partial-order":0,"term-monotone":0,"term-zorn":2,"term-lattice":2,"term-complete-lattice":3,"term-boolean-algebra":3,"term-filter":4}}</script>
+<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:order-abstract":0,"prose:introduction":0,"prose:01-preorders-and-partial-orders-overview":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-1":0,"def:partial-order":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-2":0,"thm:antisymmetrization":0,"prf:antisymmetrization":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-3":0,"ex:divisibility":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-4":0,"ex:lex":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-5":0,"prose:01-preorders-and-partial-orders-guide-hierarchy":0,"prose:01-preorders-and-partial-orders-nar-constructions-1":0,"prose:01-preorders-and-partial-orders-guide-constructions":0,"prose:01-preorders-and-partial-orders-modules":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-overview":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-1":0,"thm:monotone-subsequence":0,"prf:monotone-subsequence":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-2":0,"ex:bolzano":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-3":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-guide-morphisms":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-1":0,"def:monotone":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-2":0,"ex:order-iso":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-3":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-guide-monotone":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-modules":0,"prose:03-bounds-maxima-and-minima-overview":0,"prose:03-bounds-maxima-and-minima-nar-bounds-1":0,"thm:lub-unique":0,"prf:lub-unique":0,"prose:03-bounds-maxima-and-minima-nar-bounds-2":0,"ex:sup-open-interval":0,"prose:03-bounds-maxima-and-minima-nar-bounds-3":0,"ex:maximal-not-greatest":0,"prose:03-bounds-maxima-and-minima-nar-bounds-4":1,"prose:03-bounds-maxima-and-minima-guide-bounds":1,"prose:03-bounds-maxima-and-minima-nar-directed-1":1,"prose:03-bounds-maxima-and-minima-guide-directed":1,"prose:03-bounds-maxima-and-minima-modules":1,"prose:04-intervals-overview":1,"prose:04-intervals-nar-set-intervals-1":1,"thm:icc-union":1,"prf:icc-union":1,"prose:04-intervals-nar-set-intervals-2":1,"thm:ord-connected-inter":1,"prf:ord-connected-inter":1,"prose:04-intervals-nar-set-intervals-3":1,"ex:intervals-reals":1,"prose:04-intervals-nar-set-intervals-4":1,"prose:04-intervals-guide-set-intervals":1,"prose:04-intervals-nar-finite-intervals-1":1,"thm:nat-card-icc":1,"prf:nat-card-icc":1,"prose:04-intervals-nar-finite-intervals-2":1,"prose:04-intervals-guide-finite-intervals":1,"prose:04-intervals-nar-upper-lower-1":1,"prose:04-intervals-guide-upper-lower":1,"prose:04-intervals-modules":1,"prose:05-well-founded-orders-and-well-orders-overview":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-1":1,"thm:wf-no-descending":1,"prf:wf-no-descending":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-2":1,"ex:integers-not-wf":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-3":1,"thm:strict-mono-id-le":1,"prf:strict-mono-id-le":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-4":1,"thm:well-order-comparison":1,"prf:well-order-comparison":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-5":1,"thm:dickson":1,"prf:dickson":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-6":1,"ex:dickson-lemma":2,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-7":2,"prose:05-well-founded-orders-and-well-orders-guide-well-founded":2,"prose:05-well-founded-orders-and-well-orders-nar-succ-pred-1":2,"prose:05-well-founded-orders-and-well-orders-guide-succ-pred":2,"prose:05-well-founded-orders-and-well-orders-modules":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-overview":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-1":2,"def:zorn":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-2":2,"thm:hausdorff-maximal":2,"prf:hausdorff-maximal":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-3":2,"thm:teichmuller-tukey":2,"prf:teichmuller-tukey":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-4":2,"ex:zorn-basis":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-5":2,"thm:bourbaki-witt":2,"prf:bourbaki-witt":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-6":2,"thm:konig":2,"prf:konig":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-7":2,"ex:konig-tree":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-8":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-guide-choice":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-modules":2,"prose:07-lattices-and-semilattices-overview":2,"prose:07-lattices-and-semilattices-nar-lattices-1":2,"def:lattice":2,"prose:07-lattices-and-semilattices-nar-lattices-2":2,"thm:diamond":2,"prf:diamond":2,"prose:07-lattices-and-semilattices-nar-lattices-3":2,"ex:n5-m3":2,"prose:07-lattices-and-semilattices-nar-lattices-4":2,"prose:07-lattices-and-semilattices-guide-lattices":2,"prose:07-lattices-and-semilattices-nar-extensions-1":2,"thm:szpilrajn":2,"prf:szpilrajn":3,"prose:07-lattices-and-semilattices-nar-extensions-2":3,"thm:jordan-holder":3,"prf:jordan-holder":3,"prose:07-lattices-and-semilattices-nar-extensions-3":3,"ex:subgroup-lattice":3,"prose:07-lattices-and-semilattices-nar-extensions-4":3,"prose:07-lattices-and-semilattices-guide-extensions":3,"prose:07-lattices-and-semilattices-nar-partitions-1":3,"prose:07-lattices-and-semilattices-guide-partitions":3,"prose:07-lattices-and-semilattices-modules":3,"prose:08-complete-lattices-overview":3,"prose:08-complete-lattices-nar-complete-1":3,"def:complete-lattice":3,"prose:08-complete-lattices-nar-complete-2":3,"thm:cantor-dense":3,"prf:cantor-dense":3,"prose:08-complete-lattices-nar-complete-3":3,"ex:rationals-dyadic":3,"prose:08-complete-lattices-nar-complete-4":3,"prose:08-complete-lattices-guide-complete":3,"prose:08-complete-lattices-nar-fixed-points-1":3,"thm:knaster-tarski":3,"prf:knaster-tarski":3,"prose:08-complete-lattices-nar-fixed-points-2":3,"thm:kleene":3,"prf:kleene":3,"prose:08-complete-lattices-nar-fixed-points-3":3,"ex:inductive-definition":3,"prose:08-complete-lattices-nar-fixed-points-4":3,"thm:galois-sup":3,"prf:galois-sup":3,"prose:08-complete-lattices-nar-fixed-points-5":3,"prose:08-complete-lattices-guide-fixed-points":3,"prose:08-complete-lattices-modules":3,"prose:09-boolean-and-heyting-algebras-overview":3,"prose:09-boolean-and-heyting-algebras-nar-boolean-1":3,"def:boolean-algebra":3,"prose:09-boolean-and-heyting-algebras-nar-boolean-2":3,"thm:birkhoff":3,"prf:birkhoff":4,"prose:09-boolean-and-heyting-algebras-nar-boolean-3":4,"ex:finite-boolean":4,"prose:09-boolean-and-heyting-algebras-nar-boolean-4":4,"thm:de-morgan":4,"prf:de-morgan":4,"prose:09-boolean-and-heyting-algebras-nar-boolean-5":4,"prose:09-boolean-and-heyting-algebras-guide-boolean":4,"prose:09-boolean-and-heyting-algebras-nar-heyting-1":4,"thm:heyting-adjunction":4,"prf:heyting-adjunction":4,"prose:09-boolean-and-heyting-algebras-nar-heyting-2":4,"ex:open-sets":4,"prose:09-boolean-and-heyting-algebras-nar-heyting-3":4,"prose:09-boolean-and-heyting-algebras-guide-heyting":4,"prose:09-boolean-and-heyting-algebras-modules":4,"prose:10-ideals-and-filters-overview":4,"prose:10-ideals-and-filters-nar-filters-1":4,"def:filter":4,"prose:10-ideals-and-filters-nar-filters-2":4,"ex:cofinite-filter":4,"prose:10-ideals-and-filters-nar-filters-3":4,"thm:ultrafilter-exists":4,"prf:ultrafilter-exists":4,"prose:10-ideals-and-filters-nar-filters-4":4,"prose:10-ideals-and-filters-guide-filters":4,"prose:10-ideals-and-filters-nar-ideals-1":4,"thm:prime-separation":4,"prf:prime-separation":4,"prose:10-ideals-and-filters-nar-ideals-2":4,"ex:stone":4,"prose:10-ideals-and-filters-nar-ideals-3":4,"prose:10-ideals-and-filters-guide-ideals":4,"prose:10-ideals-and-filters-modules":4,"prose:11-the-category-of-ordered-sets-overview":4,"prose:11-the-category-of-ordered-sets-nar-categories-1":4,"thm:antisymmetrization-adjoint":4,"prf:antisymmetrization-adjoint":4,"prose:11-the-category-of-ordered-sets-nar-categories-2":4,"ex:dual-functor":4,"prose:11-the-category-of-ordered-sets-nar-categories-3":5,"prose:11-the-category-of-ordered-sets-guide-categories":5,"prose:11-the-category-of-ordered-sets-modules":5,"prose:order-open-problems":5,"prose:order-references":5},"ids":{"term-partial-order":0,"term-monotone":0,"term-zorn":2,"term-lattice":2,"term-complete-lattice":3,"term-boolean-algebra":3,"term-filter":4},"iri":{"at":"../../v0/papers/mathlib-order/blocks/","x":{}}}</script>
 <script>
 (() => {
   const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
@@ -774,8 +795,32 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     q.delete("fa-fresh");
     try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
   }
-  // A fetch that fails is tried once more before the whole document is
-  // opened instead: a dropped connection is not a reason to load 20 MB.
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
   const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
   const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
   const fill = (data) => window.faKeepPlace(() => {
@@ -784,6 +829,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       if (!ph || ph.dataset.filled) continue;
       ph.innerHTML = html;
       ph.dataset.filled = "1";
+      delete ph.dataset.lost;
       if (window.faMathObserve) window.faMathObserve(ph);
     }
   });
@@ -792,8 +838,15 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   const load = (n) => {
     if (n === undefined) { stale(); return Promise.resolve(); }
     if (!pending.has(n)) pending.set(n, get("../../mathlib-order/i18n/ar/blocks/" + String(n).padStart(3, "0") + ".json")
-      .then((d) => { for (const l in ix.of) if (ix.of[l] === n && !(l in d)) { stale(); break; } return d; })
-      .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
     // Fill on EVERY call, not once per fetch. One chunk can span two
     // chapters, and a chapter's placeholders are inserted only when it is
     // loaded: a chunk fetched for the first chapter must still fill the
@@ -911,7 +964,9 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-order/i18n/ar/chapters/" + String(c).padStart(3, "0") + ".json")
         .then((d) => {
           keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
-          for (const b of ph.querySelectorAll(".fa-blk")) if (ix.of[b.dataset.blk] === undefined) { stale(); break; }
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
           for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
           if (window.faMathObserve) window.faMathObserve(ph);
           ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
@@ -959,7 +1014,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   };
   addEventListener("hashchange", go);
   const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); load(ix.of[e.target.dataset.blk]); }
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
   }, { rootMargin: "2000px 0px" });
   for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
   const went = go();

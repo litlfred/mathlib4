@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,157 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:07-lattices-and-semilattices-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-order/blocks/prose-07-lattices-and-semilattices-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-order/#prose:07-lattices-and-semilattices-modules">en/mathlib-order/#prose:07-lattices-and-semilattices-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Antichain</code></td>
+<td>Antichains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Antichain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Atoms</code></td>
+<td>Atoms, Coatoms, and Simple Lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Atoms.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Atoms.Finite</code></td>
+<td>Atoms, Coatoms, Simple Lattices, and Finiteness</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Atoms/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.CountableSupClosed</code></td>
+<td>Sets closed under countable join/meet</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/CountableSupClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Disjoint</code></td>
+<td>Disjointness and complements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Disjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Disjointed</code></td>
+<td>Making a sequence disjoint</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Disjointed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Extension.Linear</code></td>
+<td>Extend a partial order to a linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Extension/Linear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Extension.Well</code></td>
+<td>Extend a well-founded order to a well-order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Extension/Well.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Irreducible</code></td>
+<td>Irreducible and prime elements in an order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Irreducible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.JordanHolder</code></td>
+<td>Jordan-Hölder Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/JordanHolder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Lattice</code></td>
+<td>Basic properties of lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Lattice.Congruence</code></td>
+<td>Lattice Congruences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Lattice/Congruence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Lattice.Nat</code></td>
+<td>Conditionally complete linear order structure on <code>ℕ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Lattice/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ModularLattice</code></td>
+<td>Modular Lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ModularLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PartialSups</code></td>
+<td>The monotone sequence of partial supremums of a sequence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PartialSups.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Partition.Basic</code></td>
+<td>Partitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Partition/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Partition.Equipartition</code></td>
+<td>Finite equipartitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Partition/Equipartition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Partition.Finpartition</code></td>
+<td>Finite partitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Partition/Finpartition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Quotient</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Setoid.Basic</code></td>
+<td>Equivalence relations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Setoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Setoid.Partition</code></td>
+<td>Equivalence relations: partitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Setoid/Partition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Setoid.Partition.Card</code></td>
+<td>Cardinality of parts of partitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Setoid/Partition/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sublattice</code></td>
+<td>Sublattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sublattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SupClosed</code></td>
+<td>Sets closed under join/meet</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SupClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SupIndep</code></td>
+<td>Supremum independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SupIndep.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sym2</code></td>
+<td>Sorting the elements of <code>Sym2</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sym2.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SymmDiff</code></td>
+<td>Symmetric difference and bi-implication</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SymmDiff.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-order/07-lattices-and-semilattices/07-lattices-and-semilattices-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-order/07-lattices-and-semilattices/07-lattices-and-semilattices-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:07-lattices-and-semilattices-modules</dd>

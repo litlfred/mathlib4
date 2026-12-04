@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,202 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:05-well-founded-orders-and-well-orders-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-order/blocks/prose-05-well-founded-orders-and-well-orders-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-order/#prose:05-well-founded-orders-and-well-orders-modules">en/mathlib-order/#prose:05-well-founded-orders-and-well-orders-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Cover</code></td>
+<td>The covering relation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Cover.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.Basic</code></td>
+<td><code>Fin n</code> forms a bounded linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.Clamp</code></td>
+<td>Lemmas about <code>Fin.clamp</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/Clamp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.Finset</code></td>
+<td>Order isomorphisms from Fin to finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.InsertNth</code></td>
+<td>Conditions for <code>Fin.insertNth</code> to be monotone or strictly monotone</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/InsertNth.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.Prod</code></td>
+<td>Properties of the order on a binary product of <code>Fin</code> types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.SuccAboveOrderIso</code></td>
+<td>The order isomorphism <code>Fin (n + 1) ≃o {i}ᶜ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/SuccAboveOrderIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Fin.Tuple</code></td>
+<td>Order properties on tuples</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Fin/Tuple.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.GameAdd</code></td>
+<td>Game addition relation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/GameAdd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Grade</code></td>
+<td>Graded orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Grade.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Height</code></td>
+<td>Maximal length of chains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Height.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.InitialSeg</code></td>
+<td>Initial and principal segments</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/InitialSeg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Int.ConditionallyCompleteOrder</code></td>
+<td><code>ℤ</code> forms a conditionally complete linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Int/ConditionallyCompleteOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Int.LeastGreatest</code></td>
+<td>Least upper bound and greatest lower bound properties for integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Int/LeastGreatest.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.KrullDimension</code></td>
+<td>Krull dimension of a preordered set and height of an element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/KrullDimension.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Nat</code></td>
+<td>The natural numbers form a linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.RelSeries</code></td>
+<td>Series of a relation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/RelSeries.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Archimedean</code></td>
+<td>Archimedean successor and predecessor</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Archimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Basic</code></td>
+<td>Successor and predecessor</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.CompleteLinearOrder</code></td>
+<td>Relation between <code>IsSuccPrelimit</code> and <code>iSup</code> in (conditionally) complete linear orders.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/CompleteLinearOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.ENat</code></td>
+<td><code>SuccOrder</code> structure on <code>ENat</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/ENat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Fin</code></td>
+<td><code>SuccOrder</code> and <code>PredOrder</code> of <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.InitialSeg</code></td>
+<td>Initial segments and successors</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/InitialSeg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Int</code></td>
+<td>Successors and predecessors of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.IntervalSucc</code></td>
+<td>Intervals <code>Ixx (f x) (f (Order.succ x))</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/IntervalSucc.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Limit</code></td>
+<td>Successor and predecessor limits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Limit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.LinearLocallyFinite</code></td>
+<td>Linear locally finite orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/LinearLocallyFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Nat</code></td>
+<td>Successors and predecessors of naturals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.PNat</code></td>
+<td>Order related instances for <code>ℕ+</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/PNat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Relation</code></td>
+<td>Relations on types with a <code>SuccOrder</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Relation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.Tree</code></td>
+<td>Rooted trees</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/Tree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SuccPred.WithBot</code></td>
+<td>Successor function on <code>WithBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SuccPred/WithBot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.TransfiniteIteration</code></td>
+<td>Transfinite iteration of a function <code>I → I</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/TransfiniteIteration.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.WellFounded</code></td>
+<td>Well-founded relations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WellFounded.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.WellFoundedSet</code></td>
+<td>Well-founded sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WellFoundedSet.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.WellQuasiOrder</code></td>
+<td>Well quasi-orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WellQuasiOrder.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-order/05-well-founded-orders-and-well-orders/05-well-founded-orders-and-well-orders-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-order/05-well-founded-orders-and-well-orders/05-well-founded-orders-and-well-orders-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:05-well-founded-orders-and-well-orders-modules</dd>

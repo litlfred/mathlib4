@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,222 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:01-preorders-and-partial-orders-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-order/blocks/prose-01-preorders-and-partial-orders-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-order/#prose:01-preorders-and-partial-orders-modules">en/mathlib-order/#prose:01-preorders-and-partial-orders-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Order.Antisymmetrization</code></td>
+<td>Turning a preorder into a partial order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Antisymmetrization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Basic</code></td>
+<td>Basic definitions about <code>≤</code> and <code>&#x3C;</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Comparable</code></td>
+<td>Comparability and incomparability relations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Comparable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Compare</code></td>
+<td>Comparison</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Compare.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Copy</code></td>
+<td>Tooling to make copies of lattice structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Copy.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Defs.Lattice</code></td>
+<td>(Semi-)lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Defs/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Defs.LinearOrder</code></td>
+<td>Orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Defs/LinearOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Defs.PartialOrder</code></td>
+<td>Orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Defs/PartialOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Defs.Prop</code></td>
+<td>Order definitions for propositions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Defs/Prop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Defs.Unbundled</code></td>
+<td>Orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Defs/Unbundled.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Lex</code></td>
+<td>Type synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Notation</code></td>
+<td>Notation classes for lattice operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Notation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.OrderDual</code></td>
+<td>Order dual</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/OrderDual.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PSigma</code></td>
+<td>Lexicographic order on a sigma type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PSigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Part</code></td>
+<td>Monotonicity of monadic operations on <code>Part</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Part.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PiLex</code></td>
+<td>Lexicographic order on Pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PiLex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Preorder.Chain</code></td>
+<td>Chains and flags</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Preorder/Chain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Preorder.Finite</code></td>
+<td>Finite preorders and finite sets in a preorder</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Preorder/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Preorder.Finsupp</code></td>
+<td>Pointwise order on finitely supported functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Preorder/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Preorder.PairwiseChain</code></td>
+<td>Pairwise results for chains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Preorder/PairwiseChain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Prod.Lex.Basic</code></td>
+<td>Lexicographic order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Prod/Lex/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Prod.Lex.Hom</code></td>
+<td>Order homomorphism for <code>Prod.Lex</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Prod/Lex/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.PropInstances</code></td>
+<td>The order on <code>Prop</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/PropInstances.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Rel.GaloisConnection</code></td>
+<td>The Galois Connection Induced by a Relation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Rel/GaloisConnection.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.RelClasses</code></td>
+<td>Unbundled relation classes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/RelClasses.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Restriction</code></td>
+<td>Restriction of a function indexed by a preorder</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Restriction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Set</code></td>
+<td><code>Set.range</code> on <code>WithBot</code> and <code>WithTop</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.SetNotation</code></td>
+<td>Notation classes for set supremum and infimum</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/SetNotation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Shrink</code></td>
+<td>Order instances on Shrink</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Shrink.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sigma</code></td>
+<td>Orders on a sigma type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sigma.Lex</code></td>
+<td>Lexicographic order on a sigma type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sigma/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Std</code></td>
+<td>Converting Std order typeclasses into Mathlib ones</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Std.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sum.Lattice</code></td>
+<td>Lexicographic sum of lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sum/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Sum.Order</code></td>
+<td>Orders on a sum type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Sum/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.TypeTags</code></td>
+<td>Order-related type synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Types.Arithmetic</code></td>
+<td>Arithmetic on <code>OrderType</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Types/Arithmetic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.Types.Defs</code></td>
+<td>Order types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Types/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.ULift</code></td>
+<td>Ordered structures on <code>ULift.{v} α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/ULift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.WithBot</code></td>
+<td><code>WithBot</code>, <code>WithTop</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WithBot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Order.WithBotTop</code></td>
+<td>Adding both <code>⊥</code> and <code>⊤</code> to a type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/WithBotTop.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-order/01-preorders-and-partial-orders/01-preorders-and-partial-orders-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-order/01-preorders-and-partial-orders/01-preorders-and-partial-orders-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:01-preorders-and-partial-orders-modules</dd>
