@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -123,7 +200,7 @@ html.fa-bp .fa-block-panel .block-actions > a { display:block; margin:.5rem 0; p
 .fa-block-panel .block-actions > .ba-existing { display:block; margin:.5rem 0; }
 html.fa-bp .fa-block-panel .block-actions > .ba-existing { display:block; }
 .fa-block-panel .block-actions > .ba-ic { display:none; }
-</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1oog6uw1tti.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1tzercmwv31.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -132,7 +209,7 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1oog6uw1tti"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1tzercmwv31"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
@@ -148,30 +225,36 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
 <noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
 <h1>Group Theory</h1>
-<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-group-theory/index.html" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="../../ar/mathlib-group-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-group-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-group-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-group-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-group-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>959c1092a8</code>)</span></p>
+</div>
 <nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">Front matter</a><ol><li><a href="#sec:group-theory-abstract">Abstract</a></li><li><a href="#sec:introduction">Introduction</a></li></ol></li><li><a href="#chap:01-submonoids-subgroups-and-generators">Submonoids, subgroups and generators</a><ol><li><a href="#sec:01-submonoids-subgroups-and-generators-overview">Overview</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-subgroups">Subgroups, centres and centralisers</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-orders">Orders, exponents and generation</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-archimedean">Archimedean groups and the Eckmann–Hilton argument</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-modules">Modules</a></li></ol></li><li><a href="#chap:02-cosets-quotients-and-normal-subgroups">Cosets, quotients and normal subgroups</a><ol><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-overview">Overview</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-cosets">Cosets, index and Lagrange’s theorem</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-quotients">Quotients and the isomorphism theorems</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-congruences">Congruences on monoids</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-modules">Modules</a></li></ol></li><li><a href="#chap:03-commutators-solvable-and-nilpotent-groups">Commutators, solvable and nilpotent groups</a><ol><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-overview">Overview</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-commutators">Commutators and abelianisation</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-solvable">Solvable and nilpotent groups</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-modules">Modules</a></li></ol></li><li><a href="#chap:04-group-actions">Group actions</a><ol><li><a href="#sec:04-group-actions-overview">Overview</a></li><li><a href="#sec:04-group-actions-actions">Actions, orbits and stabilisers</a></li><li><a href="#sec:04-group-actions-equivariant">Equivariant maps and sub-actions</a></li><li><a href="#sec:04-group-actions-primitive">Transitivity, primitivity and simplicity criteria</a></li><li><a href="#sec:04-group-actions-modules">Modules</a></li></ol></li><li><a href="#chap:05-sylow-theory-and-p-groups">Sylow theory and p-groups</a><ol><li><a href="#sec:05-sylow-theory-and-p-groups-overview">Overview</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-sylow">Sylow theorems and p-groups</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-transfer">Transfer, Schreier and Schur–Zassenhaus</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-modules">Modules</a></li></ol></li><li><a href="#chap:06-permutation-groups">Permutation groups</a><ol><li><a href="#sec:06-permutation-groups-overview">Overview</a></li><li><a href="#sec:06-permutation-groups-sign">Permutations, supports and signs</a></li><li><a href="#sec:06-permutation-groups-cycles">Cycles and cycle types</a></li><li><a href="#sec:06-permutation-groups-modules">Modules</a></li></ol></li><li><a href="#chap:07-extensions-products-and-free-constructions">Extensions, products and free constructions</a><ol><li><a href="#sec:07-extensions-products-and-free-constructions-overview">Overview</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-free">Free groups and presentations</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-products">Products, coproducts and extensions</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-modules">Modules</a></li></ol></li><li><a href="#chap:08-finite-abelian-groups">Finite abelian groups</a><ol><li><a href="#sec:08-finite-abelian-groups-overview">Overview</a></li><li><a href="#sec:08-finite-abelian-groups-finite-abelian">Structure and duality</a></li><li><a href="#sec:08-finite-abelian-groups-modules">Modules</a></li></ol></li><li><a href="#chap:09-coxeter-groups">Coxeter groups</a><ol><li><a href="#sec:09-coxeter-groups-overview">Overview</a></li><li><a href="#sec:09-coxeter-groups-coxeter">Coxeter systems</a></li><li><a href="#sec:09-coxeter-groups-modules">Modules</a></li></ol></li><li><a href="#chap:10-specific-groups">Specific groups</a><ol><li><a href="#sec:10-specific-groups-overview">Overview</a></li><li><a href="#sec:10-specific-groups-cyclic">Cyclic groups</a></li><li><a href="#sec:10-specific-groups-families">Dihedral, quaternion and Klein groups</a></li><li><a href="#sec:10-specific-groups-alternating">Alternating groups</a></li><li><a href="#sec:10-specific-groups-modules">Modules</a></li></ol></li><li><a href="#chap:11-localisation-of-monoids">Localisation of monoids</a><ol><li><a href="#sec:11-localisation-of-monoids-overview">Overview</a></li><li><a href="#sec:11-localisation-of-monoids-localisation">Localisation of commutative monoids</a></li><li><a href="#sec:11-localisation-of-monoids-ore">Ore localisation</a></li><li><a href="#sec:11-localisation-of-monoids-modules">Modules</a></li></ol></li><li><a href="#chap:group-theory-back-matter">Open problems and references</a><ol><li><a href="#sec:group-theory-open-problems">Open problems</a></li><li><a href="#sec:group-theory-references">References</a></li></ol></li></ol>
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Front matter</a></summary><ol><li><a href="#sec:group-theory-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introduction</a></li></ol></details></li><li><a href="#prose:introduction">Motivation</a></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-submonoids-subgroups-and-generators"><span class="fa-num">2</span> Submonoids, subgroups and generators</a></summary><ol><li><a href="#sec:01-submonoids-subgroups-and-generators-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-subgroups"><span class="fa-num">2.2</span> Subgroups, centres and centralisers</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-orders"><span class="fa-num">2.3</span> Orders, exponents and generation</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-archimedean"><span class="fa-num">2.4</span> Archimedean groups and the Eckmann–Hilton argument</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-modules"><span class="fa-num">2.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-cosets-quotients-and-normal-subgroups"><span class="fa-num">3</span> Cosets, quotients and normal subgroups</a></summary><ol><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-cosets"><span class="fa-num">3.2</span> Cosets, index and Lagrange’s theorem</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-quotients"><span class="fa-num">3.3</span> Quotients and the isomorphism theorems</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-congruences"><span class="fa-num">3.4</span> Congruences on monoids</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-modules"><span class="fa-num">3.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-commutators-solvable-and-nilpotent-groups"><span class="fa-num">4</span> Commutators, solvable and nilpotent groups</a></summary><ol><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-commutators"><span class="fa-num">4.2</span> Commutators and abelianisation</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-solvable"><span class="fa-num">4.3</span> Solvable and nilpotent groups</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-modules"><span class="fa-num">4.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-group-actions"><span class="fa-num">5</span> Group actions</a></summary><ol><li><a href="#sec:04-group-actions-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-group-actions-actions"><span class="fa-num">5.2</span> Actions, orbits and stabilisers</a></li><li><a href="#sec:04-group-actions-equivariant"><span class="fa-num">5.3</span> Equivariant maps and sub-actions</a></li><li><a href="#sec:04-group-actions-primitive"><span class="fa-num">5.4</span> Transitivity, primitivity and simplicity criteria</a></li><li><a href="#sec:04-group-actions-modules"><span class="fa-num">5.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-sylow-theory-and-p-groups"><span class="fa-num">6</span> Sylow theory and p-groups</a></summary><ol><li><a href="#sec:05-sylow-theory-and-p-groups-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-sylow"><span class="fa-num">6.2</span> Sylow theorems and p-groups</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-transfer"><span class="fa-num">6.3</span> Transfer, Schreier and Schur–Zassenhaus</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-modules"><span class="fa-num">6.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-permutation-groups"><span class="fa-num">7</span> Permutation groups</a></summary><ol><li><a href="#sec:06-permutation-groups-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-permutation-groups-sign"><span class="fa-num">7.2</span> Permutations, supports and signs</a></li><li><a href="#sec:06-permutation-groups-cycles"><span class="fa-num">7.3</span> Cycles and cycle types</a></li><li><a href="#sec:06-permutation-groups-modules"><span class="fa-num">7.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-extensions-products-and-free-constructions"><span class="fa-num">8</span> Extensions, products and free constructions</a></summary><ol><li><a href="#sec:07-extensions-products-and-free-constructions-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-free"><span class="fa-num">8.2</span> Free groups and presentations</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-products"><span class="fa-num">8.3</span> Products, coproducts and extensions</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-modules"><span class="fa-num">8.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-finite-abelian-groups"><span class="fa-num">9</span> Finite abelian groups</a></summary><ol><li><a href="#sec:08-finite-abelian-groups-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-finite-abelian-groups-finite-abelian"><span class="fa-num">9.2</span> Structure and duality</a></li><li><a href="#sec:08-finite-abelian-groups-modules"><span class="fa-num">9.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-coxeter-groups"><span class="fa-num">10</span> Coxeter groups</a></summary><ol><li><a href="#sec:09-coxeter-groups-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-coxeter-groups-coxeter"><span class="fa-num">10.2</span> Coxeter systems</a></li><li><a href="#sec:09-coxeter-groups-modules"><span class="fa-num">10.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-specific-groups"><span class="fa-num">11</span> Specific groups</a></summary><ol><li><a href="#sec:10-specific-groups-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-specific-groups-cyclic"><span class="fa-num">11.2</span> Cyclic groups</a></li><li><a href="#sec:10-specific-groups-families"><span class="fa-num">11.3</span> Dihedral, quaternion and Klein groups</a></li><li><a href="#sec:10-specific-groups-alternating"><span class="fa-num">11.4</span> Alternating groups</a></li><li><a href="#sec:10-specific-groups-modules"><span class="fa-num">11.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-localisation-of-monoids"><span class="fa-num">12</span> Localisation of monoids</a></summary><ol><li><a href="#sec:11-localisation-of-monoids-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-localisation-of-monoids-localisation"><span class="fa-num">12.2</span> Localisation of commutative monoids</a></li><li><a href="#sec:11-localisation-of-monoids-ore"><span class="fa-num">12.3</span> Ore localisation</a></li><li><a href="#sec:11-localisation-of-monoids-modules"><span class="fa-num">12.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:group-theory-back-matter"><span class="fa-num">13</span> Open problems and references</a></summary><ol><li><a href="#sec:group-theory-open-problems"><span class="fa-num">13.1</span> Open problems</a></li><li><a href="#sec:group-theory-references"><span class="fa-num">13.2</span> References</a></li></ol></details></li></ol>
+</details>
 </nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-group-theory/index.html" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="../../ar/mathlib-group-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-group-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-group-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-group-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-group-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>Front matter</h2>
+<h2><span class="fa-num">1</span> Front matter</h2>
 <p><a id="sec:group-theory-abstract"></a></p>
-<h3>Abstract</h3>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
 <p><a id="prose:group-theory-abstract"></a><span class="block-actions" data-block="prose:group-theory-abstract" data-src="folio/mathlib-group-theory/front-matter/abstract.md" data-sec="Abstract"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:group-theory-abstract"></div>
 <p><a id="sec:introduction"></a></p>
-<h3>Introduction</h3>
+<h3><span class="fa-num">1.2</span> Introduction</h3>
 <p><a id="prose:introduction"></a><span class="block-actions" data-block="prose:introduction" data-src="folio/mathlib-group-theory/front-matter/introduction.md" data-sec="Introduction"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:introduction"></div>
 <p><a id="chap:01-submonoids-subgroups-and-generators"></a></p>
-<h2>Submonoids, subgroups and generators</h2>
+<h2><span class="fa-num">2</span> Submonoids, subgroups and generators</h2>
 <p><a id="sec:01-submonoids-subgroups-and-generators-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-submonoids-subgroups-and-generators-overview"></a><span class="block-actions" data-block="prose:01-submonoids-subgroups-and-generators-overview" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/01-submonoids-subgroups-and-generators-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-overview"></div>
 <p><a id="sec:01-submonoids-subgroups-and-generators-subgroups"></a></p>
-<h3>Subgroups, centres and centralisers</h3>
+<h3><span class="fa-num">2.2</span> Subgroups, centres and centralisers</h3>
 <p><a id="prose:01-submonoids-subgroups-and-generators-nar-subgroups-1"></a><span class="block-actions" data-block="prose:01-submonoids-subgroups-and-generators-nar-subgroups-1" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/nar-subgroups-1.md" data-sec="Subgroups, centres and centralisers"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-subgroups-1"></div>
 <p><a id="def:subgroup"></a><span class="block-actions" data-block="def:subgroup" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/def-subgroup.md" data-sec="Subgroups, centres and centralisers" data-lean="Subgroup" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -181,7 +264,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-submonoids-subgroups-and-generators-guide-subgroups"></a><span class="block-actions" data-block="prose:01-submonoids-subgroups-and-generators-guide-subgroups" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/guide-subgroups.md" data-sec="Subgroups, centres and centralisers"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-guide-subgroups"></div>
 <p><a id="sec:01-submonoids-subgroups-and-generators-orders"></a></p>
-<h3>Orders, exponents and generation</h3>
+<h3><span class="fa-num">2.3</span> Orders, exponents and generation</h3>
 <p><a id="prose:01-submonoids-subgroups-and-generators-nar-orders-1"></a><span class="block-actions" data-block="prose:01-submonoids-subgroups-and-generators-nar-orders-1" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/nar-orders-1.md" data-sec="Orders, exponents and generation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-orders-1"></div>
 <p><a id="thm:order-dvd-card"></a><span class="block-actions" data-block="thm:order-dvd-card" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/thm-order-dvd-card.md" data-sec="Orders, exponents and generation" data-lean="orderOf_dvd_card" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -195,7 +278,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-submonoids-subgroups-and-generators-guide-orders"></a><span class="block-actions" data-block="prose:01-submonoids-subgroups-and-generators-guide-orders" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/guide-orders.md" data-sec="Orders, exponents and generation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-guide-orders"></div>
 <p><a id="sec:01-submonoids-subgroups-and-generators-archimedean"></a></p>
-<h3>Archimedean groups and the Eckmann–Hilton argument</h3>
+<h3><span class="fa-num">2.4</span> Archimedean groups and the Eckmann–Hilton argument</h3>
 <p><a id="prose:01-submonoids-subgroups-and-generators-nar-archimedean-1"></a><span class="block-actions" data-block="prose:01-submonoids-subgroups-and-generators-nar-archimedean-1" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/nar-archimedean-1.md" data-sec="Archimedean groups and the Eckmann–Hilton argument"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-archimedean-1"></div>
 <p><a id="thm:eckmann-hilton"></a><span class="block-actions" data-block="thm:eckmann-hilton" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/thm-eckmann-hilton.md" data-sec="Archimedean groups and the Eckmann–Hilton argument" data-lean="EckmannHilton.mul_comm" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -209,17 +292,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-submonoids-subgroups-and-generators-guide-archimedean"></a><span class="block-actions" data-block="prose:01-submonoids-subgroups-and-generators-guide-archimedean" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/guide-archimedean.md" data-sec="Archimedean groups and the Eckmann–Hilton argument"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-guide-archimedean"></div>
 <p><a id="sec:01-submonoids-subgroups-and-generators-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.5</span> Modules</h3>
 <p><a id="prose:01-submonoids-subgroups-and-generators-modules"></a><span class="block-actions" data-block="prose:01-submonoids-subgroups-and-generators-modules" data-src="folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/01-submonoids-subgroups-and-generators-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-modules"></div>
 <p><a id="chap:02-cosets-quotients-and-normal-subgroups"></a></p>
-<h2>Cosets, quotients and normal subgroups</h2>
+<h2><span class="fa-num">3</span> Cosets, quotients and normal subgroups</h2>
 <p><a id="sec:02-cosets-quotients-and-normal-subgroups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-cosets-quotients-and-normal-subgroups-overview"></a><span class="block-actions" data-block="prose:02-cosets-quotients-and-normal-subgroups-overview" data-src="folio/mathlib-group-theory/02-cosets-quotients-and-normal-subgroups/02-cosets-quotients-and-normal-subgroups-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-overview"></div>
 <p><a id="sec:02-cosets-quotients-and-normal-subgroups-cosets"></a></p>
-<h3>Cosets, index and Lagrange’s theorem</h3>
+<h3><span class="fa-num">3.2</span> Cosets, index and Lagrange’s theorem</h3>
 <p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-1"></a><span class="block-actions" data-block="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-1" data-src="folio/mathlib-group-theory/02-cosets-quotients-and-normal-subgroups/nar-cosets-1.md" data-sec="Cosets, index and Lagrange’s theorem"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-1"></div>
 <p><a id="thm:lagrange"></a><span class="block-actions" data-block="thm:lagrange" data-src="folio/mathlib-group-theory/02-cosets-quotients-and-normal-subgroups/thm-lagrange.md" data-sec="Cosets, index and Lagrange’s theorem" data-lean="Subgroup.card_subgroup_dvd_card" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -237,7 +320,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:02-cosets-quotients-and-normal-subgroups-guide-cosets"></a><span class="block-actions" data-block="prose:02-cosets-quotients-and-normal-subgroups-guide-cosets" data-src="folio/mathlib-group-theory/02-cosets-quotients-and-normal-subgroups/guide-cosets.md" data-sec="Cosets, index and Lagrange’s theorem"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-guide-cosets"></div>
 <p><a id="sec:02-cosets-quotients-and-normal-subgroups-quotients"></a></p>
-<h3>Quotients and the isomorphism theorems</h3>
+<h3><span class="fa-num">3.3</span> Quotients and the isomorphism theorems</h3>
 <p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-1"></a><span class="block-actions" data-block="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-1" data-src="folio/mathlib-group-theory/02-cosets-quotients-and-normal-subgroups/nar-quotients-1.md" data-sec="Quotients and the isomorphism theorems"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-1"></div>
 <p><a id="def:normal-subgroup"></a><span class="block-actions" data-block="def:normal-subgroup" data-src="folio/mathlib-group-theory/02-cosets-quotients-and-normal-subgroups/def-normal-subgroup.md" data-sec="Quotients and the isomorphism theorems" data-lean="Subgroup.Normal" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -267,23 +350,23 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:02-cosets-quotients-and-normal-subgroups-guide-quotients"></a><span class="block-actions" data-block="prose:02-cosets-quotients-and-normal-subgroups-guide-quotients" data-src="folio/mathlib-group-theory/02-cosets-quotients-and-normal-subgroups/guide-quotients.md" data-sec="Quotients and the isomorphism theorems"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-guide-quotients"></div>
 <p><a id="sec:02-cosets-quotients-and-normal-subgroups-congruences"></a></p>
-<h3>Congruences on monoids</h3>
+<h3><span class="fa-num">3.4</span> Congruences on monoids</h3>
 <p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-congruences-1"></a><span class="block-actions" data-block="prose:02-cosets-quotients-and-normal-subgroups-nar-congruences-1" data-src="folio/mathlib-group-theory/02-cosets-quotients-and-normal-subgroups/nar-congruences-1.md" data-sec="Congruences on monoids"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-congruences-1"></div>
 <p><a id="prose:02-cosets-quotients-and-normal-subgroups-guide-congruences"></a><span class="block-actions" data-block="prose:02-cosets-quotients-and-normal-subgroups-guide-congruences" data-src="folio/mathlib-group-theory/02-cosets-quotients-and-normal-subgroups/guide-congruences.md" data-sec="Congruences on monoids"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-guide-congruences"></div>
 <p><a id="sec:02-cosets-quotients-and-normal-subgroups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.5</span> Modules</h3>
 <p><a id="prose:02-cosets-quotients-and-normal-subgroups-modules"></a><span class="block-actions" data-block="prose:02-cosets-quotients-and-normal-subgroups-modules" data-src="folio/mathlib-group-theory/02-cosets-quotients-and-normal-subgroups/02-cosets-quotients-and-normal-subgroups-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-modules"></div>
 <p><a id="chap:03-commutators-solvable-and-nilpotent-groups"></a></p>
-<h2>Commutators, solvable and nilpotent groups</h2>
+<h2><span class="fa-num">4</span> Commutators, solvable and nilpotent groups</h2>
 <p><a id="sec:03-commutators-solvable-and-nilpotent-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-commutators-solvable-and-nilpotent-groups-overview"></a><span class="block-actions" data-block="prose:03-commutators-solvable-and-nilpotent-groups-overview" data-src="folio/mathlib-group-theory/03-commutators-solvable-and-nilpotent-groups/03-commutators-solvable-and-nilpotent-groups-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-overview"></div>
 <p><a id="sec:03-commutators-solvable-and-nilpotent-groups-commutators"></a></p>
-<h3>Commutators and abelianisation</h3>
+<h3><span class="fa-num">4.2</span> Commutators and abelianisation</h3>
 <p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-1"></a><span class="block-actions" data-block="prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-1" data-src="folio/mathlib-group-theory/03-commutators-solvable-and-nilpotent-groups/nar-commutators-1.md" data-sec="Commutators and abelianisation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-1"></div>
 <p><a id="def:solvable-group"></a><span class="block-actions" data-block="def:solvable-group" data-src="folio/mathlib-group-theory/03-commutators-solvable-and-nilpotent-groups/def-solvable-group.md" data-sec="Commutators and abelianisation" data-lean="IsSolvable" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -297,7 +380,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-commutators-solvable-and-nilpotent-groups-guide-commutators"></a><span class="block-actions" data-block="prose:03-commutators-solvable-and-nilpotent-groups-guide-commutators" data-src="folio/mathlib-group-theory/03-commutators-solvable-and-nilpotent-groups/guide-commutators.md" data-sec="Commutators and abelianisation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-guide-commutators"></div>
 <p><a id="sec:03-commutators-solvable-and-nilpotent-groups-solvable"></a></p>
-<h3>Solvable and nilpotent groups</h3>
+<h3><span class="fa-num">4.3</span> Solvable and nilpotent groups</h3>
 <p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-1"></a><span class="block-actions" data-block="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-1" data-src="folio/mathlib-group-theory/03-commutators-solvable-and-nilpotent-groups/nar-solvable-1.md" data-sec="Solvable and nilpotent groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-1"></div>
 <p><a id="thm:solvable-extension"></a><span class="block-actions" data-block="thm:solvable-extension" data-src="folio/mathlib-group-theory/03-commutators-solvable-and-nilpotent-groups/thm-solvable-extension.md" data-sec="Solvable and nilpotent groups" data-lean="isSolvable_of_ker_le_range" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -323,17 +406,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-commutators-solvable-and-nilpotent-groups-guide-solvable"></a><span class="block-actions" data-block="prose:03-commutators-solvable-and-nilpotent-groups-guide-solvable" data-src="folio/mathlib-group-theory/03-commutators-solvable-and-nilpotent-groups/guide-solvable.md" data-sec="Solvable and nilpotent groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-guide-solvable"></div>
 <p><a id="sec:03-commutators-solvable-and-nilpotent-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.4</span> Modules</h3>
 <p><a id="prose:03-commutators-solvable-and-nilpotent-groups-modules"></a><span class="block-actions" data-block="prose:03-commutators-solvable-and-nilpotent-groups-modules" data-src="folio/mathlib-group-theory/03-commutators-solvable-and-nilpotent-groups/03-commutators-solvable-and-nilpotent-groups-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-modules"></div>
 <p><a id="chap:04-group-actions"></a></p>
-<h2>Group actions</h2>
+<h2><span class="fa-num">5</span> Group actions</h2>
 <p><a id="sec:04-group-actions-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">5.1</span> Overview</h3>
 <p><a id="prose:04-group-actions-overview"></a><span class="block-actions" data-block="prose:04-group-actions-overview" data-src="folio/mathlib-group-theory/04-group-actions/04-group-actions-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-group-actions-overview"></div>
 <p><a id="sec:04-group-actions-actions"></a></p>
-<h3>Actions, orbits and stabilisers</h3>
+<h3><span class="fa-num">5.2</span> Actions, orbits and stabilisers</h3>
 <p><a id="prose:04-group-actions-nar-actions-1"></a><span class="block-actions" data-block="prose:04-group-actions-nar-actions-1" data-src="folio/mathlib-group-theory/04-group-actions/nar-actions-1.md" data-sec="Actions, orbits and stabilisers"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-group-actions-nar-actions-1"></div>
 <p><a id="thm:orbit-stabilizer"></a><span class="block-actions" data-block="thm:orbit-stabilizer" data-src="folio/mathlib-group-theory/04-group-actions/thm-orbit-stabilizer.md" data-sec="Actions, orbits and stabilisers" data-lean="MulAction.card_orbit_mul_card_stabilizer_eq_card_group" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -359,29 +442,29 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:04-group-actions-guide-actions"></a><span class="block-actions" data-block="prose:04-group-actions-guide-actions" data-src="folio/mathlib-group-theory/04-group-actions/guide-actions.md" data-sec="Actions, orbits and stabilisers"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-group-actions-guide-actions"></div>
 <p><a id="sec:04-group-actions-equivariant"></a></p>
-<h3>Equivariant maps and sub-actions</h3>
+<h3><span class="fa-num">5.3</span> Equivariant maps and sub-actions</h3>
 <p><a id="prose:04-group-actions-nar-equivariant-1"></a><span class="block-actions" data-block="prose:04-group-actions-nar-equivariant-1" data-src="folio/mathlib-group-theory/04-group-actions/nar-equivariant-1.md" data-sec="Equivariant maps and sub-actions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-group-actions-nar-equivariant-1"></div>
 <p><a id="prose:04-group-actions-guide-equivariant"></a><span class="block-actions" data-block="prose:04-group-actions-guide-equivariant" data-src="folio/mathlib-group-theory/04-group-actions/guide-equivariant.md" data-sec="Equivariant maps and sub-actions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-group-actions-guide-equivariant"></div>
 <p><a id="sec:04-group-actions-primitive"></a></p>
-<h3>Transitivity, primitivity and simplicity criteria</h3>
+<h3><span class="fa-num">5.4</span> Transitivity, primitivity and simplicity criteria</h3>
 <p><a id="prose:04-group-actions-nar-primitive-1"></a><span class="block-actions" data-block="prose:04-group-actions-nar-primitive-1" data-src="folio/mathlib-group-theory/04-group-actions/nar-primitive-1.md" data-sec="Transitivity, primitivity and simplicity criteria"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-group-actions-nar-primitive-1"></div>
 <p><a id="prose:04-group-actions-guide-primitive"></a><span class="block-actions" data-block="prose:04-group-actions-guide-primitive" data-src="folio/mathlib-group-theory/04-group-actions/guide-primitive.md" data-sec="Transitivity, primitivity and simplicity criteria"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-group-actions-guide-primitive"></div>
 <p><a id="sec:04-group-actions-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">5.5</span> Modules</h3>
 <p><a id="prose:04-group-actions-modules"></a><span class="block-actions" data-block="prose:04-group-actions-modules" data-src="folio/mathlib-group-theory/04-group-actions/04-group-actions-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-group-actions-modules"></div>
 <p><a id="chap:05-sylow-theory-and-p-groups"></a></p>
-<h2>Sylow theory and p-groups</h2>
+<h2><span class="fa-num">6</span> Sylow theory and p-groups</h2>
 <p><a id="sec:05-sylow-theory-and-p-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">6.1</span> Overview</h3>
 <p><a id="prose:05-sylow-theory-and-p-groups-overview"></a><span class="block-actions" data-block="prose:05-sylow-theory-and-p-groups-overview" data-src="folio/mathlib-group-theory/05-sylow-theory-and-p-groups/05-sylow-theory-and-p-groups-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-overview"></div>
 <p><a id="sec:05-sylow-theory-and-p-groups-sylow"></a></p>
-<h3>Sylow theorems and p-groups</h3>
+<h3><span class="fa-num">6.2</span> Sylow theorems and p-groups</h3>
 <p><a id="prose:05-sylow-theory-and-p-groups-nar-sylow-1"></a><span class="block-actions" data-block="prose:05-sylow-theory-and-p-groups-nar-sylow-1" data-src="folio/mathlib-group-theory/05-sylow-theory-and-p-groups/nar-sylow-1.md" data-sec="Sylow theorems and p-groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-sylow-1"></div>
 <p><a id="def:sylow-subgroup"></a><span class="block-actions" data-block="def:sylow-subgroup" data-src="folio/mathlib-group-theory/05-sylow-theory-and-p-groups/def-sylow-subgroup.md" data-sec="Sylow theorems and p-groups" data-lean="Sylow" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -419,7 +502,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:05-sylow-theory-and-p-groups-guide-sylow"></a><span class="block-actions" data-block="prose:05-sylow-theory-and-p-groups-guide-sylow" data-src="folio/mathlib-group-theory/05-sylow-theory-and-p-groups/guide-sylow.md" data-sec="Sylow theorems and p-groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-guide-sylow"></div>
 <p><a id="sec:05-sylow-theory-and-p-groups-transfer"></a></p>
-<h3>Transfer, Schreier and Schur–Zassenhaus</h3>
+<h3><span class="fa-num">6.3</span> Transfer, Schreier and Schur–Zassenhaus</h3>
 <p><a id="prose:05-sylow-theory-and-p-groups-nar-transfer-1"></a><span class="block-actions" data-block="prose:05-sylow-theory-and-p-groups-nar-transfer-1" data-src="folio/mathlib-group-theory/05-sylow-theory-and-p-groups/nar-transfer-1.md" data-sec="Transfer, Schreier and Schur–Zassenhaus"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-transfer-1"></div>
 <p><a id="thm:schur-zassenhaus"></a><span class="block-actions" data-block="thm:schur-zassenhaus" data-src="folio/mathlib-group-theory/05-sylow-theory-and-p-groups/thm-schur-zassenhaus.md" data-sec="Transfer, Schreier and Schur–Zassenhaus" data-lean="Subgroup.exists_right_complement'_of_coprime" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -429,17 +512,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:05-sylow-theory-and-p-groups-guide-transfer"></a><span class="block-actions" data-block="prose:05-sylow-theory-and-p-groups-guide-transfer" data-src="folio/mathlib-group-theory/05-sylow-theory-and-p-groups/guide-transfer.md" data-sec="Transfer, Schreier and Schur–Zassenhaus"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-guide-transfer"></div>
 <p><a id="sec:05-sylow-theory-and-p-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">6.4</span> Modules</h3>
 <p><a id="prose:05-sylow-theory-and-p-groups-modules"></a><span class="block-actions" data-block="prose:05-sylow-theory-and-p-groups-modules" data-src="folio/mathlib-group-theory/05-sylow-theory-and-p-groups/05-sylow-theory-and-p-groups-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-modules"></div>
 <p><a id="chap:06-permutation-groups"></a></p>
-<h2>Permutation groups</h2>
+<h2><span class="fa-num">7</span> Permutation groups</h2>
 <p><a id="sec:06-permutation-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">7.1</span> Overview</h3>
 <p><a id="prose:06-permutation-groups-overview"></a><span class="block-actions" data-block="prose:06-permutation-groups-overview" data-src="folio/mathlib-group-theory/06-permutation-groups/06-permutation-groups-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-permutation-groups-overview"></div>
 <p><a id="sec:06-permutation-groups-sign"></a></p>
-<h3>Permutations, supports and signs</h3>
+<h3><span class="fa-num">7.2</span> Permutations, supports and signs</h3>
 <p><a id="prose:06-permutation-groups-nar-sign-1"></a><span class="block-actions" data-block="prose:06-permutation-groups-nar-sign-1" data-src="folio/mathlib-group-theory/06-permutation-groups/nar-sign-1.md" data-sec="Permutations, supports and signs"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-permutation-groups-nar-sign-1"></div>
 <p><a id="def:sign-of-permutation"></a><span class="block-actions" data-block="def:sign-of-permutation" data-src="folio/mathlib-group-theory/06-permutation-groups/def-sign-of-permutation.md" data-sec="Permutations, supports and signs" data-lean="Equiv.Perm.sign" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -461,7 +544,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:06-permutation-groups-guide-sign"></a><span class="block-actions" data-block="prose:06-permutation-groups-guide-sign" data-src="folio/mathlib-group-theory/06-permutation-groups/guide-sign.md" data-sec="Permutations, supports and signs"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-permutation-groups-guide-sign"></div>
 <p><a id="sec:06-permutation-groups-cycles"></a></p>
-<h3>Cycles and cycle types</h3>
+<h3><span class="fa-num">7.3</span> Cycles and cycle types</h3>
 <p><a id="prose:06-permutation-groups-nar-cycles-1"></a><span class="block-actions" data-block="prose:06-permutation-groups-nar-cycles-1" data-src="folio/mathlib-group-theory/06-permutation-groups/nar-cycles-1.md" data-sec="Cycles and cycle types"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-permutation-groups-nar-cycles-1"></div>
 <p><a id="thm:conj-cycle-type"></a><span class="block-actions" data-block="thm:conj-cycle-type" data-src="folio/mathlib-group-theory/06-permutation-groups/thm-conj-cycle-type.md" data-sec="Cycles and cycle types" data-lean="Equiv.Perm.isConj_iff_cycleType_eq" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -475,17 +558,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:06-permutation-groups-guide-cycles"></a><span class="block-actions" data-block="prose:06-permutation-groups-guide-cycles" data-src="folio/mathlib-group-theory/06-permutation-groups/guide-cycles.md" data-sec="Cycles and cycle types"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-permutation-groups-guide-cycles"></div>
 <p><a id="sec:06-permutation-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">7.4</span> Modules</h3>
 <p><a id="prose:06-permutation-groups-modules"></a><span class="block-actions" data-block="prose:06-permutation-groups-modules" data-src="folio/mathlib-group-theory/06-permutation-groups/06-permutation-groups-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-permutation-groups-modules"></div>
 <p><a id="chap:07-extensions-products-and-free-constructions"></a></p>
-<h2>Extensions, products and free constructions</h2>
+<h2><span class="fa-num">8</span> Extensions, products and free constructions</h2>
 <p><a id="sec:07-extensions-products-and-free-constructions-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">8.1</span> Overview</h3>
 <p><a id="prose:07-extensions-products-and-free-constructions-overview"></a><span class="block-actions" data-block="prose:07-extensions-products-and-free-constructions-overview" data-src="folio/mathlib-group-theory/07-extensions-products-and-free-constructions/07-extensions-products-and-free-constructions-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-overview"></div>
 <p><a id="sec:07-extensions-products-and-free-constructions-free"></a></p>
-<h3>Free groups and presentations</h3>
+<h3><span class="fa-num">8.2</span> Free groups and presentations</h3>
 <p><a id="prose:07-extensions-products-and-free-constructions-nar-free-1"></a><span class="block-actions" data-block="prose:07-extensions-products-and-free-constructions-nar-free-1" data-src="folio/mathlib-group-theory/07-extensions-products-and-free-constructions/nar-free-1.md" data-sec="Free groups and presentations"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-nar-free-1"></div>
 <p><a id="thm:free-lift"></a><span class="block-actions" data-block="thm:free-lift" data-src="folio/mathlib-group-theory/07-extensions-products-and-free-constructions/thm-free-lift.md" data-sec="Free groups and presentations" data-lean="FreeGroup.lift_unique" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -507,23 +590,23 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:07-extensions-products-and-free-constructions-guide-free"></a><span class="block-actions" data-block="prose:07-extensions-products-and-free-constructions-guide-free" data-src="folio/mathlib-group-theory/07-extensions-products-and-free-constructions/guide-free.md" data-sec="Free groups and presentations"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-guide-free"></div>
 <p><a id="sec:07-extensions-products-and-free-constructions-products"></a></p>
-<h3>Products, coproducts and extensions</h3>
+<h3><span class="fa-num">8.3</span> Products, coproducts and extensions</h3>
 <p><a id="prose:07-extensions-products-and-free-constructions-nar-products-1"></a><span class="block-actions" data-block="prose:07-extensions-products-and-free-constructions-nar-products-1" data-src="folio/mathlib-group-theory/07-extensions-products-and-free-constructions/nar-products-1.md" data-sec="Products, coproducts and extensions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-nar-products-1"></div>
 <p><a id="prose:07-extensions-products-and-free-constructions-guide-products"></a><span class="block-actions" data-block="prose:07-extensions-products-and-free-constructions-guide-products" data-src="folio/mathlib-group-theory/07-extensions-products-and-free-constructions/guide-products.md" data-sec="Products, coproducts and extensions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-guide-products"></div>
 <p><a id="sec:07-extensions-products-and-free-constructions-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">8.4</span> Modules</h3>
 <p><a id="prose:07-extensions-products-and-free-constructions-modules"></a><span class="block-actions" data-block="prose:07-extensions-products-and-free-constructions-modules" data-src="folio/mathlib-group-theory/07-extensions-products-and-free-constructions/07-extensions-products-and-free-constructions-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-modules"></div>
 <p><a id="chap:08-finite-abelian-groups"></a></p>
-<h2>Finite abelian groups</h2>
+<h2><span class="fa-num">9</span> Finite abelian groups</h2>
 <p><a id="sec:08-finite-abelian-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">9.1</span> Overview</h3>
 <p><a id="prose:08-finite-abelian-groups-overview"></a><span class="block-actions" data-block="prose:08-finite-abelian-groups-overview" data-src="folio/mathlib-group-theory/08-finite-abelian-groups/08-finite-abelian-groups-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-finite-abelian-groups-overview"></div>
 <p><a id="sec:08-finite-abelian-groups-finite-abelian"></a></p>
-<h3>Structure and duality</h3>
+<h3><span class="fa-num">9.2</span> Structure and duality</h3>
 <p><a id="prose:08-finite-abelian-groups-nar-finite-abelian-1"></a><span class="block-actions" data-block="prose:08-finite-abelian-groups-nar-finite-abelian-1" data-src="folio/mathlib-group-theory/08-finite-abelian-groups/nar-finite-abelian-1.md" data-sec="Structure and duality"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-finite-abelian-groups-nar-finite-abelian-1"></div>
 <p><a id="thm:structure"></a><span class="block-actions" data-block="thm:structure" data-src="folio/mathlib-group-theory/08-finite-abelian-groups/thm-structure.md" data-sec="Structure and duality" data-lean="AddCommGroup.equiv_directSum_zmod_of_finite" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -545,17 +628,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:08-finite-abelian-groups-guide-finite-abelian"></a><span class="block-actions" data-block="prose:08-finite-abelian-groups-guide-finite-abelian" data-src="folio/mathlib-group-theory/08-finite-abelian-groups/guide-finite-abelian.md" data-sec="Structure and duality"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-finite-abelian-groups-guide-finite-abelian"></div>
 <p><a id="sec:08-finite-abelian-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">9.3</span> Modules</h3>
 <p><a id="prose:08-finite-abelian-groups-modules"></a><span class="block-actions" data-block="prose:08-finite-abelian-groups-modules" data-src="folio/mathlib-group-theory/08-finite-abelian-groups/08-finite-abelian-groups-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-finite-abelian-groups-modules"></div>
 <p><a id="chap:09-coxeter-groups"></a></p>
-<h2>Coxeter groups</h2>
+<h2><span class="fa-num">10</span> Coxeter groups</h2>
 <p><a id="sec:09-coxeter-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">10.1</span> Overview</h3>
 <p><a id="prose:09-coxeter-groups-overview"></a><span class="block-actions" data-block="prose:09-coxeter-groups-overview" data-src="folio/mathlib-group-theory/09-coxeter-groups/09-coxeter-groups-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-coxeter-groups-overview"></div>
 <p><a id="sec:09-coxeter-groups-coxeter"></a></p>
-<h3>Coxeter systems</h3>
+<h3><span class="fa-num">10.2</span> Coxeter systems</h3>
 <p><a id="prose:09-coxeter-groups-nar-coxeter-1"></a><span class="block-actions" data-block="prose:09-coxeter-groups-nar-coxeter-1" data-src="folio/mathlib-group-theory/09-coxeter-groups/nar-coxeter-1.md" data-sec="Coxeter systems"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-coxeter-groups-nar-coxeter-1"></div>
 <p><a id="thm:length-parity"></a><span class="block-actions" data-block="thm:length-parity" data-src="folio/mathlib-group-theory/09-coxeter-groups/thm-length-parity.md" data-sec="Coxeter systems" data-lean="CoxeterSystem.length_mul_simple" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -581,17 +664,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:09-coxeter-groups-guide-coxeter"></a><span class="block-actions" data-block="prose:09-coxeter-groups-guide-coxeter" data-src="folio/mathlib-group-theory/09-coxeter-groups/guide-coxeter.md" data-sec="Coxeter systems"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-coxeter-groups-guide-coxeter"></div>
 <p><a id="sec:09-coxeter-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">10.3</span> Modules</h3>
 <p><a id="prose:09-coxeter-groups-modules"></a><span class="block-actions" data-block="prose:09-coxeter-groups-modules" data-src="folio/mathlib-group-theory/09-coxeter-groups/09-coxeter-groups-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-coxeter-groups-modules"></div>
 <p><a id="chap:10-specific-groups"></a></p>
-<h2>Specific groups</h2>
+<h2><span class="fa-num">11</span> Specific groups</h2>
 <p><a id="sec:10-specific-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">11.1</span> Overview</h3>
 <p><a id="prose:10-specific-groups-overview"></a><span class="block-actions" data-block="prose:10-specific-groups-overview" data-src="folio/mathlib-group-theory/10-specific-groups/10-specific-groups-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-specific-groups-overview"></div>
 <p><a id="sec:10-specific-groups-cyclic"></a></p>
-<h3>Cyclic groups</h3>
+<h3><span class="fa-num">11.2</span> Cyclic groups</h3>
 <p><a id="prose:10-specific-groups-nar-cyclic-1"></a><span class="block-actions" data-block="prose:10-specific-groups-nar-cyclic-1" data-src="folio/mathlib-group-theory/10-specific-groups/nar-cyclic-1.md" data-sec="Cyclic groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-specific-groups-nar-cyclic-1"></div>
 <p><a id="thm:prime-simple"></a><span class="block-actions" data-block="thm:prime-simple" data-src="folio/mathlib-group-theory/10-specific-groups/thm-prime-simple.md" data-sec="Cyclic groups" data-lean="isSimpleGroup_of_prime_card" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -601,7 +684,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:10-specific-groups-guide-cyclic"></a><span class="block-actions" data-block="prose:10-specific-groups-guide-cyclic" data-src="folio/mathlib-group-theory/10-specific-groups/guide-cyclic.md" data-sec="Cyclic groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-specific-groups-guide-cyclic"></div>
 <p><a id="sec:10-specific-groups-families"></a></p>
-<h3>Dihedral, quaternion and Klein groups</h3>
+<h3><span class="fa-num">11.3</span> Dihedral, quaternion and Klein groups</h3>
 <p><a id="prose:10-specific-groups-nar-families-1"></a><span class="block-actions" data-block="prose:10-specific-groups-nar-families-1" data-src="folio/mathlib-group-theory/10-specific-groups/nar-families-1.md" data-sec="Dihedral, quaternion and Klein groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-specific-groups-nar-families-1"></div>
 <p><a id="thm:dihedral-card"></a><span class="block-actions" data-block="thm:dihedral-card" data-src="folio/mathlib-group-theory/10-specific-groups/thm-dihedral-card.md" data-sec="Dihedral, quaternion and Klein groups" data-lean="DihedralGroup.card" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -615,7 +698,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:10-specific-groups-guide-families"></a><span class="block-actions" data-block="prose:10-specific-groups-guide-families" data-src="folio/mathlib-group-theory/10-specific-groups/guide-families.md" data-sec="Dihedral, quaternion and Klein groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-specific-groups-guide-families"></div>
 <p><a id="sec:10-specific-groups-alternating"></a></p>
-<h3>Alternating groups</h3>
+<h3><span class="fa-num">11.4</span> Alternating groups</h3>
 <p><a id="prose:10-specific-groups-nar-alternating-1"></a><span class="block-actions" data-block="prose:10-specific-groups-nar-alternating-1" data-src="folio/mathlib-group-theory/10-specific-groups/nar-alternating-1.md" data-sec="Alternating groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-specific-groups-nar-alternating-1"></div>
 <p><a id="thm:alternating-simple"></a><span class="block-actions" data-block="thm:alternating-simple" data-src="folio/mathlib-group-theory/10-specific-groups/thm-alternating-simple.md" data-sec="Alternating groups" data-lean="alternatingGroup.isSimpleGroup" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -629,17 +712,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:10-specific-groups-guide-alternating"></a><span class="block-actions" data-block="prose:10-specific-groups-guide-alternating" data-src="folio/mathlib-group-theory/10-specific-groups/guide-alternating.md" data-sec="Alternating groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-specific-groups-guide-alternating"></div>
 <p><a id="sec:10-specific-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">11.5</span> Modules</h3>
 <p><a id="prose:10-specific-groups-modules"></a><span class="block-actions" data-block="prose:10-specific-groups-modules" data-src="folio/mathlib-group-theory/10-specific-groups/10-specific-groups-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-specific-groups-modules"></div>
 <p><a id="chap:11-localisation-of-monoids"></a></p>
-<h2>Localisation of monoids</h2>
+<h2><span class="fa-num">12</span> Localisation of monoids</h2>
 <p><a id="sec:11-localisation-of-monoids-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">12.1</span> Overview</h3>
 <p><a id="prose:11-localisation-of-monoids-overview"></a><span class="block-actions" data-block="prose:11-localisation-of-monoids-overview" data-src="folio/mathlib-group-theory/11-localisation-of-monoids/11-localisation-of-monoids-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-localisation-of-monoids-overview"></div>
 <p><a id="sec:11-localisation-of-monoids-localisation"></a></p>
-<h3>Localisation of commutative monoids</h3>
+<h3><span class="fa-num">12.2</span> Localisation of commutative monoids</h3>
 <p><a id="prose:11-localisation-of-monoids-nar-localisation-1"></a><span class="block-actions" data-block="prose:11-localisation-of-monoids-nar-localisation-1" data-src="folio/mathlib-group-theory/11-localisation-of-monoids/nar-localisation-1.md" data-sec="Localisation of commutative monoids"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-localisation-of-monoids-nar-localisation-1"></div>
 <p><a id="thm:localization-eq"></a><span class="block-actions" data-block="thm:localization-eq" data-src="folio/mathlib-group-theory/11-localisation-of-monoids/thm-localization-eq.md" data-sec="Localisation of commutative monoids" data-lean="Localization.mk_eq_mk_iff'" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -661,23 +744,23 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:11-localisation-of-monoids-guide-localisation"></a><span class="block-actions" data-block="prose:11-localisation-of-monoids-guide-localisation" data-src="folio/mathlib-group-theory/11-localisation-of-monoids/guide-localisation.md" data-sec="Localisation of commutative monoids"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-localisation-of-monoids-guide-localisation"></div>
 <p><a id="sec:11-localisation-of-monoids-ore"></a></p>
-<h3>Ore localisation</h3>
+<h3><span class="fa-num">12.3</span> Ore localisation</h3>
 <p><a id="prose:11-localisation-of-monoids-nar-ore-1"></a><span class="block-actions" data-block="prose:11-localisation-of-monoids-nar-ore-1" data-src="folio/mathlib-group-theory/11-localisation-of-monoids/nar-ore-1.md" data-sec="Ore localisation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-localisation-of-monoids-nar-ore-1"></div>
 <p><a id="prose:11-localisation-of-monoids-guide-ore"></a><span class="block-actions" data-block="prose:11-localisation-of-monoids-guide-ore" data-src="folio/mathlib-group-theory/11-localisation-of-monoids/guide-ore.md" data-sec="Ore localisation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-localisation-of-monoids-guide-ore"></div>
 <p><a id="sec:11-localisation-of-monoids-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">12.4</span> Modules</h3>
 <p><a id="prose:11-localisation-of-monoids-modules"></a><span class="block-actions" data-block="prose:11-localisation-of-monoids-modules" data-src="folio/mathlib-group-theory/11-localisation-of-monoids/11-localisation-of-monoids-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-localisation-of-monoids-modules"></div>
 <p><a id="chap:group-theory-back-matter"></a></p>
-<h2>Open problems and references</h2>
+<h2><span class="fa-num">13</span> Open problems and references</h2>
 <p><a id="sec:group-theory-open-problems"></a></p>
-<h3>Open problems</h3>
+<h3><span class="fa-num">13.1</span> Open problems</h3>
 <p><a id="prose:group-theory-open-problems"></a><span class="block-actions" data-block="prose:group-theory-open-problems" data-src="folio/mathlib-group-theory/back-matter/open-problems.md" data-sec="Open problems"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:group-theory-open-problems"></div>
 <p><a id="sec:group-theory-references"></a></p>
-<h3>References</h3>
+<h3><span class="fa-num">13.2</span> References</h3>
 <p><a id="prose:group-theory-references"></a><span class="block-actions" data-block="prose:group-theory-references" data-src="folio/mathlib-group-theory/back-matter/references.md" data-sec="References"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:group-theory-references"></div>
 
@@ -688,6 +771,35 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
   const pending = new Map();
   let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A fetch that fails is tried once more before the whole document is
+  // opened instead: a dropped connection is not a reason to load 20 MB.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
   const fill = (data) => window.faKeepPlace(() => {
     for (const [label, html] of Object.entries(data)) {
       const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
@@ -700,11 +812,15 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   // Fetch fails when the page is opened from disk: the whole document is one
   // page away, so go there rather than show empty blocks.
   const load = (n) => {
-    if (!pending.has(n)) pending.set(n, fetch("../../mathlib-group-theory/blocks/" + String(n).padStart(3, "0") + ".json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(fill)
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-group-theory/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => { for (const l in ix.of) if (ix.of[l] === n && !(l in d)) { stale(); break; } return d; })
       .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
-    return pending.get(n);
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
   };
   // Blocks above the target fill in after it is reached (and figures and
   // math render), pushing it down the page. So jump (not the theme's smooth
@@ -713,25 +829,36 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   // page has kept still for a few seconds.
   let unpin = () => {};
   let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
   const pin = (el) => {
     unpin();
     pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
     el.scrollIntoView({ behavior: "instant" });
     const top = el.getBoundingClientRect().top;
     let still = performance.now(), frame, lastY = scrollY;
     const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
       const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
       // A scroll that carried the target the other way is someone's own (a
       // scrollbar drag fires none of the events below, and page-layout lands
       // a link under the stuck bar): let it stand. Text growing above moves
       // the target down, and the browser's anchoring then scrolls down too.
-      if (Math.abs(dy) > 2 && dy * d < 0) return unpin();
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
       if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
       lastY = scrollY;
       if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
     };
     const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
-    const off = () => { pinned = null; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
     unpin = off;
     for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
     frame = requestAnimationFrame(hold);
@@ -745,7 +872,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     f();
     if (!t || y >= innerHeight) return;
     const d = t.getBoundingClientRect().top - y;
-    if (Math.abs(d) > 0.5) scrollBy({ top: d, behavior: "instant" });
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
   };
   window.faKeepPlace = keep;
   const blks = [...document.querySelectorAll(".fa-blk")];
@@ -803,10 +930,10 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
       const btn = ph && ph.querySelector(".fa-chap-open");
       if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
-      chapters.set(c, !ph ? Promise.resolve() : fetch("../../mathlib-group-theory/chapters/" + String(c).padStart(3, "0") + ".json")
-        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-group-theory/chapters/" + String(c).padStart(3, "0") + ".json")
         .then((d) => {
           keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          for (const b of ph.querySelectorAll(".fa-blk")) if (ix.of[b.dataset.blk] === undefined) { stale(); break; }
           for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
           if (window.faMathObserve) window.faMathObserve(ph);
           ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
@@ -825,8 +952,23 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
     if (!id) return Promise.resolve();
-    const c = ix.chap ? ix.chap.of[id] : undefined;
-    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) return loadChap(c).then(go);
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
     let n = ix.of[id] ?? ix.ids[id];
     const el = document.getElementById(id);
     const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
@@ -852,7 +994,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
     const pump = () => {
       if (busy) return;
-      const el = chs.find((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
       if (!el) return;
       busy = true;
       loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
@@ -1638,6 +1784,30 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
         dot.style.color = st[2];
         body.append(el("p", { className: "bp-lean-status" }, [dot, el("b", { textContent: st[0] }), document.createTextNode(": " + st[1])]));
       }
+      // The rendered declaration, loaded from its KG node by the render's own
+      // script (owner, 2026-11-28: "rendered lean in familiar rendering as well
+      // as all the stats, links ... dynamically loaded from KG"). The links
+      // below stay, so the pane is useful when the node cannot be loaded.
+      if (d.leanNode && d.leanRender) {
+        const holder = el("div", { className: "bp-lean-node" });
+        body.append(holder);
+        const abs = (u) => new URL(u, location.href).href;
+        if (d.leanCss && !document.querySelector('link[data-lean-css="' + abs(d.leanCss) + '"]')) {
+          const css = el("link", { rel: "stylesheet", href: abs(d.leanCss) });
+          css.setAttribute("data-lean-css", abs(d.leanCss));
+          document.head.append(css);
+        }
+        const draw = () => window.faLeanDecl.render(holder, { node: abs(d.leanNode), fallback: d.leanMod ? { module: abs(d.leanMod), name: d.lean } : undefined, compact: true });
+        if (window.faLeanDecl) draw();
+        else {
+          holder.textContent = "Loading the rendered declaration…";
+          const s = document.createElement("script");
+          s.src = abs(d.leanRender);
+          s.onload = draw;
+          s.onerror = () => { holder.textContent = "The Lean renderer could not be loaded from " + s.src + "."; };
+          document.head.append(s);
+        }
+      }
       const links = [];
       if (d.leanDoc) links.push(el("a", { href: d.leanDoc, textContent: "📘 Open in the Lean viewer", title: "The declaration in the folio's rendered Lean (its Lean graph viewer)" }));
       if (d.leanSrc) links.push(el("a", { href: d.leanSrc, textContent: "∀ Lean source on GitHub", title: "The declaration in its .lean file" }));
@@ -1751,6 +1921,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     ".fa-block-panel .bp-copy{font:inherit;font-size:.82rem;margin:.1rem .35rem .3rem 0;padding:.3rem .6rem;border:1px solid #8886;border-radius:6px;background:none;color:inherit;cursor:pointer}" +
     ".fa-block-panel .bp-copy.ba-copied,.fa-block-panel .bp-bookmark[aria-pressed=true]{border-color:#2e7d32;background:#2e7d32;color:#fff}" +
     ".fa-block-panel .bp-pane{margin-top:1rem}.fa-block-panel .bp-pane>h4{margin:0 0 .3rem;font-size:.9rem}" +
+    ".fa-block-panel .bp-lean-node{margin:.5rem 0;padding:.5rem .6rem;border:1px solid #8885;border-radius:8px;font-size:.92em;overflow-wrap:anywhere}.fa-block-panel .bp-lean-node .lkg-sig{overflow-x:auto}" +
     ".fa-block-panel .bp-lean-decl{word-break:break-all}.fa-block-panel .bp-lean-link{display:block;margin:.5rem 0;padding:.55rem .7rem;border:1px solid #8885;border-radius:8px;text-decoration:none}.fa-block-panel .bp-lean-link:hover{border-color:var(--link,#0b5cad)}";
   const EXPLAIN = {
     suggest: ["✍ Suggest a change", "Propose new wording in an editor. It is sent as a GitHub issue with your change, and the editors decide on it."],

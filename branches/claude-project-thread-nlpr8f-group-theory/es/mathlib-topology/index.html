@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -94,7 +171,8 @@ addEventListener("DOMContentLoaded", () => {
   .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
 </style>
 
-<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1gtz6y9q9r6.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-vg4bvnogrb.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -103,23 +181,30 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1gtz6y9q9r6"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-vg4bvnogrb"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <h1>Topology</h1>
-<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-topology/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-topology/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-topology/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/mathlib-topology/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-topology/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-topology/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
-<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 9 of 39 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>959c1092a8</code>)</span></p>
+</div>
 <nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">Preliminares</a><ol><li><a href="#sec:introduction">Introducción</a></li></ol></li><li><a href="#chap:01-topological-spaces-open-and-closed-sets">Topological spaces, open and closed sets</a><ol><li><a href="#sec:01-topological-spaces-open-and-closed-sets-overview">Overview</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-definitions">Definitions</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-modules">Modules</a></li></ol></li><li><a href="#chap:02-continuous-maps-and-homeomorphisms">Continuous maps and homeomorphisms</a><ol><li><a href="#sec:02-continuous-maps-and-homeomorphisms-overview">Overview</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-definitions">Definitions</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-modules">Modules</a></li></ol></li><li><a href="#chap:03-subspaces-quotients-and-products">Subspaces, quotients and products</a><ol><li><a href="#sec:03-subspaces-quotients-and-products-overview">Overview</a></li><li><a href="#sec:03-subspaces-quotients-and-products-modules">Modules</a></li></ol></li><li><a href="#chap:04-separation-axioms">Separation axioms</a><ol><li><a href="#sec:04-separation-axioms-overview">Overview</a></li><li><a href="#sec:04-separation-axioms-definitions">Definitions</a></li><li><a href="#sec:04-separation-axioms-modules">Modules</a></li></ol></li><li><a href="#chap:05-compactness">Compactness</a><ol><li><a href="#sec:05-compactness-overview">Overview</a></li><li><a href="#sec:05-compactness-definitions">Definitions</a></li><li><a href="#sec:05-compactness-modules">Modules</a></li></ol></li><li><a href="#chap:06-connectedness">Connectedness</a><ol><li><a href="#sec:06-connectedness-overview">Overview</a></li><li><a href="#sec:06-connectedness-definitions">Definitions</a></li><li><a href="#sec:06-connectedness-modules">Modules</a></li></ol></li><li><a href="#chap:07-uniform-spaces">Uniform spaces</a><ol><li><a href="#sec:07-uniform-spaces-overview">Overview</a></li><li><a href="#sec:07-uniform-spaces-definitions">Definitions</a></li><li><a href="#sec:07-uniform-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:08-metric-spaces">Metric spaces</a><ol><li><a href="#sec:08-metric-spaces-overview">Overview</a></li><li><a href="#sec:08-metric-spaces-definitions">Definitions</a></li><li><a href="#sec:08-metric-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:09-topological-groups-rings-and-modules">Topological groups, rings and modules</a><ol><li><a href="#sec:09-topological-groups-rings-and-modules-overview">Overview</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-definitions">Definitions</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-modules">Modules</a></li></ol></li><li><a href="#chap:10-spaces-of-continuous-maps">Spaces of continuous maps</a><ol><li><a href="#sec:10-spaces-of-continuous-maps-overview">Overview</a></li><li><a href="#sec:10-spaces-of-continuous-maps-modules">Modules</a></li></ol></li><li><a href="#chap:11-paths-and-homotopy">Paths and homotopy</a><ol><li><a href="#sec:11-paths-and-homotopy-overview">Overview</a></li><li><a href="#sec:11-paths-and-homotopy-modules">Modules</a></li></ol></li><li><a href="#chap:12-fibre-and-vector-bundles">Fibre and vector bundles</a><ol><li><a href="#sec:12-fibre-and-vector-bundles-overview">Overview</a></li><li><a href="#sec:12-fibre-and-vector-bundles-modules">Modules</a></li></ol></li><li><a href="#chap:13-cw-complexes">CW complexes</a><ol><li><a href="#sec:13-cw-complexes-overview">Overview</a></li><li><a href="#sec:13-cw-complexes-modules">Modules</a></li></ol></li><li><a href="#chap:14-sheaves-on-spaces">Sheaves on spaces</a><ol><li><a href="#sec:14-sheaves-on-spaces-overview">Overview</a></li><li><a href="#sec:14-sheaves-on-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:15-the-category-of-topological-spaces">The category of topological spaces</a><ol><li><a href="#sec:15-the-category-of-topological-spaces-overview">Overview</a></li><li><a href="#sec:15-the-category-of-topological-spaces-modules">Modules</a></li></ol></li></ol>
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Preliminares</a></summary><ol><li><a href="#sec:introduction"><span class="fa-num">1.1</span> Introducción</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-topological-spaces-open-and-closed-sets"><span class="fa-num">2</span> Topological spaces, open and closed sets</a></summary><ol><li><a href="#sec:01-topological-spaces-open-and-closed-sets-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-definitions"><span class="fa-num">2.2</span> Definitions</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-modules"><span class="fa-num">2.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-continuous-maps-and-homeomorphisms"><span class="fa-num">3</span> Continuous maps and homeomorphisms</a></summary><ol><li><a href="#sec:02-continuous-maps-and-homeomorphisms-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-definitions"><span class="fa-num">3.2</span> Definitions</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-modules"><span class="fa-num">3.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-subspaces-quotients-and-products"><span class="fa-num">4</span> Subspaces, quotients and products</a></summary><ol><li><a href="#sec:03-subspaces-quotients-and-products-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-subspaces-quotients-and-products-modules"><span class="fa-num">4.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-separation-axioms"><span class="fa-num">5</span> Separation axioms</a></summary><ol><li><a href="#sec:04-separation-axioms-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-separation-axioms-definitions"><span class="fa-num">5.2</span> Definitions</a></li><li><a href="#sec:04-separation-axioms-modules"><span class="fa-num">5.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-compactness"><span class="fa-num">6</span> Compactness</a></summary><ol><li><a href="#sec:05-compactness-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-compactness-definitions"><span class="fa-num">6.2</span> Definitions</a></li><li><a href="#sec:05-compactness-modules"><span class="fa-num">6.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-connectedness"><span class="fa-num">7</span> Connectedness</a></summary><ol><li><a href="#sec:06-connectedness-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-connectedness-definitions"><span class="fa-num">7.2</span> Definitions</a></li><li><a href="#sec:06-connectedness-modules"><span class="fa-num">7.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-uniform-spaces"><span class="fa-num">8</span> Uniform spaces</a></summary><ol><li><a href="#sec:07-uniform-spaces-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-uniform-spaces-definitions"><span class="fa-num">8.2</span> Definitions</a></li><li><a href="#sec:07-uniform-spaces-modules"><span class="fa-num">8.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-metric-spaces"><span class="fa-num">9</span> Metric spaces</a></summary><ol><li><a href="#sec:08-metric-spaces-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-metric-spaces-definitions"><span class="fa-num">9.2</span> Definitions</a></li><li><a href="#sec:08-metric-spaces-modules"><span class="fa-num">9.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-topological-groups-rings-and-modules"><span class="fa-num">10</span> Topological groups, rings and modules</a></summary><ol><li><a href="#sec:09-topological-groups-rings-and-modules-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-definitions"><span class="fa-num">10.2</span> Definitions</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-modules"><span class="fa-num">10.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-spaces-of-continuous-maps"><span class="fa-num">11</span> Spaces of continuous maps</a></summary><ol><li><a href="#sec:10-spaces-of-continuous-maps-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-spaces-of-continuous-maps-modules"><span class="fa-num">11.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-paths-and-homotopy"><span class="fa-num">12</span> Paths and homotopy</a></summary><ol><li><a href="#sec:11-paths-and-homotopy-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-paths-and-homotopy-modules"><span class="fa-num">12.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:12-fibre-and-vector-bundles"><span class="fa-num">13</span> Fibre and vector bundles</a></summary><ol><li><a href="#sec:12-fibre-and-vector-bundles-overview"><span class="fa-num">13.1</span> Overview</a></li><li><a href="#sec:12-fibre-and-vector-bundles-modules"><span class="fa-num">13.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:13-cw-complexes"><span class="fa-num">14</span> CW complexes</a></summary><ol><li><a href="#sec:13-cw-complexes-overview"><span class="fa-num">14.1</span> Overview</a></li><li><a href="#sec:13-cw-complexes-modules"><span class="fa-num">14.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:14-sheaves-on-spaces"><span class="fa-num">15</span> Sheaves on spaces</a></summary><ol><li><a href="#sec:14-sheaves-on-spaces-overview"><span class="fa-num">15.1</span> Overview</a></li><li><a href="#sec:14-sheaves-on-spaces-modules"><span class="fa-num">15.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:15-the-category-of-topological-spaces"><span class="fa-num">16</span> The category of topological spaces</a></summary><ol><li><a href="#sec:15-the-category-of-topological-spaces-overview"><span class="fa-num">16.1</span> Overview</a></li><li><a href="#sec:15-the-category-of-topological-spaces-modules"><span class="fa-num">16.2</span> Modules</a></li></ol></details></li></ol>
+</details>
 </nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-topology/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-topology/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-topology/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/mathlib-topology/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-topology/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-topology/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 8 of 39 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>Preliminares</h2>
+<h2><span class="fa-num">1</span> Preliminares</h2>
 <p><a id="sec:introduction"></a></p>
-<h3>Introducción</h3>
-<p><a id="prose:introduction"></a>
-<strong>Introducción.</strong></p>
+<h3><span class="fa-num">1.1</span> Introducción</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
 <p>This volume narrates Mathlib's <code>Topology</code> library at revision <code>22d79a1</code>: 709 modules arranged in 15 chapters.</p>
 <p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
 <p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
@@ -133,14 +218,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </ul>
 <p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/Topology/structure.md"><code>folio/Topology/structure.md</code></a>.</p>
 <p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+</div>
 <p><a id="chap:01-topological-spaces-open-and-closed-sets"></a></p>
-<h2>Topological spaces, open and closed sets</h2>
+<h2><span class="fa-num">2</span> Topological spaces, open and closed sets</h2>
 <p><a id="sec:01-topological-spaces-open-and-closed-sets-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-topological-spaces-open-and-closed-sets-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A topology on a set specifies its open sets. Closure, interior, neighbourhoods and convergence of filters are defined from them.</p>
 <p>This chapter is part of <em>Topological structures (Bourbaki, TG I)</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §1.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -153,18 +238,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 109 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:01-topological-spaces-open-and-closed-sets-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">2.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:topological-space"></a>
-<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición in this document">Definición</a> <strong>topological space.</strong> A <dfn class="defterm" id="term-topological-space">topological space</dfn> is a set <code class="language-math math-inline">X</code> with a collection of subsets, the open sets, containing <code class="language-math math-inline">X</code> and closed under arbitrary unions and finite intersections.</p>
+<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición 2.1 in this document">Definición 2.1</a> <strong>topological space.</strong> A <dfn class="defterm" id="term-topological-space">topological space</dfn> is a set <code class="language-math math-inline">X</code> with a collection of subsets, the open sets, containing <code class="language-math math-inline">X</code> and closed under arbitrary unions and finite intersections.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=TopologicalSpace#doc"><code>TopologicalSpace</code></a>.</p>
 </div>
 <p><a id="sec:01-topological-spaces-open-and-closed-sets-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.3</span> Modules</h3>
 <p><a id="prose:01-topological-spaces-open-and-closed-sets-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -724,13 +808,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:02-continuous-maps-and-homeomorphisms"></a></p>
-<h2>Continuous maps and homeomorphisms</h2>
+<h2><span class="fa-num">3</span> Continuous maps and homeomorphisms</h2>
 <p><a id="sec:02-continuous-maps-and-homeomorphisms-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-continuous-maps-and-homeomorphisms-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A map is continuous when preimages of open sets are open. Homeomorphisms are the continuous bijections with continuous inverses.</p>
 <p>This chapter is part of <em>Topological structures (Bourbaki, TG I)</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §2.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -743,18 +826,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 32 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:02-continuous-maps-and-homeomorphisms-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">3.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:continuous"></a>
-<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición in this document">Definición</a> <strong>continuous map.</strong> A map <code class="language-math math-inline">f\colon X\to Y</code> between topological spaces is <dfn class="defterm" id="term-continuous">continuous map</dfn> if the preimage of every open set of <code class="language-math math-inline">Y</code> is open in <code class="language-math math-inline">X</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición 3.1 in this document">Definición 3.1</a> <strong>continuous map.</strong> A map <code class="language-math math-inline">f\colon X\to Y</code> between topological spaces is <dfn class="defterm" id="term-continuous">continuous map</dfn> if the preimage of every open set of <code class="language-math math-inline">Y</code> is open in <code class="language-math math-inline">X</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Continuous#doc"><code>Continuous</code></a>.</p>
 </div>
 <p><a id="sec:02-continuous-maps-and-homeomorphisms-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.3</span> Modules</h3>
 <p><a id="prose:02-continuous-maps-and-homeomorphisms-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -929,13 +1011,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:03-subspaces-quotients-and-products"></a></p>
-<h2>Subspaces, quotients and products</h2>
+<h2><span class="fa-num">4</span> Subspaces, quotients and products</h2>
 <p><a id="sec:03-subspaces-quotients-and-products-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-subspaces-quotients-and-products-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Subsets, quotients and products of spaces receive the initial or final topologies for the natural maps. Tychonoff's theorem says products of compact spaces are compact.</p>
 <p>This chapter is part of <em>Topological structures (Bourbaki, TG I)</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §3–§4.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -948,11 +1029,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 5 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:03-subspaces-quotients-and-products-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.2</span> Modules</h3>
 <p><a id="prose:03-subspaces-quotients-and-products-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -992,13 +1072,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:04-separation-axioms"></a></p>
-<h2>Separation axioms</h2>
+<h2><span class="fa-num">5</span> Separation axioms</h2>
 <p><a id="sec:04-separation-axioms-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">5.1</span> Overview</h3>
 <p><a id="prose:04-separation-axioms-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The separation axioms <code class="language-math math-inline">T_0</code> to <code class="language-math math-inline">T_4</code> say how well points and closed sets can be separated by open sets. Hausdorff spaces are those in which limits are unique.</p>
 <p>This chapter is part of <em>Topological structures (Bourbaki, TG I)</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §8; chap. IX, §4.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1011,18 +1090,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 21 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:04-separation-axioms-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">5.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:hausdorff"></a>
-<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición in this document">Definición</a> <strong>Hausdorff space.</strong> A topological space is a <dfn class="defterm" id="term-hausdorff">Hausdorff space</dfn> if any two distinct points have disjoint neighbourhoods.</p>
+<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición 5.1 in this document">Definición 5.1</a> <strong>Hausdorff space.</strong> A topological space is a <dfn class="defterm" id="term-hausdorff">Hausdorff space</dfn> if any two distinct points have disjoint neighbourhoods.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=T2Space#doc"><code>T2Space</code></a>.</p>
 </div>
 <p><a id="sec:04-separation-axioms-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">5.3</span> Modules</h3>
 <p><a id="prose:04-separation-axioms-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1142,13 +1220,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:05-compactness"></a></p>
-<h2>Compactness</h2>
+<h2><span class="fa-num">6</span> Compactness</h2>
 <p><a id="sec:05-compactness-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">6.1</span> Overview</h3>
 <p><a id="prose:05-compactness-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A space is compact when every open cover has a finite subcover. Compactness is preserved by continuous images and by products.</p>
 <p>This chapter is part of <em>Topological structures (Bourbaki, TG I)</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §9.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1161,18 +1238,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 22 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:05-compactness-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">6.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:compact-set"></a>
-<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición in this document">Definición</a> <strong>compact set.</strong> A subset <code class="language-math math-inline">K</code> of a topological space is <dfn class="defterm" id="term-compact-set">compact set</dfn> if every open cover of <code class="language-math math-inline">K</code> has a finite subcover. Mathlib states it with filters: every filter on <code class="language-math math-inline">K</code> has a cluster point in <code class="language-math math-inline">K</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición 6.1 in this document">Definición 6.1</a> <strong>compact set.</strong> A subset <code class="language-math math-inline">K</code> of a topological space is <dfn class="defterm" id="term-compact-set">compact set</dfn> if every open cover of <code class="language-math math-inline">K</code> has a finite subcover. Mathlib states it with filters: every filter on <code class="language-math math-inline">K</code> has a cluster point in <code class="language-math math-inline">K</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsCompact#doc"><code>IsCompact</code></a>.</p>
 </div>
 <p><a id="sec:05-compactness-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">6.3</span> Modules</h3>
 <p><a id="prose:05-compactness-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1297,13 +1373,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:06-connectedness"></a></p>
-<h2>Connectedness</h2>
+<h2><span class="fa-num">7</span> Connectedness</h2>
 <p><a id="sec:06-connectedness-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">7.1</span> Overview</h3>
 <p><a id="prose:06-connectedness-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A space is connected when it cannot be split into two disjoint nonempty open sets. Path-connected spaces are connected.</p>
 <p>This chapter is part of <em>Topological structures (Bourbaki, TG I)</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §11.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1316,18 +1391,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 11 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:06-connectedness-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">7.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:connected-space"></a>
-<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición in this document">Definición</a> <strong>connected space.</strong> A nonempty topological space is <dfn class="defterm" id="term-connected-space">connected space</dfn> if it is not the union of two disjoint nonempty open sets.</p>
+<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición 7.1 in this document">Definición 7.1</a> <strong>connected space.</strong> A nonempty topological space is <dfn class="defterm" id="term-connected-space">connected space</dfn> if it is not the union of two disjoint nonempty open sets.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=ConnectedSpace#doc"><code>ConnectedSpace</code></a>.</p>
 </div>
 <p><a id="sec:06-connectedness-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">7.3</span> Modules</h3>
 <p><a id="prose:06-connectedness-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1397,13 +1471,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:07-uniform-spaces"></a></p>
-<h2>Uniform spaces</h2>
+<h2><span class="fa-num">8</span> Uniform spaces</h2>
 <p><a id="sec:07-uniform-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">8.1</span> Overview</h3>
 <p><a id="prose:07-uniform-spaces-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A uniform structure says when points are uniformly close. It is what is needed to talk about Cauchy filters, completeness and uniform continuity without a metric.</p>
 <p>This chapter is part of <em>Uniform and metric structures (Bourbaki, TG II and IX)</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. II.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1416,18 +1489,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 40 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:07-uniform-spaces-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">8.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:uniform-space"></a>
-<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición in this document">Definición</a> <strong>uniform space.</strong> A <dfn class="defterm" id="term-uniform-space">uniform space</dfn> is a set <code class="language-math math-inline">X</code> with a filter of entourages on <code class="language-math math-inline">X\times X</code>, each containing the diagonal, closed under inversion, and such that every entourage <code class="language-math math-inline">V</code> contains <code class="language-math math-inline">W\circ W</code> for some entourage <code class="language-math math-inline">W</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición 8.1 in this document">Definición 8.1</a> <strong>uniform space.</strong> A <dfn class="defterm" id="term-uniform-space">uniform space</dfn> is a set <code class="language-math math-inline">X</code> with a filter of entourages on <code class="language-math math-inline">X\times X</code>, each containing the diagonal, closed under inversion, and such that every entourage <code class="language-math math-inline">V</code> contains <code class="language-math math-inline">W\circ W</code> for some entourage <code class="language-math math-inline">W</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=UniformSpace#doc"><code>UniformSpace</code></a>.</p>
 </div>
 <p><a id="sec:07-uniform-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">8.3</span> Modules</h3>
 <p><a id="prose:07-uniform-spaces-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1642,13 +1714,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:08-metric-spaces"></a></p>
-<h2>Metric spaces</h2>
+<h2><span class="fa-num">9</span> Metric spaces</h2>
 <p><a id="sec:08-metric-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">9.1</span> Overview</h3>
 <p><a id="prose:08-metric-spaces-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A metric space measures distances between points. Every metric space is uniform, and the completeness of the reals is a property of this structure.</p>
 <p>This chapter is part of <em>Uniform and metric structures (Bourbaki, TG II and IX)</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. IX, §2.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1661,18 +1732,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 80 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:08-metric-spaces-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">9.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:metric-space"></a>
-<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición in this document">Definición</a> <strong>metric space.</strong> A <dfn class="defterm" id="term-metric-space">metric space</dfn> is a set <code class="language-math math-inline">X</code> with a distance <code class="language-math math-inline">d\colon X\times X\to\mathbb R_{\ge0}</code> that is symmetric, satisfies the triangle inequality, and vanishes exactly on the diagonal.</p>
+<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición 9.1 in this document">Definición 9.1</a> <strong>metric space.</strong> A <dfn class="defterm" id="term-metric-space">metric space</dfn> is a set <code class="language-math math-inline">X</code> with a distance <code class="language-math math-inline">d\colon X\times X\to\mathbb R_{\ge0}</code> that is symmetric, satisfies the triangle inequality, and vanishes exactly on the diagonal.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MetricSpace#doc"><code>MetricSpace</code></a>.</p>
 </div>
 <p><a id="sec:08-metric-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">9.3</span> Modules</h3>
 <p><a id="prose:08-metric-spaces-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -2087,13 +2157,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:09-topological-groups-rings-and-modules"></a></p>
-<h2>Topological groups, rings and modules</h2>
+<h2><span class="fa-num">10</span> Topological groups, rings and modules</h2>
 <p><a id="sec:09-topological-groups-rings-and-modules-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">10.1</span> Overview</h3>
 <p><a id="prose:09-topological-groups-rings-and-modules-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A topological group is a group in which the operations are continuous. Topological rings, fields and modules are defined the same way.</p>
 <p>This chapter is part of <em>Topological algebra (Bourbaki, TG III)</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. III.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -2106,18 +2175,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 217 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:09-topological-groups-rings-and-modules-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">10.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:topological-group"></a>
-<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición in this document">Definición</a> <strong>topological group.</strong> A <dfn class="defterm" id="term-topological-group">topological group</dfn> is a group with a topology for which multiplication and inversion are continuous.</p>
+<a class="fa-block-kind" href="../../en/mathlib-topology/assets/#definition" title="Every definición 10.1 in this document">Definición 10.1</a> <strong>topological group.</strong> A <dfn class="defterm" id="term-topological-group">topological group</dfn> is a group with a topology for which multiplication and inversion are continuous.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsTopologicalGroup#doc"><code>IsTopologicalGroup</code></a>.</p>
 </div>
 <p><a id="sec:09-topological-groups-rings-and-modules-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">10.3</span> Modules</h3>
 <p><a id="prose:09-topological-groups-rings-and-modules-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3217,13 +3285,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:10-spaces-of-continuous-maps"></a></p>
-<h2>Spaces of continuous maps</h2>
+<h2><span class="fa-num">11</span> Spaces of continuous maps</h2>
 <p><a id="sec:10-spaces-of-continuous-maps-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">11.1</span> Overview</h3>
 <p><a id="prose:10-spaces-of-continuous-maps-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Continuous maps between spaces form a space under the compact-open topology. Stone–Weierstrass describes dense subalgebras.</p>
 <p>This chapter is part of <em>Function spaces (Bourbaki, TG X)</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. X.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3236,11 +3303,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 42 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:10-spaces-of-continuous-maps-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">11.2</span> Modules</h3>
 <p><a id="prose:10-spaces-of-continuous-maps-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3465,13 +3531,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:11-paths-and-homotopy"></a></p>
-<h2>Paths and homotopy</h2>
+<h2><span class="fa-num">12</span> Paths and homotopy</h2>
 <p><a id="sec:11-paths-and-homotopy-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">12.1</span> Overview</h3>
 <p><a id="prose:11-paths-and-homotopy-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A path is a continuous map from <code class="language-math math-inline">[0,1]</code>. Homotopy of paths gives the fundamental groupoid.</p>
 <p>This chapter is part of <em>Homotopy and bundles</em>. Its order of subjects follows Bourbaki, <em>Topologie algébrique</em>, chap. 1–4 (Springer 2016), chap. 1–4.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3484,11 +3549,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 21 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:11-paths-and-homotopy-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">12.2</span> Modules</h3>
 <p><a id="prose:11-paths-and-homotopy-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3608,13 +3672,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:12-fibre-and-vector-bundles"></a></p>
-<h2>Fibre and vector bundles</h2>
+<h2><span class="fa-num">13</span> Fibre and vector bundles</h2>
 <p><a id="sec:12-fibre-and-vector-bundles-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">13.1</span> Overview</h3>
 <p><a id="prose:12-fibre-and-vector-bundles-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A fibre bundle is locally a product of a base with a fixed fibre. Vector bundles are those whose fibres are vector spaces.</p>
 <p>This chapter is part of <em>Homotopy and bundles</em>. Its order of subjects follows Bourbaki, <em>Variétés différentielles et analytiques. Fascicule de résultats</em> (Hermann 1967–71), §6–§7.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3627,11 +3690,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 10 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:12-fibre-and-vector-bundles-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">13.2</span> Modules</h3>
 <p><a id="prose:12-fibre-and-vector-bundles-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3696,13 +3758,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:13-cw-complexes"></a></p>
-<h2>CW complexes</h2>
+<h2><span class="fa-num">14</span> CW complexes</h2>
 <p><a id="sec:13-cw-complexes-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">14.1</span> Overview</h3>
 <p><a id="prose:13-cw-complexes-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A CW complex is built by attaching cells of increasing dimension along their boundaries.</p>
 <p>This chapter is part of <em>Homotopy and bundles</em>. Its order of subjects follows A. Hatcher, <em>Algebraic Topology</em> (CUP 2002; author's free edition), chap. 0.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3715,11 +3776,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 5 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:13-cw-complexes-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">14.2</span> Modules</h3>
 <p><a id="prose:13-cw-complexes-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3759,13 +3819,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:14-sheaves-on-spaces"></a></p>
-<h2>Sheaves on spaces</h2>
+<h2><span class="fa-num">15</span> Sheaves on spaces</h2>
 <p><a id="sec:14-sheaves-on-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">15.1</span> Overview</h3>
 <p><a id="prose:14-sheaves-on-spaces-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A sheaf assigns data to open sets compatibly with restriction and gluing. Continuous functions on a space form a sheaf.</p>
 <p>This chapter is part of <em>Homotopy and bundles</em>. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tag 006A (sheaves on spaces).</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3778,11 +3837,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 31 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:14-sheaves-on-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">15.2</span> Modules</h3>
 <p><a id="prose:14-sheaves-on-spaces-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3952,13 +4010,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:15-the-category-of-topological-spaces"></a></p>
-<h2>The category of topological spaces</h2>
+<h2><span class="fa-num">16</span> The category of topological spaces</h2>
 <p><a id="sec:15-the-category-of-topological-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">16.1</span> Overview</h3>
 <p><a id="prose:15-the-category-of-topological-spaces-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Topological spaces and continuous maps form a category with all limits and colimits.</p>
 <p>This chapter is part of <em>Homotopy and bundles</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), §1.1.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3971,11 +4028,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 63 modules of <code>Mathlib.Topology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:15-the-category-of-topological-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">16.2</span> Modules</h3>
 <p><a id="prose:15-the-category-of-topological-spaces-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
