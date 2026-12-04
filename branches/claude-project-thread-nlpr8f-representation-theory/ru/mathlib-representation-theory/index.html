@@ -1,0 +1,1069 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representation Theory</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-representation-theory/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-18bcnhs5he8.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-18bcnhs5he8"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Representation Theory</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-representation-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-representation-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-representation-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-representation-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-representation-theory/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/mathlib-representation-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 32 of 100 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">Вводная часть</a><ol><li><a href="#sec:representation-theory-abstract">Abstract</a></li><li><a href="#sec:introduction">Введение</a></li></ol></li><li><a href="#chap:01-representations-and-their-morphisms">Representations and their morphisms</a><ol><li><a href="#sec:01-representations-and-their-morphisms-overview">Overview</a></li><li><a href="#sec:01-representations-and-their-morphisms-representations">Representations and intertwining maps</a></li><li><a href="#sec:01-representations-and-their-morphisms-irreducible">Irreducible and semisimple representations</a></li><li><a href="#sec:01-representations-and-their-morphisms-categories">Categories of representations</a></li><li><a href="#sec:01-representations-and-their-morphisms-continuous">Continuous representations</a></li><li><a href="#sec:01-representations-and-their-morphisms-modules">Modules</a></li></ol></li><li><a href="#chap:02-finite-groups-maschke-and-characters">Finite groups: Maschke and characters</a><ol><li><a href="#sec:02-finite-groups-maschke-and-characters-overview">Overview</a></li><li><a href="#sec:02-finite-groups-maschke-and-characters-maschke">Maschke’s theorem</a></li><li><a href="#sec:02-finite-groups-maschke-and-characters-characters">Characters and orthogonality</a></li><li><a href="#sec:02-finite-groups-maschke-and-characters-modules">Modules</a></li></ol></li><li><a href="#chap:03-invariants-coinvariants-induction">Invariants, coinvariants, induction</a><ol><li><a href="#sec:03-invariants-coinvariants-induction-overview">Overview</a></li><li><a href="#sec:03-invariants-coinvariants-induction-invariants">Invariants and coinvariants</a></li><li><a href="#sec:03-invariants-coinvariants-induction-induction">Induction and coinduction</a></li><li><a href="#sec:03-invariants-coinvariants-induction-tannaka">Tannaka duality</a></li><li><a href="#sec:03-invariants-coinvariants-induction-modules">Modules</a></li></ol></li><li><a href="#chap:04-group-cohomology">Group cohomology</a><ol><li><a href="#sec:04-group-cohomology-overview">Overview</a></li><li><a href="#sec:04-group-cohomology-cochains">Cochains, resolutions and low degrees</a></li><li><a href="#sec:04-group-cohomology-long-exact">Long exact sequences and Shapiro’s lemma</a></li><li><a href="#sec:04-group-cohomology-cyclic">Cyclic groups and Hilbert’s Theorem 90</a></li><li><a href="#sec:04-group-cohomology-continuous-cohomology">Continuous cohomology</a></li><li><a href="#sec:04-group-cohomology-modules">Modules</a></li></ol></li><li><a href="#chap:representation-theory-back-matter">Open problems and references</a><ol><li><a href="#sec:representation-theory-open-problems">Open problems</a></li><li><a href="#sec:representation-theory-references">References</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>Вводная часть</h2>
+<p><a id="sec:representation-theory-abstract"></a></p>
+<h3>Abstract</h3>
+<p><a id="prose:representation-theory-abstract"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Abstract.</strong></p>
+<p>This volume is an expository guide to the <code>RepresentationTheory</code> library of Mathlib. It treats representations and Schur's lemma, the representation theory of finite groups with Maschke's theorem and the orthogonality of characters, invariants, induction and Tannaka duality, and group cohomology with Shapiro's lemma, the cohomology of cyclic groups and Hilbert's Theorem 90. Each chapter says why its subject matters, states its key results with links to the Lean proofs and works examples by hand. Everything stated as a theorem is proved in Mathlib at revision <code>22d79a1</code>.</p>
+</div>
+<p><a id="sec:introduction"></a></p>
+<h3>Введение</h3>
+<p><a id="prose:introduction"></a>
+<strong>Введение.</strong></p>
+<h2>Motivation</h2>
+<p>Representation theory studies groups through their linear actions. For finite groups over the complex numbers the theory is complete: every representation decomposes into irreducible ones, and these are classified by their characters, a finite table of numbers that encodes much of the structure of the group. Over other fields, or for actions on modules that do not decompose, the obstructions are measured by group cohomology, which in the case of Galois groups becomes one of the main tools of number theory. The library contains both sides, the semisimple theory of characters and the homological theory of cohomology, linked by induction from subgroups.</p>
+<h2>Key results</h2>
+<p>The volume follows a group acting linearly from its first definition to its cohomology. Chapter 1 sets up <a href="#def:representation">representations</a> and proves <a href="#thm:schur">Schur's lemma</a>, in its <a href="#thm:schur-closed">algebraically closed form</a>, with the consequence that <a href="#thm:abelian-one-dim">irreducible representations of abelian groups are one-dimensional</a>.</p>
+<p>Chapter 2 proves <a href="#thm:maschke">Maschke's theorem</a> and builds character theory: <a href="#thm:average-char">invariants are counted by averaging the character</a>, characters satisfy the <a href="#thm:char-inner">inner product formula</a>, irreducible characters are <a href="#thm:orthonormal">orthonormal</a> and <a href="#thm:norm-one">detect irreducibility</a>, and their values are <a href="#thm:char-integral">algebraic integers</a>. Chapter 3 studies the <a href="#thm:average-projection">averaging projection</a>, <a href="#thm:frobenius">Frobenius reciprocity</a>, the <a href="#thm:coind-adjoint">coinduction adjunction</a>, the <a href="#thm:ind-coind">agreement of induction and coinduction</a> for finite index, and <a href="#thm:tannaka">Tannaka duality</a>. Chapter 4 defines <a href="#def:group-cohomology">group cohomology</a>, computes <a href="#thm:h1-trivial">H¹ for trivial coefficients</a>, proves the <a href="#thm:long-exact">long exact sequence</a>, <a href="#thm:shapiro">Shapiro's lemma</a>, the <a href="#thm:cyclic">periodic cohomology of cyclic groups</a> and <a href="#thm:hilbert-90">Hilbert's Theorem 90</a> with its <a href="#thm:hilbert-90-cyclic">cyclic form</a>.</p>
+<h2>How to read this volume</h2>
+<p>Chapter 1 sets up representations and Schur's lemma, and chapter 2 builds character theory on it. Chapter 3 introduces invariants and induction, which chapter 4 needs for Shapiro's lemma. Chapter 4 can be read after chapter 1 by a reader who wants cohomology without characters. Each chapter ends with a guide to its modules.</p>
+<h2>Connections to other volumes</h2>
+<ul>
+<li><a href="../../en/mathlib-linear-algebra/index.html#chap:front-matter">Linear algebra</a>: a representation is a module over the group algebra, and characters are traces of the linear maps of chapter 1.</li>
+<li><a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>: the category of representations is monoidal and abelian, induction and coinduction are adjoints, and Tannaka duality reconstructs the group from its fibre functor.</li>
+<li><a href="../../en/mathlib-group-theory/index.html#chap:front-matter">Group theory</a>: subgroups, cosets and finite cyclic groups supply induction, Shapiro's lemma and periodic cohomology.</li>
+<li><a href="../../en/mathlib-field-theory/index.html#chap:front-matter">Field theory</a>: Galois groups act on fields, and Hilbert's Theorem 90 is the vanishing of the first cohomology of that action.</li>
+<li><a href="../../en/mathlib-number-theory/index.html#chap:front-matter">Number theory</a>: Galois cohomology and the norm map of chapter 4 are the starting point of class field theory.</li>
+<li><a href="../../en/mathlib-algebraic-topology/index.html#chap:front-matter">Algebraic topology</a>: group cohomology is the cohomology of the classifying space, built from the standard resolution.</li>
+</ul>
+<h2>How this volume is made</h2>
+<p>This volume narrates Mathlib's <code>RepresentationTheory</code> library at revision <code>22d79a1</code>: 45 modules arranged in 4 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007); P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827).</p>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/RepresentationTheory/structure.md"><code>folio/RepresentationTheory/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+<p><a id="chap:01-representations-and-their-morphisms"></a></p>
+<h2>Representations and their morphisms</h2>
+<p><a id="sec:01-representations-and-their-morphisms-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-representations-and-their-morphisms-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>A group is understood through the ways it acts, and the most tractable actions are linear: a representation lets each group element act by an invertible linear map on a vector space, so that questions about the group become questions of linear algebra. Representations of finite groups organise the character theory of chapter 2, representations of Galois groups are the coefficients of the cohomology of chapter 4, and representations of Lie groups are the symmetries of quantum mechanics. Mathlib works with representations in two languages, as homomorphisms <code class="language-math math-inline">\rho : G \to \mathrm{End}_k(V)</code> and as modules over the group algebra <code class="language-math math-inline">k[G]</code>, and moves between them freely; it also packages representations into categories. The first structural fact is Schur's lemma, which says that irreducible representations admit very few morphisms, and it governs everything that follows.</p>
+<p><strong>Key results.</strong> <a href="#thm:schur">Schur’s lemma</a>; <a href="#thm:schur-closed">Schur’s lemma over an algebraically closed field</a>; <a href="#thm:abelian-one-dim">Irreducible representations of commutative groups are one-dimensional</a>.</p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827), chap. 2.</p>
+<p>It follows 4 threads in turn: <a href="#sec:01-representations-and-their-morphisms-representations">representations and intertwining maps</a>, <a href="#sec:01-representations-and-their-morphisms-irreducible">irreducible and semisimple representations</a>, <a href="#sec:01-representations-and-their-morphisms-categories">categories of representations</a> and <a href="#sec:01-representations-and-their-morphisms-continuous">continuous representations</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 16 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-representations-and-their-morphisms-representations"></a></p>
+<h3>Representations and intertwining maps</h3>
+<p><a id="prose:01-representations-and-their-morphisms-nar-representations-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A representation is the simplest way for a group to act on something with more structure than a set. Each group element acts by an invertible linear map, compatibly with multiplication, so that the whole of <a href="../../en/mathlib-linear-algebra/index.html">linear algebra</a> becomes available for studying the group.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:representation"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>representation.</strong> A <dfn class="defterm" id="term-representation">representation</dfn> of a monoid <code class="language-math math-inline">G</code> on a module <code class="language-math math-inline">V</code> over <code class="language-math math-inline">k</code> is a monoid homomorphism from <code class="language-math math-inline">G</code> to the endomorphisms of <code class="language-math math-inline">V</code>.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Representation#doc"><code>Representation</code></a>.</p>
+</div>
+<p><a id="prose:01-representations-and-their-morphisms-nar-representations-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The modules of this thread build the standard representations, the constructions that combine them, and the translation of a representation into a module over the group algebra <code class="language-math math-inline">k[G]</code>, which lets the theory of modules over rings be applied to groups. They also define the maps between representations that commute with the action.</p>
+</div>
+<p><a id="prose:01-representations-and-their-morphisms-guide-representations"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Basic.html"><code>Basic</code></a> defines <code>Representation k G V</code> as a monoid homomorphism from <code class="language-math math-inline">G</code> to the <code class="language-math math-inline">k</code>-linear endomorphisms of <code class="language-math math-inline">V</code>, and builds the standard examples and constructions: the trivial representation, the regular representation on <code class="language-math math-inline">k[G]</code>, direct sums, tensor products, duals and the representation on linear maps between two representations. It also translates a representation into a module over the group algebra <code class="language-math math-inline">k[G]</code> and back, the second language used throughout the library. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Intertwining.html"><code>Intertwining</code></a> defines intertwining maps, the linear maps commuting with the action, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Equiv.html"><code>Equiv</code></a> their invertible versions. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Subrepresentation.html"><code>Subrepresentation</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Submodule.html"><code>Submodule</code></a> describe the subspaces stable under the action, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Stabilizer.html"><code>Stabilizer</code></a> the stabilizer of a vector, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Action.html"><code>Action</code></a> the linearisation of an action on a set, which gives permutation representations, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/AlgebraRepresentation/Basic.html"><code>AlgebraRepresentation.Basic</code></a> collects facts that hold for representations of any algebra and specialise to groups and Lie algebras.</p>
+<p>Judging by what these modules import, this part is in turn used by <a href="#sec:01-representations-and-their-morphisms-irreducible">irreducible and semisimple representations</a>, <a href="#sec:01-representations-and-their-morphisms-categories">categories of representations</a>, <a href="#sec:01-representations-and-their-morphisms-continuous">continuous representations</a>; it draws on the <a href="../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a>, <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-field-theory/index.html#chap:front-matter">Field theory</a>, <a href="../../en/mathlib-linear-algebra/index.html#chap:front-matter">Linear algebra</a> volumes.</p>
+</div>
+<p><a id="sec:01-representations-and-their-morphisms-irreducible"></a></p>
+<h3>Irreducible and semisimple representations</h3>
+<p><a id="prose:01-representations-and-their-morphisms-nar-irreducible-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The building blocks of representation theory are the irreducible representations, those with no stable subspaces other than zero and the whole space. Schur observed in 1905 that maps between them are severely restricted, and this single observation governs the rest of the theory.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:schur"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Schur’s lemma.</strong> Let <code class="language-math math-inline">\rho</code> and <code class="language-math math-inline">\sigma</code> be irreducible representations of a monoid <code class="language-math math-inline">G</code> over a field <code class="language-math math-inline">k</code>. Every intertwining map <code class="language-math math-inline">f : \rho \to \sigma</code>, a linear map with <code class="language-math math-inline">f(\rho(g) v) = \sigma(g) f(v)</code>, is either zero or bijective.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Representation.IsIrreducible.bijective_or_eq_zero</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-representations-and-their-morphisms-nar-irreducible-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Over an algebraically closed field the restriction becomes sharper: a map from an irreducible representation to itself has an eigenvalue, and subtracting it leaves a map that cannot be invertible. So the endomorphisms are only the scalars.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:schur-closed"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Schur’s lemma over an algebraically closed field.</strong> If <code class="language-math math-inline">k</code> is algebraically closed and <code class="language-math math-inline">\rho</code> is a finite-dimensional irreducible representation, every intertwining map <code class="language-math math-inline">\rho \to \rho</code> is multiplication by a scalar: the map <code class="language-math math-inline">k \to \mathrm{End}_G(\rho)</code> is bijective, so <code class="language-math math-inline">\dim_k \mathrm{End}_G(\rho) = 1</code> (<code>finrank_intertwiningMap_self</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-representations-and-their-morphisms-nar-irreducible-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Even one-dimensional representations, where Schur's lemma is trivial, show what the statement says. The example contrasts these with the two-dimensional representation of <code class="language-math math-inline">S_3</code>, where the lemma has real content.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:sign"></a>
+<span class="fa-block-kind">Пример</span> <strong>The sign representation and its endomorphisms.</strong> The symmetric group <code class="language-math math-inline">S_n</code> acts on a one-dimensional space by <code class="language-math math-inline">\sigma \mapsto \mathrm{sgn}(\sigma)</code>. Every one-dimensional representation is irreducible, and its intertwining maps are all linear maps of a line, which are scalars, so the theorem holds trivially. The content of Schur's lemma is in higher dimension: for the two-dimensional irreducible representation of <code class="language-math math-inline">S_3</code> of chapter 2, a matrix commuting with all six symmetry matrices of an equilateral triangle must be a multiple of the identity.</p>
+</div>
+<p><a id="prose:01-representations-and-their-morphisms-nar-irreducible-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For a commutative group every element of the group is itself an endomorphism of each representation, so Schur's lemma makes it act by a scalar. This forces the irreducible representations to be lines.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:abelian-one-dim"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Irreducible representations of commutative groups are one-dimensional.</strong> If <code class="language-math math-inline">G</code> is commutative, <code class="language-math math-inline">k</code> is algebraically closed and <code class="language-math math-inline">\rho</code> is a finite-dimensional irreducible representation, then <code class="language-math math-inline">\dim_k V = 1</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Representation.IsIrreducible.finrank_eq_one_of_isMulCommutative</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-representations-and-their-morphisms-nar-irreducible-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Algebraic closure cannot be dropped from this statement. A rotation of the real plane has no real eigenvector, and the next example shows a two-dimensional irreducible representation of a cyclic group over the real numbers that splits once complex numbers are allowed.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:rotation"></a>
+<span class="fa-block-kind">Пример</span> <strong>A rotation that splits only over the complex numbers.</strong> Let <code class="language-math math-inline">\mathbb{Z}/4</code> act on <code class="language-math math-inline">\mathbb{R}^2</code> with the generator acting by rotation through a right angle, <code class="language-math math-inline">\begin{pmatrix} 0 &#x26; -1 \\ 1 &#x26; 0 \end{pmatrix}</code>. No line is preserved, since a rotation by <code class="language-math math-inline">90°</code> moves every line, so the representation is irreducible over <code class="language-math math-inline">\mathbb{R}</code> although the group is commutative and the space is two-dimensional. Over <code class="language-math math-inline">\mathbb{C}</code> the rotation has eigenvectors <code class="language-math math-inline">(1, \mp i)</code> with eigenvalues <code class="language-math math-inline">\pm i</code>, and the representation splits into two characters <code class="language-math math-inline">n \mapsto i^n</code> and <code class="language-math math-inline">n \mapsto (-i)^n</code>, as the theorem predicts. Algebraic closure is the missing hypothesis over <code class="language-math math-inline">\mathbb{R}</code>.</p>
+</div>
+<p><a id="prose:01-representations-and-their-morphisms-nar-irreducible-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The modules of this thread define irreducible and semisimple representations through the corresponding notions for modules over the group algebra, and prove Schur's lemma in both forms.</p>
+</div>
+<p><a id="prose:01-representations-and-their-morphisms-guide-irreducible"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Irreducible.html"><code>Irreducible</code></a> defines irreducible representations as those whose lattice of subrepresentations has exactly two elements, shows this agrees with simplicity of the corresponding <code class="language-math math-inline">k[G]</code>-module, and proves Schur's lemma in its general form and in the form for algebraically closed fields, with the consequence that irreducible representations of commutative groups are one-dimensional. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Semisimple.html"><code>Semisimple</code></a> defines semisimple representations, those that are direct sums of irreducible ones, again through the corresponding module notion. Maschke's theorem in chapter 2 gives the main source of semisimple representations.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-representations-and-their-morphisms-representations">representations and intertwining maps</a>; it is in turn used by <a href="#sec:02-finite-groups-maschke-and-characters-characters">characters and orthogonality</a>, <a href="#sec:02-finite-groups-maschke-and-characters-maschke">maschke’s theorem</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a> volumes.</p>
+</div>
+<p><a id="sec:01-representations-and-their-morphisms-categories"></a></p>
+<h3>Categories of representations</h3>
+<p><a id="prose:01-representations-and-their-morphisms-nar-categories-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Representations of a fixed group and their intertwining maps form a category, and many constructions are clearest at that level: adjunctions between induction and restriction, long exact sequences in cohomology, Tannaka duality. The modules of this thread build the categories of all and of finite-dimensional representations, using the <a href="../../en/mathlib-category-theory/index.html">category theory volume</a>, and show that the former is equivalent to the category of modules over <code class="language-math math-inline">k[G]</code>.</p>
+</div>
+<p><a id="prose:01-representations-and-their-morphisms-guide-categories"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Rep/Basic.html"><code>Rep.Basic</code></a> bundles representations into the category <code>Rep k G</code>, whose morphisms are intertwining maps, with its monoidal and abelian structure, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Rep/Iso.html"><code>Rep.Iso</code></a> proves that it is equivalent to the category of modules over <code class="language-math math-inline">k[G]</code>, so that homological algebra over rings applies to representations. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Rep/Res.html"><code>Rep.Res</code></a> defines restriction along a group homomorphism. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/FDRep.html"><code>FDRep</code></a> is the full subcategory of finite-dimensional representations, which is rigid monoidal and is the setting of character theory and of Tannaka duality.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-representations-and-their-morphisms-representations">representations and intertwining maps</a>; it is in turn used by <a href="#sec:03-invariants-coinvariants-induction-invariants">invariants and coinvariants</a>, <a href="#sec:02-finite-groups-maschke-and-characters-characters">characters and orthogonality</a>, <a href="#sec:03-invariants-coinvariants-induction-induction">induction and coinduction</a>, <a href="#sec:03-invariants-coinvariants-induction-tannaka">tannaka duality</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a> volumes.</p>
+</div>
+<p><a id="sec:01-representations-and-their-morphisms-continuous"></a></p>
+<h3>Continuous representations</h3>
+<p><a id="prose:01-representations-and-their-morphisms-nar-continuous-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Groups that carry a topology, such as profinite Galois groups and Lie groups, call for representations in which the action is continuous. The modules of this thread define continuous representations and their category, which provide the coefficients for the continuous cohomology studied at the end of chapter 4.</p>
+</div>
+<p><a id="prose:01-representations-and-their-morphisms-guide-continuous"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Continuous/Basic.html"><code>Continuous.Basic</code></a> defines continuous representations of a monoid on a topological module, in which every group element acts by a continuous linear map, together with continuous intertwining maps and coinduction to spaces of continuous functions. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Continuous/TopRep.html"><code>Continuous.TopRep</code></a> bundles them into a category of topological representations and defines invariants, restriction and coinduction functors. These are the coefficients of the continuous cohomology of chapter 4, the form of Galois cohomology used for profinite Galois groups.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-representations-and-their-morphisms-representations">representations and intertwining maps</a>; it is in turn used by <a href="#sec:04-group-cohomology-continuous-cohomology">continuous cohomology</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
+</div>
+<p><a id="sec:01-representations-and-their-morphisms-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-representations-and-their-morphisms-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Action</code></td>
+<td>Linearization of <code>G</code>-sets as representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Action.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.AlgebraRepresentation.Basic</code></td>
+<td>Basic facts about algebra representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/AlgebraRepresentation/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Basic</code></td>
+<td>Monoid representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Continuous.Basic</code></td>
+<td>Continuous representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Continuous/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Continuous.TopRep</code></td>
+<td>Topological representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Continuous/TopRep.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Equiv</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.FDRep</code></td>
+<td><code>FDRep k G</code> is the category of finite-dimensional <code>k</code>-linear representations of <code>G</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/FDRep.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Intertwining</code></td>
+<td>Intertwining maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Intertwining.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Irreducible</code></td>
+<td>Irreducible representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Irreducible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Rep.Basic</code></td>
+<td><code>Rep k G</code> is the category of <code>k</code>-linear representations of <code>G</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Rep/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Rep.Iso</code></td>
+<td>Equivalence between <code>Rep k G</code> and <code>ModuleCat k[G]</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Rep/Iso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Rep.Res</code></td>
+<td>Restriction of representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Rep/Res.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Semisimple</code></td>
+<td>Semisimple representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Semisimple.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Stabilizer</code></td>
+<td>Stabilizers in representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Stabilizer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Submodule</code></td>
+<td>Invariant submodules of a group representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Submodule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Subrepresentation</code></td>
+<td>Subrepresentations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Subrepresentation.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-finite-groups-maschke-and-characters"></a></p>
+<h2>Finite groups: Maschke and characters</h2>
+<p><a id="sec:02-finite-groups-maschke-and-characters-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-finite-groups-maschke-and-characters-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>For a finite group whose order is invertible in the field, representation theory is as clean as linear algebra over a field: every representation is a direct sum of irreducible ones, and an irreducible representation is determined by a single function on the group, its character, the trace of the action. This is Frobenius's theory, and it turns questions about representations into computations with finitely many numbers arranged in a character table. The theory is used throughout algebra, from Burnside's theorem that groups of order <code class="language-math math-inline">p^a q^b</code> are solvable to the structure of quantum systems with symmetry, and it is the model for the representation theory of compact groups. Mathlib proves Maschke's theorem, defines characters and proves the orthogonality relations and the criterion for irreducibility by the norm of a character.</p>
+<p><strong>Key results.</strong> <a href="#thm:maschke">Maschke’s theorem</a>; <a href="#thm:average-char">The average of a character counts invariants</a>; <a href="#thm:char-inner">The inner product of characters</a>; <a href="#thm:orthonormal">Orthonormality of irreducible characters</a>; <a href="#thm:norm-one">Irreducibility is detected by the character</a>; <a href="#thm:char-integral">Characters are algebraic integers</a>.</p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827), chap. 4.</p>
+<p>It follows 2 threads in turn: <a href="#sec:02-finite-groups-maschke-and-characters-maschke">maschke’s theorem</a> and <a href="#sec:02-finite-groups-maschke-and-characters-characters">characters and orthogonality</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 3 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-finite-groups-maschke-and-characters-maschke"></a></p>
+<h3>Maschke’s theorem</h3>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-maschke-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Over a field in which the order of the group is invertible, every representation of a finite group splits into irreducible pieces. This is Maschke's theorem, proved in 1899, and it reduces the study of representations of finite groups to the study of irreducible ones.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:maschke"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Maschke’s theorem.</strong> Let <code class="language-math math-inline">G</code> be a finite group and <code class="language-math math-inline">k</code> a field in which <code class="language-math math-inline">|G|</code> is invertible. Every subrepresentation <code class="language-math math-inline">W</code> of a representation <code class="language-math math-inline">V</code> has a complementary subrepresentation, so <code class="language-math math-inline">V = W \oplus W'</code> as representations. Consequently every finite-dimensional representation is a direct sum of irreducible ones.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>MonoidAlgebra.Submodule.exists_isCompl</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-maschke-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The hypothesis on the characteristic is essential, because the proof divides by the order of the group. In characteristic <code class="language-math math-inline">p</code> a cyclic group of order <code class="language-math math-inline">p</code> already has a representation with a stable line and no stable complement.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:maschke-fails"></a>
+<span class="fa-block-kind">Пример</span> <strong>Maschke’s theorem fails in characteristic <code class="language-math math-inline">p</code>.</strong> Let <code class="language-math math-inline">G = \mathbb{Z}/p</code> act on <code class="language-math math-inline">\mathbb{F}_p^2</code> with the generator acting by <code class="language-math math-inline">\begin{pmatrix} 1 &#x26; 1 \\ 0 &#x26; 1 \end{pmatrix}</code>, which has order <code class="language-math math-inline">p</code> because <code class="language-math math-inline">\begin{pmatrix} 1 &#x26; 1 \\ 0 &#x26; 1 \end{pmatrix}^n = \begin{pmatrix} 1 &#x26; n \\ 0 &#x26; 1 \end{pmatrix}</code>. The line spanned by <code class="language-math math-inline">(1, 0)</code> is stable, and it is the only stable line, since every other vector is moved off its line. So the stable line has no stable complement. The averaging in the proof would divide by <code class="language-math math-inline">p</code>, which is zero in <code class="language-math math-inline">\mathbb{F}_p</code>; modular representation theory studies what replaces the decomposition in this case.</p>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-maschke-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>In the semisimple case Maschke's theorem leaves the question of which irreducible representations occur and how often. Frobenius answered it with characters, the subject of the next thread, and the module of this thread contains the averaging argument and its intermediate steps.</p>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-guide-maschke"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Maschke.html"><code>Maschke</code></a> proves that for a finite group whose order is invertible in <code class="language-math math-inline">k</code>, every subrepresentation has a complementary subrepresentation, so that every representation is semisimple and the group algebra <code class="language-math math-inline">k[G]</code> is a semisimple ring. The proof averages an arbitrary linear projection over the group, producing an equivariant one, and the module states the intermediate steps: the conjugate of a linear map by a group element, the sum of conjugates and the resulting equivariant projection.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-representations-and-their-morphisms-irreducible">irreducible and semisimple representations</a>; it is in turn used by <a href="#sec:02-finite-groups-maschke-and-characters-characters">characters and orthogonality</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volume.</p>
+</div>
+<p><a id="sec:02-finite-groups-maschke-and-characters-characters"></a></p>
+<h3>Characters and orthogonality</h3>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-characters-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The character of a representation is the function <code class="language-math math-inline">g \mapsto \mathrm{tr}\, \rho(g)</code>. It is constant on conjugacy classes, takes the value <code class="language-math math-inline">\dim V</code> at the identity, and carries much more information than these facts suggest, beginning with the dimension of the invariant subspace.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:average-char"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>The average of a character counts invariants.</strong> For a finite-dimensional representation <code class="language-math math-inline">\rho</code> of a finite group with <code class="language-math math-inline">|G|</code> invertible in <code class="language-math math-inline">k</code>, <code class="language-math math-inline">\frac{1}{|G|} \sum_{g \in G} \chi_\rho(g) = \dim_k V^G</code>, where <code class="language-math math-inline">\chi_\rho(g) = \mathrm{tr}\, \rho(g)</code> and <code class="language-math math-inline">V^G</code> is the space of invariant vectors.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Representation.card_inv_mul_sum_char_eq_finrank</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-characters-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Applied to the representation on linear maps between two representations, whose invariants are the intertwining maps, the same computation gives the dimension of the space of intertwining maps as an inner product of characters.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:char-inner"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>The inner product of characters.</strong> For finite-dimensional representations <code class="language-math math-inline">\rho</code> and <code class="language-math math-inline">\sigma</code> of a finite group with <code class="language-math math-inline">|G|</code> invertible in <code class="language-math math-inline">k</code>, <code class="language-math math-inline">\frac{1}{|G|} \sum_{g} \chi_\sigma(g)\, \chi_\rho(g^{-1}) = \dim_k \mathrm{Hom}_G(\rho, \sigma)</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Representation.card_inv_mul_sum_char_mul_char_eq_finrank</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-characters-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Combining this with Schur's lemma from chapter 1 shows that the irreducible characters are orthonormal for this inner product. Distinct irreducible representations therefore have distinct characters, and every representation is determined up to isomorphism by its character.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:orthonormal"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Orthonormality of irreducible characters.</strong> If moreover <code class="language-math math-inline">k</code> is algebraically closed and <code class="language-math math-inline">\rho, \sigma</code> are irreducible, then <code class="language-math math-inline">\frac{1}{|G|} \sum_g \chi_\rho(g)\, \chi_\sigma(g^{-1})</code> is <code class="language-math math-inline">1</code> if <code class="language-math math-inline">\rho \cong \sigma</code> and <code class="language-math math-inline">0</code> otherwise.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Representation.char_orthonormal</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-characters-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Orthonormality is the basis of the computation of character tables. The example writes out the table of the symmetric group <code class="language-math math-inline">S_3</code> and checks the relations on it.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:s3-table"></a>
+<span class="fa-block-kind">Пример</span> <strong>The character table of <code class="language-math math-inline">S_3</code>.</strong> The group <code class="language-math math-inline">S_3</code> has three conjugacy classes: the identity, the three transpositions and the two <code class="language-math math-inline">3</code>-cycles. Its irreducible complex characters take the values <code class="language-math math-inline">(1, 1, 1)</code> for the trivial representation, <code class="language-math math-inline">(1, -1, 1)</code> for the sign and <code class="language-math math-inline">(2, 0, -1)</code> for the two-dimensional representation by symmetries of a triangle. Weighting by class sizes <code class="language-math math-inline">1, 3, 2</code>, the norm of the last is <code class="language-math math-inline">\frac{1}{6}(4 + 0 + 2) = 1</code>, and its inner product with the trivial character is <code class="language-math math-inline">\frac{1}{6}(2 + 0 - 2) = 0</code>, as orthonormality demands. The squares of the dimensions add up to <code class="language-math math-inline">1 + 1 + 4 = 6 = |S_3|</code>.</p>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-characters-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Orthonormality also gives a test for irreducibility that needs nothing beyond the character itself: in characteristic zero, a representation is irreducible exactly when its character has norm one.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:norm-one"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Irreducibility is detected by the character.</strong> Over an algebraically closed field of characteristic zero, a finite-dimensional representation <code class="language-math math-inline">V</code> of a finite group is irreducible if and only if <code class="language-math math-inline">\sum_g \chi_V(g)\, \chi_V(g^{-1}) = |G|</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FDRep.simple_iff_char_is_norm_one</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-characters-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The test, together with the inner products with known irreducible characters, decomposes a given representation. The example applies it to the permutation representation of <code class="language-math math-inline">S_3</code> on three coordinates.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:permutation"></a>
+<span class="fa-block-kind">Пример</span> <strong>Decomposing a permutation representation.</strong> Let <code class="language-math math-inline">S_3</code> permute the coordinates of <code class="language-math math-inline">\mathbb{C}^3</code>. The character of a permutation representation counts fixed points, so it takes the values <code class="language-math math-inline">(3, 1, 0)</code> on the three classes. Its norm is <code class="language-math math-inline">\frac{1}{6}(9 + 3 \cdot 1 + 0) = 2</code>, so it is not irreducible, and its inner products with the trivial and two-dimensional characters are <code class="language-math math-inline">\frac{1}{6}(3 + 3 + 0) = 1</code> and <code class="language-math math-inline">\frac{1}{6}(6 + 0 + 0) = 1</code>. So <code class="language-math math-inline">\mathbb{C}^3</code> is the line of constant vectors plus the plane of vectors with coordinate sum zero, which is the two-dimensional irreducible representation.</p>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-characters-7"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Characters have strong arithmetic properties as well. Their values are sums of roots of unity, hence algebraic integers, which is the starting point of Burnside's proof that groups of order <code class="language-math math-inline">p^a q^b</code> are solvable.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:char-integral"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Characters are algebraic integers.</strong> For a finite group <code class="language-math math-inline">G</code> and a finite-dimensional representation over a field <code class="language-math math-inline">k</code>, every value <code class="language-math math-inline">\chi_\rho(g)</code> is integral over <code class="language-math math-inline">\mathbb{Z}</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Representation.isIntegral_character</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-nar-characters-8"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The modules of this thread prove these properties of characters over a general field, under the hypothesis that the order of the group is invertible where it is needed, and the criteria for irreducibility.</p>
+</div>
+<p><a id="prose:02-finite-groups-maschke-and-characters-guide-characters"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Character.html"><code>Character</code></a> defines the character of a representation as the trace of the action and proves its basic properties: it is a class function, it takes the value <code class="language-math math-inline">\dim V</code> at the identity, it is multiplicative on tensor products, it is invariant under isomorphism, and for finite groups it takes algebraic integer values. For a finite group with invertible order it proves that the average of a character is the dimension of the invariants, that the inner product of two characters is the dimension of the space of intertwining maps, and the orthonormality of irreducible characters over an algebraically closed field. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/FinGroupCharZero.html"><code>FinGroupCharZero</code></a> adds the irreducibility criteria: a representation is irreducible if and only if its endomorphism algebra is one-dimensional, and, in characteristic zero, if and only if its character has norm one.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-invariants-coinvariants-induction-invariants">invariants and coinvariants</a>, <a href="#sec:01-representations-and-their-morphisms-irreducible">irreducible and semisimple representations</a>, <a href="#sec:02-finite-groups-maschke-and-characters-maschke">maschke’s theorem</a>, <a href="#sec:01-representations-and-their-morphisms-categories">categories of representations</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-linear-algebra/index.html#chap:front-matter">Linear algebra</a>, <a href="../../en/mathlib-field-theory/index.html#chap:front-matter">Field theory</a>, <a href="../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a> volumes.</p>
+</div>
+<p><a id="sec:02-finite-groups-maschke-and-characters-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-finite-groups-maschke-and-characters-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Character</code></td>
+<td>Characters of representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Character.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.FinGroupCharZero</code></td>
+<td>Applications of Maschke's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/FinGroupCharZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Maschke</code></td>
+<td>Maschke's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Maschke.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-invariants-coinvariants-induction"></a></p>
+<h2>Invariants, coinvariants, induction</h2>
+<p><a id="sec:03-invariants-coinvariants-induction-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-invariants-coinvariants-induction-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Two constructions relate representations to plain vector spaces, and two relate representations of different groups. Invariants <code class="language-math math-inline">V^G</code> are the largest subspace on which the group acts trivially and coinvariants <code class="language-math math-inline">V_G</code> are the largest trivial quotient; they are the degree-zero cases of the cohomology and homology of chapter 4. Restriction turns a representation of a group into a representation of a subgroup, and induction and coinduction go the other way, building representations of a group from those of its subgroups; Frobenius reciprocity says that they are adjoint to restriction. Induction is how characters of large groups are constructed from characters of small ones, and Shapiro's lemma of chapter 4 is its cohomological form. The chapter ends with Tannaka duality, which recovers a finite group from its category of representations.</p>
+<p><strong>Key results.</strong> <a href="#thm:average-projection">Averaging projects onto invariants</a>; <a href="#thm:frobenius">Frobenius reciprocity</a>; <a href="#thm:coind-adjoint">Restriction is left adjoint to coinduction</a>; <a href="#thm:ind-coind">Induction equals coinduction for finite index</a>; <a href="#thm:tannaka">Tannaka duality for finite groups</a>.</p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827), chap. 4–5.</p>
+<p>It follows 3 threads in turn: <a href="#sec:03-invariants-coinvariants-induction-invariants">invariants and coinvariants</a>, <a href="#sec:03-invariants-coinvariants-induction-induction">induction and coinduction</a> and <a href="#sec:03-invariants-coinvariants-induction-tannaka">tannaka duality</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 6 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-invariants-coinvariants-induction-invariants"></a></p>
+<h3>Invariants and coinvariants</h3>
+<p><a id="prose:03-invariants-coinvariants-induction-nar-invariants-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The invariant vectors of a representation form its largest trivial subrepresentation. For a finite group of invertible order they can be reached from any vector by averaging over the group, which is the device behind both Maschke's theorem and the character formula of chapter 2.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:average-projection"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Averaging projects onto invariants.</strong> For a finite group <code class="language-math math-inline">G</code> with <code class="language-math math-inline">|G|</code> invertible in <code class="language-math math-inline">k</code>, the map <code class="language-math math-inline">v \mapsto \frac{1}{|G|} \sum_{g} \rho(g) v</code> is a linear projection of <code class="language-math math-inline">V</code> onto the invariant subspace <code class="language-math math-inline">V^G</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Representation.isProj_averageMap</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-invariants-coinvariants-induction-nar-invariants-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The averaging projection is the engine behind Maschke's theorem and behind the formula for the dimension of invariants as an average of characters. The smallest example already shows how averaging splits a representation, and what goes wrong when the order of the group is not invertible.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:swap"></a>
+<span class="fa-block-kind">Пример</span> <strong>Invariants of a swap.</strong> Let <code class="language-math math-inline">\mathbb{Z}/2</code> act on <code class="language-math math-inline">k^2</code> by exchanging the coordinates, with <code class="language-math math-inline">2</code> invertible in <code class="language-math math-inline">k</code>. The average of <code class="language-math math-inline">v = (x, y)</code> over the group is <code class="language-math math-inline">\frac{1}{2}((x, y) + (y, x)) = (\frac{x+y}{2}, \frac{x+y}{2})</code>, so the averaging map projects onto the diagonal, which is the invariant subspace. Its kernel is the antidiagonal <code class="language-math math-inline">\{(x, -x)\}</code>, the sign representation, and <code class="language-math math-inline">k^2</code> splits as their sum. In characteristic <code class="language-math math-inline">2</code> the diagonal is still invariant, but it has no invariant complement, which is the failure of Maschke's theorem seen in chapter 2.</p>
+</div>
+<p><a id="prose:03-invariants-coinvariants-induction-nar-invariants-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Coinvariants are the dual notion, the largest trivial quotient. The modules of this thread define both, show that they are adjoint to the trivial-action functor on opposite sides, and prepare them as the degree-zero parts of cohomology and homology in chapter 4.</p>
+</div>
+<p><a id="prose:03-invariants-coinvariants-induction-guide-invariants"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Invariants.html"><code>Invariants</code></a> defines the invariant subspace <code class="language-math math-inline">V^G</code>, the averaging element of the group algebra and the averaging map, which projects onto the invariants when <code class="language-math math-inline">|G|</code> is invertible, and identifies the invariants of the representation on linear maps with the intertwining maps. It also defines the invariants functor and shows that it is right adjoint to the functor giving a module the trivial action. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Coinvariants.html"><code>Coinvariants</code></a> dually defines the coinvariants <code class="language-math math-inline">V_G</code>, the quotient by the span of the vectors <code class="language-math math-inline">g v - v</code>, shows that the coinvariants functor is left adjoint to the trivial-action functor, and identifies the coinvariants of a tensor product with a tensor product over the group algebra.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-representations-and-their-morphisms-categories">categories of representations</a>; it is in turn used by <a href="#sec:04-group-cohomology-cochains">cochains, resolutions and low degrees</a>, <a href="#sec:02-finite-groups-maschke-and-characters-characters">characters and orthogonality</a>, <a href="#sec:03-invariants-coinvariants-induction-induction">induction and coinduction</a>, <a href="#sec:04-group-cohomology-cyclic">cyclic groups and Hilbert’s Theorem 90</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volume.</p>
+</div>
+<p><a id="sec:03-invariants-coinvariants-induction-induction"></a></p>
+<h3>Induction and coinduction</h3>
+<p><a id="prose:03-invariants-coinvariants-induction-nar-induction-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A representation of a subgroup can be promoted to a representation of the whole group by induction, and a representation of the group restricts to the subgroup. Frobenius discovered in 1898 that these two operations are adjoint, which lets a question about the large group be answered on the subgroup.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:frobenius"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Frobenius reciprocity.</strong> Let <code class="language-math math-inline">\varphi : G \to H</code> be a group homomorphism, <code class="language-math math-inline">A</code> a representation of <code class="language-math math-inline">G</code> and <code class="language-math math-inline">B</code> a representation of <code class="language-math math-inline">H</code>. There is a natural isomorphism <code class="language-math math-inline">\mathrm{Hom}_H(\mathrm{Ind}_G^H A, B) \cong \mathrm{Hom}_G(A, \mathrm{Res}\, B)</code>, so induction is left adjoint to restriction (<code>Rep.indResAdjunction</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Rep.indResHomEquiv</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-invariants-coinvariants-induction-nar-induction-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The basic example is the induction of the trivial representation, which gives the permutation representation on the cosets of the subgroup and connects induction with group actions.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:induced-trivial"></a>
+<span class="fa-block-kind">Пример</span> <strong>Inducing the trivial representation.</strong> Induce the trivial representation <code class="language-math math-inline">k</code> of a subgroup <code class="language-math math-inline">S \le G</code>. The result is <code class="language-math math-inline">k[G] \otimes_{k[S]} k \cong k[G/S]</code>, the permutation representation on the cosets. Frobenius reciprocity gives <code class="language-math math-inline">\mathrm{Hom}_G(k[G/S], B) \cong B^S</code> for every representation <code class="language-math math-inline">B</code> of <code class="language-math math-inline">G</code>. For <code class="language-math math-inline">S = A_3</code> in <code class="language-math math-inline">G = S_3</code> the cosets are two, and <code class="language-math math-inline">k[G/S]</code> is the trivial plus the sign representation; the reciprocity matches the one-dimensional space <code class="language-math math-inline">\mathrm{Hom}_G(k[G/S], \mathrm{sgn})</code> with the <code class="language-math math-inline">A_3</code>-invariants of the sign representation, which are everything because <code class="language-math math-inline">3</code>-cycles are even.</p>
+</div>
+<p><a id="prose:03-invariants-coinvariants-induction-nar-induction-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Coinduction is the second way to promote a representation, by equivariant functions on the larger group, and it is adjoint to restriction on the other side. Shapiro's lemma of chapter 4 rests on this adjunction.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:coind-adjoint"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Restriction is left adjoint to coinduction.</strong> For a homomorphism <code class="language-math math-inline">\varphi : G \to H</code>, a representation <code class="language-math math-inline">B</code> of <code class="language-math math-inline">H</code> and <code class="language-math math-inline">A</code> of <code class="language-math math-inline">G</code>, <code class="language-math math-inline">\mathrm{Hom}_G(\mathrm{Res}\, B, A) \cong \mathrm{Hom}_H(B, \mathrm{Coind}_G^H A)</code>, where <code class="language-math math-inline">\mathrm{Coind}_G^H A</code> is the space of functions <code class="language-math math-inline">f : H \to A</code> with <code class="language-math math-inline">f(\varphi(g) h) = g \cdot f(h)</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Rep.resCoindHomEquiv</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-invariants-coinvariants-induction-nar-induction-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For a subgroup of finite index the two constructions coincide, so that induction is adjoint to restriction on both sides. This is the situation of finite groups, where the two notions are usually not distinguished.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:ind-coind"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Induction equals coinduction for finite index.</strong> If <code class="language-math math-inline">S</code> is a subgroup of finite index in <code class="language-math math-inline">G</code>, the induced and coinduced representations of a representation <code class="language-math math-inline">A</code> of <code class="language-math math-inline">S</code> are naturally isomorphic. Consequently induction is both left and right adjoint to restriction (<code>Rep.resIndAdjunction</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Rep.indCoindIso</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-invariants-coinvariants-induction-nar-induction-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>With these adjunctions, a character of a large group can be computed from characters of its subgroups. The modules of this thread define induction and coinduction and prove the three statements above.</p>
+</div>
+<p><a id="prose:03-invariants-coinvariants-induction-guide-induction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Induced.html"><code>Induced</code></a> defines the representation induced along a group homomorphism <code class="language-math math-inline">\varphi : G \to H</code>, as the coinvariants of <code class="language-math math-inline">k[H] \otimes A</code>, and proves Frobenius reciprocity: induction is left adjoint to restriction. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Coinduced.html"><code>Coinduced</code></a> defines the coinduced representation on the space of <code class="language-math math-inline">G</code>-equivariant functions <code class="language-math math-inline">H \to A</code>, shows that restriction is left adjoint to coinduction, and gives a second description of coinduction by homomorphisms out of <code class="language-math math-inline">k[H]</code>. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/FiniteIndex.html"><code>FiniteIndex</code></a> proves that induction and coinduction from a subgroup of finite index are isomorphic, so that induction is adjoint to restriction on both sides; this is what Shapiro's lemma of chapter 4 uses.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-representations-and-their-morphisms-categories">categories of representations</a>, <a href="#sec:03-invariants-coinvariants-induction-invariants">invariants and coinvariants</a>; it is in turn used by <a href="#sec:04-group-cohomology-long-exact">long exact sequences and Shapiro’s lemma</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-group-theory/index.html#chap:front-matter">Group theory</a> volumes.</p>
+</div>
+<p><a id="sec:03-invariants-coinvariants-induction-tannaka"></a></p>
+<h3>Tannaka duality</h3>
+<p><a id="prose:03-invariants-coinvariants-induction-nar-tannaka-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Representations of a group can be studied without reference to the group, as a category with tensor products. Tannaka duality says that no information is lost: a finite group is recovered from its category of finite-dimensional representations together with the functor forgetting the action.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:tannaka"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Tannaka duality for finite groups.</strong> Let <code class="language-math math-inline">G</code> be a finite group and <code class="language-math math-inline">k</code> an integral domain. The group <code class="language-math math-inline">G</code> is isomorphic to the group of monoidal natural automorphisms of the forgetful functor from finite-dimensional representations of <code class="language-math math-inline">G</code> to <code class="language-math math-inline">k</code>-modules.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>TannakaDuality.FiniteGroup.equiv</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-invariants-coinvariants-induction-nar-tannaka-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The theorem is the finite case of a principle that extends to compact groups and to algebraic groups, where it underlies the theory of Tannakian categories and motivic Galois groups. The module of this thread contains the proof for finite groups.</p>
+</div>
+<p><a id="prose:03-invariants-coinvariants-induction-guide-tannaka"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Tannaka.html"><code>Tannaka</code></a> proves Tannaka duality for finite groups over an integral domain: a finite group is isomorphic to the group of monoidal natural automorphisms of the forgetful functor from its finite-dimensional representations to modules. It shows that a group can be recovered from its category of representations together with the forgetful functor, the starting point of the reconstruction theorems for algebraic groups and of the theory of Tannakian categories.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-representations-and-their-morphisms-categories">categories of representations</a>.</p>
+</div>
+<p><a id="sec:03-invariants-coinvariants-induction-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-invariants-coinvariants-induction-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Coinduced</code></td>
+<td>Coinduced representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Coinduced.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Coinvariants</code></td>
+<td>Coinvariants of a group representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Coinvariants.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.FiniteIndex</code></td>
+<td>(Co)induced representations of a finite index subgroup</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/FiniteIndex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Induced</code></td>
+<td>Induced representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Induced.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Invariants</code></td>
+<td>Subspace of invariants a group representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Invariants.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Tannaka</code></td>
+<td>Tannaka duality for finite groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Tannaka.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-group-cohomology"></a></p>
+<h2>Group cohomology</h2>
+<p><a id="sec:04-group-cohomology-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:04-group-cohomology-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Invariants are not exact: if <code class="language-math math-inline">0 \to A \to B \to C \to 0</code> is a short exact sequence of representations, an invariant element of <code class="language-math math-inline">C</code> need not lift to an invariant element of <code class="language-math math-inline">B</code>. Group cohomology measures the failure. The groups <code class="language-math math-inline">H^n(G, A)</code> form a long exact sequence beginning with the invariants, and in low degrees they have concrete meanings: <code class="language-math math-inline">H^1</code> classifies crossed homomorphisms up to principal ones and governs twisted forms of algebraic structures, <code class="language-math math-inline">H^2</code> classifies extensions of <code class="language-math math-inline">G</code> by <code class="language-math math-inline">A</code>. Galois cohomology, the case of Galois groups acting on field elements, is a basic tool of number theory, from Hilbert's Theorem 90 to class field theory and the Tate–Shafarevich group of an elliptic curve. Mathlib defines group cohomology and homology by inhomogeneous cochains and by projective resolutions, computes them in low degree and for cyclic groups, and proves the long exact sequence, Shapiro's lemma and Hilbert's Theorem 90.</p>
+<p><strong>Key results.</strong> <a href="#thm:h1-trivial">First cohomology with trivial coefficients</a>; <a href="#thm:long-exact">The long exact sequence</a>; <a href="#thm:shapiro">Shapiro’s lemma</a>; <a href="#thm:cyclic">Cohomology of cyclic groups is periodic</a>; <a href="#thm:hilbert-90">Hilbert’s Theorem 90</a>; <a href="#thm:hilbert-90-cyclic">Hilbert’s Theorem 90 for cyclic extensions</a>.</p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X, §8.</p>
+<p>It follows 4 threads in turn: <a href="#sec:04-group-cohomology-cochains">cochains, resolutions and low degrees</a>, <a href="#sec:04-group-cohomology-long-exact">long exact sequences and shapiro’s lemma</a>, <a href="#sec:04-group-cohomology-cyclic">cyclic groups and hilbert’s theorem 90</a> and <a href="#sec:04-group-cohomology-continuous-cohomology">continuous cohomology</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 20 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-group-cohomology-cochains"></a></p>
+<h3>Cochains, resolutions and low degrees</h3>
+<p><a id="prose:04-group-cohomology-nar-cochains-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Group cohomology is defined from cochains, functions on tuples of group elements with values in a representation, together with a coboundary operator that makes them into a complex. The cohomology of this complex is the cohomology of the group with coefficients in the representation.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:group-cohomology"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>group cohomology.</strong> The <dfn class="defterm" id="term-group-cohomology">group cohomology</dfn> <code class="language-math math-inline">H^n(G,A)</code> of a group <code class="language-math math-inline">G</code> with coefficients in a representation <code class="language-math math-inline">A</code> is the cohomology of the complex of inhomogeneous cochains <code class="language-math math-inline">G^n\to A</code>.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=groupCohomology#doc"><code>groupCohomology</code></a>.</p>
+</div>
+<p><a id="prose:04-group-cohomology-nar-cochains-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>In low degrees the definition is concrete. A <code class="language-math math-inline">1</code>-cocycle is a crossed homomorphism <code class="language-math math-inline">G \to A</code>, and when the action is trivial both the cocycle condition and the coboundaries simplify, so that the first cohomology is a group of homomorphisms.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:h1-trivial"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>First cohomology with trivial coefficients.</strong> If <code class="language-math math-inline">G</code> acts trivially on <code class="language-math math-inline">A</code>, then <code class="language-math math-inline">H^1(G, A) \cong \mathrm{Hom}(G, A)</code>, the group homomorphisms from <code class="language-math math-inline">G</code> to the additive group of <code class="language-math math-inline">A</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>groupCohomology.H1IsoOfIsTrivial</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-group-cohomology-nar-cochains-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Mathlib also identifies group cohomology with <code class="language-math math-inline">\mathrm{Ext}</code> groups in the category of representations, through the standard resolution of the trivial representation, so that general <a href="../../en/mathlib-category-theory/index.html">homological algebra</a> applies. The modules of this thread give cochains, resolutions, homology and Tate cohomology.</p>
+</div>
+<p><a id="prose:04-group-cohomology-guide-cochains"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/Resolution.html"><code>Homological.Resolution</code></a> builds the standard resolution of the trivial representation by the modules <code class="language-math math-inline">k[G^{n+1}]</code>, as the linearisation of the universal cover <code class="language-math math-inline">EG</code> of the classifying space, and the bar resolution. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Basic.html"><code>Homological.GroupCohomology.Basic</code></a> defines group cohomology as the cohomology of the complex of inhomogeneous cochains <code class="language-math math-inline">G^n \to A</code>, and shows it agrees with <code class="language-math math-inline">\mathrm{Ext}</code> computed from the standard resolution; <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/Basic.html"><code>Homological.GroupHomology.Basic</code></a> does the same for homology with chains. The two <code>Functoriality</code> modules give the maps on cohomology and homology induced by group homomorphisms and maps of coefficients, and the two <code>LowDegree</code> modules describe degrees <code class="language-math math-inline">0</code>, <code class="language-math math-inline">1</code> and <code class="language-math math-inline">2</code> by cocycles and coboundaries, including the isomorphism of <code class="language-math math-inline">H^1</code> with homomorphisms for trivial coefficients. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/TateCohomology/Basic.html"><code>Homological.TateCohomology.Basic</code></a> splices homology and cohomology of a finite group into Tate cohomology, which agrees with cohomology in positive degrees.</p>
+<p>Among the other modules of this part, the ones most imported elsewhere treat the low-degree cohomology of a <code>k</code>-linear <code>G</code>-representation in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/LowDegree.html"><code>Homological.GroupCohomology.LowDegree</code></a>; the low-degree homology of a <code>k</code>-linear <code>G</code>-representation in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/LowDegree.html"><code>Homological.GroupHomology.LowDegree</code></a>; functoriality of group cohomology in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Functoriality.html"><code>Homological.GroupCohomology.Functoriality</code></a>; functoriality of group homology in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/Functoriality.html"><code>Homological.GroupHomology.Functoriality</code></a>.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-invariants-coinvariants-induction-invariants">invariants and coinvariants</a>, <a href="#sec:04-group-cohomology-long-exact">long exact sequences and Shapiro’s lemma</a>, <a href="#sec:01-representations-and-their-morphisms-categories">categories of representations</a>; it is in turn used by <a href="#sec:04-group-cohomology-long-exact">long exact sequences and Shapiro’s lemma</a>, <a href="#sec:04-group-cohomology-cyclic">cyclic groups and Hilbert’s Theorem 90</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-algebraic-topology/index.html#chap:front-matter">Algebraic topology</a> volumes.</p>
+</div>
+<p><a id="sec:04-group-cohomology-long-exact"></a></p>
+<h3>Long exact sequences and Shapiro’s lemma</h3>
+<p><a id="prose:04-group-cohomology-nar-long-exact-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The point of cohomology is that it repairs the failure of invariants to be exact. A short exact sequence of representations gives a long exact sequence in which the invariants are followed by the higher cohomology groups.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:long-exact"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>The long exact sequence.</strong> A short exact sequence <code class="language-math math-inline">0 \to A \to B \to C \to 0</code> of representations gives a long exact sequence <code class="language-math math-inline">\cdots \to H^n(G, A) \to H^n(G, B) \to H^n(G, C) \xrightarrow{\delta} H^{n+1}(G, A) \to \cdots</code>. The theorem states exactness at <code class="language-math math-inline">H^n(G, B)</code>; exactness at the other two places is <code>mapShortComplex₁_exact</code> and <code>mapShortComplex₃_exact</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>groupCohomology.mapShortComplex₂_exact</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-group-cohomology-nar-long-exact-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The second computational tool reduces cohomology with coinduced coefficients to cohomology of the subgroup. Combined with the long exact sequence it allows dimension shifting, and in <a href="../../en/mathlib-number-theory/index.html">number theory</a> it relates local and global Galois cohomology.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:shapiro"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Shapiro’s lemma.</strong> For a subgroup <code class="language-math math-inline">S \le G</code> and a representation <code class="language-math math-inline">A</code> of <code class="language-math math-inline">S</code>, <code class="language-math math-inline">H^n(G, \mathrm{Coind}_S^G A) \cong H^n(S, A)</code> for all <code class="language-math math-inline">n</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>groupCohomology.coindIso</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-group-cohomology-nar-long-exact-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>With the long exact sequence and Shapiro's lemma, cohomology can often be computed by reduction to subgroups and to simpler coefficients. The modules of this thread prove both statements, for cohomology and for homology.</p>
+</div>
+<p><a id="prose:04-group-cohomology-guide-long-exact"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p>The two <code>LongExactSequence</code> modules prove that short exact sequences of representations give long exact sequences in group cohomology and in group homology, identify the connecting maps explicitly in low degree, and record when they are injective, surjective or bijective. The two <code>Shapiro</code> modules prove Shapiro's lemma, that cohomology of a group with coefficients coinduced from a subgroup is the cohomology of the subgroup, and its homological analogue with induced coefficients. Together these are the main tools for computing cohomology by dimension shifting and by passing to subgroups.</p>
+<p>Among the other modules of this part, the ones most imported elsewhere treat long exact sequence in group cohomology in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/LongExactSequence.html"><code>Homological.GroupCohomology.LongExactSequence</code></a>; long exact sequence in group homology in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/LongExactSequence.html"><code>Homological.GroupHomology.LongExactSequence</code></a>; shapiro's lemma for group cohomology in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Shapiro.html"><code>Homological.GroupCohomology.Shapiro</code></a>; shapiro's lemma for group homology in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/Shapiro.html"><code>Homological.GroupHomology.Shapiro</code></a>.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:04-group-cohomology-cochains">cochains, resolutions and low degrees</a>, <a href="#sec:03-invariants-coinvariants-induction-induction">induction and coinduction</a>; it is in turn used by <a href="#sec:04-group-cohomology-cochains">cochains, resolutions and low degrees</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volume.</p>
+</div>
+<p><a id="sec:04-group-cohomology-cyclic"></a></p>
+<h3>Cyclic groups and Hilbert’s Theorem 90</h3>
+<p><a id="prose:04-group-cohomology-nar-cyclic-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For a cyclic group the standard resolution can be replaced by a much smaller one of period two, built from multiplication by <code class="language-math math-inline">g - 1</code> and by the norm element. Cohomology then becomes a computation with two maps on the coefficients.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:cyclic"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Cohomology of cyclic groups is periodic.</strong> Let <code class="language-math math-inline">G</code> be finite cyclic with generator <code class="language-math math-inline">g</code> and let <code class="language-math math-inline">N = \sum_{h \in G} h</code> be the norm. For every representation <code class="language-math math-inline">A</code> and every even <code class="language-math math-inline">i > 0</code>, <code class="language-math math-inline">H^i(G, A) \cong \ker(g - 1)/N A = A^G / NA</code>; for odd <code class="language-math math-inline">i</code>, <code class="language-math math-inline">H^i(G, A) \cong \ker N / (g - 1)A</code> (<code>groupCohomologyIsoOdd</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Rep.FiniteCyclicGroup.groupCohomologyIsoEven</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-group-cohomology-nar-cyclic-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The group of order two is the first test case, and the two simplest coefficient modules already show different behaviour in even and odd degrees, as well as the link with the topology of <a href="../../en/mathlib-algebraic-topology/index.html">classifying spaces</a>.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:z2-sign"></a>
+<span class="fa-block-kind">Пример</span> <strong>Cohomology of <code class="language-math math-inline">\mathbb{Z}/2</code>.</strong> Let <code class="language-math math-inline">G = \mathbb{Z}/2</code> with generator <code class="language-math math-inline">g</code>. On the trivial module <code class="language-math math-inline">\mathbb{Z}</code> the norm is multiplication by <code class="language-math math-inline">2</code> and <code class="language-math math-inline">g - 1 = 0</code>, so <code class="language-math math-inline">H^{2i}(G, \mathbb{Z}) = \mathbb{Z}/2</code> for <code class="language-math math-inline">i > 0</code> and <code class="language-math math-inline">H^{\text{odd}}(G, \mathbb{Z}) = \ker(2) = 0</code>; in particular <code class="language-math math-inline">H^1 = \mathrm{Hom}(\mathbb{Z}/2, \mathbb{Z}) = 0</code>, in line with the first theorem. On <code class="language-math math-inline">\mathbb{Z}</code> with <code class="language-math math-inline">g</code> acting by <code class="language-math math-inline">-1</code> the roles reverse: <code class="language-math math-inline">N = 1 + (-1) = 0</code> and <code class="language-math math-inline">g - 1 = -2</code>, so the even groups vanish because <code class="language-math math-inline">A^G = 0</code>, and the odd groups are <code class="language-math math-inline">\mathbb{Z}/2\mathbb{Z}</code>. These are the cohomology groups of the real projective spaces in disguise.</p>
+</div>
+<p><a id="prose:04-group-cohomology-nar-cyclic-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The best known computation of a first cohomology group is Hilbert's Theorem 90, about the action of the automorphisms of a field extension on its nonzero elements. Noether's form of it says that this first cohomology vanishes.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:hilbert-90"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Hilbert’s Theorem 90.</strong> Let <code class="language-math math-inline">L/K</code> be a finite field extension and <code class="language-math math-inline">f : \mathrm{Aut}_K(L) \to L^\times</code> a multiplicative <code class="language-math math-inline">1</code>-cocycle, <code class="language-math math-inline">f(gh) = f(g) \cdot g(f(h))</code>. Then <code class="language-math math-inline">f</code> is a coboundary: there is <code class="language-math math-inline">\beta \in L^\times</code> with <code class="language-math math-inline">f(g) = g(\beta)/\beta</code> for all <code class="language-math math-inline">g</code>. Equivalently <code class="language-math math-inline">H^1(\mathrm{Aut}_K(L), L^\times) = 1</code> (<code>H1ofAutOnUnitsUnique</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>groupCohomology.isMulCoboundary₁_of_isMulCocycle₁_of_aut_to_units</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-group-cohomology-nar-cyclic-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For a cyclic extension the computation for cyclic groups turns the vanishing into Hilbert's original statement about elements of norm one, an important step in the theory of <a href="../../en/mathlib-field-theory/index.html">field extensions</a> and of Kummer theory.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:hilbert-90-cyclic"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Hilbert’s Theorem 90 for cyclic extensions.</strong> Let <code class="language-math math-inline">L/K</code> be a finite cyclic Galois extension with generator <code class="language-math math-inline">g</code>. If <code class="language-math math-inline">x \in L</code> has norm <code class="language-math math-inline">N_{L/K}(x) = 1</code>, then <code class="language-math math-inline">x = y / g(y)</code> for some <code class="language-math math-inline">y \in L^\times</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>groupCohomology.exists_div_of_norm_eq_one</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-group-cohomology-nar-cyclic-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For a cyclic extension the cohomological statement becomes the classical form: an element of norm one is a quotient of a conjugate pair. Over the Gaussian numbers the theorem becomes a parametrisation of the rational points on the unit circle, and so of the Pythagorean triples.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:pythagoras"></a>
+<span class="fa-block-kind">Пример</span> <strong>Hilbert 90 and Pythagorean triples.</strong> Take <code class="language-math math-inline">K = \mathbb{Q}</code> and <code class="language-math math-inline">L = \mathbb{Q}(i)</code>, whose Galois group is generated by complex conjugation. A rational point <code class="language-math math-inline">(a, b)</code> on the unit circle is an element <code class="language-math math-inline">x = a + bi</code> of norm <code class="language-math math-inline">a^2 + b^2 = 1</code>, so by the theorem <code class="language-math math-inline">x = y/\bar y</code> for some <code class="language-math math-inline">y = m + ni</code>, which may be taken with <code class="language-math math-inline">m, n</code> integers. Then <code class="language-math math-inline">x = (m + ni)^2/(m^2 + n^2)</code>, that is, <code class="language-math math-inline">a = \frac{m^2 - n^2}{m^2 + n^2}</code> and <code class="language-math math-inline">b = \frac{2mn}{m^2 + n^2}</code>. Clearing denominators gives every Pythagorean triple; for <code class="language-math math-inline">m = 2, n = 1</code> it gives <code class="language-math math-inline">(3, 4, 5)</code>.</p>
+</div>
+<p><a id="prose:04-group-cohomology-nar-cyclic-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The modules of this thread contain the periodic resolution, the cohomology and homology of cyclic groups and both forms of Hilbert's Theorem 90.</p>
+</div>
+<p><a id="prose:04-group-cohomology-guide-cyclic"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/FiniteCyclic.html"><code>Homological.FiniteCyclic</code></a> builds the periodic projective resolution of the trivial representation of a finite cyclic group, alternating multiplication by <code class="language-math math-inline">g - 1</code> and by the norm element. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/FiniteCyclic.html"><code>Homological.GroupCohomology.FiniteCyclic</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/FiniteCyclic.html"><code>Homological.GroupHomology.FiniteCyclic</code></a> use it to compute cohomology and homology of cyclic groups as kernels modulo images of these two maps, which repeat with period two. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Hilbert90.html"><code>Homological.GroupCohomology.Hilbert90</code></a> proves Noether's form of Hilbert's Theorem 90, the vanishing of <code class="language-math math-inline">H^1(\mathrm{Aut}_K(L), L^\times)</code>, and derives Hilbert's original statement about elements of norm one in a cyclic extension.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:04-group-cohomology-cochains">cochains, resolutions and low degrees</a>, <a href="#sec:03-invariants-coinvariants-induction-invariants">invariants and coinvariants</a>, <a href="#sec:01-representations-and-their-morphisms-categories">categories of representations</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-group-theory/index.html#chap:front-matter">Group theory</a>, <a href="../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a> volumes.</p>
+</div>
+<p><a id="sec:04-group-cohomology-continuous-cohomology"></a></p>
+<h3>Continuous cohomology</h3>
+<p><a id="prose:04-group-cohomology-nar-continuous-cohomology-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Galois groups of infinite extensions are profinite, and their cohomology is computed with continuous cochains. The modules of this thread define continuous cohomology and the Tate–Shafarevich group of a Galois module, the subgroup of cohomology classes that vanish locally everywhere, which measures the failure of a local-to-global principle.</p>
+</div>
+<p><a id="prose:04-group-cohomology-guide-continuous-cohomology"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p>For profinite groups such as absolute Galois groups, cochains must be continuous. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/Basic.html"><code>Homological.ContCohomology.Basic</code></a> defines continuous cohomology of topological representations by homogeneous continuous cochains, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/Functoriality.html"><code>Homological.ContCohomology.Functoriality</code></a> gives its functoriality and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/LowDegree.html"><code>Homological.ContCohomology.LowDegree</code></a> its description in low degree. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/Sha.html"><code>Homological.ContCohomology.Sha</code></a> defines the Tate–Shafarevich group of a Galois module, the elements of cohomology that vanish locally at every place of a family, the group whose finiteness for elliptic curves is a central open problem.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-representations-and-their-morphisms-continuous">continuous representations</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-field-theory/index.html#chap:front-matter">Field theory</a> volumes.</p>
+</div>
+<p><a id="sec:04-group-cohomology-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:04-group-cohomology-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.ContCohomology.Basic</code></td>
+<td>Continuous cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.ContCohomology.Functoriality</code></td>
+<td>Functoriality of continuous cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/Functoriality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.ContCohomology.LowDegree</code></td>
+<td>Low degree continuous cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/LowDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.ContCohomology.Sha</code></td>
+<td>The Tate–Shafarevich group of a Galois module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/Sha.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.FiniteCyclic</code></td>
+<td>Projective resolution of <code>k</code> as a trivial <code>k</code>-linear representation of a finite cyclic group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/FiniteCyclic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic</code></td>
+<td>The group cohomology of a <code>k</code>-linear <code>G</code>-representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic</code></td>
+<td>Group cohomology of a finite cyclic group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/FiniteCyclic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality</code></td>
+<td>Functoriality of group cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Functoriality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90</code></td>
+<td>Hilbert's Theorem 90</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Hilbert90.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence</code></td>
+<td>Long exact sequence in group cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/LongExactSequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree</code></td>
+<td>The low-degree cohomology of a <code>k</code>-linear <code>G</code>-representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/LowDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.Shapiro</code></td>
+<td>Shapiro's lemma for group cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Shapiro.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.Basic</code></td>
+<td>The group homology of a <code>k</code>-linear <code>G</code>-representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.FiniteCyclic</code></td>
+<td>Group homology of a finite cyclic group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/FiniteCyclic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality</code></td>
+<td>Functoriality of group homology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/Functoriality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence</code></td>
+<td>Long exact sequence in group homology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/LongExactSequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree</code></td>
+<td>The low-degree homology of a <code>k</code>-linear <code>G</code>-representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/LowDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.Shapiro</code></td>
+<td>Shapiro's lemma for group homology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/Shapiro.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.Resolution</code></td>
+<td>The standard and bar resolutions of <code>k</code> as a trivial <code>k</code>-linear <code>G</code>-representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/Resolution.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.TateCohomology.Basic</code></td>
+<td>Tate Cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/TateCohomology/Basic.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:representation-theory-back-matter"></a></p>
+<h2>Open problems and references</h2>
+<p><a id="sec:representation-theory-open-problems"></a></p>
+<h3>Open problems</h3>
+<p><a id="prose:representation-theory-open-problems"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Open problems.</strong></p>
+<p><strong>Brauer's and Artin's induction theorems.</strong> Every character of a finite group is an integral combination of characters induced from elementary subgroups (Brauer) and a rational combination of characters induced from cyclic subgroups (Artin). They are the bridge from local to global information about characters and are not yet in Mathlib; Frobenius reciprocity and the inner product of characters of chapters 2 and 3 are the ingredients.</p>
+<p><strong>Modular representation theory.</strong> When the characteristic divides the group order, Maschke's theorem fails and representations no longer decompose into irreducibles. Brauer's theory of blocks and decomposition numbers describes what happens, and many basic questions remain open, among them Alperin's weight conjecture and Broué's abelian defect group conjecture.</p>
+<p><strong>Finiteness of the Tate–Shafarevich group.</strong> Mathlib defines the Tate–Shafarevich group of a Galois module in chapter 4. For the Galois module of an elliptic curve over <code class="language-math math-inline">\mathbb{Q}</code> its finiteness is conjectured and known only when the analytic rank is at most one; it is part of the Birch and Swinnerton-Dyer conjecture.</p>
+</div>
+<p><a id="sec:representation-theory-references"></a></p>
+<h3>References</h3>
+<p><a id="prose:representation-theory-references"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>References.</strong></p>
+<ul>
+<li>K. S. Brown, <em>Cohomology of Groups</em>. Graduate Texts in Mathematics 87, Springer 1982.</li>
+<li>J. Commelin, <em>Tannaka duality for finite groups</em>. Bachelor thesis, Leiden 2012.</li>
+<li>C. W. Curtis and I. Reiner, <em>Representation Theory of Finite Groups and Associative Algebras</em>. Wiley 1962.</li>
+<li>W. Fulton and J. Harris, <em>Representation Theory: A First Course</em>. Graduate Texts in Mathematics 129, Springer 1991.</li>
+<li>D. Hilbert, Die Theorie der algebraischen Zahlkörper. <em>Jahresber. Deutsch. Math.-Verein.</em> 4 (1897), 175–546.</li>
+<li>H. Maschke, Beweis des Satzes, dass diejenigen endlichen linearen Substitutionsgruppen, in welchen einige durchgehends verschwindende Coefficienten auftreten, intransitiv sind. <em>Math. Ann.</em> 52 (1899), 363–368.</li>
+<li>J.-P. Serre, <em>Linear Representations of Finite Groups</em>. Graduate Texts in Mathematics 42, Springer 1977.</li>
+<li>J.-P. Serre, <em>Local Fields</em>. Graduate Texts in Mathematics 67, Springer 1979.</li>
+<li>A. Shapiro, <em>Group extensions of compact Lie groups</em>. Ann. of Math. 50 (1949), 581–586.</li>
+<li>The mathlib Community, The Lean mathematical library. <em>CPP 2020</em>, 367–381.</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>
