@@ -26,7 +26,20 @@ if bun run folio-assistant-sci/adapters/paper/lean/lean-kg-external.ts \
 else
   echo "::warning::Mathlib's published docs could not be read; building without the Lean render"
 fi
-bun run folio-assistant-core/scripts/build-document-site.ts --out "$OUT" "${LEAN[@]}"
+# The bibliography the volumes cite (folio/references/): built first, so each
+# \cite links its entry and the block panel lists it (owner, 2026-12-04:
+# "these should be proper references, linked, in side panel").
+BIB=_bib; rm -rf "$BIB"
+bun run folio-assistant-core/scripts/bibliography-page.ts --site "$BIB" --instance information-theory
+bun run .github/folio-tools/md-pages-to-html.ts "$BIB/en"
+bun run folio-assistant-core/scripts/build-document-site.ts --out "$OUT" --bibliography-url ../folio-assistant-core/bibliography/references/ "${LEAN[@]}"
+# One copy per locale directory, so the relative link holds on every version of a page.
+for loc in "$OUT"/*/; do
+  [ -d "$loc" ] && ls "$loc" | grep -q -E '^(mathlib-|information-theory)' || continue
+  mkdir -p "$loc/folio-assistant-core"; rm -rf "$loc/folio-assistant-core/bibliography"
+  cp -r "$BIB/en/folio-assistant-core/bibliography" "$loc/folio-assistant-core/bibliography"
+done
+[ -d "$BIB/v0" ] && { mkdir -p "$OUT/v0"; cp -r "$BIB/v0/." "$OUT/v0/"; }
 if [ -d "$STAGE/site/en/lean" ]; then
   mkdir -p "$OUT/en"
   rm -rf "$OUT/en/lean"
