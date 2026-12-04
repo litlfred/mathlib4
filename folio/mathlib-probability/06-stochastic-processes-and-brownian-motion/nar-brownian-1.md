@@ -1,1 +1,1 @@
-Brownian motion is the limit of rescaled random walks, which by the central limit theorem have Gaussian increments with variance proportional to time. It is therefore natural to define it as a Gaussian process, and the covariance determines everything.
+Brownian motion is the [limit](../mathlib-category-theory/index.html#term-limit) of rescaled random walks, which by the central limit theorem have Gaussian increments with variance proportional to time. It is therefore natural to define it as a Gaussian process, and the covariance determines everything.

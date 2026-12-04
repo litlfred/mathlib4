@@ -1,1 +1,1 @@
-Independence has a striking consequence for events determined by the far future of an independent sequence, such as convergence of a random series: such events cannot be uncertain. This is Kolmogorov's zero-one law.
+Independence has a striking consequence for events determined by the far future of an :refterm[independent]{#independent} sequence, such as convergence of a random series: such events cannot be uncertain. This is Kolmogorov's zero-one law.

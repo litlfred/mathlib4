@@ -1,8 +1,8 @@
-The law of large numbers says that averages concentrate at the mean; the central limit theorem describes the fluctuations around it, which are of order $1/\sqrt{n}$ and Gaussian in the limit whatever the distribution of the summands. De Moivre (1733) found this for coin tosses and Laplace extended it; Lyapunov (1901) and Lindeberg (1922) proved it in modern generality. Mathlib proves it through characteristic functions and Lévy's continuity theorem, and the Cramér–Wold device reduces the multivariate case to the one-dimensional one.
+The law of large numbers says that averages concentrate at the mean; the central [limit](../mathlib-category-theory/index.html#term-limit) theorem describes the fluctuations around it, which are of order $1/\sqrt{n}$ and Gaussian in the limit whatever the distribution of the summands. De Moivre (1733) found this for coin tosses and Laplace extended it; Lyapunov (1901) and Lindeberg (1922) proved it in modern generality. Mathlib proves it through characteristic functions and Lévy's continuity theorem, and the Cramér–Wold device reduces the multivariate case to the one-dimensional one.
 
 **Key results.** [The central limit theorem](#thm:clt).
 
-Normalised sums of independent identically distributed variables converge in distribution to a Gaussian.
+Normalised sums of :refterm[independent]{#independent} identically distributed variables converge in distribution to a Gaussian.
 
 This chapter is part of *Probability (Durrett)*. Its order of subjects follows *Probability: Theory and Examples* \cite[chap. 3]{durrett-pte}.
 

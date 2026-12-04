@@ -1,1 +1,1 @@
-Moments summarise a distribution by numbers, and the variance measures its spread. For independent variables the factorisation of expectations makes variances add, which is the source of the $\sqrt{n}$ scaling of sums.
+Moments summarise a distribution by numbers, and the variance measures its spread. For :refterm[independent]{#independent} variables the factorisation of expectations makes variances add, which is the source of the $\sqrt{n}$ scaling of sums.

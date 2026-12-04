@@ -1,1 +1,1 @@
-Martingales model fair games and, more generally, successive predictions that are refined as information arrives. A process adapted to a filtration is a martingale when its conditional expectation at the next step is its present value.
+:refterm[Martingales]{#martingale} model fair games and, more generally, successive predictions that are refined as information arrives. A process adapted to a filtration is a martingale when its conditional expectation at the next step is its present value.

@@ -1,1 +1,1 @@
-Mathlib computes the complex moment generating function $\mathbb{E}[e^{zX}] = \exp(zm + v z^2/2)$ for real $z$ by completing the square in the Gaussian integral, extends it to complex $z$ by analytic continuation, and evaluates at $z = it$.
+Mathlib computes the complex moment generating function $\mathbb{E}[e^{zX}] = \exp(zm + v z^2/2)$ for [real](../mathlib-data/index.html#term-real) $z$ by completing the square in the Gaussian integral, extends it to complex $z$ by analytic continuation, and evaluates at $z = it$.

@@ -1,1 +1,1 @@
-Conditioning on events of probability zero needs the kernels of chapter 4, where the module proving Bayes' theorem also lives. The modules of this thread set up notation, laws of random variables, probability mass functions and distribution functions.
+Conditioning on events of probability zero needs the :refterm[kernels]{#kernel} of chapter 4, where the module proving Bayes' theorem also lives. The modules of this thread set up notation, laws of random variables, probability mass functions and distribution functions.
