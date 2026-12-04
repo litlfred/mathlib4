@@ -1,0 +1,1 @@
+Because a functor preserves composition, it sends isomorphisms to isomorphisms, so any invariant defined by a functor (homology, the fundamental group, the underlying set) cannot distinguish isomorphic objects. The standard first examples forget structure or freely add it.

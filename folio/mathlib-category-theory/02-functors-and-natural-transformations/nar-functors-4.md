@@ -1,0 +1,1 @@
+The naturality square is the whole content of the definition: it says that the family of maps commutes with every morphism of the source category. The classical example, which motivated the theory, is the identification of a vector space with its double dual.

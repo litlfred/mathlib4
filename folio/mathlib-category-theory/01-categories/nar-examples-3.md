@@ -1,0 +1,1 @@
+Monoids and posets as categories recur throughout the volume: the Yoneda lemma applied to a group gives Cayley's theorem in chapter 3, and adjunctions between posets are Galois connections in chapter 5.

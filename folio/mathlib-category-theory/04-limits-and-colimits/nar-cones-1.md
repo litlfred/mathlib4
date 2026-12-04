@@ -1,0 +1,1 @@
+Products, equalizers, pullbacks, kernels and inverse limits are all instances of one universal property. A limit of a diagram is the best object mapping to every object of the diagram compatibly, which a cone records.

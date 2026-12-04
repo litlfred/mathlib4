@@ -6,11 +6,6 @@ The Yoneda lemma says an object is determined by the functor it represents. Ever
 
 This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 2.
 
-Its principal modules describe themselves as follows.
-
-- **Separating and detecting sets** (`Mathlib.CategoryTheory.Generator.Basic`): There are several non-equivalent notions of a generator of a category.
-- **Subobjects** (`Mathlib.CategoryTheory.Subobject.Basic`): We define `Subobject X` as the quotient (by isomorphisms) of `MonoOver X := {f : Over X // Mono f.hom}`.
-- **The lattice of subobjects** (`Mathlib.CategoryTheory.Subobject.Lattice`): We provide the `SemilatticeInf` with `OrderTop (Subobject X)` instance when `[HasPullback C]`, and the `SemilatticeSup (Subobject X)` instance when `[HasImages C] [HasBinaryCoproducts C]`.
-- **The Yoneda embedding** (`Mathlib.CategoryTheory.Yoneda`): Let `C : Type u₁` be a category (with `Category.{v₁} C`).
+It follows 3 threads in turn: [the Yoneda lemma and representable functors](#sec:03-universal-properties-and-the-yoneda-lemma-yoneda), [subobjects and subfunctors](#sec:03-universal-properties-and-the-yoneda-lemma-subobjects) and [generators and separators](#sec:03-universal-properties-and-the-yoneda-lemma-generators). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 34 modules of `Mathlib.CategoryTheory`, listed with links to their Lean documentation at the end of the chapter.

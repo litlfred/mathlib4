@@ -1,0 +1,1 @@
+The embedding would be of little use if it lost information. The Yoneda lemma says it loses none: a natural transformation out of a representable functor is determined by a single element, the image of the identity.

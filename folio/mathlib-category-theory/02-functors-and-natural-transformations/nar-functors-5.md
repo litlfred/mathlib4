@@ -1,0 +1,1 @@
+With functors and natural transformations in hand, functors between two fixed categories form a category of their own. Equivalences, comma categories and Kan extensions, the subjects of the next threads, are all defined inside such functor categories.

@@ -1,0 +1,1 @@
+Categories become useful when they can be compared. A functor is the structure-preserving map between categories, the way a homomorphism is the structure-preserving map between groups, and it is the means by which a construction in one area is transported into another.

@@ -1,0 +1,1 @@
+Before anything can be said about maps between mathematical objects, there has to be a single notion that covers sets with functions, groups with homomorphisms and spaces with continuous maps at once. That notion is a category, and every later chapter of this volume is phrased in it.

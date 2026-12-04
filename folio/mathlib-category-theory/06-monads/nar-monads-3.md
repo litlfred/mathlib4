@@ -1,0 +1,1 @@
+So the monad remembers how objects of the target category look from the source, through their algebra structures. For the free monoid adjunction this is a familiar list construction, and its algebras are exactly monoids.

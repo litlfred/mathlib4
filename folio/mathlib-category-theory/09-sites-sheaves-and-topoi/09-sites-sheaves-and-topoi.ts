@@ -6,9 +6,12 @@ export default chapter({
   tabLabel: "9",
   sections: [
     section({"title": "Overview", "label": "sec:09-sites-sheaves-and-topoi-overview", "blocks": ["09-sites-sheaves-and-topoi-overview"]}),
-    section({"title": "Key results", "label": "sec:09-sites-sheaves-and-topoi-key-results", "blocks": ["thm-sheafification"]}),
-    section({"title": "Examples", "label": "sec:09-sites-sheaves-and-topoi-examples", "blocks": ["ex-constant-presheaf"]}),
-    section({"title": "How the modules fit together", "label": "sec:09-sites-sheaves-and-topoi-guide", "blocks": ["guide-sites", "guide-sheaves", "guide-functoriality", "guide-cohomology", "guide-fibred", "guide-galois"]}),
+    section({"title": "Sieves, Grothendieck topologies and sites", "label": "sec:09-sites-sheaves-and-topoi-sites", "blocks": ["guide-sites"]}),
+    section({"title": "Sheaves and sheafification", "label": "sec:09-sites-sheaves-and-topoi-sheaves", "blocks": ["nar-sheaves-1", "thm-sheafification", "nar-sheaves-2", "ex-constant-presheaf", "nar-sheaves-3", "guide-sheaves"]}),
+    section({"title": "Morphisms of sites", "label": "sec:09-sites-sheaves-and-topoi-functoriality", "blocks": ["guide-functoriality"]}),
+    section({"title": "Points, descent, hypercovers and cohomology", "label": "sec:09-sites-sheaves-and-topoi-cohomology", "blocks": ["guide-cohomology"]}),
+    section({"title": "Fibred categories and stacks", "label": "sec:09-sites-sheaves-and-topoi-fibred", "blocks": ["guide-fibred"]}),
+    section({"title": "Galois categories", "label": "sec:09-sites-sheaves-and-topoi-galois", "blocks": ["guide-galois"]}),
     section({"title": "Modules", "label": "sec:09-sites-sheaves-and-topoi-modules", "blocks": ["09-sites-sheaves-and-topoi-modules"]}),
   ],
 });

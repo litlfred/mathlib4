@@ -1,4 +1,4 @@
-The modules of this chapter, in import order; the section [How the modules fit together](#sec:06-monads-guide) explains what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.
+The modules of this chapter, in import order; the threads of the [overview](#sec:06-monads-overview) explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.
 
 | Module | Subject | Lean |
 |---|---|---|

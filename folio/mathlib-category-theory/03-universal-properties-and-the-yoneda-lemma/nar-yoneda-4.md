@@ -1,0 +1,1 @@
+This corollary is used every time Mathlib proves two constructions agree by showing they represent the same functor. The cartesian product of sets is the simplest instance of an object defined that way.

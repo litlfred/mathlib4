@@ -1,0 +1,1 @@
+In the other direction, the axioms are strong enough that every abelian category behaves like a category of modules over some ring, so diagram chases in an abelian category can be carried out with elements, as one would for modules.

@@ -1,0 +1,1 @@
+Since a limit is defined by a universal property, the Yoneda corollary of chapter 3 already says it is unique if it exists. The theorem below states this for cones directly, which is the form Mathlib uses to compare two constructions of the same limit.

@@ -6,10 +6,7 @@ export default chapter({
   tabLabel: "6",
   sections: [
     section({"title": "Overview", "label": "sec:06-monads-overview", "blocks": ["06-monads-overview"]}),
-    section({"title": "Definitions", "label": "sec:06-monads-definitions", "blocks": ["def-monad"]}),
-    section({"title": "Key results", "label": "sec:06-monads-key-results", "blocks": ["prop-adjunction-monad"]}),
-    section({"title": "Examples", "label": "sec:06-monads-examples", "blocks": ["ex-list-monad"]}),
-    section({"title": "How the modules fit together", "label": "sec:06-monads-guide", "blocks": ["guide-monads"]}),
+    section({"title": "Monads and their algebras", "label": "sec:06-monads-monads", "blocks": ["nar-monads-1", "def-monad", "nar-monads-2", "prop-adjunction-monad", "nar-monads-3", "ex-list-monad", "nar-monads-4", "guide-monads"]}),
     section({"title": "Modules", "label": "sec:06-monads-modules", "blocks": ["06-monads-modules"]}),
   ],
 });

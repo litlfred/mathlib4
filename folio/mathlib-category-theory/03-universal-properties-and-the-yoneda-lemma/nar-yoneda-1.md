@@ -1,0 +1,1 @@
+A universal property describes an object by the maps into or out of it rather than by its elements. The Yoneda embedding makes this precise by replacing an object with the functor of maps into it, so that facts about objects become facts about functors.

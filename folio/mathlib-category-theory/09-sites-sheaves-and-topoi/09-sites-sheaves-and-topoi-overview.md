@@ -6,11 +6,6 @@ A Grothendieck topology on a category says which families of maps are covers. Sh
 
 This chapter is part of *Additional structure*. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Chapter "Sites and Sheaves" (Tag 00UZ).
 
-Its principal modules describe themselves as follows.
-
-- **Equivalence of categories of sheaves with a dense subsite that is 1-hypercover dense** (`Mathlib.CategoryTheory.Sites.DenseSubsite.OneHypercoverDense`): Let `F : C₀ ⥤ C` be a functor equipped with Grothendieck topologies `J₀` and `J`.
-- **1-hypercovers** (`Mathlib.CategoryTheory.Sites.Hypercover.One`): Given a Grothendieck topology `J` on a category `C`, we define the type of `1`-hypercovers of an object `S : C`.
-- **0-hypercovers** (`Mathlib.CategoryTheory.Sites.Hypercover.Zero`): Given a coverage `J` on a category `C`, we define the type of `0`-hypercovers of an object `S : C`.
-- **The sheaf condition for a presieve** (`Mathlib.CategoryTheory.Sites.IsSheafFor`): We define what it means for a presheaf `P : Cᵒᵖ ⥤ Type v` to be a sheaf *for* a particular presieve `R` on `X`: * A *family of elements* `x` for `P` at `R` is an element `x_f` of `P Y` for every `f : Y ⟶ X` in   `R`.
+It follows 6 threads in turn: [sheaves and sheafification](#sec:09-sites-sheaves-and-topoi-sheaves), [sieves, grothendieck topologies and sites](#sec:09-sites-sheaves-and-topoi-sites), [morphisms of sites](#sec:09-sites-sheaves-and-topoi-functoriality), [points, descent, hypercovers and cohomology](#sec:09-sites-sheaves-and-topoi-cohomology), [fibred categories and stacks](#sec:09-sites-sheaves-and-topoi-fibred) and [galois categories](#sec:09-sites-sheaves-and-topoi-galois). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 142 modules of `Mathlib.CategoryTheory`, listed with links to their Lean documentation at the end of the chapter.

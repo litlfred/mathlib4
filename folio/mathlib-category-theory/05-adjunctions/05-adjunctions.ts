@@ -6,10 +6,8 @@ export default chapter({
   tabLabel: "5",
   sections: [
     section({"title": "Overview", "label": "sec:05-adjunctions-overview", "blocks": ["05-adjunctions-overview"]}),
-    section({"title": "Definitions", "label": "sec:05-adjunctions-definitions", "blocks": ["def-adjunction"]}),
-    section({"title": "Key results", "label": "sec:05-adjunctions-key-results", "blocks": ["thm-rapl", "prf-rapl", "thm-adjoint-unique"]}),
-    section({"title": "Examples", "label": "sec:05-adjunctions-examples", "blocks": ["ex-floor", "ex-free-group-adj"]}),
-    section({"title": "How the modules fit together", "label": "sec:05-adjunctions-guide", "blocks": ["guide-adj", "guide-lcc"]}),
+    section({"title": "Adjunctions", "label": "sec:05-adjunctions-adj", "blocks": ["nar-adj-1", "def-adjunction", "nar-adj-2", "thm-adjoint-unique", "nar-adj-3", "thm-rapl", "prf-rapl", "nar-adj-4", "ex-floor", "nar-adj-5", "ex-free-group-adj", "nar-adj-6", "guide-adj"]}),
+    section({"title": "Locally cartesian closed categories", "label": "sec:05-adjunctions-lcc", "blocks": ["guide-lcc"]}),
     section({"title": "Modules", "label": "sec:05-adjunctions-modules", "blocks": ["05-adjunctions-modules"]}),
   ],
 });
