@@ -2,10 +2,10 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 
 | Module | Subject | Lean |
 |---|---|---|
-| `Mathlib.Probability.Martingale.Basic` | Martingales | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Basic.html) |
-| `Mathlib.Probability.Martingale.BorelCantelli` | Generalized Borel-Cantelli lemma | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/BorelCantelli.html) |
-| `Mathlib.Probability.Martingale.Centering` | Centering lemma for stochastic processes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Centering.html) |
-| `Mathlib.Probability.Martingale.Convergence` | Martingale convergence theorems | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Convergence.html) |
-| `Mathlib.Probability.Martingale.OptionalSampling` | Optional sampling theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/OptionalSampling.html) |
-| `Mathlib.Probability.Martingale.OptionalStopping` | Optional stopping theorem (fair game theorem) | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/OptionalStopping.html) |
-| `Mathlib.Probability.Martingale.Upcrossing` | Doob's upcrossing estimate | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Upcrossing.html) |
+| :defterm[`Mathlib.Probability.Martingale.Basic`]{#mod-mathlib-probability-martingale-basic} | Martingales | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Basic.html) |
+| :defterm[`Mathlib.Probability.Martingale.BorelCantelli`]{#mod-mathlib-probability-martingale-borelcantelli} | Generalized Borel-Cantelli lemma | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/BorelCantelli.html) |
+| :defterm[`Mathlib.Probability.Martingale.Centering`]{#mod-mathlib-probability-martingale-centering} | Centering lemma for stochastic processes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Centering.html) |
+| :defterm[`Mathlib.Probability.Martingale.Convergence`]{#mod-mathlib-probability-martingale-convergence} | Martingale convergence theorems | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Convergence.html) |
+| :defterm[`Mathlib.Probability.Martingale.OptionalSampling`]{#mod-mathlib-probability-martingale-optionalsampling} | Optional sampling theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/OptionalSampling.html) |
+| :defterm[`Mathlib.Probability.Martingale.OptionalStopping`]{#mod-mathlib-probability-martingale-optionalstopping} | Optional stopping theorem (fair game theorem) | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/OptionalStopping.html) |
+| :defterm[`Mathlib.Probability.Martingale.Upcrossing`]{#mod-mathlib-probability-martingale-upcrossing} | Doob's upcrossing estimate | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Upcrossing.html) |
