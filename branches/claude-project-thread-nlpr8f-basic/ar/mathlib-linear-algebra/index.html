@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -94,7 +171,8 @@ addEventListener("DOMContentLoaded", () => {
   .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
 </style>
 
-<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-nctzckbgwe.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1jmx3wp5nlx.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -103,23 +181,30 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-nctzckbgwe"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1jmx3wp5nlx"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <h1>Linear Algebra</h1>
-<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-linear-algebra/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-linear-algebra/index.html" hreflang="ar" lang="ar" aria-current="page">العربية</a></li><li><a href="../../es/mathlib-linear-algebra/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-linear-algebra/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-linear-algebra/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-linear-algebra/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
-<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 8 of 26 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>2c8d375c4e</code>)</span></p>
+</div>
 <nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">الصفحات التمهيدية</a><ol><li><a href="#sec:introduction">مقدمة</a></li></ol></li><li><a href="#chap:01-spans-bases-and-linear-independence">Spans, bases and linear independence</a><ol><li><a href="#sec:01-spans-bases-and-linear-independence-overview">Overview</a></li><li><a href="#sec:01-spans-bases-and-linear-independence-definitions">Definitions</a></li><li><a href="#sec:01-spans-bases-and-linear-independence-modules">Modules</a></li></ol></li><li><a href="#chap:02-duality">Duality</a><ol><li><a href="#sec:02-duality-overview">Overview</a></li><li><a href="#sec:02-duality-modules">Modules</a></li></ol></li><li><a href="#chap:03-matrices-and-determinants">Matrices and determinants</a><ol><li><a href="#sec:03-matrices-and-determinants-overview">Overview</a></li><li><a href="#sec:03-matrices-and-determinants-definitions">Definitions</a></li><li><a href="#sec:03-matrices-and-determinants-modules">Modules</a></li></ol></li><li><a href="#chap:04-endomorphisms-trace-characteristic-polynomial-ei">Endomorphisms: trace, characteristic polynomial, eigenspaces</a><ol><li><a href="#sec:04-endomorphisms-trace-characteristic-polynomial-ei-overview">Overview</a></li><li><a href="#sec:04-endomorphisms-trace-characteristic-polynomial-ei-definitions">Definitions</a></li><li><a href="#sec:04-endomorphisms-trace-characteristic-polynomial-ei-modules">Modules</a></li></ol></li><li><a href="#chap:05-affine-and-projective-spaces">Affine and projective spaces</a><ol><li><a href="#sec:05-affine-and-projective-spaces-overview">Overview</a></li><li><a href="#sec:05-affine-and-projective-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:06-tensor-products">Tensor products</a><ol><li><a href="#sec:06-tensor-products-overview">Overview</a></li><li><a href="#sec:06-tensor-products-definitions">Definitions</a></li><li><a href="#sec:06-tensor-products-modules">Modules</a></li></ol></li><li><a href="#chap:07-tensor-exterior-and-symmetric-algebras">Tensor, exterior and symmetric algebras</a><ol><li><a href="#sec:07-tensor-exterior-and-symmetric-algebras-overview">Overview</a></li><li><a href="#sec:07-tensor-exterior-and-symmetric-algebras-modules">Modules</a></li></ol></li><li><a href="#chap:08-bilinear-sesquilinear-and-quadratic-forms">Bilinear, sesquilinear and quadratic forms</a><ol><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-overview">Overview</a></li><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-definitions">Definitions</a></li><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-modules">Modules</a></li></ol></li><li><a href="#chap:09-root-systems">Root systems</a><ol><li><a href="#sec:09-root-systems-overview">Overview</a></li><li><a href="#sec:09-root-systems-modules">Modules</a></li></ol></li></ol>
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> الصفحات التمهيدية</a></summary><ol><li><a href="#sec:introduction"><span class="fa-num">1.1</span> مقدمة</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-spans-bases-and-linear-independence"><span class="fa-num">2</span> Spans, bases and linear independence</a></summary><ol><li><a href="#sec:01-spans-bases-and-linear-independence-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-spans-bases-and-linear-independence-definitions"><span class="fa-num">2.2</span> Definitions</a></li><li><a href="#sec:01-spans-bases-and-linear-independence-modules"><span class="fa-num">2.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-duality"><span class="fa-num">3</span> Duality</a></summary><ol><li><a href="#sec:02-duality-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-duality-modules"><span class="fa-num">3.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-matrices-and-determinants"><span class="fa-num">4</span> Matrices and determinants</a></summary><ol><li><a href="#sec:03-matrices-and-determinants-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-matrices-and-determinants-definitions"><span class="fa-num">4.2</span> Definitions</a></li><li><a href="#sec:03-matrices-and-determinants-modules"><span class="fa-num">4.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-endomorphisms-trace-characteristic-polynomial-ei"><span class="fa-num">5</span> Endomorphisms: trace, characteristic polynomial, eigenspaces</a></summary><ol><li><a href="#sec:04-endomorphisms-trace-characteristic-polynomial-ei-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-endomorphisms-trace-characteristic-polynomial-ei-definitions"><span class="fa-num">5.2</span> Definitions</a></li><li><a href="#sec:04-endomorphisms-trace-characteristic-polynomial-ei-modules"><span class="fa-num">5.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-affine-and-projective-spaces"><span class="fa-num">6</span> Affine and projective spaces</a></summary><ol><li><a href="#sec:05-affine-and-projective-spaces-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-affine-and-projective-spaces-modules"><span class="fa-num">6.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-tensor-products"><span class="fa-num">7</span> Tensor products</a></summary><ol><li><a href="#sec:06-tensor-products-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-tensor-products-definitions"><span class="fa-num">7.2</span> Definitions</a></li><li><a href="#sec:06-tensor-products-modules"><span class="fa-num">7.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-tensor-exterior-and-symmetric-algebras"><span class="fa-num">8</span> Tensor, exterior and symmetric algebras</a></summary><ol><li><a href="#sec:07-tensor-exterior-and-symmetric-algebras-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-tensor-exterior-and-symmetric-algebras-modules"><span class="fa-num">8.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-bilinear-sesquilinear-and-quadratic-forms"><span class="fa-num">9</span> Bilinear, sesquilinear and quadratic forms</a></summary><ol><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-definitions"><span class="fa-num">9.2</span> Definitions</a></li><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-modules"><span class="fa-num">9.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-root-systems"><span class="fa-num">10</span> Root systems</a></summary><ol><li><a href="#sec:09-root-systems-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-root-systems-modules"><span class="fa-num">10.2</span> Modules</a></li></ol></details></li></ol>
+</details>
 </nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-linear-algebra/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-linear-algebra/index.html" hreflang="ar" lang="ar" aria-current="page">العربية</a></li><li><a href="../../es/mathlib-linear-algebra/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-linear-algebra/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-linear-algebra/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-linear-algebra/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 7 of 26 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>الصفحات التمهيدية</h2>
+<h2><span class="fa-num">1</span> الصفحات التمهيدية</h2>
 <p><a id="sec:introduction"></a></p>
-<h3>مقدمة</h3>
-<p><a id="prose:introduction"></a>
-<strong>مقدمة.</strong></p>
+<h3><span class="fa-num">1.1</span> مقدمة</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
 <p>This volume narrates Mathlib's <code>LinearAlgebra</code> library at revision <code>22d79a1</code>: 393 modules arranged in 9 chapters.</p>
 <p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
 <p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
@@ -129,14 +214,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </ul>
 <p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/LinearAlgebra/structure.md"><code>folio/LinearAlgebra/structure.md</code></a>.</p>
 <p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+</div>
 <p><a id="chap:01-spans-bases-and-linear-independence"></a></p>
-<h2>Spans, bases and linear independence</h2>
+<h2><span class="fa-num">2</span> Spans, bases and linear independence</h2>
 <p><a id="sec:01-spans-bases-and-linear-independence-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-spans-bases-and-linear-independence-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The span of a family is the set of its finite linear combinations. A basis is a linearly independent family that spans; over a field every vector space has one, and its cardinality is the dimension.</p>
 <p>This chapter is part of <em>Linear algebra (Bourbaki, Algèbre II)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §1 and §7.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -149,28 +234,27 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 89 modules of <code>Mathlib.LinearAlgebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:01-spans-bases-and-linear-independence-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">2.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:span"></a>
-<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>span.</strong> The <dfn class="defterm" id="term-span">span</dfn> of a subset <code class="language-math math-inline">S</code> of a module <code class="language-math math-inline">M</code> is the smallest submodule of <code class="language-math math-inline">M</code> containing <code class="language-math math-inline">S</code>: the set of finite linear combinations of elements of <code class="language-math math-inline">S</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف 2.1 in this document">تعريف 2.1</a> <strong>span.</strong> The <dfn class="defterm" id="term-span">span</dfn> of a subset <code class="language-math math-inline">S</code> of a module <code class="language-math math-inline">M</code> is the smallest submodule of <code class="language-math math-inline">M</code> containing <code class="language-math math-inline">S</code>: the set of finite linear combinations of elements of <code class="language-math math-inline">S</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Submodule.span#doc"><code>Submodule.span</code></a>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:linear-independence"></a>
-<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>linear independence.</strong> A family <code class="language-math math-inline">(v_i)_{i\in\iota}</code> in a module has <dfn class="defterm" id="term-linear-independence">linear independence</dfn> when <code class="language-math math-inline">\sum_i a_iv_i=0</code> with finitely many <code class="language-math math-inline">a_i</code> nonzero forces every <code class="language-math math-inline">a_i=0</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف 2.2 in this document">تعريف 2.2</a> <strong>linear independence.</strong> A family <code class="language-math math-inline">(v_i)_{i\in\iota}</code> in a module has <dfn class="defterm" id="term-linear-independence">linear independence</dfn> when <code class="language-math math-inline">\sum_i a_iv_i=0</code> with finitely many <code class="language-math math-inline">a_i</code> nonzero forces every <code class="language-math math-inline">a_i=0</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=LinearIndependent#doc"><code>LinearIndependent</code></a>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:basis"></a>
-<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>basis.</strong> A <dfn class="defterm" id="term-basis">basis</dfn> of a module <code class="language-math math-inline">M</code> is a linearly independent family whose span is <code class="language-math math-inline">M</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف 2.3 in this document">تعريف 2.3</a> <strong>basis.</strong> A <dfn class="defterm" id="term-basis">basis</dfn> of a module <code class="language-math math-inline">M</code> is a linearly independent family whose span is <code class="language-math math-inline">M</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Module.Basis#doc"><code>Module.Basis</code></a>.</p>
 </div>
 <p><a id="sec:01-spans-bases-and-linear-independence-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.3</span> Modules</h3>
 <p><a id="prose:01-spans-bases-and-linear-independence-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -630,13 +714,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:02-duality"></a></p>
-<h2>Duality</h2>
+<h2><span class="fa-num">3</span> Duality</h2>
 <p><a id="sec:02-duality-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-duality-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The dual of a module <code class="language-math math-inline">M</code> is the module of linear forms on <code class="language-math math-inline">M</code>. For a finite-dimensional vector space the natural map to the double dual is an isomorphism.</p>
 <p>This chapter is part of <em>Linear algebra (Bourbaki, Algèbre II)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §2.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -649,11 +732,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 8 modules of <code>Mathlib.LinearAlgebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:02-duality-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.2</span> Modules</h3>
 <p><a id="prose:02-duality-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -708,13 +790,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:03-matrices-and-determinants"></a></p>
-<h2>Matrices and determinants</h2>
+<h2><span class="fa-num">4</span> Matrices and determinants</h2>
 <p><a id="sec:03-matrices-and-determinants-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-matrices-and-determinants-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Matrices represent linear maps between free modules once bases are chosen. The determinant of a square matrix is multiplicative and detects invertibility over a commutative ring.</p>
 <p>This chapter is part of <em>Linear algebra (Bourbaki, Algèbre II)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §10; chap. III, §8.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -727,18 +808,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 102 modules of <code>Mathlib.LinearAlgebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:03-matrices-and-determinants-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">4.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:determinant"></a>
-<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>determinant.</strong> The <dfn class="defterm" id="term-determinant">determinant</dfn> of a square matrix <code class="language-math math-inline">A=(a_{ij})</code> over a commutative ring is <code class="language-math math-inline">\det A=\sum_{\sigma}\varepsilon(\sigma)\prod_i a_{\sigma(i)\,i}</code>, the sum taken over all permutations <code class="language-math math-inline">\sigma</code> of the index set.</p>
+<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف 4.1 in this document">تعريف 4.1</a> <strong>determinant.</strong> The <dfn class="defterm" id="term-determinant">determinant</dfn> of a square matrix <code class="language-math math-inline">A=(a_{ij})</code> over a commutative ring is <code class="language-math math-inline">\det A=\sum_{\sigma}\varepsilon(\sigma)\prod_i a_{\sigma(i)\,i}</code>, the sum taken over all permutations <code class="language-math math-inline">\sigma</code> of the index set.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix.det#doc"><code>Matrix.det</code></a>.</p>
 </div>
 <p><a id="sec:03-matrices-and-determinants-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.3</span> Modules</h3>
 <p><a id="prose:03-matrices-and-determinants-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1263,13 +1343,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:04-endomorphisms-trace-characteristic-polynomial-ei"></a></p>
-<h2>Endomorphisms: trace, characteristic polynomial, eigenspaces</h2>
+<h2><span class="fa-num">5</span> Endomorphisms: trace, characteristic polynomial, eigenspaces</h2>
 <p><a id="sec:04-endomorphisms-trace-characteristic-polynomial-ei-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">5.1</span> Overview</h3>
 <p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>An endomorphism of a finite free module has a trace and a characteristic polynomial, both independent of the basis. Cayley–Hamilton says the endomorphism is a root of its characteristic polynomial.</p>
 <p>This chapter is part of <em>Linear algebra (Bourbaki, Algèbre II)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VII, §5.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1282,18 +1361,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 16 modules of <code>Mathlib.LinearAlgebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:04-endomorphisms-trace-characteristic-polynomial-ei-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">5.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:char-poly"></a>
-<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>characteristic polynomial.</strong> The <dfn class="defterm" id="term-char-poly">characteristic polynomial</dfn> of a square matrix <code class="language-math math-inline">A</code> is <code class="language-math math-inline">\det(X\cdot I-A)</code>, a monic polynomial whose degree is the size of <code class="language-math math-inline">A</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف 5.1 in this document">تعريف 5.1</a> <strong>characteristic polynomial.</strong> The <dfn class="defterm" id="term-char-poly">characteristic polynomial</dfn> of a square matrix <code class="language-math math-inline">A</code> is <code class="language-math math-inline">\det(X\cdot I-A)</code>, a monic polynomial whose degree is the size of <code class="language-math math-inline">A</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Matrix.charpoly#doc"><code>Matrix.charpoly</code></a>.</p>
 </div>
 <p><a id="sec:04-endomorphisms-trace-characteristic-polynomial-ei-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">5.3</span> Modules</h3>
 <p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1388,13 +1466,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:05-affine-and-projective-spaces"></a></p>
-<h2>Affine and projective spaces</h2>
+<h2><span class="fa-num">6</span> Affine and projective spaces</h2>
 <p><a id="sec:05-affine-and-projective-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">6.1</span> Overview</h3>
 <p><a id="prose:05-affine-and-projective-spaces-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>An affine space is a set on which a vector space acts simply transitively. Projective space is the set of lines through the origin of a vector space.</p>
 <p>This chapter is part of <em>Linear algebra (Bourbaki, Algèbre II)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §9.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1407,11 +1484,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 43 modules of <code>Mathlib.LinearAlgebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:05-affine-and-projective-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">6.2</span> Modules</h3>
 <p><a id="prose:05-affine-and-projective-spaces-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1641,13 +1717,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:06-tensor-products"></a></p>
-<h2>Tensor products</h2>
+<h2><span class="fa-num">7</span> Tensor products</h2>
 <p><a id="sec:06-tensor-products-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">7.1</span> Overview</h3>
 <p><a id="prose:06-tensor-products-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The tensor product of two modules turns bilinear maps into linear ones. It is associative, commutative and distributes over direct sums, up to natural isomorphism.</p>
 <p>This chapter is part of <em>Multilinear algebra (Bourbaki, Algèbre III)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §3.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1660,18 +1735,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 45 modules of <code>Mathlib.LinearAlgebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:06-tensor-products-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">7.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:tensor-product"></a>
-<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>tensor product.</strong> The <dfn class="defterm" id="term-tensor-product">tensor product</dfn> <code class="language-math math-inline">M\otimes_R N</code> of two modules over a commutative ring <code class="language-math math-inline">R</code> is the module that receives a bilinear map <code class="language-math math-inline">M\times N\to M\otimes_R N</code> through which every bilinear map out of <code class="language-math math-inline">M\times N</code> factors uniquely by a linear map.</p>
+<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف 7.1 in this document">تعريف 7.1</a> <strong>tensor product.</strong> The <dfn class="defterm" id="term-tensor-product">tensor product</dfn> <code class="language-math math-inline">M\otimes_R N</code> of two modules over a commutative ring <code class="language-math math-inline">R</code> is the module that receives a bilinear map <code class="language-math math-inline">M\times N\to M\otimes_R N</code> through which every bilinear map out of <code class="language-math math-inline">M\times N</code> factors uniquely by a linear map.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=TensorProduct#doc"><code>TensorProduct</code></a>.</p>
 </div>
 <p><a id="sec:06-tensor-products-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">7.3</span> Modules</h3>
 <p><a id="prose:06-tensor-products-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1911,13 +1985,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:07-tensor-exterior-and-symmetric-algebras"></a></p>
-<h2>Tensor, exterior and symmetric algebras</h2>
+<h2><span class="fa-num">8</span> Tensor, exterior and symmetric algebras</h2>
 <p><a id="sec:07-tensor-exterior-and-symmetric-algebras-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">8.1</span> Overview</h3>
 <p><a id="prose:07-tensor-exterior-and-symmetric-algebras-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The tensor algebra of a module is the free associative algebra on it. The exterior and symmetric algebras are its quotients by the alternating and commuting relations.</p>
 <p>This chapter is part of <em>Multilinear algebra (Bourbaki, Algèbre III)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. III, §5–§7.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1930,11 +2003,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 26 modules of <code>Mathlib.LinearAlgebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:07-tensor-exterior-and-symmetric-algebras-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">8.2</span> Modules</h3>
 <p><a id="prose:07-tensor-exterior-and-symmetric-algebras-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -2079,13 +2151,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:08-bilinear-sesquilinear-and-quadratic-forms"></a></p>
-<h2>Bilinear, sesquilinear and quadratic forms</h2>
+<h2><span class="fa-num">9</span> Bilinear, sesquilinear and quadratic forms</h2>
 <p><a id="sec:08-bilinear-sesquilinear-and-quadratic-forms-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">9.1</span> Overview</h3>
 <p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A bilinear form pairs a module with itself into the ring of scalars. Quadratic forms, orthogonality and the Clifford algebra of a quadratic form are developed here.</p>
 <p>This chapter is part of <em>Forms (Bourbaki, Algèbre IX)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IX.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -2098,18 +2169,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 40 modules of <code>Mathlib.LinearAlgebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:08-bilinear-sesquilinear-and-quadratic-forms-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">9.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:quadratic-form"></a>
-<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>quadratic form.</strong> A <dfn class="defterm" id="term-quadratic-form">quadratic form</dfn> on a module <code class="language-math math-inline">M</code> is a map <code class="language-math math-inline">Q\colon M\to R</code> with <code class="language-math math-inline">Q(ax)=a^2Q(x)</code> such that <code class="language-math math-inline">(x,y)\mapsto Q(x+y)-Q(x)-Q(y)</code> is bilinear.</p>
+<a class="fa-block-kind" href="../../en/mathlib-linear-algebra/assets/#definition" title="Every تعريف 9.1 in this document">تعريف 9.1</a> <strong>quadratic form.</strong> A <dfn class="defterm" id="term-quadratic-form">quadratic form</dfn> on a module <code class="language-math math-inline">M</code> is a map <code class="language-math math-inline">Q\colon M\to R</code> with <code class="language-math math-inline">Q(ax)=a^2Q(x)</code> such that <code class="language-math math-inline">(x,y)\mapsto Q(x+y)-Q(x)-Q(y)</code> is bilinear.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=QuadraticForm#doc"><code>QuadraticForm</code></a>.</p>
 </div>
 <p><a id="sec:08-bilinear-sesquilinear-and-quadratic-forms-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">9.3</span> Modules</h3>
 <p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -2324,13 +2394,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:09-root-systems"></a></p>
-<h2>Root systems</h2>
+<h2><span class="fa-num">10</span> Root systems</h2>
 <p><a id="sec:09-root-systems-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">10.1</span> Overview</h3>
 <p><a id="prose:09-root-systems-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A root system is a finite set of vectors stable under the reflections it defines. Root systems classify semisimple Lie algebras and their Weyl groups.</p>
 <p>This chapter is part of <em>Forms (Bourbaki, Algèbre IX)</em>. Its order of subjects follows Bourbaki, <em>Groupes et algèbres de Lie</em>, chap. I–IX (Hermann 1971–75; Masson 1982; Springer 2006–07), chap. VI.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -2343,11 +2412,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 24 modules of <code>Mathlib.LinearAlgebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:09-root-systems-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">10.2</span> Modules</h3>
 <p><a id="prose:09-root-systems-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
