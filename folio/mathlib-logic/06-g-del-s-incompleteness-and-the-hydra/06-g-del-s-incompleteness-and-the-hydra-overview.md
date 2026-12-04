@@ -2,7 +2,7 @@ This chapter gathers two results about arithmetic that are stepping stones to th
 
 **Key results.** [The coprime moduli of the beta function](#thm:coprime-moduli); [Gödel’s beta function lemma](#thm:beta-lemma); [Every hydra game terminates](#thm:hydra).
 
-This chapter is part of *Formal language and logic*. Its order of subjects follows The Open Logic Project, *Sets, Logic, Computation* (CC BY), Part "Incompleteness".
+This chapter is part of *Formal language and logic*. Its order of subjects follows *Sets, Logic, Computation* \cite[Part "Incompleteness"]{openlogic-slc}.
 
 It follows 2 threads in turn: [gödel’s beta function](#sec:06-g-del-s-incompleteness-and-the-hydra-beta) and [the hydra game](#sec:06-g-del-s-incompleteness-and-the-hydra-hydra-game). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

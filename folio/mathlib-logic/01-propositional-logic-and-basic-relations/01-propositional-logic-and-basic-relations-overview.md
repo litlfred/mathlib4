@@ -2,7 +2,7 @@ A relation on a type is the most general way of comparing its elements, and much
 
 **Key results.** [The Church–Rosser theorem](#thm:church-rosser); [Joinability is an equivalence](#thm:join-equivalence).
 
-This chapter is part of *Formal language and logic*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. I, §1–§3.
+This chapter is part of *Formal language and logic*. Its order of subjects follows *Théorie des ensembles* \cite[chap. I, §1–§3]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows 2 threads in turn: [closures of relations and the church–rosser property](#sec:01-propositional-logic-and-basic-relations-closures) and [pairwise families and symmetric operations](#sec:01-propositional-logic-and-basic-relations-pairwise). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

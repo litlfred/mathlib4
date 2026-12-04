@@ -2,7 +2,7 @@ A countable type is one that injects into the natural numbers, and an encodable 
 
 **Key results.** [Encodings are injective](#thm:encode-injective); [Countable types are encodable](#thm:of-countable); [Encoding a sum](#thm:sum-encoding); [Countable unions as unions over $\mathbb{N}$](#thm:union-decode).
 
-This chapter is part of *Formal language and logic*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §6.
+This chapter is part of *Formal language and logic*. Its order of subjects follows *Théorie des ensembles* \cite[chap. III, §6]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows one thread, [encodings and countability](#sec:04-encodable-and-countable-types-encodings). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

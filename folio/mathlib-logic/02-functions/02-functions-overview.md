@@ -2,7 +2,7 @@ Functions are the morphisms of the category of types, and the elementary vocabul
 
 **Key results.** [Bijections are invertible functions](#thm:bijective-inverse); [Injective functions have left inverses](#thm:left-inverse-invfun); [Lawvere’s fixed-point theorem for types](#thm:lawvere); [Cantor’s theorem](#thm:cantor); [Semiconjugacies pass to iterates](#thm:semiconj-iterate).
 
-This chapter is part of *Formal language and logic*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. II, §3.
+This chapter is part of *Formal language and logic*. Its order of subjects follows *Théorie des ensembles* \cite[chap. II, §3]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows 3 threads in turn: [injections, surjections and inverses](#sec:02-functions-basic-functions), [iteration and conjugacy](#sec:02-functions-iteration) and [embeddings, coequalizers and fibres](#sec:02-functions-embeddings). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

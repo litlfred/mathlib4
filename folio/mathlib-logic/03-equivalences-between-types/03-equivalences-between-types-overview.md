@@ -2,7 +2,7 @@ In type theory two types are interchangeable when there is an equivalence betwee
 
 **Key results.** [The exponent laws for types](#thm:exponent-laws); [Two copies of the natural numbers](#thm:nat-sum-nat); [The rotation of $\mathrm{Fin}\, n$](#thm:fin-rotate).
 
-This chapter is part of *Formal language and logic*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. II, §3 (bijections).
+This chapter is part of *Formal language and logic*. Its order of subjects follows *Théorie des ensembles* \cite[chap. II, §3 (bijections)]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows 3 threads in turn: [equivalences and permutations](#sec:03-equivalences-between-types-equiv-core), [the arithmetic of types](#sec:03-equivalences-between-types-type-arithmetic) and [partial equivalences](#sec:03-equivalences-between-types-partial-equiv). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
