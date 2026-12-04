@@ -4,7 +4,7 @@ An affine space is a vector space that has forgotten its origin: points cannot b
 
 An affine space is a set on which a vector space acts simply transitively. Projective space is the set of lines through the origin of a vector space.
 
-This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §9.
+This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows *Algèbre* \cite[chap. II, §9]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [affine spaces](#sec:05-affine-and-projective-spaces-affine) and [projective spaces and orientations](#sec:05-affine-and-projective-spaces-projective). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

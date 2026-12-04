@@ -1,6 +1,6 @@
 A root system is a finite set of vectors stable under the reflections it defines. Root systems classify semisimple Lie algebras and their Weyl groups.
 
-This chapter is part of *Forms (Bourbaki, Algèbre IX)*. Its order of subjects follows Bourbaki, *Groupes et algèbres de Lie*, chap. I–IX (Hermann 1971–75; Masson 1982; Springer 2006–07), chap. VI.
+This chapter is part of *Forms (Bourbaki, Algèbre IX)*. Its order of subjects follows *Groupes et algèbres de Lie* \cite[chap. VI]{bourbaki-lie,bourbaki-lie-en}.
 
 It follows 2 threads in turn: [root pairings and root systems](#sec:09-root-systems-rootsystems) and [bases, cartan matrices and lie algebras](#sec:09-root-systems-bases). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

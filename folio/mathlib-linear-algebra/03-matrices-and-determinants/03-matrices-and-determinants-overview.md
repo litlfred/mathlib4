@@ -4,7 +4,7 @@ Once bases are chosen, a linear map between free modules of finite rank becomes 
 
 Matrices represent linear maps between free modules once bases are chosen. The determinant of a square matrix is multiplicative and detects invertibility over a commutative ring.
 
-This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §10; chap. III, §8.
+This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows *Algèbre* \cite[chap. II, §10; chap. III, §8]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 3 threads in turn: [matrices and linear maps](#sec:03-matrices-and-determinants-matrices), [determinants and invertibility](#sec:03-matrices-and-determinants-determinants) and [matrix groups](#sec:03-matrices-and-determinants-groups). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

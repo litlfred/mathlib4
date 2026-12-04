@@ -4,7 +4,7 @@ Linear algebra studies modules over a ring, and above all vector spaces over a f
 
 The span of a family is the set of its finite linear combinations. A basis is a linearly independent family that spans; over a field every vector space has one, and its cardinality is the dimension.
 
-This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §1 and §7.
+This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows *Algèbre* \cite[chap. II, §1 and §7]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 3 threads in turn: [spans, linear combinations and bases](#sec:01-spans-bases-and-linear-independence-spans), [rank, dimension and free modules](#sec:01-spans-bases-and-linear-independence-dimension) and [quotients, isomorphisms and projections](#sec:01-spans-bases-and-linear-independence-quotients). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

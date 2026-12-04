@@ -4,7 +4,7 @@ A bilinear form on $V$ is a function $B(v, w)$ that is linear in each argument; 
 
 A bilinear form pairs a module with itself into the ring of scalars. Quadratic forms, orthogonality and the Clifford algebra of a quadratic form are developed here.
 
-This chapter is part of *Forms (Bourbaki, Algèbre IX)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IX.
+This chapter is part of *Forms (Bourbaki, Algèbre IX)*. Its order of subjects follows *Algèbre* \cite[chap. IX]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 3 threads in turn: [bilinear and sesquilinear forms](#sec:08-bilinear-sesquilinear-and-quadratic-forms-bilinear), [quadratic forms and their classification](#sec:08-bilinear-sesquilinear-and-quadratic-forms-quadratic) and [clifford algebras and spin groups](#sec:08-bilinear-sesquilinear-and-quadratic-forms-clifford). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -4,7 +4,7 @@ Starting from a module $M$, several algebras can be built that are freely genera
 
 The tensor algebra of a module is the free associative algebra on it. The exterior and symmetric algebras are its quotients by the alternating and commuting relations.
 
-This chapter is part of *Multilinear algebra (Bourbaki, Algèbre III)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. III, §5–§7.
+This chapter is part of *Multilinear algebra (Bourbaki, Algèbre III)*. Its order of subjects follows *Algèbre* \cite[chap. III, §5–§7]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [tensor, symmetric and exterior algebras](#sec:07-tensor-exterior-and-symmetric-algebras-algebras) and [alternating maps and exterior powers](#sec:07-tensor-exterior-and-symmetric-algebras-exterior). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

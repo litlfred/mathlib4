@@ -4,7 +4,7 @@ The tensor product $M \otimes_R N$ of two modules is the universal recipient of 
 
 The tensor product of two modules turns bilinear maps into linear ones. It is associative, commutative and distributes over direct sums, up to natural isomorphism.
 
-This chapter is part of *Multilinear algebra (Bourbaki, Algèbre III)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §3.
+This chapter is part of *Multilinear algebra (Bourbaki, Algèbre III)*. Its order of subjects follows *Algèbre* \cite[chap. II, §3]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [tensor products of modules](#sec:06-tensor-products-tensor) and [multilinear maps and tensor powers](#sec:06-tensor-products-multilinear). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

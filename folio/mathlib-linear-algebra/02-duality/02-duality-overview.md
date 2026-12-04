@@ -4,7 +4,7 @@ The dual of a module $M$ over $R$ is the module $M^* = \operatorname{Hom}_R(M, R
 
 The dual of a module $M$ is the module of linear forms on $M$. For a finite-dimensional vector space the natural map to the double dual is an isomorphism.
 
-This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §2.
+This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows *Algèbre* \cite[chap. II, §2]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows one thread, [dual spaces and perfect pairings](#sec:02-duality-dual). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

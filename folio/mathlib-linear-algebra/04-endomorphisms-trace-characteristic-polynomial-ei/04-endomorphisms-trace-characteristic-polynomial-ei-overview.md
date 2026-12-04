@@ -4,7 +4,7 @@ An endomorphism of a vector space is a linear map from the space to itself, and 
 
 An endomorphism of a finite free module has a trace and a characteristic polynomial, both independent of the basis. Cayley–Hamilton says the endomorphism is a root of its characteristic polynomial.
 
-This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VII, §5.
+This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows *Algèbre* \cite[chap. VII, §5]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [eigenvalues, eigenspaces and the characteristic polynomial](#sec:04-endomorphisms-trace-characteristic-polynomial-ei-eigen) and [semisimple endomorphisms and the jordan–chevalley decomposition](#sec:04-endomorphisms-trace-characteristic-polynomial-ei-semisimple). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
