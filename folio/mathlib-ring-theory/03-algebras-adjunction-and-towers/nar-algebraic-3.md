@@ -1,1 +1,1 @@
-Transcendence degree reappears in chapter 12 as the Krull dimension of a finitely generated domain over a field. The modules of this thread treat algebraic elements and extensions, algebraic independence, normal closures and linear disjointness.
+Transcendence degree reappears in chapter 12 as the Krull dimension of a finitely generated domain over a [field](../mathlib-algebra/index.html#term-field). The modules of this thread treat algebraic elements and extensions, algebraic independence, normal closures and linear disjointness.

@@ -2,4 +2,4 @@
 
 **The homological conjectures.** Many of the homological conjectures of Serre and Hochster on local [rings](../mathlib-algebra/index.html#term-ring) were settled by André's proof of the direct summand conjecture in 2016 using perfectoid methods, whose ring-theoretic foundations, perfections and tilts, are beginning to appear in Mathlib. Several related questions, such as the existence of small Cohen–Macaulay modules, remain open.
 
-**Formalising the structure of complete local rings.** The Cohen structure theorem, which describes every complete Noetherian local ring as a quotient of a power series ring over a field or over a ring of Witt vectors, is not yet formalised; the Witt vectors and adic completions of chapters 4 and 6 are its ingredients.
+**Formalising the structure of complete local rings.** The Cohen structure theorem, which describes every complete Noetherian local ring as a quotient of a power series ring over a [field](../mathlib-algebra/index.html#term-field) or over a ring of Witt vectors, is not yet formalised; the Witt vectors and adic completions of chapters 4 and 6 are its ingredients.

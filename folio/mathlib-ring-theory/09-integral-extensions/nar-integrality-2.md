@@ -1,1 +1,1 @@
-An element is integral exactly when the subring it generates is a finitely generated module, and this characterisation shows that :refterm[integral elements]{#integral-element} are closed under sums and products and that integrality is transitive in towers.
+An element is integral exactly when the subring it generates is a finitely generated [module](../mathlib-algebra/index.html#term-module), and this characterisation shows that :refterm[integral elements]{#integral-element} are closed under sums and products and that integrality is transitive in towers.

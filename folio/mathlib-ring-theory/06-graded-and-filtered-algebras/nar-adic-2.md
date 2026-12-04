@@ -1,1 +1,1 @@
-A first consequence is that the $I$-adic topology is separated on finitely generated modules in good cases: when $I$ lies in the Jacobson radical, the intersection of all its powers is zero. This is Krull's intersection theorem.
+A first consequence is that the $I$-adic topology is separated on finitely generated [modules](../mathlib-algebra/index.html#term-module) in good cases: when $I$ lies in the Jacobson radical, the intersection of all its powers is zero. This is Krull's intersection theorem.

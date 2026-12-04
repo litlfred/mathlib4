@@ -1,1 +1,1 @@
-Faithfully flat modules not only preserve exact sequences but also reflect them, so that a sequence is exact exactly when it becomes exact after tensoring. This is the property that lets information descend along a [ring](../mathlib-algebra/index.html#term-ring) map.
+Faithfully flat [modules](../mathlib-algebra/index.html#term-module) not only preserve exact sequences but also reflect them, so that a sequence is exact exactly when it becomes exact after tensoring. This is the property that lets information descend along a [ring](../mathlib-algebra/index.html#term-ring) map.

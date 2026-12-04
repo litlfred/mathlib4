@@ -1,1 +1,1 @@
-Flatness makes smooth algebras behave well in families. The modules of this thread treat standard smooth algebras, the characterisation through differentials, the smooth locus and smoothness over a field.
+Flatness makes smooth [algebras](../mathlib-algebra/index.html#term-algebra) behave well in families. The modules of this thread treat standard smooth algebras, the characterisation through differentials, the smooth locus and smoothness over a [field](../mathlib-algebra/index.html#term-field).
