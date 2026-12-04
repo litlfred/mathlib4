@@ -1,0 +1,1 @@
+Affine independence is the right notion of general position: two distinct points, three points not on a line, four points not in a plane. The theorem reduces it to linear independence after choosing one of the points as origin, as the example illustrates.

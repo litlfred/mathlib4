@@ -1,0 +1,1 @@
+Over a finite field projective spaces are finite, and the count gives the incidence structures of finite geometry. The smallest example is the Fano plane, a projective plane with seven points and seven lines.

@@ -1,0 +1,1 @@
+Whether eigenvalues exist depends on the field, because the characteristic polynomial need not have roots. Over an algebraically closed field it always has one, and much more holds: the space decomposes into the generalised eigenspaces of the map.

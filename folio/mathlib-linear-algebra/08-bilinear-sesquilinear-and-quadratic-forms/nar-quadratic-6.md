@@ -1,0 +1,1 @@
+The normal form would be of little use if different diagonalisations could give different numbers of positive or negative signs. Sylvester showed they cannot, by characterising these numbers without reference to a basis.

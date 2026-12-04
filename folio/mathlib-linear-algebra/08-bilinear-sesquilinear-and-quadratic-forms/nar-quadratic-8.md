@@ -1,0 +1,1 @@
+Quadratic forms over the integers and over the $p$-adic numbers are central to number theory, and their orthogonal groups are among the classical groups of the [group theory volume](../mathlib-group-theory/index.html). The modules of this thread define quadratic forms over arbitrary rings and classify them over special fields.

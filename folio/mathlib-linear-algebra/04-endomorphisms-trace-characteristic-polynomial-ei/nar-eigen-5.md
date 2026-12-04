@@ -1,0 +1,1 @@
+Cayley–Hamilton shows that the powers of an $n \times n$ matrix span a space of dimension at most $n$, and it makes $V$ a module over $K[X]$ annihilated by a known polynomial. For $2 \times 2$ matrices it is an identity that can be checked by hand, as below.

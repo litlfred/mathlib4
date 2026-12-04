@@ -1,0 +1,3 @@
+If $M$ is a finitely generated free module over a commutative ring $R$, for instance a finite-dimensional vector space, then the evaluation map $M \to M^{**}$, $v \mapsto (\varphi \mapsto \varphi(v))$, is an isomorphism.
+
+*Lean:* `Module.evalEquiv`, built from the more general statement for reflexive modules.

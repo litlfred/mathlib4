@@ -1,0 +1,1 @@
+A module over a ring $R$ is a set on which elements of $R$ act linearly, and the first question about a module is how to generate it. Given a set of vectors, the vectors one can reach from it by addition and scalar multiplication form the span.

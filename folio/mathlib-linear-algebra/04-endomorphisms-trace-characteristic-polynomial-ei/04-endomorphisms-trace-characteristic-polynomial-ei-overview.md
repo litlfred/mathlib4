@@ -1,12 +1,11 @@
+An endomorphism of a vector space is a linear map from the space to itself, and the aim is to find a basis in which its matrix is as simple as possible. The invariants that do not depend on the basis are the trace, the sum of the diagonal entries, and the characteristic polynomial $\det(XI - A)$, whose roots are the eigenvalues: the scalars $\lambda$ for which $Av = \lambda v$ has a nonzero solution. The Cayley–Hamilton theorem says that every matrix satisfies its own characteristic polynomial, which links an endomorphism to the polynomial ring and makes $V$ a module over $K[X]$. Over an algebraically closed field every endomorphism has an eigenvalue, the generalised eigenspaces decompose the space, and the Jordan–Chevalley decomposition splits the endomorphism into commuting semisimple and nilpotent parts. Mathlib develops eigenspaces, generalised eigenspaces, minimal polynomials, triangularisation, semisimple and nilpotent endomorphisms, and the trace and determinant of linear maps.
+
+**Key results.** [The trace is invariant under cyclic permutation](#thm:trace-comm); [Eigenvalues are roots of the characteristic polynomial](#thm:eigenvalue-root); [The Cayley–Hamilton theorem](#thm:cayley-hamilton); [Endomorphisms over algebraically closed fields have eigenvalues](#thm:eigenvalue-exists); [The Jordan–Chevalley decomposition](#thm:jordan-chevalley).
+
 An endomorphism of a finite free module has a trace and a characteristic polynomial, both independent of the basis. Cayley–Hamilton says the endomorphism is a root of its characteristic polynomial.
 
 This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VII, §5.
 
-Its principal modules describe themselves as follows.
-
-- **Eigenvectors and eigenvalues** (`Mathlib.LinearAlgebra.Eigenspace.Basic`): This file defines eigenspaces, eigenvalues, and eigenvectors, as well as their generalized counterparts.
-- **Triangularizable linear endomorphisms** (`Mathlib.LinearAlgebra.Eigenspace.Triangularizable`): This file contains basic results relevant to the triangularizability of linear endomorphisms.
-- **Semisimple linear endomorphisms** (`Mathlib.LinearAlgebra.Semisimple`): Given an `R`-module `M` together with an `R`-linear endomorphism `f : M → M`, the following two conditions are equivalent: 1.
-- **Trace of a linear map** (`Mathlib.LinearAlgebra.Trace`): This file defines the trace of a linear map.
+It follows 2 threads in turn: [eigenvalues, eigenspaces and the characteristic polynomial](#sec:04-endomorphisms-trace-characteristic-polynomial-ei-eigen) and [semisimple endomorphisms and the jordan–chevalley decomposition](#sec:04-endomorphisms-trace-characteristic-polynomial-ei-semisimple). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 16 modules of `Mathlib.LinearAlgebra`, listed with links to their Lean documentation at the end of the chapter.

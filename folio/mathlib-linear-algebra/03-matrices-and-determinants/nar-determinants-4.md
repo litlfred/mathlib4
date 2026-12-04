@@ -1,0 +1,1 @@
+By the symmetry between rows and columns, the determinant is alternating and multilinear in the rows as well, so it can be expanded along any row by Laplace's formula. Collecting these expansions in a single matrix identity gives the adjugate and the criterion for invertibility.

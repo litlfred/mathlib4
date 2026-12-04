@@ -1,0 +1,1 @@
+The Lie algebras whose root systems these are, and the representations they classify, are treated in the [algebra volume](../mathlib-algebra/index.html) and the [representation theory volume](../mathlib-representation-theory/index.html). The modules of this thread define root pairings, their invariant forms and Weyl groups.

@@ -1,0 +1,1 @@
+A space has many bases, and the most important fact about them is that they all have the same size. It rests on an inequality between independent families and spanning sets, which over a field is the Steinitz exchange lemma and over a general ring is a condition on the ring.

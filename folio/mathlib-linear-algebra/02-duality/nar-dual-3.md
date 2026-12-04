@@ -1,0 +1,1 @@
+Finiteness is essential. A space with a countably infinite basis has a dual of strictly larger dimension, by the Erdős–Kaplansky theorem of chapter 1, and so the double dual is larger still, as the next example explains.

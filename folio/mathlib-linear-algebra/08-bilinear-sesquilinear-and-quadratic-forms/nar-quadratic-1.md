@@ -1,0 +1,1 @@
+A quadratic form is a homogeneous polynomial of degree two in the coordinates, such as $x^2 + 4xy + y^2$. Every symmetric bilinear form $B$ gives one by $Q(v) = B(v, v)$, and when $2$ is invertible the form can be recovered from $Q$.

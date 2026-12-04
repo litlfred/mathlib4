@@ -1,0 +1,1 @@
+Both sides equal $\sum_{i, j} A_{ij} B_{ji}$, summed over all pairs of indices; the two orders of summation are the two traces. For similar matrices, $\operatorname{tr}(PAP^{-1}) = \operatorname{tr}(AP^{-1}P) = \operatorname{tr} A$.

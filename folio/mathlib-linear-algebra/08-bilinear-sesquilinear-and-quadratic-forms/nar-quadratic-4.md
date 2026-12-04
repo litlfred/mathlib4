@@ -1,0 +1,1 @@
+The weights are not determined by the form: rescaling a basis vector by $c$ multiplies its weight by $c^2$, so only the classes of the weights modulo squares matter. The example diagonalises a quadratic form and reads off the type of the conic it defines.

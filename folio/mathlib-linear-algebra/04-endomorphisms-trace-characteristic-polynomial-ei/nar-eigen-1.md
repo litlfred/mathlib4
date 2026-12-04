@@ -1,0 +1,1 @@
+The matrix of an endomorphism depends on the basis, and the aim of this chapter is to choose a basis in which it is simple. Quantities that do not depend on the choice are therefore the first thing to look for, and the characteristic polynomial collects them.

@@ -1,0 +1,1 @@
+The common size of the bases is the rank of a free module, called its dimension for a vector space, and two vector spaces are isomorphic exactly when their dimensions agree. Over the integers the theorem still holds, but independent families of the right size need no longer be bases, as the example shows.

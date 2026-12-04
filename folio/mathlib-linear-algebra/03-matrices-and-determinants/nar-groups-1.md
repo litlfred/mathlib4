@@ -1,0 +1,1 @@
+The invertible matrices of size $n$ form a group, the general linear group $\mathrm{GL}_n(R)$, and the determinant is a homomorphism from it onto the group of units $R^\times$. Its kernel, the special linear group, and the groups preserving a bilinear form are the classical groups.

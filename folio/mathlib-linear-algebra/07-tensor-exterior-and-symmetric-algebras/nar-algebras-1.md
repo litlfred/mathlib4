@@ -1,0 +1,1 @@
+Several algebras are generated freely by a module subject to a single kind of relation, and each is defined by a universal property. The most flexible family is that of Clifford algebras, which impose $m^2 = Q(m)$ for a quadratic form $Q$ and include the exterior algebra as the case $Q = 0$.

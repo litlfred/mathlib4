@@ -19,5 +19,6 @@ export default paper({
     chapterRef({ dir: "07-tensor-exterior-and-symmetric-algebras" }),
     chapterRef({ dir: "08-bilinear-sesquilinear-and-quadratic-forms" }),
     chapterRef({ dir: "09-root-systems" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

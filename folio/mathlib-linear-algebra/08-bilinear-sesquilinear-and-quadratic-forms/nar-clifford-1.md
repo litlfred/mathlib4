@@ -1,0 +1,1 @@
+The Clifford algebra of a quadratic form, whose universal property was proved in chapter 7, carries the geometry of the form into an algebra, and its units contain a double cover of the orthogonal group of the form.

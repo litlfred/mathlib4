@@ -1,0 +1,1 @@
+A linear map between free modules with chosen bases is determined by the coordinates of the images of the basis vectors, an array of scalars, and this array is its matrix. Mathlib indexes matrices by arbitrary finite types rather than by ranges of integers, which keeps block decompositions and reindexing transparent.

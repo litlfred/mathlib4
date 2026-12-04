@@ -1,0 +1,1 @@
+The decomposition separates the part of an endomorphism that is visible on eigenvalues from the part that is not. A single Jordan block shows both parts and how they enter the powers of the map, as in the solution of linear recurrences.

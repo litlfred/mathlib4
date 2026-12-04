@@ -1,0 +1,1 @@
+The span of $S$ is the set of finite linear combinations $\sum_i r_i s_i$, and Mathlib proves this description from the definition as the least submodule. A set may span with redundancy, and the notion that rules redundancy out is linear independence.

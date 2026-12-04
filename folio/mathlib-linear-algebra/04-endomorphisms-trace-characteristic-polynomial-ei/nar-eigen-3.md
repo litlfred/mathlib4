@@ -1,0 +1,1 @@
+The trace is the simplest invariant of an endomorphism, linear rather than polynomial in its entries, and in characteristic zero the traces of the powers of $A$ determine the characteristic polynomial. The roots of the characteristic polynomial have a direct meaning, as the scalars by which the map stretches some vector.

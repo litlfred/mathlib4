@@ -1,0 +1,1 @@
+A basis identifies the module with the space $R^{(\iota)}$ of finitely supported coordinate functions, so a module with a basis is as concrete as a space of columns. Over a ring such as $\mathbb{Z}$ most modules have no basis, for instance $\mathbb{Z}/2$, but over a field every module does.

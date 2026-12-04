@@ -1,0 +1,1 @@
+Exterior powers of the cotangent spaces are the differential forms of the [analysis volume](../mathlib-analysis/index.html). The modules of this thread develop alternating maps and exterior powers, their pairings and bases, orientations, and the Hodge star.

@@ -1,0 +1,1 @@
+The modules of this thread construct the tensor algebra, the free algebra on a module; the symmetric algebra, the free commutative algebra, which is a polynomial ring; and the exterior algebra, together with their gradings and bases.

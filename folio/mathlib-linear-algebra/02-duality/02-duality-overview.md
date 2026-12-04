@@ -1,12 +1,11 @@
+The dual of a module $M$ over $R$ is the module $M^* = \operatorname{Hom}_R(M, R)$ of linear functionals, the coordinate functions on $M$. Every linear map $f : M \to N$ has a transpose $f^* : N^* \to M^*$, given by composition, and every vector $v$ defines a functional on $M^*$, evaluation at $v$. Duality turns statements about subspaces into statements about the equations that cut them out: a subspace corresponds to its annihilator, the functionals vanishing on it, and inclusions reverse. For finite-dimensional vector spaces the double dual is canonically isomorphic to the space, which is why duality is a perfect symmetry there. In infinite dimension the double dual is strictly larger, and Mathlib takes care to state each fact under the right finiteness hypothesis. The chapter's results are the canonical isomorphism with the double dual, the dimension count for annihilators, and the equality of row rank and column rank, which is the matrix form of duality.
+
+**Key results.** [A finite free module is isomorphic to its double dual](#thm:double-dual); [The dimension of an annihilator](#thm:annihilator-dim); [Row rank equals column rank](#thm:row-column-rank).
+
 The dual of a module $M$ is the module of linear forms on $M$. For a finite-dimensional vector space the natural map to the double dual is an isomorphism.
 
 This chapter is part of *Linear algebra (Bourbaki, Algèbre II)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §2.
 
-Its principal modules describe themselves as follows.
-
-- **Contractions** (`Mathlib.LinearAlgebra.Contraction`): Given modules $M, N$ over a commutative ring $R$, this file defines the natural linear maps: $M^* \otimes M \to R$, $M \otimes M^* \to R$, and $M^* \otimes N → Hom(M, N)$, as well as proving some basic properties of these maps.
-- **Bases of dual vector spaces** (`Mathlib.LinearAlgebra.Dual.Basis`): The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
-- **Dual vector spaces** (`Mathlib.LinearAlgebra.Dual.Defs`): The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
-- **Dual vector spaces** (`Mathlib.LinearAlgebra.Dual.Lemmas`): The dual space of an $R$-module $M$ is the $R$-module of $R$-linear maps $M \to R$.
+It follows one thread, [dual spaces and perfect pairings](#sec:02-duality-dual). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 8 modules of `Mathlib.LinearAlgebra`, listed with links to their Lean documentation at the end of the chapter.

@@ -1,0 +1,1 @@
+Independence says that each vector of the span is a combination of the family in only one way, since two expressions differ by a relation. A family that both spans and is independent therefore assigns unique coordinates to every vector, which is the definition of a basis.

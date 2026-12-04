@@ -1,0 +1,1 @@
+Row rank equals column rank is often proved by row reduction, but the proof by duality explains it: the transpose of a matrix is the matrix of the dual map. The modules of this thread define duals and dual bases, annihilators, perfect pairings and the evaluation and coevaluation maps.

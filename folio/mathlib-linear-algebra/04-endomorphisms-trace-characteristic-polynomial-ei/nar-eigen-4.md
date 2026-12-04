@@ -1,0 +1,1 @@
+Computing eigenvalues is therefore a matter of finding the roots of a polynomial. The characteristic polynomial also satisfies a remarkable identity: substituting the matrix for the variable gives zero, so the matrix is a root of its own characteristic polynomial.

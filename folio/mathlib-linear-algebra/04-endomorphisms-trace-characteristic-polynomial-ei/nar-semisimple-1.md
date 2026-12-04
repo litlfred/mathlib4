@@ -1,0 +1,1 @@
+On each generalised eigenspace an endomorphism is a scalar plus a nilpotent map, and assembling these pieces splits it into a diagonalisable part and a nilpotent part. Chevalley showed that the splitting is canonical and that the two parts are polynomials in the original map.

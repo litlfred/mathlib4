@@ -1,0 +1,1 @@
+The universal property defines every map out of a tensor product, and it turns a module over $R$ into a module over an $R$-algebra $S$ by tensoring with $S$. The example applies it to the reals and the complex numbers.
