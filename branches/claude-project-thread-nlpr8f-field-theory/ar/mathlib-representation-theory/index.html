@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Representation Theory</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-representation-theory/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-representation-theory/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-nctzckbgwe.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-nctzckbgwe"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Representation Theory</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-representation-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-representation-theory/index.html" hreflang="ar" lang="ar" aria-current="page">العربية</a></li><li><a href="../../es/mathlib-representation-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-representation-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-representation-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-representation-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 3 of 11 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">الصفحات التمهيدية</a><ol><li><a href="#sec:introduction">مقدمة</a></li></ol></li><li><a href="#chap:01-representations-and-their-morphisms">Representations and their morphisms</a><ol><li><a href="#sec:01-representations-and-their-morphisms-overview">Overview</a></li><li><a href="#sec:01-representations-and-their-morphisms-definitions">Definitions</a></li><li><a href="#sec:01-representations-and-their-morphisms-modules">Modules</a></li></ol></li><li><a href="#chap:02-finite-groups-maschke-and-characters">Finite groups: Maschke and characters</a><ol><li><a href="#sec:02-finite-groups-maschke-and-characters-overview">Overview</a></li><li><a href="#sec:02-finite-groups-maschke-and-characters-modules">Modules</a></li></ol></li><li><a href="#chap:03-invariants-coinvariants-induction">Invariants, coinvariants, induction</a><ol><li><a href="#sec:03-invariants-coinvariants-induction-overview">Overview</a></li><li><a href="#sec:03-invariants-coinvariants-induction-modules">Modules</a></li></ol></li><li><a href="#chap:04-group-cohomology">Group cohomology</a><ol><li><a href="#sec:04-group-cohomology-overview">Overview</a></li><li><a href="#sec:04-group-cohomology-definitions">Definitions</a></li><li><a href="#sec:04-group-cohomology-modules">Modules</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>الصفحات التمهيدية</h2>
+<p><a id="sec:introduction"></a></p>
+<h3>مقدمة</h3>
+<p><a id="prose:introduction"></a>
+<strong>مقدمة.</strong></p>
+<p>This volume narrates Mathlib's <code>RepresentationTheory</code> library at revision <code>22d79a1</code>: 45 modules arranged in 4 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
+<ul>
+<li>Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007)</li>
+<li>P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827)</li>
+</ul>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/RepresentationTheory/structure.md"><code>folio/RepresentationTheory/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+<p><a id="chap:01-representations-and-their-morphisms"></a></p>
+<h2>Representations and their morphisms</h2>
+<p><a id="sec:01-representations-and-their-morphisms-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-representations-and-their-morphisms-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827), chap. 2.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Monoid representations</strong> (<code>Mathlib.RepresentationTheory.Basic</code>): This file introduces monoid representations and their characters and defines a few ways to construct representations.</li>
+<li><strong>Continuous representations</strong> (<code>Mathlib.RepresentationTheory.Continuous.Basic</code>): This file defines continuous representations of a monoid <code>G</code> on a <code>R</code>-module <code>V</code> and related basic results.</li>
+<li><strong>Intertwining maps</strong> (<code>Mathlib.RepresentationTheory.Intertwining</code>): This file gives defines intertwining maps of representations (aka equivariant linear maps).</li>
+<li><strong><code>Rep k G</code> is the category of <code>k</code>-linear representations of <code>G</code>.</strong> (<code>Mathlib.RepresentationTheory.Rep.Basic</code>): Given a <code>G</code>-representation <code>ρ</code> on a module <code>V</code>, you can construct the bundled representation as <code>Rep.of ρ</code>.</li>
+</ul>
+<p>The chapter gathers 16 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-representations-and-their-morphisms-definitions"></a></p>
+<h3>Definitions</h3>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:representation"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>representation.</strong> A <dfn class="defterm" id="term-representation">representation</dfn> of a monoid <code class="language-math math-inline">G</code> on a module <code class="language-math math-inline">V</code> over <code class="language-math math-inline">k</code> is a monoid homomorphism from <code class="language-math math-inline">G</code> to the endomorphisms of <code class="language-math math-inline">V</code>.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Representation#doc"><code>Representation</code></a>.</p>
+</div>
+<p><a id="sec:01-representations-and-their-morphisms-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-representations-and-their-morphisms-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Action</code></td>
+<td>Linearization of <code>G</code>-sets as representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Action.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.AlgebraRepresentation.Basic</code></td>
+<td>Basic facts about algebra representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/AlgebraRepresentation/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Basic</code></td>
+<td>Monoid representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Continuous.Basic</code></td>
+<td>Continuous representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Continuous/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Continuous.TopRep</code></td>
+<td>Topological representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Continuous/TopRep.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Equiv</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.FDRep</code></td>
+<td><code>FDRep k G</code> is the category of finite-dimensional <code>k</code>-linear representations of <code>G</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/FDRep.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Intertwining</code></td>
+<td>Intertwining maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Intertwining.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Irreducible</code></td>
+<td>Irreducible representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Irreducible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Rep.Basic</code></td>
+<td><code>Rep k G</code> is the category of <code>k</code>-linear representations of <code>G</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Rep/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Rep.Iso</code></td>
+<td>Equivalence between <code>Rep k G</code> and <code>ModuleCat k[G]</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Rep/Iso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Rep.Res</code></td>
+<td>Restriction of representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Rep/Res.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Semisimple</code></td>
+<td>Semisimple representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Semisimple.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Stabilizer</code></td>
+<td>Stabilizers in representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Stabilizer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Submodule</code></td>
+<td>Invariant submodules of a group representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Submodule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Subrepresentation</code></td>
+<td>Subrepresentations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Subrepresentation.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-finite-groups-maschke-and-characters"></a></p>
+<h2>Finite groups: Maschke and characters</h2>
+<p><a id="sec:02-finite-groups-maschke-and-characters-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-finite-groups-maschke-and-characters-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827), chap. 4.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Characters of representations</strong> (<code>Mathlib.RepresentationTheory.Character</code>): This file introduces characters of representation and proves basic lemmas about how characters behave under various operations on representations.</li>
+<li><strong>Applications of Maschke's theorem</strong> (<code>Mathlib.RepresentationTheory.FinGroupCharZero</code>): This proves some properties of representations that follow from Maschke's theorem.</li>
+<li><strong>Maschke's theorem</strong> (<code>Mathlib.RepresentationTheory.Maschke</code>): We prove <strong>Maschke's theorem</strong> for finite groups, in the formulation that every submodule of a <code>k[G]</code> module has a complement, when <code>k</code> is a field with <code>Fintype.card G</code> invertible in <code>k</code>.</li>
+</ul>
+<p>The chapter gathers 3 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-finite-groups-maschke-and-characters-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-finite-groups-maschke-and-characters-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Character</code></td>
+<td>Characters of representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Character.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.FinGroupCharZero</code></td>
+<td>Applications of Maschke's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/FinGroupCharZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Maschke</code></td>
+<td>Maschke's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Maschke.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-invariants-coinvariants-induction"></a></p>
+<h2>Invariants, coinvariants, induction</h2>
+<p><a id="sec:03-invariants-coinvariants-induction-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-invariants-coinvariants-induction-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827), chap. 4–5.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Coinduced representations</strong> (<code>Mathlib.RepresentationTheory.Coinduced</code>): Given a commutative ring <code>k</code>, a monoid homomorphism <code>φ : G →* H</code>, and a <code>k</code>-linear <code>G</code>-representation <code>A</code>, this file introduces the coinduced representation <code class="language-math math-inline">Coind_G^H(A)</code> of <code>A</code> as an <code>H</code>-representation.</li>
+<li><strong>Coinvariants of a group representation</strong> (<code>Mathlib.RepresentationTheory.Coinvariants</code>): Given a commutative ring <code>k</code> and a monoid <code>G</code>, this file introduces the coinvariants of a <code>k</code>-linear <code>G</code>-representation <code>(V, ρ)</code>.</li>
+<li><strong>(Co)induced representations of a finite index subgroup</strong> (<code>Mathlib.RepresentationTheory.FiniteIndex</code>): Given a commutative ring <code>k</code>, a finite index subgroup <code>S ≤ G</code>, and a <code>k</code>-linear <code>S</code>-representation <code>A</code>, this file defines an isomorphism <code class="language-math math-inline">Ind_S^G(A) ≅ Coind_S^G(A)</code>.</li>
+<li><strong>Subspace of invariants a group representation</strong> (<code>Mathlib.RepresentationTheory.Invariants</code>): This file introduces the subspace of invariants of a group representation and proves basic results about it.</li>
+</ul>
+<p>The chapter gathers 6 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-invariants-coinvariants-induction-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-invariants-coinvariants-induction-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Coinduced</code></td>
+<td>Coinduced representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Coinduced.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Coinvariants</code></td>
+<td>Coinvariants of a group representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Coinvariants.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.FiniteIndex</code></td>
+<td>(Co)induced representations of a finite index subgroup</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/FiniteIndex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Induced</code></td>
+<td>Induced representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Induced.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Invariants</code></td>
+<td>Subspace of invariants a group representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Invariants.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Tannaka</code></td>
+<td>Tannaka duality for finite groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Tannaka.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-group-cohomology"></a></p>
+<h2>Group cohomology</h2>
+<p><a id="sec:04-group-cohomology-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:04-group-cohomology-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X, §8.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Functoriality of group cohomology</strong> (<code>Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality</code>).</li>
+<li><strong>The low-degree cohomology of a <code>k</code>-linear <code>G</code>-representation</strong> (<code>Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree</code>): Let <code>k</code> be a commutative ring and <code>G</code> a group.</li>
+<li><strong>Functoriality of group homology</strong> (<code>Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality</code>).</li>
+<li><strong>The low-degree homology of a <code>k</code>-linear <code>G</code>-representation</strong> (<code>Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree</code>): Let <code>k</code> be a commutative ring and <code>G</code> a group.</li>
+</ul>
+<p>The chapter gathers 20 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-group-cohomology-definitions"></a></p>
+<h3>Definitions</h3>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:group-cohomology"></a>
+<a class="fa-block-kind" href="../../en/mathlib-representation-theory/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>group cohomology.</strong> The <dfn class="defterm" id="term-group-cohomology">group cohomology</dfn> <code class="language-math math-inline">H^n(G,A)</code> of a group <code class="language-math math-inline">G</code> with coefficients in a representation <code class="language-math math-inline">A</code> is the cohomology of the complex of inhomogeneous cochains <code class="language-math math-inline">G^n\to A</code>.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=groupCohomology#doc"><code>groupCohomology</code></a>.</p>
+</div>
+<p><a id="sec:04-group-cohomology-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:04-group-cohomology-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.ContCohomology.Basic</code></td>
+<td>Continuous cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.ContCohomology.Functoriality</code></td>
+<td>Functoriality of continuous cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/Functoriality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.ContCohomology.LowDegree</code></td>
+<td>Low degree continuous cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/LowDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.ContCohomology.Sha</code></td>
+<td>The Tate–Shafarevich group of a Galois module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/ContCohomology/Sha.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.FiniteCyclic</code></td>
+<td>Projective resolution of <code>k</code> as a trivial <code>k</code>-linear representation of a finite cyclic group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/FiniteCyclic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.Basic</code></td>
+<td>The group cohomology of a <code>k</code>-linear <code>G</code>-representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.FiniteCyclic</code></td>
+<td>Group cohomology of a finite cyclic group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/FiniteCyclic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality</code></td>
+<td>Functoriality of group cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Functoriality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.Hilbert90</code></td>
+<td>Hilbert's Theorem 90</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Hilbert90.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.LongExactSequence</code></td>
+<td>Long exact sequence in group cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/LongExactSequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree</code></td>
+<td>The low-degree cohomology of a <code>k</code>-linear <code>G</code>-representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/LowDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupCohomology.Shapiro</code></td>
+<td>Shapiro's lemma for group cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupCohomology/Shapiro.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.Basic</code></td>
+<td>The group homology of a <code>k</code>-linear <code>G</code>-representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.FiniteCyclic</code></td>
+<td>Group homology of a finite cyclic group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/FiniteCyclic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality</code></td>
+<td>Functoriality of group homology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/Functoriality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.LongExactSequence</code></td>
+<td>Long exact sequence in group homology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/LongExactSequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree</code></td>
+<td>The low-degree homology of a <code>k</code>-linear <code>G</code>-representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/LowDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.GroupHomology.Shapiro</code></td>
+<td>Shapiro's lemma for group homology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/GroupHomology/Shapiro.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.Resolution</code></td>
+<td>The standard and bar resolutions of <code>k</code> as a trivial <code>k</code>-linear <code>G</code>-representation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/Resolution.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.RepresentationTheory.Homological.TateCohomology.Basic</code></td>
+<td>Tate Cohomology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Homological/TateCohomology/Basic.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>
