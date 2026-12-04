@@ -1,0 +1,522 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Basic Notions</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-basic/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-basic/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-basic/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-basic/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-basic/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-basic/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-basic/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-26hvgwg71tk.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-26hvgwg71tk"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Basic Notions</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-basic/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-basic/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-basic/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-basic/index.html" hreflang="fr" lang="fr" aria-current="page">français</a></li><li><a href="../../ru/mathlib-basic/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-basic/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 2 of 9 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">Pages liminaires</a><ol><li><a href="#sec:introduction">Introduction</a></li></ol></li><li><a href="#chap:01-nonemptiness-uniqueness-and-finiteness">Nonemptiness, uniqueness and finiteness</a><ol><li><a href="#sec:01-nonemptiness-uniqueness-and-finiteness-overview">Overview</a></li><li><a href="#sec:01-nonemptiness-uniqueness-and-finiteness-definitions">Definitions</a></li><li><a href="#sec:01-nonemptiness-uniqueness-and-finiteness-modules">Modules</a></li></ol></li><li><a href="#chap:02-function-like-and-set-like-structures">Function-like and set-like structures</a><ol><li><a href="#sec:02-function-like-and-set-like-structures-overview">Overview</a></li><li><a href="#sec:02-function-like-and-set-like-structures-modules">Modules</a></li></ol></li><li><a href="#chap:03-the-basic-number-systems">The basic number systems</a><ol><li><a href="#sec:03-the-basic-number-systems-overview">Overview</a></li><li><a href="#sec:03-the-basic-number-systems-modules">Modules</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>Pages liminaires</h2>
+<p><a id="sec:introduction"></a></p>
+<h3>Introduction</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Introduction.</strong></p>
+<p>This volume narrates Mathlib's <code>Basic</code> library at revision <code>22d79a1</code>: 52 modules arranged in 3 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
+<ul>
+<li>Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006)</li>
+<li>Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007)</li>
+<li>best practice (definitions before use; one subject per chapter)</li>
+</ul>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/Basic/structure.md"><code>folio/Basic/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+</div>
+<p><a id="chap:01-nonemptiness-uniqueness-and-finiteness"></a></p>
+<h2>Nonemptiness, uniqueness and finiteness</h2>
+<p><a id="sec:01-nonemptiness-uniqueness-and-finiteness-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-nonemptiness-uniqueness-and-finiteness-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Basic notions</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. II.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Denumerable types</strong> (<code>Mathlib.Basic.Denumerable</code>): This file defines denumerable (countably infinite) types as a typeclass extending <code>Encodable</code>.</li>
+<li><strong>Definition of the <code>Finite</code> typeclass</strong> (<code>Mathlib.Basic.Finite.Defs</code>): This file defines a typeclass <code>Finite</code> saying that <code>α : Sort*</code> is finite.</li>
+<li><strong>Basic logic properties</strong> (<code>Mathlib.Basic.Logic.Basic</code>): This file is one of the earliest imports in mathlib.</li>
+<li><strong>Types with a unique term</strong> (<code>Mathlib.Basic.Unique</code>): In this file we define a typeclass <code>Unique</code>, which expresses that a type has a unique term.</li>
+</ul>
+<p>The chapter gathers 20 modules of <code>Mathlib.Basic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-nonemptiness-uniqueness-and-finiteness-definitions"></a></p>
+<h3>Definitions</h3>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:nonempty"></a>
+<a class="fa-block-kind" href="../../en/mathlib-basic/assets/#definition" title="Every définition in this document">Définition</a> <strong>nonempty type.</strong> A type is <dfn class="defterm" id="term-nonempty">nonempty type</dfn> if it has at least one element. The statement records that an element exists without choosing one.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nonempty#doc"><code>Nonempty</code></a>.</p>
+</div>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:subsingleton"></a>
+<a class="fa-block-kind" href="../../en/mathlib-basic/assets/#definition" title="Every définition in this document">Définition</a> <strong>subsingleton.</strong> A type is a <dfn class="defterm" id="term-subsingleton">subsingleton</dfn> if any two of its elements are equal, so that it has at most one element.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Subsingleton#doc"><code>Subsingleton</code></a>.</p>
+</div>
+<p><a id="sec:01-nonemptiness-uniqueness-and-finiteness-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-nonemptiness-uniqueness-and-finiteness-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Basic.Countable.Basic</code></td>
+<td>Countable types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Countable/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Countable.Defs</code></td>
+<td>Countable and uncountable types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Countable/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Countable.Small</code></td>
+<td>All countable types are small.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Countable/Small.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Denumerable</code></td>
+<td>Denumerable types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Denumerable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.ExistsUnique</code></td>
+<td><code>ExistsUnique</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/ExistsUnique.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Finite.Defs</code></td>
+<td>Definition of the <code>Finite</code> typeclass</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Finite/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Finite.Prod</code></td>
+<td>Finiteness of products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Finite/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Finite.Set</code></td>
+<td>Lemmas about <code>Finite</code> and <code>Set</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Finite/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Finite.Sigma</code></td>
+<td>Finiteness of sigma types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Finite/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Finite.Sum</code></td>
+<td>Finiteness of sum types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Finite/Sum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.IsEmpty.Basic</code></td>
+<td>Basic properties of <code>IsEmpty</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/IsEmpty/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.IsEmpty.Defs</code></td>
+<td>Types that are empty</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/IsEmpty/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Logic.Basic</code></td>
+<td>Basic logic properties</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Logic/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Logic.Lemmas</code></td>
+<td>More basic logic properties</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Logic/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Nonempty</code></td>
+<td>Nonempty types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Nonempty.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Nontrivial.Basic</code></td>
+<td>Nontrivial types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Nontrivial/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Nontrivial.Defs</code></td>
+<td>Nontrivial types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Nontrivial/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.TwoPointing</code></td>
+<td>Two-pointings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/TwoPointing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Unique</code></td>
+<td>Types with a unique term</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Unique.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.UnivLE</code></td>
+<td>UnivLE</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/UnivLE.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-function-like-and-set-like-structures"></a></p>
+<h2>Function-like and set-like structures</h2>
+<p><a id="sec:02-function-like-and-set-like-structures-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-function-like-and-set-like-structures-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Basic notions</em>. Its order of subjects follows best practice (definitions before use; one subject per chapter).</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Partial Equivalences</strong> (<code>Mathlib.Basic.PEquiv</code>): In this file, we define partial equivalences <code>PEquiv</code>, which are a bijection between a subset of <code>α</code> and a subset of <code>β</code>.</li>
+<li><strong>Relations as sets of pairs</strong> (<code>Mathlib.Basic.Rel</code>): This file provides API to regard relations between <code>α</code> and <code>β</code> as sets of pairs <code>Set (α × β)</code>.</li>
+<li><strong>Typeclass for types with a set-like extensionality property</strong> (<code>Mathlib.Basic.SetLike.Basic</code>): The <code>Membership</code> typeclass is used to let terms of a type have elements.</li>
+<li><strong>Sign type</strong> (<code>Mathlib.Basic.Sign.Defs</code>): This file defines the type of signs <code class="language-math math-inline">\{-1, 0, 1\}</code> and its basic arithmetic instances.</li>
+</ul>
+<p>The chapter gathers 12 modules of <code>Mathlib.Basic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-function-like-and-set-like-structures-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-function-like-and-set-like-structures-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Basic.FunLike.Basic</code></td>
+<td>Typeclass for a type <code>F</code> with an injective map to <code>A → B</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/FunLike/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.FunLike.Embedding</code></td>
+<td>Typeclass for a type <code>F</code> with an injective map to <code>A ↪ B</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/FunLike/Embedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.FunLike.Equiv</code></td>
+<td>Typeclass for a type <code>F</code> with an injective map to <code>A ≃ B</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/FunLike/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Opposite</code></td>
+<td>Opposites</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.PEquiv</code></td>
+<td>Partial Equivalences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/PEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Rel</code></td>
+<td>Relations as sets of pairs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Rel.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Rel.Cover</code></td>
+<td>Covers in a uniform space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Rel/Cover.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Rel.Separated</code></td>
+<td>Uniform separation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Rel/Separated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.SProd</code></td>
+<td>Set Product Notation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/SProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.SetLike.Basic</code></td>
+<td>Typeclass for types with a set-like extensionality property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/SetLike/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Sign.Basic</code></td>
+<td>Sign function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Sign/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Sign.Defs</code></td>
+<td>Sign type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Sign/Defs.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-the-basic-number-systems"></a></p>
+<h2>The basic number systems</h2>
+<p><a id="sec:03-the-basic-number-systems-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-the-basic-number-systems-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Basic notions</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. IV, VIII.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>The complex numbers</strong> (<code>Mathlib.Basic.Complex.Basic</code>): The complex numbers are modelled as ℝ^2 in the obvious way and it is shown that they form a field of characteristic zero.</li>
+<li><strong>Extended non-negative reals</strong> (<code>Mathlib.Basic.ENNReal.Basic</code>): We define <code>ENNReal = ℝ≥0∞ := WithTop ℝ≥0</code> to be the type of extended nonnegative real numbers, i.e., the interval <code>[0, +∞]</code>.</li>
+<li><strong>Results about division in extended non-negative reals</strong> (<code>Mathlib.Basic.ENNReal.Inv</code>): This file establishes basic properties related to the inversion and division operations on <code>ℝ≥0∞</code>.</li>
+<li><strong>Nonnegative real numbers</strong> (<code>Mathlib.Basic.NNReal.Defs</code>): In this file we define <code>NNReal</code> (notation: <code>ℝ≥0</code>) to be the type of non-negative real numbers, a.k.a.</li>
+</ul>
+<p>The chapter gathers 20 modules of <code>Mathlib.Basic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-the-basic-number-systems-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-the-basic-number-systems-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Basic.Complex.Basic</code></td>
+<td>The complex numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Complex/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Complex.BigOperators</code></td>
+<td>Finite sums and products of complex numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Complex/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.ENNReal.Action</code></td>
+<td>Scalar multiplication on <code>ℝ≥0∞</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/ENNReal/Action.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.ENNReal.Basic</code></td>
+<td>Extended non-negative reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/ENNReal/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.ENNReal.BigOperators</code></td>
+<td>Properties of big operators extended non-negative real numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/ENNReal/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.ENNReal.Holder</code></td>
+<td>Hölder triples</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/ENNReal/Holder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.ENNReal.Inv</code></td>
+<td>Results about division in extended non-negative reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/ENNReal/Inv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.ENNReal.Lemmas</code></td>
+<td>Some lemmas on extended non-negative reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/ENNReal/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.ENNReal.Operations</code></td>
+<td>Properties of addition, multiplication and subtraction on extended non-negative real numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/ENNReal/Operations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.ENNReal.Real</code></td>
+<td>Maps between real and extended non-negative real numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/ENNReal/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.NNReal.Basic</code></td>
+<td>Basic results on nonnegative real numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/NNReal/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.NNReal.Defs</code></td>
+<td>Nonnegative real numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/NNReal/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.NNReal.Star</code></td>
+<td>The non-negative real numbers are a *-ring, with the trivial *-structure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/NNReal/Star.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Real.Basic</code></td>
+<td>Real numbers from Cauchy sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Real/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Real.ConjExponents</code></td>
+<td>Real conjugate exponents</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Real/ConjExponents.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Real.ENatENNReal</code></td>
+<td>Coercion from <code>ℕ∞</code> to <code>ℝ≥0∞</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Real/ENatENNReal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Real.Embedding</code></td>
+<td>Embedding of archimedean groups into reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Real/Embedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Real.Pointwise</code></td>
+<td>Pointwise operations on sets of reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Real/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Real.Sign</code></td>
+<td>Real sign function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Real/Sign.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Basic.Real.Star</code></td>
+<td>The real numbers are a *-ring, with the trivial *-structure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Real/Star.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,1165 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Computability</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-computability/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-computability/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-computability/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-computability/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-computability/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-computability/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-computability/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1gtz6y9q9r6.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1gtz6y9q9r6"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Computability</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-computability/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-computability/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-computability/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/mathlib-computability/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-computability/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-computability/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 41 of 126 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">Preliminares</a><ol><li><a href="#sec:computability-abstract">Abstract</a></li><li><a href="#sec:introduction">Introducción</a></li></ol></li><li><a href="#chap:01-encodings-and-primitive-recursion">Encodings and primitive recursion</a><ol><li><a href="#sec:01-encodings-and-primitive-recursion-overview">Overview</a></li><li><a href="#sec:01-encodings-and-primitive-recursion-encodings">Encodings of data</a></li><li><a href="#sec:01-encodings-and-primitive-recursion-primrec">Primitive recursive functions</a></li><li><a href="#sec:01-encodings-and-primitive-recursion-ackermann">Ackermann’s function</a></li><li><a href="#sec:01-encodings-and-primitive-recursion-modules">Modules</a></li></ol></li><li><a href="#chap:02-partial-recursive-functions">Partial recursive functions</a><ol><li><a href="#sec:02-partial-recursive-functions-overview">Overview</a></li><li><a href="#sec:02-partial-recursive-functions-partrec">Partial recursive and computable functions</a></li><li><a href="#sec:02-partial-recursive-functions-codes">Codes, the universal function and self-reference</a></li><li><a href="#sec:02-partial-recursive-functions-undecidability">Decidability, enumerability and the halting problem</a></li><li><a href="#sec:02-partial-recursive-functions-degrees">Reducibility and degrees</a></li><li><a href="#sec:02-partial-recursive-functions-modules">Modules</a></li></ol></li><li><a href="#chap:03-turing-machines">Turing machines</a><ol><li><a href="#sec:03-turing-machines-overview">Overview</a></li><li><a href="#sec:03-turing-machines-tm-models">Machine models</a></li><li><a href="#sec:03-turing-machines-partrec-to-tm">From partial recursion to machines</a></li><li><a href="#sec:03-turing-machines-computable">Computability and polynomial time for machines</a></li><li><a href="#sec:03-turing-machines-modules">Modules</a></li></ol></li><li><a href="#chap:04-automata-and-formal-languages">Automata and formal languages</a><ol><li><a href="#sec:04-automata-and-formal-languages-overview">Overview</a></li><li><a href="#sec:04-automata-and-formal-languages-languages">Languages</a></li><li><a href="#sec:04-automata-and-formal-languages-dfa-nfa">Finite automata</a></li><li><a href="#sec:04-automata-and-formal-languages-regex">Regular expressions</a></li><li><a href="#sec:04-automata-and-formal-languages-myhill">The Myhill–Nerode theorem</a></li><li><a href="#sec:04-automata-and-formal-languages-cfg">Context-free grammars</a></li><li><a href="#sec:04-automata-and-formal-languages-modules">Modules</a></li></ol></li><li><a href="#chap:05-analysis-of-algorithms">Analysis of algorithms</a><ol><li><a href="#sec:05-analysis-of-algorithms-overview">Overview</a></li><li><a href="#sec:05-analysis-of-algorithms-akra-bazzi">The Akra–Bazzi theorem</a></li><li><a href="#sec:05-analysis-of-algorithms-modules">Modules</a></li></ol></li><li><a href="#chap:computability-back-matter">Open problems and references</a><ol><li><a href="#sec:computability-open-problems">Open problems</a></li><li><a href="#sec:computability-references">References</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>Preliminares</h2>
+<p><a id="sec:computability-abstract"></a></p>
+<h3>Abstract</h3>
+<p><a id="prose:computability-abstract"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Abstract.</strong></p>
+<p>This volume is an expository guide to the <code>Computability</code> library of Mathlib. It treats primitive recursion and Ackermann's function, partial recursive functions with the theorems of Kleene, Post and Rice, the simulation of partial recursive functions by Turing machines, finite automata, regular expressions and context-free grammars, and the Akra–Bazzi theorem on divide-and-conquer recurrences. Each chapter says why its subject matters, states its key results with links to the Lean proofs and works examples by hand. Everything stated as a theorem is proved in Mathlib at revision <code>22d79a1</code>.</p>
+</div>
+<p><a id="sec:introduction"></a></p>
+<h3>Introducción</h3>
+<p><a id="prose:introduction"></a>
+<strong>Introducción.</strong></p>
+<h2>Motivation</h2>
+<p>Computability theory asks which functions can be computed at all, and the surprise of the 1930s was that the question has a sharp answer independent of the model chosen: recursive functions, lambda terms and Turing machines compute the same functions. Once programs are data, a few general principles, a universal program, specialisation and self-reference, imply that no program decides halting and that every nontrivial semantic property of programs is undecidable. The same library contains the finite-memory end of the subject, automata and formal languages, and the first steps of complexity, so that it spans what can be computed, what can be computed with little memory, and how fast.</p>
+<h2>Key results</h2>
+<p>The volume moves from bounded loops to undecidability and then to limited memory and running time. Chapter 1 shows that the <a href="#thm:prim-iff">two definitions of primitive recursion agree</a> and that <a href="#thm:strong-rec">course-of-values recursion</a> stays primitive recursive. It then proves that <a href="#thm:ack-dominates">Ackermann's function dominates every primitive recursive function</a>, so that it is <a href="#thm:ack-not-primrec">not primitive recursive</a> although it is <a href="#thm:ack-computable">computable</a>.</p>
+<p>Chapter 2 codes programs as data: <a href="#thm:exists-code">every partial recursive function has a code</a>, there is a <a href="#thm:universal">universal function</a>, and the <a href="#thm:smn">s-m-n theorem</a> gives <a href="#thm:fixed-point">Kleene's recursion theorem</a>. From these follow the <a href="#thm:halting">undecidability of halting</a>, <a href="#thm:rice">Rice's theorem</a>, <a href="#thm:post">Post's theorem</a> and the fact that <a href="#thm:halting-not-re">non-halting is not enumerable</a>. Chapter 3 proves that <a href="#thm:partrec-to-tm2">two-stack machines compute every partial recursive function</a>. Chapter 4 contains the <a href="#thm:subset-construction">subset construction</a>, the <a href="#thm:pumping">pumping lemma</a> and the <a href="#thm:myhill-nerode">Myhill–Nerode theorem</a>, and chapter 5 the <a href="#thm:akra-bazzi">Akra–Bazzi theorem</a>.</p>
+<h2>How to read this volume</h2>
+<p>Chapter 1 sets up encodings and primitive recursion, and chapter 2 builds partial recursion and the undecidability results on top of it; these two are the core. Chapter 3 can be read after chapter 2 as the proof that Turing machines are as strong as partial recursion. Chapter 4, on automata, depends only on the notion of a language and can be read first. Chapter 5 is independent of the rest. Each chapter ends with a guide to its modules.</p>
+<h2>Connections to other volumes</h2>
+<ul>
+<li><a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a>: encodable types supply the numeric codes of chapter 1, and the diagonal argument there is the recursion theorem of chapter 2 in its general form.</li>
+<li><a href="../../en/mathlib-model-theory/index.html#chap:front-matter">Model theory</a>: first-order theories and their models are the setting in which undecidability of theories and incompleteness are stated.</li>
+<li><a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a>: ordinals measure the growth of hierarchies of fast-growing functions extending Ackermann's function.</li>
+<li><a href="../../en/mathlib-combinatorics/index.html#chap:front-matter">Combinatorics</a>: words, the pigeonhole principle behind the pumping lemma and counting arguments recur in automata theory.</li>
+<li><a href="../../en/mathlib-analysis/index.html#chap:front-matter">Analysis</a>: the asymptotic notation and sum estimates of chapter 5 come from the analysis of real functions.</li>
+<li><a href="../../en/mathlib-group-theory/index.html#chap:front-matter">Group theory</a>: the word problem for finitely presented groups is the classical undecidable problem outside logic.</li>
+</ul>
+<h2>How this volume is made</h2>
+<p>This volume narrates Mathlib's <code>Computability</code> library at revision <code>22d79a1</code>: 29 modules arranged in 5 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY); best practice (definitions before use; one subject per chapter).</p>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/Computability/structure.md"><code>folio/Computability/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+<p><a id="chap:01-encodings-and-primitive-recursion"></a></p>
+<h2>Encodings and primitive recursion</h2>
+<p><a id="sec:01-encodings-and-primitive-recursion-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-encodings-and-primitive-recursion-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>To say that a function on lists, trees or formulas is computable one first has to turn those objects into natural numbers, and then has to say which functions on natural numbers count as effectively computable. The oldest answer to the second question is primitive recursion: start from zero, successor and projections and close under composition and definition by recursion on one argument. Almost every function met in ordinary mathematics, from addition to the <code class="language-math math-inline">n</code>-th prime, is primitive recursive, and Mathlib develops the class on any type with an encoding, so that list operations and arithmetic on codes can be shown primitive recursive without decoding by hand. The chapter also contains the first function known to escape the class, Ackermann's function, which grows faster than every primitive recursive function and so shows that primitive recursion does not exhaust what can be computed.</p>
+<p><strong>Key results.</strong> <a href="#thm:prim-iff">Two definitions of primitive recursion agree</a>; <a href="#thm:strong-rec">Course-of-values recursion</a>; <a href="#thm:ack-dominates">Ackermann’s function dominates primitive recursion</a>; <a href="#thm:ack-not-primrec">Ackermann’s function is not primitive recursive</a>; <a href="#thm:ack-computable">Ackermann’s function is computable</a>.</p>
+<p>This chapter is part of <em>Computability</em>. Its order of subjects follows The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY), Part "Computability", Recursive functions.</p>
+<p>It follows 3 threads in turn: <a href="#sec:01-encodings-and-primitive-recursion-encodings">encodings of data</a>, <a href="#sec:01-encodings-and-primitive-recursion-primrec">primitive recursive functions</a> and <a href="#sec:01-encodings-and-primitive-recursion-ackermann">ackermann’s function</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 4 modules of <code>Mathlib.Computability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-encodings-and-primitive-recursion-encodings"></a></p>
+<h3>Encodings of data</h3>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-encodings-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Computability is about functions on natural numbers, but programs manipulate lists, trees and formulas, and machines read strings of symbols. The first step is therefore to encode data, and Mathlib uses two kinds of encoding: codes as natural numbers for recursion theory, and strings over a finite alphabet for machines.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:binary-encoding"></a>
+<span class="fa-block-kind">Ejemplo</span> <strong>Encoding natural numbers as bit strings.</strong> Computability theory also needs to encode numbers as strings for the Turing machines of chapter 3. Mathlib's <code>Computability.encodeNat</code> writes a positive number in binary with the least significant bit first, so <code class="language-math math-inline">6 = 110_2</code> becomes the list <code class="language-math math-inline">[\mathrm{false}, \mathrm{true}, \mathrm{true}]</code>, and <code class="language-math math-inline">1</code> becomes <code class="language-math math-inline">[\mathrm{true}]</code>; zero is the empty list. The length of the code of <code class="language-math math-inline">n</code> is about <code class="language-math math-inline">\log_2 n</code>, which is the measure of input size used when time complexity is defined, and the encoding is a bijection onto strings that do not end in <code class="language-math math-inline">\mathrm{false}</code>.</p>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-encodings-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The length of a string code measures the size of an input, which is how running time is defined in chapter 3. The module of this thread provides the string encodings, while the numeric encodings belong to the encodable types of the <a href="../../en/mathlib-logic/index.html">logic volume</a> and to the next thread.</p>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-guide-encodings"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Encoding.html"><code>Encoding</code></a> defines encodings of a type as strings over a finite alphabet, the form of input a Turing machine reads, with a binary and a unary encoding of the natural numbers, an encoding of the Booleans and an encoding of lists over the alphabet itself. Binary codes write the least significant bit first, and the length of a code is the measure of input size used for polynomial time in chapter 3. These string encodings are separate from the <code>Primcodable</code> encodings into natural numbers used for recursion theory, and the two meet when a Turing machine is shown to compute a partial recursive function.</p>
+<p>Judging by what these modules import, this part is in turn used by <a href="#sec:03-turing-machines-computable">computability and polynomial time for machines</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a> volumes.</p>
+</div>
+<p><a id="sec:01-encodings-and-primitive-recursion-primrec"></a></p>
+<h3>Primitive recursive functions</h3>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-primrec-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>With data encoded as numbers, the first class of computable functions is generated from zero, successor and projections by composition and recursion on one argument. These are the functions computed by programs whose loops have a bound fixed before the loop starts.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:primrec"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#definition" title="Every definición in this document">Definición</a> <strong>primitive recursive function.</strong> The <dfn class="defterm" id="term-primrec">primitive recursive function</dfn> functions <code class="language-math math-inline">\mathbb N\to\mathbb N</code> are generated from zero, successor and the projections by composition and primitive recursion.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.Primrec#doc"><code>Nat.Primrec</code></a>.</p>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-primrec-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Mathlib states this definition twice, once for functions on vectors of natural numbers and once for functions between encodable types, and the two have to be reconciled before results can be moved between them. They agree, which is the first theorem of the chapter.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:prim-iff"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Two definitions of primitive recursion agree.</strong> Mathlib defines primitive recursion twice: <code>Nat.Primrec'</code> for functions <code class="language-math math-inline">\mathbb{N}^n \to \mathbb{N}</code> on vectors, built from projections, and <code>Primrec</code> for functions between encodable types, built from pairing and unpairing of codes. For <code class="language-math math-inline">f : \mathbb{N}^n \to \mathbb{N}</code> the two notions coincide.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Nat.Primrec'.prim_iff</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-primrec-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Practical definitions often refer to all earlier values of a function, not only the previous one, as when a sequence is defined by a sum over its past. Such definitions stay primitive recursive, because the list of all earlier values can be carried along.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:strong-rec"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Course-of-values recursion.</strong> Let <code class="language-math math-inline">g</code> be primitive recursive and suppose <code class="language-math math-inline">f(a, n)</code> is computed by <code class="language-math math-inline">g</code> from <code class="language-math math-inline">a</code> and the list <code class="language-math math-inline">[f(a,0), \dots, f(a,n-1)]</code> of all earlier values. Then <code class="language-math math-inline">f</code> is primitive recursive.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Primrec.nat_strong_rec</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-primrec-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>With these two results, functions on lists, options and pairs written in Lean can be shown primitive recursive by composing library lemmas, which is how the codes of chapter 2 and the machine configurations of chapter 3 are handled. The modules of this thread contain these lemmas.</p>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-guide-primrec"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Primrec/Basic.html"><code>Primrec.Basic</code></a> defines primitive recursive functions on natural numbers, <code>Nat.Primrec</code>, and transfers the notion to every <code>Primcodable</code> type, one equipped with an encoding into natural numbers whose decoding is itself primitive recursive. It shows that pairing, arithmetic, Boolean operations, options, sums, products and bounded recursion are primitive recursive, so that most functions written in Lean can be shown primitive recursive by composing library lemmas. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Primrec/List.html"><code>Primrec.List</code></a> does the same for lists: folds, maps, appending, indexing and lookup, and it proves course-of-values recursion, which lets a recursive definition consult all earlier values. Later chapters encode programs and machine configurations as lists, and these lemmas are what make their manipulation primitive recursive.</p>
+<p>Judging by what these modules import, this part is in turn used by <a href="#sec:02-partial-recursive-functions-partrec">partial recursive and computable functions</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a>, <a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a> volumes.</p>
+</div>
+<p><a id="sec:01-encodings-and-primitive-recursion-ackermann"></a></p>
+<h3>Ackermann’s function</h3>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-ackermann-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Primitive recursion contains nearly every function of ordinary mathematics, so it is natural to ask whether it contains every computable function. Ackermann answered no in 1928, with a function defined by a double recursion that grows faster than any fixed nesting of bounded loops.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:ack-dominates"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Ackermann’s function dominates primitive recursion.</strong> For every primitive recursive <code class="language-math math-inline">f : \mathbb{N} \to \mathbb{N}</code> there is an <code class="language-math math-inline">m</code> with <code class="language-math math-inline">f(n) &#x3C; A(m, n)</code> for all <code class="language-math math-inline">n</code>, where <code class="language-math math-inline">A(0,n) = n+1</code>, <code class="language-math math-inline">A(m+1, 0) = A(m, 1)</code> and <code class="language-math math-inline">A(m+1, n+1) = A(m, A(m+1, n))</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>exists_lt_ack_of_nat_primrec</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-ackermann-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The bound is uniform in each primitive recursive function but each function needs its own row. Diagonalising across the rows produces a function that every row eventually fails to bound, and that function cannot be primitive recursive.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:ack-not-primrec"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Ackermann’s function is not primitive recursive.</strong> The diagonal <code class="language-math math-inline">n \mapsto A(n, n)</code> is not primitive recursive. Consequently <code class="language-math math-inline">A</code> is not primitive recursive as a function of two variables (<code>not_primrec₂_ack</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>not_nat_primrec_ack_self</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-ackermann-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The growth is easy to see in the first rows, which are addition, multiplication and exponentiation in disguise, followed by towers of exponentials. The example below computes them and shows how quickly the values leave any practical range.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:ackermann-values"></a>
+<span class="fa-block-kind">Ejemplo</span> <strong>The first rows of Ackermann’s function.</strong> From the recursion one computes <code class="language-math math-inline">A(1, n) = n + 2</code>, <code class="language-math math-inline">A(2, n) = 2n + 3</code> and <code class="language-math math-inline">A(3, n) = 2^{n+3} - 3</code>, recorded in Mathlib as <code>ack_one</code>, <code>ack_two</code> and <code>ack_three</code>. So <code class="language-math math-inline">A(3, 3) = 61</code>. The next row is a tower: <code class="language-math math-inline">A(4, 0) = 13</code>, <code class="language-math math-inline">A(4, 1) = 2^{16} - 3 = 65533</code> and <code class="language-math math-inline">A(4, 2) = 2^{65536} - 3</code>, a number with 19729 decimal digits. Each row iterates the previous one, which is why no fixed number of nested primitive recursions can keep up with the diagonal.</p>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-ackermann-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Ackermann's function is nevertheless computable by an evident procedure, unwinding the recursion until it terminates. In Mathlib this is shown with the universal program of chapter 2, applied to a code for each row that is produced primitive recursively.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:ack-computable"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Ackermann’s function is computable.</strong> The function <code class="language-math math-inline">A</code> is computable in the sense of chapter 2.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>computable₂_ack</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-nar-ackermann-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>So primitive recursion is a proper subclass of the computable functions, and an unbounded loop is needed to reach all of them. The module of this thread proves these facts, and chapter 2 introduces the unbounded search that closes the gap.</p>
+</div>
+<p><a id="prose:01-encodings-and-primitive-recursion-guide-ackermann"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Ackermann.html"><code>Ackermann</code></a> defines the two-argument Ackermann function by its three recursion equations, computes its first rows and proves its monotonicity and growth properties. The main theorem is that every primitive recursive function of one variable is bounded by some row of the function, from which it follows that the diagonal and the function itself are not primitive recursive. The same module shows that the Ackermann function is computable, by producing primitive recursively a code for each row, so that it separates primitive recursion from computability, the subject of chapter 2.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-partial-recursive-functions-codes">codes, the universal function and self-reference</a>.</p>
+</div>
+<p><a id="sec:01-encodings-and-primitive-recursion-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-encodings-and-primitive-recursion-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Computability.Ackermann</code></td>
+<td>Ackermann function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Ackermann.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.Encoding</code></td>
+<td>Encodings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Encoding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.Primrec.Basic</code></td>
+<td>The primitive recursive functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Primrec/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.Primrec.List</code></td>
+<td>Primitive recursive functions on Lists</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Primrec/List.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-partial-recursive-functions"></a></p>
+<h2>Partial recursive functions</h2>
+<p><a id="sec:02-partial-recursive-functions-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-partial-recursive-functions-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Primitive recursion always terminates, and that is its limitation: a model of computation in which every program halts cannot contain an interpreter for itself. Allowing unbounded search, the operator that returns the least <code class="language-math math-inline">n</code> at which a test succeeds and diverges if there is none, gives the partial recursive functions, which by the Church–Turing thesis are exactly the functions computable by any mechanical procedure. With partiality comes the theory that made computability a subject: programs can be coded as numbers, there is a universal program, programs can be specialised and can refer to their own code, and as a consequence no program decides whether an arbitrary program halts. Mathlib develops this theory for codes <code>Nat.Partrec.Code</code> and proves the classical results of Kleene, Post and Rice, together with the beginnings of reducibility and degree theory.</p>
+<p><strong>Key results.</strong> <a href="#thm:rfind">Unbounded search is computable</a>; <a href="#thm:exists-code">Every partial recursive function has a code</a>; <a href="#thm:universal">The universal function</a>; <a href="#thm:smn">The s-m-n theorem</a>; <a href="#thm:fixed-point">Kleene’s recursion theorem</a>; <a href="#thm:halting">The halting problem is undecidable</a>; <a href="#thm:rice">Rice’s theorem</a>; <a href="#thm:post">Post’s theorem</a>; <a href="#thm:halting-not-re">Non-halting is not enumerable</a>; <a href="#thm:many-one">Many-one reducibility</a>; <a href="#thm:turing-reducible">Computable means reducible to everything</a>.</p>
+<p>This chapter is part of <em>Computability</em>. Its order of subjects follows The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY), Part "Computability", Recursive functions.</p>
+<p>It follows 4 threads in turn: <a href="#sec:02-partial-recursive-functions-partrec">partial recursive and computable functions</a>, <a href="#sec:02-partial-recursive-functions-codes">codes, the universal function and self-reference</a>, <a href="#sec:02-partial-recursive-functions-undecidability">decidability, enumerability and the halting problem</a> and <a href="#sec:02-partial-recursive-functions-degrees">reducibility and degrees</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 8 modules of <code>Mathlib.Computability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-partial-recursive-functions-partrec"></a></p>
+<h3>Partial recursive and computable functions</h3>
+<p><a id="prose:02-partial-recursive-functions-nar-partrec-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Adding one operation to primitive recursion, the search for the least argument at which a test succeeds, gives a class of functions that is closed under every construction known to be mechanical. The price is partiality: a search may never succeed, and then the function is undefined.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:partrec"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#definition" title="Every definición in this document">Definición</a> <strong>partial recursive function.</strong> The <dfn class="defterm" id="term-partrec">partial recursive function</dfn> functions add to the primitive recursive functions unbounded search, so they may be undefined at some inputs.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Nat.Partrec#doc"><code>Nat.Partrec</code></a>.</p>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-partrec-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Unbounded search is part of the definition for functions on natural numbers. The first result transfers it to functions between encodable types, which is the form in which it is used in the rest of the chapter.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:rfind"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Unbounded search is computable.</strong> If <code class="language-math math-inline">p(a, n)</code> is a partial computable Boolean predicate, then the function returning the least <code class="language-math math-inline">n</code> with <code class="language-math math-inline">p(a, n) = \mathrm{true}</code>, provided <code class="language-math math-inline">p(a, k)</code> is defined and false for all <code class="language-math math-inline">k &#x3C; n</code>, is partial computable.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Partrec.rfind</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-partrec-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The Church–Turing thesis asserts that these partial recursive functions are exactly the functions computable by any mechanical procedure, and chapter 3 proves one half of the evidence for it, that Turing machines compute them. The modules of this thread give the definitions and closure properties.</p>
+</div>
+<p><a id="prose:02-partial-recursive-functions-guide-partrec"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Partrec.html"><code>Partrec</code></a> defines the partial recursive functions <code>Nat.Partrec</code> by adding unbounded search to primitive recursion, and transfers the notion to <code>Primcodable</code> types as <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Partrec.html"><code>Partrec</code></a>, with <code>Computable</code> for total functions. It proves closure under composition, case analysis, primitive recursion and search, which is the toolkit used to show that concrete partial functions are computable. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/PartrecBasis.html"><code>PartrecBasis</code></a> gives an equivalent definition <code>Nat.Partrec'</code> on vectors of natural numbers, closer to Kleene's original presentation, and proves that the two agree; this basis is what the Turing machine construction of chapter 3 starts from.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-encodings-and-primitive-recursion-primrec">primitive recursive functions</a>, <a href="#sec:02-partial-recursive-functions-codes">codes, the universal function and self-reference</a>; it is in turn used by <a href="#sec:02-partial-recursive-functions-codes">codes, the universal function and self-reference</a>, <a href="#sec:02-partial-recursive-functions-degrees">reducibility and degrees</a>, <a href="#sec:03-turing-machines-partrec-to-tm">from partial recursion to machines</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volume.</p>
+</div>
+<p><a id="sec:02-partial-recursive-functions-codes"></a></p>
+<h3>Codes, the universal function and self-reference</h3>
+<p><a id="prose:02-partial-recursive-functions-nar-codes-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The decisive step in the theory is to treat programs as data. Mathlib defines an inductive type of codes whose constructors mirror the generators of partial recursion, and every partial recursive function is the evaluation of some code.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:exists-code"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Every partial recursive function has a code.</strong> A partial function <code class="language-math math-inline">f : \mathbb{N} \to \mathbb{N}</code> is partial recursive if and only if <code class="language-math math-inline">f = \mathrm{eval}\, c</code> for some code <code class="language-math math-inline">c</code> in the inductive type <code>Nat.Partrec.Code</code>, whose constructors are zero, successor, the two projections, pairing, composition, primitive recursion and unbounded search.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Nat.Partrec.Code.exists_code</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-codes-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Codes are encodable, so they can be inputs to programs. The question is then whether evaluation of codes is itself computable, and it is: a single universal program interprets every code, which is the theoretical form of an interpreter.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:universal"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>The universal function.</strong> The evaluation map <code class="language-math math-inline">(c, n) \mapsto \mathrm{eval}\, c\, n</code> is itself partial computable. In other words there is one program that runs every program on every input.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Nat.Partrec.Code.eval_part</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-codes-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Programs of two arguments can also be specialised to a fixed first argument, and the specialised code depends computably on the original code and the argument. This is Kleene's s-m-n theorem, the form of partial evaluation in programming.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:smn"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>The s-m-n theorem.</strong> There is a primitive recursive function <code class="language-math math-inline">\mathrm{curry}</code> on codes with <code class="language-math math-inline">\mathrm{eval}(\mathrm{curry}\, c\, m)\, n = \mathrm{eval}\, c\, \langle m, n\rangle</code>. A program of two arguments can be specialised to its first argument, effectively in the code.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Nat.Partrec.Code.smn</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-codes-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Combining universality and specialisation with the diagonal argument of the <a href="../../en/mathlib-logic/index.html">logic volume</a> gives Kleene's recursion theorem: every computable transformation of programs has a fixed point up to behaviour. A program may therefore be written as if it had access to its own code.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:fixed-point"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Kleene’s recursion theorem.</strong> If <code class="language-math math-inline">f</code> is a computable function from codes to codes, there is a code <code class="language-math math-inline">c</code> with <code class="language-math math-inline">\mathrm{eval}(f\, c) = \mathrm{eval}\, c</code>. A two-argument form (<code>fixed_point₂</code>) gives, for every partial computable <code class="language-math math-inline">g(c, n)</code>, a code <code class="language-math math-inline">c</code> with <code class="language-math math-inline">\mathrm{eval}\, c\, n = g(c, n)</code>: programs can use their own code.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Nat.Partrec.Code.fixed_point</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-codes-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The simplest application is a program that outputs its own code, and the example shows how the theorem produces it without any of the quoting tricks such programs usually need.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:quine"></a>
+<span class="fa-block-kind">Ejemplo</span> <strong>A program that prints its own code.</strong> Apply the two-argument recursion theorem to <code class="language-math math-inline">g(c, n) = c</code>, which is computable. It gives a code <code class="language-math math-inline">c</code> with <code class="language-math math-inline">\mathrm{eval}\, c\, n = c</code> for every input <code class="language-math math-inline">n</code>: a program that ignores its input and outputs its own code, a quine. Nothing in the construction is specific to printing, and the same theorem produces programs that compare themselves with other programs, which is the step used in the proofs of the halting theorem and Rice's theorem.</p>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-codes-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Self-reference is what makes the negative results of the next thread work: each of them builds a program that consults a supposed decision procedure about itself and then does the opposite. The module of this thread contains codes, evaluation and the recursion theorem.</p>
+</div>
+<p><a id="prose:02-partial-recursive-functions-guide-codes"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/PartrecCode.html"><code>PartrecCode</code></a> turns programs into data. It defines the inductive type <code>Nat.Partrec.Code</code> of programs, with constructors mirroring the generators of partial recursion, their evaluation <code>eval</code> and the step-bounded evaluation <code>evaln</code>, and proves that codes describe exactly the partial recursive functions. The evaluation map is itself partial computable, which gives a universal program, and the currying of codes gives the s-m-n theorem. From these two facts it proves Kleene's recursion theorem in one- and two-argument form, the basic tool for programs that refer to their own code.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-partial-recursive-functions-partrec">partial recursive and computable functions</a>; it is in turn used by <a href="#sec:01-encodings-and-primitive-recursion-ackermann">ackermann’s function</a>, <a href="#sec:02-partial-recursive-functions-partrec">partial recursive and computable functions</a>, <a href="#sec:02-partial-recursive-functions-undecidability">decidability, enumerability and the halting problem</a>.</p>
+</div>
+<p><a id="sec:02-partial-recursive-functions-undecidability"></a></p>
+<h3>Decidability, enumerability and the halting problem</h3>
+<p><a id="prose:02-partial-recursive-functions-nar-undecidability-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The most famous consequence of self-reference is that no program decides, given a program and an input, whether the program halts on that input. Turing proved this in 1936, and in Mathlib it is a short argument from the recursion theorem.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:halting"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>The halting problem is undecidable.</strong> For each <code class="language-math math-inline">n</code>, the predicate on codes “<code class="language-math math-inline">\mathrm{eval}\, c\, n</code> is defined” is not computable.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>ComputablePred.halting_problem</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-undecidability-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Rice showed that halting is not special: any property of programs that depends only on the function they compute, and that some programs have and others lack, is undecidable. The proof repeats the self-referential construction with the property in place of halting.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:rice"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Rice’s theorem.</strong> Let <code class="language-math math-inline">C</code> be a set of partial functions <code class="language-math math-inline">\mathbb{N} \to \mathbb{N}</code> such that membership of <code class="language-math math-inline">\mathrm{eval}\, c</code> in <code class="language-math math-inline">C</code> is a computable property of <code class="language-math math-inline">c</code>. If <code class="language-math math-inline">C</code> contains the evaluation of some code and omits the evaluation of another, the assumption fails: only trivial semantic properties of programs are decidable.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>ComputablePred.rice</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-undecidability-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Rice's theorem settles at once many questions about program analysis. The following example applies it to totality, the question whether a program halts on every input, which is undecidable even though every total program can be recognised as such by running it.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:totality"></a>
+<span class="fa-block-kind">Ejemplo</span> <strong>Totality is undecidable.</strong> Let <code class="language-math math-inline">C</code> be the set of total functions <code class="language-math math-inline">\mathbb{N} \to \mathbb{N}</code>. The code of the successor function has total evaluation, and the code that searches for a nonexistent witness has the everywhere undefined evaluation, so <code class="language-math math-inline">C</code> is nontrivial and Rice's theorem says that no program decides whether a given program halts on all inputs. The same argument applies to “computes the zero function”, “halts on input <code class="language-math math-inline">0</code>” or “has finite domain”; all such properties depend only on what a program computes, not on how.</p>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-undecidability-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Halting, although undecidable, is half decidable: running the program confirms halting when it happens. Sets of this kind are the recursively enumerable sets, and Post's theorem says that a set is decidable exactly when it and its complement are both enumerable.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:post"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Post’s theorem.</strong> A predicate is computable if and only if both it and its complement are recursively enumerable, that is, both are the domains of partial computable functions.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>ComputablePred.computable_iff_re_compl_re</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-undecidability-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Applied to halting, Post's theorem shows that the set of non-halting pairs cannot be enumerable, since otherwise halting would be decidable. The two sets are therefore of different kinds, one enumerable and the other not.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:halting-not-re"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Non-halting is not enumerable.</strong> The set of codes <code class="language-math math-inline">c</code> for which <code class="language-math math-inline">\mathrm{eval}\, c\, n</code> diverges is not recursively enumerable, while the set where it halts is (<code>ComputablePred.halting_problem_re</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>ComputablePred.halting_problem_not_re</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-undecidability-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>These results are the template for undecidability proofs across mathematics, from the word problem for groups to Hilbert's tenth problem. The modules of this thread define computable and enumerable predicates and prove the theorems of Turing, Rice and Post.</p>
+</div>
+<p><a id="prose:02-partial-recursive-functions-guide-undecidability"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/RE.html"><code>RE</code></a> defines computable predicates and recursively enumerable predicates, the domains of partial computable functions, and proves Post's theorem that a predicate is computable exactly when it and its complement are enumerable. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html"><code>Halting</code></a> uses the universal function and the recursion theorem to prove Rice's theorem, in a form for sets of partial functions and a form for sets of codes, and the undecidability of the halting problem. It also shows that halting is enumerable while its complement is not, so that the halting set is the standard example of an enumerable set that is not computable.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-partial-recursive-functions-codes">codes, the universal function and self-reference</a>; it is in turn used by <a href="#sec:02-partial-recursive-functions-degrees">reducibility and degrees</a>.</p>
+</div>
+<p><a id="sec:02-partial-recursive-functions-degrees"></a></p>
+<h3>Reducibility and degrees</h3>
+<p><a id="prose:02-partial-recursive-functions-nar-degrees-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Once one problem is known to be undecidable, others are shown undecidable by reduction: a computable translation of instances of the old problem into instances of the new one. The basic fact about reductions is that they transport decidability backwards.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:many-one"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Many-one reducibility.</strong> Say <code class="language-math math-inline">p</code> is many-one reducible to <code class="language-math math-inline">q</code> when there is a computable <code class="language-math math-inline">f</code> with <code class="language-math math-inline">p(a) \Leftrightarrow q(f(a))</code> for all <code class="language-math math-inline">a</code>. If <code class="language-math math-inline">p</code> reduces to <code class="language-math math-inline">q</code> and <code class="language-math math-inline">q</code> is computable, then <code class="language-math math-inline">p</code> is computable.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>computable_of_manyOneReducible</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-degrees-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The example below uses a reduction between two variants of the halting problem. The pattern, specialising programs with the s-m-n theorem so that a question about one input becomes a question about another, recurs in most undecidability proofs.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:reduction"></a>
+<span class="fa-block-kind">Ejemplo</span> <strong>Reducing halting on one input to halting on another.</strong> Let <code class="language-math math-inline">p(c)</code> say that <code class="language-math math-inline">\mathrm{eval}\, c\, 5</code> halts and <code class="language-math math-inline">q(c)</code> that <code class="language-math math-inline">\mathrm{eval}\, c\, 0</code> halts. By the s-m-n theorem there is a computable <code class="language-math math-inline">f</code> on codes where <code class="language-math math-inline">f(c)</code> ignores its input and runs <code class="language-math math-inline">c</code> on <code class="language-math math-inline">5</code>. Then <code class="language-math math-inline">p(c) \Leftrightarrow q(f(c))</code>, so <code class="language-math math-inline">p</code> reduces to <code class="language-math math-inline">q</code>, and if <code class="language-math math-inline">q</code> were computable <code class="language-math math-inline">p</code> would be too. Since <code class="language-math math-inline">p</code> is not computable by the halting theorem, neither is <code class="language-math math-inline">q</code>. Undecidability results are usually proved this way, by reducing a known undecidable problem to the new one.</p>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-degrees-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A more permissive notion allows a program to query the new problem as an oracle any number of times. This Turing reducibility orders all problems into degrees of unsolvability, and the computable functions form the bottom degree.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:turing-reducible"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Computable means reducible to everything.</strong> A partial function is partial computable if and only if it is Turing reducible to every partial function, that is, computable by a program that may consult any given function as an oracle. Turing equivalence is an equivalence relation (<code>TuringEquivalent.equivalence</code>), whose classes are the Turing degrees.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>partrec_iff_forall_turingReducible</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-partial-recursive-functions-nar-degrees-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The structure of the Turing degrees, which Post asked about in 1944 and which turned out to be immensely complicated, is the subject of classical recursion theory. The modules of this thread provide the definitions on which that theory can be built.</p>
+</div>
+<p><a id="prose:02-partial-recursive-functions-guide-degrees"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p>Undecidable problems are compared by reductions. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Reduce.html"><code>Reduce</code></a> defines many-one and one-one reducibility between predicates, by computable functions transforming instances of one problem into instances of the other, shows that they preserve computability, and forms the many-one degrees, which carry a join operation given by disjoint union. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/RecursiveIn.html"><code>RecursiveIn</code></a> defines computation relative to oracles, partial functions that a program may query, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringDegree.html"><code>TuringDegree</code></a> uses it to define Turing reducibility and Turing equivalence, proves that the latter is an equivalence relation and forms the Turing degrees as its quotient. The computable functions are exactly those reducible to every function, and form the least degree.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-partial-recursive-functions-partrec">partial recursive and computable functions</a>, <a href="#sec:02-partial-recursive-functions-undecidability">decidability, enumerability and the halting problem</a>.</p>
+</div>
+<p><a id="sec:02-partial-recursive-functions-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-partial-recursive-functions-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Computability.Halting</code></td>
+<td>Computability theory and the halting problem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Halting.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.Partrec</code></td>
+<td>The partial recursive functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Partrec.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.PartrecBasis</code></td>
+<td>A simplified basis for partial recursive functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/PartrecBasis.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.PartrecCode</code></td>
+<td>Gödel Numbering for Partial Recursive Functions.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/PartrecCode.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.RE</code></td>
+<td>Computable and Recursively Enumerable Predicates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/RE.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.RecursiveIn</code></td>
+<td>Oracle computability</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/RecursiveIn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.Reduce</code></td>
+<td>Strong reducibility and degrees.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Reduce.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.TuringDegree</code></td>
+<td>Turing degrees</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringDegree.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-turing-machines"></a></p>
+<h2>Turing machines</h2>
+<p><a id="sec:03-turing-machines-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-turing-machines-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Turing's machines are the model that made the Church–Turing thesis convincing: a finite control reading and writing symbols on an unbounded tape is evidently mechanical, and Turing argued that any procedure a human computer can follow can be carried out by one. Proving that machines compute exactly the partial recursive functions is a long series of simulations, each translating one model into a slightly more primitive one, and Mathlib formalises every step. The chapter's models are Post–Turing machines with one tape (TM0 and TM1), machines with several stacks (TM2), and an intermediate functional language of codes acting on lists; the simulations preserve the result of a run, and their composition shows that every partial recursive function is computed by a two-stack machine. The same machines carry the definition of polynomial time, the first step towards complexity theory.</p>
+<p><strong>Key results.</strong> <a href="#thm:tm1-to-tm0">Compiling structured machines to basic ones</a>; <a href="#thm:topartrec-code">Partial recursion as a language of list programs</a>; <a href="#thm:partrec-to-tm2">Two-stack machines compute every partial recursive function</a>.</p>
+<p>This chapter is part of <em>Computability</em>. Its order of subjects follows The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY), Part "Turing machines".</p>
+<p>It follows 3 threads in turn: <a href="#sec:03-turing-machines-tm-models">machine models</a>, <a href="#sec:03-turing-machines-partrec-to-tm">from partial recursion to machines</a> and <a href="#sec:03-turing-machines-computable">computability and polynomial time for machines</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 7 modules of <code>Mathlib.Computability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-turing-machines-tm-models"></a></p>
+<h3>Machine models</h3>
+<p><a id="prose:03-turing-machines-nar-tm-models-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Turing's model of computation is a finite control moving over an unbounded tape. Mathlib defines it in several variants of increasing convenience and compiles each variant to the previous one, so that proofs can be written for the convenient machines and transferred to the basic ones.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:tm1-to-tm0"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Compiling structured machines to basic ones.</strong> Every TM1 machine <code class="language-math math-inline">M</code>, whose states are small programs with branching and goto, is simulated by a TM0 machine <code class="language-math math-inline">\mathrm{tr}\, M</code>, which only reads, writes and moves one cell per step: for every input tape <code class="language-math math-inline">l</code>, <code class="language-math math-inline">\mathrm{TM0.eval}(\mathrm{tr}\, M)\, l = \mathrm{TM1.eval}\, M\, l</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Turing.TM1to0.tr_eval</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-turing-machines-nar-tm-models-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The compilation is a step-by-step simulation, and the same pattern is used for every translation in this chapter. A small example shows what a basic machine looks like and how it carries out an arithmetic operation on the binary codes of chapter 1.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:increment"></a>
+<span class="fa-block-kind">Ejemplo</span> <strong>Incrementing a binary number by hand.</strong> Write <code class="language-math math-inline">n</code> on the tape least significant bit first, as in chapter 1, and start at the first cell. The machine reads bits: on <code class="language-math math-inline">1</code> it writes <code class="language-math math-inline">0</code> and moves right, carrying; on <code class="language-math math-inline">0</code> or a blank it writes <code class="language-math math-inline">1</code> and halts. On <code class="language-math math-inline">11 = 1011_2</code>, stored as <code class="language-math math-inline">1, 1, 0, 1</code>, it writes <code class="language-math math-inline">0, 0</code> and then <code class="language-math math-inline">1</code> in the third cell, leaving <code class="language-math math-inline">0, 0, 1, 1</code>, which is <code class="language-math math-inline">1100_2 = 12</code>. This machine has one state besides halting and is already in TM0 form; in TM1 it is a loop with one branch, and the compilation of the first theorem expands the branch into the two transitions just described.</p>
+</div>
+<p><a id="prose:03-turing-machines-nar-tm-models-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Machines with several stacks are compiled to one-tape machines in the same way, by laying the stacks out on one tape. The modules of this thread define tapes, the machine models and the compilations between them.</p>
+</div>
+<p><a id="prose:03-turing-machines-guide-tm-models"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/StateTransition.html"><code>StateTransition</code></a> gives the general framework: a machine is a partial step function on states, evaluation iterates it until it halts, and a relation between the states of two machines that is preserved by steps transfers results from one machine to the other. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/Tape.html"><code>TuringMachine.Tape</code></a> defines tapes, infinite in both directions with all but finitely many cells blank, as two lists modulo trailing blanks. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/PostTuringMachine.html"><code>TuringMachine.PostTuringMachine</code></a> defines the basic one-tape machines TM0 and the structured machines TM1, whose states run small programs, and compiles TM1 to TM0. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/StackTuringMachine.html"><code>TuringMachine.StackTuringMachine</code></a> adds TM2, machines with finitely many stacks, and compiles them to TM1 by interleaving the stacks on one tape.</p>
+<p>Judging by what these modules import, this part is in turn used by <a href="#sec:03-turing-machines-partrec-to-tm">from partial recursion to machines</a>, <a href="#sec:03-turing-machines-computable">computability and polynomial time for machines</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
+</div>
+<p><a id="sec:03-turing-machines-partrec-to-tm"></a></p>
+<h3>From partial recursion to machines</h3>
+<p><a id="prose:03-turing-machines-nar-partrec-to-tm-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>To show that machines compute every partial recursive function, Mathlib passes through an intermediate language of programs on lists of numbers. Partial recursive functions translate into this language directly, by induction on their construction.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:topartrec-code"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Partial recursion as a language of list programs.</strong> Every function <code class="language-math math-inline">f : \mathbb{N}^n \to \mathbb{N}</code> in <code>Nat.Partrec'</code> is computed by a code in the intermediate language <code>Turing.ToPartrec.Code</code>, whose programs act on lists of natural numbers by consing, taking heads and tails, composing and fixed-point iteration: <code class="language-math math-inline">c.\mathrm{eval}\, v = \mathrm{pure} \langle\</code>\rangle, f(v)<code class="language-math math-inline">for some</code>c$.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Turing.ToPartrec.Code.exists_code</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-turing-machines-nar-partrec-to-tm-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Programs in the intermediate language are then compiled to stack machines, with numbers stored in binary on the stacks and the remaining work stored as a continuation. The compiled machine halts with the same result as the program.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:partrec-to-tm2"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Two-stack machines compute every partial recursive function.</strong> For every code <code class="language-math math-inline">c</code> of the intermediate language there is a TM2 machine with four stacks whose run on the initial configuration for input <code class="language-math math-inline">v</code> halts with output <code class="language-math math-inline">c.\mathrm{eval}\, v</code>: <code class="language-math math-inline">\mathrm{eval}(\mathrm{TM2.step}\, \mathrm{tr})(\mathrm{init}\, c\, v) = \mathrm{halt} \langle\</code>\rangle, c.\mathrm{eval}, v$. Composed with the previous theorem, every partial recursive function is computed by a stack machine, and by the further translation <code>Turing.TM2to1</code> by a single-tape machine.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Turing.PartrecToTM2.tr_eval</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-turing-machines-nar-partrec-to-tm-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Together with the compilations of the previous thread, this proves that one-tape Turing machines compute every partial recursive function. The converse, that every machine computes a partial recursive function, holds because a single machine step is primitive recursive on codes of configurations, and the two directions together give the equivalence behind the Church–Turing thesis.</p>
+</div>
+<p><a id="prose:03-turing-machines-guide-partrec-to-tm"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/Config.html"><code>TuringMachine.Config</code></a> defines an intermediate language <code>ToPartrec.Code</code> of programs acting on lists of natural numbers, with commands for consing, heads, tails, composition, case analysis and fixed-point iteration, gives it an evaluation semantics and shows that every function of the vector basis of chapter 2 is expressed by such a program. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/ToPartrec.html"><code>TuringMachine.ToPartrec</code></a> compiles these programs to TM2 machines in continuation-passing style, with numbers written in binary on the stacks, and proves that the compiled machine produces the same result, so that every partial recursive function is computed by a Turing machine.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-turing-machines-tm-models">machine models</a>, <a href="#sec:02-partial-recursive-functions-partrec">partial recursive and computable functions</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volume.</p>
+</div>
+<p><a id="sec:03-turing-machines-computable"></a></p>
+<h3>Computability and polynomial time for machines</h3>
+<p><a id="prose:03-turing-machines-nar-computable-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Turing machines also carry a notion of time, the number of steps a run takes, and so the passage from computability to complexity. The module of this thread defines computation within a time bound and polynomial-time computability for functions between encoded types, and shows that the identity is computable in polynomial time.</p>
+</div>
+<p><a id="prose:03-turing-machines-guide-computable"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/Computable.html"><code>TuringMachine.Computable</code></a> bundles a TM2 machine with finiteness conditions on its alphabet and states, defines when it computes a function between types with string encodings, within a time bound given as a function of the input length, and defines computability in polynomial time. It shows that the identity on any encoded type is computable in polynomial time and that machines compose. These definitions are the first step from computability towards complexity theory, where the questions of the open problems section live.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-encodings-and-primitive-recursion-encodings">encodings of data</a>, <a href="#sec:03-turing-machines-tm-models">machine models</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volume.</p>
+</div>
+<p><a id="sec:03-turing-machines-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-turing-machines-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Computability.StateTransition</code></td>
+<td>State Transition Systems</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/StateTransition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.TuringMachine.Computable</code></td>
+<td>Computable functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/Computable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.TuringMachine.Config</code></td>
+<td>Modelling partial recursive functions using Turing machines</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/Config.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.TuringMachine.PostTuringMachine</code></td>
+<td>Turing machines</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/PostTuringMachine.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.TuringMachine.StackTuringMachine</code></td>
+<td>Turing machines</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/StackTuringMachine.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.TuringMachine.Tape</code></td>
+<td>Turing machine tapes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/Tape.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.TuringMachine.ToPartrec</code></td>
+<td>Modelling partial recursive functions using Turing machines</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/TuringMachine/ToPartrec.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-automata-and-formal-languages"></a></p>
+<h2>Automata and formal languages</h2>
+<p><a id="sec:04-automata-and-formal-languages-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:04-automata-and-formal-languages-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Between finite programs and Turing machines sit models with limited memory, and their study is the theory of formal languages. A finite automaton reads a word once, letter by letter, and remembers only which of finitely many states it is in; the languages it accepts, the regular languages, are the ones described by regular expressions and are exactly those whose words fall into finitely many classes according to how they can be continued. Adding a stack gives the context-free languages generated by grammars, the setting of parsing. These classes are closed under the usual operations and can be told apart by pumping arguments, and the theory is used throughout computer science, from lexical analysis to model checking. Mathlib defines languages as sets of words with the semiring structure of union and concatenation, deterministic, nondeterministic and <code class="language-math math-inline">\varepsilon</code>-automata, regular expressions with a matching algorithm, and context-free grammars.</p>
+<p><strong>Key results.</strong> <a href="#thm:subset-construction">The subset construction</a>; <a href="#thm:pumping">The pumping lemma</a>; <a href="#thm:regular-compl">Regular languages are closed under complement and union</a>; <a href="#thm:myhill-nerode">The Myhill–Nerode theorem</a>; <a href="#thm:rmatch">Matching regular expressions by derivatives</a>; <a href="#thm:cfl-reverse">Context-free languages are closed under reversal</a>.</p>
+<p>This chapter is part of <em>Computability</em>. Its order of subjects follows The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY), Part "Computability" (languages).</p>
+<p>It follows 5 threads in turn: <a href="#sec:04-automata-and-formal-languages-languages">languages</a>, <a href="#sec:04-automata-and-formal-languages-dfa-nfa">finite automata</a>, <a href="#sec:04-automata-and-formal-languages-regex">regular expressions</a>, <a href="#sec:04-automata-and-formal-languages-myhill">the Myhill–Nerode theorem</a> and <a href="#sec:04-automata-and-formal-languages-cfg">context-free grammars</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 7 modules of <code>Mathlib.Computability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-automata-and-formal-languages-languages"></a></p>
+<h3>Languages</h3>
+<p><a id="prose:04-automata-and-formal-languages-nar-languages-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Formal language theory studies sets of words over a finite alphabet. Union and concatenation make the languages over an alphabet into a semiring, the Kleene star adds iteration, and these operations are the vocabulary in which the classes of languages of this chapter are described. The module of this thread defines them.</p>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-guide-languages"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Language.html"><code>Language</code></a> defines a language over an alphabet as a set of words and gives languages the structure of a Kleene algebra: addition is union, multiplication is concatenation of words, and the Kleene star is the set of all finite concatenations. It proves the algebraic laws of these operations and defines reversal and left quotients. Every class of languages in this chapter is closed under some of these operations, and the semiring structure is what lets regular expressions be evaluated as language-valued terms.</p>
+<p>Judging by what these modules import, this part is in turn used by <a href="#sec:04-automata-and-formal-languages-cfg">context-free grammars</a>, <a href="#sec:04-automata-and-formal-languages-dfa-nfa">finite automata</a>, <a href="#sec:04-automata-and-formal-languages-regex">regular expressions</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
+</div>
+<p><a id="sec:04-automata-and-formal-languages-dfa-nfa"></a></p>
+<h3>Finite automata</h3>
+<p><a id="prose:04-automata-and-formal-languages-nar-dfa-nfa-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The simplest machine that reads a word is a finite automaton, which keeps only a state from a finite set and updates it letter by letter. The languages such automata accept are the regular languages, the most robust class in the theory.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:dfa"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#definition" title="Every definición in this document">Definición</a> <strong>deterministic finite automaton.</strong> A <dfn class="defterm" id="term-dfa">deterministic finite automaton</dfn> over an alphabet <code class="language-math math-inline">\Sigma</code> has a set of states, a start state, a set of accepting states and a transition map taking a state and a letter to a state.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=DFA#doc"><code>DFA</code></a>.</p>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-nar-dfa-nfa-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Nondeterministic automata may follow several transitions at once and accept if any branch does, which often makes them much smaller. They are no more powerful: an automaton on sets of states simulates all branches together.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:subset-construction"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>The subset construction.</strong> For a nondeterministic automaton <code class="language-math math-inline">M</code> with states <code class="language-math math-inline">\sigma</code>, the deterministic automaton <code class="language-math math-inline">M.\mathrm{toDFA}</code> whose states are subsets of <code class="language-math math-inline">\sigma</code> accepts the same language.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>NFA.toDFA_correct</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-nar-dfa-nfa-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Since a finite automaton has finitely many states, reading a long word forces it to repeat a state, and the part of the word read in between can be repeated or omitted. This gives a necessary condition for a language to be regular.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:pumping"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>The pumping lemma.</strong> Let <code class="language-math math-inline">M</code> be a deterministic automaton with <code class="language-math math-inline">|\sigma|</code> states and <code class="language-math math-inline">x</code> an accepted word of length at least <code class="language-math math-inline">|\sigma|</code>. Then <code class="language-math math-inline">x = abc</code> with <code class="language-math math-inline">|a| + |b| \le |\sigma|</code> and <code class="language-math math-inline">b</code> nonempty, such that every word <code class="language-math math-inline">a b^k c</code> is accepted.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>DFA.pumping_lemma</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-nar-dfa-nfa-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The pumping lemma is the usual tool for showing that a language is not regular. The classical example is the language of words <code class="language-math math-inline">a^n b^n</code>, which requires counting without bound.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:anbn"></a>
+<span class="fa-block-kind">Ejemplo</span> <strong>The language <code class="language-math math-inline">a^n b^n</code> is not regular.</strong> Let <code class="language-math math-inline">L = \{a^n b^n : n \ge 0\}</code> and suppose an automaton with <code class="language-math math-inline">p</code> states accepts it. The word <code class="language-math math-inline">a^p b^p</code> has length at least <code class="language-math math-inline">p</code>, so by the pumping lemma it splits as <code class="language-math math-inline">abc</code> with <code class="language-math math-inline">|a| + |b| \le p</code>, which places <code class="language-math math-inline">b</code> inside the initial run of <code class="language-math math-inline">a</code>'s. Pumping once gives a word with more <code class="language-math math-inline">a</code>'s than <code class="language-math math-inline">b</code>'s that would be accepted, which is impossible. In terms of Myhill–Nerode, the quotients <code class="language-math math-inline">(a^n)^{-1}L</code> are pairwise distinct, because <code class="language-math math-inline">b^n</code> lies in the <code class="language-math math-inline">n</code>-th and in no other. The language is generated by the grammar <code class="language-math math-inline">S \to a S b \mid \varepsilon</code>, so it is context-free but not regular.</p>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-nar-dfa-nfa-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>In the other direction, regular languages are closed under every Boolean operation and under reversal, by constructions on automata. These closure properties are what make regular languages useful as specifications in verification.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:regular-compl"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Regular languages are closed under complement and union.</strong> If <code class="language-math math-inline">L</code> is regular, so is its complement. Regular languages are also closed under intersection (<code>Language.IsRegular.inf</code>), union (<code>Language.IsRegular.add</code>) and reversal (<code>Language.IsRegular.reverse</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Language.IsRegular.compl</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-nar-dfa-nfa-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The constructions are concrete enough to carry out by hand. The example builds the automaton for words with an even number of a given letter and combines it with others through the product construction.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:even-a"></a>
+<span class="fa-block-kind">Ejemplo</span> <strong>An automaton counting <code class="language-math math-inline">a</code>’s modulo two.</strong> Over the alphabet <code class="language-math math-inline">\{a, b\}</code>, the automaton with states <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>, start and accepting state <code class="language-math math-inline">0</code>, where <code class="language-math math-inline">a</code> swaps the states and <code class="language-math math-inline">b</code> fixes them, accepts the words with an even number of <code class="language-math math-inline">a</code>'s. Swapping accepting states gives the odd words. Running it in parallel with a copy for <code class="language-math math-inline">b</code>'s, on the four states <code class="language-math math-inline">\{0,1\}^2</code>, accepts the words with an even number of each letter, the intersection; the two quotients of the first language, by words with an even or odd number of <code class="language-math math-inline">a</code>'s, show that two states are the minimum.</p>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-nar-dfa-nfa-7"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>With automata in place, regular expressions and the Myhill–Nerode theorem give two further descriptions of the same class. The modules of this thread define the three kinds of automaton and prove their equivalence.</p>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-guide-dfa-nfa"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/DFA.html"><code>DFA</code></a> defines deterministic finite automata, the language they accept and the evaluation of a word as iteration of the transition function, and proves the pumping lemma. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/NFA.html"><code>NFA</code></a> defines nondeterministic automata and the subset construction converting them to deterministic ones, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/EpsilonNFA.html"><code>EpsilonNFA</code></a> adds transitions that consume no letter, removed by taking <code class="language-math math-inline">\varepsilon</code>-closures. Together they show that the three kinds of automaton accept the same languages, and they prove the closure of regular languages under complement, intersection, union and reversal.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:04-automata-and-formal-languages-languages">languages</a>; it is in turn used by <a href="#sec:04-automata-and-formal-languages-myhill">the Myhill–Nerode theorem</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
+</div>
+<p><a id="sec:04-automata-and-formal-languages-regex"></a></p>
+<h3>Regular expressions</h3>
+<p><a id="prose:04-automata-and-formal-languages-nar-regex-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Regular expressions describe languages by formulas built from letters with union, concatenation and star. Brzozowski's derivative of an expression by a letter describes the words that remain after reading that letter, and it gives a matching algorithm that needs no automaton.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:rmatch"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Matching regular expressions by derivatives.</strong> For a regular expression <code class="language-math math-inline">P</code> and a word <code class="language-math math-inline">x</code>, the Boolean function <code class="language-math math-inline">\mathrm{rmatch}\, P\, x</code>, computed by taking Brzozowski derivatives of <code class="language-math math-inline">P</code> letter by letter and testing whether the result accepts the empty word, returns true exactly when <code class="language-math math-inline">x</code> belongs to the language of <code class="language-math math-inline">P</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>RegularExpression.rmatch_iff_matches'</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-nar-regex-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The derivative computation is mechanical and terminates on every word. The example below follows it on a short expression and shows how the distinct derivatives of an expression become the states of an automaton.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:derivative"></a>
+<span class="fa-block-kind">Ejemplo</span> <strong>A derivative computation.</strong> Let <code class="language-math math-inline">P = (ab)^*</code> and test the word <code class="language-math math-inline">ab</code>. The derivative by <code class="language-math math-inline">a</code> is <code class="language-math math-inline">\partial_a P = b\,(ab)^*</code>, since a word of <code class="language-math math-inline">P</code> that starts with <code class="language-math math-inline">a</code> continues with <code class="language-math math-inline">b</code> and then any word of <code class="language-math math-inline">P</code>. The derivative by <code class="language-math math-inline">b</code> of that is <code class="language-math math-inline">(ab)^*</code>, which contains the empty word, so <code class="language-math math-inline">ab</code> matches. Testing <code class="language-math math-inline">aa</code> instead gives <code class="language-math math-inline">\partial_a(b(ab)^*) = \emptyset</code>, which matches nothing. The derivatives of <code class="language-math math-inline">P</code> fall into three classes up to equivalence, <code class="language-math math-inline">P</code>, <code class="language-math math-inline">b P</code> and <code class="language-math math-inline">\emptyset</code>, and these are the states of the minimal automaton of Myhill–Nerode.</p>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-nar-regex-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Matching by derivatives is how Mathlib decides membership in the language of a regular expression. The module of this thread defines expressions, their languages and derivatives.</p>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-guide-regex"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/RegularExpressions.html"><code>RegularExpressions</code></a> defines regular expressions with empty, epsilon, letter, sum, concatenation and star, their language by structural recursion into the Kleene algebra of languages, and Brzozowski's derivatives. It defines a matching algorithm by derivatives and proves it correct, which makes membership in the language of a regular expression decidable by computation.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:04-automata-and-formal-languages-languages">languages</a>.</p>
+</div>
+<p><a id="sec:04-automata-and-formal-languages-myhill"></a></p>
+<h3>The Myhill–Nerode theorem</h3>
+<p><a id="prose:04-automata-and-formal-languages-nar-myhill-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The automata above depend on choices, but a regular language has a canonical automaton. Its states are the left quotients of the language, the sets of continuations of each prefix, and regularity means exactly that there are finitely many.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:myhill-nerode"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>The Myhill–Nerode theorem.</strong> A language <code class="language-math math-inline">L</code> is regular if and only if it has finitely many left quotients <code class="language-math math-inline">u^{-1}L = \{v : uv \in L\}</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Language.isRegular_iff_finite_range_leftQuotient</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-nar-myhill-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The theorem gives a way to prove non-regularity without pumping, by exhibiting infinitely many distinct quotients, and a way to minimise automata, by identifying states with the same quotient. The module of this thread contains the theorem and the quotient automaton.</p>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-guide-myhill"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/MyhillNerode.html"><code>MyhillNerode</code></a> characterises regular languages intrinsically, without reference to an automaton: a language is regular exactly when it has finitely many left quotients. The proof builds the automaton of left quotients, which is the minimal deterministic automaton, and the theorem gives the standard method for proving a language not regular, by exhibiting infinitely many pairwise distinct quotients.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:04-automata-and-formal-languages-dfa-nfa">finite automata</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volume.</p>
+</div>
+<p><a id="sec:04-automata-and-formal-languages-cfg"></a></p>
+<h3>Context-free grammars</h3>
+<p><a id="prose:04-automata-and-formal-languages-nar-cfg-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Context-free grammars generate languages by rewriting nonterminal symbols, and they describe the syntax of programming languages and of arithmetic expressions. They are strictly more powerful than automata, since the grammar <code class="language-math math-inline">S \to aSb \mid \varepsilon</code> generates the language of words <code class="language-math math-inline">a^n b^n</code>.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:cfl-reverse"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>Context-free languages are closed under reversal.</strong> If <code class="language-math math-inline">L</code> is generated by a context-free grammar, then so is the language of reversed words of <code class="language-math math-inline">L</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Language.IsContextFree.reverse</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-nar-cfg-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Closure under reversal is one of the few closure properties of context-free languages currently in Mathlib. The module of this thread defines grammars, derivations and generated languages, on which pushdown automata and parsing algorithms can later be built.</p>
+</div>
+<p><a id="prose:04-automata-and-formal-languages-guide-cfg"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/ContextFreeGrammar.html"><code>ContextFreeGrammar</code></a> defines context-free grammars, their rewriting relation and derivations, the language generated from the start symbol, and the class of context-free languages. It proves that context-free languages are closed under reversal, by reversing every rule. The theory of pushdown automata and the pumping lemma for context-free languages are not yet in Mathlib.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:04-automata-and-formal-languages-languages">languages</a>.</p>
+</div>
+<p><a id="sec:04-automata-and-formal-languages-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:04-automata-and-formal-languages-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Computability.ContextFreeGrammar</code></td>
+<td>Context-Free Grammars</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/ContextFreeGrammar.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.DFA</code></td>
+<td>Deterministic Finite Automata</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/DFA.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.EpsilonNFA</code></td>
+<td>Epsilon Nondeterministic Finite Automata</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/EpsilonNFA.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.Language</code></td>
+<td>Languages</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/Language.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.MyhillNerode</code></td>
+<td>Myhill–Nerode theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/MyhillNerode.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.NFA</code></td>
+<td>Nondeterministic Finite Automata</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/NFA.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.RegularExpressions</code></td>
+<td>Regular Expressions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/RegularExpressions.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:05-analysis-of-algorithms"></a></p>
+<h2>Analysis of algorithms</h2>
+<p><a id="sec:05-analysis-of-algorithms-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:05-analysis-of-algorithms-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Divide-and-conquer algorithms split a problem of size <code class="language-math math-inline">n</code> into smaller pieces, solve them recursively and combine the answers, and their running time satisfies a recurrence of the form <code class="language-math math-inline">T(n) = \sum_i a_i T(b_i n) + g(n)</code>. Mergesort, Karatsuba multiplication and the fast Fourier transform are all of this kind. The Akra–Bazzi theorem gives the order of growth of the solution directly from the coefficients and the cost <code class="language-math math-inline">g</code> of combining, generalising the master theorem taught in algorithms courses to unequal splits and to sizes rounded to integers. It is the first result of the analysis of algorithms in Mathlib and connects the computability library with asymptotic analysis.</p>
+<p><strong>Key results.</strong> <a href="#thm:akra-bazzi">The Akra–Bazzi theorem</a>.</p>
+<p>This chapter is part of <em>Computability</em>. Its order of subjects follows best practice (definitions before use; one subject per chapter).</p>
+<p>It follows one thread, <a href="#sec:05-analysis-of-algorithms-akra-bazzi">the Akra–Bazzi theorem</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 3 modules of <code>Mathlib.Computability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:05-analysis-of-algorithms-akra-bazzi"></a></p>
+<h3>The Akra–Bazzi theorem</h3>
+<p><a id="prose:05-analysis-of-algorithms-nar-akra-bazzi-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A divide-and-conquer algorithm reduces a problem of size <code class="language-math math-inline">n</code> to smaller problems of sizes about <code class="language-math math-inline">b_i n</code> and pays a cost <code class="language-math math-inline">g(n)</code> to split and combine. Its running time satisfies a recurrence whose solution, up to constants, is given by a single formula.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:akra-bazzi"></a>
+<a class="fa-block-kind" href="../../en/mathlib-computability/assets/#theorem" title="Every teorema in this document">Teorema</a> <strong>The Akra–Bazzi theorem.</strong> Let <code class="language-math math-inline">T(n) = \sum_{i} a_i T(r_i(n)) + g(n)</code> for large <code class="language-math math-inline">n</code>, where <code class="language-math math-inline">a_i > 0</code>, <code class="language-math math-inline">r_i(n) = b_i n + O(n/\log^2 n)</code> with <code class="language-math math-inline">0 &#x3C; b_i &#x3C; 1</code>, and <code class="language-math math-inline">g</code> grows polynomially. Let <code class="language-math math-inline">p</code> be the unique real number with <code class="language-math math-inline">\sum_i a_i b_i^p = 1</code>. Then</p>
+<pre><code class="language-math math-display">T(n) = \Theta\Big(n^p \Big(1 + \sum_{u &#x3C; n} \frac{g(u)}{u^{p+1}}\Big)\Big).</code></pre>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>AkraBazziRecurrence.isTheta_asympBound</code>.</p>
+</div>
+</div>
+<p><a id="prose:05-analysis-of-algorithms-nar-akra-bazzi-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The theorem reduces the analysis to two computations: solving <code class="language-math math-inline">\sum_i a_i b_i^p = 1</code> for the exponent <code class="language-math math-inline">p</code>, and estimating one sum. Mergesort is the standard example, with two halves and a linear merge.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:mergesort"></a>
+<span class="fa-block-kind">Ejemplo</span> Mergesort sorts <code class="language-math math-inline">n</code> items by sorting the halves of sizes <code class="language-math math-inline">\lceil n/2\rceil</code> and <code class="language-math math-inline">\lfloor n/2 \rfloor</code> and merging them in linear time, so <code class="language-math math-inline">T(n) = T(\lceil n/2 \rceil) + T(\lfloor n/2 \rfloor) + n</code>. Here <code class="language-math math-inline">a_1 = a_2 = 1</code> and <code class="language-math math-inline">b_1 = b_2 = 1/2</code>, so <code class="language-math math-inline">\sum a_i b_i^p = 2 \cdot 2^{-p} = 1</code> gives <code class="language-math math-inline">p = 1</code>. The sum <code class="language-math math-inline">\sum_{u&#x3C;n} u/u^2</code> is the harmonic sum, about <code class="language-math math-inline">\log n</code>, so the theorem gives <code class="language-math math-inline">T(n) = \Theta(n \log n)</code>. The rounding to integers is the kind of perturbation the theorem allows.</p>
+</div>
+<p><a id="prose:05-analysis-of-algorithms-nar-akra-bazzi-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>When there are more subproblems than the split ratio compensates, the exponent exceeds one and the recursion rather than the combining step dominates. Karatsuba's multiplication algorithm is of this kind.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:karatsuba"></a>
+<span class="fa-block-kind">Ejemplo</span> <strong>Karatsuba multiplication.</strong> Karatsuba multiplies two <code class="language-math math-inline">n</code>-digit numbers with three multiplications of half the size and linear extra work, so <code class="language-math math-inline">T(n) = 3T(n/2) + O(n)</code>. The exponent solves <code class="language-math math-inline">3 \cdot 2^{-p} = 1</code>, so <code class="language-math math-inline">p = \log_2 3 \approx 1.585</code>. Since <code class="language-math math-inline">p > 1</code> the sum <code class="language-math math-inline">\sum_{u&#x3C;n} u/u^{p+1}</code> converges, and <code class="language-math math-inline">T(n) = \Theta(n^{\log_2 3})</code>, better than the <code class="language-math math-inline">n^2</code> of schoolbook multiplication. When the combining cost dominates, as for <code class="language-math math-inline">T(n) = T(n/2) + n</code> with <code class="language-math math-inline">p = 0</code>, the sum is of order <code class="language-math math-inline">n</code> and the theorem gives <code class="language-math math-inline">\Theta(n)</code>.</p>
+</div>
+<p><a id="prose:05-analysis-of-algorithms-nar-akra-bazzi-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The proof relies on asymptotic analysis from the <a href="../../en/mathlib-analysis/index.html">analysis volume</a>, in particular the <code class="language-math math-inline">\Theta</code> notation and estimates for sums by integrals. The modules of this thread set up the recurrence and prove the theorem.</p>
+</div>
+<p><a id="prose:05-analysis-of-algorithms-guide-akra-bazzi"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/AkraBazzi/GrowsPolynomially.html"><code>AkraBazzi.GrowsPolynomially</code></a> defines the growth condition on the combining cost <code class="language-math math-inline">g</code>: its values over an interval <code class="language-math math-inline">[bn, n]</code> stay within constant multiples of <code class="language-math math-inline">g(n)</code>, which holds for polynomials and for <code class="language-math math-inline">n^k \log n</code> but not for exponentials, and develops its closure properties. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/AkraBazzi/SumTransform.html"><code>AkraBazzi.SumTransform</code></a> sets up the recurrence, the exponent <code class="language-math math-inline">p</code> with <code class="language-math math-inline">\sum_i a_i b_i^p = 1</code>, the smoothing function <code class="language-math math-inline">1/\log n</code> used in the induction and the sum transform <code class="language-math math-inline">n^p \sum_{u&#x3C;n} g(u)/u^{p+1}</code>. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/AkraBazzi/AkraBazzi.html"><code>AkraBazzi.AkraBazzi</code></a> proves the matching upper and lower bounds by strong induction and concludes that the solution is <code class="language-math math-inline">\Theta</code> of the asymptotic bound.</p>
+<p>Judging by what these modules import, this part draws on the <a href="../../en/mathlib-analysis/index.html#chap:front-matter">Analysis</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
+</div>
+<p><a id="sec:05-analysis-of-algorithms-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:05-analysis-of-algorithms-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Computability.AkraBazzi.AkraBazzi</code></td>
+<td>Divide-and-conquer recurrences and the Akra-Bazzi theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/AkraBazzi/AkraBazzi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.AkraBazzi.GrowsPolynomially</code></td>
+<td>Akra-Bazzi theorem: the polynomial growth condition</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/AkraBazzi/GrowsPolynomially.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Computability.AkraBazzi.SumTransform</code></td>
+<td>Akra-Bazzi theorem: the sum transform</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Computability/AkraBazzi/SumTransform.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:computability-back-matter"></a></p>
+<h2>Open problems and references</h2>
+<p><a id="sec:computability-open-problems"></a></p>
+<h3>Open problems</h3>
+<p><a id="prose:computability-open-problems"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Open problems.</strong></p>
+<p><strong>P versus NP.</strong> Mathlib defines polynomial-time computation by Turing machines (<code>Turing.TM2ComputableInPolyTime</code>) but not yet the classes P and NP. Whether every problem whose solutions can be checked in polynomial time can be solved in polynomial time is the central open problem of complexity theory, and a formal statement in Mathlib would need nondeterministic machines and polynomial-time reductions.</p>
+<p><strong>Post's problem in Lean.</strong> Friedberg and Muchnik showed that there are recursively enumerable sets strictly between the computable sets and the halting set in Turing degree, by the priority method. Mathlib has Turing reducibility and degrees but not this construction, which is a test of how well the library supports infinite-injury style arguments.</p>
+<p><strong>The busy beaver function.</strong> The values <code class="language-math math-inline">\Sigma(n)</code> of the maximal number of steps of a halting <code class="language-math math-inline">n</code>-state two-symbol machine grow faster than every computable function. The value for five states, <code class="language-math math-inline">47{,}176{,}870</code>, was established in 2024 by the bbchallenge collaboration with a proof checked in Coq; <code class="language-math math-inline">\Sigma(6)</code> is unknown and is known to encode open problems of Collatz type.</p>
+</div>
+<p><a id="sec:computability-references"></a></p>
+<h3>References</h3>
+<p><a id="prose:computability-references"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>References.</strong></p>
+<ul>
+<li>M. Akra and L. Bazzi, On the solution of linear recurrence equations. <em>Comput. Optim. Appl.</em> 10 (1998), 195–210.</li>
+<li>W. Ackermann, Zum Hilbertschen Aufbau der reellen Zahlen. <em>Math. Ann.</em> 99 (1928), 118–133.</li>
+<li>J. A. Brzozowski, Derivatives of regular expressions. <em>J. ACM</em> 11 (1964), 481–494.</li>
+<li>M. Carneiro, Formalizing computability theory via partial recursive functions. <em>ITP 2019</em>, LIPIcs 141, 12:1–12:17.</li>
+<li>J. E. Hopcroft, R. Motwani and J. D. Ullman, <em>Introduction to Automata Theory, Languages, and Computation</em>. 3rd ed., Addison-Wesley 2006.</li>
+<li>S. C. Kleene, On notation for ordinal numbers. <em>J. Symbolic Logic</em> 3 (1938), 150–155.</li>
+<li>A. Nerode, Linear automaton transformations. <em>Proc. Amer. Math. Soc.</em> 9 (1958), 541–544.</li>
+<li>H. G. Rice, Classes of recursively enumerable sets and their decision problems. <em>Trans. Amer. Math. Soc.</em> 74 (1953), 358–366.</li>
+<li>M. Sipser, <em>Introduction to the Theory of Computation</em>. 3rd ed., Cengage 2013.</li>
+<li>R. I. Soare, <em>Turing Computability</em>. Springer 2016.</li>
+<li>A. M. Turing, On computable numbers, with an application to the Entscheidungsproblem. <em>Proc. London Math. Soc.</em> (2) 42 (1937), 230–265.</li>
+<li>The mathlib Community, The Lean mathematical library. <em>CPP 2020</em>, 367–381.</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>
