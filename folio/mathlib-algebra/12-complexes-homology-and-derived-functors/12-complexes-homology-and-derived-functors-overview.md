@@ -4,7 +4,7 @@ Homological algebra grew from the homology of topological spaces (Poincaré, Noe
 
 A chain complex is a sequence of maps whose consecutive composites vanish; its homology measures the failure of exactness. Derived functors measure how far a functor is from being exact.
 
-This chapter is part of *Homological algebra (Bourbaki, Algèbre X)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X.
+This chapter is part of *Homological algebra (Bourbaki, Algèbre X)*. Its order of subjects follows *Algèbre* \cite[chap. X]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 5 threads in turn: [chain complexes and complex shapes](#sec:12-complexes-homology-and-derived-functors-complexes), [short complexes and homology](#sec:12-complexes-homology-and-derived-functors-short), [chain homotopies and the homotopy category](#sec:12-complexes-homology-and-derived-functors-homotopy), [the derived category and Ext](#sec:12-complexes-homology-and-derived-functors-derived) and [spectral objects and spectral sequences](#sec:12-complexes-homology-and-derived-functors-spectral). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

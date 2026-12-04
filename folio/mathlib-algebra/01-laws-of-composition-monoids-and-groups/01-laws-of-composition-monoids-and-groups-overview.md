@@ -4,7 +4,7 @@ Groups were isolated in the nineteenth century from three sources at once: permu
 
 A law of composition on a set is a map from pairs of its elements back into the set. Requiring associativity and a neutral element gives monoids, and requiring inverses gives groups. Everything later in the volume is built on these structures, written multiplicatively or, when the law is commutative, additively.
 
-This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §1–§4.
+This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §1–§4]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 6 threads in turn: [the algebraic hierarchy: semigroups to groups](#sec:01-laws-of-composition-monoids-and-groups-hier), [submonoids, subgroups and their lattices](#sec:01-laws-of-composition-monoids-and-groups-sub), [divisibility, primes and gcd monoids](#sec:01-laws-of-composition-monoids-and-groups-div), [free and presented monoids and groups](#sec:01-laws-of-composition-monoids-and-groups-free), [torsors and translation-equivariant maps](#sec:01-laws-of-composition-monoids-and-groups-torsor) and [tropical semirings, quandles and symmetrisation](#sec:01-laws-of-composition-monoids-and-groups-exotic). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

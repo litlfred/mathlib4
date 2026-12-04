@@ -4,7 +4,7 @@ Finite sums and products over finite sets, $\sum_{i \in s} f(i)$ and $\prod_{i \
 
 A finite family of elements of a commutative monoid has a well-defined product, independent of order and grouping. This chapter defines the notation $\sum_{i\in s} f(i)$ and $\prod_{i\in s} f(i)$ over finite sets and proves its rules of manipulation.
 
-This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §1, no. 2.
+This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §1, no. 2]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 3 threads in turn: [finite sums and products](#sec:05-finite-sums-and-products-bigops), [sums and products in rings and fields](#sec:05-finite-sums-and-products-ring) and [finitely supported sums](#sec:05-finite-sums-and-products-finsupp). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

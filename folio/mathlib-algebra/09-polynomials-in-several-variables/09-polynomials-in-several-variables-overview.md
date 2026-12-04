@@ -4,7 +4,7 @@ Polynomials in several variables describe curves, surfaces and algebraic varieti
 
 Polynomials in a family of variables form the free commutative algebra on that family. The chapter treats degrees, homogeneous components, renaming of variables and symmetric polynomials.
 
-This chapter is part of *Polynomials (Bourbaki, Algèbre IV)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IV, §1.
+This chapter is part of *Polynomials (Bourbaki, Algèbre IV)*. Its order of subjects follows *Algèbre* \cite[chap. IV, §1]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows one thread, [polynomials in several variables](#sec:09-polynomials-in-several-variables-mv). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

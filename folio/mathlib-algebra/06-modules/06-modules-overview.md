@@ -4,7 +4,7 @@ A module is a vector space whose scalars come from a ring instead of a field. Th
 
 A module over a ring is a commutative group on which the ring acts by scalars. Vector spaces are the modules over a field. The chapter covers direct sums, exact sequences and the five lemma.
 
-This chapter is part of *Linear algebra over a ring (Bourbaki, Algèbre II–III)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §1–§2.
+This chapter is part of *Linear algebra over a ring (Bourbaki, Algèbre II–III)*. Its order of subjects follows *Algèbre* \cite[chap. II, §1–§2]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 7 threads in turn: [modules](#sec:06-modules-module), [submodules and their lattice](#sec:06-modules-submodule), [linear maps and equivalences](#sec:06-modules-linmap), [exact sequences, the five lemma and colimits of modules](#sec:06-modules-exact), [direct sums](#sec:06-modules-directsum), [torsion, presentations and localized modules](#sec:06-modules-struct) and [lattices in real vector spaces](#sec:06-modules-zlattice). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -4,7 +4,7 @@ Inequalities need an order compatible with the algebra: adding to both sides pre
 
 An ordered group is a group with an order that is preserved by the law of composition. Ordered rings and fields add the requirement that products of positive elements are positive, which is what makes the real numbers an ordered field.
 
-This chapter is part of *Ordered algebraic structures (Bourbaki, Algèbre VI)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VI, §1–§2.
+This chapter is part of *Ordered algebraic structures (Bourbaki, Algèbre VI)*. Its order of subjects follows *Algèbre* \cite[chap. VI, §1–§2]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 5 threads in turn: [ordered monoids and groups](#sec:10-ordered-groups-rings-and-fields-monoid), [ordered rings and fields](#sec:10-ordered-groups-rings-and-fields-ring), [archimedean structure, floor and rounding](#sec:10-ordered-groups-rings-and-fields-arch), [ordered modules](#sec:10-ordered-groups-rings-and-fields-module) and [ordered sums, intervals and antidiagonals](#sec:10-ordered-groups-rings-and-fields-sums). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

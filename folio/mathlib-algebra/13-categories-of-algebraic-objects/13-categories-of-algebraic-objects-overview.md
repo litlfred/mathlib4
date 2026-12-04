@@ -2,7 +2,7 @@ Groups, rings and modules each form a category: objects together with the struct
 
 Groups, rings, modules and algebras each form a category. Placing them in this setting gives limits, colimits and adjunctions such as the free–forgetful pair.
 
-This chapter is part of *Homological algebra (Bourbaki, Algèbre X)*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), §1.1 (examples).
+This chapter is part of *Homological algebra (Bourbaki, Algèbre X)*. Its order of subjects follows *Category Theory in Context* \cite[§1.1 (examples)]{riehl-context}.
 
 It follows 6 threads in turn: [bundled algebraic categories](#sec:13-categories-of-algebraic-objects-basics), [categories of monoids and groups](#sec:13-categories-of-algebraic-objects-grp), [categories of rings and algebras](#sec:13-categories-of-algebraic-objects-ring), [module categories](#sec:13-categories-of-algebraic-objects-modcat), [presheaves and sheaves of modules](#sec:13-categories-of-algebraic-objects-sheafmod) and [coalgebras, bialgebras and hopf algebras as categories](#sec:13-categories-of-algebraic-objects-hopf). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

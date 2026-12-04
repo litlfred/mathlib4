@@ -4,7 +4,7 @@ Groups are met in practice as groups of transformations: symmetries of a polygon
 
 A monoid acts on a set when each of its elements moves the points of the set, compatibly with the law of composition. Scalar multiplication on a module and the action of a group on its own subsets are both actions in this sense.
 
-This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §5.
+This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §5]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [group and monoid actions](#sec:03-actions-actions) and [pointwise operations on sets](#sec:03-actions-pointwise). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

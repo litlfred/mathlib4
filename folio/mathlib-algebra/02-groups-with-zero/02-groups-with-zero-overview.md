@@ -4,7 +4,7 @@ A field is a group under multiplication once zero is removed. Mathlib packages t
 
 A group with zero is a monoid that becomes a group once an absorbing zero is set aside. The nonzero elements of a field under multiplication are the model case. Stating division and cancellation here once lets rings and fields reuse them.
 
-This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §9 (rings and fields).
+This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §9 (rings and fields)]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [monoids and groups with zero](#sec:02-groups-with-zero-gwz) and [actions of groups with zero](#sec:02-groups-with-zero-action). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
