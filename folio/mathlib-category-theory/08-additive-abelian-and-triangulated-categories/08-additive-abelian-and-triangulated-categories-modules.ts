@@ -125,7 +125,7 @@ export default prose({
     "mod-mathlib-categorytheory-preadditive-additivefunctor",
     "mod-mathlib-categorytheory-preadditive-basic",
     "mod-mathlib-categorytheory-preadditive-biproducts",
-    "mod-mathlib-categorytheory-preadditive-commgrp_",
+    "mod-mathlib-categorytheory-preadditive-commgrp-",
     "mod-mathlib-categorytheory-preadditive-comma",
     "mod-mathlib-categorytheory-preadditive-eilenbergmoore",
     "mod-mathlib-categorytheory-preadditive-endofunctor",
