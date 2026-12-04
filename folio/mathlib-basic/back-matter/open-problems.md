@@ -2,4 +2,4 @@
 
 **Coercions and unification.** The classes of chapter 2 make bundled maps usable as functions, but the coercion is not always found by elaboration, and lemmas about it must be stated with care to be usable by the simplifier. Improving the interaction between coercions, the simplifier and unification is an open engineering problem for every large library of formalised algebra.
 
-**Computable analysis.** The reals of chapter 3 are not computable: equality is undecidable and their arithmetic relies on classical logic. Exact real arithmetic with verified algorithms, linked to `Real` by a proved equivalence, would let numerical facts be established by evaluation, but no such library is yet connected to Mathlib.
+**Computable analysis.** The :refterm[reals]{#real} of chapter 3 are not computable: equality is undecidable and their arithmetic relies on classical logic. Exact real arithmetic with verified algorithms, linked to `Real` by a proved equivalence, would let numerical facts be established by evaluation, but no such library is yet connected to Mathlib.

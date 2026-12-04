@@ -1,1 +1,1 @@
-The method is to find an injection into a type already known to be countable. Pairs of natural numbers provide the first nontrivial example, and they show how arithmetic supplies the needed injection.
+The method is to find an injection into a type already known to be :refterm[countable]{#countable}. Pairs of natural numbers provide the first :refterm[nontrivial]{#nontrivial} example, and they show how arithmetic supplies the needed injection.

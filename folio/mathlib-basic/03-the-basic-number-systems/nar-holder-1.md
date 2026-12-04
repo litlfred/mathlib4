@@ -1,1 +1,1 @@
-Hölder's inequality bounds the integral of a product by norms of the factors, and its exponents must be related. Mathlib names the relation once, for real, nonnegative real and extended exponents, so that the inequality and its consequences can share it.
+Hölder's inequality bounds the integral of a product by norms of the factors, and its exponents must be related. Mathlib names the relation once, for :refterm[real]{#real}, nonnegative real and extended exponents, so that the inequality and its consequences can share it.

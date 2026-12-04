@@ -1,1 +1,1 @@
-Between function-like and equivalence-like types sits the class of embedding-like types, whose maps are injective. Every equivalence-like type belongs to it, so the injectivity of isomorphisms comes for free from the following statement.
+Between :refterm[function-like]{#dfun-like} and :refterm[equivalence-like]{#equiv-like} types sits the class of embedding-like types, whose maps are [injective](../mathlib-logic/index.html#term-injective). Every equivalence-like type belongs to it, so the injectivity of isomorphisms comes for free from the following statement.

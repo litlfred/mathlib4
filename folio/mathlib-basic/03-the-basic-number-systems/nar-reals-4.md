@@ -1,1 +1,1 @@
-Completeness also characterises the reals among ordered groups. Any archimedean ordered abelian group, in which no positive element is infinitely small compared with another, can be measured against a fixed unit, and the measurement uses suprema of rationals.
+Completeness also characterises the :refterm[reals]{#real} among ordered [groups](../mathlib-algebra/index.html#term-group). Any archimedean ordered abelian group, in which no positive element is infinitely small compared with another, can be measured against a fixed unit, and the measurement uses suprema of rationals.

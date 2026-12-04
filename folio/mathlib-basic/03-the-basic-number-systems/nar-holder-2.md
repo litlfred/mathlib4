@@ -1,1 +1,1 @@
-The most important pair of conjugate exponents is the symmetric one. It corresponds to the Hilbert space case, where Hölder's inequality reduces to the Cauchy–Schwarz inequality, and its verification is a computation with reciprocals.
+The most important pair of :refterm[conjugate exponents]{#holder-conjugate} is the symmetric one. It corresponds to the Hilbert space case, where Hölder's inequality reduces to the Cauchy–Schwarz inequality, and its verification is a computation with reciprocals.

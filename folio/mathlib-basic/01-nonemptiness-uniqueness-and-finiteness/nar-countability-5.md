@@ -1,1 +1,1 @@
-A total decoding is an inverse to the encoding, so a denumerable type is just a relabelling of the natural numbers. The following equivalence is how statements about the natural numbers are transferred to every denumerable type.
+A total decoding is an inverse to the encoding, so a :refterm[denumerable]{#denumerable} type is just a relabelling of the natural numbers. The following equivalence is how statements about the natural numbers are transferred to every denumerable type.

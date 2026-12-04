@@ -1,1 +1,1 @@
-A subsingleton that is also nonempty has exactly one element. Mathlib gives this situation its own structure, which carries the element as data so that it can be used as a default value in definitions.
+A :refterm[subsingleton]{#subsingleton} that is also :refterm[nonempty]{#nonempty} has exactly one element. Mathlib gives this situation its own structure, which carries the element as data so that it can be used as a default value in definitions.

@@ -1,1 +1,1 @@
-To return from the extended nonnegative reals to ordinary real numbers, Mathlib uses a truncation that sends infinity to zero. It is compatible with addition as long as no infinite value is involved, which is the content of the following statement.
+To return from the :refterm[extended nonnegative reals]{#ennreal} to ordinary :refterm[real numbers]{#real}, Mathlib uses a truncation that sends infinity to zero. It is compatible with addition as long as no infinite value is involved, which is the content of the following statement.

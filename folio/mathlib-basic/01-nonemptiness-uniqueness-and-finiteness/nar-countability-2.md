@@ -1,1 +1,1 @@
-As for finiteness, the decisive property is that countability passes backwards along injective maps. Combined with explicit injections into the natural numbers, this single lemma produces countability for products, sums, lists and the rational numbers.
+As for finiteness, the decisive property is that countability passes backwards along [injective](../mathlib-logic/index.html#term-injective) maps. Combined with explicit injections into the natural numbers, this single lemma produces countability for products, sums, lists and the rational numbers.

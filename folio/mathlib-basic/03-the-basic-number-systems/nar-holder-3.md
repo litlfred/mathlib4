@@ -1,1 +1,1 @@
-Conjugate exponents organise the duality of $L^p$ spaces, proved in the [measure theory volume](../mathlib-measure-theory/index.html). The modules of this thread define Hölder triples and conjugate exponents and prove their algebraic identities.
+:refterm[Conjugate exponents]{#holder-conjugate} organise the duality of $L^p$ spaces, proved in the [measure theory volume](../mathlib-measure-theory/index.html). The modules of this thread define Hölder triples and conjugate exponents and prove their algebraic identities.
