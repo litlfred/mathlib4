@@ -1,0 +1,1 @@
+The boundedness hypothesis cannot be dropped, and the doubling strategy shows what goes wrong: a stopping time that is finite but unbounded, with unbounded losses before it, appears to beat a fair game.

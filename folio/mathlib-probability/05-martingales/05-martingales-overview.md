@@ -1,12 +1,11 @@
+A :refterm[martingale]{#martingale} is the mathematical form of a fair game: given everything known at time $n$, the expected value at time $n+1$ is the value at time $n$. Lévy introduced the idea and Doob (1953) made it the central tool of probability, with three theorems: martingales bounded in $L^1$ converge, no stopping rule turns a fair game into a favourable one, and the running maximum is controlled by the final value. Mathlib develops martingales, submartingales and supermartingales in discrete time with respect to a filtration, together with stopping times and upcrossing counts.
+
+**Key results.** [The optional stopping theorem](#thm:optional-stopping); [Doob's martingale convergence theorem](#thm:martingale-convergence).
+
 A martingale is a process whose conditional expectation of the next value is the current one. Doob's convergence and optional stopping theorems hold.
 
-This chapter is part of *Probability (Durrett)*. Its order of subjects follows R. Durrett, *Probability: Theory and Examples* (CUP; author's free edition), chap. 4.
+This chapter is part of *Probability (Durrett)*. Its order of subjects follows *Probability: Theory and Examples* \cite[chap. 4]{durrett-pte}.
 
-Its principal modules describe themselves as follows.
-
-- **Martingales** (`Mathlib.Probability.Martingale.Basic`): A family of functions `f : ι → Ω → E` is a martingale with respect to a filtration `ℱ` if every `f i` is integrable, `f` is strongly adapted with respect to `ℱ` and for all `i ≤ j`, `μ[f j | ℱ i] =ᵐ[μ] f i`.
-- **Generalized Borel-Cantelli lemma** (`Mathlib.Probability.Martingale.BorelCantelli`): This file proves Lévy's generalized Borel-Cantelli lemma which is a generalization of the Borel-Cantelli lemmas.
-- **Martingale convergence theorems** (`Mathlib.Probability.Martingale.Convergence`): The martingale convergence theorems are a collection of theorems characterizing the convergence of a martingale provided it satisfies some boundedness conditions.
-- **Doob's upcrossing estimate** (`Mathlib.Probability.Martingale.Upcrossing`).
+It follows one thread, [martingales, stopping and convergence](#sec:05-martingales-martingales). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 7 modules of `Mathlib.Probability`, listed with links to their Lean documentation at the end of the chapter.

@@ -1,0 +1,1 @@
+Together with the first Borel–Cantelli lemma of the [measure theory volume](../mathlib-measure-theory/index.html) this gives a complete dichotomy for :refterm[independent]{#independent} events, which the following example applies to runs in coin tossing.

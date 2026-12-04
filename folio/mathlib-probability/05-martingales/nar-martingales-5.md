@@ -1,0 +1,1 @@
+Optional stopping also controls the whole path of a submartingale by its endpoint. Stopping at the first time the process exceeds a level gives Doob's maximal inequality, a uniform bound that is the :refterm[martingale]{#martingale} form of Kolmogorov's inequality.

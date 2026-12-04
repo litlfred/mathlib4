@@ -1,0 +1,1 @@
+The variance controls how far a variable strays from its mean. Chebyshev's inequality makes this quantitative with a bound that uses nothing but the variance, and it is the key step in the weak law of large numbers.

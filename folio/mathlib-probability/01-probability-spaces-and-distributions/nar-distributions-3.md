@@ -1,0 +1,1 @@
+The Poisson [limit](../mathlib-category-theory/index.html#term-limit) explains why counts of rare events, from radioactive decays to typing errors, follow Poisson laws. In infinite dimensions Gaussian [measures](../mathlib-measure-theory/index.html#term-measure) are the basic objects of stochastic analysis, and Fernique showed that their tails are as thin as in one dimension.

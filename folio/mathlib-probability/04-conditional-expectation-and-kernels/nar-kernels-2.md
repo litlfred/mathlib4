@@ -1,0 +1,1 @@
+The modules of this thread build :refterm[kernels]{#kernel} from [measures](../mathlib-measure-theory/index.html#term-measure), functions and densities, compose them, form their products, and prove the Ionescu-Tulcea theorem, which constructs the law of a Markov chain on infinitely many steps from its transition kernels.
