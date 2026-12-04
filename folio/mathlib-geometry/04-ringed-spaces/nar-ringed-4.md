@@ -1,0 +1,1 @@
+Basic open sets form a basis of the Zariski topology on the spectrum of a ring, which is how schemes are built in the [algebraic geometry volume](../mathlib-algebraic-geometry/index.html). The module of this thread defines ringed spaces and basic open sets.

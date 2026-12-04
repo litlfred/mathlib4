@@ -1,0 +1,1 @@
+The pullback is constructed explicitly as the restriction of $Y$ to the open subset $g^{-1}(f(X))$. A morphism from a presheafed space $W$ to $X$ and one to $Y$ that agree in $Z$ factor uniquely through this restriction, because $f$ identifies $X$ with the restriction of $Z$ to $f(X)$ (`isoRestrict`).

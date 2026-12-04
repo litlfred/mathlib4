@@ -1,0 +1,1 @@
+A map between manifolds is differentiable when its expression in charts is differentiable, and its derivative at a point is a linear map between tangent spaces. The derivative inherits the chain rule from the Fréchet derivative of the [analysis volume](../mathlib-analysis/index.html).

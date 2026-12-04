@@ -1,0 +1,1 @@
+Ptolemy used his theorem to build his table of chords, the ancestor of the sine table. For a rectangle it reduces to Pythagoras' theorem, which shows that the first theorem of the chapter is a degenerate case of the cyclic one.

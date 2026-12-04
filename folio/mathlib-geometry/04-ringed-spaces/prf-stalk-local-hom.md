@@ -1,0 +1,1 @@
+This is part of the definition of a morphism of locally ringed spaces; Mathlib's morphisms are morphisms of sheafed spaces together with a proof of the locality condition, and the statement extracts it. The condition is what makes evaluation of functions at points compatible with pullback.

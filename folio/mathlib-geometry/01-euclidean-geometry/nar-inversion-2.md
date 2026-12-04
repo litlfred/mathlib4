@@ -1,0 +1,1 @@
+Inversion is not an isometry, but its effect on distances is given by an exact formula, which shows that it shrinks distances far from the centre and expands them near it, with the product of the distances to the centre as the scaling factor.

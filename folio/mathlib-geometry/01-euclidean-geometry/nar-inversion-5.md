@@ -1,0 +1,1 @@
+The derivative of inversion at every point is a scaled reflection, so inversion preserves angles, and conformal maps of the plane are the subject of complex analysis in the [analysis volume](../mathlib-analysis/index.html). The modules of this thread define inversion, compute images of spheres and compute its derivative.

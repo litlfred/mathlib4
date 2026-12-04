@@ -1,0 +1,1 @@
+The standard simplex embeds in $R^M$ as the set of weight vectors with nonnegative entries summing to $1$. Each entry lies in $[0, 1]$, so the simplex is a closed subset of the compact product $[0, 1]^M$; it is closed because it is cut out by the continuous equations and inequalities defining probability vectors.

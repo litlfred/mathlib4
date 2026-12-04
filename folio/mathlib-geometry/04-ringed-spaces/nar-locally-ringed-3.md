@@ -1,0 +1,1 @@
+Every point of a locally ringed space has a residue field, and a section has a value there. The value is nonzero exactly at the points of the basic open set, which identifies $D(f)$ with the nonvanishing locus as in the classical case.

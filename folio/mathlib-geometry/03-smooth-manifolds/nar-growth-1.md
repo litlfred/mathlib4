@@ -1,0 +1,1 @@
+A finitely generated group becomes a metric space once a generating set is fixed, and geometric group theory studies the large-scale geometry of this space. The word length is the basic quantity, and it behaves like a norm.

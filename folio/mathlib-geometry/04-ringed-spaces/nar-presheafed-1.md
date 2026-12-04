@@ -1,0 +1,1 @@
+Ringed spaces study a space through the functions on its open sets, organised as a sheaf, and they are the common language of manifolds, complex analytic spaces and schemes. Mathlib builds them in stages over the sheaves of the [topology volume](../mathlib-topology/index.html), and the most useful general construction is gluing along open immersions.

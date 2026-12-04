@@ -1,0 +1,1 @@
+In charts the manifold derivative is the Fréchet derivative of the map written in coordinates, read through the derivatives of the chart maps. The chart at $f(x)$ appears twice, once as the target chart of $f$ and once as the source chart of $g$, and it cancels; what remains is the chain rule for Fréchet derivatives in normed spaces.

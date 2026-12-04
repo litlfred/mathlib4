@@ -1,0 +1,1 @@
+Equal sides opposite equal angles is the content of the law of sines, and the converse direction for a pair of sides is Euclid's proposition on isosceles triangles, the pons asinorum, which Mathlib proves directly from the inner product.

@@ -1,0 +1,1 @@
+The inscribed angle at $p_2$ is half the central angle subtending $p_1 p_3$, or its supplement, and both have the same sine. In the isosceles triangle formed by the centre, $p_1$ and $p_3$, the chord $p_1 p_3$ has length $2R \sin$ of half the central angle, which is the claim.

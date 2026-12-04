@@ -1,0 +1,1 @@
+In $\mathbb{Z}$ with $X = \{-1, 0, 1\}$, the set $X^n$ is $\{-n, \dots, n\}$ with $2n + 1$ elements, so the integers grow linearly. In the free group on two generators the ball of radius $n$ for the word metric has $2 \cdot 3^n - 1$ elements, exponential growth. Gromov's theorem, not yet in Mathlib, says that polynomial growth characterises virtually nilpotent groups.

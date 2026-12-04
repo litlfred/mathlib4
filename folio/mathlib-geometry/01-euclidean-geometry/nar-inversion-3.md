@@ -1,0 +1,1 @@
+Applied to three points, the distance formula turns Ptolemy's theorem into the triangle inequality, which is one classical proof of Ptolemy's inequality. Its geometric consequence is that inversion maps spheres through the centre to hyperplanes.

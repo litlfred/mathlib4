@@ -1,0 +1,1 @@
+With $x = p_2 - p_1$ and $y = p_3 - p_1$ of equal norm, the cosines of the two base angles are $\langle -x, y - x\rangle / (\|x\|\|y - x\|)$ and $\langle -y, x - y\rangle/(\|y\|\|x - y\|)$. Expanding, both numerators equal $\|x\|^2 - \langle x, y\rangle$ because $\|x\| = \|y\|$, so the cosines and hence the angles agree.

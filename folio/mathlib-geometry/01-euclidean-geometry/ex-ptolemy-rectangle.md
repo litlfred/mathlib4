@@ -1,0 +1,1 @@
+For a rectangle with sides $a$ and $b$ inscribed in its circumcircle, Ptolemy's theorem reads $a \cdot a + b \cdot b = d \cdot d$, where $d$ is the length of the diagonal. This is the Pythagorean theorem, which Ptolemy's theorem therefore generalises.

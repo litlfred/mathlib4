@@ -1,10 +1,9 @@
+Convexity is the geometry of mixtures: a set is convex when it contains every weighted average of its points with nonnegative weights. Mathlib's `Geometry.Convex` library develops convexity in two directions beyond vector spaces. Abstract convex spaces are sets with an operation of taking finite convex combinations, axiomatised through the standard simplices, which includes affine spaces, probability measures and more exotic examples; convex hulls and convex sets are defined in that generality. Convex cones, closed under addition and positive scaling, are developed over ordered rings, with pointed and salient cones, faces and the face lattice, dual cones for a bilinear pairing, finitely generated and dually finitely generated cones, simplicial cones and tensor products of cones. The analytic side, with separation theorems in topological vector spaces, is in the analysis volume.
+
+**Key results.** [The convex hull](#thm:convex-hull); [The standard simplex is compact](#thm:simplex-compact); [The standard simplex is path-connected](#thm:simplex-path-connected); [The simplicial set of a convex space is acyclic](#thm:convex-contractible); [Faces are extreme subsets](#thm:face-extreme); [The double dual contains the cone](#thm:dual-dual); [Dually finitely generated cones are their own double duals](#thm:dual-dual-fg); [Minimal and maximal tensor products of cones](#thm:cone-tensor).
+
 This chapter is part of *Geometry*. Its order of subjects follows Bourbaki, *Espaces vectoriels topologiques*, chap. I–V (Masson 1981; Springer 2007), chap. II.
 
-Its principal modules describe themselves as follows.
-
-- **Convex cones** (`Mathlib.Geometry.Convex.Cone.Basic`): In an `R`-module `M`, we define a convex cone as a set `s` such that `a • x + b • y ∈ s` whenever `x, y ∈ s` and `a, b > 0`.
-- **Faces of pointed cones** (`Mathlib.Geometry.Convex.Cone.Face.Basic`): This file defines what it means for a pointed cone to be a face of another pointed cone and establishes basic properties of this relation.
-- **Pointed cones** (`Mathlib.Geometry.Convex.Cone.Pointed`): A *pointed cone* is defined to be a submodule of a module where the scalars are restricted to be nonnegative.
-- **Convex spaces** (`Mathlib.Geometry.Convex.ConvexSpace.Defs`): This file defines convex spaces as an algebraic structure supporting finite convex combinations.
+It follows 2 threads in turn: [convex spaces, hulls and simplices](#sec:02-convex-geometry-convex-spaces) and [convex cones and duality](#sec:02-convex-geometry-cones). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 26 modules of `Mathlib.Geometry`, listed with links to their Lean documentation at the end of the chapter.

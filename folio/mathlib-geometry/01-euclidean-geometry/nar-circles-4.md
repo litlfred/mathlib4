@@ -1,0 +1,1 @@
+Inscribed angles relate the circle to the triangle inscribed in it. Comparing an angle of a triangle with the inscribed angle on the diameter through a vertex gives the extended law of sines, which identifies the common ratio of the law of sines.

@@ -1,0 +1,1 @@
+Schemes are the locally ringed spaces locally isomorphic to spectra of rings, and they are the subject of the [algebraic geometry volume](../mathlib-algebraic-geometry/index.html). The modules of this thread define locally ringed spaces, their residue fields and colimits.

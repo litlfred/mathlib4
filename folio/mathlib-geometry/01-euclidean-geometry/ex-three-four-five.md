@@ -1,0 +1,1 @@
+The points $p_1 = (3, 0)$, $p_2 = (0, 0)$ and $p_3 = (0, 4)$ of the Euclidean plane have $d(p_1, p_2) = 3$, $d(p_3, p_2) = 4$ and $d(p_1, p_3) = 5$. Since $25 = 9 + 16$, the converse of Pythagoras gives a right angle at $p_2$, which is the surveyor's method of laying out a right angle with a knotted rope of twelve equal pieces.

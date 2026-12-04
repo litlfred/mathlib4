@@ -1,0 +1,1 @@
+A right angle is the special case in which the cross term of the inner product vanishes. Keeping the cross term gives the law of cosines, which determines every angle of a triangle from its three sides and so contains all of metric triangle geometry.

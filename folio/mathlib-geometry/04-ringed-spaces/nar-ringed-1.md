@@ -1,0 +1,1 @@
+When the sheaf takes values in commutative rings, every section $f$ defines an open set $D(f)$ where it is invertible, the analogue of the set where a function does not vanish. The first theorem confirms that $f$ is indeed a unit there.

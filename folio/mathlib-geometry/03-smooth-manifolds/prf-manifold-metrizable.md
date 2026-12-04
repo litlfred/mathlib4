@@ -1,0 +1,1 @@
+Being locally homeomorphic to a finite-dimensional space, the manifold is locally compact; a locally compact, $\sigma$-compact Hausdorff space is paracompact and regular, and second countable because $\sigma$-compactness combined with charts gives a countable basis. The Urysohn metrization theorem from the topology volume then applies.

@@ -1,0 +1,1 @@
+The Lie bracket of left-invariant vector fields defines the Lie algebra of a Lie group in the next thread. The modules of this thread define vector bundles and their sections, the tangent bundle, Riemannian metrics and connections, Lie brackets, integral curves and the sheaf of smooth functions.

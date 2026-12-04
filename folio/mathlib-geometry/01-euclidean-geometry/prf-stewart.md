@@ -1,0 +1,1 @@
+Apply the law of cosines in the triangles $a p b$ and $a p c$. The angles at $p$ are supplementary, so their cosines are negatives of each other, and $d(b, c) = d(b, p) + d(p, c)$. Multiplying the two cosine laws by $d(c, p)$ and $d(b, p)$ and adding eliminates the cosine and gives the identity.

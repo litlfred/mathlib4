@@ -1,0 +1,1 @@
+Duality assigns to a cone the cone of linear functionals nonnegative on it, and it is the algebraic heart of Farkas' lemma and of linear programming duality. The easy half of biduality holds for every set and every pairing.

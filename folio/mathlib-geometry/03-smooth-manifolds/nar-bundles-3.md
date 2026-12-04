@@ -1,0 +1,1 @@
+Existence and uniqueness together say that a vector field determines a flow, at least locally in time. The rotation field of the plane shows the flow explicitly and illustrates how uniqueness forces periodic orbits to close up.

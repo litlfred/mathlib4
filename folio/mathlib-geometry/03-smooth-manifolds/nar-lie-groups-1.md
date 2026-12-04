@@ -1,0 +1,1 @@
+A Lie group is a group that is also a manifold, with smooth operations, and it is where the algebra of the [group theory volume](../mathlib-group-theory/index.html) meets the calculus of this chapter. The first consequence of the definition is that the group translations are symmetries of the manifold.

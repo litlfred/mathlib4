@@ -1,0 +1,1 @@
+Metrizability excludes pathological examples such as the long line and the line with two origins, and the same two hypotheses reappear in the partitions of unity of the next thread. The modules of this thread define charted spaces, structure groupoids, models with corners and the standard examples.

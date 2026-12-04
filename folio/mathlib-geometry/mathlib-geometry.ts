@@ -14,5 +14,6 @@ export default paper({
     chapterRef({ dir: "02-convex-geometry" }),
     chapterRef({ dir: "03-smooth-manifolds" }),
     chapterRef({ dir: "04-ringed-spaces" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

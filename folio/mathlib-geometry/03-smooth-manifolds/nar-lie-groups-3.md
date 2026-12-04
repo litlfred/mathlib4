@@ -1,0 +1,1 @@
+Closed subgroups of the general linear group, among them the orthogonal and unitary groups, are Lie groups as well, and their Lie algebras are computed in the [linear algebra volume](../mathlib-linear-algebra/index.html). The modules of this thread define smooth monoids, Lie groups, smooth rings and actions, and Lie algebras of Lie groups.

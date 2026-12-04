@@ -1,0 +1,1 @@
+Compactness of the simplex is what makes continuous functions on polytopes attain their extrema, the basis of linear programming. Connectedness is equally direct, since a straight segment joins any two probability vectors.

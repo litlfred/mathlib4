@@ -1,0 +1,1 @@
+Cones of positive semidefinite matrices are the cones of semidefinite programming, studied with the spectral theory of the [linear algebra volume](../mathlib-linear-algebra/index.html). The modules of this thread define convex and pointed cones, their duals, simplicial cones, faces and their lattice, and tensor products of cones.

@@ -1,0 +1,1 @@
+Any two distributions $x$ and $y$ are joined by the segment $t \mapsto (1 - t) x + t y$, the binary convex combination in the simplex itself, which is continuous in $t$ for the topology of pointwise convergence of the weights.

@@ -1,0 +1,1 @@
+The value $f(x)$ is the image of the germ of $f$ under the residue map. In a local ring the kernel of the residue map is the maximal ideal, which is the set of non-units, so $f(x) \ne 0$ exactly when the germ is a unit, which is the definition of $x \in D(f)$.

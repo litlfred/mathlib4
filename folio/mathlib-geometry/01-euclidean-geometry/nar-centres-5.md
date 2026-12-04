@@ -1,0 +1,1 @@
+The nine-point circle is the image of the circumcircle under the homothety with centre the orthocentre and ratio one half, which explains both its centre and its radius. The modules of this thread construct circumcentres, altitudes, Monge points, incentres, excentres and the nine-point circle.

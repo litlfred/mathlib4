@@ -1,0 +1,1 @@
+For $G = H = \mathbb{R}^2$ with the cones $\mathbb{R}_{\ge 0}^2$, the minimal and maximal tensor products coincide, but for the cones of positive semidefinite matrices they differ: the maximal tensor product contains entangled states, whose detection is the subject of the theory of entanglement witnesses in quantum information.

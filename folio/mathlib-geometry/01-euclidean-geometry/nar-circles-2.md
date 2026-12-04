@@ -1,0 +1,1 @@
+The fundamental theorem about circles is that an arc is seen from every point of the circle under the same angle. Stated with oriented angles modulo $\pi$, it needs no case distinction according to the side of the chord on which the point lies.

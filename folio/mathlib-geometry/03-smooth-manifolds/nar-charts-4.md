@@ -1,0 +1,1 @@
+Stereographic projection gives the sphere an atlas of two charts, and the transition map between them is inversion in the unit sphere of the previous chapter. In dimension one the computation is short enough to do by hand.

@@ -1,0 +1,1 @@
+A smooth manifold $M$ with the sheaf of smooth real-valued functions is a locally ringed space: a germ of smooth function is invertible exactly when it does not vanish at the point, so the non-units form an ideal. Mathlib builds this structure in `Geometry.Manifold.Sheaf.LocallyRingedSpace`, and smooth maps give morphisms of locally ringed spaces.

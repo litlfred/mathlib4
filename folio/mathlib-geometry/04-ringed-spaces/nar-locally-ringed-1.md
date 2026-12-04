@@ -1,0 +1,1 @@
+In the examples, a germ of function is invertible exactly when its value at the point is nonzero, so the non-invertible germs form the unique maximal ideal. Locally ringed spaces axiomatise this, using the local rings of the [ring theory volume](../mathlib-ring-theory/index.html).

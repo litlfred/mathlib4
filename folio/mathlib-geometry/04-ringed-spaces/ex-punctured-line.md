@@ -1,0 +1,1 @@
+On $\mathbb{R}$ with its sheaf of continuous functions, the basic open set of $f(x) = x$ is $\mathbb{R} \setminus \{0\}$, and on it $f$ has the inverse $1/x$. The function $x^2$ has the same basic open set, consistent with $D(fg) = D(f) \cap D(g)$, while $f + 1$ has basic open set $\mathbb{R} \setminus \{-1\}$.

@@ -1,0 +1,1 @@
+Mathlib includes smoothness of inversion in the definition of a Lie group (`LieGroup`), so the statement is a projection. For groups of units of a complete normed algebra, such as $\mathrm{GL}_n(\mathbb{R})$, the library proves it from the analyticity of $x \mapsto x^{-1}$ near the identity, expanded as a Neumann series.

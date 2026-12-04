@@ -1,0 +1,1 @@
+Together with the fact that inversion maps spheres not through the centre to spheres, this is why inversion acts on the set of spheres and hyperplanes. The simplest case shows inversion in the unit circle in complex notation.

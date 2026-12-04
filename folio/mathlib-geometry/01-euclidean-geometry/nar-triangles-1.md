@@ -1,0 +1,1 @@
+Euclidean geometry in Mathlib takes place in an affine space over a real inner product space of any dimension, so that a triangle is simply three points and the plane is never singled out. Distances come from the norm and angles from the inner product, and the first theorem connects the two.

@@ -1,0 +1,1 @@
+Faces of a polyhedral cone form a lattice, and for the simplest polyhedral cone this lattice is a familiar one. The positive orthant shows faces, duality and simpliciality together in the case where everything can be computed.

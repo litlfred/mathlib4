@@ -1,0 +1,1 @@
+The definition of a manifold is local, and global properties have to be added as hypotheses. Hausdorffness and σ-compactness are the standard ones, and together they make a finite-dimensional manifold metrizable through Urysohn's theorem from the [topology volume](../mathlib-topology/index.html).

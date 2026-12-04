@@ -1,0 +1,1 @@
+Uniqueness is a global statement and needs the Hausdorff property, because on the line with two origins a curve can follow either origin. With it, two integral curves that agree at one time agree everywhere.
