@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -187,7 +208,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>Category Theory</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>3ede4e14de</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/8baf4d34219e40056ea6a5a24ad1e806031c630a"><code>8baf4d3421</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -234,7 +255,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Category theory began with Eilenberg and Mac Lane (1945), who needed a precise meaning for "natural" in algebraic topology. A category is a collection of objects and of arrows between them, with an associative composition and identities. The point is to study mathematical objects through the maps between them rather than through their elements.</p>
 <p>A category has objects and morphisms with an associative composition and identities. Isomorphisms, monomorphisms and epimorphisms are defined in this generality.</p>
-<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), chap. 1.</p>
+<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows <em>Category Theory in Context</em> <span class="cite" data-keys="riehl-context">[<a href="../../en/folio-assistant-core/bibliography/references/riehl-context/">Riehl 2016</a>, chap. 1]</span>.</p>
 <p>It follows 7 threads in turn: <a href="#sec:01-categories-basics">categories, isomorphisms and the shape of a hom-set</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:01-categories-groupoids">groupoids and discrete categories</a>, <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:01-categories-size">size and skeletons</a>, <a href="#sec:01-categories-karoubi">idempotents and the karoubi envelope</a> and <a href="#sec:01-categories-objprop">properties of objects as subcategories</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 148 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1113,7 +1134,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>A functor maps one category to another, preserving composition and identities. A natural transformation compares two functors, by a family of arrows that commute with every map. Eilenberg and Mac Lane's motivating example was that a finite-dimensional vector space is naturally isomorphic to its double dual but not naturally to its dual.</p>
 <p>Functors map one category to another; natural transformations compare functors. Equivalences of categories are functors invertible up to natural isomorphism.</p>
-<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), chap. 1, §1.3–§1.7.</p>
+<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows <em>Category Theory in Context</em> <span class="cite" data-keys="riehl-context">[<a href="../../en/folio-assistant-core/bibliography/references/riehl-context/">Riehl 2016</a>, chap. 1, §1.3–§1.7]</span>.</p>
 <p>It follows 6 threads in turn: <a href="#sec:02-functors-and-natural-transformations-functors">functors and natural transformations</a>, <a href="#sec:02-functors-and-natural-transformations-equivalence">equivalences of categories</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>, <a href="#sec:02-functors-and-natural-transformations-kan">kan extensions and derived functors</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a> and <a href="#sec:02-functors-and-natural-transformations-connected">connectedness and cofiltered systems</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 114 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1818,7 +1839,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The Yoneda lemma is the central fact of category theory. It says that an object is determined, up to unique isomorphism, by the maps into it, and that natural transformations out of a representable functor are computed by evaluating at the identity. Every universal property is an instance.</p>
 <p><strong>Key results.</strong> <a href="#thm:yoneda-lemma">The Yoneda lemma</a>; <a href="#cor:yoneda-embedding">The Yoneda embedding is fully faithful</a>.</p>
 <p>The Yoneda lemma says an object is determined by the functor it represents. Every universal property is a statement about a representable functor.</p>
-<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), chap. 2.</p>
+<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows <em>Category Theory in Context</em> <span class="cite" data-keys="riehl-context">[<a href="../../en/folio-assistant-core/bibliography/references/riehl-context/">Riehl 2016</a>, chap. 2]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:03-universal-properties-and-the-yoneda-lemma-yoneda">the Yoneda lemma and representable functors</a>, <a href="#sec:03-universal-properties-and-the-yoneda-lemma-subobjects">subobjects and subfunctors</a> and <a href="#sec:03-universal-properties-and-the-yoneda-lemma-generators">generators and separators</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 34 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -2113,7 +2134,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Products, intersections, kernels, pullbacks and inverse limits are all limits: universal cones over a diagram. Colimits dually include coproducts, unions, cokernels and quotients. Defining them once lets one prove their properties once.</p>
 <p><strong>Key results.</strong> <a href="#thm:limit-unique">Limits are unique up to unique isomorphism</a>; <a href="#thm:limits-from-products">Limits from products and equalizers</a>.</p>
 <p>Limits and colimits are universal cones over a diagram. Products, equalisers, pullbacks and their duals are the basic cases.</p>
-<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), chap. 3.</p>
+<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows <em>Category Theory in Context</em> <span class="cite" data-keys="riehl-context">[<a href="../../en/folio-assistant-core/bibliography/references/riehl-context/">Riehl 2016</a>, chap. 3]</span>.</p>
 <p>It follows 7 threads in turn: <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>, <a href="#sec:04-limits-and-colimits-types">limits in the category of types</a>, <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:04-limits-and-colimits-morprop">classes of morphisms, lifting properties and the small object argument</a> and <a href="#sec:04-limits-and-colimits-regular">regular, extensive and adhesive categories</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 304 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -3800,7 +3821,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Kan (1958) introduced adjoint functors, and Mac Lane later wrote that adjoint functors arise everywhere. An adjunction <code class="language-math math-inline">F \dashv G</code> is a bijection between arrows <code class="language-math math-inline">F(X) \to Y</code> and arrows <code class="language-math math-inline">X \to G(Y)</code>, natural in both. Free constructions, tensor–hom, quantifiers and sheafification are all adjunctions.</p>
 <p><strong>Key results.</strong> <a href="#thm:rapl">Right adjoints preserve limits</a>; <a href="#thm:adjoint-unique">Adjoints are unique</a>.</p>
 <p>An adjunction is a pair of functors with a natural bijection of hom-sets. Left adjoints preserve colimits and right adjoints preserve limits.</p>
-<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), chap. 4.</p>
+<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows <em>Category Theory in Context</em> <span class="cite" data-keys="riehl-context">[<a href="../../en/folio-assistant-core/bibliography/references/riehl-context/">Riehl 2016</a>, chap. 4]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:05-adjunctions-adj">adjunctions</a> and <a href="#sec:05-adjunctions-lcc">locally cartesian closed categories</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 26 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -4043,7 +4064,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>A monad on a category is an endofunctor <code class="language-math math-inline">T</code> with a unit and a multiplication satisfying the laws of a monoid. Monads encode algebraic theories: the algebras for the free-group monad on <code class="language-math math-inline">\mathbf{Set}</code> are exactly groups. Every adjunction produces a monad, and monadicity asks when the converse recovers the original category.</p>
 <p><strong>Key results.</strong> <a href="#prop:adjunction-monad">Every adjunction gives a monad</a>.</p>
 <p>A monad is an endofunctor with a unit and a multiplication. Every adjunction gives one, and algebras over a monad recover structures such as groups and modules.</p>
-<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), chap. 5.</p>
+<p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows <em>Category Theory in Context</em> <span class="cite" data-keys="riehl-context">[<a href="../../en/folio-assistant-core/bibliography/references/riehl-context/">Riehl 2016</a>, chap. 5]</span>.</p>
 <p>It follows one thread, <a href="#sec:06-monads-monads">monads and their algebras</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 12 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -4182,7 +4203,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>A monoidal category has a tensor product of objects, associative and unital up to coherent isomorphism. Enriched categories have hom-objects in a monoidal category.</p>
-<p>This chapter is part of <em>Additional structure</em>. Its order of subjects follows T. Leinster, <em>Basic Category Theory</em> (CUP 2014; arXiv:1612.09375, CC BY), Appendix; Riehl §3.7.</p>
+<p>This chapter is part of <em>Additional structure</em>. Its order of subjects follows <em>Basic Category Theory</em> <span class="cite" data-keys="leinster-basic">[<a href="../../en/folio-assistant-core/bibliography/references/leinster-basic/">Leinster 2014</a>, Appendix]</span> and <em>Category Theory in Context</em> <span class="cite" data-keys="riehl-context">[<a href="../../en/folio-assistant-core/bibliography/references/riehl-context/">Riehl 2016</a>, §3.7]</span>.</p>
 <p>It follows 5 threads in turn: <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>, <a href="#sec:07-monoidal-and-enriched-categories-internal">monoids, comonoids and modules inside a monoidal category</a>, <a href="#sec:07-monoidal-and-enriched-categories-enriched">enriched categories</a> and <a href="#sec:07-monoidal-and-enriched-categories-bicat">bicategories</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 161 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -5095,7 +5116,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Abelian categories, introduced by Buchsbaum and by Grothendieck in his Tôhoku paper (1957), are the setting in which homological algebra works: every map has a kernel and a cokernel, and the image computed both ways agrees. The Freyd–Mitchell theorem explains why diagram chases with elements are valid in them.</p>
 <p><strong>Key results.</strong> <a href="#thm:freyd-mitchell">The Freyd–Mitchell embedding theorem</a>.</p>
 <p>Additive categories have hom-groups and biproducts. Abelian categories add kernels and cokernels, and are the setting for homological algebra.</p>
-<p>This chapter is part of <em>Additional structure</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X, §1.</p>
+<p>This chapter is part of <em>Additional structure</em>. Its order of subjects follows <em>Algèbre</em> <span class="cite" data-keys="bourbaki-alg bourbaki-algebra-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-alg/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-algebra-en/">Bourbaki 1989</a>, chap. X, §1]</span>.</p>
 <p>It follows 6 threads in turn: <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-preadd">preadditive and additive categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-graded">graded and filtered objects</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-shift">shifts</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-triangulated">triangulated categories and t-structures</a> and <a href="#sec:08-additive-abelian-and-triangulated-categories-localization">localization of categories</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 201 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -6228,7 +6249,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>A sheaf assigns data to the open sets of a space so that compatible local data glue uniquely. Grothendieck replaced open covers by covering families in any category, a <em>site</em>, which made sheaf cohomology available in algebraic geometry. Categories of sheaves on a site are the Grothendieck topoi.</p>
 <p><strong>Key results.</strong> <a href="#thm:sheafification">Sheafification is left adjoint to inclusion</a>.</p>
 <p>A Grothendieck topology on a category says which families of maps are covers. Sheaves on a site generalise sheaves on a space and form a topos.</p>
-<p>This chapter is part of <em>Additional structure</em>. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Chapter "Sites and Sheaves" (Tag 00UZ).</p>
+<p>This chapter is part of <em>Additional structure</em>. Its order of subjects follows the Stacks Project <span class="cite" data-keys="stacks">[<a href="../../en/folio-assistant-core/bibliography/references/stacks/">The Stacks project authors</a>, Chapter "Sites and Sheaves" (Tag 00UZ)]</span>.</p>
 <p>It follows 6 threads in turn: <a href="#sec:09-sites-sheaves-and-topoi-sheaves">sheaves and sheafification</a>, <a href="#sec:09-sites-sheaves-and-topoi-sites">sieves, grothendieck topologies and sites</a>, <a href="#sec:09-sites-sheaves-and-topoi-functoriality">morphisms of sites</a>, <a href="#sec:09-sites-sheaves-and-topoi-cohomology">points, descent, hypercovers and cohomology</a>, <a href="#sec:09-sites-sheaves-and-topoi-fibred">fibred categories and stacks</a> and <a href="#sec:09-sites-sheaves-and-topoi-galois">galois categories</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 142 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
