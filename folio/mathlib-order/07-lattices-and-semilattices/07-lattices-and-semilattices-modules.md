@@ -20,7 +20,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Order.Partition.Basic` | Partitions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Partition/Basic.html) |
 | `Mathlib.Order.Partition.Equipartition` | Finite equipartitions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Partition/Equipartition.html) |
 | `Mathlib.Order.Partition.Finpartition` | Finite partitions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Partition/Finpartition.html) |
-| `Mathlib.Order.Quotient` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Quotient.html) |
+| `Mathlib.Order.Quotient` | Order instances on quotients | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Quotient.html) |
 | `Mathlib.Order.Setoid.Basic` | Equivalence relations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Setoid/Basic.html) |
 | `Mathlib.Order.Setoid.Partition` | Equivalence relations: partitions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Setoid/Partition.html) |
 | `Mathlib.Order.Setoid.Partition.Card` | Cardinality of parts of partitions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Order/Setoid/Partition/Card.html) |
