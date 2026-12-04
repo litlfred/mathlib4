@@ -32,7 +32,11 @@ fi
 BIB=_bib; rm -rf "$BIB"
 bun run folio-assistant-core/scripts/bibliography-page.ts --site "$BIB" --instance information-theory
 bun run .github/folio-tools/md-pages-to-html.ts "$BIB/en"
-bun run folio-assistant-core/scripts/build-document-site.ts --out "$OUT" --bibliography-url ../folio-assistant-core/bibliography/references/ "${LEAN[@]}"
+# The panel's edit, source and suggest links open the branch the page was built
+# from. A pull request's preview shows text that exists only on its own branch,
+# so a link to main's copy is a 404 until the change merges (owner, 2026-12-04).
+EDIT_BRANCH="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME:-main}}"
+bun run folio-assistant-core/scripts/build-document-site.ts --out "$OUT" --bibliography-url ../folio-assistant-core/bibliography/references/ --edit-branch "$EDIT_BRANCH" "${LEAN[@]}"
 # One copy per locale directory, so the relative link holds on every version of a page.
 for loc in "$OUT"/*/; do
   [ -d "$loc" ] && ls "$loc" | grep -q -E '^(mathlib-|information-theory)' || continue
