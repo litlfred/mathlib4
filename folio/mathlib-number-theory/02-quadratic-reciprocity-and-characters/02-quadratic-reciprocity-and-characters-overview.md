@@ -4,7 +4,7 @@ Whether an integer $a$ is a square modulo a prime $p$ is recorded by the Legendr
 
 Quadratic reciprocity relates whether $p$ is a square modulo $q$ to whether $q$ is a square modulo $p$. Dirichlet characters generalise the Legendre symbol.
 
-This chapter is part of *Number theory*. Its order of subjects follows J. S. Milne, *Algebraic Number Theory* (author's free notes), chap. 1 (background).
+This chapter is part of *Number theory*. Its order of subjects follows *Algebraic Number Theory* \cite[chap. 1 (background)]{milne-ant}.
 
 It follows 2 threads in turn: [the Legendre symbol and quadratic reciprocity](#sec:02-quadratic-reciprocity-and-characters-reciprocity) and [characters and gauss sums](#sec:02-quadratic-reciprocity-and-characters-characters). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

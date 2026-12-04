@@ -4,7 +4,7 @@ Algebraic number theory studies finite extensions of $\mathbb{Q}$ through their 
 
 A number field is a finite extension of $\mathbb Q$. Its ring of integers is a Dedekind domain, with a finite class group.
 
-This chapter is part of *Number theory*. Its order of subjects follows J. S. Milne, *Algebraic Number Theory* (author's free notes), chap. 2–8.
+This chapter is part of *Number theory*. Its order of subjects follows *Algebraic Number Theory* \cite[chap. 2–8]{milne-ant}.
 
 It follows 4 threads in turn: [number fields, embeddings and units](#sec:05-algebraic-number-theory-number-fields), [splitting of primes](#sec:05-algebraic-number-theory-ramification), [cyclotomic fields](#sec:05-algebraic-number-theory-cyclotomic) and [completions, adeles and local fields](#sec:05-algebraic-number-theory-adeles). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

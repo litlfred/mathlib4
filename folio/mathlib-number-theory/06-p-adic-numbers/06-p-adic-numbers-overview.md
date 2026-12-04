@@ -4,7 +4,7 @@ Completing $\mathbb{Q}$ with respect to the usual absolute value gives the real 
 
 The $p$-adic numbers are the completion of $\mathbb Q$ for the $p$-adic absolute value. Hensel's lemma lifts roots modulo $p$.
 
-This chapter is part of *Number theory*. Its order of subjects follows J. S. Milne, *Algebraic Number Theory* (author's free notes), chap. 7.
+This chapter is part of *Number theory*. Its order of subjects follows *Algebraic Number Theory* \cite[chap. 7]{milne-ant}.
 
 It follows 2 threads in turn: [p-adic valuations, numbers and integers](#sec:06-p-adic-numbers-construction) and [p-adic analysis](#sec:06-p-adic-numbers-analysis). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
