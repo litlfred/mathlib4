@@ -1,4 +1,4 @@
-:refterm[Polynomials]{#polynomial} in several variables describe curves, surfaces and algebraic varieties. Their defining property is a universal one: a polynomial ring is the free commutative algebra on its variables, so a polynomial can be evaluated anywhere once values are chosen for the variables, and evaluation is the only :refterm[algebra]{#algebra} map.
+:refterm[Polynomials]{#polynomial} in several variables describe curves, surfaces and algebraic varieties. Their defining property is a universal one: a polynomial :refterm[ring]{#ring} is the free commutative algebra on its variables, so a polynomial can be evaluated anywhere once values are chosen for the variables, and evaluation is the only :refterm[algebra]{#algebra} map.
 
 **Key results.** [Universal property of polynomial rings](#thm:mv-universal).
 

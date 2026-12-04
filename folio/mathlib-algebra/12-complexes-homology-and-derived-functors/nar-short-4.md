@@ -1,1 +1,1 @@
-Chain homotopies, derived categories and spectral sequences, in the threads that follow, are all built on this exactness, and derived [functors](../mathlib-category-theory/index.html#term-functor) such as Ext are computed with it.
+Chain homotopies, derived [categories](../mathlib-category-theory/index.html#term-category) and spectral sequences, in the threads that follow, are all built on this exactness, and derived [functors](../mathlib-category-theory/index.html#term-functor) such as Ext are computed with it.

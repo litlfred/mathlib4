@@ -2,7 +2,7 @@ An :refterm[algebra over a commutative ring]{#algebra} $R$ is a :refterm[ring]{#
 
 **Key results.** [Scalars are central](#thm:algebra-commutes).
 
-An algebra over a commutative ring $R$ is a ring together with a compatible structure of $R$-module. Free algebras and :refterm[monoid]{#monoid} algebras give the universal constructions.
+An algebra over a :refterm[commutative ring]{#commutative-ring} $R$ is a ring together with a compatible structure of $R$-module. Free algebras and :refterm[monoid]{#monoid} algebras give the universal constructions.
 
 This chapter is part of *Linear algebra over a ring (Bourbaki, Algèbre II–III)*. Its order of subjects follows *Algèbre* \cite[chap. III, §1–§2]{bourbaki-alg,bourbaki-algebra-en}.
 

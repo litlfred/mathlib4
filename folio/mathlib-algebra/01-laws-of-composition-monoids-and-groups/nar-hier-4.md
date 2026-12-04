@@ -1,1 +1,1 @@
-:refterm[Groups]{#group} and :refterm[monoids]{#monoid} are compared through maps that respect the law and the neutral element. These homomorphisms are what make the algebraic structures into the categories of chapter 13.
+:refterm[Groups]{#group} and :refterm[monoids]{#monoid} are compared through maps that respect the law and the neutral element. These homomorphisms are what make the algebraic structures into the [categories](../mathlib-category-theory/index.html#term-category) of chapter 13.

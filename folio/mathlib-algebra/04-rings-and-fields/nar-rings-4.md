@@ -1,1 +1,1 @@
-:refterm[Rings]{#ring} are compared by maps that respect both operations. These :refterm[ring homomorphisms]{#ring-hom} are the arrows of the category of rings in chapter 13 and the structure maps of the :refterm[algebras]{#algebra} in chapter 7.
+:refterm[Rings]{#ring} are compared by maps that respect both operations. These :refterm[ring homomorphisms]{#ring-hom} are the arrows of the [category](../mathlib-category-theory/index.html#term-category) of rings in chapter 13 and the structure maps of the :refterm[algebras]{#algebra} in chapter 7.
