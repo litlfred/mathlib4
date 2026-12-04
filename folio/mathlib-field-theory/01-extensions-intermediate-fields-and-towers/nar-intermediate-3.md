@@ -1,0 +1,1 @@
+The tower law is the main counting tool of the subject. It turns questions of whether one [field](../mathlib-algebra/index.html#term-field) can contain another into divisibility of integers, as the first example shows for a tower of degree six that returns in chapter 4.

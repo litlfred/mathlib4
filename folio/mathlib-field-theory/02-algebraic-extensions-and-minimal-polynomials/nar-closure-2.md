@@ -1,0 +1,1 @@
+The construction depends on choices of [maximal ideals](../mathlib-ring-theory/index.html#term-maximal-ideal), so one needs to know that the result does not. Algebraic closures, like splitting [fields](../mathlib-algebra/index.html#term-field), are unique up to an isomorphism that fixes the base field.

@@ -1,0 +1,1 @@
+If the :refterm[minimal polynomial]{#minimal-polynomial} $f$ factors as $gh$ with $g$ and $h$ of smaller degree, then $g(\alpha) h(\alpha) = f(\alpha) = 0$ in the [field](../mathlib-algebra/index.html#term-field) $L$, so one of the factors vanishes at $\alpha$, contradicting the minimality of the degree of $f$.

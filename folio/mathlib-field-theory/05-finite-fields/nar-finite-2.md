@@ -1,0 +1,1 @@
+Counting the vectors of a finite-dimensional space over $\mathbb{Z}/p$ gives the first restriction on the size of a finite [field](../mathlib-algebra/index.html#term-field). It shows at once, for example, that there is no field with six elements.

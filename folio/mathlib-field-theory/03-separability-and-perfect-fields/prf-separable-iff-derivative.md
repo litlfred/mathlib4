@@ -1,0 +1,1 @@
+If $f' = 0$ then $\gcd(f, f') = f$ is not a unit, so $f$ is not separable. If $f' \ne 0$, then $f'$ has smaller degree than $f$, so the irreducible $f$ does not divide it, and since the only divisors of $f$ are units and associates of $f$, the greatest common divisor of $f$ and $f'$ is $1$.

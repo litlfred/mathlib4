@@ -1,0 +1,1 @@
+The modules of this thread define :refterm[minimal polynomials]{#minimal-polynomial} over [rings](../mathlib-algebra/index.html#term-ring) and [fields](../mathlib-algebra/index.html#term-field), compare them over a domain and its fraction field, define conjugate roots, and prove the primitive element theorem.
