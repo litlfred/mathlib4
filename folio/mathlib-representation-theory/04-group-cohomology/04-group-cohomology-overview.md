@@ -2,7 +2,7 @@ Invariants are not exact: if $0 \to A \to B \to C \to 0$ is a short exact sequen
 
 **Key results.** [First cohomology with trivial coefficients](#thm:h1-trivial); [The long exact sequence](#thm:long-exact); [Shapiro’s lemma](#thm:shapiro); [Cohomology of cyclic groups is periodic](#thm:cyclic); [Hilbert’s Theorem 90](#thm:hilbert-90); [Hilbert’s Theorem 90 for cyclic extensions](#thm:hilbert-90-cyclic).
 
-This chapter is part of *Representation theory*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X, §8.
+This chapter is part of *Representation theory*. Its order of subjects follows *Algèbre* \cite[chap. X, §8]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 4 threads in turn: [cochains, resolutions and low degrees](#sec:04-group-cohomology-cochains), [long exact sequences and shapiro’s lemma](#sec:04-group-cohomology-long-exact), [cyclic groups and hilbert’s theorem 90](#sec:04-group-cohomology-cyclic) and [continuous cohomology](#sec:04-group-cohomology-continuous-cohomology). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

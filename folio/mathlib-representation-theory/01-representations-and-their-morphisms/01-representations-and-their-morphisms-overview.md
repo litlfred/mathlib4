@@ -2,7 +2,7 @@ A group is understood through the ways it acts, and the most tractable actions a
 
 **Key results.** [Schur’s lemma](#thm:schur); [Schur’s lemma over an algebraically closed field](#thm:schur-closed); [Irreducible representations of commutative groups are one-dimensional](#thm:abelian-one-dim).
 
-This chapter is part of *Representation theory*. Its order of subjects follows P. Etingof et al., *Introduction to Representation Theory* (AMS 2011; arXiv:0901.0827), chap. 2.
+This chapter is part of *Representation theory*. Its order of subjects follows *Introduction to Representation Theory* \cite[chap. 2]{etingof-reptheory}.
 
 It follows 4 threads in turn: [representations and intertwining maps](#sec:01-representations-and-their-morphisms-representations), [irreducible and semisimple representations](#sec:01-representations-and-their-morphisms-irreducible), [categories of representations](#sec:01-representations-and-their-morphisms-categories) and [continuous representations](#sec:01-representations-and-their-morphisms-continuous). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

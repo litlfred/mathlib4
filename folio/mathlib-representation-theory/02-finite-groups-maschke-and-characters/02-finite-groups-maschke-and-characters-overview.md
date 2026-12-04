@@ -2,7 +2,7 @@ For a finite group whose order is invertible in the field, representation theory
 
 **Key results.** [Maschke’s theorem](#thm:maschke); [The average of a character counts invariants](#thm:average-char); [The inner product of characters](#thm:char-inner); [Orthonormality of irreducible characters](#thm:orthonormal); [Irreducibility is detected by the character](#thm:norm-one); [Characters are algebraic integers](#thm:char-integral).
 
-This chapter is part of *Representation theory*. Its order of subjects follows P. Etingof et al., *Introduction to Representation Theory* (AMS 2011; arXiv:0901.0827), chap. 4.
+This chapter is part of *Representation theory*. Its order of subjects follows *Introduction to Representation Theory* \cite[chap. 4]{etingof-reptheory}.
 
 It follows 2 threads in turn: [maschke’s theorem](#sec:02-finite-groups-maschke-and-characters-maschke) and [characters and orthogonality](#sec:02-finite-groups-maschke-and-characters-characters). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -2,7 +2,7 @@ Two constructions relate representations to plain vector spaces, and two relate 
 
 **Key results.** [Averaging projects onto invariants](#thm:average-projection); [Frobenius reciprocity](#thm:frobenius); [Restriction is left adjoint to coinduction](#thm:coind-adjoint); [Induction equals coinduction for finite index](#thm:ind-coind); [Tannaka duality for finite groups](#thm:tannaka).
 
-This chapter is part of *Representation theory*. Its order of subjects follows P. Etingof et al., *Introduction to Representation Theory* (AMS 2011; arXiv:0901.0827), chap. 4–5.
+This chapter is part of *Representation theory*. Its order of subjects follows *Introduction to Representation Theory* \cite[chap. 4–5]{etingof-reptheory}.
 
 It follows 3 threads in turn: [invariants and coinvariants](#sec:03-invariants-coinvariants-induction-invariants), [induction and coinduction](#sec:03-invariants-coinvariants-induction-induction) and [tannaka duality](#sec:03-invariants-coinvariants-induction-tannaka). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
