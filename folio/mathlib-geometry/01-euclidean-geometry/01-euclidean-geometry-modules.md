@@ -23,7 +23,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Geometry.Euclidean.Circumcenter` | Circumcenter and circumradius | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Circumcenter.html) |
 | `Mathlib.Geometry.Euclidean.Congruence` | Triangle congruence | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Congruence.html) |
 | `Mathlib.Geometry.Euclidean.EulerQuadrilateral` | Euler's quadrilateral theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/EulerQuadrilateral.html) |
-| `Mathlib.Geometry.Euclidean.Incenter` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Incenter.html) |
+| `Mathlib.Geometry.Euclidean.Incenter` | Deprecated since 2026-10-11: superseded by `Geometry.Euclidean.Incenter.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Incenter.html) |
 | `Mathlib.Geometry.Euclidean.Incenter.Basic` | Incenters and excenters of simplices. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Incenter/Basic.html) |
 | `Mathlib.Geometry.Euclidean.Incenter.SouthPole` | South and north poles of simplices. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Incenter/SouthPole.html) |
 | `Mathlib.Geometry.Euclidean.Inversion.Basic` | Inversion in an affine space | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Inversion/Basic.html) |
