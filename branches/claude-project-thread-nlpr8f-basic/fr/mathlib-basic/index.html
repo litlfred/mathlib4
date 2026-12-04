@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -187,7 +208,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>Basic Notions</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>2c8d375c4e</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/8e6195615531adb045fbba03a2466dcdf2c27687"><code>8e61956155</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -238,7 +259,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Before a type carries any structure, a few questions about its size already matter: whether it has an element at all, whether it has at most one, exactly one or at least two, and whether its elements can be counted or listed. Mathlib answers each question with a typeclass, so that the answer is found automatically by instance search and passed silently to every theorem that needs it. A nonempty type lets one pick a default value, a type with at most one element makes every two of its elements equal, a type with exactly one element is a terminal object, a nontrivial type separates zero from one in algebra, and finite, countable and denumerable types support counting, enumeration and encoding by natural numbers. This chapter defines these classes, proves the dichotomies and characterisations that relate them, and shows how injective maps transport finiteness and countability.</p>
 <p><strong>Key results.</strong> <a href="#thm:empty-or-nonempty">Every type is empty or nonempty</a>; <a href="#thm:unique-iff">Uniqueness is subsingleton and nonempty</a>; <a href="#thm:unique-exists-unique">Uniqueness and unique existence</a>; <a href="#thm:nontrivial-iff">Nontrivial or subsingleton</a>; <a href="#thm:finite-injective">Finiteness passes along injections</a>; <a href="#thm:countable-injective">Countability passes along injections</a>; <a href="#thm:denumerable-eqv">Denumerable types are copies of the natural numbers</a>.</p>
-<p>This chapter is part of <em>Basic notions</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. II.</p>
+<p>This chapter is part of <em>Basic notions</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. II]</span>.</p>
 <p>It follows 4 threads in turn: <a href="#sec:01-nonemptiness-uniqueness-and-finiteness-emptiness">emptiness, uniqueness and logic</a>, <a href="#sec:01-nonemptiness-uniqueness-and-finiteness-nontriviality">nontrivial types and universes</a>, <a href="#sec:01-nonemptiness-uniqueness-and-finiteness-finiteness">finite types</a> and <a href="#sec:01-nonemptiness-uniqueness-and-finiteness-countability">countable and denumerable types</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 20 modules of <code>Mathlib.Basic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -968,7 +989,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Analysis needs a number line without gaps, measure theory needs nonnegative quantities that may be infinite, and algebra needs numbers in which every polynomial has a root. This chapter gathers the number systems that serve these purposes: the real numbers, completed from the rationals by Cauchy sequences; the nonnegative reals and the extended nonnegative reals, in which measures, norms and integrals take their values; and the complex numbers, built as pairs of reals. Its theorems are the properties every later volume relies on: the least upper bound property of the reals, the arithmetic of infinity in the extended nonnegative reals and its compatibility with the real numbers, the conjugate exponents of Hölder's inequality, the extensionality of complex numbers, and Hölder's theorem that every archimedean ordered group embeds in the real line.</p>
 <p><strong>Key results.</strong> <a href="#thm:real-lub">The least upper bound property</a>; <a href="#thm:top-mul">Multiplying by infinity</a>; <a href="#thm:to-real-add">Finite sums in the extended reals</a>; <a href="#thm:two-two">Two is its own conjugate exponent</a>; <a href="#thm:complex-ext">Complex numbers are determined by two coordinates</a>; <a href="#thm:archimedean-embedding">Hölder embedding of archimedean groups</a>.</p>
-<p>This chapter is part of <em>Basic notions</em>. Its order of subjects follows Bourbaki, <em>Topologie générale</em>, chap. I–X (Hermann 1971–74; Springer 2007), chap. IV, VIII.</p>
+<p>This chapter is part of <em>Basic notions</em>. Its order of subjects follows <em>Topologie générale</em> <span class="cite" data-keys="bourbaki-tg bourbaki-topology-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-tg/">Bourbaki 1971</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-topology-en/">Bourbaki 1989</a>, chap. IV, VIII]</span>.</p>
 <p>It follows 4 threads in turn: <a href="#sec:03-the-basic-number-systems-reals">the real numbers</a>, <a href="#sec:03-the-basic-number-systems-extended">nonnegative and extended nonnegative reals</a>, <a href="#sec:03-the-basic-number-systems-holder">conjugate exponents</a> and <a href="#sec:03-the-basic-number-systems-complex">the complex numbers</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 20 modules of <code>Mathlib.Basic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
