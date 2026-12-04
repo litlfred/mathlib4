@@ -11,7 +11,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Logic.Function.Const` | Constant functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Const.html) |
 | `Mathlib.Logic.Function.Defs` | General operations on functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Defs.html) |
 | `Mathlib.Logic.Function.DependsOn` | Functions depending only on some variables | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/DependsOn.html) |
-| `Mathlib.Logic.Function.FiberPartition` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/FiberPartition.html) |
+| `Mathlib.Logic.Function.FiberPartition` | The fibres of a function, as a type | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/FiberPartition.html) |
 | `Mathlib.Logic.Function.FromTypes` | Function types of a given heterogeneous arity | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/FromTypes.html) |
 | `Mathlib.Logic.Function.Iterate` | Iterations of a function | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Iterate.html) |
 | `Mathlib.Logic.Function.OfArity` | Function types of a given arity | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/OfArity.html) |
