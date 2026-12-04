@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -123,7 +200,7 @@ html.fa-bp .fa-block-panel .block-actions > a { display:block; margin:.5rem 0; p
 .fa-block-panel .block-actions > .ba-existing { display:block; margin:.5rem 0; }
 html.fa-bp .fa-block-panel .block-actions > .ba-existing { display:block; }
 .fa-block-panel .block-actions > .ba-ic { display:none; }
-</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1oog6uw1tti.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1tzercmwv31.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -132,7 +209,7 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1oog6uw1tti"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1tzercmwv31"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
@@ -148,30 +225,36 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
 <noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
 <h1>Geometry</h1>
-<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-geometry/index.html" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="../../ar/mathlib-geometry/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-geometry/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-geometry/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-geometry/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-geometry/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>8b80b7e6df</code>)</span></p>
+</div>
 <nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">Front matter</a><ol><li><a href="#sec:geometry-abstract">Abstract</a></li><li><a href="#sec:introduction">Introduction</a></li></ol></li><li><a href="#chap:01-euclidean-geometry">Euclidean geometry</a><ol><li><a href="#sec:01-euclidean-geometry-overview">Overview</a></li><li><a href="#sec:01-euclidean-geometry-triangles">Distances, angles and triangles</a></li><li><a href="#sec:01-euclidean-geometry-circles">Spheres, circles and chords</a></li><li><a href="#sec:01-euclidean-geometry-centres">Centres of triangles and simplices</a></li><li><a href="#sec:01-euclidean-geometry-inversion">Inversion</a></li><li><a href="#sec:01-euclidean-geometry-modules">Modules</a></li></ol></li><li><a href="#chap:02-convex-geometry">Convex geometry</a><ol><li><a href="#sec:02-convex-geometry-overview">Overview</a></li><li><a href="#sec:02-convex-geometry-convex-spaces">Convex spaces, hulls and simplices</a></li><li><a href="#sec:02-convex-geometry-cones">Convex cones and duality</a></li><li><a href="#sec:02-convex-geometry-modules">Modules</a></li></ol></li><li><a href="#chap:03-smooth-manifolds">Smooth manifolds</a><ol><li><a href="#sec:03-smooth-manifolds-overview">Overview</a></li><li><a href="#sec:03-smooth-manifolds-charts">Charts, models and manifolds</a></li><li><a href="#sec:03-smooth-manifolds-calculus">Smooth maps, derivatives and partitions of unity</a></li><li><a href="#sec:03-smooth-manifolds-bundles">Vector bundles, vector fields and flows</a></li><li><a href="#sec:03-smooth-manifolds-lie-groups">Lie groups</a></li><li><a href="#sec:03-smooth-manifolds-growth">Word metrics and growth of groups</a></li><li><a href="#sec:03-smooth-manifolds-diffeology">Diffeology</a></li><li><a href="#sec:03-smooth-manifolds-modules">Modules</a></li></ol></li><li><a href="#chap:04-ringed-spaces">Ringed spaces</a><ol><li><a href="#sec:04-ringed-spaces-overview">Overview</a></li><li><a href="#sec:04-ringed-spaces-presheafed">Presheafed and sheafed spaces</a></li><li><a href="#sec:04-ringed-spaces-ringed">Ringed spaces and basic open sets</a></li><li><a href="#sec:04-ringed-spaces-locally-ringed">Locally ringed spaces</a></li><li><a href="#sec:04-ringed-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:geometry-back-matter">Open problems and references</a><ol><li><a href="#sec:geometry-open-problems">Open problems</a></li><li><a href="#sec:geometry-references">References</a></li></ol></li></ol>
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Front matter</a></summary><ol><li><a href="#sec:geometry-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introduction</a></li></ol></details></li><li><a href="#prose:introduction">Motivation</a></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-euclidean-geometry"><span class="fa-num">2</span> Euclidean geometry</a></summary><ol><li><a href="#sec:01-euclidean-geometry-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-euclidean-geometry-triangles"><span class="fa-num">2.2</span> Distances, angles and triangles</a></li><li><a href="#sec:01-euclidean-geometry-circles"><span class="fa-num">2.3</span> Spheres, circles and chords</a></li><li><a href="#sec:01-euclidean-geometry-centres"><span class="fa-num">2.4</span> Centres of triangles and simplices</a></li><li><a href="#sec:01-euclidean-geometry-inversion"><span class="fa-num">2.5</span> Inversion</a></li><li><a href="#sec:01-euclidean-geometry-modules"><span class="fa-num">2.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-convex-geometry"><span class="fa-num">3</span> Convex geometry</a></summary><ol><li><a href="#sec:02-convex-geometry-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-convex-geometry-convex-spaces"><span class="fa-num">3.2</span> Convex spaces, hulls and simplices</a></li><li><a href="#sec:02-convex-geometry-cones"><span class="fa-num">3.3</span> Convex cones and duality</a></li><li><a href="#sec:02-convex-geometry-modules"><span class="fa-num">3.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-smooth-manifolds"><span class="fa-num">4</span> Smooth manifolds</a></summary><ol><li><a href="#sec:03-smooth-manifolds-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-smooth-manifolds-charts"><span class="fa-num">4.2</span> Charts, models and manifolds</a></li><li><a href="#sec:03-smooth-manifolds-calculus"><span class="fa-num">4.3</span> Smooth maps, derivatives and partitions of unity</a></li><li><a href="#sec:03-smooth-manifolds-bundles"><span class="fa-num">4.4</span> Vector bundles, vector fields and flows</a></li><li><a href="#sec:03-smooth-manifolds-lie-groups"><span class="fa-num">4.5</span> Lie groups</a></li><li><a href="#sec:03-smooth-manifolds-growth"><span class="fa-num">4.6</span> Word metrics and growth of groups</a></li><li><a href="#sec:03-smooth-manifolds-diffeology"><span class="fa-num">4.7</span> Diffeology</a></li><li><a href="#sec:03-smooth-manifolds-modules"><span class="fa-num">4.8</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-ringed-spaces"><span class="fa-num">5</span> Ringed spaces</a></summary><ol><li><a href="#sec:04-ringed-spaces-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-ringed-spaces-presheafed"><span class="fa-num">5.2</span> Presheafed and sheafed spaces</a></li><li><a href="#sec:04-ringed-spaces-ringed"><span class="fa-num">5.3</span> Ringed spaces and basic open sets</a></li><li><a href="#sec:04-ringed-spaces-locally-ringed"><span class="fa-num">5.4</span> Locally ringed spaces</a></li><li><a href="#sec:04-ringed-spaces-modules"><span class="fa-num">5.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:geometry-back-matter"><span class="fa-num">6</span> Open problems and references</a></summary><ol><li><a href="#sec:geometry-open-problems"><span class="fa-num">6.1</span> Open problems</a></li><li><a href="#sec:geometry-references"><span class="fa-num">6.2</span> References</a></li></ol></details></li></ol>
+</details>
 </nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-geometry/index.html" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="../../ar/mathlib-geometry/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-geometry/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-geometry/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-geometry/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-geometry/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>Front matter</h2>
+<h2><span class="fa-num">1</span> Front matter</h2>
 <p><a id="sec:geometry-abstract"></a></p>
-<h3>Abstract</h3>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
 <p><a id="prose:geometry-abstract"></a><span class="block-actions" data-block="prose:geometry-abstract" data-src="folio/mathlib-geometry/front-matter/abstract.md" data-sec="Abstract"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:geometry-abstract"></div>
 <p><a id="sec:introduction"></a></p>
-<h3>Introduction</h3>
+<h3><span class="fa-num">1.2</span> Introduction</h3>
 <p><a id="prose:introduction"></a><span class="block-actions" data-block="prose:introduction" data-src="folio/mathlib-geometry/front-matter/introduction.md" data-sec="Introduction"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:introduction"></div>
 <p><a id="chap:01-euclidean-geometry"></a></p>
-<h2>Euclidean geometry</h2>
+<h2><span class="fa-num">2</span> Euclidean geometry</h2>
 <p><a id="sec:01-euclidean-geometry-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-euclidean-geometry-overview"></a><span class="block-actions" data-block="prose:01-euclidean-geometry-overview" data-src="folio/mathlib-geometry/01-euclidean-geometry/01-euclidean-geometry-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-euclidean-geometry-overview"></div>
 <p><a id="sec:01-euclidean-geometry-triangles"></a></p>
-<h3>Distances, angles and triangles</h3>
+<h3><span class="fa-num">2.2</span> Distances, angles and triangles</h3>
 <p><a id="prose:01-euclidean-geometry-nar-triangles-1"></a><span class="block-actions" data-block="prose:01-euclidean-geometry-nar-triangles-1" data-src="folio/mathlib-geometry/01-euclidean-geometry/nar-triangles-1.md" data-sec="Distances, angles and triangles"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-triangles-1"></div>
 <p><a id="thm:pythagoras"></a><span class="block-actions" data-block="thm:pythagoras" data-src="folio/mathlib-geometry/01-euclidean-geometry/thm-pythagoras.md" data-sec="Distances, angles and triangles" data-lean="EuclideanGeometry.dist_sq_eq_dist_sq_add_dist_sq_iff_angle_eq_pi_div_two" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -221,7 +304,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-euclidean-geometry-guide-triangles"></a><span class="block-actions" data-block="prose:01-euclidean-geometry-guide-triangles" data-src="folio/mathlib-geometry/01-euclidean-geometry/guide-triangles.md" data-sec="Distances, angles and triangles"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-euclidean-geometry-guide-triangles"></div>
 <p><a id="sec:01-euclidean-geometry-circles"></a></p>
-<h3>Spheres, circles and chords</h3>
+<h3><span class="fa-num">2.3</span> Spheres, circles and chords</h3>
 <p><a id="prose:01-euclidean-geometry-nar-circles-1"></a><span class="block-actions" data-block="prose:01-euclidean-geometry-nar-circles-1" data-src="folio/mathlib-geometry/01-euclidean-geometry/nar-circles-1.md" data-sec="Spheres, circles and chords"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-circles-1"></div>
 <p><a id="def:cospherical"></a><span class="block-actions" data-block="def:cospherical" data-src="folio/mathlib-geometry/01-euclidean-geometry/def-cospherical.md" data-sec="Spheres, circles and chords" data-lean="EuclideanGeometry.Cospherical" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -263,7 +346,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-euclidean-geometry-guide-circles"></a><span class="block-actions" data-block="prose:01-euclidean-geometry-guide-circles" data-src="folio/mathlib-geometry/01-euclidean-geometry/guide-circles.md" data-sec="Spheres, circles and chords"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-euclidean-geometry-guide-circles"></div>
 <p><a id="sec:01-euclidean-geometry-centres"></a></p>
-<h3>Centres of triangles and simplices</h3>
+<h3><span class="fa-num">2.4</span> Centres of triangles and simplices</h3>
 <p><a id="prose:01-euclidean-geometry-nar-centres-1"></a><span class="block-actions" data-block="prose:01-euclidean-geometry-nar-centres-1" data-src="folio/mathlib-geometry/01-euclidean-geometry/nar-centres-1.md" data-sec="Centres of triangles and simplices"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-centres-1"></div>
 <p><a id="thm:circumcentre"></a><span class="block-actions" data-block="thm:circumcentre" data-src="folio/mathlib-geometry/01-euclidean-geometry/thm-circumcentre.md" data-sec="Centres of triangles and simplices" data-lean="Affine.Simplex.eq_circumcenter_of_dist_eq" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -291,7 +374,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-euclidean-geometry-guide-centres"></a><span class="block-actions" data-block="prose:01-euclidean-geometry-guide-centres" data-src="folio/mathlib-geometry/01-euclidean-geometry/guide-centres.md" data-sec="Centres of triangles and simplices"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-euclidean-geometry-guide-centres"></div>
 <p><a id="sec:01-euclidean-geometry-inversion"></a></p>
-<h3>Inversion</h3>
+<h3><span class="fa-num">2.5</span> Inversion</h3>
 <p><a id="prose:01-euclidean-geometry-nar-inversion-1"></a><span class="block-actions" data-block="prose:01-euclidean-geometry-nar-inversion-1" data-src="folio/mathlib-geometry/01-euclidean-geometry/nar-inversion-1.md" data-sec="Inversion"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-inversion-1"></div>
 <p><a id="def:inversion"></a><span class="block-actions" data-block="def:inversion" data-src="folio/mathlib-geometry/01-euclidean-geometry/def-inversion.md" data-sec="Inversion" data-lean="EuclideanGeometry.inversion" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -317,17 +400,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-euclidean-geometry-guide-inversion"></a><span class="block-actions" data-block="prose:01-euclidean-geometry-guide-inversion" data-src="folio/mathlib-geometry/01-euclidean-geometry/guide-inversion.md" data-sec="Inversion"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-euclidean-geometry-guide-inversion"></div>
 <p><a id="sec:01-euclidean-geometry-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.6</span> Modules</h3>
 <p><a id="prose:01-euclidean-geometry-modules"></a><span class="block-actions" data-block="prose:01-euclidean-geometry-modules" data-src="folio/mathlib-geometry/01-euclidean-geometry/01-euclidean-geometry-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-euclidean-geometry-modules"></div>
 <p><a id="chap:02-convex-geometry"></a></p>
-<h2>Convex geometry</h2>
+<h2><span class="fa-num">3</span> Convex geometry</h2>
 <p><a id="sec:02-convex-geometry-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-convex-geometry-overview"></a><span class="block-actions" data-block="prose:02-convex-geometry-overview" data-src="folio/mathlib-geometry/02-convex-geometry/02-convex-geometry-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convex-geometry-overview"></div>
 <p><a id="sec:02-convex-geometry-convex-spaces"></a></p>
-<h3>Convex spaces, hulls and simplices</h3>
+<h3><span class="fa-num">3.2</span> Convex spaces, hulls and simplices</h3>
 <p><a id="prose:02-convex-geometry-nar-convex-spaces-1"></a><span class="block-actions" data-block="prose:02-convex-geometry-nar-convex-spaces-1" data-src="folio/mathlib-geometry/02-convex-geometry/nar-convex-spaces-1.md" data-sec="Convex spaces, hulls and simplices"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convex-geometry-nar-convex-spaces-1"></div>
 <p><a id="def:convex-space"></a><span class="block-actions" data-block="def:convex-space" data-src="folio/mathlib-geometry/02-convex-geometry/def-convex-space.md" data-sec="Convex spaces, hulls and simplices" data-lean="Convexity.ConvexSpace" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -365,7 +448,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:02-convex-geometry-guide-convex-spaces"></a><span class="block-actions" data-block="prose:02-convex-geometry-guide-convex-spaces" data-src="folio/mathlib-geometry/02-convex-geometry/guide-convex-spaces.md" data-sec="Convex spaces, hulls and simplices"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convex-geometry-guide-convex-spaces"></div>
 <p><a id="sec:02-convex-geometry-cones"></a></p>
-<h3>Convex cones and duality</h3>
+<h3><span class="fa-num">3.3</span> Convex cones and duality</h3>
 <p><a id="prose:02-convex-geometry-nar-cones-1"></a><span class="block-actions" data-block="prose:02-convex-geometry-nar-cones-1" data-src="folio/mathlib-geometry/02-convex-geometry/nar-cones-1.md" data-sec="Convex cones and duality"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convex-geometry-nar-cones-1"></div>
 <p><a id="def:cone-face"></a><span class="block-actions" data-block="def:cone-face" data-src="folio/mathlib-geometry/02-convex-geometry/def-cone-face.md" data-sec="Convex cones and duality" data-lean="PointedCone.IsFaceOf" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -407,17 +490,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:02-convex-geometry-guide-cones"></a><span class="block-actions" data-block="prose:02-convex-geometry-guide-cones" data-src="folio/mathlib-geometry/02-convex-geometry/guide-cones.md" data-sec="Convex cones and duality"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convex-geometry-guide-cones"></div>
 <p><a id="sec:02-convex-geometry-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.4</span> Modules</h3>
 <p><a id="prose:02-convex-geometry-modules"></a><span class="block-actions" data-block="prose:02-convex-geometry-modules" data-src="folio/mathlib-geometry/02-convex-geometry/02-convex-geometry-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convex-geometry-modules"></div>
 <p><a id="chap:03-smooth-manifolds"></a></p>
-<h2>Smooth manifolds</h2>
+<h2><span class="fa-num">4</span> Smooth manifolds</h2>
 <p><a id="sec:03-smooth-manifolds-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-smooth-manifolds-overview"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-overview" data-src="folio/mathlib-geometry/03-smooth-manifolds/03-smooth-manifolds-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-overview"></div>
 <p><a id="sec:03-smooth-manifolds-charts"></a></p>
-<h3>Charts, models and manifolds</h3>
+<h3><span class="fa-num">4.2</span> Charts, models and manifolds</h3>
 <p><a id="prose:03-smooth-manifolds-nar-charts-1"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-nar-charts-1" data-src="folio/mathlib-geometry/03-smooth-manifolds/nar-charts-1.md" data-sec="Charts, models and manifolds"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-charts-1"></div>
 <p><a id="def:charted-space"></a><span class="block-actions" data-block="def:charted-space" data-src="folio/mathlib-geometry/03-smooth-manifolds/def-charted-space.md" data-sec="Charts, models and manifolds" data-lean="ChartedSpace" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -447,7 +530,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-smooth-manifolds-guide-charts"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-guide-charts" data-src="folio/mathlib-geometry/03-smooth-manifolds/guide-charts.md" data-sec="Charts, models and manifolds"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-charts"></div>
 <p><a id="sec:03-smooth-manifolds-calculus"></a></p>
-<h3>Smooth maps, derivatives and partitions of unity</h3>
+<h3><span class="fa-num">4.3</span> Smooth maps, derivatives and partitions of unity</h3>
 <p><a id="prose:03-smooth-manifolds-nar-calculus-1"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-nar-calculus-1" data-src="folio/mathlib-geometry/03-smooth-manifolds/nar-calculus-1.md" data-sec="Smooth maps, derivatives and partitions of unity"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-calculus-1"></div>
 <p><a id="thm:chain-rule"></a><span class="block-actions" data-block="thm:chain-rule" data-src="folio/mathlib-geometry/03-smooth-manifolds/thm-chain-rule.md" data-sec="Smooth maps, derivatives and partitions of unity" data-lean="mfderiv_comp" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -471,7 +554,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-smooth-manifolds-guide-calculus"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-guide-calculus" data-src="folio/mathlib-geometry/03-smooth-manifolds/guide-calculus.md" data-sec="Smooth maps, derivatives and partitions of unity"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-calculus"></div>
 <p><a id="sec:03-smooth-manifolds-bundles"></a></p>
-<h3>Vector bundles, vector fields and flows</h3>
+<h3><span class="fa-num">4.4</span> Vector bundles, vector fields and flows</h3>
 <p><a id="prose:03-smooth-manifolds-nar-bundles-1"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-nar-bundles-1" data-src="folio/mathlib-geometry/03-smooth-manifolds/nar-bundles-1.md" data-sec="Vector bundles, vector fields and flows"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-bundles-1"></div>
 <p><a id="thm:integral-curve-exists"></a><span class="block-actions" data-block="thm:integral-curve-exists" data-src="folio/mathlib-geometry/03-smooth-manifolds/thm-integral-curve-exists.md" data-sec="Vector bundles, vector fields and flows" data-lean="exists_isMIntegralCurveAt_of_contMDiffAt" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -499,7 +582,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-smooth-manifolds-guide-bundles"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-guide-bundles" data-src="folio/mathlib-geometry/03-smooth-manifolds/guide-bundles.md" data-sec="Vector bundles, vector fields and flows"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-bundles"></div>
 <p><a id="sec:03-smooth-manifolds-lie-groups"></a></p>
-<h3>Lie groups</h3>
+<h3><span class="fa-num">4.5</span> Lie groups</h3>
 <p><a id="prose:03-smooth-manifolds-nar-lie-groups-1"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-nar-lie-groups-1" data-src="folio/mathlib-geometry/03-smooth-manifolds/nar-lie-groups-1.md" data-sec="Lie groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-lie-groups-1"></div>
 <p><a id="thm:lie-group-inverse"></a><span class="block-actions" data-block="thm:lie-group-inverse" data-src="folio/mathlib-geometry/03-smooth-manifolds/thm-lie-group-inverse.md" data-sec="Lie groups" data-lean="contMDiff_inv" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -515,7 +598,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-smooth-manifolds-guide-lie-groups"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-guide-lie-groups" data-src="folio/mathlib-geometry/03-smooth-manifolds/guide-lie-groups.md" data-sec="Lie groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-lie-groups"></div>
 <p><a id="sec:03-smooth-manifolds-growth"></a></p>
-<h3>Word metrics and growth of groups</h3>
+<h3><span class="fa-num">4.6</span> Word metrics and growth of groups</h3>
 <p><a id="prose:03-smooth-manifolds-nar-growth-1"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-nar-growth-1" data-src="folio/mathlib-geometry/03-smooth-manifolds/nar-growth-1.md" data-sec="Word metrics and growth of groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-growth-1"></div>
 <p><a id="thm:word-metric"></a><span class="block-actions" data-block="thm:word-metric" data-src="folio/mathlib-geometry/03-smooth-manifolds/thm-word-metric.md" data-sec="Word metrics and growth of groups" data-lean="Group.Generators.wordLength_mul_le" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -537,7 +620,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-smooth-manifolds-guide-growth"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-guide-growth" data-src="folio/mathlib-geometry/03-smooth-manifolds/guide-growth.md" data-sec="Word metrics and growth of groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-growth"></div>
 <p><a id="sec:03-smooth-manifolds-diffeology"></a></p>
-<h3>Diffeology</h3>
+<h3><span class="fa-num">4.7</span> Diffeology</h3>
 <p><a id="prose:03-smooth-manifolds-nar-diffeology-1"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-nar-diffeology-1" data-src="folio/mathlib-geometry/03-smooth-manifolds/nar-diffeology-1.md" data-sec="Diffeology"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-diffeology-1"></div>
 <p><a id="def:diffeological-space"></a><span class="block-actions" data-block="def:diffeological-space" data-src="folio/mathlib-geometry/03-smooth-manifolds/def-diffeological-space.md" data-sec="Diffeology" data-lean="DiffeologicalSpace" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -553,17 +636,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-smooth-manifolds-guide-diffeology"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-guide-diffeology" data-src="folio/mathlib-geometry/03-smooth-manifolds/guide-diffeology.md" data-sec="Diffeology"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-diffeology"></div>
 <p><a id="sec:03-smooth-manifolds-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.8</span> Modules</h3>
 <p><a id="prose:03-smooth-manifolds-modules"></a><span class="block-actions" data-block="prose:03-smooth-manifolds-modules" data-src="folio/mathlib-geometry/03-smooth-manifolds/03-smooth-manifolds-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-smooth-manifolds-modules"></div>
 <p><a id="chap:04-ringed-spaces"></a></p>
-<h2>Ringed spaces</h2>
+<h2><span class="fa-num">5</span> Ringed spaces</h2>
 <p><a id="sec:04-ringed-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">5.1</span> Overview</h3>
 <p><a id="prose:04-ringed-spaces-overview"></a><span class="block-actions" data-block="prose:04-ringed-spaces-overview" data-src="folio/mathlib-geometry/04-ringed-spaces/04-ringed-spaces-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-ringed-spaces-overview"></div>
 <p><a id="sec:04-ringed-spaces-presheafed"></a></p>
-<h3>Presheafed and sheafed spaces</h3>
+<h3><span class="fa-num">5.2</span> Presheafed and sheafed spaces</h3>
 <p><a id="prose:04-ringed-spaces-nar-presheafed-1"></a><span class="block-actions" data-block="prose:04-ringed-spaces-nar-presheafed-1" data-src="folio/mathlib-geometry/04-ringed-spaces/nar-presheafed-1.md" data-sec="Presheafed and sheafed spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-presheafed-1"></div>
 <p><a id="thm:open-immersion-pullback"></a><span class="block-actions" data-block="thm:open-immersion-pullback" data-src="folio/mathlib-geometry/04-ringed-spaces/thm-open-immersion-pullback.md" data-sec="Presheafed and sheafed spaces" data-lean="AlgebraicGeometry.PresheafedSpace.IsOpenImmersion.hasPullback_of_left" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -575,7 +658,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:04-ringed-spaces-guide-presheafed"></a><span class="block-actions" data-block="prose:04-ringed-spaces-guide-presheafed" data-src="folio/mathlib-geometry/04-ringed-spaces/guide-presheafed.md" data-sec="Presheafed and sheafed spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-ringed-spaces-guide-presheafed"></div>
 <p><a id="sec:04-ringed-spaces-ringed"></a></p>
-<h3>Ringed spaces and basic open sets</h3>
+<h3><span class="fa-num">5.3</span> Ringed spaces and basic open sets</h3>
 <p><a id="prose:04-ringed-spaces-nar-ringed-1"></a><span class="block-actions" data-block="prose:04-ringed-spaces-nar-ringed-1" data-src="folio/mathlib-geometry/04-ringed-spaces/nar-ringed-1.md" data-sec="Ringed spaces and basic open sets"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-ringed-1"></div>
 <p><a id="thm:basic-open-unit"></a><span class="block-actions" data-block="thm:basic-open-unit" data-src="folio/mathlib-geometry/04-ringed-spaces/thm-basic-open-unit.md" data-sec="Ringed spaces and basic open sets" data-lean="AlgebraicGeometry.RingedSpace.isUnit_res_basicOpen" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -597,7 +680,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:04-ringed-spaces-guide-ringed"></a><span class="block-actions" data-block="prose:04-ringed-spaces-guide-ringed" data-src="folio/mathlib-geometry/04-ringed-spaces/guide-ringed.md" data-sec="Ringed spaces and basic open sets"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-ringed-spaces-guide-ringed"></div>
 <p><a id="sec:04-ringed-spaces-locally-ringed"></a></p>
-<h3>Locally ringed spaces</h3>
+<h3><span class="fa-num">5.4</span> Locally ringed spaces</h3>
 <p><a id="prose:04-ringed-spaces-nar-locally-ringed-1"></a><span class="block-actions" data-block="prose:04-ringed-spaces-nar-locally-ringed-1" data-src="folio/mathlib-geometry/04-ringed-spaces/nar-locally-ringed-1.md" data-sec="Locally ringed spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-locally-ringed-1"></div>
 <p><a id="def:locally-ringed-space"></a><span class="block-actions" data-block="def:locally-ringed-space" data-src="folio/mathlib-geometry/04-ringed-spaces/def-locally-ringed-space.md" data-sec="Locally ringed spaces" data-lean="AlgebraicGeometry.LocallyRingedSpace" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -629,17 +712,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:04-ringed-spaces-guide-locally-ringed"></a><span class="block-actions" data-block="prose:04-ringed-spaces-guide-locally-ringed" data-src="folio/mathlib-geometry/04-ringed-spaces/guide-locally-ringed.md" data-sec="Locally ringed spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-ringed-spaces-guide-locally-ringed"></div>
 <p><a id="sec:04-ringed-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">5.5</span> Modules</h3>
 <p><a id="prose:04-ringed-spaces-modules"></a><span class="block-actions" data-block="prose:04-ringed-spaces-modules" data-src="folio/mathlib-geometry/04-ringed-spaces/04-ringed-spaces-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-ringed-spaces-modules"></div>
 <p><a id="chap:geometry-back-matter"></a></p>
-<h2>Open problems and references</h2>
+<h2><span class="fa-num">6</span> Open problems and references</h2>
 <p><a id="sec:geometry-open-problems"></a></p>
-<h3>Open problems</h3>
+<h3><span class="fa-num">6.1</span> Open problems</h3>
 <p><a id="prose:geometry-open-problems"></a><span class="block-actions" data-block="prose:geometry-open-problems" data-src="folio/mathlib-geometry/back-matter/open-problems.md" data-sec="Open problems"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:geometry-open-problems"></div>
 <p><a id="sec:geometry-references"></a></p>
-<h3>References</h3>
+<h3><span class="fa-num">6.2</span> References</h3>
 <p><a id="prose:geometry-references"></a><span class="block-actions" data-block="prose:geometry-references" data-src="folio/mathlib-geometry/back-matter/references.md" data-sec="References"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:geometry-references"></div>
 
@@ -650,6 +733,35 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
   const pending = new Map();
   let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A fetch that fails is tried once more before the whole document is
+  // opened instead: a dropped connection is not a reason to load 20 MB.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
   const fill = (data) => window.faKeepPlace(() => {
     for (const [label, html] of Object.entries(data)) {
       const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
@@ -662,11 +774,15 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   // Fetch fails when the page is opened from disk: the whole document is one
   // page away, so go there rather than show empty blocks.
   const load = (n) => {
-    if (!pending.has(n)) pending.set(n, fetch("../../mathlib-geometry/blocks/" + String(n).padStart(3, "0") + ".json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(fill)
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-geometry/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => { for (const l in ix.of) if (ix.of[l] === n && !(l in d)) { stale(); break; } return d; })
       .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
-    return pending.get(n);
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
   };
   // Blocks above the target fill in after it is reached (and figures and
   // math render), pushing it down the page. So jump (not the theme's smooth
@@ -675,25 +791,36 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   // page has kept still for a few seconds.
   let unpin = () => {};
   let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
   const pin = (el) => {
     unpin();
     pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
     el.scrollIntoView({ behavior: "instant" });
     const top = el.getBoundingClientRect().top;
     let still = performance.now(), frame, lastY = scrollY;
     const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
       const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
       // A scroll that carried the target the other way is someone's own (a
       // scrollbar drag fires none of the events below, and page-layout lands
       // a link under the stuck bar): let it stand. Text growing above moves
       // the target down, and the browser's anchoring then scrolls down too.
-      if (Math.abs(dy) > 2 && dy * d < 0) return unpin();
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
       if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
       lastY = scrollY;
       if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
     };
     const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
-    const off = () => { pinned = null; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
     unpin = off;
     for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
     frame = requestAnimationFrame(hold);
@@ -707,7 +834,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     f();
     if (!t || y >= innerHeight) return;
     const d = t.getBoundingClientRect().top - y;
-    if (Math.abs(d) > 0.5) scrollBy({ top: d, behavior: "instant" });
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
   };
   window.faKeepPlace = keep;
   const blks = [...document.querySelectorAll(".fa-blk")];
@@ -765,10 +892,10 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
       const btn = ph && ph.querySelector(".fa-chap-open");
       if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
-      chapters.set(c, !ph ? Promise.resolve() : fetch("../../mathlib-geometry/chapters/" + String(c).padStart(3, "0") + ".json")
-        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-geometry/chapters/" + String(c).padStart(3, "0") + ".json")
         .then((d) => {
           keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          for (const b of ph.querySelectorAll(".fa-blk")) if (ix.of[b.dataset.blk] === undefined) { stale(); break; }
           for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
           if (window.faMathObserve) window.faMathObserve(ph);
           ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
@@ -787,8 +914,23 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
     if (!id) return Promise.resolve();
-    const c = ix.chap ? ix.chap.of[id] : undefined;
-    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) return loadChap(c).then(go);
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
     let n = ix.of[id] ?? ix.ids[id];
     const el = document.getElementById(id);
     const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
@@ -814,7 +956,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
     const pump = () => {
       if (busy) return;
-      const el = chs.find((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
       if (!el) return;
       busy = true;
       loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
@@ -1600,6 +1746,30 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
         dot.style.color = st[2];
         body.append(el("p", { className: "bp-lean-status" }, [dot, el("b", { textContent: st[0] }), document.createTextNode(": " + st[1])]));
       }
+      // The rendered declaration, loaded from its KG node by the render's own
+      // script (owner, 2026-11-28: "rendered lean in familiar rendering as well
+      // as all the stats, links ... dynamically loaded from KG"). The links
+      // below stay, so the pane is useful when the node cannot be loaded.
+      if (d.leanNode && d.leanRender) {
+        const holder = el("div", { className: "bp-lean-node" });
+        body.append(holder);
+        const abs = (u) => new URL(u, location.href).href;
+        if (d.leanCss && !document.querySelector('link[data-lean-css="' + abs(d.leanCss) + '"]')) {
+          const css = el("link", { rel: "stylesheet", href: abs(d.leanCss) });
+          css.setAttribute("data-lean-css", abs(d.leanCss));
+          document.head.append(css);
+        }
+        const draw = () => window.faLeanDecl.render(holder, { node: abs(d.leanNode), fallback: d.leanMod ? { module: abs(d.leanMod), name: d.lean } : undefined, compact: true });
+        if (window.faLeanDecl) draw();
+        else {
+          holder.textContent = "Loading the rendered declaration…";
+          const s = document.createElement("script");
+          s.src = abs(d.leanRender);
+          s.onload = draw;
+          s.onerror = () => { holder.textContent = "The Lean renderer could not be loaded from " + s.src + "."; };
+          document.head.append(s);
+        }
+      }
       const links = [];
       if (d.leanDoc) links.push(el("a", { href: d.leanDoc, textContent: "📘 Open in the Lean viewer", title: "The declaration in the folio's rendered Lean (its Lean graph viewer)" }));
       if (d.leanSrc) links.push(el("a", { href: d.leanSrc, textContent: "∀ Lean source on GitHub", title: "The declaration in its .lean file" }));
@@ -1713,6 +1883,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     ".fa-block-panel .bp-copy{font:inherit;font-size:.82rem;margin:.1rem .35rem .3rem 0;padding:.3rem .6rem;border:1px solid #8886;border-radius:6px;background:none;color:inherit;cursor:pointer}" +
     ".fa-block-panel .bp-copy.ba-copied,.fa-block-panel .bp-bookmark[aria-pressed=true]{border-color:#2e7d32;background:#2e7d32;color:#fff}" +
     ".fa-block-panel .bp-pane{margin-top:1rem}.fa-block-panel .bp-pane>h4{margin:0 0 .3rem;font-size:.9rem}" +
+    ".fa-block-panel .bp-lean-node{margin:.5rem 0;padding:.5rem .6rem;border:1px solid #8885;border-radius:8px;font-size:.92em;overflow-wrap:anywhere}.fa-block-panel .bp-lean-node .lkg-sig{overflow-x:auto}" +
     ".fa-block-panel .bp-lean-decl{word-break:break-all}.fa-block-panel .bp-lean-link{display:block;margin:.5rem 0;padding:.55rem .7rem;border:1px solid #8885;border-radius:8px;text-decoration:none}.fa-block-panel .bp-lean-link:hover{border-color:var(--link,#0b5cad)}";
   const EXPLAIN = {
     suggest: ["✍ Suggest a change", "Propose new wording in an editor. It is sent as a GitHub issue with your change, and the editors decide on it."],
