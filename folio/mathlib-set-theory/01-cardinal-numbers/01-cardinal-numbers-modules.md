@@ -5,7 +5,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.SetTheory.Cardinal.Aleph` | Omega, aleph, and beth functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Aleph.html) |
 | `Mathlib.SetTheory.Cardinal.Arithmetic` | Cardinal arithmetic | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Arithmetic.html) |
 | `Mathlib.SetTheory.Cardinal.Basic` | Basic results on cardinal numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Basic.html) |
-| `Mathlib.SetTheory.Cardinal.Cofinality` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Cofinality.html) |
+| `Mathlib.SetTheory.Cardinal.Cofinality` | Deprecated since 2026-05-10: superseded by `Order.Cofinal`, `SetTheory.Cardinal.Arithmetic`, `SetTheory.Ordinal.FixedPoint` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Cofinality.html) |
 | `Mathlib.SetTheory.Cardinal.Cofinality.Basic` | Cofinality of an order | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Cofinality/Basic.html) |
 | `Mathlib.SetTheory.Cardinal.Cofinality.Club` | Club sets and stationary sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Cofinality/Club.html) |
 | `Mathlib.SetTheory.Cardinal.Cofinality.Enum` | Enumerating a cofinal set | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Cofinality/Enum.html) |
