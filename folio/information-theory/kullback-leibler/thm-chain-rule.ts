@@ -12,5 +12,8 @@ export default theorem({
   },
   "proofs": [
     "prf:chain-rule"
+  ],
+  "tags": [
+    "key-result"
   ]
 });

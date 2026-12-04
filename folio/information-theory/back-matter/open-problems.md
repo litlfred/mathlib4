@@ -1,0 +1,10 @@
+The results of this paper are the foundations of a first course; most of the course is still to be formalised. The list below records, against the pinned revision `c3e54ab`, the standard results that the `InformationTheory` library does not contain. They are formalisation targets, not open mathematical problems: each is a theorem of the literature cited with it.
+
+1. **Entropy and mutual information.** Shannon entropy, conditional entropy and mutual information of discrete random variables, with their chain rules (Cover and Thomas, Chapter 2). The relative entropy of Chapter 1 is in the library; the entropy itself is not. A Lean development of Shannon entropy for finitely valued random variables exists outside mathlib, in the formalisation of the Polynomial Freiman–Ruzsa conjecture (Gowers, Green, Manners and Tao, 2023).
+2. **The noiseless coding theorem.** [Shannon's lower bound](#rem:source-coding-bound) $L \ge H_D(p)$, the matching upper bound $L < H_D(p) + 1$, and the optimality of Huffman codes (Huffman 1952; Cover and Thomas, §§5.3–5.8).
+3. **The converse of Kraft's inequality.** Every list of lengths with Kraft sum at most $1$ is realised by a prefix-free code ([see the example](#ex:kraft-not-sufficient); Kraft 1949).
+4. **Codes with a minimum distance.** The minimum distance of a code, the correction of $t$ errors by codes of minimum distance $2t+1$ ([the repetition code](#ex:repetition-code) is the smallest case), the Hamming and Singleton bounds, and linear codes (MacWilliams and Sloane, Chapters 1–2).
+5. **Inequalities between divergences.** Pinsker's inequality $\|\mu - \nu\|_{\mathrm{TV}} \le \sqrt{\mathrm{KL}(\mu\,\|\,\nu)/2}$ for probability measures, and the theory of general $f$-divergences of which the divergence is one case (Csiszár 1967; Polyanskiy and Wu 2025).
+6. **Channel coding.** Channel capacity and Shannon's noisy channel coding theorem (Shannon 1948; Cover and Thomas, Chapter 7).
+
+Items 1 and 2 would let the remark of Chapter 2 become a theorem with a Lean reference, and would make the link between the first two chapters formal.

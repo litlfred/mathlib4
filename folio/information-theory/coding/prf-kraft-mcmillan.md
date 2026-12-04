@@ -4,4 +4,4 @@ If $K > 1$, then $r\ell / K^r \to 0$, since exponential growth beats linear, whi
 
 *Lean:* `IsUniquelyDecodable.finsetSum_one_div_card_pow_length_le_one`; the concatenation map of $r$ codewords is the private definition `concatFn`.
 
-*Provenance:* the counting argument is the one outlined in the module docstring and in the step comments of the private lemma `kraft_mcmillan_inequality_aux`.
+*Provenance:* this counting argument is due to Karush (1961), and is the proof in Cover and Thomas, Theorem 5.5.1. It is also the argument outlined in the module docstring and in the step comments of the private lemma `kraft_mcmillan_inequality_aux`.

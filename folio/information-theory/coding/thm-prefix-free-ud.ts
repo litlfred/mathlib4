@@ -13,5 +13,8 @@ export default theorem({
   },
   "proofs": [
     "prf:prefix-free-ud"
+  ],
+  "tags": [
+    "key-result"
   ]
 });

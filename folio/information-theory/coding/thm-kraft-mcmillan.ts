@@ -13,5 +13,8 @@ export default theorem({
   },
   "proofs": [
     "prf:kraft-mcmillan"
+  ],
+  "tags": [
+    "key-result"
   ]
 });

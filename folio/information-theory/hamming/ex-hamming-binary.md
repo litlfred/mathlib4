@@ -1,0 +1,1 @@
+In $\{0,1\}^5$ take $x = 10110$ and $y = 11100$. They differ in the second and fourth positions, so $d_H(x, y) = 2$. Reading the letters in $\mathbb{Z}/2$, the difference is $x - y = 01010$, whose [Hamming weight](#def:hamming-norm) is also $2$, as [the norm identity](#prop:hamming-norm) says.
