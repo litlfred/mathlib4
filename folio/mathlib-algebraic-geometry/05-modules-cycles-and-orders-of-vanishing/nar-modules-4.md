@@ -1,0 +1,1 @@
+Ideals give the most important examples, since closed subschemes and their complements are described by ideal sheaves, and for Dedekind domains full faithfulness recovers the theory of fractional ideals.

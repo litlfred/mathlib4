@@ -1,0 +1,1 @@
+Properness is the relative version of compactness, and like compactness in topology it is hard to check from the definition, which asks that every base change be closed. Valuation rings play the role of convergent sequences, and the existence of limits becomes a lifting property.

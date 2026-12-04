@@ -1,0 +1,1 @@
+The additive and multiplicative groups are the basic examples, and their Hopf algebras are polynomial and Laurent polynomial rings. Roots of unity give finite group schemes, which over fields of positive characteristic can be non-reduced.

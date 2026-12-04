@@ -1,10 +1,9 @@
+Schemes include very singular objects, such as spectra of rings with nilpotents or of non-Noetherian rings, so geometry begins by naming the properties that make a scheme behave like a variety. A scheme is reduced when it has no nonzero nilpotent functions, irreducible when it is not a union of two proper closed sets, integral when both hold, and Noetherian when it is covered by finitely many spectra of Noetherian rings. This chapter relates these conditions, constructs the function field of an integral scheme as the stalk at its generic point, shows that the points over an algebraically closed field are exactly the closed points, which recovers classical varieties, and proves that Noetherian schemes have Noetherian underlying spaces.
+
+**Key results.** [Integral means reduced and irreducible](#thm:integral-iff); [Rational points are closed points](#thm:closed-points); [Noetherian schemes have Noetherian spaces](#thm:noetherian-space).
+
 This chapter is part of *Schemes*. Its order of subjects follows R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry* (author's free edition), chap. 5.
 
-Its principal modules describe themselves as follows.
-
-- **Ideal sheaves on schemes** (`Mathlib.AlgebraicGeometry.IdealSheaf.Basic`): We define ideal sheaves of schemes and provide various constructors for it.
-- **Subscheme associated to an ideal sheaf** (`Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme`): We construct the subscheme associated to an ideal sheaf.
-- **Relative Normalization** (`Mathlib.AlgebraicGeometry.Normalization`).
-- **Basic properties of schemes** (`Mathlib.AlgebraicGeometry.Properties`): We provide some basic properties of schemes * `AlgebraicGeometry.IsIntegral`: A scheme is integral if it is nontrivial and all nontrivial   components of the structure sheaf are integral domains.
+It follows 3 threads in turn: [reduced, integral and noetherian schemes](#sec:03-properties-of-schemes-properties), [ideal sheaves and closed subschemes](#sec:03-properties-of-schemes-subschemes) and [geometric properties](#sec:03-properties-of-schemes-geometric). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 16 modules of `Mathlib.AlgebraicGeometry`, listed with links to their Lean documentation at the end of the chapter.

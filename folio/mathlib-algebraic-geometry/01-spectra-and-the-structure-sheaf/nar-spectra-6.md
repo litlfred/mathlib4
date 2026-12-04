@@ -1,0 +1,1 @@
+Full faithfulness singles out a class of schemes that is equivalent to the opposite of rings. These are the schemes for which the unit of the adjunction is an isomorphism, and they are the building blocks from which all schemes are glued.

@@ -1,0 +1,1 @@
+The integers behave like the coordinate ring of a curve, with primes as points. The affine line over a field is the geometric model of the same picture, and its sections over open sets illustrate the global sections theorem for localisations.

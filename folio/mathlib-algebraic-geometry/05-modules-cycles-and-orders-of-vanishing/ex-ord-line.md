@@ -1,0 +1,1 @@
+On $\mathbb A^1_k$ the points of codimension one are the closed points, and for $a \in k$ the local ring at $t = a$ is a discrete valuation ring with uniformiser $t - a$. The order of a rational function $f = (t - a)^n g/h$, with $g$ and $h$ not vanishing at $a$, is $n$: positive at a zero, negative at a pole. The principal divisor of $(t-1)^2/t$ is $2[1] - [0]$.

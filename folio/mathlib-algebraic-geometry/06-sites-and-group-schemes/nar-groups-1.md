@@ -1,0 +1,1 @@
+A group scheme is a group object in the category of schemes over a base: a scheme with multiplication, unit and inverse morphisms satisfying the group axioms as diagrams. When the scheme is affine, the axioms dualise to those of a Hopf algebra.

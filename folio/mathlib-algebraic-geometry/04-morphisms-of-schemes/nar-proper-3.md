@@ -1,0 +1,1 @@
+The standard example of a non-separated scheme is the affine line with its origin doubled, the analogue of the non-Hausdorff line with two origins in topology, and the criterion detects it immediately.

@@ -1,0 +1,1 @@
+Open and closed immersions are the morphisms that identify a scheme with an open or closed subscheme. Open immersions are flat monomorphisms, and the following theorem shows that this property characterises them among morphisms of finite presentation.

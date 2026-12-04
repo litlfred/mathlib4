@@ -1,0 +1,1 @@
+Over a field of characteristic $p$, the group scheme $\mu_p = \operatorname{Spec} k[x]/(x^p - 1) = \operatorname{Spec} k[x]/((x-1)^p)$ has a single point and is not reduced, so it is not smooth. The theorem therefore needs the hypothesis of geometric reducedness, and Cartier's theorem shows that such examples exist only in positive characteristic.

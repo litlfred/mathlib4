@@ -1,0 +1,1 @@
+To complete the classification over separably closed fields one needs every value of $j$ to occur, which is shown by writing down an explicit curve for each value, with special care for $j = 0$ and $j = 1728$.

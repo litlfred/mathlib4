@@ -1,0 +1,1 @@
+The proof is a partition of unity argument, the algebraic replacement for the bump functions of differential geometry. Applied to the localisations $R_f$ it also describes every basic open set, and passing to the limit over neighbourhoods describes the stalks.

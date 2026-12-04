@@ -1,0 +1,1 @@
+Fibre products are not computed on underlying sets, and the simplest product, the affine plane, already has points that are not pairs of points. The next example shows where these new points come from.

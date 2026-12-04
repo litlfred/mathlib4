@@ -1,0 +1,1 @@
+Affine opens also make properties local: a property of rings that is preserved by localisation becomes a property of schemes by asking it on an affine cover. The modules of this thread define schemes, open immersions, restrictions, covers and gluing.

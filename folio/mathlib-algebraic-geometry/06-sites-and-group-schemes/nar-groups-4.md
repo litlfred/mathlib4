@@ -1,0 +1,1 @@
+Homogeneity is the other special feature of group schemes: translations move any point to any other, so a property that holds at one point holds everywhere. Applied to smoothness, this shows that reduced group schemes over a field are smooth.

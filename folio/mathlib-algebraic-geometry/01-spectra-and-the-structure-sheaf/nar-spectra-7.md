@@ -1,0 +1,1 @@
+With affine schemes defined, the dictionary between geometry and algebra can be stated as an equivalence of categories: every algebraic statement about rings becomes a geometric statement about affine schemes, with arrows reversed.

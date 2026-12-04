@@ -1,0 +1,1 @@
+Every construction in this volume starts from a commutative ring and the set of its prime ideals. A prime ideal plays the role of an irreducible subvariety, and a maximal ideal that of a point, so the space attached to the ring keeps all of them.

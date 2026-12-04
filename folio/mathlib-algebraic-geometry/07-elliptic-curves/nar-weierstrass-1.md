@@ -1,0 +1,1 @@
+An elliptic curve is a smooth projective curve of genus one with a chosen point, and over any field it can be written as a plane cubic in Weierstrass form. The library takes these equations as its definition, which works over arbitrary rings.

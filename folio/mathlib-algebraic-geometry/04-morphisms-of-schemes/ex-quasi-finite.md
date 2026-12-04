@@ -1,0 +1,1 @@
+The open immersion $\mathbb A^1_k \setminus \{0\} \to \mathbb A^1_k$ is quasi-finite, with fibres of at most one point, but it is not finite, since $k[t, t^{-1}]$ is not a finitely generated $k[t]$-module. Here the normalisation is $\mathbb A^1_k$ itself and Zariski's main theorem says that the map is an isomorphism onto the open set $U = \mathbb A^1 \setminus \{0\}$.

@@ -1,0 +1,1 @@
+So the spectrum is a locally ringed space whose global sections recover the ring. The next step is to compare arbitrary locally ringed spaces and schemes with spectra, and the comparison is an adjunction whose counit is the isomorphism of the global sections theorem.

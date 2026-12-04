@@ -1,0 +1,1 @@
+An integral scheme has a generic point, dense in the whole scheme, and the functions defined near it are the rational functions on the scheme. They form a field, which is the main birational invariant.

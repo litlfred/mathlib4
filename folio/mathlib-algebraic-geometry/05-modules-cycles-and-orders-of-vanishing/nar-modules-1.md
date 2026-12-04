@@ -1,0 +1,1 @@
+Linear algebra over a scheme is the theory of sheaves of modules over its structure sheaf. On an affine scheme every module over the ring gives such a sheaf, by the same localisation construction that produced the structure sheaf.

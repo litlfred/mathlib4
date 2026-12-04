@@ -1,10 +1,9 @@
+Geometry over a scheme is linear algebra over its structure sheaf: vector bundles, ideal sheaves and coherent sheaves are sheaves of $\mathcal O_X$-modules. On an affine scheme $\operatorname{Spec} R$ the fundamental construction attaches to an $R$-module $M$ the sheaf $\tilde M$ whose sections over $D(f)$ are $M_f$. This chapter proves that this construction is left adjoint to global sections and fully faithful, so that $R$-modules sit inside sheaves of modules on $\operatorname{Spec} R$. It then turns to divisors: on a locally Noetherian integral scheme, each nonzero rational function has an order of vanishing along every point of codimension one, which is additive in the product and satisfies the ultrametric inequality for sums. These orders assemble into principal divisors, a kind of algebraic cycle.
+
+**Key results.** [The tilde construction is left adjoint to global sections](#thm:tilde-adjunction); [The tilde construction is fully faithful](#thm:tilde-fully-faithful); [The order of vanishing is a valuation](#thm:ord-mul).
+
 This chapter is part of *Schemes*. Its order of subjects follows R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry* (author's free edition), chap. 13–14.
 
-Its principal modules describe themselves as follows.
-
-- **Algebraic Cycles** (`Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic`): In this file we define algebraic cycles on a scheme `X` with coefficients in a type `R` and provide some basic API for working with them.
-- **The category of sheaves of modules over a scheme** (`Mathlib.AlgebraicGeometry.Modules.Sheaf`): In this file, we define the abelian category of sheaves of modules `X.Modules` over a scheme `X`, and study its basic functoriality.
-- **Construction of M^~** (`Mathlib.AlgebraicGeometry.Modules.Tilde`): Given any commutative ring `R` and `R`-module `M`, we construct the sheaf `M^~` of `𝒪_SpecR`-modules such that `M^~(U)` is the set of dependent functions that are locally fractions.
-- **Order of vanishing in a scheme** (`Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic`): In this file we define the order of vanishing of an element of the function field of a locally Noetherian integral scheme at a point of codimension `1`, and develop its basic API.
+It follows 2 threads in turn: [sheaves of modules](#sec:05-modules-cycles-and-orders-of-vanishing-modules) and [cycles and orders of vanishing](#sec:05-modules-cycles-and-orders-of-vanishing-divisors). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 6 modules of `Mathlib.AlgebraicGeometry`, listed with links to their Lean documentation at the end of the chapter.

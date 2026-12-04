@@ -1,0 +1,1 @@
+The main theorem has two corollaries that are used constantly, and both say that a morphism which is proper and has small fibres is of a very restricted kind: finite morphisms are the proper quasi-finite ones, and closed immersions are the proper monomorphisms.

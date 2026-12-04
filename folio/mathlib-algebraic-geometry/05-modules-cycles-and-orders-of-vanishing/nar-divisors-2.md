@@ -1,0 +1,1 @@
+The order of vanishing turns multiplication of rational functions into addition of integers, and on regular points of codimension one it is a discrete valuation, which gives the familiar rules for zeros and poles.

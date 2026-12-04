@@ -1,0 +1,1 @@
+Rational maps are defined only on dense open sets, and two varieties are birational when they have isomorphic dense open subsets, or equivalently, for integral schemes of finite type over a field, isomorphic function fields. The modules of this thread define partial maps, rational maps and birationality.

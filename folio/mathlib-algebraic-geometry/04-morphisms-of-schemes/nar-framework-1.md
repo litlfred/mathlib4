@@ -1,0 +1,1 @@
+Grothendieck's relative point of view replaces properties of schemes by properties of morphisms. The library therefore needs a framework in which a property of ring maps becomes a property of morphisms that can be checked on affine covers and is stable under base change and composition. The modules of this thread provide it.

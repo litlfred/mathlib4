@@ -1,0 +1,1 @@
+Fibres turn a morphism into a family of schemes over residue fields, and many properties of morphisms in chapter 4 are tested on them. The modules of this thread construct fibre products, fibres, terminal and initial objects, coproducts and limits of affine systems.

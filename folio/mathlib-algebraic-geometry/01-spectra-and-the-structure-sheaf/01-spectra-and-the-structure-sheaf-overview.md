@@ -1,10 +1,9 @@
+Algebraic geometry studies the solutions of polynomial equations, and Grothendieck's insight was that every commutative ring $R$ should be regarded as the ring of functions on a space, its spectrum $\operatorname{Spec} R$. The points are the prime ideals, the topology is the Zariski topology, and the functions are encoded by the structure sheaf, whose value on the basic open set where $f$ does not vanish is the localisation $R_f$. This chapter proves the two facts that make the construction faithful to the ring: the global sections of the structure sheaf are $R$ itself, and the stalk at a prime $\mathfrak p$ is the local ring $R_{\mathfrak p}$. It then shows that $\operatorname{Spec}$ is right adjoint to the global sections functor and fully faithful, so that affine schemes are the same as rings with arrows reversed, and ends with projective spectra, the source of proper schemes.
+
+**Key results.** [Global sections of the structure sheaf](#thm:global-sections); [The stalks of the structure sheaf](#thm:stalk); [The global sections and spectrum adjunction](#thm:gamma-spec); [The spectrum functor is fully faithful](#thm:spec-fully-faithful); [Affine schemes are opposite to rings](#thm:affine-equivalence); [Projective spectra are proper](#thm:proj-proper).
+
 This chapter is part of *Schemes*. Its order of subjects follows R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry* (author's free edition), chap. 4.
 
-Its principal modules describe themselves as follows.
-
-- **Affine schemes** (`Mathlib.AlgebraicGeometry.AffineScheme`): We define the category of `AffineScheme`s as the essential image of `Spec`.
-- **Adjunction between `Γ` and `Spec`** (`Mathlib.AlgebraicGeometry.GammaSpecAdjunction`): We define the adjunction `ΓSpec.adjunction : Γ ⊣ Spec` by defining the unit (`toΓSpec`, in multiple steps in this file) and counit (done in `Spec.lean`) and checking that they satisfy the left and right triangle identities.
-- **Proj as a scheme** (`Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme`): This file is to prove that `Proj` is a scheme.
-- **The structure sheaf on `PrimeSpectrum R`.** (`Mathlib.AlgebraicGeometry.StructureSheaf`): We define the structure sheaf on `TopCat.of (PrimeSpectrum R)`, for an `R`-module `M` and prove basic properties about it.
+It follows 2 threads in turn: [the spectrum of a ring and its structure sheaf](#sec:01-spectra-and-the-structure-sheaf-spectra) and [projective spectra](#sec:01-spectra-and-the-structure-sheaf-projective). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 13 modules of `Mathlib.AlgebraicGeometry`, listed with links to their Lean documentation at the end of the chapter.

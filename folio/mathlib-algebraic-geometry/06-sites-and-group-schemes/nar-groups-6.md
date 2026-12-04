@@ -1,0 +1,1 @@
+The modules of this thread construct affine group schemes from Hopf algebras and prove the commutativity of proper group schemes and the smoothness of reduced ones, the foundation for abelian varieties and elliptic curves.

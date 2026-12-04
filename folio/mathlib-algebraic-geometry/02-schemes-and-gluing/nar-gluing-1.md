@@ -1,0 +1,1 @@
+Affine schemes are the local models, and a general scheme is a space that looks locally like one of them. The definition is the same pattern as that of a manifold, with spectra in place of open balls.

@@ -1,0 +1,1 @@
+The affine line $\mathbb A^1_k$ is integral, and its generic point is the zero ideal of $k[t]$, so its function field is the localisation at $(0)$, the field of rational functions $k(t)$. The sections over the complement of finitely many closed points are the rational functions whose denominators have only those roots, and all of them sit inside $k(t)$.

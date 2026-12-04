@@ -1,0 +1,1 @@
+By the adjunction of chapter 1, morphisms $X \to \operatorname{Spec} \mathbb Z$ correspond to ring homomorphisms $\mathbb Z \to \mathcal O_X(X)$, and there is exactly one ring homomorphism out of $\mathbb Z$, because it must send $1$ to $1$.

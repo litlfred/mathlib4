@@ -1,0 +1,1 @@
+Closed subschemes are cut out by sheaves of ideals, as closed subvarieties are cut out by polynomial equations. Unlike closed subsets, they can carry nilpotent structure, which records multiplicities. The modules of this thread define ideal sheaves, their subschemes and their functoriality.

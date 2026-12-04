@@ -1,0 +1,1 @@
+The global sections of the sheaf attached to a module are the module itself, and this is part of an adjunction, exactly as the global sections theorem of chapter 1 is part of the adjunction between rings and schemes.

@@ -1,0 +1,1 @@
+Uniqueness of limits in topology is the Hausdorff property, and the algebraic analogue is separatedness, defined by the diagonal being closed. The uniqueness half of the lifting property characterises it in the same way.

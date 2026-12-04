@@ -1,0 +1,1 @@
+Once schemes exist, their topology is controlled by affine opens, which play the role of coordinate charts. Every open set is a union of affine opens, and each of them is quasi-compact, which is what makes finiteness arguments possible.

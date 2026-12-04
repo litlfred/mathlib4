@@ -1,0 +1,1 @@
+The scheme $\operatorname{Spec} k[x]/(x^2)$ has a single point, so it is irreducible, but the class of $x$ is a nonzero nilpotent function, so it is not reduced and not integral. It is the first-order neighbourhood of the origin in the affine line, and it detects tangent vectors: morphisms from it to a scheme $X$ over $k$ are pairs of a $k$-point and a tangent vector there.

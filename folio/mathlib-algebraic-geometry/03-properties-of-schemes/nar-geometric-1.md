@@ -1,0 +1,1 @@
+Over a field that is not algebraically closed, a property of a scheme can be lost after extending the field: the spectrum of a quadratic extension is integral over the base field but splits into two points over its closure. Geometric properties are those that survive every field extension.

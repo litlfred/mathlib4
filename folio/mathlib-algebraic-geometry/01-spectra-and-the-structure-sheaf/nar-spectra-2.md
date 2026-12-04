@@ -1,0 +1,1 @@
+The Zariski topology alone forgets most of the ring: a field and a ring of dual numbers have the same one-point spectrum. The structure sheaf restores the ring, and its first property is that the global functions are exactly the elements of the ring.

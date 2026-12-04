@@ -1,0 +1,8 @@
+- A. Grothendieck and J. Dieudonné, *Éléments de géométrie algébrique*. Publications Mathématiques de l'IHÉS 4, 8, 11, 17, 20, 24, 28, 32, 1960–1967.
+- R. Hartshorne, *Algebraic Geometry*. Graduate Texts in Mathematics 52, Springer 1977.
+- Q. Liu, *Algebraic Geometry and Arithmetic Curves*. Oxford Graduate Texts in Mathematics 6, Oxford University Press 2002.
+- D. Mumford, *Abelian Varieties*. Tata Institute of Fundamental Research Studies in Mathematics 5, Oxford University Press 1970.
+- J. H. Silverman, *The Arithmetic of Elliptic Curves*, second edition. Graduate Texts in Mathematics 106, Springer 2009.
+- The Stacks project authors, *The Stacks project*, https://stacks.math.columbia.edu.
+- R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry*, lecture notes.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

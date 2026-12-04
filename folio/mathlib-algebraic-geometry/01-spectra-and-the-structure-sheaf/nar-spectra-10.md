@@ -1,0 +1,1 @@
+The modules of this thread construct the structure sheaf, the spectrum functor, stalks and residue fields, the adjunction with global sections, affine schemes and their basic opens, and affine space over a base.

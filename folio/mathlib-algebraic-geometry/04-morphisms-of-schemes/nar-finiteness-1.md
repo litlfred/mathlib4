@@ -1,0 +1,1 @@
+The finiteness conditions of algebra, finite type, finite presentation, finiteness and integrality of algebras, become conditions on morphisms through the framework above, together with the topological conditions of quasi-compactness and quasi-separatedness. The modules of this thread define them and prove their stability properties.

@@ -1,10 +1,9 @@
+Much of algebraic geometry is about properties of morphisms rather than of schemes, because a property of a scheme $X$ over a base $S$ is a property of the structure morphism $X \to S$, and properties of morphisms can be tested locally, pulled back and composed. The library defines dozens of them: finite type, separated, proper, flat, smooth, étale, finite, quasi-finite. This chapter singles out the theorems that connect them: the valuative criteria, which characterise universally closed, separated and proper morphisms by lifting maps from valuation rings, the comparison of étale and smooth of relative dimension zero, the theorem that flat monomorphisms of finite presentation are open immersions, and Zariski's main theorem with its corollaries for finite morphisms and closed immersions.
+
+**Key results.** [The valuative criterion for universal closedness](#thm:valuative-closed); [The valuative criterion for separatedness](#thm:valuative-separated); [The valuative criterion for properness](#thm:valuative-proper); [Étale is smooth of relative dimension zero](#thm:etale-smooth); [Flat monomorphisms are open immersions](#thm:flat-mono); [Zariski main theorem](#thm:zariski-main); [Finite means proper and quasi-finite](#thm:finite-proper).
+
 This chapter is part of *Schemes*. Its order of subjects follows R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry* (author's free edition), chap. 7–12.
 
-Its principal modules describe themselves as follows.
-
-- **Rational maps between schemes** (`Mathlib.AlgebraicGeometry.Birational.RationalMap`): * `AlgebraicGeometry.Scheme.PartialMap`: A partial map from `X` to `Y` (`X.PartialMap Y`) is   a morphism into `Y` defined on a dense open subscheme of `X`.
-- **Properties of morphisms between Schemes** (`Mathlib.AlgebraicGeometry.Morphisms.Basic`): We provide the basic framework for talking about properties of morphisms between Schemes.
-- **Flat morphisms** (`Mathlib.AlgebraicGeometry.Morphisms.Flat`): A morphism of schemes `f : X ⟶ Y` is flat if for each affine `U ⊆ Y` and `V ⊆ f ⁻¹' U`, the induced map `Γ(Y, U) ⟶ Γ(X, V)` is flat.
-- **Properties of morphisms from properties of ring homs.** (`Mathlib.AlgebraicGeometry.Morphisms.RingHomProperties`): We provide the basic framework for talking about properties of morphisms that come from properties of ring homs.
+It follows 6 threads in turn: [properties of morphisms](#sec:04-morphisms-of-schemes-framework), [finiteness conditions](#sec:04-morphisms-of-schemes-finiteness), [separated and proper morphisms](#sec:04-morphisms-of-schemes-proper), [flat, smooth and étale morphisms](#sec:04-morphisms-of-schemes-smooth), [immersions and isomorphisms](#sec:04-morphisms-of-schemes-immersions) and [rational maps and birationality](#sec:04-morphisms-of-schemes-birational). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 46 modules of `Mathlib.AlgebraicGeometry`, listed with links to their Lean documentation at the end of the chapter.

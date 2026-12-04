@@ -1,10 +1,9 @@
+Elliptic curves are the most studied algebraic varieties beyond the line and the conic, and the library treats them through Weierstrass equations, which make them accessible to explicit computation over any ring. A Weierstrass curve is given by five coefficients, its discriminant decides whether it is smooth, and its $j$-invariant is unchanged by the changes of variables that preserve the Weierstrass form. This chapter proves that the $j$-invariant classifies elliptic curves over separably closed fields, that every value of $j$ occurs, and that the points of an elliptic curve form an abelian group, by embedding them into the class group of the coordinate ring, which turns the classical chord and tangent construction into an algebraic statement whose associativity is automatic.
+
+**Key results.** [The $j$-invariant is invariant](#thm:j-invariant-change); [The $j$-invariant classifies elliptic curves](#thm:j-classifies); [Every $j$-invariant occurs](#thm:j-surjective); [The points of an elliptic curve form a group](#thm:group-law).
+
 This chapter is part of *Schemes*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
 
-Its principal modules describe themselves as follows.
-
-- **Nonsingular points and the group law in affine coordinates** (`Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point`): Let `W` be a Weierstrass curve over a field `F` given by a Weierstrass equation `W(X, Y) = 0` in affine coordinates.
-- **Negation and addition formulae for nonsingular points in Jacobian coordinates** (`Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Formula`): Let `W` be a Weierstrass curve over a field `F`.
-- **Some normal forms of elliptic curves** (`Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms`): This file defines some normal forms of Weierstrass equations of elliptic curves.
-- **Negation and addition formulae for nonsingular points in projective coordinates** (`Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula`): Let `W` be a Weierstrass curve over a field `F`.
+It follows 2 threads in turn: [weierstrass equations and the $j$-invariant](#sec:07-elliptic-curves-weierstrass) and [points and the group law](#sec:07-elliptic-curves-points). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 19 modules of `Mathlib.AlgebraicGeometry`, listed with links to their Lean documentation at the end of the chapter.

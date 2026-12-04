@@ -1,0 +1,1 @@
+Finiteness conditions are the last ingredient of a well-behaved scheme. Noetherian schemes are covered by finitely many spectra of Noetherian rings, and their underlying spaces have the descending chain condition on closed sets.

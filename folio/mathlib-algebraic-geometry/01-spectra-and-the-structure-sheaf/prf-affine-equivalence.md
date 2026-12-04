@@ -1,0 +1,1 @@
+The essential image of $\operatorname{Spec}$ consists of the affine schemes by definition (`AlgebraicGeometry.essImage_Spec`), and a fully faithful functor is an equivalence onto its essential image. The inverse is the restriction of $\Gamma$, because the unit of the adjunction is invertible on affine schemes.
