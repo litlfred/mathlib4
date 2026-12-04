@@ -1,10 +1,9 @@
-This chapter is part of *Representation theory*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X, §8.
+Invariants are not exact: if $0 \to A \to B \to C \to 0$ is a short exact sequence of :refterm[representations]{#representation}, an invariant element of $C$ need not lift to an invariant element of $B$. :refterm[Group cohomology]{#group-cohomology} measures the failure. The [groups](../mathlib-algebra/index.html#term-group) $H^n(G, A)$ form a long exact sequence beginning with the invariants, and in low degrees they have concrete meanings: $H^1$ classifies crossed homomorphisms up to principal ones and governs twisted forms of algebraic structures, $H^2$ classifies extensions of $G$ by $A$. Galois cohomology, the case of Galois groups acting on [field](../mathlib-algebra/index.html#term-field) elements, is a basic tool of number theory, from Hilbert's Theorem 90 to class field theory and the Tate–Shafarevich group of an elliptic curve. Mathlib defines group cohomology and homology by inhomogeneous cochains and by projective resolutions, computes them in low degree and for cyclic groups, and proves the long exact sequence, Shapiro's lemma and Hilbert's Theorem 90.
 
-Its principal modules describe themselves as follows.
+**Key results.** [First cohomology with trivial coefficients](#thm:h1-trivial); [The long exact sequence](#thm:long-exact); [Shapiro’s lemma](#thm:shapiro); [Cohomology of cyclic groups is periodic](#thm:cyclic); [Hilbert’s Theorem 90](#thm:hilbert-90); [Hilbert’s Theorem 90 for cyclic extensions](#thm:hilbert-90-cyclic).
 
-- **Functoriality of group cohomology** (`Mathlib.RepresentationTheory.Homological.GroupCohomology.Functoriality`).
-- **The low-degree cohomology of a `k`-linear `G`-representation** (`Mathlib.RepresentationTheory.Homological.GroupCohomology.LowDegree`): Let `k` be a commutative ring and `G` a group.
-- **Functoriality of group homology** (`Mathlib.RepresentationTheory.Homological.GroupHomology.Functoriality`).
-- **The low-degree homology of a `k`-linear `G`-representation** (`Mathlib.RepresentationTheory.Homological.GroupHomology.LowDegree`): Let `k` be a commutative ring and `G` a group.
+This chapter is part of *Representation theory*. Its order of subjects follows *Algèbre* \cite[chap. X, §8]{bourbaki-alg,bourbaki-algebra-en}.
+
+It follows 4 threads in turn: [cochains, resolutions and low degrees](#sec:04-group-cohomology-cochains), [long exact sequences and shapiro’s lemma](#sec:04-group-cohomology-long-exact), [cyclic groups and hilbert’s theorem 90](#sec:04-group-cohomology-cyclic) and [continuous cohomology](#sec:04-group-cohomology-continuous-cohomology). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 20 modules of `Mathlib.RepresentationTheory`, listed with links to their Lean documentation at the end of the chapter.

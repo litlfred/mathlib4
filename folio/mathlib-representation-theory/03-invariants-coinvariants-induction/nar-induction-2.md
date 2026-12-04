@@ -1,0 +1,1 @@
+The basic example is the induction of the trivial :refterm[representation]{#representation}, which gives the permutation representation on the cosets of the [subgroup](../mathlib-group-theory/index.html#term-subgroup) and connects induction with [group](../mathlib-algebra/index.html#term-group) actions.

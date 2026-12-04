@@ -1,0 +1,1 @@
+The invariant vectors of a :refterm[representation]{#representation} form its largest trivial subrepresentation. For a finite [group](../mathlib-algebra/index.html#term-group) of invertible order they can be reached from any vector by averaging over the group, which is the device behind both Maschke's theorem and the character formula of chapter 2.

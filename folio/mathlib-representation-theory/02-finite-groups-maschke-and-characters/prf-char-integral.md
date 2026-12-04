@@ -1,0 +1,1 @@
+Since $g^n = 1$ for $n$ the order of $g$, the eigenvalues of $\rho(g)$ in an algebraic closure are $n$-th roots of unity, which are algebraic integers. The trace is their sum, and sums of algebraic integers are algebraic integers.

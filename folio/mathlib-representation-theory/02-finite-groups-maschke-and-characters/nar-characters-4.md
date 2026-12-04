@@ -1,0 +1,1 @@
+Orthonormality is the [basis](../mathlib-linear-algebra/index.html#term-basis) of the computation of character tables. The example writes out the table of the symmetric [group](../mathlib-algebra/index.html#term-group) $S_3$ and checks the relations on it.

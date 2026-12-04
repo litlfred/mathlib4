@@ -1,0 +1,1 @@
+By the previous theorem the sum is the dimension of $\mathrm{Hom}_G(\rho, \sigma)$. Schur's lemma makes this space zero when the :refterm[representations]{#representation} are not isomorphic, and one-dimensional when they are, since then it is isomorphic to $\mathrm{End}_G(\rho) = k$.

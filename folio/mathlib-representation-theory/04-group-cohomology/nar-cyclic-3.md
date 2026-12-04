@@ -1,0 +1,1 @@
+The best known computation of a first cohomology [group](../mathlib-algebra/index.html#term-group) is Hilbert's Theorem 90, about the action of the automorphisms of a [field](../mathlib-algebra/index.html#term-field) extension on its nonzero elements. Noether's form of it says that this first cohomology vanishes.

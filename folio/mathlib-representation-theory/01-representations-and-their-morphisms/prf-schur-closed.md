@@ -1,0 +1,1 @@
+An intertwining map $f$ of a finite-dimensional space over an algebraically closed [field](../mathlib-algebra/index.html#term-field) has an eigenvalue $\lambda$. Then $f - \lambda$ is an intertwining map that is not bijective, so it is zero by Schur's lemma, and $f = \lambda$.

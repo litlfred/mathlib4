@@ -1,0 +1,1 @@
+Coinduction is the second way to promote a :refterm[representation]{#representation}, by equivariant functions on the larger [group](../mathlib-algebra/index.html#term-group), and it is adjoint to restriction on the other side. Shapiro's lemma of chapter 4 rests on this [adjunction](../mathlib-category-theory/index.html#term-adjunction).
