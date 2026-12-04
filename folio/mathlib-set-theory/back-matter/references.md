@@ -7,6 +7,6 @@
 - A. Kechris, *Classical Descriptive Set Theory*. Springer 1995.
 - J. König, Zum Kontinuum-Problem. *Math. Ann.* 60 (1905), 177–180.
 - K. Kunen, *Set Theory*. College Publications 2011.
-- S. Shelah, *Cardinal Arithmetic*. Oxford University Press 1994.
+- S. Shelah, *:refterm[Cardinal]{#cardinal} Arithmetic*. Oxford University Press 1994.
 - E. Zermelo, Untersuchungen über die Grundlagen der Mengenlehre I. *Math. Ann.* 65 (1908), 261–281.
 - The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

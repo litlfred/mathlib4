@@ -1,1 +1,1 @@
-With antisymmetry established, cardinals are ordered, and the first question is whether the order has a top. Cantor's diagonal argument shows that it does not, because passing to the power set always gives a strictly larger size.
+With antisymmetry established, :refterm[cardinals]{#cardinal} are ordered, and the first question is whether the order has a top. Cantor's diagonal argument shows that it does not, because passing to the power set always gives a strictly larger size.

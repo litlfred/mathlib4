@@ -1,1 +1,1 @@
-The von Neumann ordinals of the model are built from the empty set alone, and the example below shows the first few. The modules of this thread construct pre-sets and sets, classes, ordinals, ranks and the cumulative hierarchy.
+The von Neumann :refterm[ordinals]{#ordinal} of the model are built from the empty set alone, and the example below shows the first few. The modules of this thread construct pre-sets and sets, classes, ordinals, ranks and the cumulative hierarchy.

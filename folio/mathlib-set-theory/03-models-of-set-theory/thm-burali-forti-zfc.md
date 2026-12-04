@@ -1,3 +1,3 @@
-The class of von Neumann ordinals is not a set.
+The class of von Neumann :refterm[ordinals]{#ordinal} is not a set.
 
 *Lean:* `ZFSet.isOrdinal_notCMem_univ`.

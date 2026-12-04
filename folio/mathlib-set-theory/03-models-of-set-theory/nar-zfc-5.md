@@ -1,1 +1,1 @@
-The cumulative hierarchy $V_\alpha$ stratifies the universe by rank and links the model back to the ordinals and cardinals of chapters 1 and 2. The modules of this thread prove the ZFC axioms in `ZFSet` and define the hierarchy.
+The cumulative hierarchy $V_\alpha$ stratifies the universe by rank and links the model back to the :refterm[ordinals]{#ordinal} and :refterm[cardinals]{#cardinal} of chapters 1 and 2. The modules of this thread prove the ZFC axioms in `ZFSet` and define the hierarchy.

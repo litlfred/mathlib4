@@ -1,1 +1,1 @@
-Repeated division by powers of a base writes every ordinal as a finite sum of powers with small coefficients, exactly as for natural numbers written in base ten. This is Cantor's normal form, and it is unique.
+Repeated division by powers of a base writes every :refterm[ordinal]{#ordinal} as a finite sum of powers with small coefficients, exactly as for natural numbers written in base ten. This is Cantor's normal form, and it is unique.

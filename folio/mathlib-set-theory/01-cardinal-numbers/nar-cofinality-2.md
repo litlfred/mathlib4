@@ -1,1 +1,1 @@
-Applied to a cardinal written as a sum of fewer smaller pieces, König's theorem shows that the cardinal is smaller than its power to its cofinality, the least number of smaller pieces needed to exhaust it.
+Applied to a :refterm[cardinal]{#cardinal} written as a sum of fewer smaller pieces, König's theorem shows that the cardinal is smaller than its power to its cofinality, the least number of smaller pieces needed to exhaust it.

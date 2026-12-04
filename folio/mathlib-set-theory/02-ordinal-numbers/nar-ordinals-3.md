@@ -1,1 +1,1 @@
-Within a universe the ordinals support an arithmetic that extends that of the natural numbers. Division with remainder survives, provided one divides on the correct side, because multiplication is not commutative.
+Within a universe the :refterm[ordinals]{#ordinal} support an arithmetic that extends that of the natural numbers. Division with remainder survives, provided one divides on the correct side, because multiplication is not commutative.
