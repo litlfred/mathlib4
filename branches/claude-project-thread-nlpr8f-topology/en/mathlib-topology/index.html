@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -123,7 +200,7 @@ html.fa-bp .fa-block-panel .block-actions > a { display:block; margin:.5rem 0; p
 .fa-block-panel .block-actions > .ba-existing { display:block; margin:.5rem 0; }
 html.fa-bp .fa-block-panel .block-actions > .ba-existing { display:block; }
 .fa-block-panel .block-actions > .ba-ic { display:none; }
-</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1oog6uw1tti.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1tzercmwv31.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -132,7 +209,7 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1oog6uw1tti"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1tzercmwv31"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
@@ -148,30 +225,36 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
 <noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
 <h1>Topology</h1>
-<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-topology/index.html" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="../../ar/mathlib-topology/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-topology/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-topology/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-topology/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-topology/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>5ea133825b</code>)</span></p>
+</div>
 <nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">Front matter</a><ol><li><a href="#sec:topology-abstract">Abstract</a></li><li><a href="#sec:introduction">Introduction</a></li></ol></li><li><a href="#chap:01-topological-spaces-open-and-closed-sets">Topological spaces, open and closed sets</a><ol><li><a href="#sec:01-topological-spaces-open-and-closed-sets-overview">Overview</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-open-sets">Open sets, closed sets and bases</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-nhds">Neighbourhoods, filters and convergence</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-spectral">Specialisation, sober and spectral spaces</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-order">The order topology</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-modules">Modules</a></li></ol></li><li><a href="#chap:02-continuous-maps-and-homeomorphisms">Continuous maps and homeomorphisms</a><ol><li><a href="#sec:02-continuous-maps-and-homeomorphisms-overview">Overview</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-continuity">Continuous maps</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-embeddings">Embeddings, quotient maps and proper maps</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-homeomorphisms">Homeomorphisms and partial homeomorphisms</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-modules">Modules</a></li></ol></li><li><a href="#chap:03-subspaces-quotients-and-products">Subspaces, quotients and products</a><ol><li><a href="#sec:03-subspaces-quotients-and-products-overview">Overview</a></li><li><a href="#sec:03-subspaces-quotients-and-products-constructions">Subspaces, quotients, products and sums</a></li><li><a href="#sec:03-subspaces-quotients-and-products-modules">Modules</a></li></ol></li><li><a href="#chap:04-separation-axioms">Separation axioms</a><ol><li><a href="#sec:04-separation-axioms-overview">Overview</a></li><li><a href="#sec:04-separation-axioms-axioms">The separation axioms</a></li><li><a href="#sec:04-separation-axioms-functions">Continuous functions on normal spaces</a></li><li><a href="#sec:04-separation-axioms-modules">Modules</a></li></ol></li><li><a href="#chap:05-compactness">Compactness</a><ol><li><a href="#sec:05-compactness-overview">Overview</a></li><li><a href="#sec:05-compactness-compact">Compact sets</a></li><li><a href="#sec:05-compactness-local">Local compactness and its variants</a></li><li><a href="#sec:05-compactness-compactifications">Compactifications</a></li><li><a href="#sec:05-compactness-baire">The Baire category theorem</a></li><li><a href="#sec:05-compactness-modules">Modules</a></li></ol></li><li><a href="#chap:06-connectedness">Connectedness</a><ol><li><a href="#sec:06-connectedness-overview">Overview</a></li><li><a href="#sec:06-connectedness-connected">Connected sets and components</a></li><li><a href="#sec:06-connectedness-paths">Path-connectedness</a></li><li><a href="#sec:06-connectedness-modules">Modules</a></li></ol></li><li><a href="#chap:07-uniform-spaces">Uniform spaces</a><ol><li><a href="#sec:07-uniform-spaces-overview">Overview</a></li><li><a href="#sec:07-uniform-spaces-uniform">Uniform structures</a></li><li><a href="#sec:07-uniform-spaces-complete">Cauchy filters, completeness and completion</a></li><li><a href="#sec:07-uniform-spaces-convergence">Uniform convergence and equicontinuity</a></li><li><a href="#sec:07-uniform-spaces-bornology">Bornologies</a></li><li><a href="#sec:07-uniform-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:08-metric-spaces">Metric spaces</a><ol><li><a href="#sec:08-metric-spaces-overview">Overview</a></li><li><a href="#sec:08-metric-spaces-metric">Metric spaces and completeness</a></li><li><a href="#sec:08-metric-spaces-maps">Lipschitz maps, isometries and contractions</a></li><li><a href="#sec:08-metric-spaces-polish">Polish spaces and Cantor schemes</a></li><li><a href="#sec:08-metric-spaces-geometry">Hausdorff dimension and Gromov–Hausdorff distance</a></li><li><a href="#sec:08-metric-spaces-metrizable">Metrisability and dimension</a></li><li><a href="#sec:08-metric-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:09-topological-groups-rings-and-modules">Topological groups, rings and modules</a><ol><li><a href="#sec:09-topological-groups-rings-and-modules-overview">Overview</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-groups">Topological groups</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-sums">Infinite sums</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-rings">Topological rings, fields and valuations</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-modules">Topological modules and affine spaces</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-instances">The standard spaces</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-modules">Modules</a></li></ol></li><li><a href="#chap:10-spaces-of-continuous-maps">Spaces of continuous maps</a><ol><li><a href="#sec:10-spaces-of-continuous-maps-overview">Overview</a></li><li><a href="#sec:10-spaces-of-continuous-maps-cmaps">Continuous maps and the compact-open topology</a></li><li><a href="#sec:10-spaces-of-continuous-maps-approximation">Uniform approximation and compactness</a></li><li><a href="#sec:10-spaces-of-continuous-maps-convenient">Convenient categories of spaces</a></li><li><a href="#sec:10-spaces-of-continuous-maps-modules">Modules</a></li></ol></li><li><a href="#chap:11-paths-and-homotopy">Paths and homotopy</a><ol><li><a href="#sec:11-paths-and-homotopy-overview">Overview</a></li><li><a href="#sec:11-paths-and-homotopy-homotopy">Paths and homotopies</a></li><li><a href="#sec:11-paths-and-homotopy-covering">Covering spaces</a></li><li><a href="#sec:11-paths-and-homotopy-modules">Modules</a></li></ol></li><li><a href="#chap:12-fibre-and-vector-bundles">Fibre and vector bundles</a><ol><li><a href="#sec:12-fibre-and-vector-bundles-overview">Overview</a></li><li><a href="#sec:12-fibre-and-vector-bundles-fibre">Fibre bundles</a></li><li><a href="#sec:12-fibre-and-vector-bundles-vector">Vector bundles</a></li><li><a href="#sec:12-fibre-and-vector-bundles-modules">Modules</a></li></ol></li><li><a href="#chap:13-cw-complexes">CW complexes</a><ol><li><a href="#sec:13-cw-complexes-overview">Overview</a></li><li><a href="#sec:13-cw-complexes-cw">CW complexes</a></li><li><a href="#sec:13-cw-complexes-modules">Modules</a></li></ol></li><li><a href="#chap:14-sheaves-on-spaces">Sheaves on spaces</a><ol><li><a href="#sec:14-sheaves-on-spaces-overview">Overview</a></li><li><a href="#sec:14-sheaves-on-spaces-presheaves">Presheaves and stalks</a></li><li><a href="#sec:14-sheaves-on-spaces-sheaf-condition">The sheaf condition</a></li><li><a href="#sec:14-sheaves-on-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:15-the-category-of-topological-spaces">The category of topological spaces</a><ol><li><a href="#sec:15-the-category-of-topological-spaces-overview">Overview</a></li><li><a href="#sec:15-the-category-of-topological-spaces-topcat">The category Top</a></li><li><a href="#sec:15-the-category-of-topological-spaces-compact-hausdorff">Compact Hausdorff and profinite spaces</a></li><li><a href="#sec:15-the-category-of-topological-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:topology-back-matter">Open problems and references</a><ol><li><a href="#sec:topology-open-problems">Open problems</a></li><li><a href="#sec:topology-references">References</a></li></ol></li></ol>
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Front matter</a></summary><ol><li><a href="#sec:topology-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introduction</a></li></ol></details></li><li><a href="#prose:introduction">Motivation</a></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-topological-spaces-open-and-closed-sets"><span class="fa-num">2</span> Topological spaces, open and closed sets</a></summary><ol><li><a href="#sec:01-topological-spaces-open-and-closed-sets-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-open-sets"><span class="fa-num">2.2</span> Open sets, closed sets and bases</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-nhds"><span class="fa-num">2.3</span> Neighbourhoods, filters and convergence</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-spectral"><span class="fa-num">2.4</span> Specialisation, sober and spectral spaces</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-order"><span class="fa-num">2.5</span> The order topology</a></li><li><a href="#sec:01-topological-spaces-open-and-closed-sets-modules"><span class="fa-num">2.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-continuous-maps-and-homeomorphisms"><span class="fa-num">3</span> Continuous maps and homeomorphisms</a></summary><ol><li><a href="#sec:02-continuous-maps-and-homeomorphisms-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-continuity"><span class="fa-num">3.2</span> Continuous maps</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-embeddings"><span class="fa-num">3.3</span> Embeddings, quotient maps and proper maps</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-homeomorphisms"><span class="fa-num">3.4</span> Homeomorphisms and partial homeomorphisms</a></li><li><a href="#sec:02-continuous-maps-and-homeomorphisms-modules"><span class="fa-num">3.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-subspaces-quotients-and-products"><span class="fa-num">4</span> Subspaces, quotients and products</a></summary><ol><li><a href="#sec:03-subspaces-quotients-and-products-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-subspaces-quotients-and-products-constructions"><span class="fa-num">4.2</span> Subspaces, quotients, products and sums</a></li><li><a href="#sec:03-subspaces-quotients-and-products-modules"><span class="fa-num">4.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-separation-axioms"><span class="fa-num">5</span> Separation axioms</a></summary><ol><li><a href="#sec:04-separation-axioms-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-separation-axioms-axioms"><span class="fa-num">5.2</span> The separation axioms</a></li><li><a href="#sec:04-separation-axioms-functions"><span class="fa-num">5.3</span> Continuous functions on normal spaces</a></li><li><a href="#sec:04-separation-axioms-modules"><span class="fa-num">5.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-compactness"><span class="fa-num">6</span> Compactness</a></summary><ol><li><a href="#sec:05-compactness-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-compactness-compact"><span class="fa-num">6.2</span> Compact sets</a></li><li><a href="#sec:05-compactness-local"><span class="fa-num">6.3</span> Local compactness and its variants</a></li><li><a href="#sec:05-compactness-compactifications"><span class="fa-num">6.4</span> Compactifications</a></li><li><a href="#sec:05-compactness-baire"><span class="fa-num">6.5</span> The Baire category theorem</a></li><li><a href="#sec:05-compactness-modules"><span class="fa-num">6.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-connectedness"><span class="fa-num">7</span> Connectedness</a></summary><ol><li><a href="#sec:06-connectedness-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-connectedness-connected"><span class="fa-num">7.2</span> Connected sets and components</a></li><li><a href="#sec:06-connectedness-paths"><span class="fa-num">7.3</span> Path-connectedness</a></li><li><a href="#sec:06-connectedness-modules"><span class="fa-num">7.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-uniform-spaces"><span class="fa-num">8</span> Uniform spaces</a></summary><ol><li><a href="#sec:07-uniform-spaces-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-uniform-spaces-uniform"><span class="fa-num">8.2</span> Uniform structures</a></li><li><a href="#sec:07-uniform-spaces-complete"><span class="fa-num">8.3</span> Cauchy filters, completeness and completion</a></li><li><a href="#sec:07-uniform-spaces-convergence"><span class="fa-num">8.4</span> Uniform convergence and equicontinuity</a></li><li><a href="#sec:07-uniform-spaces-bornology"><span class="fa-num">8.5</span> Bornologies</a></li><li><a href="#sec:07-uniform-spaces-modules"><span class="fa-num">8.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-metric-spaces"><span class="fa-num">9</span> Metric spaces</a></summary><ol><li><a href="#sec:08-metric-spaces-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-metric-spaces-metric"><span class="fa-num">9.2</span> Metric spaces and completeness</a></li><li><a href="#sec:08-metric-spaces-maps"><span class="fa-num">9.3</span> Lipschitz maps, isometries and contractions</a></li><li><a href="#sec:08-metric-spaces-polish"><span class="fa-num">9.4</span> Polish spaces and Cantor schemes</a></li><li><a href="#sec:08-metric-spaces-geometry"><span class="fa-num">9.5</span> Hausdorff dimension and Gromov–Hausdorff distance</a></li><li><a href="#sec:08-metric-spaces-metrizable"><span class="fa-num">9.6</span> Metrisability and dimension</a></li><li><a href="#sec:08-metric-spaces-modules"><span class="fa-num">9.7</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-topological-groups-rings-and-modules"><span class="fa-num">10</span> Topological groups, rings and modules</a></summary><ol><li><a href="#sec:09-topological-groups-rings-and-modules-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-groups"><span class="fa-num">10.2</span> Topological groups</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-sums"><span class="fa-num">10.3</span> Infinite sums</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-rings"><span class="fa-num">10.4</span> Topological rings, fields and valuations</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-modules"><span class="fa-num">10.5</span> Topological modules and affine spaces</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-instances"><span class="fa-num">10.6</span> The standard spaces</a></li><li><a href="#sec:09-topological-groups-rings-and-modules-modules"><span class="fa-num">10.7</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-spaces-of-continuous-maps"><span class="fa-num">11</span> Spaces of continuous maps</a></summary><ol><li><a href="#sec:10-spaces-of-continuous-maps-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-spaces-of-continuous-maps-cmaps"><span class="fa-num">11.2</span> Continuous maps and the compact-open topology</a></li><li><a href="#sec:10-spaces-of-continuous-maps-approximation"><span class="fa-num">11.3</span> Uniform approximation and compactness</a></li><li><a href="#sec:10-spaces-of-continuous-maps-convenient"><span class="fa-num">11.4</span> Convenient categories of spaces</a></li><li><a href="#sec:10-spaces-of-continuous-maps-modules"><span class="fa-num">11.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-paths-and-homotopy"><span class="fa-num">12</span> Paths and homotopy</a></summary><ol><li><a href="#sec:11-paths-and-homotopy-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-paths-and-homotopy-homotopy"><span class="fa-num">12.2</span> Paths and homotopies</a></li><li><a href="#sec:11-paths-and-homotopy-covering"><span class="fa-num">12.3</span> Covering spaces</a></li><li><a href="#sec:11-paths-and-homotopy-modules"><span class="fa-num">12.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:12-fibre-and-vector-bundles"><span class="fa-num">13</span> Fibre and vector bundles</a></summary><ol><li><a href="#sec:12-fibre-and-vector-bundles-overview"><span class="fa-num">13.1</span> Overview</a></li><li><a href="#sec:12-fibre-and-vector-bundles-fibre"><span class="fa-num">13.2</span> Fibre bundles</a></li><li><a href="#sec:12-fibre-and-vector-bundles-vector"><span class="fa-num">13.3</span> Vector bundles</a></li><li><a href="#sec:12-fibre-and-vector-bundles-modules"><span class="fa-num">13.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:13-cw-complexes"><span class="fa-num">14</span> CW complexes</a></summary><ol><li><a href="#sec:13-cw-complexes-overview"><span class="fa-num">14.1</span> Overview</a></li><li><a href="#sec:13-cw-complexes-cw"><span class="fa-num">14.2</span> CW complexes</a></li><li><a href="#sec:13-cw-complexes-modules"><span class="fa-num">14.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:14-sheaves-on-spaces"><span class="fa-num">15</span> Sheaves on spaces</a></summary><ol><li><a href="#sec:14-sheaves-on-spaces-overview"><span class="fa-num">15.1</span> Overview</a></li><li><a href="#sec:14-sheaves-on-spaces-presheaves"><span class="fa-num">15.2</span> Presheaves and stalks</a></li><li><a href="#sec:14-sheaves-on-spaces-sheaf-condition"><span class="fa-num">15.3</span> The sheaf condition</a></li><li><a href="#sec:14-sheaves-on-spaces-modules"><span class="fa-num">15.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:15-the-category-of-topological-spaces"><span class="fa-num">16</span> The category of topological spaces</a></summary><ol><li><a href="#sec:15-the-category-of-topological-spaces-overview"><span class="fa-num">16.1</span> Overview</a></li><li><a href="#sec:15-the-category-of-topological-spaces-topcat"><span class="fa-num">16.2</span> The category Top</a></li><li><a href="#sec:15-the-category-of-topological-spaces-compact-hausdorff"><span class="fa-num">16.3</span> Compact Hausdorff and profinite spaces</a></li><li><a href="#sec:15-the-category-of-topological-spaces-modules"><span class="fa-num">16.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:topology-back-matter"><span class="fa-num">17</span> Open problems and references</a></summary><ol><li><a href="#sec:topology-open-problems"><span class="fa-num">17.1</span> Open problems</a></li><li><a href="#sec:topology-references"><span class="fa-num">17.2</span> References</a></li></ol></details></li></ol>
+</details>
 </nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-topology/index.html" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="../../ar/mathlib-topology/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-topology/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-topology/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-topology/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-topology/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>Front matter</h2>
+<h2><span class="fa-num">1</span> Front matter</h2>
 <p><a id="sec:topology-abstract"></a></p>
-<h3>Abstract</h3>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
 <p><a id="prose:topology-abstract"></a><span class="block-actions" data-block="prose:topology-abstract" data-src="folio/mathlib-topology/front-matter/abstract.md" data-sec="Abstract"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:topology-abstract"></div>
 <p><a id="sec:introduction"></a></p>
-<h3>Introduction</h3>
+<h3><span class="fa-num">1.2</span> Introduction</h3>
 <p><a id="prose:introduction"></a><span class="block-actions" data-block="prose:introduction" data-src="folio/mathlib-topology/front-matter/introduction.md" data-sec="Introduction"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:introduction"></div>
 <p><a id="chap:01-topological-spaces-open-and-closed-sets"></a></p>
-<h2>Topological spaces, open and closed sets</h2>
+<h2><span class="fa-num">2</span> Topological spaces, open and closed sets</h2>
 <p><a id="sec:01-topological-spaces-open-and-closed-sets-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-topological-spaces-open-and-closed-sets-overview"></a><span class="block-actions" data-block="prose:01-topological-spaces-open-and-closed-sets-overview" data-src="folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/01-topological-spaces-open-and-closed-sets-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-topological-spaces-open-and-closed-sets-overview"></div>
 <p><a id="sec:01-topological-spaces-open-and-closed-sets-open-sets"></a></p>
-<h3>Open sets, closed sets and bases</h3>
+<h3><span class="fa-num">2.2</span> Open sets, closed sets and bases</h3>
 <p><a id="prose:01-topological-spaces-open-and-closed-sets-nar-open-sets-1"></a><span class="block-actions" data-block="prose:01-topological-spaces-open-and-closed-sets-nar-open-sets-1" data-src="folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/nar-open-sets-1.md" data-sec="Open sets, closed sets and bases"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-topological-spaces-open-and-closed-sets-nar-open-sets-1"></div>
 <p><a id="def:topological-space"></a><span class="block-actions" data-block="def:topological-space" data-src="folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/def-topological-space.md" data-sec="Open sets, closed sets and bases" data-lean="TopologicalSpace" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -185,7 +268,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-topological-spaces-open-and-closed-sets-guide-open-sets"></a><span class="block-actions" data-block="prose:01-topological-spaces-open-and-closed-sets-guide-open-sets" data-src="folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/guide-open-sets.md" data-sec="Open sets, closed sets and bases"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-topological-spaces-open-and-closed-sets-guide-open-sets"></div>
 <p><a id="sec:01-topological-spaces-open-and-closed-sets-nhds"></a></p>
-<h3>Neighbourhoods, filters and convergence</h3>
+<h3><span class="fa-num">2.3</span> Neighbourhoods, filters and convergence</h3>
 <p><a id="prose:01-topological-spaces-open-and-closed-sets-nar-nhds-1"></a><span class="block-actions" data-block="prose:01-topological-spaces-open-and-closed-sets-nar-nhds-1" data-src="folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/nar-nhds-1.md" data-sec="Neighbourhoods, filters and convergence"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-topological-spaces-open-and-closed-sets-nar-nhds-1"></div>
 <p><a id="thm:open-iff-nhds"></a><span class="block-actions" data-block="thm:open-iff-nhds" data-src="folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/thm-open-iff-nhds.md" data-sec="Neighbourhoods, filters and convergence" data-lean="isOpen_iff_mem_nhds" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -197,25 +280,25 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-topological-spaces-open-and-closed-sets-guide-nhds"></a><span class="block-actions" data-block="prose:01-topological-spaces-open-and-closed-sets-guide-nhds" data-src="folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/guide-nhds.md" data-sec="Neighbourhoods, filters and convergence"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-topological-spaces-open-and-closed-sets-guide-nhds"></div>
 <p><a id="sec:01-topological-spaces-open-and-closed-sets-spectral"></a></p>
-<h3>Specialisation, sober and spectral spaces</h3>
+<h3><span class="fa-num">2.4</span> Specialisation, sober and spectral spaces</h3>
 <p><a id="prose:01-topological-spaces-open-and-closed-sets-guide-spectral"></a><span class="block-actions" data-block="prose:01-topological-spaces-open-and-closed-sets-guide-spectral" data-src="folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/guide-spectral.md" data-sec="Specialisation, sober and spectral spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-topological-spaces-open-and-closed-sets-guide-spectral"></div>
 <p><a id="sec:01-topological-spaces-open-and-closed-sets-order"></a></p>
-<h3>The order topology</h3>
+<h3><span class="fa-num">2.5</span> The order topology</h3>
 <p><a id="prose:01-topological-spaces-open-and-closed-sets-guide-order"></a><span class="block-actions" data-block="prose:01-topological-spaces-open-and-closed-sets-guide-order" data-src="folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/guide-order.md" data-sec="The order topology"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-topological-spaces-open-and-closed-sets-guide-order"></div>
 <p><a id="sec:01-topological-spaces-open-and-closed-sets-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.6</span> Modules</h3>
 <p><a id="prose:01-topological-spaces-open-and-closed-sets-modules"></a><span class="block-actions" data-block="prose:01-topological-spaces-open-and-closed-sets-modules" data-src="folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/01-topological-spaces-open-and-closed-sets-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-topological-spaces-open-and-closed-sets-modules"></div>
 <p><a id="chap:02-continuous-maps-and-homeomorphisms"></a></p>
-<h2>Continuous maps and homeomorphisms</h2>
+<h2><span class="fa-num">3</span> Continuous maps and homeomorphisms</h2>
 <p><a id="sec:02-continuous-maps-and-homeomorphisms-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-continuous-maps-and-homeomorphisms-overview"></a><span class="block-actions" data-block="prose:02-continuous-maps-and-homeomorphisms-overview" data-src="folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/02-continuous-maps-and-homeomorphisms-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-continuous-maps-and-homeomorphisms-overview"></div>
 <p><a id="sec:02-continuous-maps-and-homeomorphisms-continuity"></a></p>
-<h3>Continuous maps</h3>
+<h3><span class="fa-num">3.2</span> Continuous maps</h3>
 <p><a id="prose:02-continuous-maps-and-homeomorphisms-nar-continuity-1"></a><span class="block-actions" data-block="prose:02-continuous-maps-and-homeomorphisms-nar-continuity-1" data-src="folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/nar-continuity-1.md" data-sec="Continuous maps"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-continuous-maps-and-homeomorphisms-nar-continuity-1"></div>
 <p><a id="def:continuous"></a><span class="block-actions" data-block="def:continuous" data-src="folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/def-continuous.md" data-sec="Continuous maps" data-lean="Continuous" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -229,11 +312,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:02-continuous-maps-and-homeomorphisms-guide-continuity"></a><span class="block-actions" data-block="prose:02-continuous-maps-and-homeomorphisms-guide-continuity" data-src="folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/guide-continuity.md" data-sec="Continuous maps"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-continuous-maps-and-homeomorphisms-guide-continuity"></div>
 <p><a id="sec:02-continuous-maps-and-homeomorphisms-embeddings"></a></p>
-<h3>Embeddings, quotient maps and proper maps</h3>
+<h3><span class="fa-num">3.3</span> Embeddings, quotient maps and proper maps</h3>
 <p><a id="prose:02-continuous-maps-and-homeomorphisms-guide-embeddings"></a><span class="block-actions" data-block="prose:02-continuous-maps-and-homeomorphisms-guide-embeddings" data-src="folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/guide-embeddings.md" data-sec="Embeddings, quotient maps and proper maps"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-continuous-maps-and-homeomorphisms-guide-embeddings"></div>
 <p><a id="sec:02-continuous-maps-and-homeomorphisms-homeomorphisms"></a></p>
-<h3>Homeomorphisms and partial homeomorphisms</h3>
+<h3><span class="fa-num">3.4</span> Homeomorphisms and partial homeomorphisms</h3>
 <p><a id="prose:02-continuous-maps-and-homeomorphisms-nar-homeomorphisms-1"></a><span class="block-actions" data-block="prose:02-continuous-maps-and-homeomorphisms-nar-homeomorphisms-1" data-src="folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/nar-homeomorphisms-1.md" data-sec="Homeomorphisms and partial homeomorphisms"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-continuous-maps-and-homeomorphisms-nar-homeomorphisms-1"></div>
 <p><a id="ex:continuous-bijection"></a><span class="block-actions" data-block="ex:continuous-bijection" data-src="folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/ex-continuous-bijection.md" data-sec="Homeomorphisms and partial homeomorphisms"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -243,17 +326,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:02-continuous-maps-and-homeomorphisms-guide-homeomorphisms"></a><span class="block-actions" data-block="prose:02-continuous-maps-and-homeomorphisms-guide-homeomorphisms" data-src="folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/guide-homeomorphisms.md" data-sec="Homeomorphisms and partial homeomorphisms"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-continuous-maps-and-homeomorphisms-guide-homeomorphisms"></div>
 <p><a id="sec:02-continuous-maps-and-homeomorphisms-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.5</span> Modules</h3>
 <p><a id="prose:02-continuous-maps-and-homeomorphisms-modules"></a><span class="block-actions" data-block="prose:02-continuous-maps-and-homeomorphisms-modules" data-src="folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/02-continuous-maps-and-homeomorphisms-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-continuous-maps-and-homeomorphisms-modules"></div>
 <p><a id="chap:03-subspaces-quotients-and-products"></a></p>
-<h2>Subspaces, quotients and products</h2>
+<h2><span class="fa-num">4</span> Subspaces, quotients and products</h2>
 <p><a id="sec:03-subspaces-quotients-and-products-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-subspaces-quotients-and-products-overview"></a><span class="block-actions" data-block="prose:03-subspaces-quotients-and-products-overview" data-src="folio/mathlib-topology/03-subspaces-quotients-and-products/03-subspaces-quotients-and-products-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-subspaces-quotients-and-products-overview"></div>
 <p><a id="sec:03-subspaces-quotients-and-products-constructions"></a></p>
-<h3>Subspaces, quotients, products and sums</h3>
+<h3><span class="fa-num">4.2</span> Subspaces, quotients, products and sums</h3>
 <p><a id="prose:03-subspaces-quotients-and-products-nar-constructions-1"></a><span class="block-actions" data-block="prose:03-subspaces-quotients-and-products-nar-constructions-1" data-src="folio/mathlib-topology/03-subspaces-quotients-and-products/nar-constructions-1.md" data-sec="Subspaces, quotients, products and sums"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-subspaces-quotients-and-products-nar-constructions-1"></div>
 <p><a id="ex:circle-quotient"></a><span class="block-actions" data-block="ex:circle-quotient" data-src="folio/mathlib-topology/03-subspaces-quotients-and-products/ex-circle-quotient.md" data-sec="Subspaces, quotients, products and sums"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -263,17 +346,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-subspaces-quotients-and-products-guide-constructions"></a><span class="block-actions" data-block="prose:03-subspaces-quotients-and-products-guide-constructions" data-src="folio/mathlib-topology/03-subspaces-quotients-and-products/guide-constructions.md" data-sec="Subspaces, quotients, products and sums"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-subspaces-quotients-and-products-guide-constructions"></div>
 <p><a id="sec:03-subspaces-quotients-and-products-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.3</span> Modules</h3>
 <p><a id="prose:03-subspaces-quotients-and-products-modules"></a><span class="block-actions" data-block="prose:03-subspaces-quotients-and-products-modules" data-src="folio/mathlib-topology/03-subspaces-quotients-and-products/03-subspaces-quotients-and-products-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-subspaces-quotients-and-products-modules"></div>
 <p><a id="chap:04-separation-axioms"></a></p>
-<h2>Separation axioms</h2>
+<h2><span class="fa-num">5</span> Separation axioms</h2>
 <p><a id="sec:04-separation-axioms-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">5.1</span> Overview</h3>
 <p><a id="prose:04-separation-axioms-overview"></a><span class="block-actions" data-block="prose:04-separation-axioms-overview" data-src="folio/mathlib-topology/04-separation-axioms/04-separation-axioms-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-separation-axioms-overview"></div>
 <p><a id="sec:04-separation-axioms-axioms"></a></p>
-<h3>The separation axioms</h3>
+<h3><span class="fa-num">5.2</span> The separation axioms</h3>
 <p><a id="prose:04-separation-axioms-nar-axioms-1"></a><span class="block-actions" data-block="prose:04-separation-axioms-nar-axioms-1" data-src="folio/mathlib-topology/04-separation-axioms/nar-axioms-1.md" data-sec="The separation axioms"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-separation-axioms-nar-axioms-1"></div>
 <p><a id="def:hausdorff"></a><span class="block-actions" data-block="def:hausdorff" data-src="folio/mathlib-topology/04-separation-axioms/def-hausdorff.md" data-sec="The separation axioms" data-lean="T2Space" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -293,7 +376,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:04-separation-axioms-guide-axioms"></a><span class="block-actions" data-block="prose:04-separation-axioms-guide-axioms" data-src="folio/mathlib-topology/04-separation-axioms/guide-axioms.md" data-sec="The separation axioms"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-separation-axioms-guide-axioms"></div>
 <p><a id="sec:04-separation-axioms-functions"></a></p>
-<h3>Continuous functions on normal spaces</h3>
+<h3><span class="fa-num">5.3</span> Continuous functions on normal spaces</h3>
 <p><a id="prose:04-separation-axioms-nar-functions-1"></a><span class="block-actions" data-block="prose:04-separation-axioms-nar-functions-1" data-src="folio/mathlib-topology/04-separation-axioms/nar-functions-1.md" data-sec="Continuous functions on normal spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-separation-axioms-nar-functions-1"></div>
 <p><a id="thm:urysohn"></a><span class="block-actions" data-block="thm:urysohn" data-src="folio/mathlib-topology/04-separation-axioms/thm-urysohn.md" data-sec="Continuous functions on normal spaces" data-lean="exists_continuous_zero_one_of_isClosed" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -309,17 +392,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:04-separation-axioms-guide-functions"></a><span class="block-actions" data-block="prose:04-separation-axioms-guide-functions" data-src="folio/mathlib-topology/04-separation-axioms/guide-functions.md" data-sec="Continuous functions on normal spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-separation-axioms-guide-functions"></div>
 <p><a id="sec:04-separation-axioms-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">5.4</span> Modules</h3>
 <p><a id="prose:04-separation-axioms-modules"></a><span class="block-actions" data-block="prose:04-separation-axioms-modules" data-src="folio/mathlib-topology/04-separation-axioms/04-separation-axioms-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-separation-axioms-modules"></div>
 <p><a id="chap:05-compactness"></a></p>
-<h2>Compactness</h2>
+<h2><span class="fa-num">6</span> Compactness</h2>
 <p><a id="sec:05-compactness-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">6.1</span> Overview</h3>
 <p><a id="prose:05-compactness-overview"></a><span class="block-actions" data-block="prose:05-compactness-overview" data-src="folio/mathlib-topology/05-compactness/05-compactness-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-compactness-overview"></div>
 <p><a id="sec:05-compactness-compact"></a></p>
-<h3>Compact sets</h3>
+<h3><span class="fa-num">6.2</span> Compact sets</h3>
 <p><a id="prose:05-compactness-nar-compact-1"></a><span class="block-actions" data-block="prose:05-compactness-nar-compact-1" data-src="folio/mathlib-topology/05-compactness/nar-compact-1.md" data-sec="Compact sets"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-compactness-nar-compact-1"></div>
 <p><a id="def:compact-set"></a><span class="block-actions" data-block="def:compact-set" data-src="folio/mathlib-topology/05-compactness/def-compact-set.md" data-sec="Compact sets" data-lean="IsCompact" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -361,15 +444,15 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:05-compactness-guide-compact"></a><span class="block-actions" data-block="prose:05-compactness-guide-compact" data-src="folio/mathlib-topology/05-compactness/guide-compact.md" data-sec="Compact sets"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-compactness-guide-compact"></div>
 <p><a id="sec:05-compactness-local"></a></p>
-<h3>Local compactness and its variants</h3>
+<h3><span class="fa-num">6.3</span> Local compactness and its variants</h3>
 <p><a id="prose:05-compactness-guide-local"></a><span class="block-actions" data-block="prose:05-compactness-guide-local" data-src="folio/mathlib-topology/05-compactness/guide-local.md" data-sec="Local compactness and its variants"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-compactness-guide-local"></div>
 <p><a id="sec:05-compactness-compactifications"></a></p>
-<h3>Compactifications</h3>
+<h3><span class="fa-num">6.4</span> Compactifications</h3>
 <p><a id="prose:05-compactness-guide-compactifications"></a><span class="block-actions" data-block="prose:05-compactness-guide-compactifications" data-src="folio/mathlib-topology/05-compactness/guide-compactifications.md" data-sec="Compactifications"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-compactness-guide-compactifications"></div>
 <p><a id="sec:05-compactness-baire"></a></p>
-<h3>The Baire category theorem</h3>
+<h3><span class="fa-num">6.5</span> The Baire category theorem</h3>
 <p><a id="prose:05-compactness-nar-baire-1"></a><span class="block-actions" data-block="prose:05-compactness-nar-baire-1" data-src="folio/mathlib-topology/05-compactness/nar-baire-1.md" data-sec="The Baire category theorem"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-compactness-nar-baire-1"></div>
 <p><a id="thm:baire"></a><span class="block-actions" data-block="thm:baire" data-src="folio/mathlib-topology/05-compactness/thm-baire.md" data-sec="The Baire category theorem" data-lean="dense_iInter_of_isOpen" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -383,17 +466,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:05-compactness-guide-baire"></a><span class="block-actions" data-block="prose:05-compactness-guide-baire" data-src="folio/mathlib-topology/05-compactness/guide-baire.md" data-sec="The Baire category theorem"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-compactness-guide-baire"></div>
 <p><a id="sec:05-compactness-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">6.6</span> Modules</h3>
 <p><a id="prose:05-compactness-modules"></a><span class="block-actions" data-block="prose:05-compactness-modules" data-src="folio/mathlib-topology/05-compactness/05-compactness-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-compactness-modules"></div>
 <p><a id="chap:06-connectedness"></a></p>
-<h2>Connectedness</h2>
+<h2><span class="fa-num">7</span> Connectedness</h2>
 <p><a id="sec:06-connectedness-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">7.1</span> Overview</h3>
 <p><a id="prose:06-connectedness-overview"></a><span class="block-actions" data-block="prose:06-connectedness-overview" data-src="folio/mathlib-topology/06-connectedness/06-connectedness-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-connectedness-overview"></div>
 <p><a id="sec:06-connectedness-connected"></a></p>
-<h3>Connected sets and components</h3>
+<h3><span class="fa-num">7.2</span> Connected sets and components</h3>
 <p><a id="prose:06-connectedness-nar-connected-1"></a><span class="block-actions" data-block="prose:06-connectedness-nar-connected-1" data-src="folio/mathlib-topology/06-connectedness/nar-connected-1.md" data-sec="Connected sets and components"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-connectedness-nar-connected-1"></div>
 <p><a id="def:connected-space"></a><span class="block-actions" data-block="def:connected-space" data-src="folio/mathlib-topology/06-connectedness/def-connected-space.md" data-sec="Connected sets and components" data-lean="ConnectedSpace" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -423,7 +506,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:06-connectedness-guide-connected"></a><span class="block-actions" data-block="prose:06-connectedness-guide-connected" data-src="folio/mathlib-topology/06-connectedness/guide-connected.md" data-sec="Connected sets and components"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-connectedness-guide-connected"></div>
 <p><a id="sec:06-connectedness-paths"></a></p>
-<h3>Path-connectedness</h3>
+<h3><span class="fa-num">7.3</span> Path-connectedness</h3>
 <p><a id="prose:06-connectedness-nar-paths-1"></a><span class="block-actions" data-block="prose:06-connectedness-nar-paths-1" data-src="folio/mathlib-topology/06-connectedness/nar-paths-1.md" data-sec="Path-connectedness"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-connectedness-nar-paths-1"></div>
 <p><a id="ex:topologist-sine"></a><span class="block-actions" data-block="ex:topologist-sine" data-src="folio/mathlib-topology/06-connectedness/ex-topologist-sine.md" data-sec="Path-connectedness"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -433,17 +516,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:06-connectedness-guide-paths"></a><span class="block-actions" data-block="prose:06-connectedness-guide-paths" data-src="folio/mathlib-topology/06-connectedness/guide-paths.md" data-sec="Path-connectedness"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-connectedness-guide-paths"></div>
 <p><a id="sec:06-connectedness-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">7.4</span> Modules</h3>
 <p><a id="prose:06-connectedness-modules"></a><span class="block-actions" data-block="prose:06-connectedness-modules" data-src="folio/mathlib-topology/06-connectedness/06-connectedness-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-connectedness-modules"></div>
 <p><a id="chap:07-uniform-spaces"></a></p>
-<h2>Uniform spaces</h2>
+<h2><span class="fa-num">8</span> Uniform spaces</h2>
 <p><a id="sec:07-uniform-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">8.1</span> Overview</h3>
 <p><a id="prose:07-uniform-spaces-overview"></a><span class="block-actions" data-block="prose:07-uniform-spaces-overview" data-src="folio/mathlib-topology/07-uniform-spaces/07-uniform-spaces-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-uniform-spaces-overview"></div>
 <p><a id="sec:07-uniform-spaces-uniform"></a></p>
-<h3>Uniform structures</h3>
+<h3><span class="fa-num">8.2</span> Uniform structures</h3>
 <p><a id="prose:07-uniform-spaces-nar-uniform-1"></a><span class="block-actions" data-block="prose:07-uniform-spaces-nar-uniform-1" data-src="folio/mathlib-topology/07-uniform-spaces/nar-uniform-1.md" data-sec="Uniform structures"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-uniform-spaces-nar-uniform-1"></div>
 <p><a id="def:uniform-space"></a><span class="block-actions" data-block="def:uniform-space" data-src="folio/mathlib-topology/07-uniform-spaces/def-uniform-space.md" data-sec="Uniform structures" data-lean="UniformSpace" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -453,7 +536,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:07-uniform-spaces-guide-uniform"></a><span class="block-actions" data-block="prose:07-uniform-spaces-guide-uniform" data-src="folio/mathlib-topology/07-uniform-spaces/guide-uniform.md" data-sec="Uniform structures"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-uniform-spaces-guide-uniform"></div>
 <p><a id="sec:07-uniform-spaces-complete"></a></p>
-<h3>Cauchy filters, completeness and completion</h3>
+<h3><span class="fa-num">8.3</span> Cauchy filters, completeness and completion</h3>
 <p><a id="prose:07-uniform-spaces-nar-complete-1"></a><span class="block-actions" data-block="prose:07-uniform-spaces-nar-complete-1" data-src="folio/mathlib-topology/07-uniform-spaces/nar-complete-1.md" data-sec="Cauchy filters, completeness and completion"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-uniform-spaces-nar-complete-1"></div>
 <p><a id="thm:compact-iff-complete"></a><span class="block-actions" data-block="thm:compact-iff-complete" data-src="folio/mathlib-topology/07-uniform-spaces/thm-compact-iff-complete.md" data-sec="Cauchy filters, completeness and completion" data-lean="isCompact_iff_totallyBounded_isComplete" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -463,7 +546,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:07-uniform-spaces-guide-complete"></a><span class="block-actions" data-block="prose:07-uniform-spaces-guide-complete" data-src="folio/mathlib-topology/07-uniform-spaces/guide-complete.md" data-sec="Cauchy filters, completeness and completion"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-uniform-spaces-guide-complete"></div>
 <p><a id="sec:07-uniform-spaces-convergence"></a></p>
-<h3>Uniform convergence and equicontinuity</h3>
+<h3><span class="fa-num">8.4</span> Uniform convergence and equicontinuity</h3>
 <p><a id="prose:07-uniform-spaces-nar-convergence-1"></a><span class="block-actions" data-block="prose:07-uniform-spaces-nar-convergence-1" data-src="folio/mathlib-topology/07-uniform-spaces/nar-convergence-1.md" data-sec="Uniform convergence and equicontinuity"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-uniform-spaces-nar-convergence-1"></div>
 <p><a id="thm:heine-cantor"></a><span class="block-actions" data-block="thm:heine-cantor" data-src="folio/mathlib-topology/07-uniform-spaces/thm-heine-cantor.md" data-sec="Uniform convergence and equicontinuity" data-lean="CompactSpace.uniformContinuous_of_continuous" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -477,21 +560,21 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:07-uniform-spaces-guide-convergence"></a><span class="block-actions" data-block="prose:07-uniform-spaces-guide-convergence" data-src="folio/mathlib-topology/07-uniform-spaces/guide-convergence.md" data-sec="Uniform convergence and equicontinuity"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-uniform-spaces-guide-convergence"></div>
 <p><a id="sec:07-uniform-spaces-bornology"></a></p>
-<h3>Bornologies</h3>
+<h3><span class="fa-num">8.5</span> Bornologies</h3>
 <p><a id="prose:07-uniform-spaces-guide-bornology"></a><span class="block-actions" data-block="prose:07-uniform-spaces-guide-bornology" data-src="folio/mathlib-topology/07-uniform-spaces/guide-bornology.md" data-sec="Bornologies"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-uniform-spaces-guide-bornology"></div>
 <p><a id="sec:07-uniform-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">8.6</span> Modules</h3>
 <p><a id="prose:07-uniform-spaces-modules"></a><span class="block-actions" data-block="prose:07-uniform-spaces-modules" data-src="folio/mathlib-topology/07-uniform-spaces/07-uniform-spaces-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-uniform-spaces-modules"></div>
 <p><a id="chap:08-metric-spaces"></a></p>
-<h2>Metric spaces</h2>
+<h2><span class="fa-num">9</span> Metric spaces</h2>
 <p><a id="sec:08-metric-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">9.1</span> Overview</h3>
 <p><a id="prose:08-metric-spaces-overview"></a><span class="block-actions" data-block="prose:08-metric-spaces-overview" data-src="folio/mathlib-topology/08-metric-spaces/08-metric-spaces-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-metric-spaces-overview"></div>
 <p><a id="sec:08-metric-spaces-metric"></a></p>
-<h3>Metric spaces and completeness</h3>
+<h3><span class="fa-num">9.2</span> Metric spaces and completeness</h3>
 <p><a id="prose:08-metric-spaces-nar-metric-1"></a><span class="block-actions" data-block="prose:08-metric-spaces-nar-metric-1" data-src="folio/mathlib-topology/08-metric-spaces/nar-metric-1.md" data-sec="Metric spaces and completeness"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-metric-spaces-nar-metric-1"></div>
 <p><a id="def:metric-space"></a><span class="block-actions" data-block="def:metric-space" data-src="folio/mathlib-topology/08-metric-spaces/def-metric-space.md" data-sec="Metric spaces and completeness" data-lean="MetricSpace" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -509,7 +592,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:08-metric-spaces-guide-metric"></a><span class="block-actions" data-block="prose:08-metric-spaces-guide-metric" data-src="folio/mathlib-topology/08-metric-spaces/guide-metric.md" data-sec="Metric spaces and completeness"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-metric-spaces-guide-metric"></div>
 <p><a id="sec:08-metric-spaces-maps"></a></p>
-<h3>Lipschitz maps, isometries and contractions</h3>
+<h3><span class="fa-num">9.3</span> Lipschitz maps, isometries and contractions</h3>
 <p><a id="prose:08-metric-spaces-nar-maps-1"></a><span class="block-actions" data-block="prose:08-metric-spaces-nar-maps-1" data-src="folio/mathlib-topology/08-metric-spaces/nar-maps-1.md" data-sec="Lipschitz maps, isometries and contractions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-metric-spaces-nar-maps-1"></div>
 <p><a id="thm:banach-fixed-point"></a><span class="block-actions" data-block="thm:banach-fixed-point" data-src="folio/mathlib-topology/08-metric-spaces/thm-banach-fixed-point.md" data-sec="Lipschitz maps, isometries and contractions" data-lean="ContractingWith.exists_fixedPoint" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -525,15 +608,15 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:08-metric-spaces-guide-maps"></a><span class="block-actions" data-block="prose:08-metric-spaces-guide-maps" data-src="folio/mathlib-topology/08-metric-spaces/guide-maps.md" data-sec="Lipschitz maps, isometries and contractions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-metric-spaces-guide-maps"></div>
 <p><a id="sec:08-metric-spaces-polish"></a></p>
-<h3>Polish spaces and Cantor schemes</h3>
+<h3><span class="fa-num">9.4</span> Polish spaces and Cantor schemes</h3>
 <p><a id="prose:08-metric-spaces-guide-polish"></a><span class="block-actions" data-block="prose:08-metric-spaces-guide-polish" data-src="folio/mathlib-topology/08-metric-spaces/guide-polish.md" data-sec="Polish spaces and Cantor schemes"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-metric-spaces-guide-polish"></div>
 <p><a id="sec:08-metric-spaces-geometry"></a></p>
-<h3>Hausdorff dimension and Gromov–Hausdorff distance</h3>
+<h3><span class="fa-num">9.5</span> Hausdorff dimension and Gromov–Hausdorff distance</h3>
 <p><a id="prose:08-metric-spaces-guide-geometry"></a><span class="block-actions" data-block="prose:08-metric-spaces-guide-geometry" data-src="folio/mathlib-topology/08-metric-spaces/guide-geometry.md" data-sec="Hausdorff dimension and Gromov–Hausdorff distance"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-metric-spaces-guide-geometry"></div>
 <p><a id="sec:08-metric-spaces-metrizable"></a></p>
-<h3>Metrisability and dimension</h3>
+<h3><span class="fa-num">9.6</span> Metrisability and dimension</h3>
 <p><a id="prose:08-metric-spaces-nar-metrizable-1"></a><span class="block-actions" data-block="prose:08-metric-spaces-nar-metrizable-1" data-src="folio/mathlib-topology/08-metric-spaces/nar-metrizable-1.md" data-sec="Metrisability and dimension"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-metric-spaces-nar-metrizable-1"></div>
 <p><a id="thm:urysohn-metrization"></a><span class="block-actions" data-block="thm:urysohn-metrization" data-src="folio/mathlib-topology/08-metric-spaces/thm-urysohn-metrization.md" data-sec="Metrisability and dimension" data-lean="TopologicalSpace.metrizableSpace_of_t3_secondCountable" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -543,17 +626,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:08-metric-spaces-guide-metrizable"></a><span class="block-actions" data-block="prose:08-metric-spaces-guide-metrizable" data-src="folio/mathlib-topology/08-metric-spaces/guide-metrizable.md" data-sec="Metrisability and dimension"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-metric-spaces-guide-metrizable"></div>
 <p><a id="sec:08-metric-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">9.7</span> Modules</h3>
 <p><a id="prose:08-metric-spaces-modules"></a><span class="block-actions" data-block="prose:08-metric-spaces-modules" data-src="folio/mathlib-topology/08-metric-spaces/08-metric-spaces-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-metric-spaces-modules"></div>
 <p><a id="chap:09-topological-groups-rings-and-modules"></a></p>
-<h2>Topological groups, rings and modules</h2>
+<h2><span class="fa-num">10</span> Topological groups, rings and modules</h2>
 <p><a id="sec:09-topological-groups-rings-and-modules-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">10.1</span> Overview</h3>
 <p><a id="prose:09-topological-groups-rings-and-modules-overview"></a><span class="block-actions" data-block="prose:09-topological-groups-rings-and-modules-overview" data-src="folio/mathlib-topology/09-topological-groups-rings-and-modules/09-topological-groups-rings-and-modules-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-topological-groups-rings-and-modules-overview"></div>
 <p><a id="sec:09-topological-groups-rings-and-modules-groups"></a></p>
-<h3>Topological groups</h3>
+<h3><span class="fa-num">10.2</span> Topological groups</h3>
 <p><a id="prose:09-topological-groups-rings-and-modules-nar-groups-1"></a><span class="block-actions" data-block="prose:09-topological-groups-rings-and-modules-nar-groups-1" data-src="folio/mathlib-topology/09-topological-groups-rings-and-modules/nar-groups-1.md" data-sec="Topological groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-topological-groups-rings-and-modules-nar-groups-1"></div>
 <p><a id="def:topological-group"></a><span class="block-actions" data-block="def:topological-group" data-src="folio/mathlib-topology/09-topological-groups-rings-and-modules/def-topological-group.md" data-sec="Topological groups" data-lean="IsTopologicalGroup" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -573,37 +656,37 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:09-topological-groups-rings-and-modules-guide-groups"></a><span class="block-actions" data-block="prose:09-topological-groups-rings-and-modules-guide-groups" data-src="folio/mathlib-topology/09-topological-groups-rings-and-modules/guide-groups.md" data-sec="Topological groups"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-topological-groups-rings-and-modules-guide-groups"></div>
 <p><a id="sec:09-topological-groups-rings-and-modules-sums"></a></p>
-<h3>Infinite sums</h3>
+<h3><span class="fa-num">10.3</span> Infinite sums</h3>
 <p><a id="prose:09-topological-groups-rings-and-modules-guide-sums"></a><span class="block-actions" data-block="prose:09-topological-groups-rings-and-modules-guide-sums" data-src="folio/mathlib-topology/09-topological-groups-rings-and-modules/guide-sums.md" data-sec="Infinite sums"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-topological-groups-rings-and-modules-guide-sums"></div>
 <p><a id="sec:09-topological-groups-rings-and-modules-rings"></a></p>
-<h3>Topological rings, fields and valuations</h3>
+<h3><span class="fa-num">10.4</span> Topological rings, fields and valuations</h3>
 <p><a id="prose:09-topological-groups-rings-and-modules-guide-rings"></a><span class="block-actions" data-block="prose:09-topological-groups-rings-and-modules-guide-rings" data-src="folio/mathlib-topology/09-topological-groups-rings-and-modules/guide-rings.md" data-sec="Topological rings, fields and valuations"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-topological-groups-rings-and-modules-guide-rings"></div>
 <p><a id="sec:09-topological-groups-rings-and-modules-modules"></a></p>
-<h3>Topological modules and affine spaces</h3>
+<h3><span class="fa-num">10.5</span> Topological modules and affine spaces</h3>
 <p><a id="prose:09-topological-groups-rings-and-modules-guide-modules"></a><span class="block-actions" data-block="prose:09-topological-groups-rings-and-modules-guide-modules" data-src="folio/mathlib-topology/09-topological-groups-rings-and-modules/guide-modules.md" data-sec="Topological modules and affine spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-topological-groups-rings-and-modules-guide-modules"></div>
 <p><a id="sec:09-topological-groups-rings-and-modules-instances"></a></p>
-<h3>The standard spaces</h3>
+<h3><span class="fa-num">10.6</span> The standard spaces</h3>
 <p><a id="prose:09-topological-groups-rings-and-modules-guide-instances"></a><span class="block-actions" data-block="prose:09-topological-groups-rings-and-modules-guide-instances" data-src="folio/mathlib-topology/09-topological-groups-rings-and-modules/guide-instances.md" data-sec="The standard spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-topological-groups-rings-and-modules-guide-instances"></div>
 <p><a id="sec:09-topological-groups-rings-and-modules-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">10.7</span> Modules</h3>
 <p><a id="prose:09-topological-groups-rings-and-modules-modules"></a><span class="block-actions" data-block="prose:09-topological-groups-rings-and-modules-modules" data-src="folio/mathlib-topology/09-topological-groups-rings-and-modules/09-topological-groups-rings-and-modules-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-topological-groups-rings-and-modules-modules"></div>
 <p><a id="chap:10-spaces-of-continuous-maps"></a></p>
-<h2>Spaces of continuous maps</h2>
+<h2><span class="fa-num">11</span> Spaces of continuous maps</h2>
 <p><a id="sec:10-spaces-of-continuous-maps-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">11.1</span> Overview</h3>
 <p><a id="prose:10-spaces-of-continuous-maps-overview"></a><span class="block-actions" data-block="prose:10-spaces-of-continuous-maps-overview" data-src="folio/mathlib-topology/10-spaces-of-continuous-maps/10-spaces-of-continuous-maps-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-spaces-of-continuous-maps-overview"></div>
 <p><a id="sec:10-spaces-of-continuous-maps-cmaps"></a></p>
-<h3>Continuous maps and the compact-open topology</h3>
+<h3><span class="fa-num">11.2</span> Continuous maps and the compact-open topology</h3>
 <p><a id="prose:10-spaces-of-continuous-maps-guide-cmaps"></a><span class="block-actions" data-block="prose:10-spaces-of-continuous-maps-guide-cmaps" data-src="folio/mathlib-topology/10-spaces-of-continuous-maps/guide-cmaps.md" data-sec="Continuous maps and the compact-open topology"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-spaces-of-continuous-maps-guide-cmaps"></div>
 <p><a id="sec:10-spaces-of-continuous-maps-approximation"></a></p>
-<h3>Uniform approximation and compactness</h3>
+<h3><span class="fa-num">11.3</span> Uniform approximation and compactness</h3>
 <p><a id="prose:10-spaces-of-continuous-maps-nar-approximation-1"></a><span class="block-actions" data-block="prose:10-spaces-of-continuous-maps-nar-approximation-1" data-src="folio/mathlib-topology/10-spaces-of-continuous-maps/nar-approximation-1.md" data-sec="Uniform approximation and compactness"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-spaces-of-continuous-maps-nar-approximation-1"></div>
 <p><a id="thm:weierstrass"></a><span class="block-actions" data-block="thm:weierstrass" data-src="folio/mathlib-topology/10-spaces-of-continuous-maps/thm-weierstrass.md" data-sec="Uniform approximation and compactness" data-lean="polynomialFunctions_closure_eq_top'" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -631,25 +714,25 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:10-spaces-of-continuous-maps-guide-approximation"></a><span class="block-actions" data-block="prose:10-spaces-of-continuous-maps-guide-approximation" data-src="folio/mathlib-topology/10-spaces-of-continuous-maps/guide-approximation.md" data-sec="Uniform approximation and compactness"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-spaces-of-continuous-maps-guide-approximation"></div>
 <p><a id="sec:10-spaces-of-continuous-maps-convenient"></a></p>
-<h3>Convenient categories of spaces</h3>
+<h3><span class="fa-num">11.4</span> Convenient categories of spaces</h3>
 <p><a id="prose:10-spaces-of-continuous-maps-guide-convenient"></a><span class="block-actions" data-block="prose:10-spaces-of-continuous-maps-guide-convenient" data-src="folio/mathlib-topology/10-spaces-of-continuous-maps/guide-convenient.md" data-sec="Convenient categories of spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-spaces-of-continuous-maps-guide-convenient"></div>
 <p><a id="sec:10-spaces-of-continuous-maps-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">11.5</span> Modules</h3>
 <p><a id="prose:10-spaces-of-continuous-maps-modules"></a><span class="block-actions" data-block="prose:10-spaces-of-continuous-maps-modules" data-src="folio/mathlib-topology/10-spaces-of-continuous-maps/10-spaces-of-continuous-maps-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-spaces-of-continuous-maps-modules"></div>
 <p><a id="chap:11-paths-and-homotopy"></a></p>
-<h2>Paths and homotopy</h2>
+<h2><span class="fa-num">12</span> Paths and homotopy</h2>
 <p><a id="sec:11-paths-and-homotopy-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">12.1</span> Overview</h3>
 <p><a id="prose:11-paths-and-homotopy-overview"></a><span class="block-actions" data-block="prose:11-paths-and-homotopy-overview" data-src="folio/mathlib-topology/11-paths-and-homotopy/11-paths-and-homotopy-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-paths-and-homotopy-overview"></div>
 <p><a id="sec:11-paths-and-homotopy-homotopy"></a></p>
-<h3>Paths and homotopies</h3>
+<h3><span class="fa-num">12.2</span> Paths and homotopies</h3>
 <p><a id="prose:11-paths-and-homotopy-guide-homotopy"></a><span class="block-actions" data-block="prose:11-paths-and-homotopy-guide-homotopy" data-src="folio/mathlib-topology/11-paths-and-homotopy/guide-homotopy.md" data-sec="Paths and homotopies"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-paths-and-homotopy-guide-homotopy"></div>
 <p><a id="sec:11-paths-and-homotopy-covering"></a></p>
-<h3>Covering spaces</h3>
+<h3><span class="fa-num">12.3</span> Covering spaces</h3>
 <p><a id="prose:11-paths-and-homotopy-nar-covering-1"></a><span class="block-actions" data-block="prose:11-paths-and-homotopy-nar-covering-1" data-src="folio/mathlib-topology/11-paths-and-homotopy/nar-covering-1.md" data-sec="Covering spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-paths-and-homotopy-nar-covering-1"></div>
 <p><a id="thm:path-lifting"></a><span class="block-actions" data-block="thm:path-lifting" data-src="folio/mathlib-topology/11-paths-and-homotopy/thm-path-lifting.md" data-sec="Covering spaces" data-lean="IsCoveringMap.exists_path_lifts" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -669,85 +752,85 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:11-paths-and-homotopy-guide-covering"></a><span class="block-actions" data-block="prose:11-paths-and-homotopy-guide-covering" data-src="folio/mathlib-topology/11-paths-and-homotopy/guide-covering.md" data-sec="Covering spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-paths-and-homotopy-guide-covering"></div>
 <p><a id="sec:11-paths-and-homotopy-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">12.4</span> Modules</h3>
 <p><a id="prose:11-paths-and-homotopy-modules"></a><span class="block-actions" data-block="prose:11-paths-and-homotopy-modules" data-src="folio/mathlib-topology/11-paths-and-homotopy/11-paths-and-homotopy-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-paths-and-homotopy-modules"></div>
 <p><a id="chap:12-fibre-and-vector-bundles"></a></p>
-<h2>Fibre and vector bundles</h2>
+<h2><span class="fa-num">13</span> Fibre and vector bundles</h2>
 <p><a id="sec:12-fibre-and-vector-bundles-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">13.1</span> Overview</h3>
 <p><a id="prose:12-fibre-and-vector-bundles-overview"></a><span class="block-actions" data-block="prose:12-fibre-and-vector-bundles-overview" data-src="folio/mathlib-topology/12-fibre-and-vector-bundles/12-fibre-and-vector-bundles-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:12-fibre-and-vector-bundles-overview"></div>
 <p><a id="sec:12-fibre-and-vector-bundles-fibre"></a></p>
-<h3>Fibre bundles</h3>
+<h3><span class="fa-num">13.2</span> Fibre bundles</h3>
 <p><a id="prose:12-fibre-and-vector-bundles-guide-fibre"></a><span class="block-actions" data-block="prose:12-fibre-and-vector-bundles-guide-fibre" data-src="folio/mathlib-topology/12-fibre-and-vector-bundles/guide-fibre.md" data-sec="Fibre bundles"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:12-fibre-and-vector-bundles-guide-fibre"></div>
 <p><a id="sec:12-fibre-and-vector-bundles-vector"></a></p>
-<h3>Vector bundles</h3>
+<h3><span class="fa-num">13.3</span> Vector bundles</h3>
 <p><a id="prose:12-fibre-and-vector-bundles-guide-vector"></a><span class="block-actions" data-block="prose:12-fibre-and-vector-bundles-guide-vector" data-src="folio/mathlib-topology/12-fibre-and-vector-bundles/guide-vector.md" data-sec="Vector bundles"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:12-fibre-and-vector-bundles-guide-vector"></div>
 <p><a id="sec:12-fibre-and-vector-bundles-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">13.4</span> Modules</h3>
 <p><a id="prose:12-fibre-and-vector-bundles-modules"></a><span class="block-actions" data-block="prose:12-fibre-and-vector-bundles-modules" data-src="folio/mathlib-topology/12-fibre-and-vector-bundles/12-fibre-and-vector-bundles-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:12-fibre-and-vector-bundles-modules"></div>
 <p><a id="chap:13-cw-complexes"></a></p>
-<h2>CW complexes</h2>
+<h2><span class="fa-num">14</span> CW complexes</h2>
 <p><a id="sec:13-cw-complexes-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">14.1</span> Overview</h3>
 <p><a id="prose:13-cw-complexes-overview"></a><span class="block-actions" data-block="prose:13-cw-complexes-overview" data-src="folio/mathlib-topology/13-cw-complexes/13-cw-complexes-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:13-cw-complexes-overview"></div>
 <p><a id="sec:13-cw-complexes-cw"></a></p>
-<h3>CW complexes</h3>
+<h3><span class="fa-num">14.2</span> CW complexes</h3>
 <p><a id="prose:13-cw-complexes-guide-cw"></a><span class="block-actions" data-block="prose:13-cw-complexes-guide-cw" data-src="folio/mathlib-topology/13-cw-complexes/guide-cw.md" data-sec="CW complexes"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:13-cw-complexes-guide-cw"></div>
 <p><a id="sec:13-cw-complexes-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">14.3</span> Modules</h3>
 <p><a id="prose:13-cw-complexes-modules"></a><span class="block-actions" data-block="prose:13-cw-complexes-modules" data-src="folio/mathlib-topology/13-cw-complexes/13-cw-complexes-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:13-cw-complexes-modules"></div>
 <p><a id="chap:14-sheaves-on-spaces"></a></p>
-<h2>Sheaves on spaces</h2>
+<h2><span class="fa-num">15</span> Sheaves on spaces</h2>
 <p><a id="sec:14-sheaves-on-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">15.1</span> Overview</h3>
 <p><a id="prose:14-sheaves-on-spaces-overview"></a><span class="block-actions" data-block="prose:14-sheaves-on-spaces-overview" data-src="folio/mathlib-topology/14-sheaves-on-spaces/14-sheaves-on-spaces-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:14-sheaves-on-spaces-overview"></div>
 <p><a id="sec:14-sheaves-on-spaces-presheaves"></a></p>
-<h3>Presheaves and stalks</h3>
+<h3><span class="fa-num">15.2</span> Presheaves and stalks</h3>
 <p><a id="prose:14-sheaves-on-spaces-guide-presheaves"></a><span class="block-actions" data-block="prose:14-sheaves-on-spaces-guide-presheaves" data-src="folio/mathlib-topology/14-sheaves-on-spaces/guide-presheaves.md" data-sec="Presheaves and stalks"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:14-sheaves-on-spaces-guide-presheaves"></div>
 <p><a id="sec:14-sheaves-on-spaces-sheaf-condition"></a></p>
-<h3>The sheaf condition</h3>
+<h3><span class="fa-num">15.3</span> The sheaf condition</h3>
 <p><a id="prose:14-sheaves-on-spaces-guide-sheaf-condition"></a><span class="block-actions" data-block="prose:14-sheaves-on-spaces-guide-sheaf-condition" data-src="folio/mathlib-topology/14-sheaves-on-spaces/guide-sheaf-condition.md" data-sec="The sheaf condition"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:14-sheaves-on-spaces-guide-sheaf-condition"></div>
 <p><a id="sec:14-sheaves-on-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">15.4</span> Modules</h3>
 <p><a id="prose:14-sheaves-on-spaces-modules"></a><span class="block-actions" data-block="prose:14-sheaves-on-spaces-modules" data-src="folio/mathlib-topology/14-sheaves-on-spaces/14-sheaves-on-spaces-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:14-sheaves-on-spaces-modules"></div>
 <p><a id="chap:15-the-category-of-topological-spaces"></a></p>
-<h2>The category of topological spaces</h2>
+<h2><span class="fa-num">16</span> The category of topological spaces</h2>
 <p><a id="sec:15-the-category-of-topological-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">16.1</span> Overview</h3>
 <p><a id="prose:15-the-category-of-topological-spaces-overview"></a><span class="block-actions" data-block="prose:15-the-category-of-topological-spaces-overview" data-src="folio/mathlib-topology/15-the-category-of-topological-spaces/15-the-category-of-topological-spaces-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:15-the-category-of-topological-spaces-overview"></div>
 <p><a id="sec:15-the-category-of-topological-spaces-topcat"></a></p>
-<h3>The category Top</h3>
+<h3><span class="fa-num">16.2</span> The category Top</h3>
 <p><a id="prose:15-the-category-of-topological-spaces-guide-topcat"></a><span class="block-actions" data-block="prose:15-the-category-of-topological-spaces-guide-topcat" data-src="folio/mathlib-topology/15-the-category-of-topological-spaces/guide-topcat.md" data-sec="The category Top"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:15-the-category-of-topological-spaces-guide-topcat"></div>
 <p><a id="sec:15-the-category-of-topological-spaces-compact-hausdorff"></a></p>
-<h3>Compact Hausdorff and profinite spaces</h3>
+<h3><span class="fa-num">16.3</span> Compact Hausdorff and profinite spaces</h3>
 <p><a id="prose:15-the-category-of-topological-spaces-guide-compact-hausdorff"></a><span class="block-actions" data-block="prose:15-the-category-of-topological-spaces-guide-compact-hausdorff" data-src="folio/mathlib-topology/15-the-category-of-topological-spaces/guide-compact-hausdorff.md" data-sec="Compact Hausdorff and profinite spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:15-the-category-of-topological-spaces-guide-compact-hausdorff"></div>
 <p><a id="sec:15-the-category-of-topological-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">16.4</span> Modules</h3>
 <p><a id="prose:15-the-category-of-topological-spaces-modules"></a><span class="block-actions" data-block="prose:15-the-category-of-topological-spaces-modules" data-src="folio/mathlib-topology/15-the-category-of-topological-spaces/15-the-category-of-topological-spaces-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:15-the-category-of-topological-spaces-modules"></div>
 <p><a id="chap:topology-back-matter"></a></p>
-<h2>Open problems and references</h2>
+<h2><span class="fa-num">17</span> Open problems and references</h2>
 <p><a id="sec:topology-open-problems"></a></p>
-<h3>Open problems</h3>
+<h3><span class="fa-num">17.1</span> Open problems</h3>
 <p><a id="prose:topology-open-problems"></a><span class="block-actions" data-block="prose:topology-open-problems" data-src="folio/mathlib-topology/back-matter/open-problems.md" data-sec="Open problems"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:topology-open-problems"></div>
 <p><a id="sec:topology-references"></a></p>
-<h3>References</h3>
+<h3><span class="fa-num">17.2</span> References</h3>
 <p><a id="prose:topology-references"></a><span class="block-actions" data-block="prose:topology-references" data-src="folio/mathlib-topology/back-matter/references.md" data-sec="References"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:topology-references"></div>
 
@@ -758,6 +841,35 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
   const pending = new Map();
   let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A fetch that fails is tried once more before the whole document is
+  // opened instead: a dropped connection is not a reason to load 20 MB.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
   const fill = (data) => window.faKeepPlace(() => {
     for (const [label, html] of Object.entries(data)) {
       const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
@@ -770,11 +882,15 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   // Fetch fails when the page is opened from disk: the whole document is one
   // page away, so go there rather than show empty blocks.
   const load = (n) => {
-    if (!pending.has(n)) pending.set(n, fetch("../../mathlib-topology/blocks/" + String(n).padStart(3, "0") + ".json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(fill)
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-topology/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => { for (const l in ix.of) if (ix.of[l] === n && !(l in d)) { stale(); break; } return d; })
       .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
-    return pending.get(n);
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
   };
   // Blocks above the target fill in after it is reached (and figures and
   // math render), pushing it down the page. So jump (not the theme's smooth
@@ -783,25 +899,36 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   // page has kept still for a few seconds.
   let unpin = () => {};
   let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
   const pin = (el) => {
     unpin();
     pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
     el.scrollIntoView({ behavior: "instant" });
     const top = el.getBoundingClientRect().top;
     let still = performance.now(), frame, lastY = scrollY;
     const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
       const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
       // A scroll that carried the target the other way is someone's own (a
       // scrollbar drag fires none of the events below, and page-layout lands
       // a link under the stuck bar): let it stand. Text growing above moves
       // the target down, and the browser's anchoring then scrolls down too.
-      if (Math.abs(dy) > 2 && dy * d < 0) return unpin();
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
       if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
       lastY = scrollY;
       if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
     };
     const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
-    const off = () => { pinned = null; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
     unpin = off;
     for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
     frame = requestAnimationFrame(hold);
@@ -815,7 +942,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     f();
     if (!t || y >= innerHeight) return;
     const d = t.getBoundingClientRect().top - y;
-    if (Math.abs(d) > 0.5) scrollBy({ top: d, behavior: "instant" });
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
   };
   window.faKeepPlace = keep;
   const blks = [...document.querySelectorAll(".fa-blk")];
@@ -873,10 +1000,10 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
       const btn = ph && ph.querySelector(".fa-chap-open");
       if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
-      chapters.set(c, !ph ? Promise.resolve() : fetch("../../mathlib-topology/chapters/" + String(c).padStart(3, "0") + ".json")
-        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-topology/chapters/" + String(c).padStart(3, "0") + ".json")
         .then((d) => {
           keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          for (const b of ph.querySelectorAll(".fa-blk")) if (ix.of[b.dataset.blk] === undefined) { stale(); break; }
           for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
           if (window.faMathObserve) window.faMathObserve(ph);
           ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
@@ -895,8 +1022,23 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
     if (!id) return Promise.resolve();
-    const c = ix.chap ? ix.chap.of[id] : undefined;
-    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) return loadChap(c).then(go);
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
     let n = ix.of[id] ?? ix.ids[id];
     const el = document.getElementById(id);
     const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
@@ -922,7 +1064,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
     const pump = () => {
       if (busy) return;
-      const el = chs.find((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
       if (!el) return;
       busy = true;
       loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
@@ -1708,6 +1854,30 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
         dot.style.color = st[2];
         body.append(el("p", { className: "bp-lean-status" }, [dot, el("b", { textContent: st[0] }), document.createTextNode(": " + st[1])]));
       }
+      // The rendered declaration, loaded from its KG node by the render's own
+      // script (owner, 2026-11-28: "rendered lean in familiar rendering as well
+      // as all the stats, links ... dynamically loaded from KG"). The links
+      // below stay, so the pane is useful when the node cannot be loaded.
+      if (d.leanNode && d.leanRender) {
+        const holder = el("div", { className: "bp-lean-node" });
+        body.append(holder);
+        const abs = (u) => new URL(u, location.href).href;
+        if (d.leanCss && !document.querySelector('link[data-lean-css="' + abs(d.leanCss) + '"]')) {
+          const css = el("link", { rel: "stylesheet", href: abs(d.leanCss) });
+          css.setAttribute("data-lean-css", abs(d.leanCss));
+          document.head.append(css);
+        }
+        const draw = () => window.faLeanDecl.render(holder, { node: abs(d.leanNode), fallback: d.leanMod ? { module: abs(d.leanMod), name: d.lean } : undefined, compact: true });
+        if (window.faLeanDecl) draw();
+        else {
+          holder.textContent = "Loading the rendered declaration…";
+          const s = document.createElement("script");
+          s.src = abs(d.leanRender);
+          s.onload = draw;
+          s.onerror = () => { holder.textContent = "The Lean renderer could not be loaded from " + s.src + "."; };
+          document.head.append(s);
+        }
+      }
       const links = [];
       if (d.leanDoc) links.push(el("a", { href: d.leanDoc, textContent: "📘 Open in the Lean viewer", title: "The declaration in the folio's rendered Lean (its Lean graph viewer)" }));
       if (d.leanSrc) links.push(el("a", { href: d.leanSrc, textContent: "∀ Lean source on GitHub", title: "The declaration in its .lean file" }));
@@ -1821,6 +1991,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     ".fa-block-panel .bp-copy{font:inherit;font-size:.82rem;margin:.1rem .35rem .3rem 0;padding:.3rem .6rem;border:1px solid #8886;border-radius:6px;background:none;color:inherit;cursor:pointer}" +
     ".fa-block-panel .bp-copy.ba-copied,.fa-block-panel .bp-bookmark[aria-pressed=true]{border-color:#2e7d32;background:#2e7d32;color:#fff}" +
     ".fa-block-panel .bp-pane{margin-top:1rem}.fa-block-panel .bp-pane>h4{margin:0 0 .3rem;font-size:.9rem}" +
+    ".fa-block-panel .bp-lean-node{margin:.5rem 0;padding:.5rem .6rem;border:1px solid #8885;border-radius:8px;font-size:.92em;overflow-wrap:anywhere}.fa-block-panel .bp-lean-node .lkg-sig{overflow-x:auto}" +
     ".fa-block-panel .bp-lean-decl{word-break:break-all}.fa-block-panel .bp-lean-link{display:block;margin:.5rem 0;padding:.55rem .7rem;border:1px solid #8885;border-radius:8px;text-decoration:none}.fa-block-panel .bp-lean-link:hover{border-color:var(--link,#0b5cad)}";
   const EXPLAIN = {
     suggest: ["✍ Suggest a change", "Propose new wording in an editor. It is sent as a GitHub issue with your change, and the editors decide on it."],
