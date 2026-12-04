@@ -2,7 +2,7 @@ Convexity is the geometry of mixtures: a set is convex when it contains every we
 
 **Key results.** [The convex hull](#thm:convex-hull); [The standard simplex is compact](#thm:simplex-compact); [The standard simplex is path-connected](#thm:simplex-path-connected); [The simplicial set of a convex space is acyclic](#thm:convex-contractible); [Faces are extreme subsets](#thm:face-extreme); [The double dual contains the cone](#thm:dual-dual); [Dually finitely generated cones are their own double duals](#thm:dual-dual-fg); [Minimal and maximal tensor products of cones](#thm:cone-tensor).
 
-This chapter is part of *Geometry*. Its order of subjects follows Bourbaki, *Espaces vectoriels topologiques*, chap. I–V (Masson 1981; Springer 2007), chap. II.
+This chapter is part of *Geometry*. Its order of subjects follows *Espaces vectoriels topologiques* \cite[chap. II]{bourbaki-evt,bourbaki-tvs-en}.
 
 It follows 2 threads in turn: [convex spaces, hulls and simplices](#sec:02-convex-geometry-convex-spaces) and [convex cones and duality](#sec:02-convex-geometry-cones). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

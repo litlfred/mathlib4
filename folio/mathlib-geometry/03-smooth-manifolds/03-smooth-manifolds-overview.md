@@ -2,7 +2,7 @@ A smooth manifold is a space that looks locally like a model space, with changes
 
 **Key results.** [The chain rule on manifolds](#thm:chain-rule); [The sphere is an analytic manifold](#thm:sphere-manifold); [Manifolds are metrizable](#thm:manifold-metrizable); [Smooth partitions of unity](#thm:partition-of-unity); [The Whitney embedding theorem for compact manifolds](#thm:whitney); [Existence of integral curves](#thm:integral-curve-exists); [Uniqueness of integral curves](#thm:integral-curve-unique); [The Jacobi identity for vector fields](#thm:jacobi); [Inversion in a Lie group is smooth](#thm:lie-group-inverse); [The word metric](#thm:word-metric); [Infinite groups grow at least linearly](#thm:linear-growth); [The D-topology](#thm:d-topology).
 
-This chapter is part of *Geometry*. Its order of subjects follows Bourbaki, *Variétés différentielles et analytiques. Fascicule de résultats* (Hermann 1967–71), §5–§9; Lee chap. 1–8.
+This chapter is part of *Geometry*. Its order of subjects follows *Variétés différentielles et analytiques* \cite[§5–§9; Lee chap. 1–8]{bourbaki-var}.
 
 It follows 6 threads in turn: [charts, models and manifolds](#sec:03-smooth-manifolds-charts), [smooth maps, derivatives and partitions of unity](#sec:03-smooth-manifolds-calculus), [vector bundles, vector fields and flows](#sec:03-smooth-manifolds-bundles), [lie groups](#sec:03-smooth-manifolds-lie-groups), [word metrics and growth of groups](#sec:03-smooth-manifolds-growth) and [diffeology](#sec:03-smooth-manifolds-diffeology). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
