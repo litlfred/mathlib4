@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:03-inner-product-spaces-guide-basic</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-analysis/blocks/prose-03-inner-product-spaces-guide-basic</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-analysis/#prose:03-inner-product-spaces-guide-basic">en/mathlib-analysis/#prose:03-inner-product-spaces-guide-basic</a>.</p>
+<section class="fa-node-text">
+<p><strong>In Mathlib.</strong></p>
+<p>An inner product <code class="language-math math-inline">\langle x, y\rangle</code> gives a norm with a geometry: angles, orthogonality, the Cauchy–Schwarz inequality and the parallelogram law, which by Jordan–von Neumann (<code>OfNorm</code>) characterises the norms that come from inner products. Orthonormal families and the Gram–Schmidt process produce orthonormal bases, and <code>PiL2</code> gives <code class="language-math math-inline">\mathbb R^n</code> and <code class="language-math math-inline">\mathbb C^n</code> their Euclidean structure; <code>l2Space</code> is the infinite-dimensional model of a separable Hilbert space.</p>
+<p>Among the other modules of this part, the ones most imported elsewhere treat <code>L²</code> <a class="refterm" href="../../../../../en/mathlib-analysis/#term-inner-product-space">inner product space</a> structure on finite products of inner product spaces in <a class="refterm" href="../../../../../en/mathlib-analysis/#term-mod-mathlib-analysis-innerproductspace-pil2"><code>InnerProductSpace.PiL2</code></a>; properties of inner product spaces in <a class="refterm" href="../../../../../en/mathlib-analysis/#term-mod-mathlib-analysis-innerproductspace-basic"><code>InnerProductSpace.Basic</code></a>; calculus in inner product spaces in <a class="refterm" href="../../../../../en/mathlib-analysis/#term-mod-mathlib-analysis-innerproductspace-calculus"><code>InnerProductSpace.Calculus</code></a>; convexity properties of inner product spaces in <a class="refterm" href="../../../../../en/mathlib-analysis/#term-mod-mathlib-analysis-innerproductspace-convex"><code>InnerProductSpace.Convex</code></a>; inner product spaces in <a class="refterm" href="../../../../../en/mathlib-analysis/#term-mod-mathlib-analysis-innerproductspace-defs"><code>InnerProductSpace.Defs</code></a>; euclidean distance on a finite-dimensional space in <a class="refterm" href="../../../../../en/mathlib-analysis/#term-mod-mathlib-analysis-innerproductspace-euclideandist"><code>InnerProductSpace.EuclideanDist</code></a>. The remaining 22 are listed in the module table at the end of the chapter.</p>
+<p>Judging by what these modules import, this part rests on <a href="../../../../../en/mathlib-analysis/#sec:03-inner-product-spaces-projection">projections and the Riesz representation</a>, <a href="../../../../../en/mathlib-analysis/#sec:01-normed-groups-spaces-and-algebras-spaces">normed spaces, Banach spaces and duals</a>, <a href="../../../../../en/mathlib-analysis/#sec:09-elementary-and-special-functions-pow">real and complex powers</a>, <a href="../../../../../en/mathlib-analysis/#sec:01-normed-groups-spaces-and-algebras-operators">bounded linear operators</a>; it is in turn used by <a href="../../../../../en/mathlib-analysis/#sec:03-inner-product-spaces-projection">projections and the Riesz representation</a>, <a href="../../../../../en/mathlib-analysis/#sec:11-fourier-analysis-convolution-and-transforms-distributions">schwartz functions and distributions</a>, <a href="../../../../../en/mathlib-analysis/#sec:01-normed-groups-spaces-and-algebras-matrices">matrices as normed and ordered objects</a>, <a href="../../../../../en/mathlib-analysis/#sec:06-differential-calculus-contdiff">higher derivatives and smoothness</a>; it draws on the <a href="../../../../../en/mathlib-linear-algebra/index.html#chap:front-matter">Linear algebra</a>, <a href="../../../../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../../../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a>, <a href="../../../../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volumes.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-analysis/03-inner-product-spaces/guide-basic.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-analysis/03-inner-product-spaces/guide-basic.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:03-inner-product-spaces-guide-basic</dd>
