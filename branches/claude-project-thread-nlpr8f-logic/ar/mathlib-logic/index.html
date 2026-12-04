@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -187,7 +208,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>Logic</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>56991a8a85</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/8aa192ee9d09adab5f1c7f5675f682c907205048"><code>8aa192ee9d</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -237,7 +258,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>A relation on a type is the most general way of comparing its elements, and much of mathematics is about relations built from simpler ones: the reflexive transitive closure of a one-step rewriting rule, the equivalence relation it generates, the lifting of a relation on elements to a relation on functions or lists. The basic question about a rewriting rule is whether its results are independent of the order in which rules are applied. This is the Church–Rosser property, and it is what makes normal forms of words in a free group, of terms in the lambda calculus, or of polynomials modulo a Gröbner basis well defined. The modules of this chapter define closures of relations, joins and the Church–Rosser property, families of pairwise related elements, the transfer of relations along functions, and classes recording that an operation is symmetric or commutative.</p>
 <p><strong>Key results.</strong> <a href="#thm:church-rosser">The Church–Rosser theorem</a>; <a href="#thm:join-equivalence">Joinability is an equivalence</a>.</p>
-<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. I, §1–§3.</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. I, §1–§3]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:01-propositional-logic-and-basic-relations-closures">closures of relations and the church–rosser property</a> and <a href="#sec:01-propositional-logic-and-basic-relations-pairwise">pairwise families and symmetric operations</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 4 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -358,7 +379,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Functions are the morphisms of the category of types, and the elementary vocabulary of mathematics, injective, surjective, bijective, invertible, iterated, conjugate, is about them. Mathlib's <code>Logic.Function</code> modules prove the facts that every later library uses: that bijections are the functions with two-sided inverses, that an injective function has a left inverse once the axiom of choice is available, that iterates compose as powers do, and that a map intertwining two dynamical systems intertwines their iterates. The same modules contain the diagonal argument, in Lawvere's general form and in Cantor's two special cases, which is the root of the size results of chapters 4 and 5 and of the incompleteness phenomena of chapter 6. Embeddings, coequalizers of pairs of functions and the partition of a set into fibres complete the chapter.</p>
 <p><strong>Key results.</strong> <a href="#thm:bijective-inverse">Bijections are invertible functions</a>; <a href="#thm:left-inverse-invfun">Injective functions have left inverses</a>; <a href="#thm:lawvere">Lawvere’s fixed-point theorem for types</a>; <a href="#thm:cantor">Cantor’s theorem</a>; <a href="#thm:semiconj-iterate">Semiconjugacies pass to iterates</a>.</p>
-<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. II, §3.</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. II, §3]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:02-functions-basic-functions">injections, surjections and inverses</a>, <a href="#sec:02-functions-iteration">iteration and conjugacy</a> and <a href="#sec:02-functions-embeddings">embeddings, coequalizers and fibres</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 14 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -599,7 +620,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>In type theory two types are interchangeable when there is an equivalence between them, a function bundled with a two-sided inverse, and this replaces both equality of sets and bijection of sets in ordinary mathematics. Equivalences carry the arithmetic of types: the sum <code class="language-math math-inline">\alpha \oplus \beta</code>, the product <code class="language-math math-inline">\alpha \times \beta</code> and the function type <code class="language-math math-inline">\alpha \to \beta</code> satisfy the laws of addition, multiplication and exponentiation up to equivalence, which is how cardinal arithmetic is proved in the set theory volume. The modules of this chapter define equivalences and permutations, build them for sums, products, sigma and pi types, options, sets, lists, finite types and natural numbers, and define partial equivalences, which become the charts of manifolds in the geometry volume.</p>
 <p><strong>Key results.</strong> <a href="#thm:exponent-laws">The exponent laws for types</a>; <a href="#thm:nat-sum-nat">Two copies of the natural numbers</a>; <a href="#thm:fin-rotate">The rotation of <code class="language-math math-inline">\mathrm{Fin}\, n</code></a>.</p>
-<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. II, §3 (bijections).</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. II, §3 (bijections)]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:03-equivalences-between-types-equiv-core">equivalences and permutations</a>, <a href="#sec:03-equivalences-between-types-type-arithmetic">the arithmetic of types</a> and <a href="#sec:03-equivalences-between-types-partial-equiv">partial equivalences</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 20 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -836,7 +857,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>A countable type is one that injects into the natural numbers, and an encodable type is one equipped with a specific injection together with a partial inverse that decodes it. The distinction matters in a constructive setting: an encoding lets one search through a type, decide equality and choose elements computably, while countability only asserts that an encoding exists. Encodable types are used to define computable functions on structured data in the computability volume and to turn countable unions into unions indexed by <code class="language-math math-inline">\mathbb{N}</code> in measure theory. The modules of this chapter define encodings, build them for options, sums, products, lists, vectors and finite function types, and relate them to countability.</p>
 <p><strong>Key results.</strong> <a href="#thm:encode-injective">Encodings are injective</a>; <a href="#thm:of-countable">Countable types are encodable</a>; <a href="#thm:sum-encoding">Encoding a sum</a>; <a href="#thm:union-decode">Countable unions as unions over <code class="language-math math-inline">\mathbb{N}</code></a>.</p>
-<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §6.</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. III, §6]</span>.</p>
 <p>It follows one thread, <a href="#sec:04-encodable-and-countable-types-encodings">encodings and countability</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 3 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1091,7 +1112,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>This chapter gathers two results about arithmetic that are stepping stones to the limits of formal proof. Gödel's incompleteness theorem needs a way to speak about finite sequences of natural numbers using only addition and multiplication, and Gödel's beta function provides it by the Chinese remainder theorem; Mathlib proves the beta function lemma as a step towards formalising the theorem. The hydra game of Kirby and Paris is a game that always terminates although Peano arithmetic cannot prove that it does; Mathlib proves termination for the version in which cut heads regrow with smaller labels, as the well-foundedness of a relation on multisets. Both modules are short, and both point to larger formalisations not yet in the library.</p>
 <p><strong>Key results.</strong> <a href="#thm:coprime-moduli">The coprime moduli of the beta function</a>; <a href="#thm:beta-lemma">Gödel’s beta function lemma</a>; <a href="#thm:hydra">Every hydra game terminates</a>.</p>
-<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY), Part "Incompleteness".</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows <em>Sets, Logic, Computation</em> <span class="cite" data-keys="openlogic-slc">[<a href="../../en/folio-assistant-core/bibliography/references/openlogic-slc/">The Open Logic Project</a>, Part "Incompleteness"]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:06-g-del-s-incompleteness-and-the-hydra-beta">gödel’s beta function</a> and <a href="#sec:06-g-del-s-incompleteness-and-the-hydra-hydra-game">the hydra game</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 2 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
