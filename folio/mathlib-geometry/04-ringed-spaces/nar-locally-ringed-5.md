@@ -1,1 +1,1 @@
-Locally ringed spaces are closed under colimits, computed in the underlying sheafed spaces, which is needed to glue schemes together. The theorem below is the categorical statement behind gluing.
+:refterm[Locally ringed spaces]{#locally-ringed-space} are closed under colimits, computed in the underlying sheafed spaces, which is needed to glue [schemes](../mathlib-algebraic-geometry/index.html#term-scheme) together. The theorem below is the categorical statement behind gluing.

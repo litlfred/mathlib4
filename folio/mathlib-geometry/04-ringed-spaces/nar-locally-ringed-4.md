@@ -1,1 +1,1 @@
-Smooth manifolds are the basic example, and Mathlib makes them locally ringed spaces through the sheaf of smooth functions built in chapter 3. This gives a single framework for manifolds and schemes.
+:refterm[Smooth manifolds]{#smooth-manifold} are the basic example, and Mathlib makes them :refterm[locally ringed spaces]{#locally-ringed-space} through the sheaf of smooth functions built in chapter 3. This gives a single framework for manifolds and [schemes](../mathlib-algebraic-geometry/index.html#term-scheme).

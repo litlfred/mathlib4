@@ -1,1 +1,1 @@
-Every manifold is a diffeological space with its smooth maps from Euclidean spaces as plots, and so are quotients of manifolds by arbitrary equivalence relations. The plots determine a topology on the space, which is the subject of the theorem below.
+Every manifold is a :refterm[diffeological space]{#diffeological-space} with its smooth maps from Euclidean spaces as plots, and so are quotients of manifolds by arbitrary equivalence relations. The plots determine a topology on the space, which is the subject of the theorem below.

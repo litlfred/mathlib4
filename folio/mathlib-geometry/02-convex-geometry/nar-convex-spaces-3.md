@@ -1,1 +1,1 @@
-In a convex space the convex sets are closed under intersections, so every set has a smallest convex superset. The first theorem says that this hull is obtained from the outside, as an intersection, which is how it is used in optimisation and separation arguments.
+In a :refterm[convex space]{#convex-space} the convex sets are closed under intersections, so every set has a smallest convex superset. The first theorem says that this hull is obtained from the outside, as an intersection, which is how it is used in optimisation and separation arguments.

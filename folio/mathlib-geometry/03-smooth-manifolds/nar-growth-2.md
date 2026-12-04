@@ -1,1 +1,1 @@
-Different finite generating sets give word metrics that are bilipschitz equivalent, so large-scale invariants, such as the growth rate of balls, belong to the group. The first growth theorem says that infinite groups grow at least linearly.
+Different finite generating sets give word metrics that are bilipschitz equivalent, so large-scale invariants, such as the growth rate of balls, belong to the [group](../mathlib-algebra/index.html#term-group). The first growth theorem says that infinite groups grow at least linearly.

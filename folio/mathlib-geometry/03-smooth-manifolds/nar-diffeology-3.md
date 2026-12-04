@@ -1,1 +1,1 @@
-For manifolds the D-topology is the usual topology, while for quotients it is the quotient topology, so diffeological spaces extend manifolds without changing their topology. The module of this thread defines diffeological spaces, smooth maps and the D-topology.
+For manifolds the D-topology is the usual topology, while for quotients it is the quotient topology, so :refterm[diffeological spaces]{#diffeological-space} extend manifolds without changing their topology. The module of this thread defines diffeological spaces, smooth maps and the D-topology.

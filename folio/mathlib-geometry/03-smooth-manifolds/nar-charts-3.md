@@ -1,1 +1,1 @@
-The basic examples are open subsets of vector spaces, spheres and groups of invertible matrices. Spheres are the first compact manifolds, and Mathlib makes them manifolds in every dimension, through charts that are given by an explicit formula.
+The basic examples are open subsets of vector spaces, spheres and [groups](../mathlib-algebra/index.html#term-group) of invertible matrices. Spheres are the first compact manifolds, and Mathlib makes them manifolds in every dimension, through charts that are given by an explicit formula.

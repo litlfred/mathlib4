@@ -1,1 +1,1 @@
-Convex cones are the convex sets closed under positive scaling, and they are the natural setting for inequalities. A polyhedral cone has a finite lattice of faces, and Mathlib defines faces of pointed cones by a condition on positive combinations.
+Convex cones are the convex sets closed under positive scaling, and they are the natural setting for inequalities. A polyhedral cone has a finite [lattice](../mathlib-order/index.html#term-lattice) of :refterm[faces]{#cone-face}, and Mathlib defines faces of pointed cones by a condition on positive combinations.

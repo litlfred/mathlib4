@@ -1,1 +1,1 @@
-In a commutative ring a product is a unit if and only if both factors are units. Applied to the germs at each point, which multiply, this says that $fg$ has a unit germ at $x$ exactly when both $f$ and $g$ do.
+In a [commutative ring](../mathlib-algebra/index.html#term-commutative-ring) a product is a unit if and only if both factors are units. Applied to the germs at each point, which multiply, this says that $fg$ has a unit germ at $x$ exactly when both $f$ and $g$ do.
