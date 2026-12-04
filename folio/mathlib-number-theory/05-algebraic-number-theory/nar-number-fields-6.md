@@ -1,0 +1,1 @@
+Hermite's theorem means that number fields can in principle be tabulated by discriminant. The units of the ring of integers are the other invariant computed by geometry of numbers. Their structure is given by Dirichlet's unit theorem, which places the logarithms of units in a lattice.

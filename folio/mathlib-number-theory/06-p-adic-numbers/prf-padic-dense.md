@@ -1,0 +1,1 @@
+In Mathlib $\mathbb{Q}_p$ is constructed as the quotient of the ring of $p$-adic Cauchy sequences of rationals by the null sequences. A class is the limit of the constant sequences given by the terms of any of its representatives, so the terms far along the sequence approximate it.

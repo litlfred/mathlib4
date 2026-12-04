@@ -1,0 +1,1 @@
+The rationals carry the usual absolute value and, for each prime $p$, a $p$-adic one that makes a number small when it is divisible by a high power of $p$. Ostrowski's theorem shows that there are no others, so that the places of chapter 5 are exactly these.

@@ -1,0 +1,1 @@
+An arithmetic function is a function on the positive integers, and the divisor structure of the integers makes them a ring under Dirichlet convolution, $(f * g)(n) = \sum_{d \mid n} f(d) g(n/d)$. The constant function one has an inverse in this ring, the Möbius function, and this is the inversion formula.

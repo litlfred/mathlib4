@@ -1,0 +1,1 @@
+Apply Gauss's lemma to $a = 2$: among $2, 4, \dots, p - 1$ the number exceeding $p/2$ is $\lfloor (p+2)/4 \rfloor$ when $p \equiv 1 \pmod 4$ and the analogous count otherwise. Checking the four residues of $p$ modulo $8$ shows that it is even exactly for $p \equiv \pm 1$.

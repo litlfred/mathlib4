@@ -1,0 +1,1 @@
+Every element of $\mathbb{Z}_p$ is a power series in $p$ with digits from zero to $p - 1$, and negative integers have infinite expansions. The example below writes $-1$ this way and checks that it is a unit.

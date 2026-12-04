@@ -1,0 +1,1 @@
+The Legendre symbol is a character, a homomorphism from the group of units modulo $p$ to the complex numbers. Pairing a multiplicative character with an additive one gives a Gauss sum, an algebraic number whose absolute value is the square root of the size of the field.

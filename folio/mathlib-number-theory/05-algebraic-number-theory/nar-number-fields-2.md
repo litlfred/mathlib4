@@ -1,0 +1,1 @@
+The ring of integers of a number field is the integral closure of $\mathbb{Z}$, a Dedekind domain by the [ring theory volume](../mathlib-ring-theory/index.html), so its nonzero ideals factor uniquely into primes. The failure of unique factorisation of elements is measured by the class group, and Minkowski's geometry of numbers bounds it.

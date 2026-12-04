@@ -1,0 +1,1 @@
+Mathlib computes all values $\zeta(2k)$ through Bernoulli polynomials: the Fourier series of the periodised Bernoulli polynomial $B_{2k}$ has coefficients proportional to $n^{-2k}$, and evaluating it at $0$ gives $\zeta(2k) = (-1)^{k+1} (2\pi)^{2k} B_{2k}/(2 (2k)!)$. With $B_2 = 1/6$ this is $\pi^2/6$.

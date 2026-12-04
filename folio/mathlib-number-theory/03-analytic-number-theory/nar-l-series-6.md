@@ -1,0 +1,1 @@
+These proofs use contour integrals, Mellin transforms and Poisson summation from the [analysis volume](../mathlib-analysis/index.html). The modules of this thread construct L-series, prove Euler products and functional equations for the Riemann, Hurwitz and Dirichlet functions, and prove Dirichlet's theorem and a Tauberian approach to prime counting.

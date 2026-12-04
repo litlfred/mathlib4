@@ -1,0 +1,1 @@
+Lagrange's theorem has a quantitative refinement, Jacobi's count of representations, which chapter 7 obtains from modular forms. Returning to two squares, the equation $x^2 + y^2 = z^2$ has a complete parametrisation known since antiquity, obtained from rational points on the unit circle.

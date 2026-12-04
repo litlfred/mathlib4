@@ -1,0 +1,1 @@
+Wilson's theorem is an exact characterisation of primes, because for composite $n$ the factorial $(n-1)!$ shares a factor with $n$. The pairing argument of the proof can be seen directly for a small prime, as the following example does for seven.

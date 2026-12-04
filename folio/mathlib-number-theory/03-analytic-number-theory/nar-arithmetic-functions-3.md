@@ -1,0 +1,1 @@
+Arithmetic functions also measure the primes. Euclid's theorem says there are infinitely many primes; Euler proved more, that the sum of their reciprocals diverges, so that the primes are much denser than the squares, whose reciprocals have a finite sum.

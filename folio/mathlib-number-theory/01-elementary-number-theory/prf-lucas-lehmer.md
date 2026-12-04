@@ -1,0 +1,1 @@
+Let $\omega = 2 + \sqrt 3$, so that $s_i = \omega^{2^i} + \bar\omega^{2^i}$. If $q$ is a prime factor of $M = 2^p - 1$ and $M \mid s_{p-2}$, then in $(\mathbb{Z}/q)[\sqrt 3]$ one finds $\omega^{2^{p-1}} = -1$, so $\omega$ has order $2^p$. This group has at most $q^2 - 1$ elements, so $2^p \leq q^2 - 1$, and $q^2 > M$ forces $M$ to be prime.

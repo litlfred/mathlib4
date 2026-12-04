@@ -1,0 +1,1 @@
+Liouville numbers are rare in measure but generic in the sense of Baire category, a contrast proved in the modules below. They also contain the analytic part of the Lindemann–Weierstrass theorem, the route to the transcendence of $e$ and $\pi$.

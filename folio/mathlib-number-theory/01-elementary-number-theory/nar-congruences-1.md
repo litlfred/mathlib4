@@ -1,0 +1,1 @@
+Arithmetic modulo a prime $p$ takes place in the field $\mathbb{Z}/p$, whose nonzero elements form a group of order $p - 1$. The first theorem of number theory is the shadow of Lagrange's theorem for that group: every nonzero residue raised to the order of the group is one.

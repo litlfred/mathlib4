@@ -1,0 +1,1 @@
+The group $(\mathbb{Z}/p)^\times$ is cyclic of even order $p - 1$. Its squares form the subgroup of index two, which is the kernel of the homomorphism $a \mapsto a^{(p-1)/2}$ onto $\{\pm 1\}$, since that kernel is a subgroup of order $(p-1)/2$ containing every square.

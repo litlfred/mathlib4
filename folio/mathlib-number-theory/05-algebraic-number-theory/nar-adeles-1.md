@@ -1,0 +1,1 @@
+Each prime and each embedding gives an absolute value on a number field, and completing at all of them at once gives the adele ring, where the number field sits as a discrete cocompact subgroup. The product formula says that the absolute values of a nonzero element multiply to one. The modules of this thread construct completions and adeles and prove Ostrowski's theorem.

@@ -1,0 +1,1 @@
+Let $\Phi_k$ be the $k$-th cyclotomic polynomial and $m$ a multiple of $k \cdot n!$. Any prime $p$ dividing $\Phi_k(m)$ does not divide $m$, so $p > n$, and $m$ has order exactly $k$ modulo $p$, so $k$ divides $p - 1$.

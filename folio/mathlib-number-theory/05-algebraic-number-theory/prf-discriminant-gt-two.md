@@ -1,0 +1,1 @@
+Applying the Minkowski bound to the trivial class gives $1 \leq \left(\frac{4}{\pi}\right)^{r_2} \frac{n!}{n^n} \sqrt{|d_K|}$, so $\sqrt{|d_K|} \geq \left(\frac{\pi}{4}\right)^{n/2} \frac{n^n}{n!}$. The right side exceeds $\sqrt 2$ for $n \geq 2$ and grows exponentially. A prime ramifies exactly when it divides $d_K$.

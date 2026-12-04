@@ -1,0 +1,1 @@
+The discriminant bounds the degree, by the next theorem's estimate. For each degree, Minkowski's theorem gives a primitive element of $K$ whose conjugates are bounded in terms of $N$, so its minimal polynomial has bounded integer coefficients. There are finitely many such polynomials, hence finitely many fields.

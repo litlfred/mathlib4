@@ -1,0 +1,1 @@
+The smallest positive solution of $x^2 - 2y^2 = 1$ is $(3, 2)$, and all others come from the powers $(3 + 2\sqrt 2)^n = x_n + y_n \sqrt 2$: the next are $(17, 12)$ and $(99, 70)$. The ratios $x_n/y_n$ are convergents of the continued fraction of $\sqrt 2$, which is the link with the Diophantine approximation of chapter 4.

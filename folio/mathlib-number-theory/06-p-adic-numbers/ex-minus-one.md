@@ -1,0 +1,1 @@
+In $\mathbb{Z}_p$ the series $\sum_{k \geq 0} (p-1) p^k$ converges, because its terms tend to zero $p$-adically, and its partial sums are $p^{n} - 1$. They tend to $-1$, so $-1 = (p-1) + (p-1)p + (p-1)p^2 + \cdots$, the $p$-adic analogue of $0.999\ldots = 1$. The unit $-1$ has valuation zero, consistent with the description of ideals.

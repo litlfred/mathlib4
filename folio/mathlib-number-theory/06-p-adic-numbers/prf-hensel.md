@@ -1,0 +1,1 @@
+Newton's iteration $a_{k+1} = a_k - F(a_k)/F'(a_k)$ stays in $\mathbb{Z}_p$, keeps $|F'(a_k)| = |F'(a)|$, and squares the ratio $|F(a_k)|/|F'(a_k)|^2$ at each step, by the Taylor expansion of $F$ to second order. The sequence is therefore Cauchy, and its limit in the complete ring $\mathbb{Z}_p$ is a root. Uniqueness follows from the same expansion applied to two roots.

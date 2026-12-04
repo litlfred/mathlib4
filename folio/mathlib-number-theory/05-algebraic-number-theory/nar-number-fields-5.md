@@ -1,0 +1,1 @@
+Finiteness of class numbers is the first of the finiteness theorems of algebraic number theory. The same bound applied to the trivial class shows that the discriminant of a field controls its degree, and Hermite turned this into a finiteness statement for fields themselves.

@@ -1,0 +1,1 @@
+Gauss sums show that every quadratic field lies in a cyclotomic field, the first case of the Kronecker–Weber theorem of the [field theory volume](../mathlib-field-theory/index.html). Dirichlet characters modulo $n$, defined in the modules below, are the coefficients of the L-functions of chapter 3, where their orthogonality isolates a single residue class.

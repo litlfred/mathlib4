@@ -1,0 +1,1 @@
+By the previous theorem every class contains an integral ideal of bounded norm, and there are only finitely many integral ideals of a given norm, since each contains its norm and $\mathcal{O}_K/(m)$ is finite. The class group, the group of fractional ideals modulo principal ones, is trivial exactly when every ideal is principal.

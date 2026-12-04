@@ -1,0 +1,1 @@
+Both sides are holomorphic, so it suffices to check purely imaginary $\tau = it$. There the identity reads $\sum e^{-\pi n^2/t} = t^{1/2} \sum e^{-\pi n^2 t}$, which is the Poisson summation formula applied to the Gaussian $e^{-\pi x^2 t}$, whose Fourier transform is $t^{-1/2} e^{-\pi \xi^2/t}$.

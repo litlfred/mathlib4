@@ -1,0 +1,1 @@
+Jacobi's theta function is a sum of Gaussians over the integers, and Poisson summation, which exchanges a Gaussian with its Fourier transform, gives its behaviour under $\tau \mapsto -1/\tau$. This functional equation is the source of the functional equation of the Riemann zeta function.

@@ -1,0 +1,1 @@
+Because there are only finitely many ideals of bounded norm, the bound shows that the class group is finite. Its order, the class number, is the precise measure of the failure of unique factorisation, which holds exactly when it equals one.

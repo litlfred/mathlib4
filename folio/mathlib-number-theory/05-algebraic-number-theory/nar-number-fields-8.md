@@ -1,0 +1,1 @@
+Class number and regulator together enter the analytic class number formula through the residue of the Dedekind zeta function. The modules of this thread define number fields, embeddings, the canonical lattice, class groups, discriminants and units, and count ideals of bounded norm.

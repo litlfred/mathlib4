@@ -1,0 +1,1 @@
+For $p = 5$, $M = 31$ and the sequence modulo $31$ is $s_0 = 4$, $s_1 = 14$, $s_2 = 194 \equiv 8$, $s_3 = 62 \equiv 0$. Since $s_{p-2} = s_3 \equiv 0$, the test certifies that $31$ is prime. For $p = 11$ the test fails, and indeed $2^{11} - 1 = 2047 = 23 \cdot 89$.

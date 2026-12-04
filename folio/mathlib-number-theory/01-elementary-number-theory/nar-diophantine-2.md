@@ -1,0 +1,1 @@
+Because a product of sums of two squares is again one, the theorem for primes determines all sums of two squares. The example below checks small primes and states the full criterion, which counts primes congruent to three modulo four with multiplicity.

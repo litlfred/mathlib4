@@ -1,0 +1,1 @@
+Siegel's lemma is used in the proofs of the Gelfond–Schneider and Baker theorems, and in Thue's theorem that algebraic numbers are badly approximable. The modules of this thread prove these approximation theorems, Hurwitz's constant and irrationality results.

@@ -1,0 +1,1 @@
+Bertrand's postulate comes from upper bounds on central binomial coefficients and on the product of primes, a first quantitative step towards the prime number theorem. Euclid's argument can also be adapted to arithmetic progressions, using cyclotomic polynomials in place of the product of known primes.

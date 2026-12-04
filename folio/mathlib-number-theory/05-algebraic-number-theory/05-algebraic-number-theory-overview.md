@@ -1,12 +1,11 @@
+Algebraic number theory studies finite extensions of $\mathbb{Q}$ through their rings of integers. Unique factorisation of elements fails in these rings, but by Dedekind's theorem they factor ideals uniquely, and the failure of unique factorisation is measured by the class group. The two finiteness theorems of the subject, that the class group is finite and that the unit group is finitely generated of rank $r_1 + r_2 - 1$, both come from Minkowski's geometry of numbers applied to the embedding of the field into $\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}$. The same method bounds the discriminant from below and shows that only finitely many number fields have a given discriminant. Mathlib also covers cyclotomic fields, ramification, the Kummer–Dedekind theorem, function fields, local fields and Ostrowski's classification of absolute values.
+
+**Key results.** [Ideals of small norm in each class](#thm:minkowski-bound); [Class number one means principal](#thm:class-number-finite); [Dirichlet’s unit theorem](#thm:unit-theorem); [Hermite’s theorem](#thm:hermite); [Every proper extension of $\mathbb{Q}$ ramifies](#thm:discriminant-gt-two).
+
 A number field is a finite extension of $\mathbb Q$. Its ring of integers is a Dedekind domain, with a finite class group.
 
 This chapter is part of *Number theory*. Its order of subjects follows J. S. Milne, *Algebraic Number Theory* (author's free notes), chap. 2–8.
 
-Its principal modules describe themselves as follows.
-
-- **Cyclotomic extensions** (`Mathlib.NumberTheory.Cyclotomic.Basic`): Let `A` and `B` be commutative rings with `Algebra A B`.
-- **Canonical embedding of a number field** (`Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic`): The canonical embedding of a number field `K` of degree `n` is the ring homomorphism `K →+* ℂ^n` that sends `x ∈ K` to `(φ_₁(x),...,φ_n(x))` where the `φ_i`'s are the complex embeddings of `K`.
-- **Fundamental Cone: set of elements of norm ≤ 1** (`Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne`): In this file, we study the subset `NormLeOne` of the `fundamentalCone` of elements `x` with `mixedEmbedding.norm x ≤ 1`.
-- **Ring of integers of cyclotomic fields** (`Mathlib.NumberTheory.NumberField.Cyclotomic.Basic`): We gather results about cyclotomic extensions of `ℚ`.
+It follows 4 threads in turn: [number fields, embeddings and units](#sec:05-algebraic-number-theory-number-fields), [splitting of primes](#sec:05-algebraic-number-theory-ramification), [cyclotomic fields](#sec:05-algebraic-number-theory-cyclotomic) and [completions, adeles and local fields](#sec:05-algebraic-number-theory-adeles). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 66 modules of `Mathlib.NumberTheory`, listed with links to their Lean documentation at the end of the chapter.

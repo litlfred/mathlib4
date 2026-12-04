@@ -1,0 +1,1 @@
+The three laws together decide every quadratic residue question, and the Jacobi symbol of the modules below makes the computation as fast as Euclid's algorithm. Reciprocity laws for higher powers, and the class field theory that unifies them, are the subject of class field theory.

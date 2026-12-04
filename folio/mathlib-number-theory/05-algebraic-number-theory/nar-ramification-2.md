@@ -1,0 +1,1 @@
+So $\mathbb{Q}$ has no unramified extensions, in contrast to function fields of curves of positive genus. The modules of this thread define ramification indices and inertia degrees, prove the Kummer–Dedekind theorem for factoring primes, and develop decomposition and inertia groups.

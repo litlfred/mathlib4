@@ -1,0 +1,1 @@
+Not every number is a sum of two squares, nor of three, as seven shows. Four squares always suffice, which is Lagrange's theorem. Its proof uses Euler's four-square identity, the multiplicativity of the quaternion norm, to reduce the problem to primes.
