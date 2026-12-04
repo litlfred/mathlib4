@@ -2,7 +2,7 @@ Fréchet's thesis (1906) introduced :refterm[metric spaces]{#metric-space}, sets
 
 **Key results.** [The Heine–Borel theorem](#thm:heine-borel); [Banach's fixed point theorem](#thm:banach-fixed-point); [The Urysohn metrisation theorem](#thm:urysohn-metrization).
 
-A metric space measures distances between points. Every metric space is uniform, and the completeness of the [reals](../mathlib-data/index.html#term-real) is a property of this structure.
+A metric space [measures](../mathlib-measure-theory/index.html#term-measure) distances between points. Every metric space is uniform, and the completeness of the [reals](../mathlib-data/index.html#term-real) is a property of this structure.
 
 This chapter is part of *Uniform and metric structures (Bourbaki, TG II and IX)*. Its order of subjects follows *Topologie générale* \cite[chap. IX, §2]{bourbaki-tg,bourbaki-topology-en}.
 

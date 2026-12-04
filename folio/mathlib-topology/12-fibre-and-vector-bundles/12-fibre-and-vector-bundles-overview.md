@@ -1,4 +1,4 @@
-A fibre bundle is a space that looks locally like a product $U \times F$ but may be twisted globally, as the Möbius band is a twisted cylinder. Vector bundles, whose fibres are vector spaces, carry the tangent spaces of manifolds and the fields of gauge theory. Mathlib defines them through local trivialisations and coordinate changes, as in Steenrod's *Topology of Fibre Bundles* (1951).
+A fibre bundle is a space that looks locally like a product $U \times F$ but may be twisted globally, as the Möbius band is a twisted cylinder. Vector bundles, whose fibres are vector spaces, carry the tangent spaces of manifolds and the [fields](../mathlib-algebra/index.html#term-field) of gauge theory. Mathlib defines them through local trivialisations and coordinate changes, as in Steenrod's *Topology of Fibre Bundles* (1951).
 
 A fibre bundle is locally a product of a base with a fixed fibre. Vector bundles are those whose fibres are vector spaces.
 

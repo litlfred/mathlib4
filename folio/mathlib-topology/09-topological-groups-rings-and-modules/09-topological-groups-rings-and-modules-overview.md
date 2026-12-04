@@ -1,6 +1,6 @@
 :refterm[Topological groups]{#topological-group}, [groups](../mathlib-algebra/index.html#term-group) with compatible topologies, appear wherever symmetry meets continuity: Lie groups, $p$-adic numbers, Galois groups of infinite extensions. The topology near the identity determines it everywhere by translation, which gives every topological group a canonical uniform structure. Bourbaki builds the [real numbers](../mathlib-data/index.html#term-real) this way, as the completion of $\mathbb{Q}$ for its additive uniformity.
 
-A topological group is a group in which the operations are :refterm[continuous]{#continuous}. Topological [rings](../mathlib-algebra/index.html#term-ring), fields and modules are defined the same way.
+A topological group is a group in which the operations are :refterm[continuous]{#continuous}. Topological [rings](../mathlib-algebra/index.html#term-ring), [fields](../mathlib-algebra/index.html#term-field) and modules are defined the same way.
 
 This chapter is part of *Topological algebra (Bourbaki, TG III)*. Its order of subjects follows *Topologie générale* \cite[chap. III]{bourbaki-tg,bourbaki-topology-en}.
 
