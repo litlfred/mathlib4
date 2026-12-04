@@ -1,0 +1,1 @@
+In practice this means a :refterm[condensed]{#condensed} set can be given by its values on profinite sets or on extremally disconnected spaces alone. The modules of this thread define condensed objects, prove these comparisons and make the sheaf condition explicit.

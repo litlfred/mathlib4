@@ -1,0 +1,1 @@
+:refterm[Condensed]{#condensed} modules exist for the same reason as sheaves of modules on any site, and they inherit the abelian structure. Free modules make every condensed set the generator of a [module](../mathlib-algebra/index.html#term-module), as for sets and ordinary modules.

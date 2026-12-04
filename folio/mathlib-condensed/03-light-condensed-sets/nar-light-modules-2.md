@@ -1,0 +1,1 @@
+Without enough projective objects, the theory needs a substitute. Clausen and Scholze use internal projectivity, projectivity measured by the internal hom, and the first internally projective object beyond the unit is the free [module](../mathlib-algebra/index.html#term-module) on the convergent sequence.
