@@ -1,0 +1,1 @@
+Distributivity is the key axiom, and for finite lattices it has a complete structure theory: every finite distributive lattice is a lattice of lower sets, determined by the partial order of its join-irreducible elements.

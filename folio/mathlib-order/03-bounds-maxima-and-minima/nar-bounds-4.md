@@ -1,0 +1,1 @@
+The modules of this thread define upper and lower bounds, least upper bounds, maximal and minimal elements, and conditionally complete orders such as the real line, where every bounded nonempty set has a supremum.

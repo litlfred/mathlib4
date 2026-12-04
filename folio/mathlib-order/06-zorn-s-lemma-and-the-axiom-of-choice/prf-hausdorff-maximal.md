@@ -1,0 +1,1 @@
+The chains containing the given chain, ordered by inclusion, satisfy the hypothesis of Zorn's lemma, because the union of a chain of chains is a chain. A maximal element of this family is a maximal chain.

@@ -1,0 +1,1 @@
+Well-founded partial orders need not be linear, and a stronger notion, well-quasi-order, requires that every sequence contains an increasing pair. Unlike well-foundedness, this notion survives taking products.

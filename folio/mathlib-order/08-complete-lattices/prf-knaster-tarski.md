@@ -1,0 +1,1 @@
+Every $a$ with $f(a) \le a$ satisfies $\mu f \le a$, so $f(\mu f) \le f(a) \le a$, and $f(\mu f)$ is a lower bound of the set, hence $f(\mu f) \le \mu f$. So $\mu f$ belongs to the set and is its least element. Applying $f$ again shows $f(f(\mu f)) \le f(\mu f)$, so $\mu f \le f(\mu f)$ and $\mu f$ is fixed; every fixed point lies in the set, so it is the least one.

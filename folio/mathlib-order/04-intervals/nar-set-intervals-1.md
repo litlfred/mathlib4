@@ -1,0 +1,1 @@
+Intervals are the subsets of an ordered set cut out by bounds, and in a linear order they behave like segments of a line. In particular, two intervals that meet at an endpoint glue together into a single interval.

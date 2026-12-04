@@ -1,0 +1,1 @@
+Ultrafilters are the maximal proper filters, which decide every subset. Zorn's lemma from chapter 6 shows that every proper filter extends to one, and this gives nonprincipal ultrafilters, which cannot be described explicitly.

@@ -1,0 +1,1 @@
+Upper and lower bounds express how a subset sits inside an ordered set, and the least upper bound, when it exists, summarises the whole set by a single element. Antisymmetry guarantees that this summary is well defined.

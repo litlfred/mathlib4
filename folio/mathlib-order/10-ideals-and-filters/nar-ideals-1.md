@@ -1,0 +1,1 @@
+Ideals are the dual notion of filters, families closed downward and under finite joins, and in a distributive lattice the prime ideals separate elements. The separation theorem is the lattice form of the prime ideal theorem of ring theory.

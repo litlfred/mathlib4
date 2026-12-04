@@ -1,0 +1,1 @@
+For submodules the diamond isomorphism is the second isomorphism theorem $(A + B)/B \cong A/(A \cap B)$ stated without quotients. The two five-element lattices of the example are the standard test cases for modularity and distributivity.

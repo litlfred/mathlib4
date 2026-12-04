@@ -1,0 +1,1 @@
+An element $x$ of $[a, c]$ satisfies either $x \le b$ or $b \le x$ by linearity, so it lies in the first or the second interval. Conversely each of the two intervals is contained in $[a, c]$ by transitivity.

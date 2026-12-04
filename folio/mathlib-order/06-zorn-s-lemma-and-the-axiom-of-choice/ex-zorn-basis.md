@@ -1,0 +1,1 @@
+The linearly independent subsets of a vector space form a family of finite character, since a set is linearly independent exactly when every finite subset is. By the Teichmüller–Tukey lemma every independent set extends to a maximal one, and a maximal independent set spans, so it is a basis. The same argument gives transcendence bases of field extensions.

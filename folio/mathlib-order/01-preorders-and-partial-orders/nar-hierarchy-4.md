@@ -1,0 +1,1 @@
+Products of ordered sets carry two natural orders. The componentwise order keeps the symmetry of the factors but is rarely linear, while the lexicographic order breaks the symmetry and is linear whenever the factors are, as the next example compares.

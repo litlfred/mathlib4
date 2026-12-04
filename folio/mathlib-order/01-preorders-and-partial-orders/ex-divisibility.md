@@ -1,0 +1,1 @@
+On the positive integers, $a \mid b$ is a partial order: it is reflexive, transitive, and $a \mid b$ and $b \mid a$ force $a = b$. It is not linear, since $2$ and $3$ are incomparable. On all integers divisibility is only a preorder, because $2 \mid -2$ and $-2 \mid 2$, and its antisymmetrization identifies $n$ with $-n$, recovering the positive integers with zero.

@@ -1,0 +1,1 @@
+Cantor's theorem identifies several familiar countable orders with the rationals without any explicit formula, as the example illustrates, and it is the prototype of the back-and-forth method of model theory.

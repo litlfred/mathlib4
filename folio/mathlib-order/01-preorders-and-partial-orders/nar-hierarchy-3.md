@@ -1,0 +1,1 @@
+Antisymmetrization is how a preorder is turned into a partial order without losing any comparison, and chapter 11 shows that it is a universal construction. The divisibility relation illustrates both the preorder and its quotient, and also shows that a partial order need not be linear.

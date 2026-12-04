@@ -1,0 +1,1 @@
+Some consequences of these principles need no choice at all. The Bourbaki–Witt theorem finds a fixed point of an inflationary map on a chain-complete order by iterating the map transfinitely, and it is the choice-free core behind several proofs of Zorn's lemma.

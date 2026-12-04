@@ -1,0 +1,1 @@
+De Morgan's laws let every statement about joins be turned into one about meets, so that Boolean algebras are self-dual and each of their theorems has a mirror image. The modules of this thread define Boolean algebras and their complements, symmetric differences and atoms, and prove Birkhoff's representation theorem for finite distributive lattices.

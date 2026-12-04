@@ -1,0 +1,1 @@
+The modules of this thread build the hierarchy of order classes in Mathlib, from preorders through partial and linear orders to their bounded and dense variants, and record the basic lemmas each class carries.

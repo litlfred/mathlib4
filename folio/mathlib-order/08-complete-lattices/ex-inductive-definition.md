@@ -1,0 +1,1 @@
+The set of even natural numbers is the least subset $S$ of $\mathbb{N}$ with $0 \in S$ and $n \in S \Rightarrow n + 2 \in S$, that is, the least fixed point of the monotone map $S \mapsto \{0\} \cup \{n + 2 : n \in S\}$ on the complete lattice of subsets. Kleene's theorem computes it as the union of the finite stages $\{0\}, \{0, 2\}, \{0, 2, 4\}, \dots$.

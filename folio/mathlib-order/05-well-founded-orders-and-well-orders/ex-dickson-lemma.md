@@ -1,0 +1,1 @@
+Since $\mathbb{N}$ is a well-quasi-order, so is $\mathbb{N}^n$ under the componentwise order. Equivalently, every set of monomials $x_1^{a_1} \cdots x_n^{a_n}$ has finitely many minimal elements under divisibility. This is Dickson's lemma, the combinatorial heart of Hilbert's basis theorem for monomial ideals and of the termination of Buchberger's algorithm.

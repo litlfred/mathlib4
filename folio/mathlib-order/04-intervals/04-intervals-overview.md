@@ -1,12 +1,11 @@
+Intervals are the simplest subsets of an ordered set: $[a, b]$, $[a, b)$, $(a, b]$, $(a, b)$ and their unbounded versions. They are defined for every preorder, and in a locally finite order such as $\mathbb{N}$ or $\mathbb{Z}$ they are finite sets that can be counted and summed over. Order-connected sets, which contain every interval between two of their points, generalise intervals, and upper and lower sets, closed upwards or downwards, are the open and closed sets of the order topologies used in topology and the ideals of chapter 10.
+
+**Key results.** [Counting integers in an interval](#thm:nat-card-icc); [Gluing intervals](#thm:icc-union); [Intersections of order-connected sets](#thm:ord-connected-inter).
+
 Intervals are the subsets $[a,b]$, $(a,b)$ and their half-open and unbounded variants. They are the basic sets of an ordered space.
 
 This chapter is part of *Ordered sets*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 1.
 
-Its principal modules describe themselves as follows.
-
-- **Intervals as finsets** (`Mathlib.Order.Interval.Finset.Basic`): This file provides basic results about all the `Finset.Ixx`, which are defined in `Order.Interval.Finset.Defs`.
-- **Locally finite orders** (`Mathlib.Order.Interval.Finset.Defs`): This file defines locally finite orders.
-- **Finite intervals in `Fin n`** (`Mathlib.Order.Interval.Finset.Fin`): This file proves that `Fin n` is a `LocallyFiniteOrder` and calculates the cardinality of its intervals as Finsets and Fintypes.
-- **(Pre)images of set intervals under `Fin` operations** (`Mathlib.Order.Interval.Set.Fin`): In this file we prove basic lemmas about preimages and images of the intervals under the following operations: - `Fin.val`, - `Fin.castLE` (preimages only), - `Fin.castAdd`, - `Fin.cast`, - `Fin.castSucc`, - `Fin.natAdd`, - `Fin.addNat`, - `Fin.succ`, - `Fin.rev`.
+It follows 3 threads in turn: [intervals as sets](#sec:04-intervals-set-intervals), [locally finite orders](#sec:04-intervals-finite-intervals) and [upper and lower sets](#sec:04-intervals-upper-lower). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 50 modules of `Mathlib.Order`, listed with links to their Lean documentation at the end of the chapter.

@@ -1,0 +1,1 @@
+A relation is well-founded when every nonempty set has a minimal element, which is exactly what is needed to prove statements by induction along it. The equivalent formulation by sequences is often the more convenient one to check.

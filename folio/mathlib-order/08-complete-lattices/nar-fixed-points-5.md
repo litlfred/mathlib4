@@ -1,0 +1,1 @@
+Galois connections appear wherever a closure operation does: between subgroups and fixed fields, between ideals and varieties, and between subsets and their closures in the [topology volume](../mathlib-topology/index.html). The modules of this thread prove the fixed-point theorems and develop Galois connections and insertions.

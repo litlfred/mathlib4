@@ -1,0 +1,1 @@
+Dickson's lemma, the case of $\mathbb{N}^n$, is what makes Gröbner basis algorithms terminate in the [ring theory volume](../mathlib-ring-theory/index.html), since it bounds the number of minimal monomials of any ideal.

@@ -21,5 +21,6 @@ export default paper({
     chapterRef({ dir: "09-boolean-and-heyting-algebras" }),
     chapterRef({ dir: "10-ideals-and-filters" }),
     chapterRef({ dir: "11-the-category-of-ordered-sets" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

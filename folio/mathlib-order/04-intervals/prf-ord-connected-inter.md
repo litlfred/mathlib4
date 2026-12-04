@@ -1,0 +1,1 @@
+If $x$ and $y$ lie in $s \cap t$, the interval $[x, y]$ lies in $s$ because $s$ is order-connected, and in $t$ for the same reason, hence in $s \cap t$. The same argument works for arbitrary intersections.

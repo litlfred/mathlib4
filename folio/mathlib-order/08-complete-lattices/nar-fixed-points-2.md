@@ -1,0 +1,1 @@
+The theorem defines the least fixed point from above. When the map preserves suprema of increasing sequences there is also a construction from below, by iterating the map on the least element, which is how fixed points are computed in practice.

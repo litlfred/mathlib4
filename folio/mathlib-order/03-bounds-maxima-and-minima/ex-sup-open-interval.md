@@ -1,0 +1,1 @@
+The interval $(0, 1)$ of real numbers has supremum $1$, which does not belong to it, so it has no greatest element; every element is below a larger one, so it has no maximal element either. In the rationals the set $\{x : x^2 < 2\}$ is bounded above but has no supremum at all, which is the defect that the completion of chapter 8 repairs.

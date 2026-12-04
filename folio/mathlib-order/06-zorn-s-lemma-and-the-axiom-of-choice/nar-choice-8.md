@@ -1,0 +1,1 @@
+The modules of this thread prove Zorn's lemma in several forms from the axiom of choice in the [logic volume](../mathlib-logic/index.html), together with the Hausdorff, Teichmüller–Tukey, Bourbaki–Witt and König principles.

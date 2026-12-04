@@ -1,0 +1,1 @@
+Rigidity makes well-orders comparable. Given two of them, one embeds as an initial segment of the other, and this comparison is the basis for the ordinals in the [set theory volume](../mathlib-set-theory/index.html).

@@ -1,0 +1,1 @@
+The adjunction says that a monotone map from a preorder to a partial order factors uniquely through the antisymmetrization. The category of partial orders also has a symmetry of its own, given by reversing every order, as the example explains.

@@ -1,0 +1,1 @@
+Ordered sets and monotone maps form categories, and the constructions of earlier chapters become functors between them. The [category theory volume](../mathlib-category-theory/index.html) provides the language, and antisymmetrization from chapter 1 is the first example of a universal construction.

@@ -1,0 +1,1 @@
+When the objects to be maximised are sets defined by a property of their finite subsets, the chain condition holds automatically, because a union of a chain still has all its finite subsets inside members of the chain. This gives the Teichmüller–Tukey lemma.

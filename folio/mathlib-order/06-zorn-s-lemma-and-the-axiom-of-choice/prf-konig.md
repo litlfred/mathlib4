@@ -1,0 +1,1 @@
+Call an element large if infinitely many elements lie above it. The least element is large, and an element with finitely many covers that is large has a large cover, because every element above it lies above one of its covers. Choosing a large cover at each step gives the sequence.

@@ -1,0 +1,1 @@
+Order theory also has results that pass between partial and linear orders, and between lattices and chains inside them. The first of these says that a partial order never has to be refined destructively, since it can always be extended to a total one.

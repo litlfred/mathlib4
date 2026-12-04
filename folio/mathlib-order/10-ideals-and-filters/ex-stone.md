@@ -1,0 +1,1 @@
+In the Boolean algebra of subsets of a finite set $X$, the prime ideals are the sets $\{A : x \notin A\}$ for $x \in X$, one for each point. The separation theorem says that every element other than the top lies outside some prime ideal, so a Boolean algebra embeds into the power set of its set of prime ideals, which is the starting point of Stone duality.

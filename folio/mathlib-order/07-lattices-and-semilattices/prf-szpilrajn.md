@@ -1,0 +1,1 @@
+Consider the partial orders containing $r$, ordered by inclusion; a union of a chain of them is again a partial order, so Zorn's lemma gives a maximal one $s$. If $a$ and $b$ were incomparable for $s$, the relation $s$ together with all pairs $(x, y)$ with $s(x, a)$ and $s(b, y)$ would be a strictly larger partial order, so $s$ is linear.

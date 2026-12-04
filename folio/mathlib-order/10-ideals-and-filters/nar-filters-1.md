@@ -1,0 +1,1 @@
+Filters formalise the idea of a set being large, and Mathlib uses them to state every notion of limit in the [topology volume](../mathlib-topology/index.html) and in analysis. A filter on a set is a family of subsets closed under finite intersections and supersets.

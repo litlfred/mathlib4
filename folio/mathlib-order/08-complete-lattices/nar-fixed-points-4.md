@@ -1,0 +1,1 @@
+Galois connections are pairs of monotone maps adjoint to each other, and they are the order-theoretic form of adjunctions. The lower adjoint preserves every supremum that exists, which is the order version of the fact that left adjoints preserve colimits.

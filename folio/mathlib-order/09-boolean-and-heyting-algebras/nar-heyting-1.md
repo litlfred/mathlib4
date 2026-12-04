@@ -1,0 +1,1 @@
+Heyting algebras are the algebras of intuitionistic logic, with an implication characterised by an adjunction. This adjunction is the defining property, and from it all the laws of implication follow, including the De Morgan law above. The [logic volume](../mathlib-logic/index.html) uses the same structure for propositions.

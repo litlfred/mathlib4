@@ -1,0 +1,1 @@
+A complete lattice has suprema and infima of all subsets, not only of pairs. Power sets, lattices of subgroups and lattices of open sets are complete, and the real line becomes complete after adding $\pm\infty$.
