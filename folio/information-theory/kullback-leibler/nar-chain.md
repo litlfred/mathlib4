@@ -1,0 +1,1 @@
+Joint distributions are often built in two stages, a marginal and then a conditional law given by a Markov kernel. The chain rule says that the divergence of the joint splits along the same two stages.

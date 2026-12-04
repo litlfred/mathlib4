@@ -1,0 +1,1 @@
+Coordinatewise maps can only merge symbols, never separate them, so they cannot increase the number of differences; injective ones preserve it exactly. This lets one relabel alphabets freely without changing any distance.

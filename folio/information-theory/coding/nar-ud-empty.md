@@ -1,0 +1,1 @@
+Excluding the empty word means every codeword has positive length, which is what makes counting arguments on lengths possible. It also shows that flattening a list of codewords loses no information, which is the form in which unique decodability is used in the proof of McMillan's inequality below.

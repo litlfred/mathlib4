@@ -1,0 +1,1 @@
+Prefix-free and uniquely decodable codes cannot use short words everywhere: a code with many short words runs out of room. McMillan's theorem quantifies the constraint by a single sum over the codeword lengths.

@@ -1,0 +1,1 @@
+Kraft's inequality says that the numbers $D^{-|w|}$ form a sub-probability distribution indexed by the codewords. That observation is what connects codes with the divergence of the previous chapter, as the next section explains.

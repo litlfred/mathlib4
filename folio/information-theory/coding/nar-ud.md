@@ -1,0 +1,1 @@
+Unique decodability is the minimal requirement for a code to be usable: a receiver who sees only the concatenated string can always recover the codewords. The first consequence is a small but necessary observation about the empty word.
