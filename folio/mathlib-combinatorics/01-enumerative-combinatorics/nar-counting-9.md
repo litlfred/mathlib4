@@ -1,1 +1,1 @@
-The modules of this thread prove these principles and count derangements, Catalan, Bell, Stirling and Schröder objects and compositions of integers, and they build incidence algebras, the general framework of Möbius inversion.
+The modules of this thread prove these principles and count derangements, Catalan, Bell, Stirling and Schröder objects and compositions of integers, and they build incidence [algebras](../mathlib-algebra/index.html#term-algebra), the general framework of Möbius inversion.
