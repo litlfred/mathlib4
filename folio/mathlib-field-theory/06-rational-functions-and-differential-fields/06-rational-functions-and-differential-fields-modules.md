@@ -2,14 +2,14 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 
 | Module | Subject | Lean |
 |---|---|---|
-| `Mathlib.FieldTheory.Differential.Basic` | Differential Fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Differential/Basic.html) |
-| `Mathlib.FieldTheory.Differential.Liouville` | Liouville's theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Differential/Liouville.html) |
-| `Mathlib.FieldTheory.Laurent` | Laurent expansions of rational functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Laurent.html) |
-| `Mathlib.FieldTheory.MvRatFunc.Rank` | Rank of multivariate rational function field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/MvRatFunc/Rank.html) |
-| `Mathlib.FieldTheory.RatFunc.AsPolynomial` | Generalities on the polynomial structure of rational functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/AsPolynomial.html) |
-| `Mathlib.FieldTheory.RatFunc.Basic` | The field structure of rational functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Basic.html) |
-| `Mathlib.FieldTheory.RatFunc.Defs` | The field of rational functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Defs.html) |
-| `Mathlib.FieldTheory.RatFunc.Degree` | The degree of rational functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Degree.html) |
-| `Mathlib.FieldTheory.RatFunc.IntermediateField` | Intermediate Fields of Rational Function Fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/IntermediateField.html) |
-| `Mathlib.FieldTheory.RatFunc.Luroth` | Lüroth's theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Luroth.html) |
-| `Mathlib.FieldTheory.RatFunc.Valuation` | Valuations on F(t) | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Valuation.html) |
+| :defterm[`Mathlib.FieldTheory.Differential.Basic`]{#mod-mathlib-fieldtheory-differential-basic} | Differential Fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Differential/Basic.html) |
+| :defterm[`Mathlib.FieldTheory.Differential.Liouville`]{#mod-mathlib-fieldtheory-differential-liouville} | Liouville's theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Differential/Liouville.html) |
+| :defterm[`Mathlib.FieldTheory.Laurent`]{#mod-mathlib-fieldtheory-laurent} | Laurent expansions of rational functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Laurent.html) |
+| :defterm[`Mathlib.FieldTheory.MvRatFunc.Rank`]{#mod-mathlib-fieldtheory-mvratfunc-rank} | Rank of multivariate rational function field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/MvRatFunc/Rank.html) |
+| :defterm[`Mathlib.FieldTheory.RatFunc.AsPolynomial`]{#mod-mathlib-fieldtheory-ratfunc-aspolynomial} | Generalities on the polynomial structure of rational functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/AsPolynomial.html) |
+| :defterm[`Mathlib.FieldTheory.RatFunc.Basic`]{#mod-mathlib-fieldtheory-ratfunc-basic} | The field structure of rational functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Basic.html) |
+| :defterm[`Mathlib.FieldTheory.RatFunc.Defs`]{#mod-mathlib-fieldtheory-ratfunc-defs} | The field of rational functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Defs.html) |
+| :defterm[`Mathlib.FieldTheory.RatFunc.Degree`]{#mod-mathlib-fieldtheory-ratfunc-degree} | The degree of rational functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Degree.html) |
+| :defterm[`Mathlib.FieldTheory.RatFunc.IntermediateField`]{#mod-mathlib-fieldtheory-ratfunc-intermediatefield} | Intermediate Fields of Rational Function Fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/IntermediateField.html) |
+| :defterm[`Mathlib.FieldTheory.RatFunc.Luroth`]{#mod-mathlib-fieldtheory-ratfunc-luroth} | Lüroth's theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Luroth.html) |
+| :defterm[`Mathlib.FieldTheory.RatFunc.Valuation`]{#mod-mathlib-fieldtheory-ratfunc-valuation} | Valuations on F(t) | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/RatFunc/Valuation.html) |
