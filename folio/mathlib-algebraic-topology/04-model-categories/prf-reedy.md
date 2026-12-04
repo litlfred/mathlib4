@@ -1,0 +1,1 @@
+The unique factorisation is the epi–mono factorisation of chapter 2. An epimorphism $[n] \to [m]$ is a surjection, so $m \le n$ with equality only for the identity, and dually for monomorphisms. Reedy structures (`HomotopicalAlgebra.ReedyStructure`) are what allow model structures on simplicial objects to be built inductively on degree, one latching and matching object at a time.

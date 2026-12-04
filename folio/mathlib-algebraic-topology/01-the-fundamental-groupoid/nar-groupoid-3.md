@@ -1,0 +1,1 @@
+The unit and inverse laws are proved the same way, so the fundamental groupoid is a groupoid. Its automorphism groups are the fundamental groups, and the groupoid structure explains at once how these groups depend on the choice of base point.

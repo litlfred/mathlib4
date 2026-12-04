@@ -1,0 +1,1 @@
+Simplicial objects are functors out of the simplex category, so everything in this chapter rests on understanding that category: its objects are the finite ordinals $[n]$, and its morphisms are the order-preserving maps between them.

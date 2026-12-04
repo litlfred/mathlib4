@@ -1,0 +1,1 @@
+Together with the computation of the circle in the topology volume, the product formula determines the fundamental group of the torus, as the example below shows. The modules of this thread construct the induced functors and the product isomorphisms.

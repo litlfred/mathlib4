@@ -1,0 +1,1 @@
+The singular simplicial set of a space is always a Kan complex, and its fundamental groupoid recovers the fundamental groupoid of the space. For a totally disconnected space, the example shows that it carries no information beyond the underlying set.

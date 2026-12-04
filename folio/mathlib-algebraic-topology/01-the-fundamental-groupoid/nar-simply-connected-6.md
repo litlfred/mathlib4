@@ -1,0 +1,1 @@
+The circle and the torus are the first examples where the fundamental group is non-trivial. The single module of this thread defines simply connected spaces and proves the characterisations and the invariance under homotopy equivalence.

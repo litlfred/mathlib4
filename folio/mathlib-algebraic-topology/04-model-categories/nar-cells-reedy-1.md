@@ -1,0 +1,1 @@
+Model structures on diagram categories are built one degree at a time, and the shape of the indexing category that allows this is a Reedy structure. The simplex category is the basic example, through its factorisation of maps from chapter 2.

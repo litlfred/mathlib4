@@ -1,0 +1,1 @@
+The lemma turns the abstract localisation into something computable. For cochain complexes it is the familiar description of the derived category through injective resolutions, from the [algebra volume](../mathlib-algebra/index.html).

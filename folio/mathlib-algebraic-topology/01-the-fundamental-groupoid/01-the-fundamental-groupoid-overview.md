@@ -1,10 +1,9 @@
+Algebraic topology replaces spaces by algebraic objects that do not change under continuous deformation. The first such object is the fundamental groupoid $\pi_1(X)$: its objects are the points of $X$, and its morphisms from $x$ to $y$ are paths from $x$ to $y$ up to homotopy with fixed endpoints. Working with the groupoid rather than with a single fundamental group avoids choosing a base point, and the group $\pi_1(X, x)$ is recovered as the automorphisms of $x$. This chapter proves that the groupoid is well defined, that it is a functor which sends homotopic maps to isomorphic functors and homotopy equivalences to equivalences of groupoids, that it preserves products, and characterises the simply connected spaces, those whose groupoid is trivial.
+
+**Key results.** [Composition of path classes is associative](#thm:path-assoc); [Change of base point](#thm:change-of-basepoint); [Homotopic maps induce isomorphic functors](#thm:homotopic-maps); [Homotopy invariance of the fundamental groupoid](#thm:homotopy-equivalence); [The fundamental groupoid of a product](#thm:product); [Characterisations of simple connectivity](#thm:simply-connected-iff); [Contractible spaces are simply connected](#thm:contractible).
+
 This chapter is part of *Algebraic topology*. Its order of subjects follows Bourbaki, *Topologie algébrique*, chap. 1–4 (Springer 2016), chap. 2–3.
 
-Its principal modules describe themselves as follows.
-
-- **Fundamental groupoid of a space** (`Mathlib.AlgebraicTopology.FundamentalGroupoid.Basic`): Given a topological space `X`, we can define the fundamental groupoid of `X` to be the category with objects being points of `X`, and morphisms `x ⟶ y` being paths from `x` to `y`, quotiented by homotopy equivalence.
-- **Homotopic maps induce naturally isomorphic functors** (`Mathlib.AlgebraicTopology.FundamentalGroupoid.InducedMaps`).
-- **Fundamental groupoid preserves products** (`Mathlib.AlgebraicTopology.FundamentalGroupoid.Product`): In this file, we give the following definitions/theorems:   - `FundamentalGroupoidFunctor.piIso` An isomorphism between Π i, (π Xᵢ) and π (Πi, Xᵢ), whose     inverse is precisely the product of the maps π (Π i, Xᵢ) → π (Xᵢ), each induced by     the projection in `Top` Π i, Xᵢ → Xᵢ.
-- **Simply connected spaces** (`Mathlib.AlgebraicTopology.FundamentalGroupoid.SimplyConnected`): This file defines simply connected spaces.
+It follows 3 threads in turn: [paths, homotopy classes and the groupoid](#sec:01-the-fundamental-groupoid-groupoid), [functoriality and homotopy invariance](#sec:01-the-fundamental-groupoid-functoriality) and [simply connected spaces](#sec:01-the-fundamental-groupoid-simply-connected). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 6 modules of `Mathlib.AlgebraicTopology`, listed with links to their Lean documentation at the end of the chapter.

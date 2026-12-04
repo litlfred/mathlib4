@@ -1,0 +1,1 @@
+The comparison with the figure eight shows that fundamental groups can be non-abelian, which is the starting point of the connection with free groups in the [group theory volume](../mathlib-group-theory/index.html). The modules of this thread provide the functoriality.

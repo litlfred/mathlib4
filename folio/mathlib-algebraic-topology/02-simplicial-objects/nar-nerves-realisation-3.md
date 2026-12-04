@@ -1,0 +1,1 @@
+The second bridge connects simplicial sets with topological spaces, the setting of chapter 1. Every space has a singular simplicial set, and every simplicial set can be realised as a space by gluing topological simplices.

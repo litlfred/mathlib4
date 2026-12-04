@@ -1,0 +1,1 @@
+For an object $S$ of a model category, the slice category $\mathcal C/S$ inherits a model structure in which a morphism over $S$ is a weak equivalence, fibration or cofibration exactly when its underlying morphism is (the instances in the module `ModelCategory.Over`). This is the setting of fibrewise homotopy theory over a base space.

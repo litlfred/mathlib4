@@ -1,0 +1,1 @@
+With the simplex category understood, a simplicial object in any category is a sequence of objects with faces and degeneracies satisfying the simplicial identities, which is the same as a contravariant functor on the simplex category.

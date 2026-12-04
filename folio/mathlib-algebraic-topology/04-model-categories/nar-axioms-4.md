@@ -1,0 +1,1 @@
+Model structures are also inherited by slice categories, which is the setting of homotopy theory over a fixed base, as the next example records. Mathlib can also transport a model structure along an equivalence of categories.

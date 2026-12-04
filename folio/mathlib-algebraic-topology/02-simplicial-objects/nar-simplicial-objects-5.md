@@ -1,0 +1,1 @@
+The modules of this thread define simplicial objects in general, their truncations, splittings, homotopies and coskeleta, construct Čech nerves and extra degeneracies, and introduce categories enriched in simplicial sets.

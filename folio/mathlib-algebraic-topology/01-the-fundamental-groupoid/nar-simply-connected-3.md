@@ -1,0 +1,1 @@
+Checking that every loop is null-homotopic can be done directly in examples, but the most common source of simply connected spaces is homotopy invariance: anything that can be continuously shrunk to a point is simply connected.

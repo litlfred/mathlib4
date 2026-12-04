@@ -1,0 +1,1 @@
+The circle is the standard space that is not simply connected, and its fundamental group, computed in the [topology volume](../mathlib-topology/index.html) through the covering of the circle by the line, measures exactly how often a loop winds around it.

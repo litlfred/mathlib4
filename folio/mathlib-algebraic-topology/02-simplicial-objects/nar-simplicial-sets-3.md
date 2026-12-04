@@ -1,0 +1,1 @@
+A map from a horn into a simplicial set is a configuration of simplices that would form the boundary of a simplex except for one missing face. Whether such configurations can be completed is what distinguishes the simplicial sets that behave like spaces or like categories.

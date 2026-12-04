@@ -1,0 +1,1 @@
+A simplicial object in an additive category has enough structure to define a chain complex, by adding up its faces with alternating signs. The simplicial identities are precisely what is needed for the result to be a complex.

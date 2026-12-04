@@ -1,0 +1,1 @@
+Ken Brown's lemma is what makes left derived functors well defined on the homotopy category. The modules of this thread state the axioms, derive their consequences and construct opposite, slice and transported model structures.

@@ -1,0 +1,1 @@
+If $X$ is totally disconnected, every continuous map from a connected simplex is constant, so $\mathrm{Sing}(X)$ is the constant simplicial set on the underlying set of $X$ (`TopCat.toSSetIsoConst`). All its homotopy information sits in degree zero, which is how singular homology of such a space is computed in chapter 3.

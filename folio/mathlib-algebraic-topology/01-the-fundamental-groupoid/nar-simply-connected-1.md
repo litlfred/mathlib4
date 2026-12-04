@@ -1,0 +1,1 @@
+The simplest possible fundamental groupoid is the trivial one, with a single object and no non-identity morphisms, and spaces whose groupoid is equivalent to it are the ones in which every loop can be shrunk to a point.

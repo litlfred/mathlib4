@@ -1,0 +1,1 @@
+The modules of this thread define Kan complexes and quasicategories, study strictly Segal simplicial sets and $2$-truncated quasicategories, develop anodyne extensions through Moss's pairings, and construct the fundamental groupoid of a simplicial set.

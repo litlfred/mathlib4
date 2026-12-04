@@ -1,0 +1,1 @@
+The Eilenberg–MacLane spaces of the example are the spaces that represent cohomology, and the correspondence is how homological algebra in the [algebra volume](../mathlib-algebra/index.html) and homotopy theory meet. The modules of this thread prove the equivalence step by step.

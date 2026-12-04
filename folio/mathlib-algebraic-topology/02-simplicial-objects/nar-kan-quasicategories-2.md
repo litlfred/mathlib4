@@ -1,0 +1,1 @@
+The smallest inner horn already shows why inner horn filling is a weak form of composition. Filling it produces a composite of two edges, determined not uniquely but up to a contractible space of choices.
