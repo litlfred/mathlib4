@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -123,7 +200,7 @@ html.fa-bp .fa-block-panel .block-actions > a { display:block; margin:.5rem 0; p
 .fa-block-panel .block-actions > .ba-existing { display:block; margin:.5rem 0; }
 html.fa-bp .fa-block-panel .block-actions > .ba-existing { display:block; }
 .fa-block-panel .block-actions > .ba-ic { display:none; }
-</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1oog6uw1tti.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+</style><link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1tzercmwv31.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -132,7 +209,7 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1oog6uw1tti"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1tzercmwv31"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
@@ -148,30 +225,36 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
 <noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
 <h1>Analysis</h1>
-<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-analysis/index.html" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="../../ar/mathlib-analysis/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-analysis/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-analysis/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-analysis/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-analysis/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>2725b779c6</code>)</span></p>
+</div>
 <nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">Front matter</a><ol><li><a href="#sec:analysis-abstract">Abstract</a></li><li><a href="#sec:introduction">Introduction</a></li></ol></li><li><a href="#chap:01-normed-groups-spaces-and-algebras">Normed groups, spaces and algebras</a><ol><li><a href="#sec:01-normed-groups-spaces-and-algebras-overview">Overview</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-groups">Normed groups: distance from an algebraic structure</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-fields">Normed rings and fields, valuations and absolute values</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-spaces">Normed spaces, Banach spaces and duals</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-operators">Bounded linear operators</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-lp">Sequence spaces and L^p-type products</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-algebras">Banach algebras, the spectrum and the exponential</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-affine">Normed affine spaces</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-scalars">The scalar fields: \mathbb R, \mathbb C and RCLike</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-matrices">Matrices as normed and ordered objects</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-modules">Modules</a></li></ol></li><li><a href="#chap:02-convexity-and-locally-convex-spaces">Convexity and locally convex spaces</a><ol><li><a href="#sec:02-convexity-and-locally-convex-spaces-overview">Overview</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-sets">Convex sets, hulls and combinations</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-functions">Convex functions and Jensen's inequality</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-topology">Convexity meets topology and the norm</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-lcs">Locally convex spaces and separation</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:03-inner-product-spaces">Inner product spaces</a><ol><li><a href="#sec:03-inner-product-spaces-overview">Overview</a></li><li><a href="#sec:03-inner-product-spaces-basic">Inner products, norms and orthogonality</a></li><li><a href="#sec:03-inner-product-spaces-projection">Projections and the Riesz representation</a></li><li><a href="#sec:03-inner-product-spaces-spectral">Self-adjoint operators and spectral theory</a></li><li><a href="#sec:03-inner-product-spaces-harmonic">Harmonic functions and the Laplacian</a></li><li><a href="#sec:03-inner-product-spaces-modules">Modules</a></li></ol></li><li><a href="#chap:04-c-algebras-and-operator-algebras">C*-algebras and operator algebras</a><ol><li><a href="#sec:04-c-algebras-and-operator-algebras-overview">Overview</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-cstar">C*-algebras</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-gelfand">Gelfand duality and states</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-cfc">The continuous functional calculus</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-modules">Modules</a></li></ol></li><li><a href="#chap:05-asymptotic-comparison">Asymptotic comparison</a><ol><li><a href="#sec:05-asymptotic-comparison-overview">Overview</a></li><li><a href="#sec:05-asymptotic-comparison-landau">Landau notation</a></li><li><a href="#sec:05-asymptotic-comparison-limits">Specific limits and series</a></li><li><a href="#sec:05-asymptotic-comparison-modules">Modules</a></li></ol></li><li><a href="#chap:06-differential-calculus">Differential calculus</a><ol><li><a href="#sec:06-differential-calculus-overview">Overview</a></li><li><a href="#sec:06-differential-calculus-fderiv">The Fréchet derivative</a></li><li><a href="#sec:06-differential-calculus-meanvalue">Mean value theorems and their consequences</a></li><li><a href="#sec:06-differential-calculus-contdiff">Higher derivatives and smoothness</a></li><li><a href="#sec:06-differential-calculus-inverse">Inverse and implicit functions</a></li><li><a href="#sec:06-differential-calculus-modules">Modules</a></li></ol></li><li><a href="#chap:07-analytic-functions-and-power-series">Analytic functions and power series</a><ol><li><a href="#sec:07-analytic-functions-and-power-series-overview">Overview</a></li><li><a href="#sec:07-analytic-functions-and-power-series-series">Power series and analytic functions</a></li><li><a href="#sec:07-analytic-functions-and-power-series-meromorphic">Meromorphic functions and divisors</a></li><li><a href="#sec:07-analytic-functions-and-power-series-polynomials">Polynomials as functions</a></li><li><a href="#sec:07-analytic-functions-and-power-series-modules">Modules</a></li></ol></li><li><a href="#chap:08-differential-equations">Differential equations</a><ol><li><a href="#sec:08-differential-equations-overview">Overview</a></li><li><a href="#sec:08-differential-equations-ode">Existence, uniqueness and Gronwall</a></li><li><a href="#sec:08-differential-equations-modules">Modules</a></li></ol></li><li><a href="#chap:09-elementary-and-special-functions">Elementary and special functions</a><ol><li><a href="#sec:09-elementary-and-special-functions-overview">Overview</a></li><li><a href="#sec:09-elementary-and-special-functions-explog">Exponential and logarithm</a></li><li><a href="#sec:09-elementary-and-special-functions-pow">Real and complex powers</a></li><li><a href="#sec:09-elementary-and-special-functions-trig">Trigonometric and hyperbolic functions</a></li><li><a href="#sec:09-elementary-and-special-functions-complex">The complex logarithm, argument and circle</a></li><li><a href="#sec:09-elementary-and-special-functions-gamma">The Gamma function and its relatives</a></li><li><a href="#sec:09-elementary-and-special-functions-integrals">Integrals of elementary functions</a></li><li><a href="#sec:09-elementary-and-special-functions-cfcfun">Special functions of operators</a></li><li><a href="#sec:09-elementary-and-special-functions-modules">Modules</a></li></ol></li><li><a href="#chap:10-complex-analysis">Complex analysis</a><ol><li><a href="#sec:10-complex-analysis-overview">Overview</a></li><li><a href="#sec:10-complex-analysis-basics">The complex plane as a normed field</a></li><li><a href="#sec:10-complex-analysis-cauchy">Cauchy's integral formula and its consequences</a></li><li><a href="#sec:10-complex-analysis-uhp">The upper half-plane</a></li><li><a href="#sec:10-complex-analysis-nevanlinna">Value distribution</a></li><li><a href="#sec:10-complex-analysis-modules">Modules</a></li></ol></li><li><a href="#chap:11-fourier-analysis-convolution-and-transforms">Fourier analysis, convolution and transforms</a><ol><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-overview">Overview</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-fourier">The Fourier transform</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-convolution">Convolution</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-distributions">Schwartz functions and distributions</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-mellin">The Mellin transform</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-modules">Modules</a></li></ol></li><li><a href="#chap:12-box-integrals">Box integrals</a><ol><li><a href="#sec:12-box-integrals-overview">Overview</a></li><li><a href="#sec:12-box-integrals-boxes">Boxes, partitions and the box integral</a></li><li><a href="#sec:12-box-integrals-modules">Modules</a></li></ol></li><li><a href="#chap:analysis-back-matter">Open problems and references</a><ol><li><a href="#sec:analysis-open-problems">Open problems</a></li><li><a href="#sec:analysis-references">References</a></li></ol></li></ol>
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Front matter</a></summary><ol><li><a href="#sec:analysis-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introduction</a></li></ol></details></li><li><a href="#prose:introduction">Motivation</a></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-normed-groups-spaces-and-algebras"><span class="fa-num">2</span> Normed groups, spaces and algebras</a></summary><ol><li><a href="#sec:01-normed-groups-spaces-and-algebras-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-groups"><span class="fa-num">2.2</span> Normed groups: distance from an algebraic structure</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-fields"><span class="fa-num">2.3</span> Normed rings and fields, valuations and absolute values</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-spaces"><span class="fa-num">2.4</span> Normed spaces, Banach spaces and duals</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-operators"><span class="fa-num">2.5</span> Bounded linear operators</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-lp"><span class="fa-num">2.6</span> Sequence spaces and <code class="language-math math-inline">L^p</code>-type products</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-algebras"><span class="fa-num">2.7</span> Banach algebras, the spectrum and the exponential</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-affine"><span class="fa-num">2.8</span> Normed affine spaces</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-scalars"><span class="fa-num">2.9</span> The scalar fields: <code class="language-math math-inline">\mathbb R</code>, <code class="language-math math-inline">\mathbb C</code> and RCLike</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-matrices"><span class="fa-num">2.10</span> Matrices as normed and ordered objects</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-modules"><span class="fa-num">2.11</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-convexity-and-locally-convex-spaces"><span class="fa-num">3</span> Convexity and locally convex spaces</a></summary><ol><li><a href="#sec:02-convexity-and-locally-convex-spaces-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-sets"><span class="fa-num">3.2</span> Convex sets, hulls and combinations</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-functions"><span class="fa-num">3.3</span> Convex functions and Jensen's inequality</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-topology"><span class="fa-num">3.4</span> Convexity meets topology and the norm</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-lcs"><span class="fa-num">3.5</span> Locally convex spaces and separation</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-modules"><span class="fa-num">3.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-inner-product-spaces"><span class="fa-num">4</span> Inner product spaces</a></summary><ol><li><a href="#sec:03-inner-product-spaces-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-inner-product-spaces-basic"><span class="fa-num">4.2</span> Inner products, norms and orthogonality</a></li><li><a href="#sec:03-inner-product-spaces-projection"><span class="fa-num">4.3</span> Projections and the Riesz representation</a></li><li><a href="#sec:03-inner-product-spaces-spectral"><span class="fa-num">4.4</span> Self-adjoint operators and spectral theory</a></li><li><a href="#sec:03-inner-product-spaces-harmonic"><span class="fa-num">4.5</span> Harmonic functions and the Laplacian</a></li><li><a href="#sec:03-inner-product-spaces-modules"><span class="fa-num">4.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-c-algebras-and-operator-algebras"><span class="fa-num">5</span> C*-algebras and operator algebras</a></summary><ol><li><a href="#sec:04-c-algebras-and-operator-algebras-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-cstar"><span class="fa-num">5.2</span> C*-algebras</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-gelfand"><span class="fa-num">5.3</span> Gelfand duality and states</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-cfc"><span class="fa-num">5.4</span> The continuous functional calculus</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-modules"><span class="fa-num">5.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-asymptotic-comparison"><span class="fa-num">6</span> Asymptotic comparison</a></summary><ol><li><a href="#sec:05-asymptotic-comparison-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-asymptotic-comparison-landau"><span class="fa-num">6.2</span> Landau notation</a></li><li><a href="#sec:05-asymptotic-comparison-limits"><span class="fa-num">6.3</span> Specific limits and series</a></li><li><a href="#sec:05-asymptotic-comparison-modules"><span class="fa-num">6.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-differential-calculus"><span class="fa-num">7</span> Differential calculus</a></summary><ol><li><a href="#sec:06-differential-calculus-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-differential-calculus-fderiv"><span class="fa-num">7.2</span> The Fréchet derivative</a></li><li><a href="#sec:06-differential-calculus-meanvalue"><span class="fa-num">7.3</span> Mean value theorems and their consequences</a></li><li><a href="#sec:06-differential-calculus-contdiff"><span class="fa-num">7.4</span> Higher derivatives and smoothness</a></li><li><a href="#sec:06-differential-calculus-inverse"><span class="fa-num">7.5</span> Inverse and implicit functions</a></li><li><a href="#sec:06-differential-calculus-modules"><span class="fa-num">7.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-analytic-functions-and-power-series"><span class="fa-num">8</span> Analytic functions and power series</a></summary><ol><li><a href="#sec:07-analytic-functions-and-power-series-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-analytic-functions-and-power-series-series"><span class="fa-num">8.2</span> Power series and analytic functions</a></li><li><a href="#sec:07-analytic-functions-and-power-series-meromorphic"><span class="fa-num">8.3</span> Meromorphic functions and divisors</a></li><li><a href="#sec:07-analytic-functions-and-power-series-polynomials"><span class="fa-num">8.4</span> Polynomials as functions</a></li><li><a href="#sec:07-analytic-functions-and-power-series-modules"><span class="fa-num">8.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-differential-equations"><span class="fa-num">9</span> Differential equations</a></summary><ol><li><a href="#sec:08-differential-equations-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-differential-equations-ode"><span class="fa-num">9.2</span> Existence, uniqueness and Gronwall</a></li><li><a href="#sec:08-differential-equations-modules"><span class="fa-num">9.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-elementary-and-special-functions"><span class="fa-num">10</span> Elementary and special functions</a></summary><ol><li><a href="#sec:09-elementary-and-special-functions-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-elementary-and-special-functions-explog"><span class="fa-num">10.2</span> Exponential and logarithm</a></li><li><a href="#sec:09-elementary-and-special-functions-pow"><span class="fa-num">10.3</span> Real and complex powers</a></li><li><a href="#sec:09-elementary-and-special-functions-trig"><span class="fa-num">10.4</span> Trigonometric and hyperbolic functions</a></li><li><a href="#sec:09-elementary-and-special-functions-complex"><span class="fa-num">10.5</span> The complex logarithm, argument and circle</a></li><li><a href="#sec:09-elementary-and-special-functions-gamma"><span class="fa-num">10.6</span> The Gamma function and its relatives</a></li><li><a href="#sec:09-elementary-and-special-functions-integrals"><span class="fa-num">10.7</span> Integrals of elementary functions</a></li><li><a href="#sec:09-elementary-and-special-functions-cfcfun"><span class="fa-num">10.8</span> Special functions of operators</a></li><li><a href="#sec:09-elementary-and-special-functions-modules"><span class="fa-num">10.9</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-complex-analysis"><span class="fa-num">11</span> Complex analysis</a></summary><ol><li><a href="#sec:10-complex-analysis-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-complex-analysis-basics"><span class="fa-num">11.2</span> The complex plane as a normed field</a></li><li><a href="#sec:10-complex-analysis-cauchy"><span class="fa-num">11.3</span> Cauchy's integral formula and its consequences</a></li><li><a href="#sec:10-complex-analysis-uhp"><span class="fa-num">11.4</span> The upper half-plane</a></li><li><a href="#sec:10-complex-analysis-nevanlinna"><span class="fa-num">11.5</span> Value distribution</a></li><li><a href="#sec:10-complex-analysis-modules"><span class="fa-num">11.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-fourier-analysis-convolution-and-transforms"><span class="fa-num">12</span> Fourier analysis, convolution and transforms</a></summary><ol><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-fourier"><span class="fa-num">12.2</span> The Fourier transform</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-convolution"><span class="fa-num">12.3</span> Convolution</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-distributions"><span class="fa-num">12.4</span> Schwartz functions and distributions</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-mellin"><span class="fa-num">12.5</span> The Mellin transform</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-modules"><span class="fa-num">12.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:12-box-integrals"><span class="fa-num">13</span> Box integrals</a></summary><ol><li><a href="#sec:12-box-integrals-overview"><span class="fa-num">13.1</span> Overview</a></li><li><a href="#sec:12-box-integrals-boxes"><span class="fa-num">13.2</span> Boxes, partitions and the box integral</a></li><li><a href="#sec:12-box-integrals-modules"><span class="fa-num">13.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:analysis-back-matter"><span class="fa-num">14</span> Open problems and references</a></summary><ol><li><a href="#sec:analysis-open-problems"><span class="fa-num">14.1</span> Open problems</a></li><li><a href="#sec:analysis-references"><span class="fa-num">14.2</span> References</a></li></ol></details></li></ol>
+</details>
 </nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-analysis/index.html" hreflang="en" lang="en" aria-current="page">English</a></li><li><a href="../../ar/mathlib-analysis/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-analysis/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-analysis/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-analysis/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-analysis/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>Front matter</h2>
+<h2><span class="fa-num">1</span> Front matter</h2>
 <p><a id="sec:analysis-abstract"></a></p>
-<h3>Abstract</h3>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
 <p><a id="prose:analysis-abstract"></a><span class="block-actions" data-block="prose:analysis-abstract" data-src="folio/mathlib-analysis/front-matter/abstract.md" data-sec="Abstract"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:analysis-abstract"></div>
 <p><a id="sec:introduction"></a></p>
-<h3>Introduction</h3>
+<h3><span class="fa-num">1.2</span> Introduction</h3>
 <p><a id="prose:introduction"></a><span class="block-actions" data-block="prose:introduction" data-src="folio/mathlib-analysis/front-matter/introduction.md" data-sec="Introduction"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:introduction"></div>
 <p><a id="chap:01-normed-groups-spaces-and-algebras"></a></p>
-<h2>Normed groups, spaces and algebras</h2>
+<h2><span class="fa-num">2</span> Normed groups, spaces and algebras</h2>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-overview"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-overview" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/01-normed-groups-spaces-and-algebras-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-overview"></div>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-groups"></a></p>
-<h3>Normed groups: distance from an algebraic structure</h3>
+<h3><span class="fa-num">2.2</span> Normed groups: distance from an algebraic structure</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-nar-groups-1"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-nar-groups-1" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/nar-groups-1.md" data-sec="Normed groups: distance from an algebraic structure"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-groups-1"></div>
 <p><a id="thm:triangle"></a><span class="block-actions" data-block="thm:triangle" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/thm-triangle.md" data-sec="Normed groups: distance from an algebraic structure" data-lean="norm_add_le" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -181,11 +264,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-normed-groups-spaces-and-algebras-guide-groups"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-guide-groups" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/guide-groups.md" data-sec="Normed groups: distance from an algebraic structure"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-groups"></div>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-fields"></a></p>
-<h3>Normed rings and fields, valuations and absolute values</h3>
+<h3><span class="fa-num">2.3</span> Normed rings and fields, valuations and absolute values</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-guide-fields"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-guide-fields" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/guide-fields.md" data-sec="Normed rings and fields, valuations and absolute values"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-fields"></div>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-spaces"></a></p>
-<h3>Normed spaces, Banach spaces and duals</h3>
+<h3><span class="fa-num">2.4</span> Normed spaces, Banach spaces and duals</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-nar-spaces-1"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-nar-spaces-1" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/nar-spaces-1.md" data-sec="Normed spaces, Banach spaces and duals"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-spaces-1"></div>
 <p><a id="def:normed-space"></a><span class="block-actions" data-block="def:normed-space" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/def-normed-space.md" data-sec="Normed spaces, Banach spaces and duals" data-lean="NormedSpace" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -203,7 +286,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-normed-groups-spaces-and-algebras-guide-spaces"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-guide-spaces" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/guide-spaces.md" data-sec="Normed spaces, Banach spaces and duals"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-spaces"></div>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-operators"></a></p>
-<h3>Bounded linear operators</h3>
+<h3><span class="fa-num">2.5</span> Bounded linear operators</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-nar-operators-1"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-nar-operators-1" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/nar-operators-1.md" data-sec="Bounded linear operators"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-operators-1"></div>
 <p><a id="thm:open-mapping"></a><span class="block-actions" data-block="thm:open-mapping" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/thm-open-mapping.md" data-sec="Bounded linear operators" data-lean="ContinuousLinearMap.isOpenMap" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -217,41 +300,41 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:01-normed-groups-spaces-and-algebras-guide-operators"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-guide-operators" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/guide-operators.md" data-sec="Bounded linear operators"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-operators"></div>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-lp"></a></p>
-<h3>Sequence spaces and <code class="language-math math-inline">L^p</code>-type products</h3>
+<h3><span class="fa-num">2.6</span> Sequence spaces and <code class="language-math math-inline">L^p</code>-type products</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-guide-lp"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-guide-lp" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/guide-lp.md" data-sec="Sequence spaces and $L^p$-type products"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-lp"></div>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-algebras"></a></p>
-<h3>Banach algebras, the spectrum and the exponential</h3>
+<h3><span class="fa-num">2.7</span> Banach algebras, the spectrum and the exponential</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-guide-algebras"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-guide-algebras" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/guide-algebras.md" data-sec="Banach algebras, the spectrum and the exponential"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-algebras"></div>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-affine"></a></p>
-<h3>Normed affine spaces</h3>
+<h3><span class="fa-num">2.8</span> Normed affine spaces</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-guide-affine"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-guide-affine" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/guide-affine.md" data-sec="Normed affine spaces"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-affine"></div>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-scalars"></a></p>
-<h3>The scalar fields: <code class="language-math math-inline">\mathbb R</code>, <code class="language-math math-inline">\mathbb C</code> and RCLike</h3>
+<h3><span class="fa-num">2.9</span> The scalar fields: <code class="language-math math-inline">\mathbb R</code>, <code class="language-math math-inline">\mathbb C</code> and RCLike</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-guide-scalars"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-guide-scalars" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/guide-scalars.md" data-sec="The scalar fields: $\mathbb R$, $\mathbb C$ and RCLike"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-scalars"></div>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-matrices"></a></p>
-<h3>Matrices as normed and ordered objects</h3>
+<h3><span class="fa-num">2.10</span> Matrices as normed and ordered objects</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-guide-matrices"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-guide-matrices" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/guide-matrices.md" data-sec="Matrices as normed and ordered objects"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-matrices"></div>
 <p><a id="sec:01-normed-groups-spaces-and-algebras-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.11</span> Modules</h3>
 <p><a id="prose:01-normed-groups-spaces-and-algebras-modules"></a><span class="block-actions" data-block="prose:01-normed-groups-spaces-and-algebras-modules" data-src="folio/mathlib-analysis/01-normed-groups-spaces-and-algebras/01-normed-groups-spaces-and-algebras-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-modules"></div>
 <p><a id="chap:02-convexity-and-locally-convex-spaces"></a></p>
-<h2>Convexity and locally convex spaces</h2>
+<h2><span class="fa-num">3</span> Convexity and locally convex spaces</h2>
 <p><a id="sec:02-convexity-and-locally-convex-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-convexity-and-locally-convex-spaces-overview"></a><span class="block-actions" data-block="prose:02-convexity-and-locally-convex-spaces-overview" data-src="folio/mathlib-analysis/02-convexity-and-locally-convex-spaces/02-convexity-and-locally-convex-spaces-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-overview"></div>
 <p><a id="sec:02-convexity-and-locally-convex-spaces-sets"></a></p>
-<h3>Convex sets, hulls and combinations</h3>
+<h3><span class="fa-num">3.2</span> Convex sets, hulls and combinations</h3>
 <p><a id="prose:02-convexity-and-locally-convex-spaces-guide-sets"></a><span class="block-actions" data-block="prose:02-convexity-and-locally-convex-spaces-guide-sets" data-src="folio/mathlib-analysis/02-convexity-and-locally-convex-spaces/guide-sets.md" data-sec="Convex sets, hulls and combinations"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-guide-sets"></div>
 <p><a id="sec:02-convexity-and-locally-convex-spaces-functions"></a></p>
-<h3>Convex functions and Jensen's inequality</h3>
+<h3><span class="fa-num">3.3</span> Convex functions and Jensen's inequality</h3>
 <p><a id="prose:02-convexity-and-locally-convex-spaces-nar-functions-1"></a><span class="block-actions" data-block="prose:02-convexity-and-locally-convex-spaces-nar-functions-1" data-src="folio/mathlib-analysis/02-convexity-and-locally-convex-spaces/nar-functions-1.md" data-sec="Convex functions and Jensen's inequality"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-nar-functions-1"></div>
 <p><a id="thm:jensen"></a><span class="block-actions" data-block="thm:jensen" data-src="folio/mathlib-analysis/02-convexity-and-locally-convex-spaces/thm-jensen.md" data-sec="Convex functions and Jensen's inequality" data-lean="ConvexOn.map_sum_le" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -267,11 +350,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:02-convexity-and-locally-convex-spaces-guide-functions"></a><span class="block-actions" data-block="prose:02-convexity-and-locally-convex-spaces-guide-functions" data-src="folio/mathlib-analysis/02-convexity-and-locally-convex-spaces/guide-functions.md" data-sec="Convex functions and Jensen's inequality"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-guide-functions"></div>
 <p><a id="sec:02-convexity-and-locally-convex-spaces-topology"></a></p>
-<h3>Convexity meets topology and the norm</h3>
+<h3><span class="fa-num">3.4</span> Convexity meets topology and the norm</h3>
 <p><a id="prose:02-convexity-and-locally-convex-spaces-guide-topology"></a><span class="block-actions" data-block="prose:02-convexity-and-locally-convex-spaces-guide-topology" data-src="folio/mathlib-analysis/02-convexity-and-locally-convex-spaces/guide-topology.md" data-sec="Convexity meets topology and the norm"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-guide-topology"></div>
 <p><a id="sec:02-convexity-and-locally-convex-spaces-lcs"></a></p>
-<h3>Locally convex spaces and separation</h3>
+<h3><span class="fa-num">3.5</span> Locally convex spaces and separation</h3>
 <p><a id="prose:02-convexity-and-locally-convex-spaces-nar-lcs-1"></a><span class="block-actions" data-block="prose:02-convexity-and-locally-convex-spaces-nar-lcs-1" data-src="folio/mathlib-analysis/02-convexity-and-locally-convex-spaces/nar-lcs-1.md" data-sec="Locally convex spaces and separation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-nar-lcs-1"></div>
 <p><a id="thm:separation"></a><span class="block-actions" data-block="thm:separation" data-src="folio/mathlib-analysis/02-convexity-and-locally-convex-spaces/thm-separation.md" data-sec="Locally convex spaces and separation" data-lean="geometric_hahn_banach_open" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -281,17 +364,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:02-convexity-and-locally-convex-spaces-guide-lcs"></a><span class="block-actions" data-block="prose:02-convexity-and-locally-convex-spaces-guide-lcs" data-src="folio/mathlib-analysis/02-convexity-and-locally-convex-spaces/guide-lcs.md" data-sec="Locally convex spaces and separation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-guide-lcs"></div>
 <p><a id="sec:02-convexity-and-locally-convex-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.6</span> Modules</h3>
 <p><a id="prose:02-convexity-and-locally-convex-spaces-modules"></a><span class="block-actions" data-block="prose:02-convexity-and-locally-convex-spaces-modules" data-src="folio/mathlib-analysis/02-convexity-and-locally-convex-spaces/02-convexity-and-locally-convex-spaces-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-modules"></div>
 <p><a id="chap:03-inner-product-spaces"></a></p>
-<h2>Inner product spaces</h2>
+<h2><span class="fa-num">4</span> Inner product spaces</h2>
 <p><a id="sec:03-inner-product-spaces-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-inner-product-spaces-overview"></a><span class="block-actions" data-block="prose:03-inner-product-spaces-overview" data-src="folio/mathlib-analysis/03-inner-product-spaces/03-inner-product-spaces-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-inner-product-spaces-overview"></div>
 <p><a id="sec:03-inner-product-spaces-basic"></a></p>
-<h3>Inner products, norms and orthogonality</h3>
+<h3><span class="fa-num">4.2</span> Inner products, norms and orthogonality</h3>
 <p><a id="prose:03-inner-product-spaces-nar-basic-1"></a><span class="block-actions" data-block="prose:03-inner-product-spaces-nar-basic-1" data-src="folio/mathlib-analysis/03-inner-product-spaces/nar-basic-1.md" data-sec="Inner products, norms and orthogonality"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-inner-product-spaces-nar-basic-1"></div>
 <p><a id="def:inner-product-space"></a><span class="block-actions" data-block="def:inner-product-space" data-src="folio/mathlib-analysis/03-inner-product-spaces/def-inner-product-space.md" data-sec="Inner products, norms and orthogonality" data-lean="InnerProductSpace" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -307,7 +390,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-inner-product-spaces-guide-basic"></a><span class="block-actions" data-block="prose:03-inner-product-spaces-guide-basic" data-src="folio/mathlib-analysis/03-inner-product-spaces/guide-basic.md" data-sec="Inner products, norms and orthogonality"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-inner-product-spaces-guide-basic"></div>
 <p><a id="sec:03-inner-product-spaces-projection"></a></p>
-<h3>Projections and the Riesz representation</h3>
+<h3><span class="fa-num">4.3</span> Projections and the Riesz representation</h3>
 <p><a id="prose:03-inner-product-spaces-nar-projection-1"></a><span class="block-actions" data-block="prose:03-inner-product-spaces-nar-projection-1" data-src="folio/mathlib-analysis/03-inner-product-spaces/nar-projection-1.md" data-sec="Projections and the Riesz representation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-inner-product-spaces-nar-projection-1"></div>
 <p><a id="thm:projection"></a><span class="block-actions" data-block="thm:projection" data-src="folio/mathlib-analysis/03-inner-product-spaces/thm-projection.md" data-sec="Projections and the Riesz representation" data-lean="exists_norm_eq_iInf_of_complete_convex" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -325,25 +408,25 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:03-inner-product-spaces-guide-projection"></a><span class="block-actions" data-block="prose:03-inner-product-spaces-guide-projection" data-src="folio/mathlib-analysis/03-inner-product-spaces/guide-projection.md" data-sec="Projections and the Riesz representation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-inner-product-spaces-guide-projection"></div>
 <p><a id="sec:03-inner-product-spaces-spectral"></a></p>
-<h3>Self-adjoint operators and spectral theory</h3>
+<h3><span class="fa-num">4.4</span> Self-adjoint operators and spectral theory</h3>
 <p><a id="prose:03-inner-product-spaces-guide-spectral"></a><span class="block-actions" data-block="prose:03-inner-product-spaces-guide-spectral" data-src="folio/mathlib-analysis/03-inner-product-spaces/guide-spectral.md" data-sec="Self-adjoint operators and spectral theory"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-inner-product-spaces-guide-spectral"></div>
 <p><a id="sec:03-inner-product-spaces-harmonic"></a></p>
-<h3>Harmonic functions and the Laplacian</h3>
+<h3><span class="fa-num">4.5</span> Harmonic functions and the Laplacian</h3>
 <p><a id="prose:03-inner-product-spaces-guide-harmonic"></a><span class="block-actions" data-block="prose:03-inner-product-spaces-guide-harmonic" data-src="folio/mathlib-analysis/03-inner-product-spaces/guide-harmonic.md" data-sec="Harmonic functions and the Laplacian"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-inner-product-spaces-guide-harmonic"></div>
 <p><a id="sec:03-inner-product-spaces-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.6</span> Modules</h3>
 <p><a id="prose:03-inner-product-spaces-modules"></a><span class="block-actions" data-block="prose:03-inner-product-spaces-modules" data-src="folio/mathlib-analysis/03-inner-product-spaces/03-inner-product-spaces-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:03-inner-product-spaces-modules"></div>
 <p><a id="chap:04-c-algebras-and-operator-algebras"></a></p>
-<h2>C*-algebras and operator algebras</h2>
+<h2><span class="fa-num">5</span> C*-algebras and operator algebras</h2>
 <p><a id="sec:04-c-algebras-and-operator-algebras-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">5.1</span> Overview</h3>
 <p><a id="prose:04-c-algebras-and-operator-algebras-overview"></a><span class="block-actions" data-block="prose:04-c-algebras-and-operator-algebras-overview" data-src="folio/mathlib-analysis/04-c-algebras-and-operator-algebras/04-c-algebras-and-operator-algebras-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-overview"></div>
 <p><a id="sec:04-c-algebras-and-operator-algebras-cstar"></a></p>
-<h3>C*-algebras</h3>
+<h3><span class="fa-num">5.2</span> C*-algebras</h3>
 <p><a id="prose:04-c-algebras-and-operator-algebras-nar-cstar-1"></a><span class="block-actions" data-block="prose:04-c-algebras-and-operator-algebras-nar-cstar-1" data-src="folio/mathlib-analysis/04-c-algebras-and-operator-algebras/nar-cstar-1.md" data-sec="C*-algebras"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-nar-cstar-1"></div>
 <p><a id="thm:cstar-identity"></a><span class="block-actions" data-block="thm:cstar-identity" data-src="folio/mathlib-analysis/04-c-algebras-and-operator-algebras/thm-cstar-identity.md" data-sec="C*-algebras" data-lean="CStarRing.norm_star_mul_self" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -357,7 +440,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:04-c-algebras-and-operator-algebras-guide-cstar"></a><span class="block-actions" data-block="prose:04-c-algebras-and-operator-algebras-guide-cstar" data-src="folio/mathlib-analysis/04-c-algebras-and-operator-algebras/guide-cstar.md" data-sec="C*-algebras"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-guide-cstar"></div>
 <p><a id="sec:04-c-algebras-and-operator-algebras-gelfand"></a></p>
-<h3>Gelfand duality and states</h3>
+<h3><span class="fa-num">5.3</span> Gelfand duality and states</h3>
 <p><a id="prose:04-c-algebras-and-operator-algebras-nar-gelfand-1"></a><span class="block-actions" data-block="prose:04-c-algebras-and-operator-algebras-nar-gelfand-1" data-src="folio/mathlib-analysis/04-c-algebras-and-operator-algebras/nar-gelfand-1.md" data-sec="Gelfand duality and states"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-nar-gelfand-1"></div>
 <p><a id="thm:gelfand"></a><span class="block-actions" data-block="thm:gelfand" data-src="folio/mathlib-analysis/04-c-algebras-and-operator-algebras/thm-gelfand.md" data-sec="Gelfand duality and states" data-lean="gelfandTransform_isometry" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -367,21 +450,21 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:04-c-algebras-and-operator-algebras-guide-gelfand"></a><span class="block-actions" data-block="prose:04-c-algebras-and-operator-algebras-guide-gelfand" data-src="folio/mathlib-analysis/04-c-algebras-and-operator-algebras/guide-gelfand.md" data-sec="Gelfand duality and states"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-guide-gelfand"></div>
 <p><a id="sec:04-c-algebras-and-operator-algebras-cfc"></a></p>
-<h3>The continuous functional calculus</h3>
+<h3><span class="fa-num">5.4</span> The continuous functional calculus</h3>
 <p><a id="prose:04-c-algebras-and-operator-algebras-guide-cfc"></a><span class="block-actions" data-block="prose:04-c-algebras-and-operator-algebras-guide-cfc" data-src="folio/mathlib-analysis/04-c-algebras-and-operator-algebras/guide-cfc.md" data-sec="The continuous functional calculus"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-guide-cfc"></div>
 <p><a id="sec:04-c-algebras-and-operator-algebras-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">5.5</span> Modules</h3>
 <p><a id="prose:04-c-algebras-and-operator-algebras-modules"></a><span class="block-actions" data-block="prose:04-c-algebras-and-operator-algebras-modules" data-src="folio/mathlib-analysis/04-c-algebras-and-operator-algebras/04-c-algebras-and-operator-algebras-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-modules"></div>
 <p><a id="chap:05-asymptotic-comparison"></a></p>
-<h2>Asymptotic comparison</h2>
+<h2><span class="fa-num">6</span> Asymptotic comparison</h2>
 <p><a id="sec:05-asymptotic-comparison-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">6.1</span> Overview</h3>
 <p><a id="prose:05-asymptotic-comparison-overview"></a><span class="block-actions" data-block="prose:05-asymptotic-comparison-overview" data-src="folio/mathlib-analysis/05-asymptotic-comparison/05-asymptotic-comparison-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-asymptotic-comparison-overview"></div>
 <p><a id="sec:05-asymptotic-comparison-landau"></a></p>
-<h3>Landau notation</h3>
+<h3><span class="fa-num">6.2</span> Landau notation</h3>
 <p><a id="prose:05-asymptotic-comparison-nar-landau-1"></a><span class="block-actions" data-block="prose:05-asymptotic-comparison-nar-landau-1" data-src="folio/mathlib-analysis/05-asymptotic-comparison/nar-landau-1.md" data-sec="Landau notation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-asymptotic-comparison-nar-landau-1"></div>
 <p><a id="def:is-big-o"></a><span class="block-actions" data-block="def:is-big-o" data-src="folio/mathlib-analysis/05-asymptotic-comparison/def-is-big-o.md" data-sec="Landau notation" data-lean="Asymptotics.IsBigO" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -399,21 +482,21 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:05-asymptotic-comparison-guide-landau"></a><span class="block-actions" data-block="prose:05-asymptotic-comparison-guide-landau" data-src="folio/mathlib-analysis/05-asymptotic-comparison/guide-landau.md" data-sec="Landau notation"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-asymptotic-comparison-guide-landau"></div>
 <p><a id="sec:05-asymptotic-comparison-limits"></a></p>
-<h3>Specific limits and series</h3>
+<h3><span class="fa-num">6.3</span> Specific limits and series</h3>
 <p><a id="prose:05-asymptotic-comparison-guide-limits"></a><span class="block-actions" data-block="prose:05-asymptotic-comparison-guide-limits" data-src="folio/mathlib-analysis/05-asymptotic-comparison/guide-limits.md" data-sec="Specific limits and series"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-asymptotic-comparison-guide-limits"></div>
 <p><a id="sec:05-asymptotic-comparison-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">6.4</span> Modules</h3>
 <p><a id="prose:05-asymptotic-comparison-modules"></a><span class="block-actions" data-block="prose:05-asymptotic-comparison-modules" data-src="folio/mathlib-analysis/05-asymptotic-comparison/05-asymptotic-comparison-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:05-asymptotic-comparison-modules"></div>
 <p><a id="chap:06-differential-calculus"></a></p>
-<h2>Differential calculus</h2>
+<h2><span class="fa-num">7</span> Differential calculus</h2>
 <p><a id="sec:06-differential-calculus-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">7.1</span> Overview</h3>
 <p><a id="prose:06-differential-calculus-overview"></a><span class="block-actions" data-block="prose:06-differential-calculus-overview" data-src="folio/mathlib-analysis/06-differential-calculus/06-differential-calculus-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-differential-calculus-overview"></div>
 <p><a id="sec:06-differential-calculus-fderiv"></a></p>
-<h3>The Fréchet derivative</h3>
+<h3><span class="fa-num">7.2</span> The Fréchet derivative</h3>
 <p><a id="prose:06-differential-calculus-nar-fderiv-1"></a><span class="block-actions" data-block="prose:06-differential-calculus-nar-fderiv-1" data-src="folio/mathlib-analysis/06-differential-calculus/nar-fderiv-1.md" data-sec="The Fréchet derivative"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-differential-calculus-nar-fderiv-1"></div>
 <p><a id="def:fderiv"></a><span class="block-actions" data-block="def:fderiv" data-src="folio/mathlib-analysis/06-differential-calculus/def-fderiv.md" data-sec="The Fréchet derivative" data-lean="fderiv" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -427,7 +510,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:06-differential-calculus-guide-fderiv"></a><span class="block-actions" data-block="prose:06-differential-calculus-guide-fderiv" data-src="folio/mathlib-analysis/06-differential-calculus/guide-fderiv.md" data-sec="The Fréchet derivative"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-differential-calculus-guide-fderiv"></div>
 <p><a id="sec:06-differential-calculus-meanvalue"></a></p>
-<h3>Mean value theorems and their consequences</h3>
+<h3><span class="fa-num">7.3</span> Mean value theorems and their consequences</h3>
 <p><a id="prose:06-differential-calculus-nar-meanvalue-1"></a><span class="block-actions" data-block="prose:06-differential-calculus-nar-meanvalue-1" data-src="folio/mathlib-analysis/06-differential-calculus/nar-meanvalue-1.md" data-sec="Mean value theorems and their consequences"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-differential-calculus-nar-meanvalue-1"></div>
 <p><a id="thm:mvt"></a><span class="block-actions" data-block="thm:mvt" data-src="folio/mathlib-analysis/06-differential-calculus/thm-mvt.md" data-sec="Mean value theorems and their consequences" data-lean="exists_hasDerivAt_eq_slope" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -443,7 +526,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:06-differential-calculus-guide-meanvalue"></a><span class="block-actions" data-block="prose:06-differential-calculus-guide-meanvalue" data-src="folio/mathlib-analysis/06-differential-calculus/guide-meanvalue.md" data-sec="Mean value theorems and their consequences"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-differential-calculus-guide-meanvalue"></div>
 <p><a id="sec:06-differential-calculus-contdiff"></a></p>
-<h3>Higher derivatives and smoothness</h3>
+<h3><span class="fa-num">7.4</span> Higher derivatives and smoothness</h3>
 <p><a id="prose:06-differential-calculus-nar-contdiff-1"></a><span class="block-actions" data-block="prose:06-differential-calculus-nar-contdiff-1" data-src="folio/mathlib-analysis/06-differential-calculus/nar-contdiff-1.md" data-sec="Higher derivatives and smoothness"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-differential-calculus-nar-contdiff-1"></div>
 <p><a id="thm:taylor-lagrange"></a><span class="block-actions" data-block="thm:taylor-lagrange" data-src="folio/mathlib-analysis/06-differential-calculus/thm-taylor-lagrange.md" data-sec="Higher derivatives and smoothness" data-lean="taylor_mean_remainder_lagrange" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -457,7 +540,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:06-differential-calculus-guide-contdiff"></a><span class="block-actions" data-block="prose:06-differential-calculus-guide-contdiff" data-src="folio/mathlib-analysis/06-differential-calculus/guide-contdiff.md" data-sec="Higher derivatives and smoothness"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-differential-calculus-guide-contdiff"></div>
 <p><a id="sec:06-differential-calculus-inverse"></a></p>
-<h3>Inverse and implicit functions</h3>
+<h3><span class="fa-num">7.5</span> Inverse and implicit functions</h3>
 <p><a id="prose:06-differential-calculus-nar-inverse-1"></a><span class="block-actions" data-block="prose:06-differential-calculus-nar-inverse-1" data-src="folio/mathlib-analysis/06-differential-calculus/nar-inverse-1.md" data-sec="Inverse and implicit functions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-differential-calculus-nar-inverse-1"></div>
 <p><a id="thm:inverse-function"></a><span class="block-actions" data-block="thm:inverse-function" data-src="folio/mathlib-analysis/06-differential-calculus/thm-inverse-function.md" data-sec="Inverse and implicit functions" data-lean="ContDiffAt.toOpenPartialHomeomorph" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -467,17 +550,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:06-differential-calculus-guide-inverse"></a><span class="block-actions" data-block="prose:06-differential-calculus-guide-inverse" data-src="folio/mathlib-analysis/06-differential-calculus/guide-inverse.md" data-sec="Inverse and implicit functions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-differential-calculus-guide-inverse"></div>
 <p><a id="sec:06-differential-calculus-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">7.6</span> Modules</h3>
 <p><a id="prose:06-differential-calculus-modules"></a><span class="block-actions" data-block="prose:06-differential-calculus-modules" data-src="folio/mathlib-analysis/06-differential-calculus/06-differential-calculus-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:06-differential-calculus-modules"></div>
 <p><a id="chap:07-analytic-functions-and-power-series"></a></p>
-<h2>Analytic functions and power series</h2>
+<h2><span class="fa-num">8</span> Analytic functions and power series</h2>
 <p><a id="sec:07-analytic-functions-and-power-series-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">8.1</span> Overview</h3>
 <p><a id="prose:07-analytic-functions-and-power-series-overview"></a><span class="block-actions" data-block="prose:07-analytic-functions-and-power-series-overview" data-src="folio/mathlib-analysis/07-analytic-functions-and-power-series/07-analytic-functions-and-power-series-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-overview"></div>
 <p><a id="sec:07-analytic-functions-and-power-series-series"></a></p>
-<h3>Power series and analytic functions</h3>
+<h3><span class="fa-num">8.2</span> Power series and analytic functions</h3>
 <p><a id="prose:07-analytic-functions-and-power-series-nar-series-1"></a><span class="block-actions" data-block="prose:07-analytic-functions-and-power-series-nar-series-1" data-src="folio/mathlib-analysis/07-analytic-functions-and-power-series/nar-series-1.md" data-sec="Power series and analytic functions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-nar-series-1"></div>
 <p><a id="def:analytic-at"></a><span class="block-actions" data-block="def:analytic-at" data-src="folio/mathlib-analysis/07-analytic-functions-and-power-series/def-analytic-at.md" data-sec="Power series and analytic functions" data-lean="AnalyticAt" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -495,25 +578,25 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:07-analytic-functions-and-power-series-guide-series"></a><span class="block-actions" data-block="prose:07-analytic-functions-and-power-series-guide-series" data-src="folio/mathlib-analysis/07-analytic-functions-and-power-series/guide-series.md" data-sec="Power series and analytic functions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-guide-series"></div>
 <p><a id="sec:07-analytic-functions-and-power-series-meromorphic"></a></p>
-<h3>Meromorphic functions and divisors</h3>
+<h3><span class="fa-num">8.3</span> Meromorphic functions and divisors</h3>
 <p><a id="prose:07-analytic-functions-and-power-series-guide-meromorphic"></a><span class="block-actions" data-block="prose:07-analytic-functions-and-power-series-guide-meromorphic" data-src="folio/mathlib-analysis/07-analytic-functions-and-power-series/guide-meromorphic.md" data-sec="Meromorphic functions and divisors"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-guide-meromorphic"></div>
 <p><a id="sec:07-analytic-functions-and-power-series-polynomials"></a></p>
-<h3>Polynomials as functions</h3>
+<h3><span class="fa-num">8.4</span> Polynomials as functions</h3>
 <p><a id="prose:07-analytic-functions-and-power-series-guide-polynomials"></a><span class="block-actions" data-block="prose:07-analytic-functions-and-power-series-guide-polynomials" data-src="folio/mathlib-analysis/07-analytic-functions-and-power-series/guide-polynomials.md" data-sec="Polynomials as functions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-guide-polynomials"></div>
 <p><a id="sec:07-analytic-functions-and-power-series-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">8.5</span> Modules</h3>
 <p><a id="prose:07-analytic-functions-and-power-series-modules"></a><span class="block-actions" data-block="prose:07-analytic-functions-and-power-series-modules" data-src="folio/mathlib-analysis/07-analytic-functions-and-power-series/07-analytic-functions-and-power-series-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-modules"></div>
 <p><a id="chap:08-differential-equations"></a></p>
-<h2>Differential equations</h2>
+<h2><span class="fa-num">9</span> Differential equations</h2>
 <p><a id="sec:08-differential-equations-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">9.1</span> Overview</h3>
 <p><a id="prose:08-differential-equations-overview"></a><span class="block-actions" data-block="prose:08-differential-equations-overview" data-src="folio/mathlib-analysis/08-differential-equations/08-differential-equations-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-differential-equations-overview"></div>
 <p><a id="sec:08-differential-equations-ode"></a></p>
-<h3>Existence, uniqueness and Gronwall</h3>
+<h3><span class="fa-num">9.2</span> Existence, uniqueness and Gronwall</h3>
 <p><a id="prose:08-differential-equations-nar-ode-1"></a><span class="block-actions" data-block="prose:08-differential-equations-nar-ode-1" data-src="folio/mathlib-analysis/08-differential-equations/nar-ode-1.md" data-sec="Existence, uniqueness and Gronwall"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-differential-equations-nar-ode-1"></div>
 <p><a id="thm:picard-lindelof"></a><span class="block-actions" data-block="thm:picard-lindelof" data-src="folio/mathlib-analysis/08-differential-equations/thm-picard-lindelof.md" data-sec="Existence, uniqueness and Gronwall" data-lean="IsPicardLindelof.exists_eq_forall_mem_Icc_hasDerivWithinAt" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -533,25 +616,25 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:08-differential-equations-guide-ode"></a><span class="block-actions" data-block="prose:08-differential-equations-guide-ode" data-src="folio/mathlib-analysis/08-differential-equations/guide-ode.md" data-sec="Existence, uniqueness and Gronwall"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-differential-equations-guide-ode"></div>
 <p><a id="sec:08-differential-equations-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">9.3</span> Modules</h3>
 <p><a id="prose:08-differential-equations-modules"></a><span class="block-actions" data-block="prose:08-differential-equations-modules" data-src="folio/mathlib-analysis/08-differential-equations/08-differential-equations-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:08-differential-equations-modules"></div>
 <p><a id="chap:09-elementary-and-special-functions"></a></p>
-<h2>Elementary and special functions</h2>
+<h2><span class="fa-num">10</span> Elementary and special functions</h2>
 <p><a id="sec:09-elementary-and-special-functions-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">10.1</span> Overview</h3>
 <p><a id="prose:09-elementary-and-special-functions-overview"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-overview" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/09-elementary-and-special-functions-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-overview"></div>
 <p><a id="sec:09-elementary-and-special-functions-explog"></a></p>
-<h3>Exponential and logarithm</h3>
+<h3><span class="fa-num">10.2</span> Exponential and logarithm</h3>
 <p><a id="prose:09-elementary-and-special-functions-guide-explog"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-guide-explog" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/guide-explog.md" data-sec="Exponential and logarithm"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-explog"></div>
 <p><a id="sec:09-elementary-and-special-functions-pow"></a></p>
-<h3>Real and complex powers</h3>
+<h3><span class="fa-num">10.3</span> Real and complex powers</h3>
 <p><a id="prose:09-elementary-and-special-functions-guide-pow"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-guide-pow" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/guide-pow.md" data-sec="Real and complex powers"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-pow"></div>
 <p><a id="sec:09-elementary-and-special-functions-trig"></a></p>
-<h3>Trigonometric and hyperbolic functions</h3>
+<h3><span class="fa-num">10.4</span> Trigonometric and hyperbolic functions</h3>
 <p><a id="prose:09-elementary-and-special-functions-nar-trig-1"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-nar-trig-1" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/nar-trig-1.md" data-sec="Trigonometric and hyperbolic functions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-trig-1"></div>
 <p><a id="thm:pi-gt-three"></a><span class="block-actions" data-block="thm:pi-gt-three" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/thm-pi-gt-three.md" data-sec="Trigonometric and hyperbolic functions" data-lean="Real.pi_gt_three" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -569,11 +652,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:09-elementary-and-special-functions-guide-trig"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-guide-trig" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/guide-trig.md" data-sec="Trigonometric and hyperbolic functions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-trig"></div>
 <p><a id="sec:09-elementary-and-special-functions-complex"></a></p>
-<h3>The complex logarithm, argument and circle</h3>
+<h3><span class="fa-num">10.5</span> The complex logarithm, argument and circle</h3>
 <p><a id="prose:09-elementary-and-special-functions-guide-complex"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-guide-complex" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/guide-complex.md" data-sec="The complex logarithm, argument and circle"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-complex"></div>
 <p><a id="sec:09-elementary-and-special-functions-gamma"></a></p>
-<h3>The Gamma function and its relatives</h3>
+<h3><span class="fa-num">10.6</span> The Gamma function and its relatives</h3>
 <p><a id="prose:09-elementary-and-special-functions-nar-gamma-1"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-nar-gamma-1" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/nar-gamma-1.md" data-sec="The Gamma function and its relatives"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-gamma-1"></div>
 <p><a id="thm:gamma-factorial"></a><span class="block-actions" data-block="thm:gamma-factorial" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/thm-gamma-factorial.md" data-sec="The Gamma function and its relatives" data-lean="Real.Gamma_nat_eq_factorial" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -597,29 +680,29 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:09-elementary-and-special-functions-guide-gamma"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-guide-gamma" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/guide-gamma.md" data-sec="The Gamma function and its relatives"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-gamma"></div>
 <p><a id="sec:09-elementary-and-special-functions-integrals"></a></p>
-<h3>Integrals of elementary functions</h3>
+<h3><span class="fa-num">10.7</span> Integrals of elementary functions</h3>
 <p><a id="prose:09-elementary-and-special-functions-guide-integrals"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-guide-integrals" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/guide-integrals.md" data-sec="Integrals of elementary functions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-integrals"></div>
 <p><a id="sec:09-elementary-and-special-functions-cfcfun"></a></p>
-<h3>Special functions of operators</h3>
+<h3><span class="fa-num">10.8</span> Special functions of operators</h3>
 <p><a id="prose:09-elementary-and-special-functions-guide-cfcfun"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-guide-cfcfun" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/guide-cfcfun.md" data-sec="Special functions of operators"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-cfcfun"></div>
 <p><a id="sec:09-elementary-and-special-functions-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">10.9</span> Modules</h3>
 <p><a id="prose:09-elementary-and-special-functions-modules"></a><span class="block-actions" data-block="prose:09-elementary-and-special-functions-modules" data-src="folio/mathlib-analysis/09-elementary-and-special-functions/09-elementary-and-special-functions-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-modules"></div>
 <p><a id="chap:10-complex-analysis"></a></p>
-<h2>Complex analysis</h2>
+<h2><span class="fa-num">11</span> Complex analysis</h2>
 <p><a id="sec:10-complex-analysis-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">11.1</span> Overview</h3>
 <p><a id="prose:10-complex-analysis-overview"></a><span class="block-actions" data-block="prose:10-complex-analysis-overview" data-src="folio/mathlib-analysis/10-complex-analysis/10-complex-analysis-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-complex-analysis-overview"></div>
 <p><a id="sec:10-complex-analysis-basics"></a></p>
-<h3>The complex plane as a normed field</h3>
+<h3><span class="fa-num">11.2</span> The complex plane as a normed field</h3>
 <p><a id="prose:10-complex-analysis-guide-basics"></a><span class="block-actions" data-block="prose:10-complex-analysis-guide-basics" data-src="folio/mathlib-analysis/10-complex-analysis/guide-basics.md" data-sec="The complex plane as a normed field"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-complex-analysis-guide-basics"></div>
 <p><a id="sec:10-complex-analysis-cauchy"></a></p>
-<h3>Cauchy's integral formula and its consequences</h3>
+<h3><span class="fa-num">11.3</span> Cauchy's integral formula and its consequences</h3>
 <p><a id="prose:10-complex-analysis-nar-cauchy-1"></a><span class="block-actions" data-block="prose:10-complex-analysis-nar-cauchy-1" data-src="folio/mathlib-analysis/10-complex-analysis/nar-cauchy-1.md" data-sec="Cauchy's integral formula and its consequences"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-complex-analysis-nar-cauchy-1"></div>
 <p><a id="thm:cauchy-integral"></a><span class="block-actions" data-block="thm:cauchy-integral" data-src="folio/mathlib-analysis/10-complex-analysis/thm-cauchy-integral.md" data-sec="Cauchy's integral formula and its consequences" data-lean="Complex.two_pi_I_inv_smul_circleIntegral_sub_inv_smul_of_differentiable_on_off_countable" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -649,25 +732,25 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:10-complex-analysis-guide-cauchy"></a><span class="block-actions" data-block="prose:10-complex-analysis-guide-cauchy" data-src="folio/mathlib-analysis/10-complex-analysis/guide-cauchy.md" data-sec="Cauchy's integral formula and its consequences"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-complex-analysis-guide-cauchy"></div>
 <p><a id="sec:10-complex-analysis-uhp"></a></p>
-<h3>The upper half-plane</h3>
+<h3><span class="fa-num">11.4</span> The upper half-plane</h3>
 <p><a id="prose:10-complex-analysis-guide-uhp"></a><span class="block-actions" data-block="prose:10-complex-analysis-guide-uhp" data-src="folio/mathlib-analysis/10-complex-analysis/guide-uhp.md" data-sec="The upper half-plane"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-complex-analysis-guide-uhp"></div>
 <p><a id="sec:10-complex-analysis-nevanlinna"></a></p>
-<h3>Value distribution</h3>
+<h3><span class="fa-num">11.5</span> Value distribution</h3>
 <p><a id="prose:10-complex-analysis-guide-nevanlinna"></a><span class="block-actions" data-block="prose:10-complex-analysis-guide-nevanlinna" data-src="folio/mathlib-analysis/10-complex-analysis/guide-nevanlinna.md" data-sec="Value distribution"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-complex-analysis-guide-nevanlinna"></div>
 <p><a id="sec:10-complex-analysis-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">11.6</span> Modules</h3>
 <p><a id="prose:10-complex-analysis-modules"></a><span class="block-actions" data-block="prose:10-complex-analysis-modules" data-src="folio/mathlib-analysis/10-complex-analysis/10-complex-analysis-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:10-complex-analysis-modules"></div>
 <p><a id="chap:11-fourier-analysis-convolution-and-transforms"></a></p>
-<h2>Fourier analysis, convolution and transforms</h2>
+<h2><span class="fa-num">12</span> Fourier analysis, convolution and transforms</h2>
 <p><a id="sec:11-fourier-analysis-convolution-and-transforms-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">12.1</span> Overview</h3>
 <p><a id="prose:11-fourier-analysis-convolution-and-transforms-overview"></a><span class="block-actions" data-block="prose:11-fourier-analysis-convolution-and-transforms-overview" data-src="folio/mathlib-analysis/11-fourier-analysis-convolution-and-transforms/11-fourier-analysis-convolution-and-transforms-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-overview"></div>
 <p><a id="sec:11-fourier-analysis-convolution-and-transforms-fourier"></a></p>
-<h3>The Fourier transform</h3>
+<h3><span class="fa-num">12.2</span> The Fourier transform</h3>
 <p><a id="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-1"></a><span class="block-actions" data-block="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-1" data-src="folio/mathlib-analysis/11-fourier-analysis-convolution-and-transforms/nar-fourier-1.md" data-sec="The Fourier transform"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-1"></div>
 <p><a id="thm:riemann-lebesgue"></a><span class="block-actions" data-block="thm:riemann-lebesgue" data-src="folio/mathlib-analysis/11-fourier-analysis-convolution-and-transforms/thm-riemann-lebesgue.md" data-sec="The Fourier transform" data-lean="tendsto_integral_exp_inner_smul_cocompact" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -689,29 +772,29 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:11-fourier-analysis-convolution-and-transforms-guide-fourier"></a><span class="block-actions" data-block="prose:11-fourier-analysis-convolution-and-transforms-guide-fourier" data-src="folio/mathlib-analysis/11-fourier-analysis-convolution-and-transforms/guide-fourier.md" data-sec="The Fourier transform"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-guide-fourier"></div>
 <p><a id="sec:11-fourier-analysis-convolution-and-transforms-convolution"></a></p>
-<h3>Convolution</h3>
+<h3><span class="fa-num">12.3</span> Convolution</h3>
 <p><a id="prose:11-fourier-analysis-convolution-and-transforms-guide-convolution"></a><span class="block-actions" data-block="prose:11-fourier-analysis-convolution-and-transforms-guide-convolution" data-src="folio/mathlib-analysis/11-fourier-analysis-convolution-and-transforms/guide-convolution.md" data-sec="Convolution"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-guide-convolution"></div>
 <p><a id="sec:11-fourier-analysis-convolution-and-transforms-distributions"></a></p>
-<h3>Schwartz functions and distributions</h3>
+<h3><span class="fa-num">12.4</span> Schwartz functions and distributions</h3>
 <p><a id="prose:11-fourier-analysis-convolution-and-transforms-guide-distributions"></a><span class="block-actions" data-block="prose:11-fourier-analysis-convolution-and-transforms-guide-distributions" data-src="folio/mathlib-analysis/11-fourier-analysis-convolution-and-transforms/guide-distributions.md" data-sec="Schwartz functions and distributions"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-guide-distributions"></div>
 <p><a id="sec:11-fourier-analysis-convolution-and-transforms-mellin"></a></p>
-<h3>The Mellin transform</h3>
+<h3><span class="fa-num">12.5</span> The Mellin transform</h3>
 <p><a id="prose:11-fourier-analysis-convolution-and-transforms-guide-mellin"></a><span class="block-actions" data-block="prose:11-fourier-analysis-convolution-and-transforms-guide-mellin" data-src="folio/mathlib-analysis/11-fourier-analysis-convolution-and-transforms/guide-mellin.md" data-sec="The Mellin transform"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-guide-mellin"></div>
 <p><a id="sec:11-fourier-analysis-convolution-and-transforms-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">12.6</span> Modules</h3>
 <p><a id="prose:11-fourier-analysis-convolution-and-transforms-modules"></a><span class="block-actions" data-block="prose:11-fourier-analysis-convolution-and-transforms-modules" data-src="folio/mathlib-analysis/11-fourier-analysis-convolution-and-transforms/11-fourier-analysis-convolution-and-transforms-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-modules"></div>
 <p><a id="chap:12-box-integrals"></a></p>
-<h2>Box integrals</h2>
+<h2><span class="fa-num">13</span> Box integrals</h2>
 <p><a id="sec:12-box-integrals-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">13.1</span> Overview</h3>
 <p><a id="prose:12-box-integrals-overview"></a><span class="block-actions" data-block="prose:12-box-integrals-overview" data-src="folio/mathlib-analysis/12-box-integrals/12-box-integrals-overview.md" data-sec="Overview"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:12-box-integrals-overview"></div>
 <p><a id="sec:12-box-integrals-boxes"></a></p>
-<h3>Boxes, partitions and the box integral</h3>
+<h3><span class="fa-num">13.2</span> Boxes, partitions and the box integral</h3>
 <p><a id="prose:12-box-integrals-nar-boxes-1"></a><span class="block-actions" data-block="prose:12-box-integrals-nar-boxes-1" data-src="folio/mathlib-analysis/12-box-integrals/nar-boxes-1.md" data-sec="Boxes, partitions and the box integral"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:12-box-integrals-nar-boxes-1"></div>
 <p><a id="thm:box-integrable"></a><span class="block-actions" data-block="thm:box-integrable" data-src="folio/mathlib-analysis/12-box-integrals/thm-box-integrable.md" data-sec="Boxes, partitions and the box integral" data-lean="MeasureTheory.IntegrableOn.hasBoxIntegral" data-lean-status="drafted"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
@@ -729,17 +812,17 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <p><a id="prose:12-box-integrals-guide-boxes"></a><span class="block-actions" data-block="prose:12-box-integrals-guide-boxes" data-src="folio/mathlib-analysis/12-box-integrals/guide-boxes.md" data-sec="Boxes, partitions and the box integral"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:12-box-integrals-guide-boxes"></div>
 <p><a id="sec:12-box-integrals-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">13.3</span> Modules</h3>
 <p><a id="prose:12-box-integrals-modules"></a><span class="block-actions" data-block="prose:12-box-integrals-modules" data-src="folio/mathlib-analysis/12-box-integrals/12-box-integrals-modules.md" data-sec="Modules"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:12-box-integrals-modules"></div>
 <p><a id="chap:analysis-back-matter"></a></p>
-<h2>Open problems and references</h2>
+<h2><span class="fa-num">14</span> Open problems and references</h2>
 <p><a id="sec:analysis-open-problems"></a></p>
-<h3>Open problems</h3>
+<h3><span class="fa-num">14.1</span> Open problems</h3>
 <p><a id="prose:analysis-open-problems"></a><span class="block-actions" data-block="prose:analysis-open-problems" data-src="folio/mathlib-analysis/back-matter/open-problems.md" data-sec="Open problems"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:analysis-open-problems"></div>
 <p><a id="sec:analysis-references"></a></p>
-<h3>References</h3>
+<h3><span class="fa-num">14.2</span> References</h3>
 <p><a id="prose:analysis-references"></a><span class="block-actions" data-block="prose:analysis-references" data-src="folio/mathlib-analysis/back-matter/references.md" data-sec="References"><a class="ba-edit" data-fa-link="edit" tabindex="0" title="Edit this block's source on GitHub">✎ edit</a><a class="ba-feedback" data-fa-link="feedback" tabindex="0" title="Give feedback on this block (opens a GitHub issue)">📣 feedback</a></span></p>
 <div class="fa-blk" data-blk="prose:analysis-references"></div>
 
@@ -750,6 +833,35 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
   const pending = new Map();
   let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A fetch that fails is tried once more before the whole document is
+  // opened instead: a dropped connection is not a reason to load 20 MB.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
   const fill = (data) => window.faKeepPlace(() => {
     for (const [label, html] of Object.entries(data)) {
       const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
@@ -762,11 +874,15 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   // Fetch fails when the page is opened from disk: the whole document is one
   // page away, so go there rather than show empty blocks.
   const load = (n) => {
-    if (!pending.has(n)) pending.set(n, fetch("../../mathlib-analysis/blocks/" + String(n).padStart(3, "0") + ".json")
-      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
-      .then(fill)
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-analysis/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => { for (const l in ix.of) if (ix.of[l] === n && !(l in d)) { stale(); break; } return d; })
       .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
-    return pending.get(n);
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
   };
   // Blocks above the target fill in after it is reached (and figures and
   // math render), pushing it down the page. So jump (not the theme's smooth
@@ -775,25 +891,36 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   // page has kept still for a few seconds.
   let unpin = () => {};
   let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
   const pin = (el) => {
     unpin();
     pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
     el.scrollIntoView({ behavior: "instant" });
     const top = el.getBoundingClientRect().top;
     let still = performance.now(), frame, lastY = scrollY;
     const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
       const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
       // A scroll that carried the target the other way is someone's own (a
       // scrollbar drag fires none of the events below, and page-layout lands
       // a link under the stuck bar): let it stand. Text growing above moves
       // the target down, and the browser's anchoring then scrolls down too.
-      if (Math.abs(dy) > 2 && dy * d < 0) return unpin();
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
       if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
       lastY = scrollY;
       if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
     };
     const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
-    const off = () => { pinned = null; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
     unpin = off;
     for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
     frame = requestAnimationFrame(hold);
@@ -807,7 +934,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     f();
     if (!t || y >= innerHeight) return;
     const d = t.getBoundingClientRect().top - y;
-    if (Math.abs(d) > 0.5) scrollBy({ top: d, behavior: "instant" });
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
   };
   window.faKeepPlace = keep;
   const blks = [...document.querySelectorAll(".fa-blk")];
@@ -865,10 +992,10 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
       const btn = ph && ph.querySelector(".fa-chap-open");
       if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
-      chapters.set(c, !ph ? Promise.resolve() : fetch("../../mathlib-analysis/chapters/" + String(c).padStart(3, "0") + ".json")
-        .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-analysis/chapters/" + String(c).padStart(3, "0") + ".json")
         .then((d) => {
           keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          for (const b of ph.querySelectorAll(".fa-blk")) if (ix.of[b.dataset.blk] === undefined) { stale(); break; }
           for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
           if (window.faMathObserve) window.faMathObserve(ph);
           ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
@@ -887,8 +1014,23 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     let id;
     try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
     if (!id) return Promise.resolve();
-    const c = ix.chap ? ix.chap.of[id] : undefined;
-    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) return loadChap(c).then(go);
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
     let n = ix.of[id] ?? ix.ids[id];
     const el = document.getElementById(id);
     const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
@@ -914,7 +1056,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
     const pump = () => {
       if (busy) return;
-      const el = chs.find((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
       if (!el) return;
       busy = true;
       loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
@@ -1700,6 +1846,30 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
         dot.style.color = st[2];
         body.append(el("p", { className: "bp-lean-status" }, [dot, el("b", { textContent: st[0] }), document.createTextNode(": " + st[1])]));
       }
+      // The rendered declaration, loaded from its KG node by the render's own
+      // script (owner, 2026-11-28: "rendered lean in familiar rendering as well
+      // as all the stats, links ... dynamically loaded from KG"). The links
+      // below stay, so the pane is useful when the node cannot be loaded.
+      if (d.leanNode && d.leanRender) {
+        const holder = el("div", { className: "bp-lean-node" });
+        body.append(holder);
+        const abs = (u) => new URL(u, location.href).href;
+        if (d.leanCss && !document.querySelector('link[data-lean-css="' + abs(d.leanCss) + '"]')) {
+          const css = el("link", { rel: "stylesheet", href: abs(d.leanCss) });
+          css.setAttribute("data-lean-css", abs(d.leanCss));
+          document.head.append(css);
+        }
+        const draw = () => window.faLeanDecl.render(holder, { node: abs(d.leanNode), fallback: d.leanMod ? { module: abs(d.leanMod), name: d.lean } : undefined, compact: true });
+        if (window.faLeanDecl) draw();
+        else {
+          holder.textContent = "Loading the rendered declaration…";
+          const s = document.createElement("script");
+          s.src = abs(d.leanRender);
+          s.onload = draw;
+          s.onerror = () => { holder.textContent = "The Lean renderer could not be loaded from " + s.src + "."; };
+          document.head.append(s);
+        }
+      }
       const links = [];
       if (d.leanDoc) links.push(el("a", { href: d.leanDoc, textContent: "📘 Open in the Lean viewer", title: "The declaration in the folio's rendered Lean (its Lean graph viewer)" }));
       if (d.leanSrc) links.push(el("a", { href: d.leanSrc, textContent: "∀ Lean source on GitHub", title: "The declaration in its .lean file" }));
@@ -1813,6 +1983,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     ".fa-block-panel .bp-copy{font:inherit;font-size:.82rem;margin:.1rem .35rem .3rem 0;padding:.3rem .6rem;border:1px solid #8886;border-radius:6px;background:none;color:inherit;cursor:pointer}" +
     ".fa-block-panel .bp-copy.ba-copied,.fa-block-panel .bp-bookmark[aria-pressed=true]{border-color:#2e7d32;background:#2e7d32;color:#fff}" +
     ".fa-block-panel .bp-pane{margin-top:1rem}.fa-block-panel .bp-pane>h4{margin:0 0 .3rem;font-size:.9rem}" +
+    ".fa-block-panel .bp-lean-node{margin:.5rem 0;padding:.5rem .6rem;border:1px solid #8885;border-radius:8px;font-size:.92em;overflow-wrap:anywhere}.fa-block-panel .bp-lean-node .lkg-sig{overflow-x:auto}" +
     ".fa-block-panel .bp-lean-decl{word-break:break-all}.fa-block-panel .bp-lean-link{display:block;margin:.5rem 0;padding:.55rem .7rem;border:1px solid #8885;border-radius:8px;text-decoration:none}.fa-block-panel .bp-lean-link:hover{border-color:var(--link,#0b5cad)}";
   const EXPLAIN = {
     suggest: ["✍ Suggest a change", "Propose new wording in an editor. It is sent as a GitHub issue with your change, and the editors decide on it."],
