@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:08-polynomials-in-one-variable-guide-degree</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-08-polynomials-in-one-variable-guide-degree</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:08-polynomials-in-one-variable-guide-degree">en/mathlib-algebra/#prose:08-polynomials-in-one-variable-guide-degree</a>.</p>
+<section class="fa-node-text">
+<p><strong>In Mathlib.</strong></p>
+<p>The degree of a nonzero polynomial is its largest exponent with a nonzero coefficient, valued in <code class="language-math math-inline">\mathbb N\cup\{-\infty\}</code> so that the zero polynomial is handled uniformly. Over an integral domain <code class="language-math math-inline">\deg(pq) = \deg p + \deg q</code>; trailing degree, monic polynomials and small-degree computations are developed alongside.</p>
+<p>Among the other modules of this part, the ones most imported elsewhere treat degree and support of univariate polynomials in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/Support.html"><code>Polynomial.Degree.Support</code></a>; theory of monic polynomials in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Monic.html"><code>Polynomial.Monic</code></a>; lemmas for calculating the degree of univariate polynomials in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/Operations.html"><code>Polynomial.Degree.Operations</code></a>; erase the leading term of a univariate polynomial in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/EraseLead.html"><code>Polynomial.EraseLead</code></a>; reverse of a univariate polynomial in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Reverse.html"><code>Polynomial.Reverse</code></a>; theory of degrees of polynomials in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/Lemmas.html"><code>Polynomial.Degree.Lemmas</code></a>. The remaining 12 are listed in the module table at the end of the chapter.</p>
+<p>Judging by what these modules import, this part rests on <a href="../../../../../en/mathlib-algebra/#sec:08-polynomials-in-one-variable-poly">polynomials in one variable</a>, <a href="../../../../../en/mathlib-algebra/#sec:08-polynomials-in-one-variable-roots">division, roots and splitting</a>, <a href="../../../../../en/mathlib-algebra/#sec:08-polynomials-in-one-variable-eval">evaluation and algebra maps</a>, <a href="../../../../../en/mathlib-algebra/#sec:10-ordered-groups-rings-and-fields-arch">archimedean structure, floor and rounding</a>; it is in turn used by <a href="../../../../../en/mathlib-algebra/#sec:08-polynomials-in-one-variable-poly">polynomials in one variable</a>, <a href="../../../../../en/mathlib-algebra/#sec:08-polynomials-in-one-variable-eval">evaluation and algebra maps</a>, <a href="../../../../../en/mathlib-algebra/#sec:08-polynomials-in-one-variable-deriv">derivatives and Taylor expansion</a>, <a href="../../../../../en/mathlib-algebra/#sec:08-polynomials-in-one-variable-roots">division, roots and splitting</a>; it draws on the <a href="../../../../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../../../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../../../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a> volumes.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/08-polynomials-in-one-variable/guide-degree.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/08-polynomials-in-one-variable/guide-degree.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:08-polynomials-in-one-variable-guide-degree</dd>

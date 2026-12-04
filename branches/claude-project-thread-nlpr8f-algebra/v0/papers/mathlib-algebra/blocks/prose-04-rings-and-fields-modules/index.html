@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,1007 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:04-rings-and-fields-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-04-rings-and-fields-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:04-rings-and-fields-modules">en/mathlib-algebra/#prose:04-rings-and-fields-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order; the threads of the <a href="../../../../../en/mathlib-algebra/#sec:04-rings-and-fields-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Algebra.AlgebraicCard</code></td>
+<td>Cardinality of algebraic numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/AlgebraicCard.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Central.Basic</code></td>
+<td>Central Algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Central/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Central.Defs</code></td>
+<td>Central Algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Central/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Central.End</code></td>
+<td><code>Module.End R M</code> is a central algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Central/End.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Central.Matrix</code></td>
+<td>The matrix algebra is a central algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Central/Matrix.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Central.TensorProduct</code></td>
+<td>Lemmas about tensor products of central algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Central/TensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Algebra</code></td>
+<td>Characteristics of algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Algebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Basic</code></td>
+<td>Characteristic of semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.CharAndCard</code></td>
+<td>Characteristic and cardinality</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/CharAndCard.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Defs</code></td>
+<td>Characteristic of semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Frobenius</code></td>
+<td>The Frobenius endomorphism</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Frobenius.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.IntermediateField</code></td>
+<td>Characteristic of intermediate fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/IntermediateField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Invertible</code></td>
+<td>Invertibility of elements given a characteristic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Invertible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Lemmas</code></td>
+<td>Characteristic of semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.LinearMaps</code></td>
+<td>Characteristic of the ring of linear Maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/LinearMaps.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.LocalRing</code></td>
+<td>Characteristics of local rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/LocalRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.MixedCharZero</code></td>
+<td>Equal and mixed characteristic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/MixedCharZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Pi</code></td>
+<td>Characteristic of semirings of functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Quotient</code></td>
+<td>Characteristic of quotient rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Reduced</code></td>
+<td>Results about characteristic p reduced rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Reduced.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Subring</code></td>
+<td>Characteristic of subrings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Subring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Synonym</code></td>
+<td>Characteristic of the order type synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Synonym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharP.Two</code></td>
+<td>Lemmas about rings of characteristic two</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharP/Two.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharZero.AddMonoidHom</code></td>
+<td>Transporting <code>CharZero</code> across injective <code>AddMonoidHom</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharZero/AddMonoidHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharZero.Defs</code></td>
+<td>Characteristic zero</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharZero/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharZero.Infinite</code></td>
+<td>A characteristic-zero semiring is infinite</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharZero/Infinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CharZero.Quotient</code></td>
+<td>Lemmas about quotients in characteristic zero</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CharZero/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.Basic</code></td>
+<td>Basic Definitions/Theorems for Continued Fractions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.Computation.ApproximationCorollaries</code></td>
+<td>Corollaries From Approximation Lemmas (<code>Algebra.ContinuedFractions.Computation.Approximations</code>)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Computation/ApproximationCorollaries.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.Computation.Approximations</code></td>
+<td>Approximations for Continued Fraction Computations (<code>GenContFract.of</code>)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Computation/Approximations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.Computation.Basic</code></td>
+<td>Computable Continued Fractions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Computation/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.Computation.CorrectnessTerminating</code></td>
+<td>Correctness of Terminating Continued Fraction Computations (<code>GenContFract.of</code>)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Computation/CorrectnessTerminating.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.Computation.TerminatesIffRat</code></td>
+<td>Termination of Continued Fraction Computations (<code>GenContFract.of</code>)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Computation/TerminatesIffRat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.Computation.Translations</code></td>
+<td>Basic Translation Lemmas Between Structures Defined for Computing Continued Fractions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Computation/Translations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.ContinuantsRecurrence</code></td>
+<td>Recurrence Lemmas for the Continuants (<code>conts</code>) Function of Continued Fractions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/ContinuantsRecurrence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.ConvergentsEquiv</code></td>
+<td>Equivalence of Recursive and Direct Computations of Convergents of Generalized Continued Fractions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/ConvergentsEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.Determinant</code></td>
+<td>Determinant Formula for Generalized Continued Fraction</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Determinant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.Euler</code></td>
+<td>Euler continued fraction</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Euler.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.TerminatedStable</code></td>
+<td>Stabilisation of gcf Computations Under Termination</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/TerminatedStable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.ContinuedFractions.Translations</code></td>
+<td>Basic Translation Lemmas Between Functions Defined for Continued Fractions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/ContinuedFractions/Translations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.CubicDiscriminant</code></td>
+<td>Cubics and discriminants</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/CubicDiscriminant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DualNumber</code></td>
+<td>Dual numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DualNumber.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DualQuaternion</code></td>
+<td>Dual quaternions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DualQuaternion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.EuclideanDomain.Basic</code></td>
+<td>Lemmas about Euclidean domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/EuclideanDomain/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.EuclideanDomain.Defs</code></td>
+<td>Euclidean domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/EuclideanDomain/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.EuclideanDomain.Field</code></td>
+<td>Instances for Euclidean domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/EuclideanDomain/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.EuclideanDomain.Int</code></td>
+<td>Instances for Euclidean domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/EuclideanDomain/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.Action.ConjAct</code></td>
+<td>Conjugation action of a field on itself</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Action/ConjAct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.Basic</code></td>
+<td>Lemmas about division (semi)rings and (semi)fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.Defs</code></td>
+<td>Division (semi)rings and (semi)fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.Equiv</code></td>
+<td>If a semiring is a field, any isomorphic semiring is also a field.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.GeomSum</code></td>
+<td>Partial sums of geometric series in a field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/GeomSum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.IsField</code></td>
+<td><code>IsField</code> predicate</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/IsField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.MinimalAxioms</code></td>
+<td>Minimal Axioms for a Field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/MinimalAxioms.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.ModEq</code></td>
+<td>Congruence modulo multiples of an element in a (semi)field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/ModEq.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.NegOnePow</code></td>
+<td>Integer powers of <code>-1</code> in a field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/NegOnePow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.Opposite</code></td>
+<td>Field structure on the multiplicative/additive opposite</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.Periodic</code></td>
+<td>Periodic functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Periodic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.Rat</code></td>
+<td>The rational numbers form a field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.Shrink</code></td>
+<td>Transfer field structures from <code>α</code> to <code>Shrink α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Shrink.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.Subfield.Basic</code></td>
+<td>Subfields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Subfield/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.Subfield.Defs</code></td>
+<td>Subfields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/Subfield/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.TransferInstance</code></td>
+<td>Transfer algebraic structures across <code>Equiv</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.ULift</code></td>
+<td>Field instances for <code>ULift</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/ULift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Field.ZMod</code></td>
+<td><code>ZMod p</code> is a field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Field/ZMod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Jordan.Basic</code></td>
+<td>Jordan rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Jordan/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.LinearRecurrence</code></td>
+<td>Linear recurrence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/LinearRecurrence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.NonAssoc.LieAdmissible.Defs</code></td>
+<td>Lie admissible rings and algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/NonAssoc/LieAdmissible/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.NonAssoc.PreLie.Basic</code></td>
+<td>Pre-Lie rings and algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/NonAssoc/PreLie/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.AlgHom</code></td>
+<td>Algebra homomorphisms between quadratic algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/AlgHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.BaseChange</code></td>
+<td>Quadratic algebras are stable under base change</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/BaseChange.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.Basic</code></td>
+<td>Quadratic algebras: involution, norm, trace, change of generator, etc.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.Defs</code></td>
+<td>Quadratic Algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.Discr</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Discr.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.Discriminant</code></td>
+<td>Discriminant of a quadratic algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Discriminant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.Int</code></td>
+<td>Quadratic algebras over <code>ℤ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.Integral</code></td>
+<td>Integral elements of quadratic algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Integral.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.IsQuadraticExtension</code></td>
+<td>Quadratic algebras and quadratic extensions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/IsQuadraticExtension.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.NormDeterminant</code></td>
+<td>Quadratic Algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/NormDeterminant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticAlgebra.Rat</code></td>
+<td>Quadratic algebras over <code>ℚ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuadraticDiscriminant</code></td>
+<td>Quadratic discriminants and roots of a quadratic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticDiscriminant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Quaternion</code></td>
+<td>Quaternions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Quaternion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.QuaternionBasis</code></td>
+<td>Basis on a quaternion-like algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuaternionBasis.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.Basic</code></td>
+<td>Group action on rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.ConjAct</code></td>
+<td>Conjugation action of a ring on itself</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/ConjAct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.End</code></td>
+<td>Ring automorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/End.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.Field</code></td>
+<td>Group action on fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.Group</code></td>
+<td>If a group acts multiplicatively on a semiring, each group element acts by a ring automorphism.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/Group.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.Invariant</code></td>
+<td>Subrings invariant under an action</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/Invariant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.Pointwise.Finset</code></td>
+<td>Pointwise actions on sets in a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/Pointwise/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.Pointwise.Set</code></td>
+<td>Pointwise operations of sets in a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/Pointwise/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.Rat</code></td>
+<td>Actions by nonnegative rational numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.Submonoid</code></td>
+<td>The subgroup of fixed points of an action</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/Submonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Action.Subobjects</code></td>
+<td>Instances of <code>MulSemiringAction</code> for subobjects</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Action/Subobjects.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.AddAut</code></td>
+<td>Multiplication on the left/right as additive automorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/AddAut.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Associated</code></td>
+<td>Associated elements in rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Associated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Associator</code></td>
+<td>Associator in a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Associator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Aut</code></td>
+<td>Ring automorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Aut.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Basic</code></td>
+<td>Semirings and rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.BooleanRing</code></td>
+<td>Boolean rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/BooleanRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Center</code></td>
+<td>Centers of rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Center.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Centralizer</code></td>
+<td>Centralizers of rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Centralizer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.CentroidHom</code></td>
+<td>Centroid homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/CentroidHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.CharZero</code></td>
+<td>Characteristic zero rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/CharZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Commute</code></td>
+<td>Semirings and rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Commute.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.CompTypeclasses</code></td>
+<td>Propositional typeclasses on several ring homs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/CompTypeclasses.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Defs</code></td>
+<td>Semirings and rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Divisibility.Basic</code></td>
+<td>Lemmas about divisibility in rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Divisibility/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Divisibility.Lemmas</code></td>
+<td>Lemmas about divisibility in rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Divisibility/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Equiv</code></td>
+<td>(Semi)ring equivs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Ext</code></td>
+<td>Extensionality lemmas for rings and similar structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Ext.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Fin</code></td>
+<td>Rings and <code>Fin</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.FunLike</code></td>
+<td>Ring instances for <code>FunLike</code> types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/FunLike.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.GeomSum</code></td>
+<td>Partial sums of geometric series in a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/GeomSum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.GrindInstances</code></td>
+<td>Instances for <code>grind</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/GrindInstances.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Hom.Defs</code></td>
+<td>Homomorphisms of semirings and rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Hom/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Hom.InjSurj</code></td>
+<td>Pulling back rings along injective maps, and pushing them forward along surjective maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Hom/InjSurj.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Idempotent</code></td>
+<td>Idempotent elements of a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Idempotent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Identities</code></td>
+<td>Identities</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Identities.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.InjSurj</code></td>
+<td>Pulling back rings along injective maps, and pushing them forward along surjective maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/InjSurj.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Int.Defs</code></td>
+<td>The integers are a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Int/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Int.Field</code></td>
+<td><code>ℤ</code> is not a field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Int/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Int.Parity</code></td>
+<td>Basic parity lemmas for the ring <code>ℤ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Int/Parity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Int.Units</code></td>
+<td>Basic lemmas for <code>ℤˣ</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Int/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Invertible</code></td>
+<td>Theorems about additively and multiplicatively invertible elements in rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Invertible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.IsFormallyReal</code></td>
+<td>Formally real rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/IsFormallyReal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.MinimalAxioms</code></td>
+<td>Minimal Axioms for a Ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/MinimalAxioms.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Nat</code></td>
+<td>The natural numbers form a semiring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.NegOnePow</code></td>
+<td>Integer powers of (-1)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/NegOnePow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.NonZeroDivisors</code></td>
+<td>Non-zero divisors in a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/NonZeroDivisors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Opposite</code></td>
+<td>Ring structures on the multiplicative opposite</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.PUnit</code></td>
+<td><code>PUnit</code> is a commutative ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/PUnit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Parity</code></td>
+<td>Even and odd elements in rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Parity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Periodic</code></td>
+<td>Periodicity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Periodic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Pi</code></td>
+<td>Pi instances for ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Pointwise.Finset</code></td>
+<td>Pointwise operations of sets in a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Pointwise/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Pointwise.Set</code></td>
+<td>Pointwise operations of sets in a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Pointwise/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Prod</code></td>
+<td>Semiring, ring etc. structures on <code>R × S</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Rat</code></td>
+<td>The rational numbers are a commutative ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Regular</code></td>
+<td>Lemmas about regular elements in rings.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Regular.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Semiconj</code></td>
+<td>Semirings and rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Semiconj.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Semireal.Defs</code></td>
+<td>Semireal rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Semireal/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Shrink</code></td>
+<td>Transfer ring structures from <code>α</code> to <code>Shrink α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Shrink.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subgroup</code></td>
+<td>Additive subgroups of rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subgroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Submonoid.Basic</code></td>
+<td>Lemmas about additive closures of <code>Subsemigroup</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Submonoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Submonoid.Pointwise</code></td>
+<td>Elementwise monoid structure of additive submonoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Submonoid/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subring.Basic</code></td>
+<td>Subrings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subring/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subring.Defs</code></td>
+<td>Subrings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subring/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subring.IntPolynomial</code></td>
+<td>Polynomials over subrings.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subring/IntPolynomial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subring.MulOpposite</code></td>
+<td>Subring of opposite rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subring/MulOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subring.Order</code></td>
+<td>Subrings of ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subring/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subring.Pointwise</code></td>
+<td>Pointwise instances on <code>Subring</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subring/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subring.Units</code></td>
+<td>Unit subgroups of a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subring/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subsemiring.Basic</code></td>
+<td>Bundled subsemirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subsemiring/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subsemiring.Defs</code></td>
+<td>Bundled subsemirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subsemiring/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subsemiring.MulOpposite</code></td>
+<td>Subsemiring of opposite semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subsemiring/MulOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subsemiring.Order</code></td>
+<td><code>Order</code>ed instances for <code>SubsemiringClass</code> and <code>Subsemiring</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subsemiring/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subsemiring.Pointwise</code></td>
+<td>Pointwise instances on <code>Subsemiring</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subsemiring/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Subsemiring.Support</code></td>
+<td>Supports of subsemirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Subsemiring/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.SumsOfSquares</code></td>
+<td>Sums of squares</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/SumsOfSquares.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Torsion</code></td>
+<td>Torsion-free rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Torsion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.TransferInstance</code></td>
+<td>Transfer algebraic structures across <code>Equiv</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.ULift</code></td>
+<td><code>ULift</code> instances for ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/ULift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.Units</code></td>
+<td>Units in semirings and rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Ring.WithZero</code></td>
+<td>Adjoining a zero to a semiring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Ring/WithZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.RingQuot</code></td>
+<td>Quotients of semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/RingQuot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Basic</code></td>
+<td>Star monoids, rings, and modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.BigOperators</code></td>
+<td>Big-operators lemmas about <code>star</code> algebraic operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.CHSH</code></td>
+<td>The Clauser-Horne-Shimony-Holt inequality and Tsirelson's inequality.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/CHSH.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Center</code></td>
+<td><code>Set.center</code>, <code>Set.centralizer</code> and the <code>star</code> operation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Center.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.CentroidHom</code></td>
+<td>Centroid homomorphisms on Star Rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/CentroidHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Conjneg</code></td>
+<td>Conjugation-negation operator</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Conjneg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Free</code></td>
+<td>A *-algebra structure on the free algebra.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Free.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.LinearMap</code></td>
+<td>Intrinsic star operation on linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/LinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Module</code></td>
+<td>The star operation, bundled as a star-linear equiv</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.MonoidHom</code></td>
+<td>Morphisms of star monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/MonoidHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.NonUnitalSubalgebra</code></td>
+<td>Non-unital Star Subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/NonUnitalSubalgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.NonUnitalSubsemiring</code></td>
+<td>Non-unital Star Subsemirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/NonUnitalSubsemiring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Orthogonal</code></td>
+<td>Star-orthogonality</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Orthogonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Pi</code></td>
+<td>Basic Results about Star on Pi Types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Pointwise</code></td>
+<td>Pointwise star operation on sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Prod</code></td>
+<td>Basic Results about Star on Product Type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Rat</code></td>
+<td>*-ring structure on <code>ℚ</code> and <code>ℚ≥0</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.RingQuot</code></td>
+<td>The *-ring structure on suitable quotients of a *-ring.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/RingQuot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.SelfAdjoint</code></td>
+<td>Self-adjoint, skew-adjoint and normal elements of a star additive group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/SelfAdjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.StarAlgHom</code></td>
+<td>Morphisms of star algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/StarAlgHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.StarProjection</code></td>
+<td>Star projections</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/StarProjection.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.StarRingHom</code></td>
+<td>Morphisms of star rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/StarRingHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Subalgebra</code></td>
+<td>Star subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Subalgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Subsemiring</code></td>
+<td>Star subrings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Subsemiring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.TensorProduct</code></td>
+<td>The star structure on tensor products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/TensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.TransferInstance</code></td>
+<td>Transfer star (algebraic) structures across <code>Equiv</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.Unitary</code></td>
+<td>Unitary elements of a star monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/Unitary.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Star.UnitaryStarAlgAut</code></td>
+<td>The ⋆-algebra automorphism given by a unitary element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Star/UnitaryStarAlgAut.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.TrivSqZeroExt.Basic</code></td>
+<td>Trivial Square-Zero Extension</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/TrivSqZeroExt/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.TrivSqZeroExt.Ideal</code></td>
+<td>The square zero ideal of the trivial square-zero extension</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/TrivSqZeroExt/Ideal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.WithConv</code></td>
+<td>Type synonym for linear map convolutive ring and intrinsic star</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/WithConv.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/04-rings-and-fields/04-rings-and-fields-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/04-rings-and-fields/04-rings-and-fields-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:04-rings-and-fields-modules</dd>

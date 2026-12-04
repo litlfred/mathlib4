@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,342 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:11-lie-algebras-and-lie-rinehart-algebras-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-11-lie-algebras-and-lie-rinehart-algebras-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:11-lie-algebras-and-lie-rinehart-algebras-modules">en/mathlib-algebra/#prose:11-lie-algebras-and-lie-rinehart-algebras-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order; the threads of the <a href="../../../../../en/mathlib-algebra/#sec:11-lie-algebras-and-lie-rinehart-algebras-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Abelian</code></td>
+<td>Trivial Lie modules and Abelian Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Abelian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.AdjointAction.Basic</code></td>
+<td>Properties of the adjoint action</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/AdjointAction/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.AdjointAction.Derivation</code></td>
+<td>Adjoint action of a Lie algebra on itself</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/AdjointAction/Derivation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.AdjointAction.JordanChevalley</code></td>
+<td>Jordan–Chevalley decomposition and the adjoint action</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/AdjointAction/JordanChevalley.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.BaseChange</code></td>
+<td>Extension and restriction of scalars for Lie algebras and Lie modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/BaseChange.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Basic</code></td>
+<td>Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Basis</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basis.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Basis.Base</code></td>
+<td>The root system base associated to a Lie algebra basis</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basis/Base.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Basis.Basic</code></td>
+<td>Bases of semisimple Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basis/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Basis.Prod</code></td>
+<td>Products of bases Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basis/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.CartanCriterion</code></td>
+<td>Cartan's criteria</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/CartanCriterion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.CartanExists</code></td>
+<td>Existence of Cartan subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/CartanExists.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.CartanSubalgebra</code></td>
+<td>Cartan subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/CartanSubalgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Character</code></td>
+<td>Characters of Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Character.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Classical</code></td>
+<td>Classical Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Classical.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Cochain</code></td>
+<td>Lie algebra cohomology in low degree</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Cochain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Derivation.BaseChange</code></td>
+<td>LieDerivations of a Lie algebra created through BaseChange</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Derivation/BaseChange.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Derivation.Basic</code></td>
+<td>Lie derivations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Derivation/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Derivation.Killing</code></td>
+<td>Derivations of finite-dimensional Killing Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Derivation/Killing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.DirectSum</code></td>
+<td>Direct sums of Lie algebras and Lie modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/DirectSum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Engel</code></td>
+<td>Engel's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Engel.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.EngelSubalgebra</code></td>
+<td>Engel subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/EngelSubalgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Extension</code></td>
+<td>Extensions of Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Extension.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Free</code></td>
+<td>Free Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Free.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Graded</code></td>
+<td>Graded Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Graded.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Ideal</code></td>
+<td>Lie Ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Ideal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.IdealOperations</code></td>
+<td>Ideal operations for Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/IdealOperations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.InvariantForm</code></td>
+<td>Lie algebras with non-degenerate invariant bilinear forms are semisimple</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/InvariantForm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Killing</code></td>
+<td>Lie algebras with non-degenerate Killing forms.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Killing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.LieTheorem</code></td>
+<td>Lie's theorem for Solvable Lie algebras.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/LieTheorem.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Loop</code></td>
+<td>Loop Lie algebras and their central extensions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Loop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Matrix</code></td>
+<td>Lie algebras of matrices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Matrix.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Nilpotent</code></td>
+<td>Nilpotent Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Nilpotent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.NonUnitalNonAssocAlgebra</code></td>
+<td>Lie algebras as non-unital, non-associative algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/NonUnitalNonAssocAlgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Normalizer</code></td>
+<td>The normalizer of Lie submodules and subalgebras.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Normalizer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.OfAssociative</code></td>
+<td>Lie algebras of associative algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/OfAssociative.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Prod</code></td>
+<td>Products of Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Quotient</code></td>
+<td>Quotients of Lie algebras and Lie modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Rank</code></td>
+<td>Rank of a Lie algebra and regular elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Rank.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.SemiDirect</code></td>
+<td>Semi-direct products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/SemiDirect.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Semisimple.Basic</code></td>
+<td>Semisimple Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Semisimple/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Semisimple.Defs</code></td>
+<td>Semisimple Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Semisimple/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Semisimple.Lemmas</code></td>
+<td>Lemmas about semisimple Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Semisimple/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.SerreConstruction</code></td>
+<td>Serre construction of Lie algebras from Cartan matrices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/SerreConstruction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.SkewAdjoint</code></td>
+<td>Lie algebras of skew-adjoint endomorphisms of a bilinear form</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/SkewAdjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Sl2</code></td>
+<td>The Lie algebra <code>sl₂</code> and its representations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Sl2.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Solvable</code></td>
+<td>Solvable Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Solvable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Subalgebra</code></td>
+<td>Lie subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Subalgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Submodule</code></td>
+<td>Lie submodules of a Lie algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Submodule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.TensorProduct</code></td>
+<td>Tensor products of Lie modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/TensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.TraceForm</code></td>
+<td>The trace and Killing forms of a Lie algebra.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/TraceForm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.TransferInstance</code></td>
+<td>Transfer Lie brackets along AddEquiv, LinearEquiv and Equiv</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.UniversalEnveloping</code></td>
+<td>Universal enveloping algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/UniversalEnveloping.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Weights.Basic</code></td>
+<td>Weight spaces of Lie modules of nilpotent Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Weights/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Weights.Cartan</code></td>
+<td>Weights and roots of Lie modules and Lie algebras with respect to Cartan subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Weights/Cartan.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Weights.Chain</code></td>
+<td>Chains of roots and weights</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Weights/Chain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Weights.IsSimple</code></td>
+<td>Lie ideals, invariant root submodules, and simple Lie algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Weights/IsSimple.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Weights.Killing</code></td>
+<td>Roots of Lie algebras with non-degenerate Killing forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Weights/Killing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Weights.Linear</code></td>
+<td>Lie modules with linear weights</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Weights/Linear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Lie.Weights.RootSystem</code></td>
+<td>The root system associated with a Lie algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Weights/RootSystem.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.LieRinehartAlgebra.Defs</code></td>
+<td>Lie-Rinehart algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/LieRinehartAlgebra/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.LieRinehartAlgebra.Quotient</code></td>
+<td>Quotients of Lie-Rinehart algebras by strict Lie-Rinehart ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/LieRinehartAlgebra/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.LieRinehartAlgebra.StrictIdeal</code></td>
+<td>Lie-Rinehart ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/LieRinehartAlgebra/StrictIdeal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.LieRinehartAlgebra.Subalgebra</code></td>
+<td>Lie-Rinehart subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/LieRinehartAlgebra/Subalgebra.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/11-lie-algebras-and-lie-rinehart-algebras/11-lie-algebras-and-lie-rinehart-algebras-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/11-lie-algebras-and-lie-rinehart-algebras/11-lie-algebras-and-lie-rinehart-algebras-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:11-lie-algebras-and-lie-rinehart-algebras-modules</dd>

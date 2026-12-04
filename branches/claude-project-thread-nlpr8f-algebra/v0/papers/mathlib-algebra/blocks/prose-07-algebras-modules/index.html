@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,372 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:07-algebras-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-07-algebras-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:07-algebras-modules">en/mathlib-algebra/#prose:07-algebras-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order; the threads of the <a href="../../../../../en/mathlib-algebra/#sec:07-algebras-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Basic</code></td>
+<td>Further basic results about <code>Algebra</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Bilinear</code></td>
+<td>Facts about algebras involving bilinear maps and tensor products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Bilinear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Defs</code></td>
+<td>Algebras over commutative semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Epi</code></td>
+<td>Algebras which are commutative ring epimorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Epi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Equiv</code></td>
+<td>Isomorphisms of <code>R</code>-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Field</code></td>
+<td>Facts about <code>algebraMap</code> when the coefficient ring is a field.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Hom</code></td>
+<td>Homomorphisms of <code>R</code>-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Hom.Rat</code></td>
+<td>Homomorphisms of <code>ℚ</code>-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Hom/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.IsSimpleRing</code></td>
+<td>Facts about algebras when the coefficient ring is a simple ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/IsSimpleRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.NonUnitalHom</code></td>
+<td>Morphisms of non-unital algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/NonUnitalHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.NonUnitalSubalgebra</code></td>
+<td>Non-unital Subalgebras over Commutative Semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/NonUnitalSubalgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Operations</code></td>
+<td>Multiplication and division of submodules of an algebra.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Operations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Opposite</code></td>
+<td>Algebra structures on the multiplicative opposite</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Pi</code></td>
+<td>The R-algebra structure on families of R-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Prod</code></td>
+<td>The R-algebra structure on products of R-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Rat</code></td>
+<td>Further basic results about <code>Algebra</code>'s over <code>ℚ</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.RestrictScalars</code></td>
+<td>The <code>RestrictScalars</code> type alias</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/RestrictScalars.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Shrink</code></td>
+<td>Transfer module and algebra structures from <code>α</code> to <code>Shrink α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Shrink.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Spectrum.Basic</code></td>
+<td>Spectrum of an element in an algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Spectrum/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Spectrum.Pi</code></td>
+<td>Spectrum and quasispectrum of products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Spectrum/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Spectrum.Quasispectrum</code></td>
+<td>Quasiregularity and quasispectrum</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Spectrum/Quasispectrum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.StrictPositivity</code></td>
+<td>Strictly positive elements of an algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/StrictPositivity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Basic</code></td>
+<td>Subalgebras over Commutative Semiring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Centralizer</code></td>
+<td>Properties of centers and centralizers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Centralizer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Directed</code></td>
+<td>Subalgebras and directed Unions of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Directed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.IsSimpleOrder</code></td>
+<td>Subalgebras of an algebra of prime dimension</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/IsSimpleOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Lattice</code></td>
+<td>Complete lattice structure of subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Matrix</code></td>
+<td>Matrix subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Matrix.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.MulOpposite</code></td>
+<td>Subalgebras of opposite rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/MulOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Operations</code></td>
+<td>More operations on subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Operations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Order</code></td>
+<td>Order instances on subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Pi</code></td>
+<td>Products of subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Pointwise</code></td>
+<td>Pointwise actions on subalgebras.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Prod</code></td>
+<td>Products of subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Rank</code></td>
+<td>Some results on the ranks of subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Rank.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Tower</code></td>
+<td>Subalgebras in towers of algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Tower.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Subalgebra.Unitization</code></td>
+<td>Relating unital and non-unital substructures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Subalgebra/Unitization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Tower</code></td>
+<td>Towers of algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Tower.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.TransferInstance</code></td>
+<td>Transfer algebraic structures across <code>Equiv</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.Unitization</code></td>
+<td>Unitization of a non-unital algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/Unitization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Algebra.ZMod</code></td>
+<td>The <code>ZMod n</code>-algebra structure on rings whose characteristic divides <code>n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Algebra/ZMod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Azumaya.Basic</code></td>
+<td>Basic properties of Azumaya algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Azumaya/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Azumaya.Defs</code></td>
+<td>Azumaya Algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Azumaya/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Azumaya.Matrix</code></td>
+<td>Matrix algebra is an Azumaya algebra over R</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Azumaya/Matrix.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.BrauerGroup.Defs</code></td>
+<td>Definition of Brauer group of a field K</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/BrauerGroup/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FreeAlgebra</code></td>
+<td>Free Algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FreeAlgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FreeAlgebra.Cardinality</code></td>
+<td>Cardinality of free algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FreeAlgebra/Cardinality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FreeNonUnitalNonAssocAlgebra</code></td>
+<td>Free algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FreeNonUnitalNonAssocAlgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Basic</code></td>
+<td>Algebra structure on monoid algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Cardinal</code></td>
+<td>Cardinality of monoid algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Cardinal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Defs</code></td>
+<td>Monoid algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Degree</code></td>
+<td>Lemmas about the <code>sup</code> and <code>inf</code> of the support of <code>AddMonoidAlgebra</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Degree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Division</code></td>
+<td>Division of <code>AddMonoidAlgebra</code> by monomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Division.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Grading</code></td>
+<td>Internal grading of an <code>AddMonoidAlgebra</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Grading.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Ideal</code></td>
+<td>Lemmas about ideals of <code>MonoidAlgebra</code> and <code>AddMonoidAlgebra</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Ideal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Lift</code></td>
+<td>Lifting monoid algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Lift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.MapDomain</code></td>
+<td>Maps of monoid algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/MapDomain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Module</code></td>
+<td>Module structure on monoid algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.NoZeroDivisors</code></td>
+<td>Variations on non-zero divisors in <code>AddMonoidAlgebra</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/NoZeroDivisors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Opposite</code></td>
+<td>Monoid algebras and the opposite ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.PointwiseSMul</code></td>
+<td>Scalar multiplication by (additive) monoid rings on formal functions.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/PointwiseSMul.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.Support</code></td>
+<td>Lemmas about the support of a finitely supported function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MonoidAlgebra.ToDirectSum</code></td>
+<td>Conversion between <code>AddMonoidAlgebra</code> and homogeneous <code>DirectSum</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MonoidAlgebra/ToDirectSum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.SkewMonoidAlgebra.Basic</code></td>
+<td>Skew Monoid Algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/SkewMonoidAlgebra/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.SkewMonoidAlgebra.Lift</code></td>
+<td>Lemmas about different kinds of "lifts" to <code>SkewMonoidAlgebra</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/SkewMonoidAlgebra/Lift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.SkewMonoidAlgebra.Single</code></td>
+<td>Modifying skew monoid algebra at exactly one point</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/SkewMonoidAlgebra/Single.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.SkewMonoidAlgebra.Support</code></td>
+<td>Lemmas about the support of an element of a skew monoid algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/SkewMonoidAlgebra/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.TotalMonoidAlgebra.Defs</code></td>
+<td>Total Monoid Algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/TotalMonoidAlgebra/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Vertex.HVertexOperator</code></td>
+<td>Vertex operators</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Vertex/HVertexOperator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Vertex.VertexOperator</code></td>
+<td>Vertex operators</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Vertex/VertexOperator.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/07-algebras/07-algebras-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/07-algebras/07-algebras-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:07-algebras-modules</dd>

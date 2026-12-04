@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,22 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:introduction</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-introduction</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:introduction">en/mathlib-algebra/#prose:introduction</a>.</p>
+<section class="fa-node-text">
+<h2>Motivation</h2>
+<p>Algebra studies operations and the laws they obey. The same few structures (groups, rings, modules) appear in number theory, geometry, topology and physics, so a fact proved once from the axioms is available everywhere. A formal library makes that economy literal: Mathlib proves each lemma under the weakest hypotheses that make it true, and the rest of the library reuses it. This volume is a guided reading of that library, in the order a textbook would use rather than the order of its files.</p>
+<h2>Key results</h2>
+<p>The volume moves from one law of composition to two, and then to the structures built on rings. In a group, <a href="../../../../../en/mathlib-algebra/#thm:mul-inv-rev">the inverse of a product reverses the order</a> and <a href="../../../../../en/mathlib-algebra/#thm:mul-left-cancel">equal products cancel</a> (chapter 1); in a ring the <a href="../../../../../en/mathlib-algebra/#thm:neg-mul-neg">rule of signs</a> <code class="language-math math-inline">(-a)(-b) = ab</code> follows from distributivity alone (chapter 4). With both operations available, the classical closed forms for finite sums, <a href="../../../../../en/mathlib-algebra/#thm:gauss-sum">Gauss's formula</a> and <a href="../../../../../en/mathlib-algebra/#thm:geom-sum">the geometric sum</a>, are proved by splitting off the last term (chapter 5). Polynomials in one variable are controlled by degree: <a href="../../../../../en/mathlib-algebra/#lem:degree-mul">degrees add</a>, which makes <a href="../../../../../en/mathlib-algebra/#thm:division-monic">division with remainder</a> possible, which gives <a href="../../../../../en/mathlib-algebra/#thm:factor-theorem">the factor theorem</a>, which bounds <a href="../../../../../en/mathlib-algebra/#thm:card-roots">the number of roots by the degree</a> (chapter 8). In several variables, polynomial rings are the free commutative algebras, characterised by <a href="../../../../../en/mathlib-algebra/#thm:mv-universal">their universal property</a> (chapter 9). Order brings <a href="../../../../../en/mathlib-algebra/#thm:cauchy-schwarz">the Cauchy–Schwarz inequality</a> for finite sums (chapter 10), the commutator brings <a href="../../../../../en/mathlib-algebra/#thm:jacobi">the Jacobi identity</a> of Lie algebras (chapter 11), and exact sequences bring <a href="../../../../../en/mathlib-algebra/#thm:snake">the snake lemma</a> and <a href="../../../../../en/mathlib-algebra/#thm:homology-exact">exactness in homology</a> (chapter 12).</p>
+<h2>How to read this volume</h2>
+<p>Each chapter opens with an overview, then follows its threads one at a time. A thread introduces each definition and result where the story needs it, with a paragraph before saying why it is needed and one after saying what it gives and where it leads, and ends by describing in prose the Mathlib modules that carry it. A table of all the chapter's modules, linked to the Lean documentation, closes the chapter. The <a href="../../../../../en/mathlib-algebra/#prose:algebra-open-problems">closing chapter</a> lists open problems and references.</p>
+<h2>How this volume is made</h2>
+<p>This volume narrates Mathlib's <code>Algebra</code> library at revision <code>22d79a1</code>: 1407 modules arranged in 13 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007); Bourbaki, <em>Groupes et algèbres de Lie</em>, chap. I–IX (Hermann 1971–75; Masson 1982; Springer 2006–07); E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition).</p>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/Algebra/structure.md"><code>folio/Algebra/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/front-matter/introduction.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/front-matter/introduction.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:introduction</dd>

@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,822 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:12-complexes-homology-and-derived-functors-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-12-complexes-homology-and-derived-functors-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:12-complexes-homology-and-derived-functors-modules">en/mathlib-algebra/#prose:12-complexes-homology-and-derived-functors-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order; the threads of the <a href="../../../../../en/mathlib-algebra/#sec:12-complexes-homology-and-derived-functors-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Additive</code></td>
+<td>Homology is an additive functor</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Additive.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.AlternatingConst</code></td>
+<td>The alternating constant complex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/AlternatingConst.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Augment</code></td>
+<td>Augmentation and truncation of <code>ℕ</code>-indexed (co)chain complexes.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Augment.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Bifunctor</code></td>
+<td>The action of a bifunctor on homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Bifunctor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.BifunctorAssociator</code></td>
+<td>The associator for actions of bifunctors on homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/BifunctorAssociator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.BifunctorFlip</code></td>
+<td>Action of the flip of a bifunctor on homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/BifunctorFlip.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.BifunctorHomotopy</code></td>
+<td>The action of a bifunctor on homological complexes factors through homotopies</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/BifunctorHomotopy.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.BifunctorShift</code></td>
+<td>Behavior of the action of a bifunctor on cochain complexes with respect to shifts</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/BifunctorShift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.CochainComplexMinus</code></td>
+<td>Bounded above cochain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/CochainComplexMinus.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.CochainComplexOpposite</code></td>
+<td>Opposite categories of cochain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/CochainComplexOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.CochainComplexPlus</code></td>
+<td>Bounded below cochain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/CochainComplexPlus.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.CommSq</code></td>
+<td>Relation between pullback/pushout squares and kernel/cokernel sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/CommSq.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ComplexShape</code></td>
+<td>Shapes of homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ComplexShape.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ComplexShapeSigns</code></td>
+<td>Signs in constructions on homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ComplexShapeSigns.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ConcreteCategory</code></td>
+<td>Homology of complexes in concrete categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ConcreteCategory.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Basic</code></td>
+<td>The derived category of an abelian category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.DerivabilityStructureInjectives</code></td>
+<td>The injective derivability structure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/DerivabilityStructureInjectives.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.ExactFunctor</code></td>
+<td>An exact functor induces a functor on derived categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/ExactFunctor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Ext.Basic</code></td>
+<td>Ext groups in abelian categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Ext/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughInjectives</code></td>
+<td>Smallness of Ext-groups from the existence of enough injectives</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughInjectives.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Ext.EnoughProjectives</code></td>
+<td>Smallness of Ext-groups from the existence of enough projectives</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Ext/EnoughProjectives.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Ext.ExactSequences</code></td>
+<td>Long exact sequences of <code>Ext</code>-groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExactSequences.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Ext.ExtClass</code></td>
+<td>The Ext class of a short exact sequence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Ext/ExtClass.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Ext.Linear</code></td>
+<td>Ext-modules in linear categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Ext/Linear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Ext.Map</code></td>
+<td>Map between Ext groups induced by an exact functor</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Ext/Map.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Ext.MapAdjunction</code></td>
+<td>Adjunctions between exact functors and Ext-groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Ext/MapAdjunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Ext.MapBijective</code></td>
+<td>Bijections Between Ext</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Ext/MapBijective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Ext.TStructure</code></td>
+<td>Morphisms between bounded complexes are small</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Ext/TStructure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Fractions</code></td>
+<td>Calculus of fractions in the derived category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Fractions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.FullyFaithful</code></td>
+<td>The fully faithful embedding of the abelian category in its derived category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/FullyFaithful.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.HomologySequence</code></td>
+<td>The homology sequence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/HomologySequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.KInjective</code></td>
+<td>Morphisms to K-injective complexes in the derived category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/KInjective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.KProjective</code></td>
+<td>Morphisms from K-projective complexes in the derived category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/KProjective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Linear</code></td>
+<td>The derived category of a linear abelian category is linear</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Linear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.Plus</code></td>
+<td>The bounded below derived category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/Plus.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.RightDerivedFunctorPlus</code></td>
+<td>The right derived functor on the bounded below derived category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/RightDerivedFunctorPlus.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.ShortExact</code></td>
+<td>The distinguished triangle attached to a short exact sequence of cochain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/ShortExact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.SingleTriangle</code></td>
+<td>The distinguished triangle of a short exact sequence in an abelian category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/SingleTriangle.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.SmallShiftedHom</code></td>
+<td>Cohomology of <code>HomComplex</code> and morphisms in the derived category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/SmallShiftedHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DerivedCategory.TStructure</code></td>
+<td>The canonical t-structure on the derived category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DerivedCategory/TStructure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.DifferentialObject</code></td>
+<td>Homological complexes are differential graded objects.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/DifferentialObject.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Double</code></td>
+<td>A homological complex lying in two degrees</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Double.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.AreComplementary</code></td>
+<td>Complementary embeddings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/AreComplementary.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.Basic</code></td>
+<td>Embeddings of complex shapes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.Boundary</code></td>
+<td>Boundary of an embedding of complex shapes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/Boundary.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.CochainComplex</code></td>
+<td>Truncations on cochain complexes indexed by the integers.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/CochainComplex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.Connect</code></td>
+<td>Connecting a chain complex and a cochain complex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/Connect.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.Extend</code></td>
+<td>The extension of a homological complex by an embedding of complex shapes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/Extend.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.ExtendHomology</code></td>
+<td>Homology of the extension of a homological complex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/ExtendHomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.ExtendHomotopy</code></td>
+<td>The extension functor on the homotopy categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/ExtendHomotopy.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.HomEquiv</code></td>
+<td>Relations between <code>extend</code> and <code>restriction</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/HomEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.IsSupported</code></td>
+<td>Support of homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/IsSupported.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.Restriction</code></td>
+<td>The restriction functor of an embedding of complex shapes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/Restriction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.RestrictionHomology</code></td>
+<td>The homology of a restriction</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/RestrictionHomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.Splitting</code></td>
+<td>Extension of degreewise splittings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/Splitting.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.StupidTrunc</code></td>
+<td>The stupid truncation of homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/StupidTrunc.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.TruncGE</code></td>
+<td>The canonical truncation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/TruncGE.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.TruncGEHomology</code></td>
+<td>The homology of a canonical truncation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/TruncGEHomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.TruncLE</code></td>
+<td>The canonical truncation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/TruncLE.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Embedding.TruncLEHomology</code></td>
+<td>The homology of a canonical truncation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Embedding/TruncLEHomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.EulerCharacteristic</code></td>
+<td>Euler characteristic of homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/EulerCharacteristic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ExactSequence</code></td>
+<td>Exact sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ExactSequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ExactSequenceFour</code></td>
+<td>Exact sequences with four terms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ExactSequenceFour.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Factorizations.Basic</code></td>
+<td>Basic definitions for factorization lemmas</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Factorizations/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Factorizations.CM5a</code></td>
+<td>Factorization lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Factorizations/CM5a.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Factorizations.CM5b</code></td>
+<td>Factorization lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Factorizations/CM5b.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.FullSubcategory</code></td>
+<td>Homological complexes in full subcategories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/FullSubcategory.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Functor</code></td>
+<td>Complexes in functor categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Functor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.GrothendieckAbelian</code></td>
+<td>Homological complexes in a Grothendieck abelian category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/GrothendieckAbelian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HasNoLoop</code></td>
+<td>Complex shapes with no loop</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HasNoLoop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomologicalBicomplex</code></td>
+<td>Bicomplexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomologicalBicomplex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomologicalComplex</code></td>
+<td>Homological complexes.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomologicalComplex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomologicalComplexAbelian</code></td>
+<td>THe category of homological complexes is abelian</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomologicalComplexAbelian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomologicalComplexBiprod</code></td>
+<td>Binary biproducts of homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomologicalComplexBiprod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomologicalComplexKernels</code></td>
+<td>Kernels and cokernels in categories of homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomologicalComplexKernels.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomologicalComplexLimits</code></td>
+<td>Limits and colimits in the category of homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomologicalComplexLimits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomologicalComplexLimitsEventuallyConstant</code></td>
+<td>Limits of degreewise eventually constant systems</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomologicalComplexLimitsEventuallyConstant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomologySequence</code></td>
+<td>The homology sequence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomologySequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomologySequenceLemmas</code></td>
+<td>Consequences of the homology sequence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomologySequenceLemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Homotopy</code></td>
+<td>Chain homotopies</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Homotopy.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory</code></td>
+<td>The homotopy category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.Acyclic</code></td>
+<td>The triangulated subcategory of acyclic complex in the homotopy category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/Acyclic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.ChainComplex</code></td>
+<td>Homotopy equivalences between chain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/ChainComplex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.DegreewiseSplit</code></td>
+<td>Degreewise split exact sequences of cochain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/DegreewiseSplit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.HomComplex</code></td>
+<td>The cochain complex of homomorphisms between cochain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/HomComplex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.HomComplexCohomology</code></td>
+<td>Cohomology of the hom complex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/HomComplexCohomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.HomComplexInduction</code></td>
+<td>Construction of cochains by induction</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/HomComplexInduction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.HomComplexIsStrictlyGE</code></td>
+<td>Conditions under which the complex of morphisms is bounded below</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/HomComplexIsStrictlyGE.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.HomComplexShift</code></td>
+<td>Shifting cochains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/HomComplexShift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.HomComplexSingle</code></td>
+<td>Cochains from or to single complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/HomComplexSingle.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.HomologicalFunctor</code></td>
+<td>The homological functor</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/HomologicalFunctor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.KInjective</code></td>
+<td>K-injective cochain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/KInjective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.KProjective</code></td>
+<td>K-projective cochain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/KProjective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.MappingCocone</code></td>
+<td>The mapping cocone</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/MappingCocone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.MappingCone</code></td>
+<td>The mapping cone of a morphism of cochain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/MappingCone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.Plus</code></td>
+<td>The triangulated subcategory of bounded below cochain complexes up to homotopy</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/Plus.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.Pretriangulated</code></td>
+<td>The pretriangulated structure on the homotopy category of complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/Pretriangulated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.Shift</code></td>
+<td>The shift on cochain complexes and on the homotopy category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/Shift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.ShiftSequence</code></td>
+<td>Compatibilities of the homology functor with the shift</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/ShiftSequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.ShortExact</code></td>
+<td>The mapping cone of a monomorphism, up to a quasi-isomorphism</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/ShortExact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.SingleFunctors</code></td>
+<td>Single functors from the homotopy category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/SingleFunctors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.SpectralObject</code></td>
+<td>The spectral object with values in the homotopy category</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/SpectralObject.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCategory.Triangulated</code></td>
+<td>The triangulated structure on the homotopy category of complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCategory/Triangulated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyCofiber</code></td>
+<td>The homotopy cofiber of a morphism of homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyCofiber.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.HomotopyFiber</code></td>
+<td>The homotopy fiber of a morphism of homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/HomotopyFiber.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ImageToKernel</code></td>
+<td>Image-to-kernel comparison maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ImageToKernel.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.LeftResolution.Basic</code></td>
+<td>Left resolutions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/LeftResolution/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.LeftResolution.Reduced</code></td>
+<td>Left resolutions which preserve the zero object</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/LeftResolution/Reduced.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.LeftResolution.Transport</code></td>
+<td>Transport left resolutions along equivalences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/LeftResolution/Transport.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Linear</code></td>
+<td>The category of homological complexes is linear</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Linear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.LinearYonedaObj</code></td>
+<td>Computing <code>Ext</code> groups using a projective resolution</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/LinearYonedaObj.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.LocalCohomology</code></td>
+<td>Local cohomology.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/LocalCohomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Localization</code></td>
+<td>The category of homological complexes up to quasi-isomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Localization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ModelCategory.Injective</code></td>
+<td>The model category structure on bounded below complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ModelCategory/Injective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ModelCategory.Lifting</code></td>
+<td>Lifting properties in cochain complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ModelCategory/Lifting.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Monoidal</code></td>
+<td>The monoidal category structure on homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Monoidal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Opposite</code></td>
+<td>Opposite categories of complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Precylinder</code></td>
+<td>Precylinder and pre-path objects in the category of homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Precylinder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.QuasiIso</code></td>
+<td>Quasi-isomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/QuasiIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Refinements</code></td>
+<td>Refinements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Refinements.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Ab</code></td>
+<td>Homology and exactness of short complexes of abelian groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Ab.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Abelian</code></td>
+<td>Abelian categories have homology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Abelian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Basic</code></td>
+<td>Short complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.ConcreteCategory</code></td>
+<td>Exactness of short complexes in concrete abelian categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/ConcreteCategory.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Exact</code></td>
+<td>Exact short complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Exact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.ExactFunctor</code></td>
+<td>Exact functors</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/ExactFunctor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.FunctorEquivalence</code></td>
+<td>Short complexes in functor categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/FunctorEquivalence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.HomologicalComplex</code></td>
+<td>The short complexes attached to homological complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/HomologicalComplex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Homology</code></td>
+<td>Homology of short complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Homology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.HomologyCofork</code></td>
+<td>The homology functor as a cokernel and as a kernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/HomologyCofork.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.LeftHomology</code></td>
+<td>Left Homology of short complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/LeftHomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Limits</code></td>
+<td>Limits and colimits in the category of short complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Limits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Linear</code></td>
+<td>Homology of linear categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Linear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.ModuleCat</code></td>
+<td>Homology and exactness of short complexes of modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/ModuleCat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Preadditive</code></td>
+<td>Homology of preadditive categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Preadditive.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.PreservesHomology</code></td>
+<td>Functors which preserves homology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/PreservesHomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Pullback</code></td>
+<td>Pulling back a short complex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Pullback.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Pushout</code></td>
+<td>Pushing out a short complex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Pushout.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.QuasiIso</code></td>
+<td>Quasi-isomorphisms of short complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/QuasiIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.Retract</code></td>
+<td>Quasi-isomorphisms of short complexes are stable under retracts</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/Retract.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.RightHomology</code></td>
+<td>Right Homology of short complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/RightHomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.ShortExact</code></td>
+<td>Short exact short complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/ShortExact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.ShortComplex.SnakeLemma</code></td>
+<td>The snake lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/ShortComplex/SnakeLemma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Single</code></td>
+<td>Homological complexes supported in a single degree</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Single.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SingleHomology</code></td>
+<td>The homology of single complexes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SingleHomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralObject.Basic</code></td>
+<td>Spectral objects in abelian categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralObject/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralObject.Cycles</code></td>
+<td>Kernel and cokernel of the differential of a spectral object</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralObject/Cycles.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralObject.Differentials</code></td>
+<td>Differentials of a spectral object</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralObject/Differentials.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralObject.EpiMono</code></td>
+<td>Induced morphisms that are epi or mono</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralObject/EpiMono.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralObject.FirstPage</code></td>
+<td>The first page of the spectral sequence of a spectral object</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralObject/FirstPage.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralObject.HasSpectralSequence</code></td>
+<td>Shapes of spectral sequences obtained from a spectral object</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralObject/HasSpectralSequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralObject.Homology</code></td>
+<td>The homology of the differentials of a spectral object</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralObject/Homology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralObject.Page</code></td>
+<td>Spectral objects in abelian categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralObject/Page.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralObject.SpectralSequence</code></td>
+<td>The spectral sequence of a spectral object</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralObject/SpectralSequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralSequence.Basic</code></td>
+<td>Spectral sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralSequence/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.SpectralSequence.ComplexShape</code></td>
+<td>Complex shapes for pages of spectral sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/SpectralSequence/ComplexShape.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.Square</code></td>
+<td>Relation between pullback/pushout squares and kernel/cokernel sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/Square.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.TotalComplex</code></td>
+<td>The total complex of a bicomplex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/TotalComplex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.TotalComplexShift</code></td>
+<td>Behaviour of the total complex with respect to shifts</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/TotalComplexShift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Homology.TotalComplexSymmetry</code></td>
+<td>The symmetry of the total complex of a bicomplex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Homology/TotalComplexSymmetry.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/12-complexes-homology-and-derived-functors/12-complexes-homology-and-derived-functors-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/12-complexes-homology-and-derived-functors/12-complexes-homology-and-derived-functors-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:12-complexes-homology-and-derived-functors-modules</dd>

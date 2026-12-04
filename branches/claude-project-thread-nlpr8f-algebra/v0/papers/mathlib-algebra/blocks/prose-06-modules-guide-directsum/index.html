@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:06-modules-guide-directsum</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-06-modules-guide-directsum</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:06-modules-guide-directsum">en/mathlib-algebra/#prose:06-modules-guide-directsum</a>.</p>
+<section class="fa-node-text">
+<p><strong>In Mathlib.</strong></p>
+<p>The direct sum <code class="language-math math-inline">\bigoplus_i M_i</code> of a family of modules is the module of finitely supported families; graded rings and graded modules are internal direct sums of their homogeneous pieces.</p>
+<p>Among the other modules of this part, the ones most imported elsewhere treat direct sum of modules in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Module.html"><code>DirectSum.Module</code></a>; direct sum in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Basic.html"><code>DirectSum.Basic</code></a>; decompositions of additive monoids, groups, and modules into direct sums in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Decomposition.html"><code>DirectSum.Decomposition</code></a>; additively-graded algebra structures on <code>⨁ i, A i</code> in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Algebra.html"><code>DirectSum.Algebra</code></a>; linear maps between direct sums in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/LinearMap.html"><code>DirectSum.LinearMap</code></a>; additively-graded multiplicative structures on <code>⨁ i, A i</code> in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Ring.html"><code>DirectSum.Ring</code></a>. The remaining 4 are listed in the module table at the end of the chapter.</p>
+<p>Judging by what these modules import, this part rests on <a href="../../../../../en/mathlib-algebra/#sec:01-laws-of-composition-monoids-and-groups-hier">the algebraic hierarchy: semigroups to groups</a>, <a href="../../../../../en/mathlib-algebra/#sec:07-algebras-algebra">algebras over a commutative ring</a>, <a href="../../../../../en/mathlib-algebra/#sec:07-algebras-subalg">subalgebras</a>, <a href="../../../../../en/mathlib-algebra/#sec:10-ordered-groups-rings-and-fields-sums">ordered sums, intervals and antidiagonals</a>; it is in turn used by <a href="../../../../../en/mathlib-algebra/#sec:06-modules-struct">torsion, presentations and localized modules</a>, <a href="../../../../../en/mathlib-algebra/#sec:06-modules-exact">exact sequences, the five lemma and colimits of modules</a>, <a href="../../../../../en/mathlib-algebra/#sec:06-modules-module">modules</a>, <a href="../../../../../en/mathlib-algebra/#sec:07-algebras-monoidalg">monoid algebras and free algebras</a>; it draws on the <a href="../../../../../en/mathlib-linear-algebra/index.html#chap:front-matter">Linear algebra</a>, <a href="../../../../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../../../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a> volumes.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/06-modules/guide-directsum.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/06-modules/guide-directsum.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:06-modules-guide-directsum</dd>

@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,16 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:04-rings-and-fields-overview</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-04-rings-and-fields-overview</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:04-rings-and-fields-overview">en/mathlib-algebra/#prose:04-rings-and-fields-overview</a>.</p>
+<section class="fa-node-text">
+<p>A ring has two operations linked by the distributive law. Much of school algebra, such as the rule of signs, is a consequence of that law alone and holds in every ring, including rings of matrices, of polynomials and of functions.</p>
+<p><strong>Key results.</strong> <a href="../../../../../en/mathlib-algebra/#thm:neg-mul-neg">The rule of signs</a>.</p>
+<p>A ring carries two laws, addition and multiplication, linked by distributivity. A field is a commutative ring in which every nonzero element is invertible. The chapter also treats characteristic, Euclidean domains and rings with an involution.</p>
+<p>This chapter is part of <em>Algebraic structures (Bourbaki, Algèbre I)</em>. Its order of subjects follows <em>Algèbre</em> <span class="cite" data-keys="bourbaki-alg bourbaki-algebra-en">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bourbaki-alg/">Bourbaki 1970</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bourbaki-algebra-en/">Bourbaki 1989</a>, chap. I, §8–§9]</span>.</p>
+<p>It follows 8 threads in turn: <a href="../../../../../en/mathlib-algebra/#sec:04-rings-and-fields-rings">semirings and rings</a>, <a href="../../../../../en/mathlib-algebra/#sec:04-rings-and-fields-sub">subrings, subsemirings and quotient rings</a>, <a href="../../../../../en/mathlib-algebra/#sec:04-rings-and-fields-fields">fields and euclidean domains</a>, <a href="../../../../../en/mathlib-algebra/#sec:04-rings-and-fields-char">characteristic</a>, <a href="../../../../../en/mathlib-algebra/#sec:04-rings-and-fields-star">star rings and the centre</a>, <a href="../../../../../en/mathlib-algebra/#sec:04-rings-and-fields-special">specific rings and algebras</a>, <a href="../../../../../en/mathlib-algebra/#sec:04-rings-and-fields-arith">continued fractions, discriminants and recurrences</a> and <a href="../../../../../en/mathlib-algebra/#sec:04-rings-and-fields-ringact">groups acting on rings</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 197 modules of <code>Mathlib.Algebra</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/04-rings-and-fields/04-rings-and-fields-overview.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/04-rings-and-fields/04-rings-and-fields-overview.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:04-rings-and-fields-overview</dd>

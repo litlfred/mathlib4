@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,1177 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:10-ordered-groups-rings-and-fields-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-10-ordered-groups-rings-and-fields-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:10-ordered-groups-rings-and-fields-modules">en/mathlib-algebra/#prose:10-ordered-groups-rings-and-fields-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order; the threads of the <a href="../../../../../en/mathlib-algebra/#sec:10-ordered-groups-rings-and-fields-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Algebra.Order.AbsoluteValue.Basic</code></td>
+<td>Absolute values</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/AbsoluteValue/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.AbsoluteValue.Euclidean</code></td>
+<td>Euclidean absolute values</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/AbsoluteValue/Euclidean.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.AbsoluteValue.Int</code></td>
+<td>Absolute values and the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/AbsoluteValue/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.AddGroupWithTop</code></td>
+<td>Linearly ordered commutative additive groups and monoids with a top element adjoined</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/AddGroupWithTop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.AddTorsor</code></td>
+<td>Ordered scalar multiplication and vector addition</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/AddTorsor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Algebra</code></td>
+<td>Ordered algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Algebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Antidiag.Finsupp</code></td>
+<td>Antidiagonal of finitely supported functions as finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Antidiag/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Antidiag.FinsuppEquiv</code></td>
+<td>Equivalence between <code>Finset.finsuppAntidiag</code> and <code>Sym</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Antidiag/FinsuppEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Antidiag.Nat</code></td>
+<td>Sets of tuples with a fixed product</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Antidiag/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Antidiag.Pi</code></td>
+<td>Antidiagonal of functions as finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Antidiag/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Antidiag.Prod</code></td>
+<td>Antidiagonal with values in general types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Antidiag/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Antidiag.Tendsto</code></td>
+<td>Antidiagonal tendsto</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Antidiag/Tendsto.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Archimedean.Basic</code></td>
+<td>Archimedean groups and fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Archimedean/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Archimedean.Class</code></td>
+<td>Archimedean classes of a linearly ordered group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Archimedean/Class.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Archimedean.Defs</code></td>
+<td>Definitions of Archimedean monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Archimedean/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Archimedean.Hom</code></td>
+<td>Uniqueness of ring homomorphisms to archimedean fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Archimedean/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Archimedean.IndicatorCard</code></td>
+<td>Cardinality and limit of sum of indicators</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Archimedean/IndicatorCard.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Archimedean.Real.Basic</code></td>
+<td>The real numbers are an Archimedean floor ring, and a conditionally complete linear order.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Archimedean/Real/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Archimedean.Real.Hom</code></td>
+<td>Uniqueness of ring homomorphisms to the real numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Archimedean/Real/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Archimedean.Submonoid</code></td>
+<td>Submonoids of archimedean monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Archimedean/Submonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.Expect</code></td>
+<td>Order properties of the average over a finset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/Expect.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.Group.Finset</code></td>
+<td>Big operators on a finset in ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/Group/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.Group.List</code></td>
+<td>Big operators on a list in ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/Group/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.Group.LocallyFinite</code></td>
+<td>Big operators indexed by intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/Group/LocallyFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.Group.Multiset</code></td>
+<td>Big operators on a multiset in ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/Group/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset</code></td>
+<td>Big operators on a finset in groups with zero involving order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/GroupWithZero/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.GroupWithZero.List</code></td>
+<td>Big operators on a list in ordered groups with zeros</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/GroupWithZero/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.GroupWithZero.Multiset</code></td>
+<td>Big operators on a multiset in ordered groups with zeros</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/GroupWithZero/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.Ring.Finset</code></td>
+<td>Big operators on a finset in ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/Ring/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.Ring.List</code></td>
+<td>Big operators on a list in ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/Ring/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.BigOperators.Ring.Multiset</code></td>
+<td>Big operators on a multiset in ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/BigOperators/Ring/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.CauSeq.Basic</code></td>
+<td>Cauchy sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/CauSeq/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.CauSeq.BigOperators</code></td>
+<td>Cauchy sequences and big operators</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/CauSeq/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.CauSeq.Completion</code></td>
+<td>Cauchy completion</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/CauSeq/Completion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Chebyshev</code></td>
+<td>Chebyshev's sum inequality and Abel's inequality</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Chebyshev.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.CompleteField</code></td>
+<td>Conditionally complete linear ordered fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/CompleteField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Disjointed</code></td>
+<td><code>Disjointed</code> for functions on a <code>SuccAddOrder</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Disjointed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Field.Basic</code></td>
+<td>Lemmas about (linear) ordered (semi)fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Field/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Field.Canonical</code></td>
+<td>Canonically ordered semifields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Field/Canonical.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Field.GeomSum</code></td>
+<td>Partial sums of geometric series in an ordered field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Field/GeomSum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Field.Pi</code></td>
+<td>Lemmas about (finite domain) functions into fields.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Field/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Field.Pointwise</code></td>
+<td>Pointwise operations on ordered algebraic objects</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Field/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Field.Power</code></td>
+<td>Lemmas about powers in ordered fields.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Field/Power.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Field.Rat</code></td>
+<td>The rational numbers form a linear ordered field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Field/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Field.Subfield</code></td>
+<td>Ordered instances on subfields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Field/Subfield.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Floor.BigOperators</code></td>
+<td>Results about big operators with values in floor rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Floor/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Floor.Defs</code></td>
+<td>Floor and ceil</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Floor/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Floor.Div</code></td>
+<td>Flooring, ceiling division</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Floor/Div.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Floor.Extended</code></td>
+<td>Extended floor and ceil</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Floor/Extended.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Floor.Ring</code></td>
+<td>Lemmas on <code>Int.floor</code>, <code>Int.ceil</code> and <code>Int.fract</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Floor/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Floor.Semifield</code></td>
+<td>Lemmas on <code>Nat.floor</code> and <code>Nat.ceil</code> for semifields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Floor/Semifield.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Floor.Semiring</code></td>
+<td>Lemmas on <code>Nat.floor</code> and <code>Nat.ceil</code> for semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Floor/Semiring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Abs</code></td>
+<td>Absolute values in ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Abs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Action</code></td>
+<td>Results about <code>CovariantClass G α HSMul.hSMul LE.le</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Action.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Action.End</code></td>
+<td>Tautological action by relation automorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Action/End.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Action.Flag</code></td>
+<td>Action on flags</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Action/Flag.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Action.Synonym</code></td>
+<td>Actions by and on order synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Action/Synonym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Basic</code></td>
+<td>Lemmas about the interaction of power operations with order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Bounds</code></td>
+<td>Least upper bound and the greatest lower bound in linear ordered additive commutative groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Bounds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.CompleteLattice</code></td>
+<td>Distributivity of group operations over supremum/infimum</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/CompleteLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Cone</code></td>
+<td>Construct ordered groups from groups with a specified positive cone.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Cone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Cyclic</code></td>
+<td>Cyclic linearly ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Cyclic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Defs</code></td>
+<td>Ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.DenselyOrdered</code></td>
+<td>Lemmas about densely linearly ordered groups.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/DenselyOrdered.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.End</code></td>
+<td>Relation isomorphisms form a group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/End.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Equiv</code></td>
+<td>Add/Mul equivalence for order type synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Finset</code></td>
+<td><code>Finset.sup</code> in a group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Ideal</code></td>
+<td>Semigroup ideals in a canonically ordered and well-quasi-ordered monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Ideal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Indicator</code></td>
+<td>Support of a function in an order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Indicator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Int</code></td>
+<td>The integers form a linear ordered group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Int.Sum</code></td>
+<td>Sharp bounds for sums of bounded finsets of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Int/Sum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Lattice</code></td>
+<td>Lattice ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.MinMax</code></td>
+<td><code>min</code> and <code>max</code> in linearly ordered groups.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/MinMax.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Multiset</code></td>
+<td>Multisets form an ordered monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Nat</code></td>
+<td>The naturals form a linear ordered monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Opposite</code></td>
+<td>Order instances for <code>MulOpposite</code>/<code>AddOpposite</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.OrderIso</code></td>
+<td>Inverse and multiplication as order isomorphisms in ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/OrderIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.PartialSups</code></td>
+<td>Results about <code>partialSups</code> of functions taking values in a <code>Group</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/PartialSups.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.PiLex</code></td>
+<td>Lexicographic product of algebraic order structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/PiLex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Pointwise.Bounds</code></td>
+<td>Upper/lower bounds in ordered monoids and groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Pointwise/Bounds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Pointwise.CompleteLattice</code></td>
+<td>Infima/suprema in ordered monoids and groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Pointwise/CompleteLattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Pointwise.Interval</code></td>
+<td>(Pre)images of intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Pointwise/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.PosPart</code></td>
+<td>Positive &#x26; negative parts</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/PosPart.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Subgroup</code></td>
+<td>Linearly ordered subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Subgroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Synonym</code></td>
+<td>Group structure on the order type synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Synonym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Unbundled.Abs</code></td>
+<td>Absolute values in ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Unbundled/Abs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Unbundled.Basic</code></td>
+<td>Ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Unbundled/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Unbundled.Int</code></td>
+<td>Facts about <code>ℤ</code> as an (unbundled) ordered group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Unbundled/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Group.Units</code></td>
+<td>The units of an ordered commutative monoid form an ordered commutative group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Group/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Action.Synonym</code></td>
+<td>Actions by and on order synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Action/Synonym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Associated</code></td>
+<td>Order on associates of a monoid with zero</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Associated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Basic</code></td>
+<td>Lemmas on the monotone multiplication typeclasses</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Bounds</code></td>
+<td>Lemmas about <code>BddAbove</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Bounds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Canonical</code></td>
+<td>Linearly ordered commutative groups and monoids with a zero element adjoined</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Canonical.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Defs</code></td>
+<td>(Strict) monotonicity of multiplication by nonnegative (positive) elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Finset</code></td>
+<td><code>Finset.sup</code> in a group with zero</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Lex</code></td>
+<td>Order homomorphisms for products of linearly ordered groups with zero</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.OrderIso</code></td>
+<td>Multiplication by a positive element as an order isomorphism</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/OrderIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Range</code></td>
+<td>The range of a MonoidWithZeroHom</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Range.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Submonoid</code></td>
+<td>The submonoid of positive elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Submonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Synonym</code></td>
+<td>Group with zero structure on the order type synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Synonym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Unbundled.Basic</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Unbundled/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Unbundled.Defs</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Unbundled/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.Unbundled.OrderIso</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/Unbundled/OrderIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.GroupWithZero.WithZero</code></td>
+<td>Covariant instances on <code>WithZero</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/GroupWithZero/WithZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Hom.Basic</code></td>
+<td>Algebraic order homomorphism classes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Hom/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Hom.GroupNorm</code></td>
+<td>Algebraic order homomorphism classes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Hom/GroupNorm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Hom.Lattice</code></td>
+<td>Results on order homomorphism classes and lattice operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Hom/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Hom.Monoid</code></td>
+<td>Ordered monoid and group homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Hom/Monoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Hom.MonoidWithZero</code></td>
+<td>Ordered monoid and group homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Hom/MonoidWithZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Hom.Ring</code></td>
+<td>Ordered ring homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Hom/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Hom.RingNorm</code></td>
+<td>Algebraic order homomorphism classes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Hom/RingNorm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Hom.Submonoid</code></td>
+<td>Isomorphism of submonoids of ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Hom/Submonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Hom.TypeTags</code></td>
+<td>Order Monoid Isomorphisms on <code>Additive</code> and <code>Multiplicative</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Hom/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Hom.Units</code></td>
+<td>Isomorphism of ordered monoids descends to units</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Hom/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Interval.Basic</code></td>
+<td>Interval arithmetic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Interval/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Interval.Finset.Basic</code></td>
+<td>Algebraic properties of finset intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Interval/Finset/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Interval.Finset.SuccPred</code></td>
+<td>Finset intervals in an additive successor-predecessor order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Interval/Finset/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Interval.Multiset</code></td>
+<td>Algebraic properties of multiset intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Interval/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Interval.Set.Group</code></td>
+<td>Lemmas about arithmetic operations and intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Interval/Set/Group.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Interval.Set.Instances</code></td>
+<td>Algebraic instances for unit intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Interval/Set/Instances.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Interval.Set.Monoid</code></td>
+<td>Images of intervals under <code>(+ d)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Interval/Set/Monoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Interval.Set.SuccPred</code></td>
+<td>Set intervals in an additive successor-predecessor order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Interval/Set/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Invertible</code></td>
+<td>Lemmas about <code>invOf</code> in ordered (semi)rings.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Invertible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.IsBotOne</code></td>
+<td>Typeclasses expressing <code>IsBot 1</code> and <code>IsBot 0</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/IsBotOne.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Kleene</code></td>
+<td>Kleene algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Kleene.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Module.Archimedean</code></td>
+<td>Archimedean classes for ordered module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Module/Archimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Module.Basic</code></td>
+<td>Further lemmas about monotonicity of scalar multiplication</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Module/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Module.Defs</code></td>
+<td>Monotonicity of scalar multiplication by positive elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Module/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Module.Equiv</code></td>
+<td>Linear equivalence for order type synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Module/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Module.Field</code></td>
+<td>Ordered vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Module/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Module.HahnEmbedding</code></td>
+<td>Hahn embedding theorem on ordered modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Module/HahnEmbedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Module.Pointwise</code></td>
+<td>Bounds on scalar multiplication of set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Module/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Module.PositiveLinearMap</code></td>
+<td>Positive linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Module/PositiveLinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Module.Rat</code></td>
+<td>Monotonicity of the action by rational numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Module/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Module.Synonym</code></td>
+<td>Action instances for <code>OrderDual</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Module/Synonym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Associated</code></td>
+<td>Order on associates of a monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Associated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Basic</code></td>
+<td>Ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Canonical.Basic</code></td>
+<td>Extra lemmas about canonically ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Canonical/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Canonical.Defs</code></td>
+<td>Canonically ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Canonical/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Defs</code></td>
+<td>Ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Lex</code></td>
+<td>Order homomorphisms for products of ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.LocallyFiniteOrder</code></td>
+<td>Locally Finite Linearly Ordered Abelian Groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/LocallyFiniteOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Multiset</code></td>
+<td>Multisets as ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.NatCast</code></td>
+<td>Order of numerals in an <code>AddMonoidWithOne</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/NatCast.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.OrderDual</code></td>
+<td>Ordered monoid structures on the order dual.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/OrderDual.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.PNat</code></td>
+<td>Equivalence between <code>ℕ+</code> and <code>nonZeroDivisors ℕ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/PNat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Prod</code></td>
+<td>Products of ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Submonoid</code></td>
+<td>Ordered instances on submonoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Submonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.ToMulBot</code></td>
+<td><code>WithZero (Multiplicative α)</code> is equivalent to <code>Multiplicative (WithBot α)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/ToMulBot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.TypeTags</code></td>
+<td>Bundled ordered monoid structures on <code>Multiplicative α</code> and <code>Additive α</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Unbundled.Basic</code></td>
+<td>Ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Unbundled/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Unbundled.Defs</code></td>
+<td>Covariants and contravariants</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Unbundled/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Unbundled.ExistsOfLE</code></td>
+<td>Unbundled and weaker forms of canonically ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Unbundled/ExistsOfLE.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Unbundled.MinMax</code></td>
+<td>Lemmas about <code>min</code> and <code>max</code> in an ordered monoid.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Unbundled/MinMax.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Unbundled.OrderDual</code></td>
+<td>Unbundled ordered monoid structures on the order dual.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Unbundled/OrderDual.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Unbundled.Pow</code></td>
+<td>Lemmas about the interaction of power operations with order in terms of <code>CovariantClass</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Unbundled/Pow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Unbundled.TypeTags</code></td>
+<td>Ordered monoid structures on <code>Multiplicative α</code> and <code>Additive α</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Unbundled/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Unbundled.Units</code></td>
+<td>Lemmas for units in an ordered monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Unbundled/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Unbundled.WithTop</code></td>
+<td>Adjoining top/bottom elements to ordered monoids.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Unbundled/WithTop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.Units</code></td>
+<td>Units in ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monoid.WithTop</code></td>
+<td>Adjoining top/bottom elements to ordered monoids.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monoid/WithTop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Monovary</code></td>
+<td>Monovarying functions and algebraic operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Monovary.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Nonneg.Basic</code></td>
+<td>The type of nonnegative elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Nonneg/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Nonneg.Field</code></td>
+<td>Semifield structure on the type of nonnegative elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Nonneg/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Nonneg.Floor</code></td>
+<td>Nonnegative elements are archimedean</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Nonneg/Floor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Nonneg.Lattice</code></td>
+<td>Lattice structures on the type of nonnegative elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Nonneg/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Nonneg.Module</code></td>
+<td>Modules over nonnegative elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Nonneg/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Nonneg.Ring</code></td>
+<td>Bundled ordered algebra instance on the type of nonnegative elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Nonneg/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.PUnit</code></td>
+<td>Instances on PUnit</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/PUnit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Pi</code></td>
+<td>Pi instances for ordered groups and monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Positive.Field</code></td>
+<td>Algebraic structures on the set of positive numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Positive/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Positive.Ring</code></td>
+<td>Algebraic structures on the set of positive numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Positive/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Quantale</code></td>
+<td>Theory of quantales</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Quantale.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Rearrangement</code></td>
+<td>Rearrangement inequality</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Rearrangement.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Abs</code></td>
+<td>Absolute values in linear ordered rings.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Abs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Archimedean</code></td>
+<td>Archimedean classes of a linearly ordered ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Archimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Basic</code></td>
+<td>Basic lemmas about ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Canonical</code></td>
+<td>Canonically ordered rings and semirings.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Canonical.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Cast</code></td>
+<td>Order properties of cast of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Cast.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Cone</code></td>
+<td>Construct ordered rings from rings with a specified positive cone.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Cone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Defs</code></td>
+<td>Ordered rings and semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Finset</code></td>
+<td><code>Finset.sup</code> and ring operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.GeomSum</code></td>
+<td>Partial sums of geometric series in an ordered ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/GeomSum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Idempotent</code></td>
+<td>Boolean algebra structure on idempotents in a commutative (semi)ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Idempotent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.InjSurj</code></td>
+<td>Pulling back ordered rings along injective maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/InjSurj.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Int</code></td>
+<td>The integers form a linear ordered ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Interval</code></td>
+<td>Intervals of integers in strict ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.IsNonarchimedean</code></td>
+<td>Nonarchimedean functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/IsNonarchimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.NNRat</code></td>
+<td>The nonnegative rational numbers form a linear ordered commutative semiring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/NNRat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Nat</code></td>
+<td>The natural numbers form an ordered semiring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Opposite</code></td>
+<td>Ordered ring instances for <code>MulOpposite</code>/<code>AddOpposite</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Ordering.Basic</code></td>
+<td>Ring orderings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Ordering/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Ordering.Defs</code></td>
+<td>Ring orderings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Ordering/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Pow</code></td>
+<td>Bernoulli's inequality</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Pow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Prod</code></td>
+<td>Products of ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Rat</code></td>
+<td>The rational numbers form a linear ordered commutative ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.StandardPart</code></td>
+<td>Standard part function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/StandardPart.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Star</code></td>
+<td>Commutative star-ordered rings are ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Star.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Synonym</code></td>
+<td>Ring structure on the order type synonyms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Synonym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Unbundled.Basic</code></td>
+<td>Basic facts for ordered rings and semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Unbundled/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Unbundled.Rat</code></td>
+<td>The rational numbers possess a linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Unbundled/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.Units</code></td>
+<td>Lemmas about units of ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Ring.WithTop</code></td>
+<td>Structures involving <code>*</code> and <code>0</code> on <code>WithTop</code> and <code>WithBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Ring/WithTop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Round</code></td>
+<td>Rounding</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Round.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Basic</code></td>
+<td>Star ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Conjneg</code></td>
+<td>Order properties of conjugation-negation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Conjneg.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Conjugate</code></td>
+<td>Conjugation in star-ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Conjugate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Int</code></td>
+<td>Star ordered ring structure on <code>ℤ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Orthogonal</code></td>
+<td>Star-orthogonality in star-ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Orthogonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Pi</code></td>
+<td>Pi-types of star-ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Prod</code></td>
+<td>Products of star-ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Projection</code></td>
+<td>Ordering star projections in star-ordered rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Projection.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Rat</code></td>
+<td>Star ordered ring structures on <code>ℚ</code> and <code>ℚ≥0</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Real</code></td>
+<td><code>ℝ</code> and <code>ℝ≥0</code> are *-ordered rings.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Star.Unitization</code></td>
+<td>The star order on <code>Unitization R A</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Star/Unitization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Sub.Basic</code></td>
+<td>Lemmas about subtraction in unbundled canonically ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Sub/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Sub.Defs</code></td>
+<td>Ordered Subtraction</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Sub/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Sub.Prod</code></td>
+<td>Products of <code>OrderedSub</code> types.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Sub/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Sub.Unbundled.Basic</code></td>
+<td>Lemmas about subtraction in an unbundled canonically ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Sub/Unbundled/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Sub.Unbundled.Hom</code></td>
+<td>Lemmas about subtraction in unbundled canonically ordered monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Sub/Unbundled/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Sub.WithTop</code></td>
+<td>Lemma about subtraction in ordered monoids with a top element adjoined.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Sub/WithTop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.SuccPred</code></td>
+<td>Interaction between successors and arithmetic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.SuccPred.PartialSups</code></td>
+<td><code>PartialSups</code> in a <code>SuccAddOrder</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/SuccPred/PartialSups.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.SuccPred.TypeTags</code></td>
+<td>Successor and predecessor on type tags</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/SuccPred/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.SuccPred.WithBot</code></td>
+<td>Algebraic properties of the successor function on <code>WithBot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/SuccPred/WithBot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.Sum</code></td>
+<td>Interaction between <code>Sum.elim</code>, <code>≤</code>, and <code>0</code> or <code>1</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/Sum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.ToIntervalMod</code></td>
+<td>Reducing to an interval modulo its length</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/ToIntervalMod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.UpperLower</code></td>
+<td>Algebraic operations on upper/lower sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/UpperLower.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.WithTop.Untop0</code></td>
+<td>Conversion from WithTop to Base Type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/WithTop/Untop0.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Order.ZeroLEOne</code></td>
+<td>Typeclass expressing <code>0 ≤ 1</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Order/ZeroLEOne.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/10-ordered-groups-rings-and-fields/10-ordered-groups-rings-and-fields-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/10-ordered-groups-rings-and-fields/10-ordered-groups-rings-and-fields-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:10-ordered-groups-rings-and-fields-modules</dd>

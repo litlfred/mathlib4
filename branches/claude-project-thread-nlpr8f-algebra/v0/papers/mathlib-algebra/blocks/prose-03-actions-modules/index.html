@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,202 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:03-actions-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-03-actions-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:03-actions-modules">en/mathlib-algebra/#prose:03-actions-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order; the threads of the <a href="../../../../../en/mathlib-algebra/#sec:03-actions-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Algebra.GradedMulAction</code></td>
+<td>Additively-graded multiplicative action structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GradedMulAction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Basic</code></td>
+<td>More lemmas about group actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Defs</code></td>
+<td>Definitions of group actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.End</code></td>
+<td>Interaction between actions and endomorphisms/automorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/End.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Equidecomp</code></td>
+<td>Equidecompositions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Equidecomp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Faithful</code></td>
+<td>Faithful group actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Faithful.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.FunLike</code></td>
+<td><code>SMul</code> instances for <code>FunLike</code> types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/FunLike.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Hom</code></td>
+<td>Homomorphisms and group actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Opposite</code></td>
+<td>Scalar actions on and by <code>Mᵐᵒᵖ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Option</code></td>
+<td>Option instances for additive and multiplicative actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Option.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Pi</code></td>
+<td>Pi instances for multiplicative actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Pointwise.Finset</code></td>
+<td>Pointwise actions of finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Pointwise/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Pointwise.Set.Basic</code></td>
+<td>Pointwise actions on sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Pointwise/Set/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Pointwise.Set.Finite</code></td>
+<td>Finiteness lemmas for pointwise operations on sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Pointwise/Set/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Pretransitive</code></td>
+<td>Pretransitive group actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Pretransitive.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Prod</code></td>
+<td>Prod instances for additive and multiplicative actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Sigma</code></td>
+<td>Sigma instances for additive and multiplicative actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Sum</code></td>
+<td>Sum instances for additive and multiplicative actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Sum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.TransferInstance</code></td>
+<td>Transfer algebraic structures across <code>Equiv</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.TypeTags</code></td>
+<td>Additive and Multiplicative for group actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Action.Units</code></td>
+<td>Group actions on and by <code>Mˣ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Finset.Basic</code></td>
+<td>Pointwise operations of finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Finset.BigOperators</code></td>
+<td>Pointwise big operators on finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Finset.Density</code></td>
+<td>Theorems about the density of pointwise operations on finsets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/Density.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Finset.Interval</code></td>
+<td>Pointwise operations on intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Finset.Scalar</code></td>
+<td>Pointwise operations of finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/Scalar.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Finset.SelfInv</code></td>
+<td>Self-inverse finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/SelfInv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Set.Basic</code></td>
+<td>Pointwise operations of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Set.BigOperators</code></td>
+<td>Results about pointwise operations on sets and big operators.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Set.Card</code></td>
+<td>Cardinalities of pointwise operations on sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Set.Finite</code></td>
+<td>Finiteness lemmas for pointwise operations on sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Set.Lattice</code></td>
+<td>Indexed unions and intersections of pointwise operations of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Set.ListOfFn</code></td>
+<td>Pointwise operations with lists of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/ListOfFn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Set.Scalar</code></td>
+<td>Pointwise scalar operations of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Scalar.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Set.SelfInv</code></td>
+<td>Self-inverse sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/SelfInv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pointwise.Set.Small</code></td>
+<td>Small instances for pointwise operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Small.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/03-actions/03-actions-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/03-actions/03-actions-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:03-actions-modules</dd>

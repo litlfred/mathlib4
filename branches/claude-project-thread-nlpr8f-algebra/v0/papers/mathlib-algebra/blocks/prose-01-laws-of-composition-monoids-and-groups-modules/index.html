@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,997 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:01-laws-of-composition-monoids-and-groups-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-01-laws-of-composition-monoids-and-groups-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:01-laws-of-composition-monoids-and-groups-modules">en/mathlib-algebra/#prose:01-laws-of-composition-monoids-and-groups-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order; the threads of the <a href="../../../../../en/mathlib-algebra/#sec:01-laws-of-composition-monoids-and-groups-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Algebra.AddConstMap.Basic</code></td>
+<td>Maps (semi)conjugating a shift to a shift</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/AddConstMap/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.AddConstMap.Equiv</code></td>
+<td>Equivalences conjugating <code>(· + a)</code> to <code>(· + b)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/AddConstMap/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.AddTorsor.Basic</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/AddTorsor/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.AddTorsor.Defs</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/AddTorsor/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.AffineMonoid.Basic</code></td>
+<td>Affine monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/AffineMonoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.AffineMonoid.Embedding</code></td>
+<td>Affine monoids embed into <code>ℤⁿ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/AffineMonoid/Embedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.AffineMonoid.Irreducible</code></td>
+<td>An affine monoid with no non-trivial unit is generated by its irreducible elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/AffineMonoid/Irreducible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.AffineMonoid.UniqueSums</code></td>
+<td>Affine monoids have unique sums</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/AffineMonoid/UniqueSums.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Divisibility.Basic</code></td>
+<td>Divisibility</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Divisibility/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Divisibility.Finite</code></td>
+<td>Divisibility in finite types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Divisibility/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Divisibility.Hom</code></td>
+<td>Mapping divisibility across multiplication-preserving homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Divisibility/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Divisibility.Prod</code></td>
+<td>Lemmas about the divisibility relation in product (semi)groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Divisibility/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Divisibility.Units</code></td>
+<td>Divisibility and units</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Divisibility/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Expr</code></td>
+<td>Helpers to invoke functions involving algebra at tactic time</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Expr.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Free</code></td>
+<td>Free constructions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Free.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FreeAbelianGroup.Finsupp</code></td>
+<td>Isomorphism between <code>FreeAddCommGroup X</code> and <code>X →₀ ℤ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FreeAbelianGroup/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FreeAbelianGroup.UniqueSums</code></td>
+<td>Free abelian groups have unique sums</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FreeAbelianGroup/UniqueSums.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FreeMonoid.Basic</code></td>
+<td>Free monoid over a given alphabet</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FreeMonoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FreeMonoid.Count</code></td>
+<td><code>List.count</code> as a bundled homomorphism</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FreeMonoid/Count.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FreeMonoid.FreeSemigroup</code></td>
+<td>Relation between the free semigroup and the free monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FreeMonoid/FreeSemigroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FreeMonoid.Symbols</code></td>
+<td>The finite set of symbols in a FreeMonoid element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FreeMonoid/Symbols.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FreeMonoid.UniqueProds</code></td>
+<td>Free monoids have unique products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FreeMonoid/UniqueProds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.GCDMonoid.Basic</code></td>
+<td>Monoids with normalization functions, <code>gcd</code>, and <code>lcm</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GCDMonoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.GCDMonoid.Finset</code></td>
+<td>GCD and LCM operations on finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GCDMonoid/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.GCDMonoid.FinsetLemmas</code></td>
+<td><code>Finset.lcm</code> lemmas</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GCDMonoid/FinsetLemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.GCDMonoid.IntegrallyClosed</code></td>
+<td>GCD domains are integrally closed</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GCDMonoid/IntegrallyClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.GCDMonoid.Multiset</code></td>
+<td>GCD and LCM operations on multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GCDMonoid/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.GCDMonoid.Nat</code></td>
+<td>ℕ and ℤ are normalized GCD monoids.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GCDMonoid/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.GCDMonoid.PUnit</code></td>
+<td><code>PUnit</code> is a GCD monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GCDMonoid/PUnit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.GradedFunLike</code></td>
+<td>Class of grading-preserving functions and isomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GradedFunLike.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.GradedMonoid</code></td>
+<td>Additively-graded multiplicative structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/GradedMonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.AddChar</code></td>
+<td>Characters from additive to multiplicative monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/AddChar.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Basic</code></td>
+<td>Basic lemmas about semigroups, monoids, and groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Center</code></td>
+<td>Centers of magmas and semigroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Center.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Commutator</code></td>
+<td>The bracket on a group given by commutator.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Commutator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Commute.Basic</code></td>
+<td>Additional lemmas about commuting pairs of elements in monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Commute/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Commute.Defs</code></td>
+<td>Commuting pairs of elements in monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Commute/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Commute.Hom</code></td>
+<td>Multiplicative homomorphisms respect semiconjugation and commutation.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Commute/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Commute.Units</code></td>
+<td>Lemmas about commuting pairs of elements involving units.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Commute/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Conj</code></td>
+<td>Conjugacy of group elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Conj.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.ConjFinite</code></td>
+<td>Conjugacy of elements of finite groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/ConjFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Defs</code></td>
+<td>Groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.DivInvMonoid</code></td>
+<td>Division monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/DivInvMonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Embedding</code></td>
+<td>The embedding of a cancellative semigroup into itself by multiplication by a fixed element.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Embedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.End</code></td>
+<td>Monoids of endomorphisms, groups of automorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/End.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Equiv.Basic</code></td>
+<td>Multiplicative and additive equivs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Equiv/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Equiv.Defs</code></td>
+<td>Multiplicative and additive equivs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Equiv/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Equiv.Finite</code></td>
+<td>Finite types with addition/multiplications</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Equiv/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Equiv.Opposite</code></td>
+<td>Group isomorphism between a group and its opposite</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Equiv/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Equiv.TypeTags</code></td>
+<td>Additive and multiplicative equivalences associated to <code>Multiplicative</code> and <code>Additive</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Equiv/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Even</code></td>
+<td>Squares and even elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Even.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.EvenFunction</code></td>
+<td>Even and odd functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/EvenFunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Ext</code></td>
+<td>Extensionality lemmas for monoid and group structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Ext.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Fin.Basic</code></td>
+<td>Fin is a group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Fin/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Fin.Tuple</code></td>
+<td>Algebraic properties of tuples</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Fin/Tuple.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Finsupp</code></td>
+<td>Additive monoid structure on <code>ι →₀ M</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.ForwardDiff</code></td>
+<td>Forward difference operators and Newton series</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/ForwardDiff.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.FunLike</code></td>
+<td>Group instances for <code>FunLike</code> types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/FunLike.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Graph</code></td>
+<td>Vertical line test for group homs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Graph.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Hom.Basic</code></td>
+<td>Additional lemmas about monoid and group homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Hom/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Hom.CompTypeclasses</code></td>
+<td>Propositional typeclasses on several monoid homs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Hom/CompTypeclasses.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Hom.Defs</code></td>
+<td>Monoid and group homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Hom/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Hom.End</code></td>
+<td>Instances on spaces of monoid and group morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Hom/End.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Hom.Instances</code></td>
+<td>Instances on spaces of monoid and group morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Hom/Instances.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Ideal</code></td>
+<td>Semigroup ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Ideal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Idempotent</code></td>
+<td>Idempotents</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Idempotent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Indicator</code></td>
+<td>Indicator function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Indicator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.InjSurj</code></td>
+<td>Lifting algebraic data classes along injective/surjective maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/InjSurj.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Int.Defs</code></td>
+<td>The integers form a group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Int/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Int.Even</code></td>
+<td>Parity of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Int/Even.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Int.TypeTags</code></td>
+<td>Lemmas about <code>Multiplicative ℤ</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Int/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Int.Units</code></td>
+<td>Units in the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Int/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Invertible.Basic</code></td>
+<td>Theorems about invertible elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Invertible/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Invertible.Defs</code></td>
+<td>Invertible elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Invertible/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Irreducible.Defs</code></td>
+<td>Irreducible elements in a monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Irreducible/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Irreducible.Indecomposable</code></td>
+<td>Indecomposable elements of monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Irreducible/Indecomposable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Irreducible.Lemmas</code></td>
+<td>More lemmas about irreducible elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Irreducible/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.IsApply</code></td>
+<td>Typeclasses for <code>FunLike</code> and algebraic operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/IsApply.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.IsCommutative</code></td>
+<td>Commutative structures from unbundled commutativity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/IsCommutative.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.MinimalAxioms</code></td>
+<td>Minimal Axioms for a Group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/MinimalAxioms.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.ModEq</code></td>
+<td>Equality modulo an element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/ModEq.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Monoid</code></td>
+<td>Monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Monoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Nat.Defs</code></td>
+<td>The natural numbers form a monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Nat/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Nat.Even</code></td>
+<td><code>IsSquare</code> and <code>Even</code> for natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Nat/Even.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Nat.Hom</code></td>
+<td>Extensionality of monoid homs from <code>ℕ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Nat/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Nat.Range</code></td>
+<td><code>Finset.range</code> and addition of natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Nat/Range.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Nat.TypeTags</code></td>
+<td>Lemmas about <code>Multiplicative ℕ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Nat/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Nat.Units</code></td>
+<td>The unit of the natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Nat/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.NatPowAssoc</code></td>
+<td>Typeclasses for power-associative structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/NatPowAssoc.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Opposite</code></td>
+<td>Group structures on the multiplicative and additive opposites</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.PNatPowAssoc</code></td>
+<td>Typeclasses for power-associative structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/PNatPowAssoc.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.PUnit</code></td>
+<td><code>PUnit</code> is a commutative group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/PUnit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pi.Basic</code></td>
+<td>Instances and theorems on pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pi/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pi.Hom</code></td>
+<td>Extra definitions about products of monoids and groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pi/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pi.Lemmas</code></td>
+<td>Extra lemmas about products of monoids and groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pi/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pi.Torsion</code></td>
+<td>Torsion of products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pi/Torsion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Pi.Units</code></td>
+<td>Units in pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pi/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.PowIterate</code></td>
+<td>Powers on monoid of functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/PowIterate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Prod</code></td>
+<td>Monoid, group etc. structures on <code>M × N</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.SelfInv</code></td>
+<td>Self-inverse elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/SelfInv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Semiconj.Basic</code></td>
+<td>Lemmas about semiconjugate elements of a group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Semiconj/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Semiconj.Defs</code></td>
+<td>Semiconjugate elements of a semigroup</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Semiconj/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Semiconj.Units</code></td>
+<td>Semiconjugate elements of a semigroup</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Semiconj/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Semigroup</code></td>
+<td>Semigroups and algebraic structures without identities</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Semigroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Shrink</code></td>
+<td>Transfer group structures from <code>α</code> to <code>Shrink α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Shrink.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Actions</code></td>
+<td>Actions by <code>Subgroup</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Actions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Basic</code></td>
+<td>Basic results on subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Defs</code></td>
+<td>Subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Even</code></td>
+<td>Squares and even elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Even.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Finite</code></td>
+<td>Subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Finsupp</code></td>
+<td>Connection between <code>Subgroup.closure</code> and <code>Finsupp.prod</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Ker</code></td>
+<td>Kernel and range of group homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Ker.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Lattice</code></td>
+<td>Lattice structure of subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Map</code></td>
+<td><code>map</code> and <code>comap</code> for subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Map.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.MulOpposite</code></td>
+<td>Mul-opposite subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/MulOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas</code></td>
+<td>Mul-opposite subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/MulOppositeLemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Order</code></td>
+<td>Facts about ordered structures and ordered instances on subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.Pointwise</code></td>
+<td>Pointwise instances on <code>Subgroup</code> and <code>AddSubgroup</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.ZPowers.Basic</code></td>
+<td>Subgroups generated by an element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/ZPowers/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas</code></td>
+<td>Subgroups generated by an element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/ZPowers/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.Basic</code></td>
+<td>Submonoids: <code>CompleteLattice</code> structure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.BigOperators</code></td>
+<td>Submonoids: membership criteria for products and sums</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.Defs</code></td>
+<td>Submonoids: definition</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.DistribMulAction</code></td>
+<td>Distributive actions by submonoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/DistribMulAction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.Finite</code></td>
+<td>Submonoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.Finsupp</code></td>
+<td>Connection between <code>Submonoid.closure</code> and <code>Finsupp.prod</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.Membership</code></td>
+<td>Submonoids: membership criteria</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Membership.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.MulAction</code></td>
+<td>Actions by <code>Submonoid</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/MulAction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.MulOpposite</code></td>
+<td>Submonoid of opposite monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/MulOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.Operations</code></td>
+<td>Operations on <code>Submonoid</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Operations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.Pointwise</code></td>
+<td>Pointwise instances on <code>Submonoid</code>s and <code>AddSubmonoid</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.Saturation</code></td>
+<td>Saturation of a submonoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Saturation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.Support</code></td>
+<td>Supports of submonoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Submonoid.Units</code></td>
+<td>Submonoid of units</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subsemigroup.Basic</code></td>
+<td>Subsemigroups: <code>CompleteLattice</code> structure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subsemigroup/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subsemigroup.Defs</code></td>
+<td>Subsemigroups: definition</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subsemigroup/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subsemigroup.Lemmas</code></td>
+<td>Subsemigroup lemmas</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subsemigroup/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subsemigroup.Membership</code></td>
+<td>Subsemigroups: membership criteria</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subsemigroup/Membership.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subsemigroup.MulOpposite</code></td>
+<td>Subsemigroup of opposite semigroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subsemigroup/MulOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Subsemigroup.Operations</code></td>
+<td>Operations on <code>Subsemigroup</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subsemigroup/Operations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Support</code></td>
+<td>Support of a function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Torsion</code></td>
+<td>Torsion-free monoids and groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Torsion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.TransferInstance</code></td>
+<td>Transfer algebraic structures across <code>Equiv</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Translate</code></td>
+<td>Translation operator</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Translate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.TypeTags.Basic</code></td>
+<td>Type tags that turn additive structures into multiplicative, and vice versa</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/TypeTags/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.TypeTags.Finite</code></td>
+<td><code>Finite</code>, <code>Infinite</code> and <code>Fintype</code> are preserved by <code>Additive</code> and <code>Multiplicative</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/TypeTags/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.TypeTags.Hom</code></td>
+<td>Transport algebra morphisms between additive and multiplicative types.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/TypeTags/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.TypeTags.Pointwise</code></td>
+<td>Lemmas about pointwise operations in the presence of <code>Multiplicative</code> and <code>Additive</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/TypeTags/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.ULift</code></td>
+<td><code>ULift</code> instances for groups and monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/ULift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.UniqueProds.Basic</code></td>
+<td>Unique products and related notions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/UniqueProds/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.UniqueProds.VectorSpace</code></td>
+<td>A <code>ℚ</code>-vector space has <code>TwoUniqueSums</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/UniqueProds/VectorSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Units.Basic</code></td>
+<td>Units (i.e., invertible elements) of a monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Units/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Units.Defs</code></td>
+<td>Units (i.e., invertible elements) of a monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Units/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Units.Equiv</code></td>
+<td>Multiplicative and additive equivalence acting on units.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Units/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Units.Hom</code></td>
+<td>Monoid homomorphisms and units</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Units/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.Units.Opposite</code></td>
+<td>Units in multiplicative and additive opposites</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Units/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.WithOne.Basic</code></td>
+<td>More operations on <code>WithOne</code> and <code>WithZero</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/WithOne/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.WithOne.Defs</code></td>
+<td>Adjoining a zero/one to semigroups and related algebraic structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/WithOne/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Group.WithOne.Map</code></td>
+<td>Adjoining a zero/one to semigroups and mapping</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/WithOne/Map.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.HierarchyDesign</code></td>
+<td>Documentation of the algebraic hierarchy</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/HierarchyDesign.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.IsPrimePow</code></td>
+<td>Prime powers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/IsPrimePow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.NeZero</code></td>
+<td><code>NeZero</code> typeclass</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/NeZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Notation</code></td>
+<td>Notations for operations involving order and algebraic structure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Notation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Notation.Bracket</code></td>
+<td>Bracket Notation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Notation/Bracket.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Notation.Defs</code></td>
+<td>Typeclasses for algebraic operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Notation/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Notation.FiniteSupport</code></td>
+<td>Finiteness of support</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Notation/FiniteSupport.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Notation.Indicator</code></td>
+<td>Indicator function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Notation/Indicator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Notation.Lemmas</code></td>
+<td>Lemmas about inequalities with <code>1</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Notation/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Notation.Pi.Basic</code></td>
+<td>Very basic algebraic operations on pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Notation/Pi/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Notation.Pi.Defs</code></td>
+<td>Notation for algebraic operators on pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Notation/Pi/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Notation.Prod</code></td>
+<td>Arithmetic operators on (pairwise) product types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Notation/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Notation.Support</code></td>
+<td>Support of a function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Notation/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Opposites</code></td>
+<td>Multiplicative opposite and algebraic operations on it</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Opposites.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.PEmptyInstances</code></td>
+<td>Instances on pempty</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/PEmptyInstances.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Pointwise.Stabilizer</code></td>
+<td>Stabilizer of a set under a pointwise action</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Pointwise/Stabilizer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.PresentedMonoid.Basic</code></td>
+<td>Defining a monoid given by generators and relations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/PresentedMonoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Prime.Defs</code></td>
+<td>Prime elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Prime/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Prime.Lemmas</code></td>
+<td>Associated, prime, and irreducible elements.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Prime/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Quandle</code></td>
+<td>Racks and Quandles</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Quandle.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Quotient</code></td>
+<td>Algebraic quotients</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Regular.Basic</code></td>
+<td>Regular elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Regular/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Regular.Defs</code></td>
+<td>Regular elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Regular/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Regular.Opposite</code></td>
+<td>Results about <code>IsRegular</code> and <code>MulOpposite</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Regular/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Regular.Pi</code></td>
+<td>Results about <code>IsRegular</code> and pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Regular/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Regular.Pow</code></td>
+<td>Product of regular elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Regular/Pow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Regular.Prod</code></td>
+<td>Results about <code>IsRegular</code> and <code>Prod</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Regular/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Regular.SMul</code></td>
+<td>Action of regular elements on a module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Regular/SMul.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Regular.ULift</code></td>
+<td>Results about <code>IsRegular</code> and <code>ULift</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Regular/ULift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Squarefree.Basic</code></td>
+<td>Squarefree elements of monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Squarefree/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Symmetrized</code></td>
+<td>Symmetrized algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Symmetrized.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Torsor.Basic</code></td>
+<td>Torsors of group actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Torsor/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Torsor.Defs</code></td>
+<td>Torsors of group actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Torsor/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Tropical.Basic</code></td>
+<td>Tropical algebraic structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Tropical/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Tropical.BigOperators</code></td>
+<td>Tropicalization of finitary operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Tropical/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Tropical.Lattice</code></td>
+<td>Order on tropical algebraic structure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Tropical/Lattice.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/01-laws-of-composition-monoids-and-groups/01-laws-of-composition-monoids-and-groups-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/01-laws-of-composition-monoids-and-groups/01-laws-of-composition-monoids-and-groups-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:01-laws-of-composition-monoids-and-groups-modules</dd>

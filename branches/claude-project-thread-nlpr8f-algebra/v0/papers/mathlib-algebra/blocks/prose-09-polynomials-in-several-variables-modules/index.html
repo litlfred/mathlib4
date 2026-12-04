@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,137 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:09-polynomials-in-several-variables-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-09-polynomials-in-several-variables-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:09-polynomials-in-several-variables-modules">en/mathlib-algebra/#prose:09-polynomials-in-several-variables-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order; the threads of the <a href="../../../../../en/mathlib-algebra/#sec:09-polynomials-in-several-variables-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Basic</code></td>
+<td>Multivariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Cardinal</code></td>
+<td>Cardinality of Multivariate Polynomial Ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Cardinal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Coeff</code></td>
+<td>Formulas for coefficients of multivariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Coeff.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Comap</code></td>
+<td><code>comap</code> operation on <code>MvPolynomial</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Comap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.CommRing</code></td>
+<td>Multivariate polynomials over a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/CommRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Counit</code></td>
+<td>Counit morphisms for multivariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Counit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Degrees</code></td>
+<td>Degrees of polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Degrees.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Derivation</code></td>
+<td>Derivations of multivariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Derivation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Division</code></td>
+<td>Division of <code>MvPolynomial</code> by monomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Division.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Equiv</code></td>
+<td>Equivalences between polynomial rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Eval</code></td>
+<td>Multivariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Eval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Expand</code></td>
+<td>Expand multivariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Expand.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Funext</code></td>
+<td>Function extensionality for multivariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Funext.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Invertible</code></td>
+<td>Invertible polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Invertible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Monad</code></td>
+<td>Monad operations on <code>MvPolynomial</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Monad.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Nilpotent</code></td>
+<td>Nilpotents and units in multivariate polynomial rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Nilpotent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.NoZeroDivisors</code></td>
+<td>Multivariate polynomials over integral domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/NoZeroDivisors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.PDeriv</code></td>
+<td>Partial derivatives of polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/PDeriv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Polynomial</code></td>
+<td>Some lemmas relating polynomials and multivariable polynomials.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Polynomial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Rename</code></td>
+<td>Renaming variables of polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Rename.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.SchwartzZippel</code></td>
+<td>The Schwartz-Zippel lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/SchwartzZippel.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Supported</code></td>
+<td>Polynomials supported by a set of variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Supported.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.MvPolynomial.Variables</code></td>
+<td>Variables of polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/MvPolynomial/Variables.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/09-polynomials-in-several-variables/09-polynomials-in-several-variables-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/09-polynomials-in-several-variables/09-polynomials-in-several-variables-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:09-polynomials-in-several-variables-modules</dd>

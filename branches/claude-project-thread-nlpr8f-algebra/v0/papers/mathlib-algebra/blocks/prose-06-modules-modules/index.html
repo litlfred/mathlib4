@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,582 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:06-modules-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-06-modules-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:06-modules-modules">en/mathlib-algebra/#prose:06-modules-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order; the threads of the <a href="../../../../../en/mathlib-algebra/#sec:06-modules-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Algebra.Colimit.DirectLimit</code></td>
+<td>Direct limit of algebraic structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Colimit/DirectLimit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Colimit.Finiteness</code></td>
+<td>Modules as direct limits of finitely generated submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Colimit/Finiteness.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Colimit.Module</code></td>
+<td>Direct limit of modules and abelian groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Colimit/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Colimit.Ring</code></td>
+<td>Direct limit of rings, and fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Colimit/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Colimit.TensorProduct</code></td>
+<td>Tensor product with direct limit of finitely generated submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Colimit/TensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DirectSum.AddChar</code></td>
+<td>Direct sum of additive characters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/AddChar.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DirectSum.Algebra</code></td>
+<td>Additively-graded algebra structures on <code>⨁ i, A i</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Algebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DirectSum.Basic</code></td>
+<td>Direct sum</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DirectSum.Decomposition</code></td>
+<td>Decompositions of additive monoids, groups, and modules into direct sums</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Decomposition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DirectSum.Finsupp</code></td>
+<td>Results on direct sums and finitely supported functions.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DirectSum.Idempotents</code></td>
+<td>Decomposition of the identity of a semiring into orthogonal idempotents</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Idempotents.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DirectSum.Internal</code></td>
+<td>Internally graded rings and algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Internal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DirectSum.LinearMap</code></td>
+<td>Linear maps between direct sums</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/LinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DirectSum.Module</code></td>
+<td>Direct sum of modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.DirectSum.Ring</code></td>
+<td>Additively-graded multiplicative structures on <code>⨁ i, A i</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Exact</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Exact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Exact.Basic</code></td>
+<td>Exactness of a pair</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Exact/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Exact.Sequence</code></td>
+<td>Exactness of sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Exact/Sequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.FiveLemma</code></td>
+<td>The five lemma in terms of modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FiveLemma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Basic</code></td>
+<td>Further basic results about modules.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.BigOperators</code></td>
+<td>Finite sums over modules over a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Bimodule</code></td>
+<td>Bimodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Bimodule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Card</code></td>
+<td>Cardinality of a module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.CharacterModule</code></td>
+<td>Character module of a module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/CharacterModule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Congruence.Defs</code></td>
+<td>Congruence relations respecting scalar multiplication</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Congruence/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.DedekindDomain</code></td>
+<td>Modules over a Dedekind domain</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/DedekindDomain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Defs</code></td>
+<td>Modules over a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.End</code></td>
+<td>Module structure and endomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/End.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Equiv.Basic</code></td>
+<td>Further results on (semi)linear equivalences.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Equiv/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Equiv.Defs</code></td>
+<td>(Semi)linear equivalences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Equiv/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Equiv.Opposite</code></td>
+<td>Module operations on <code>Mᵐᵒᵖ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Equiv/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.FinitePresentation</code></td>
+<td>Finitely Presented Modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/FinitePresentation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.FunLike</code></td>
+<td>Module instances for <code>FunLike</code> types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/FunLike.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.GradedModule</code></td>
+<td>Graded Module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/GradedModule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Hom</code></td>
+<td>Bundled Hom instances for module and multiplicative actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Injective</code></td>
+<td>Injective modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Injective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Lattice</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Lattice.Basic</code></td>
+<td>Lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Lattice/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Lattice.Full</code></td>
+<td>Full lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Lattice/Full.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LinearMap.Basic</code></td>
+<td>Further results on (semi)linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LinearMap.Defs</code></td>
+<td>(Semi)linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LinearMap.DivisionRing</code></td>
+<td>Some lemmas about linear functionals on division rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/DivisionRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LinearMap.End</code></td>
+<td>Endomorphisms of a module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/End.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LinearMap.FiniteRange</code></td>
+<td><code>HasFiniteRange</code> predicate on linear maps, and the associated equivalence relation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/FiniteRange.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LinearMap.Index</code></td>
+<td>The index of a linear map</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/Index.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LinearMap.Polynomial</code></td>
+<td>Characteristic polynomials of linear families of endomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/Polynomial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LinearMap.Prod</code></td>
+<td>Addition and subtraction are linear maps from the product space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LinearMap.Rat</code></td>
+<td>Reinterpret an additive homomorphism as a <code>ℚ</code>-linear map.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LinearMap.Star</code></td>
+<td>Notation for star-linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/Star.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LocalizedModule.AtPrime</code></td>
+<td>Localizations of modules at the complement of a prime ideal</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LocalizedModule/AtPrime.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LocalizedModule.Away</code></td>
+<td>API for localized modules away from an element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LocalizedModule/Away.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LocalizedModule.Basic</code></td>
+<td>Localized Module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LocalizedModule/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LocalizedModule.Exact</code></td>
+<td>Localization of modules is an exact functor</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LocalizedModule/Exact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LocalizedModule.Int</code></td>
+<td>Integer elements of a localized module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LocalizedModule/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LocalizedModule.IsLocalization</code></td>
+<td>Equivalence between <code>IsLocalizedModule</code> and <code>IsLocalization</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LocalizedModule/IsLocalization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.LocalizedModule.Submodule</code></td>
+<td>Localization of Submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LocalizedModule/Submodule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.MinimalAxioms</code></td>
+<td>Minimal Axioms for a Module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/MinimalAxioms.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.MinimalGenerators</code></td>
+<td>Equivalence between two set of minimal generators over local ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/MinimalGenerators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.NatInt</code></td>
+<td>Modules over <code>ℕ</code> and <code>ℤ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/NatInt.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Opposite</code></td>
+<td>Module operations on <code>Mᵐᵒᵖ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.PID</code></td>
+<td>Structure of finitely generated modules over a PID</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/PID.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.PUnit</code></td>
+<td>Instances on PUnit</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/PUnit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Pi</code></td>
+<td>Pi instances for modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.PointwisePi</code></td>
+<td>Pointwise actions on sets in Pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/PointwisePi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Presentation.Basic</code></td>
+<td>Presentations of modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Presentation/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Presentation.Cokernel</code></td>
+<td>Presentation of a cokernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Presentation/Cokernel.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Presentation.Differentials</code></td>
+<td>Presentation of the module of differentials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Presentation/Differentials.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Presentation.DirectSum</code></td>
+<td>Presentation of a direct sum</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Presentation/DirectSum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Presentation.Finite</code></td>
+<td>Characterization of finitely presented modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Presentation/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Presentation.Free</code></td>
+<td>Presentation of free modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Presentation/Free.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Presentation.RestrictScalars</code></td>
+<td>Presentation of the restriction of scalars of a module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Presentation/RestrictScalars.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Presentation.Tautological</code></td>
+<td>The tautological presentation of a module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Presentation/Tautological.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Presentation.Tensor</code></td>
+<td>Presentation of the tensor product of two modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Presentation/Tensor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Prod</code></td>
+<td>Prod instances for module and multiplicative actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Projective</code></td>
+<td>Projective modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Projective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Rat</code></td>
+<td>Basic results about modules over the rationals.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.RingHom</code></td>
+<td>Composing modules with a ring hom</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/RingHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Shrink</code></td>
+<td>Transfer module and algebra structures from <code>α</code> to <code>Shrink α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Shrink.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.SnakeLemma</code></td>
+<td>The snake lemma in terms of modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/SnakeLemma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.SpanRank</code></td>
+<td>Minimum Cardinality of generating set of a submodule</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/SpanRank.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.SpanRankOperations</code></td>
+<td>Span rank under operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/SpanRankOperations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.StablyFree.Basic</code></td>
+<td>Stably free modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/StablyFree/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.StablyFree.FreeOfInvertible</code></td>
+<td>Invertible finite stably free modules are free</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/StablyFree/FreeOfInvertible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Basic</code></td>
+<td>Submodules of a module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Bilinear</code></td>
+<td>Images of pairs of submodules under bilinear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Bilinear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Defs</code></td>
+<td>Submodules of a module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.EqLocus</code></td>
+<td>The submodule of elements <code>x : M</code> such that <code>f x = g x</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/EqLocus.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Equiv</code></td>
+<td>Linear equivalences involving submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Finsupp</code></td>
+<td>Results for pointwise instances on <code>Submodule</code>s using Finsupp</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Invariant</code></td>
+<td>The lattice of invariant submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Invariant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.IterateMapComap</code></td>
+<td>Iterate maps and comaps of submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/IterateMapComap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Ker</code></td>
+<td>Kernel of a linear map</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Ker.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Lattice</code></td>
+<td>The lattice structure on <code>Submodule</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.LinearMap</code></td>
+<td>Linear maps involving submodules of a module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/LinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Map</code></td>
+<td><code>map</code> and <code>comap</code> for <code>Submodule</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Map.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Order</code></td>
+<td>Ordered instances on submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Pointwise</code></td>
+<td>Pointwise instances on <code>Submodule</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Range</code></td>
+<td>Range of linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Range.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.RestrictScalars</code></td>
+<td>Restriction of scalars for submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/RestrictScalars.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Submodule.Union</code></td>
+<td>Unions of <code>Submodule</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Submodule/Union.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Torsion.Basic</code></td>
+<td>Torsion submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Torsion/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Torsion.Field</code></td>
+<td>Vector spaces are torsion-free</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Torsion/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Torsion.Free</code></td>
+<td>Torsion-free modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Torsion/Free.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Torsion.Pi</code></td>
+<td>Product of torsion-free modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Torsion/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Torsion.PrimaryComponent</code></td>
+<td>I-Primary Components of modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Torsion/PrimaryComponent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.Torsion.Prod</code></td>
+<td>Product of torsion-free modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Torsion/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.TransferInstance</code></td>
+<td>Transfer algebraic structures across <code>Equiv</code>s or <code>AddEquiv</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.ULift</code></td>
+<td><code>ULift</code> instances for module and multiplicative actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/ULift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.ZLattice.Basic</code></td>
+<td>ℤ-lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/ZLattice/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.ZLattice.Covolume</code></td>
+<td>Covolume of ℤ-lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/ZLattice/Covolume.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.ZLattice.Summable</code></td>
+<td>Convergence of <code>p</code>-series on lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/ZLattice/Summable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Algebra.Module.ZMod</code></td>
+<td>The <code>ZMod n</code>-module structure on Abelian groups whose elements have order dividing <code>n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/ZMod.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/06-modules/06-modules-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/06-modules/06-modules-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:06-modules-modules</dd>
