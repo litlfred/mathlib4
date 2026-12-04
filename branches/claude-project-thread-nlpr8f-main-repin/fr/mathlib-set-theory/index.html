@@ -1,6 +1,199 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Moved to its own preview</title>
-<meta http-equiv="refresh" content="0; url=https://litlfred.github.io/mathlib4/branches/claude-project-thread-nlpr8f-set-theory/fr/mathlib-set-theory/index.html">
-<script>location.replace("https://litlfred.github.io/mathlib4/branches/claude-project-thread-nlpr8f-set-theory/fr/mathlib-set-theory/index.html" + location.hash);</script></head>
+<!doctype html>
+<html lang="fr">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set Theory</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-set-theory/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-set-theory/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-set-theory/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-set-theory/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-set-theory/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-set-theory/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-set-theory/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-20od1figv3h.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -9,4 +202,885 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><p>This volume's exposition is on its own preview: <a href="https://litlfred.github.io/mathlib4/branches/claude-project-thread-nlpr8f-set-theory/fr/mathlib-set-theory/index.html">https://litlfred.github.io/mathlib4/branches/claude-project-thread-nlpr8f-set-theory/fr/mathlib-set-theory/index.html</a>.</p></body></html>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-20od1figv3h"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Set Theory</h1>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/7e6c4006d0d85526e51aa5a014624a5fca0612b4"><code>7e6c4006d0</code></a>)</span></p>
+</div>
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Pages liminaires</a></summary><ol><li><a href="#sec:set-theory-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introduction</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-cardinal-numbers"><span class="fa-num">2</span> Cardinal numbers</a></summary><ol><li><a href="#sec:01-cardinal-numbers-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-cardinal-numbers-cardinals"><span class="fa-num">2.2</span> Cardinals and their order</a></li><li><a href="#sec:01-cardinal-numbers-arithmetic"><span class="fa-num">2.3</span> Infinite arithmetic and the alephs</a></li><li><a href="#sec:01-cardinal-numbers-cofinality"><span class="fa-num">2.4</span> Cofinality, regularity and König's theorem</a></li><li><a href="#sec:01-cardinal-numbers-modules"><span class="fa-num">2.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-ordinal-numbers"><span class="fa-num">3</span> Ordinal numbers</a></summary><ol><li><a href="#sec:02-ordinal-numbers-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-ordinal-numbers-ordinals"><span class="fa-num">3.2</span> Ordinals and their arithmetic</a></li><li><a href="#sec:02-ordinal-numbers-normal-forms"><span class="fa-num">3.3</span> Normal forms and ordinal notations</a></li><li><a href="#sec:02-ordinal-numbers-fixed-points"><span class="fa-num">3.4</span> Normal functions, fixed points and the Veblen hierarchy</a></li><li><a href="#sec:02-ordinal-numbers-modules"><span class="fa-num">3.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-models-of-set-theory"><span class="fa-num">4</span> Models of set theory</a></summary><ol><li><a href="#sec:03-models-of-set-theory-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-models-of-set-theory-zfc"><span class="fa-num">4.2</span> A model of ZFC</a></li><li><a href="#sec:03-models-of-set-theory-modules"><span class="fa-num">4.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-descriptive-set-theory"><span class="fa-num">5</span> Descriptive set theory</a></summary><ol><li><a href="#sec:04-descriptive-set-theory-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-descriptive-set-theory-trees"><span class="fa-num">5.2</span> Trees</a></li><li><a href="#sec:04-descriptive-set-theory-modules"><span class="fa-num">5.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:set-theory-back-matter"><span class="fa-num">6</span> Open problems and references</a></summary><ol><li><a href="#sec:set-theory-open-problems"><span class="fa-num">6.1</span> Open problems</a></li><li><a href="#sec:set-theory-references"><span class="fa-num">6.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-set-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-set-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-set-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-set-theory/index.html" hreflang="fr" lang="fr" aria-current="page">français</a></li><li><a href="../../ru/mathlib-set-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-set-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 34 of 83 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+
+<p><a id="chap:front-matter"></a></p>
+<h2><span class="fa-num">1</span> Pages liminaires</h2>
+<p><a id="sec:set-theory-abstract"></a></p>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
+<p><a id="prose:set-theory-abstract"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>This volume is an expository guide to the <code>SetTheory</code> library of Mathlib. Following Jech's <em>Set Theory</em> and Kunen's <em>Set Theory</em>, it treats <a class="refterm" href="#term-cardinal">cardinal numbers</a> and their arithmetic, <a class="refterm" href="#term-ordinal">ordinal numbers</a> and transfinite iteration, a model of ZFC built inside Lean's type theory, and the trees of descriptive set theory. Each chapter says why its subject matters, states its key results with links to the Lean proofs (Schröder–Bernstein, Cantor, König, the Cantor normal form, Burali-Forti and regularity) and works examples by hand. Everything stated as a theorem is proved in Mathlib at revision <code>22d79a1</code>.</p>
+</div>
+<p><a id="sec:introduction"></a></p>
+<h3><span class="fa-num">1.2</span> Introduction</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<h2>Motivation</h2>
+<p>Set theory began with Cantor's discovery that the infinite can be measured, and it became the foundation of mathematics with Zermelo's axioms. Mathlib is founded on type theory, and its <code>SetTheory</code> library does two things. It develops the mathematics of size and order, <a class="refterm" href="#term-cardinal">cardinals</a> and <a class="refterm" href="#term-ordinal">ordinals</a>, which every part of mathematics uses for transfinite arguments. It also builds a model of ZFC, which shows that Lean can interpret the classical foundation.</p>
+<h2>Key results</h2>
+<p>The volume follows two questions: how large a set is, and how long a well-ordered process can run. Chapter 1 <a href="../../en/mathlib-measure-theory/index.html#term-measure">measures</a> size. Two injections give a bijection by the <a href="#thm:schroeder-bernstein">Schröder–Bernstein theorem</a>, every set is smaller than its power set by <a href="#thm:cantor">Cantor's theorem</a>, and infinite cardinals <a href="#thm:mul-eq-self">equal their own squares</a>. The <a href="../../en/mathlib-data/index.html#term-real">real</a> line has <a href="#thm:continuum">the size of the continuum</a>. <a href="#thm:konig">König's theorem</a> gives the <a href="#thm:power-cof">cofinality bound</a> on exponentiation, and <a href="#thm:regular-succ">successor cardinals are regular</a>.</p>
+<p>Chapter 2 measures length. The ordinals of a universe <a href="#thm:burali-forti">do not form a set of that universe</a>, ordinals have <a href="#thm:ordinal-division">division with remainder</a> and a unique <a href="#thm:cantor-normal-form">Cantor normal form</a>, and <a href="#thm:normal-fixed-point">normal functions have fixed points</a>. Chapter 3 builds a model of ZFC in which <a href="#thm:regularity">regularity</a> holds, the <a href="#thm:universe-not-set">universe is a proper class</a>, and so are <a href="#thm:burali-forti-zfc">the ordinals</a>. Chapter 4 introduces the trees of descriptive set theory.</p>
+<h2>How to read this volume</h2>
+<p>Each chapter opens with an overview, then follows its threads one at a time. A thread introduces each definition and result where the story needs it, with a paragraph before saying why it is needed and one after saying what it gives and where it leads, and ends by describing in prose the Mathlib modules that carry it. A table of all the chapter's modules, linked to the Lean documentation, closes the chapter. The <a href="#prose:set-theory-open-problems">closing chapter</a> lists open problems and references.</p>
+<h2>Connections to other volumes</h2>
+<p>This volume draws on and feeds into several others in the series. Ordinals are well orders up to isomorphism, the Knaster–Tarski theorem behind Schröder–Bernstein is a fixed-point theorem for <a href="../../en/mathlib-order/index.html#chap:08-complete-lattices">complete lattices</a>, and <a href="../../en/mathlib-order/index.html#chap:06-zorn-s-lemma-and-the-axiom-of-choice">Zorn’s lemma</a> is the form of choice most proofs use (see the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volume). <a href="../../en/mathlib-logic/index.html#chap:04-encodable-and-countable-types">countable and encodable types</a> are the cardinal <code class="language-math math-inline">\le \aleph_0</code> case, and <a href="../../en/mathlib-logic/index.html#chap:05-size-of-types-universe-levels">universe levels</a> explain why the ordinals of chapter 2 form no set of their own universe (see the <a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a> volume). Cardinalities of structures, the Löwenheim–Skolem theorems and categoricity are stated with the cardinals of chapter 1 (see the <a href="../../en/mathlib-model-theory/index.html#chap:front-matter">Model theory</a> volume). The order topology on ordinals and the Polish spaces of descriptive set theory (see the <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volume). The dimension of a vector space is a cardinal, and the arithmetic of chapter 1 computes it for infinite-dimensional spaces (see the <a href="../../en/mathlib-linear-algebra/index.html#chap:front-matter">Linear algebra</a> volume).</p>
+</div>
+<p><a id="chap:01-cardinal-numbers"></a></p>
+<h2><span class="fa-num">2</span> Cardinal numbers</h2>
+<p><a id="sec:01-cardinal-numbers-overview"></a></p>
+<h3><span class="fa-num">2.1</span> Overview</h3>
+<p><a id="prose:01-cardinal-numbers-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Cantor (1874, 1891) discovered that infinite sets come in different sizes: the <a href="../../en/mathlib-data/index.html#term-real">real numbers</a> cannot be listed in a sequence, and no set can be mapped onto its own power set. A <a class="refterm" href="#term-cardinal">cardinal number</a> is the size of a set, two sets having the same size when they are in bijection, and cardinal arithmetic extends addition, multiplication and exponentiation from finite numbers to infinite ones. Mathlib defines cardinals as types up to bijection, proves the Schröder–Bernstein theorem that makes them totally ordered, computes infinite sums and products, defines the alephs, the continuum and cofinality, and proves König's theorem and the regularity of successor cardinals.</p>
+<p><strong>Key results.</strong> <a href="#thm:schroeder-bernstein">The Schröder–Bernstein theorem</a>; <a href="#thm:cantor">Cantor's theorem</a>; <a href="#thm:mul-eq-self">Infinite cardinals are idempotent</a>; <a href="#thm:continuum">The cardinality of the real numbers</a>; <a href="#thm:konig">König's theorem</a>; <a href="#thm:regular-succ">Successor cardinals are regular</a>.</p>
+<p>This chapter is part of <em>Cardinals and <a class="refterm" href="#term-ordinal">ordinals</a></em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. III, §3–§6]</span>.</p>
+<p>It follows 3 threads in turn: <a href="#sec:01-cardinal-numbers-cardinals">cardinals and their order</a>, <a href="#sec:01-cardinal-numbers-arithmetic">infinite arithmetic and the alephs</a> and <a href="#sec:01-cardinal-numbers-cofinality">cofinality, regularity and könig's theorem</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 32 modules of <code>Mathlib.SetTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-cardinal-numbers-cardinals"></a></p>
+<h3><span class="fa-num">2.2</span> Cardinals and their order</h3>
+<p><a id="prose:01-cardinal-numbers-nar-cardinals-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>To compare the sizes of infinite sets one cannot count, but one can match. Two sets have the same <a class="refterm" href="#term-cardinal">cardinal</a> when they are in bijection, and one is at most another when it injects into it.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:cardinal"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#definition" title="Every définition 2.1 in this document">Définition 2.1</a> <strong>cardinal number.</strong> A <dfn class="defterm" id="term-cardinal">cardinal number</dfn> is an equivalence class of types under the relation of being in bijection.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Cardinal#doc"><code>Cardinal</code></a>.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-nar-cardinals-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For this comparison to be an order, two injections in opposite directions must give a bijection. This is not obvious for infinite sets, where the injections need not be inverse to each other, and it is the content of the Schröder–Bernstein theorem.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:schroeder-bernstein"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 2.2 in this document">Théorème 2.2</a> <strong>The Schröder–Bernstein theorem.</strong> If <code class="language-math math-inline">f : \alpha \to \beta</code> and <code class="language-math math-inline">g : \beta \to \alpha</code> are <a href="../../en/mathlib-logic/index.html#term-injective">injective</a>, then there is a bijection between <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">\beta</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Function.Embedding.schroeder_bernstein</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:schroeder-bernstein"></a>
+<span class="fa-block-kind">Preuve</span> Consider the <a href="../../en/mathlib-order/index.html#term-monotone">monotone map</a> <code class="language-math math-inline">s \mapsto (g(f(s)^c))^c</code> on subsets of <code class="language-math math-inline">\alpha</code>. By the Knaster–Tarski theorem it has a fixed point <code class="language-math math-inline">s</code>. Then <code class="language-math math-inline">f</code> maps <code class="language-math math-inline">s</code> bijectively onto <code class="language-math math-inline">f(s)</code>, and <code class="language-math math-inline">g</code> maps the complement of <code class="language-math math-inline">f(s)</code> bijectively onto the complement of <code class="language-math math-inline">s</code>; gluing <code class="language-math math-inline">f</code> on <code class="language-math math-inline">s</code> with <code class="language-math math-inline">g^{-1}</code> on its complement gives the bijection.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-nar-cardinals-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>With antisymmetry established, <a class="refterm" href="#term-cardinal">cardinals</a> are ordered, and the first question is whether the order has a top. Cantor's diagonal argument shows that it does not, because passing to the power set always gives a strictly larger size.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:cantor"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 2.3 in this document">Théorème 2.3</a> <strong>Cantor's theorem.</strong> Every <a class="refterm" href="#term-cardinal">cardinal</a> is strictly smaller than its power set: <code class="language-math math-inline">a &#x3C; 2^a</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Cardinal.cantor</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:cantor"></a>
+<span class="fa-block-kind">Preuve</span> The map <code class="language-math math-inline">x \mapsto \{x\}</code> shows <code class="language-math math-inline">a \le 2^a</code>. If <code class="language-math math-inline">F : \alpha \to \mathcal{P}(\alpha)</code> were <a href="../../en/mathlib-logic/index.html#term-surjective">surjective</a>, the set <code class="language-math math-inline">D = \{x : x \notin F(x)\}</code> would equal <code class="language-math math-inline">F(d)</code> for some <code class="language-math math-inline">d</code>, and then <code class="language-math math-inline">d \in D</code> if and only if <code class="language-math math-inline">d \notin D</code>.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-nar-cardinals-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Cantor's theorem produces an unbounded ladder of infinite sizes from any starting set. The modules of this thread define <a class="refterm" href="#term-cardinal">cardinals</a>, their order and their basic arithmetic, and connect them with the finite cardinalities used throughout Mathlib.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-guide-cardinals"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a class="refterm" href="#term-mod-mathlib-settheory-cardinal-defs"><code>Cardinal.Defs</code></a> defines <a class="refterm" href="#term-cardinal">cardinals</a> as types up to bijection, with the cardinality <code>#α</code> of a type, and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-order"><code>Cardinal.Order</code></a> orders them by injections, proves Cantor's theorem and defines sums and products of families. <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-schroederbernstein"><code>Cardinal.SchroederBernstein</code></a> proves the Schröder–Bernstein theorem and that any two types inject one into the other, so the order is total, and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-basic"><code>Cardinal.Basic</code></a> collects the arithmetic of addition, multiplication and powers. <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-finite"><code>Cardinal.Finite</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-enat"><code>Cardinal.ENat</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-tonat"><code>Cardinal.ToNat</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-natcard"><code>Cardinal.NatCard</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-natcount"><code>Cardinal.NatCount</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-embedding"><code>Cardinal.Embedding</code></a> and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-divisibility"><code>Cardinal.Divisibility</code></a> connect cardinals with natural numbers and extended natural numbers, and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-univle"><code>Cardinal.UnivLE</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-hascardinallt"><code>Cardinal.HasCardinalLT</code></a> and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-ennreal"><code>Cardinal.ENNReal</code></a> handle universe levels and comparisons with other number systems.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-cardinal-numbers-arithmetic">infinite arithmetic and the alephs</a>, <a href="#sec:01-cardinal-numbers-cofinality">cofinality, regularity and König's theorem</a>, <a href="#sec:02-ordinal-numbers-ordinals">ordinals and their arithmetic</a>; it is in turn used by <a href="#sec:01-cardinal-numbers-arithmetic">infinite arithmetic and the alephs</a>, <a href="#sec:01-cardinal-numbers-cofinality">cofinality, regularity and König's theorem</a>, <a href="#sec:02-ordinal-numbers-ordinals">ordinals and their arithmetic</a>, <a href="#sec:03-models-of-set-theory-zfc">a model of ZFC</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
+</div>
+<p><a id="sec:01-cardinal-numbers-arithmetic"></a></p>
+<h3><span class="fa-num">2.3</span> Infinite arithmetic and the alephs</h3>
+<p><a id="prose:01-cardinal-numbers-nar-arithmetic-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Arithmetic of infinite <a class="refterm" href="#term-cardinal">cardinals</a> is much simpler than arithmetic of finite ones. Addition and multiplication of infinite cardinals collapse to taking the maximum, because an infinite set is as large as its square.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:mul-eq-self"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 2.4 in this document">Théorème 2.4</a> <strong>Infinite cardinals are idempotent.</strong> For every infinite <a class="refterm" href="#term-cardinal">cardinal</a> <code class="language-math math-inline">c</code>, <code class="language-math math-inline">c \cdot c = c</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Cardinal.mul_eq_self</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:mul-eq-self"></a>
+<span class="fa-block-kind">Preuve</span> Mathlib argues by induction on <code class="language-math math-inline">c</code>, well-ordering a set of size <code class="language-math math-inline">c</code> by its initial <a class="refterm" href="#term-ordinal">ordinal</a>. Order <code class="language-math math-inline">\alpha \times \alpha</code> by the maximum of the two coordinates first and lexicographically next. Every proper initial segment of this order lies in a square <code class="language-math math-inline">\beta \times \beta</code> with <code class="language-math math-inline">\beta</code> smaller than <code class="language-math math-inline">c</code>, which by induction has size less than <code class="language-math math-inline">c</code>, so the whole product has order type at most the initial ordinal of <code class="language-math math-inline">c</code>.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-nar-arithmetic-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For the smallest infinite <a class="refterm" href="#term-cardinal">cardinal</a> this is the familiar countability of pairs of natural numbers, which Cantor's pairing function makes explicit; the example below works it out and gives the hotel interpretation.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:hilbert-hotel"></a>
+<span class="fa-block-kind">Exemple 2.5</span> <strong>Hilbert's hotel and the pairing function.</strong> For <code class="language-math math-inline">c = \aleph_0</code> idempotence says that <code class="language-math math-inline">\mathbb{N} \times \mathbb{N}</code> is <a href="../../en/mathlib-logic/index.html#term-countable">countable</a>. An explicit bijection is Cantor's pairing <code class="language-math math-inline">(m, n) \mapsto \binom{m + n + 1}{2} + n</code>, which lists pairs diagonal by diagonal: <code class="language-math math-inline">(0,0) \mapsto 0</code>, <code class="language-math math-inline">(1,0) \mapsto 1</code>, <code class="language-math math-inline">(0,1) \mapsto 2</code>, <code class="language-math math-inline">(2,0) \mapsto 3</code>. In the same way a hotel with countably many full floors of countably many rooms can lodge everyone in a single countable corridor.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-nar-arithmetic-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Exponentiation is where the difficulty lies. Cantor's theorem shows that <code class="language-math math-inline">2^{\aleph_0}</code> is uncountable, and the <a href="../../en/mathlib-data/index.html#term-real">real</a> line realises exactly this <a class="refterm" href="#term-cardinal">cardinal</a>, which is why it is called the continuum.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:continuum"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 2.6 in this document">Théorème 2.6</a> <strong>The cardinality of the real numbers.</strong> The set of <a href="../../en/mathlib-data/index.html#term-real">real numbers</a> has cardinality <code class="language-math math-inline">\mathfrak{c} = 2^{\aleph_0}</code>, and <code class="language-math math-inline">\aleph_0 &#x3C; \mathfrak{c}</code> (<code>Cardinal.aleph0_lt_continuum</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Cardinal.mk_real</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:continuum"></a>
+<span class="fa-block-kind">Preuve</span> A <a href="../../en/mathlib-data/index.html#term-real">real</a> number is determined by a Dedekind cut of rationals, so <code class="language-math math-inline">\#\mathbb{R} \le 2^{\aleph_0}</code>. Conversely, sending a sequence of bits <code class="language-math math-inline">(b_n)</code> to <code class="language-math math-inline">\sum_n 2 b_n / 3^{n+1}</code> is <a href="../../en/mathlib-logic/index.html#term-injective">injective</a>, since its image is the Cantor set and distinct sequences give distinct ternary expansions, so <code class="language-math math-inline">2^{\aleph_0} \le \#\mathbb{R}</code>. Cantor's theorem gives <code class="language-math math-inline">\aleph_0 &#x3C; 2^{\aleph_0}</code>.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-nar-arithmetic-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Which aleph the continuum is cannot be decided in ZFC, and this is the continuum hypothesis of the closing chapter. The modules of this thread prove the idempotence laws, define the alephs and compute the sizes of many constructions.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-guide-arithmetic"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a class="refterm" href="#term-mod-mathlib-settheory-cardinal-arithmetic"><code>Cardinal.Arithmetic</code></a> proves that infinite <a class="refterm" href="#term-cardinal">cardinals</a> are idempotent for addition and multiplication, so that sums and products of infinite cardinals are maxima, and computes powers. <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-ordinal"><code>Cardinal.Ordinal</code></a> and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-aleph"><code>Cardinal.Aleph</code></a> link cardinals with <a class="refterm" href="#term-ordinal">ordinals</a> through the initial ordinal of a cardinal and define the alephs <code class="language-math math-inline">\aleph_o</code> and beths, and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-continuum"><code>Cardinal.Continuum</code></a> defines <code class="language-math math-inline">\mathfrak{c} = 2^{\aleph_0}</code>. <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-rat"><code>Cardinal.Rat</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-free"><code>Cardinal.Free</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-finsupp"><code>Cardinal.Finsupp</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-subfield"><code>Cardinal.Subfield</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-directlimit"><code>Cardinal.DirectLimit</code></a> and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-countablecover"><code>Cardinal.CountableCover</code></a> compute the sizes of the rationals, of free constructions, of finitely supported functions, of generated subfields and of direct <a href="../../en/mathlib-category-theory/index.html#term-limit">limits</a>, which is how the rest of Mathlib bounds the sizes of algebraic and topological objects.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-cardinal-numbers-cardinals">cardinals and their order</a>, <a href="#sec:02-ordinal-numbers-normal-forms">normal forms and ordinal notations</a>, <a href="#sec:01-cardinal-numbers-cofinality">cofinality, regularity and König's theorem</a>; it is in turn used by <a href="#sec:01-cardinal-numbers-cofinality">cofinality, regularity and König's theorem</a>, <a href="#sec:01-cardinal-numbers-cardinals">cardinals and their order</a>, <a href="#sec:02-ordinal-numbers-fixed-points">normal functions, fixed points and the Veblen hierarchy</a>, <a href="#sec:03-models-of-set-theory-zfc">a model of ZFC</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a> volumes.</p>
+</div>
+<p><a id="sec:01-cardinal-numbers-cofinality"></a></p>
+<h3><span class="fa-num">2.4</span> Cofinality, regularity and König's theorem</h3>
+<p><a id="prose:01-cardinal-numbers-nar-cofinality-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Some constraints on <a class="refterm" href="#term-cardinal">cardinal</a> exponentiation can be proved. They come from comparing sums with products: if each summand is smaller than the corresponding factor, the whole sum is smaller than the whole product, a far-reaching generalisation of Cantor's diagonal argument.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:konig"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 2.7 in this document">Théorème 2.7</a> <strong>König's theorem.</strong> If <code class="language-math math-inline">f_i &#x3C; g_i</code> for every <code class="language-math math-inline">i</code> in an index set <code class="language-math math-inline">I</code>, then <code class="language-math math-inline">\sum_i f_i &#x3C; \prod_i g_i</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Cardinal.sum_lt_prod</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:konig"></a>
+<span class="fa-block-kind">Preuve</span> Given a map <code class="language-math math-inline">F</code> from the disjoint union of sets of sizes <code class="language-math math-inline">f_i</code> to the product of sets of sizes <code class="language-math math-inline">g_i</code>, the <code class="language-math math-inline">i</code>-th coordinates of the images of the <code class="language-math math-inline">i</code>-th summand form a set of size at most <code class="language-math math-inline">f_i &#x3C; g_i</code>, so one can pick <code class="language-math math-inline">y_i</code> outside it. The element <code class="language-math math-inline">(y_i)_i</code> of the product is not in the image of <code class="language-math math-inline">F</code>, by a diagonal argument across the summands.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-nar-cofinality-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Applied to a <a class="refterm" href="#term-cardinal">cardinal</a> written as a sum of fewer smaller pieces, König's theorem shows that the cardinal is smaller than its power to its cofinality, the least number of smaller pieces needed to exhaust it.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:power-cof"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 2.8 in this document">Théorème 2.8</a> <strong>A cardinal is smaller than its power to its cofinality.</strong> For every infinite <a class="refterm" href="#term-cardinal">cardinal</a> <code class="language-math math-inline">c</code>, <code class="language-math math-inline">c &#x3C; c^{\operatorname{cf}(c)}</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Cardinal.lt_power_cof_ord</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-cardinal-numbers-nar-cofinality-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>This inequality is the main restriction ZFC places on the continuum. The example below uses it to rule out <code class="language-math math-inline">\aleph_\omega</code> as a possible value of <code class="language-math math-inline">2^{\aleph_0}</code>.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:aleph-omega"></a>
+<span class="fa-block-kind">Exemple 2.9</span> <strong>The continuum is not <code class="language-math math-inline">\aleph_\omega</code>.</strong> The <a class="refterm" href="#term-cardinal">cardinal</a> <code class="language-math math-inline">\aleph_\omega = \sup_n \aleph_n</code> has cofinality <code class="language-math math-inline">\aleph_0</code>. If <code class="language-math math-inline">2^{\aleph_0}</code> were equal to <code class="language-math math-inline">\aleph_\omega</code>, then <code class="language-math math-inline">\aleph_\omega^{\aleph_0} = (2^{\aleph_0})^{\aleph_0} = 2^{\aleph_0 \cdot \aleph_0} = 2^{\aleph_0} = \aleph_\omega</code>, contradicting <code class="language-math math-inline">\aleph_\omega &#x3C; \aleph_\omega^{\operatorname{cf}(\aleph_\omega)}</code>. So König's theorem excludes this value of the continuum, although by Cohen's work almost any other <code class="language-math math-inline">\aleph_n</code> is consistent.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-nar-cofinality-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Cofinality divides <a class="refterm" href="#term-cardinal">cardinals</a> into regular ones, which cannot be reached by fewer smaller steps, and singular ones like <code class="language-math math-inline">\aleph_\omega</code>. Successors are always regular, because idempotence bounds the size of a union of few small sets.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:regular-succ"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 2.10 in this document">Théorème 2.10</a> <strong>Successor cardinals are regular.</strong> For every infinite <a class="refterm" href="#term-cardinal">cardinal</a> <code class="language-math math-inline">c</code>, the successor cardinal <code class="language-math math-inline">c^+</code> is regular: it is not a union of fewer than <code class="language-math math-inline">c^+</code> sets each of size less than <code class="language-math math-inline">c^+</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Cardinal.isRegular_succ</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:regular-succ"></a>
+<span class="fa-block-kind">Preuve</span> A union of at most <code class="language-math math-inline">c</code> sets, each of size at most <code class="language-math math-inline">c</code>, has size at most <code class="language-math math-inline">c \cdot c = c</code> by idempotence, so it is smaller than <code class="language-math math-inline">c^+</code>. Hence a cofinal family in <code class="language-math math-inline">c^+</code> must have <code class="language-math math-inline">c^+</code> members.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-nar-cofinality-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Regular <a class="refterm" href="#term-cardinal">cardinals</a> are the sizes at which closure arguments stabilise, and inaccessible cardinals are the large cardinals that begin the consistency hierarchy. The modules of this thread develop cofinality, regularity, club sets and pigeonhole principles.</p>
+</div>
+<p><a id="prose:01-cardinal-numbers-guide-cofinality"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a class="refterm" href="#term-mod-mathlib-settheory-cardinal-cofinality-basic"><code>Cardinal.Cofinality.Basic</code></a> and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-cofinality-ordinal"><code>Cardinal.Cofinality.Ordinal</code></a> define the cofinality of an order and of an <a class="refterm" href="#term-ordinal">ordinal</a>, the least size of a cofinal subset, and derive König's inequality <code class="language-math math-inline">c &#x3C; c^{\operatorname{cf}(c)}</code>. <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-cofinality"><code>Cardinal.Cofinality</code></a> collects the theory, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-regular"><code>Cardinal.Regular</code></a> defines regular and inaccessible <a class="refterm" href="#term-cardinal">cardinals</a> and proves that successor cardinals are regular, and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-cofinality-enum"><code>Cardinal.Cofinality.Enum</code></a> enumerates cofinal sets of regular orders. <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-cofinality-club"><code>Cardinal.Cofinality.Club</code></a> defines club and stationary sets, <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-pigeonhole"><code>Cardinal.Pigeonhole</code></a> proves the infinite pigeonhole principle, and <a class="refterm" href="#term-mod-mathlib-settheory-cardinal-eventuallyconst"><code>Cardinal.EventuallyConst</code></a> proves that <a href="../../en/mathlib-order/index.html#term-monotone">monotone maps</a> into an order smaller than the cofinality are eventually constant.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-cardinal-numbers-arithmetic">infinite arithmetic and the alephs</a>, <a href="#sec:02-ordinal-numbers-fixed-points">normal functions, fixed points and the Veblen hierarchy</a>, <a href="#sec:02-ordinal-numbers-ordinals">ordinals and their arithmetic</a>, <a href="#sec:01-cardinal-numbers-cardinals">cardinals and their order</a>; it is in turn used by <a href="#sec:02-ordinal-numbers-fixed-points">normal functions, fixed points and the Veblen hierarchy</a>, <a href="#sec:01-cardinal-numbers-arithmetic">infinite arithmetic and the alephs</a>, <a href="#sec:01-cardinal-numbers-cardinals">cardinals and their order</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volume.</p>
+</div>
+<p><a id="sec:01-cardinal-numbers-modules"></a></p>
+<h3><span class="fa-num">2.5</span> Modules</h3>
+<p><a id="prose:01-cardinal-numbers-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-aleph"><code>Mathlib.SetTheory.Cardinal.Aleph</code></dfn></td>
+<td>Omega, aleph, and beth functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Aleph.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-arithmetic"><code>Mathlib.SetTheory.Cardinal.Arithmetic</code></dfn></td>
+<td>Cardinal arithmetic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Arithmetic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-basic"><code>Mathlib.SetTheory.Cardinal.Basic</code></dfn></td>
+<td>Basic results on cardinal numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-cofinality"><code>Mathlib.SetTheory.Cardinal.Cofinality</code></dfn></td>
+<td>Deprecated since 2026-05-10: superseded by <code>Order.Cofinal</code>, <code>SetTheory.Cardinal.Arithmetic</code>, <code>SetTheory.Ordinal.FixedPoint</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Cofinality.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-cofinality-basic"><code>Mathlib.SetTheory.Cardinal.Cofinality.Basic</code></dfn></td>
+<td>Cofinality of an order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Cofinality/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-cofinality-club"><code>Mathlib.SetTheory.Cardinal.Cofinality.Club</code></dfn></td>
+<td>Club sets and stationary sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Cofinality/Club.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-cofinality-enum"><code>Mathlib.SetTheory.Cardinal.Cofinality.Enum</code></dfn></td>
+<td>Enumerating a cofinal set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Cofinality/Enum.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-cofinality-ordinal"><code>Mathlib.SetTheory.Cardinal.Cofinality.Ordinal</code></dfn></td>
+<td>Cofinality of an ordinal</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Cofinality/Ordinal.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-continuum"><code>Mathlib.SetTheory.Cardinal.Continuum</code></dfn></td>
+<td>Cardinality of continuum</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Continuum.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-countablecover"><code>Mathlib.SetTheory.Cardinal.CountableCover</code></dfn></td>
+<td>Cardinality of a set with a countable cover</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/CountableCover.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-defs"><code>Mathlib.SetTheory.Cardinal.Defs</code></dfn></td>
+<td>Cardinal Numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-directlimit"><code>Mathlib.SetTheory.Cardinal.DirectLimit</code></dfn></td>
+<td>Cardinality of direct limits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/DirectLimit.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-divisibility"><code>Mathlib.SetTheory.Cardinal.Divisibility</code></dfn></td>
+<td>Cardinal Divisibility</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Divisibility.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-ennreal"><code>Mathlib.SetTheory.Cardinal.ENNReal</code></dfn></td>
+<td>Lemmas about <code>Nat.card</code> and <code>ENNReal</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/ENNReal.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-enat"><code>Mathlib.SetTheory.Cardinal.ENat</code></dfn></td>
+<td>Conversion between <code>Cardinal</code> and <code>ℕ∞</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/ENat.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-embedding"><code>Mathlib.SetTheory.Cardinal.Embedding</code></dfn></td>
+<td>Existence of embeddings from finite types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Embedding.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-eventuallyconst"><code>Mathlib.SetTheory.Cardinal.EventuallyConst</code></dfn></td>
+<td>Eventually constant monotone functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/EventuallyConst.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-finite"><code>Mathlib.SetTheory.Cardinal.Finite</code></dfn></td>
+<td>Finite Cardinality Functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-finsupp"><code>Mathlib.SetTheory.Cardinal.Finsupp</code></dfn></td>
+<td>Results on the cardinality of finitely supported functions and multisets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-free"><code>Mathlib.SetTheory.Cardinal.Free</code></dfn></td>
+<td>Cardinalities of free constructions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Free.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-hascardinallt"><code>Mathlib.SetTheory.Cardinal.HasCardinalLT</code></dfn></td>
+<td>The property of being of cardinality less than a cardinal</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/HasCardinalLT.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-natcard"><code>Mathlib.SetTheory.Cardinal.NatCard</code></dfn></td>
+<td>Cardinality of finite types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/NatCard.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-natcount"><code>Mathlib.SetTheory.Cardinal.NatCount</code></dfn></td>
+<td>Counting on ℕ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/NatCount.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-order"><code>Mathlib.SetTheory.Cardinal.Order</code></dfn></td>
+<td>Order on cardinal numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-ordinal"><code>Mathlib.SetTheory.Cardinal.Ordinal</code></dfn></td>
+<td>Ordinal arithmetic with cardinals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Ordinal.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-pigeonhole"><code>Mathlib.SetTheory.Cardinal.Pigeonhole</code></dfn></td>
+<td>Infinite pigeonhole principle</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Pigeonhole.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-rat"><code>Mathlib.SetTheory.Cardinal.Rat</code></dfn></td>
+<td>Cardinality of ℚ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-regular"><code>Mathlib.SetTheory.Cardinal.Regular</code></dfn></td>
+<td>Regular cardinals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Regular.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-schroederbernstein"><code>Mathlib.SetTheory.Cardinal.SchroederBernstein</code></dfn></td>
+<td>Schröder-Bernstein theorem, well-ordering of cardinals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/SchroederBernstein.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-subfield"><code>Mathlib.SetTheory.Cardinal.Subfield</code></dfn></td>
+<td>Cardinality of the division ring generated by a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/Subfield.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-tonat"><code>Mathlib.SetTheory.Cardinal.ToNat</code></dfn></td>
+<td>Projection from cardinal numbers to natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/ToNat.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-cardinal-univle"><code>Mathlib.SetTheory.Cardinal.UnivLE</code></dfn></td>
+<td>UnivLE and cardinals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Cardinal/UnivLE.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-ordinal-numbers"></a></p>
+<h2><span class="fa-num">3</span> Ordinal numbers</h2>
+<p><a id="sec:02-ordinal-numbers-overview"></a></p>
+<h3><span class="fa-num">3.1</span> Overview</h3>
+<p><a id="prose:02-ordinal-numbers-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><a class="refterm" href="#term-ordinal">Ordinals</a> <a href="../../en/mathlib-measure-theory/index.html#term-measure">measure</a> the length of well-ordered processes. Cantor introduced them to iterate the derived set of a set of <a href="../../en/mathlib-data/index.html#term-real">reals</a> transfinitely, and they are now the indices of every transfinite construction and induction: ranks of sets, Borel hierarchies, proof-theoretic strength. An ordinal is a well-ordered set up to order isomorphism; any two are comparable, and the ordinals are themselves well ordered. Mathlib defines ordinals as well-ordered types up to isomorphism, develops their addition, multiplication and exponentiation, which are not commutative, the Cantor normal form, normal functions and their fixed points, the Veblen hierarchy, and a computable notation system for the ordinals below <code class="language-math math-inline">\varepsilon_0</code>.</p>
+<p><strong>Key results.</strong> <a href="#thm:burali-forti">The Burali-Forti paradox</a>; <a href="#thm:ordinal-division">Division with remainder for ordinals</a>; <a href="#thm:cantor-normal-form">The Cantor normal form</a>; <a href="#thm:normal-fixed-point">Normal functions have fixed points</a>.</p>
+<p>This chapter is part of <em><a class="refterm" href="#term-cardinal">Cardinals</a> and ordinals</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. III, §2 (well-ordered sets), exercises]</span>.</p>
+<p>It follows 3 threads in turn: <a href="#sec:02-ordinal-numbers-ordinals">ordinals and their arithmetic</a>, <a href="#sec:02-ordinal-numbers-normal-forms">normal forms and ordinal notations</a> and <a href="#sec:02-ordinal-numbers-fixed-points">normal functions, fixed points and the veblen hierarchy</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 16 modules of <code>Mathlib.SetTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-ordinal-numbers-ordinals"></a></p>
+<h3><span class="fa-num">3.2</span> Ordinals and their arithmetic</h3>
+<p><a id="prose:02-ordinal-numbers-nar-ordinals-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><a class="refterm" href="#term-ordinal">Ordinals</a> answer a different question from <a class="refterm" href="#term-cardinal">cardinals</a>: not how many elements a set has, but how long a well-ordered process is. An ordinal is a well order up to isomorphism, and any two of them are comparable.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:ordinal"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#definition" title="Every définition 3.1 in this document">Définition 3.1</a> <strong>ordinal number.</strong> An <dfn class="defterm" id="term-ordinal">ordinal number</dfn> is an equivalence class of well-ordered types under order isomorphism.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ordinal#doc"><code>Ordinal</code></a>.</p>
+</div>
+<p><a id="prose:02-ordinal-numbers-nar-ordinals-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The <a class="refterm" href="#term-ordinal">ordinals</a> are themselves well ordered, and it is tempting to take the order type of all of them. That ordinal would have to be larger than itself, which is the paradox Burali-Forti found and which Lean resolves by universe levels.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:burali-forti"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 3.2 in this document">Théorème 3.2</a> <strong>The Burali-Forti paradox.</strong> The <a class="refterm" href="#term-ordinal">ordinals</a> of universe <code class="language-math math-inline">u</code> do not form a set of universe <code class="language-math math-inline">u</code>: the type <code>Ordinal.{u}</code> is not <code>Small.{u}</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>not_small_ordinal</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:burali-forti"></a>
+<span class="fa-block-kind">Preuve</span> If the <a class="refterm" href="#term-ordinal">ordinals</a> of universe <code class="language-math math-inline">u</code> formed a small type, that type would be well ordered and so would have an order type <code class="language-math math-inline">\Omega</code> in universe <code class="language-math math-inline">u</code>. Every ordinal is the order type of the ordinals below it, so <code class="language-math math-inline">\Omega</code> would be the order type of a proper initial segment of itself, namely the ordinals below <code class="language-math math-inline">\Omega</code>, which is impossible for a well order.</p>
+</div>
+<p><a id="prose:02-ordinal-numbers-nar-ordinals-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Within a universe the <a class="refterm" href="#term-ordinal">ordinals</a> support an arithmetic that extends that of the natural numbers. Division with remainder survives, provided one divides on the correct side, because multiplication is not commutative.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:ordinal-division"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 3.3 in this document">Théorème 3.3</a> <strong>Division with remainder for ordinals.</strong> For all <a class="refterm" href="#term-ordinal">ordinals</a> <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>, <code class="language-math math-inline">a = b \cdot (a / b) + a \bmod b</code>, where <code class="language-math math-inline">a \bmod b &#x3C; b</code> when <code class="language-math math-inline">b \neq 0</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Ordinal.div_add_mod</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:ordinal-division"></a>
+<span class="fa-block-kind">Preuve</span> Take <code class="language-math math-inline">a / b</code> to be the largest <code class="language-math math-inline">q</code> with <code class="language-math math-inline">b \cdot q \le a</code>, which exists because the multiples <code class="language-math math-inline">b \cdot q</code> form a normal, hence <a href="../../en/mathlib-topology/index.html#term-continuous">continuous</a> and increasing, function of <code class="language-math math-inline">q</code>. The remainder is the unique <code class="language-math math-inline">r</code> with <code class="language-math math-inline">b \cdot q + r = a</code>, and maximality of <code class="language-math math-inline">q</code> forces <code class="language-math math-inline">r &#x3C; b</code>.</p>
+</div>
+<p><a id="prose:02-ordinal-numbers-nar-ordinals-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The failure of commutativity is the first surprise of <a class="refterm" href="#term-ordinal">ordinal</a> arithmetic. The example below shows it for both addition and multiplication and explains why the divisor is written on the left.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:noncommutative"></a>
+<span class="fa-block-kind">Exemple 3.4</span> <strong>Ordinal arithmetic is not commutative.</strong> Adding one element in front of <code class="language-math math-inline">\omega</code> gives an order isomorphic to <code class="language-math math-inline">\omega</code>, so <code class="language-math math-inline">1 + \omega = \omega</code> (<code>Ordinal.one_add_omega0</code>), while <code class="language-math math-inline">\omega + 1</code> has a largest element and is strictly larger. Likewise <code class="language-math math-inline">2 \cdot \omega = \omega</code>, which is <code class="language-math math-inline">\omega</code> copies of a pair, while <code class="language-math math-inline">\omega \cdot 2 = \omega + \omega</code> is two copies of <code class="language-math math-inline">\omega</code>. Division with remainder is therefore stated with the divisor on the left: <code class="language-math math-inline">\omega + 1 = \omega \cdot 1 + 1</code>.</p>
+</div>
+<p><a id="prose:02-ordinal-numbers-nar-ordinals-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>These rules are used throughout Mathlib whenever a transfinite induction or a well-founded recursion needs to measure its progress. The modules of this thread define <a class="refterm" href="#term-ordinal">ordinals</a>, their arithmetic, suprema of families and ranks.</p>
+</div>
+<p><a id="prose:02-ordinal-numbers-guide-ordinals"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a class="refterm" href="#term-mod-mathlib-settheory-ordinal-basic"><code>Ordinal.Basic</code></a> defines <a class="refterm" href="#term-ordinal">ordinals</a> as well-ordered types up to order isomorphism, the order type of a well order and the initial segments <code>typein</code>, and proves that the ordinals are well ordered. <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-arithmetic"><code>Ordinal.Arithmetic</code></a> defines addition, multiplication, subtraction, division and remainder, <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-exponential"><code>Ordinal.Exponential</code></a> exponentiation and logarithms, and <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-commute"><code>Ordinal.Commute</code></a> records when these operations commute. <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-family"><code>Ordinal.Family</code></a> takes suprema of families of ordinals and proves the type-theoretic Burali-Forti paradox, and <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-univ"><code>Ordinal.Univ</code></a> describes the ordinal of a whole universe. <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-rank"><code>Ordinal.Rank</code></a> defines the rank of an element in a well-founded relation, the ordinal that measures how far it is from the minimal elements.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-cardinal-numbers-cardinals">cardinals and their order</a>; it is in turn used by <a href="#sec:02-ordinal-numbers-fixed-points">normal functions, fixed points and the Veblen hierarchy</a>, <a href="#sec:01-cardinal-numbers-cofinality">cofinality, regularity and König's theorem</a>, <a href="#sec:01-cardinal-numbers-cardinals">cardinals and their order</a>, <a href="#sec:02-ordinal-numbers-normal-forms">normal forms and ordinal notations</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
+</div>
+<p><a id="sec:02-ordinal-numbers-normal-forms"></a></p>
+<h3><span class="fa-num">3.3</span> Normal forms and ordinal notations</h3>
+<p><a id="prose:02-ordinal-numbers-nar-normal-forms-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Repeated division by powers of a base writes every <a class="refterm" href="#term-ordinal">ordinal</a> as a finite sum of powers with small coefficients, exactly as for natural numbers written in base ten. This is Cantor's normal form, and it is unique.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:cantor-normal-form"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 3.5 in this document">Théorème 3.5</a> <strong>The Cantor normal form.</strong> For every base <code class="language-math math-inline">b \ge 2</code>, each <a class="refterm" href="#term-ordinal">ordinal</a> <code class="language-math math-inline">o</code> is <code class="language-math math-inline">b^{e_1} c_1 + \cdots + b^{e_k} c_k</code> with <code class="language-math math-inline">e_1 > \cdots > e_k</code> and <code class="language-math math-inline">0 &#x3C; c_i &#x3C; b</code>, and these exponents and coefficients are unique (<code>Ordinal.CNF.coeff_injective</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Ordinal.CNF.eval_coeff</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:cantor-normal-form"></a>
+<span class="fa-block-kind">Preuve</span> Let <code class="language-math math-inline">e_1</code> be the largest exponent with <code class="language-math math-inline">b^{e_1} \le o</code>, the logarithm of <code class="language-math math-inline">o</code>. Divide <code class="language-math math-inline">o</code> by <code class="language-math math-inline">b^{e_1}</code>: the quotient <code class="language-math math-inline">c_1</code> is smaller than <code class="language-math math-inline">b</code> by maximality of <code class="language-math math-inline">e_1</code>, and the remainder is smaller than <code class="language-math math-inline">b^{e_1}</code>. Repeat with the remainder; the exponents decrease, so the process stops. Uniqueness follows because <code class="language-math math-inline">b^{e_1} c_1</code> dominates every expression with smaller leading exponent.</p>
+</div>
+<p><a id="prose:02-ordinal-numbers-nar-normal-forms-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>In base <code class="language-math math-inline">\omega</code> the normal form describes every <a class="refterm" href="#term-ordinal">ordinal</a> by finitely many smaller ordinals, its exponents, and below <code class="language-math math-inline">\varepsilon_0</code> this recursion terminates in a finite tree. The modules of this thread prove the normal form, study principal ordinals and build the notation system for ordinals below <code class="language-math math-inline">\varepsilon_0</code>.</p>
+</div>
+<p><a id="prose:02-ordinal-numbers-guide-normal-forms"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a class="refterm" href="#term-mod-mathlib-settheory-ordinal-cantornormalform"><code>Ordinal.CantorNormalForm</code></a> expands every <a class="refterm" href="#term-ordinal">ordinal</a> in a base <code class="language-math math-inline">b</code> as a decreasing sum of powers with coefficients smaller than <code class="language-math math-inline">b</code> and proves the expansion unique. <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-principal"><code>Ordinal.Principal</code></a> defines additively and multiplicatively principal ordinals, those closed under the operation, which are the powers of <code class="language-math math-inline">\omega</code> and the powers of powers of <code class="language-math math-inline">\omega</code>. <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-notation"><code>Ordinal.Notation</code></a> gives a computable <a href="../../en/mathlib-representation-theory/index.html#term-representation">representation</a> of the ordinals below <code class="language-math math-inline">\varepsilon_0</code> as Cantor normal forms in base <code class="language-math math-inline">\omega</code>, with decidable comparison and arithmetic.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-ordinal-numbers-ordinals">ordinals and their arithmetic</a>, <a href="#sec:02-ordinal-numbers-fixed-points">normal functions, fixed points and the Veblen hierarchy</a>; it is in turn used by <a href="#sec:01-cardinal-numbers-arithmetic">infinite arithmetic and the alephs</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
+</div>
+<p><a id="sec:02-ordinal-numbers-fixed-points"></a></p>
+<h3><span class="fa-num">3.4</span> Normal functions, fixed points and the Veblen hierarchy</h3>
+<p><a id="prose:02-ordinal-numbers-nar-fixed-points-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Transfinite constructions keep going by taking <a href="../../en/mathlib-category-theory/index.html#term-limit">limits</a>, and a function that commutes with these limits must eventually catch up with its argument. Normal functions, strictly increasing and <a href="../../en/mathlib-topology/index.html#term-continuous">continuous</a>, always have fixed points above any given <a class="refterm" href="#term-ordinal">ordinal</a>.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:normal-fixed-point"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 3.6 in this document">Théorème 3.6</a> <strong>Normal functions have fixed points.</strong> Let <code class="language-math math-inline">f</code> be a normal function on the <a class="refterm" href="#term-ordinal">ordinals</a>, that is strictly increasing and <a href="../../en/mathlib-topology/index.html#term-continuous">continuous</a> at <a href="../../en/mathlib-category-theory/index.html#term-limit">limits</a>. For every <code class="language-math math-inline">a</code>, the ordinal <code class="language-math math-inline">\operatorname{nfp} f(a) = \sup_n f^n(a)</code> is a fixed point of <code class="language-math math-inline">f</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Ordinal.nfp_fp</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:normal-fixed-point"></a>
+<span class="fa-block-kind">Preuve</span> The iterates <code class="language-math math-inline">a, f(a), f(f(a)), \dots</code> form an increasing sequence, or stabilise at a fixed point. In the increasing case their supremum <code class="language-math math-inline">s</code> is a <a href="../../en/mathlib-category-theory/index.html#term-limit">limit</a>, and continuity gives <code class="language-math math-inline">f(s) = \sup_n f(f^n(a)) = \sup_n f^{n+1}(a) = s</code>.</p>
+</div>
+<p><a id="prose:02-ordinal-numbers-nar-fixed-points-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The most famous such fixed point is <code class="language-math math-inline">\varepsilon_0</code>, the first <a class="refterm" href="#term-ordinal">ordinal</a> closed under <code class="language-math math-inline">\omega</code>-exponentiation, and the example below explains its role in proof theory.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:epsilon-zero"></a>
+<span class="fa-block-kind">Exemple 3.7</span> <strong>The ordinal <code class="language-math math-inline">\varepsilon_0</code>.</strong> The function <code class="language-math math-inline">x \mapsto \omega^x</code> is normal, so it has fixed points. The least one is <code class="language-math math-inline">\varepsilon_0 = \sup\{\omega, \omega^\omega, \omega^{\omega^\omega}, \dots\}</code>, obtained by iterating from <code class="language-math math-inline">0</code>. In base <code class="language-math math-inline">\omega</code>, every <a class="refterm" href="#term-ordinal">ordinal</a> below <code class="language-math math-inline">\varepsilon_0</code> has a Cantor normal form whose exponents are smaller ordinals, so it is a finite tree of <code class="language-math math-inline">\omega</code>-powers. This is the notation system <code>ONote</code>, and <code class="language-math math-inline">\varepsilon_0</code> is the proof-theoretic ordinal of Peano arithmetic (Gentzen 1936).</p>
+</div>
+<p><a id="prose:02-ordinal-numbers-nar-fixed-points-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Iterating the passage to fixed points gives the Veblen hierarchy, and the same transfinite iteration builds least fixed points of <a href="../../en/mathlib-order/index.html#term-monotone">monotone maps</a> on <a href="../../en/mathlib-order/index.html#term-complete-lattice">complete lattices</a>, as in the <a href="../../en/mathlib-order/index.html">order volume</a>. The modules of this thread develop enumeration, continuity, fixed points and fundamental sequences.</p>
+</div>
+<p><a id="prose:02-ordinal-numbers-guide-fixed-points"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a class="refterm" href="#term-mod-mathlib-settheory-ordinal-enum"><code>Ordinal.Enum</code></a> enumerates every unbounded set of <a class="refterm" href="#term-ordinal">ordinals</a> by the ordinals in increasing order, and <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-topology"><code>Ordinal.Topology</code></a> relates continuity of functions on ordinals to the order topology, so that a normal function is a strictly increasing <a href="../../en/mathlib-topology/index.html#term-continuous">continuous</a> one. <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-fixedpoint"><code>Ordinal.FixedPoint</code></a> proves that normal functions, and families of them, have unboundedly many common fixed points, obtained by iteration, and <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-veblen"><code>Ordinal.Veblen</code></a> uses this to define the Veblen hierarchy, whose first level enumerates the <code class="language-math math-inline">\varepsilon</code> numbers. <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-fundamentalsequence"><code>Ordinal.FundamentalSequence</code></a> defines fundamental sequences of <a href="../../en/mathlib-category-theory/index.html#term-limit">limit</a> ordinals, and <a class="refterm" href="#term-mod-mathlib-settheory-ordinal-fixedpointapproximants"><code>Ordinal.FixedPointApproximants</code></a> builds the least fixed point of a <a href="../../en/mathlib-order/index.html#term-monotone">monotone map</a> of a <a href="../../en/mathlib-order/index.html#term-complete-lattice">complete lattice</a> by transfinite iteration.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-ordinal-numbers-ordinals">ordinals and their arithmetic</a>, <a href="#sec:01-cardinal-numbers-cofinality">cofinality, regularity and König's theorem</a>, <a href="#sec:01-cardinal-numbers-arithmetic">infinite arithmetic and the alephs</a>; it is in turn used by <a href="#sec:01-cardinal-numbers-cofinality">cofinality, regularity and König's theorem</a>, <a href="#sec:02-ordinal-numbers-normal-forms">normal forms and ordinal notations</a>; it draws on the <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a> volumes.</p>
+</div>
+<p><a id="sec:02-ordinal-numbers-modules"></a></p>
+<h3><span class="fa-num">3.5</span> Modules</h3>
+<p><a id="prose:02-ordinal-numbers-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-arithmetic"><code>Mathlib.SetTheory.Ordinal.Arithmetic</code></dfn></td>
+<td>Ordinal arithmetic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Arithmetic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-basic"><code>Mathlib.SetTheory.Ordinal.Basic</code></dfn></td>
+<td>Ordinals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-cantornormalform"><code>Mathlib.SetTheory.Ordinal.CantorNormalForm</code></dfn></td>
+<td>Cantor Normal Form</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/CantorNormalForm.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-commute"><code>Mathlib.SetTheory.Ordinal.Commute</code></dfn></td>
+<td>Ordinal arithmetic commutativity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Commute.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-enum"><code>Mathlib.SetTheory.Ordinal.Enum</code></dfn></td>
+<td>Enumerating sets of ordinals by ordinals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Enum.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-exponential"><code>Mathlib.SetTheory.Ordinal.Exponential</code></dfn></td>
+<td>Ordinal exponential</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Exponential.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-family"><code>Mathlib.SetTheory.Ordinal.Family</code></dfn></td>
+<td>Arithmetic on families of ordinals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Family.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-fixedpoint"><code>Mathlib.SetTheory.Ordinal.FixedPoint</code></dfn></td>
+<td>Fixed points of normal functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/FixedPoint.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-fixedpointapproximants"><code>Mathlib.SetTheory.Ordinal.FixedPointApproximants</code></dfn></td>
+<td>Ordinal Approximants for the Fixed points on complete lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/FixedPointApproximants.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-fundamentalsequence"><code>Mathlib.SetTheory.Ordinal.FundamentalSequence</code></dfn></td>
+<td>Fundamental sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/FundamentalSequence.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-notation"><code>Mathlib.SetTheory.Ordinal.Notation</code></dfn></td>
+<td>Ordinal notation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Notation.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-principal"><code>Mathlib.SetTheory.Ordinal.Principal</code></dfn></td>
+<td>Principal ordinals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Principal.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-rank"><code>Mathlib.SetTheory.Ordinal.Rank</code></dfn></td>
+<td>Rank in a well-founded relation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Rank.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-topology"><code>Mathlib.SetTheory.Ordinal.Topology</code></dfn></td>
+<td>Topology of ordinals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Topology.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-univ"><code>Mathlib.SetTheory.Ordinal.Univ</code></dfn></td>
+<td>Universal ordinal and cardinal</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Univ.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-ordinal-veblen"><code>Mathlib.SetTheory.Ordinal.Veblen</code></dfn></td>
+<td>Veblen hierarchy</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Ordinal/Veblen.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-models-of-set-theory"></a></p>
+<h2><span class="fa-num">4</span> Models of set theory</h2>
+<p><a id="sec:03-models-of-set-theory-overview"></a></p>
+<h3><span class="fa-num">4.1</span> Overview</h3>
+<p><a id="prose:03-models-of-set-theory-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Zermelo–Fraenkel set theory with choice is the standard foundation of mathematics, in which every object is a set and membership is the only primitive. Lean's foundation is dependent type theory instead, and the two are close: type theory can build a model of ZFC. Mathlib constructs pre-sets as well-founded trees indexed by types, identifies extensionally equal ones to obtain the type <code>ZFSet</code> of ZFC sets, proves the ZFC axioms for it, and adds classes, von Neumann <a class="refterm" href="#term-ordinal">ordinals</a>, ranks and the cumulative hierarchy.</p>
+<p><strong>Key results.</strong> <a href="#thm:regularity">The axiom of regularity</a>; <a href="#thm:universe-not-set">The universe is not a set</a>; <a href="#thm:burali-forti-zfc">The Burali-Forti paradox in ZFC</a>.</p>
+<p>This chapter is part of <em><a class="refterm" href="#term-cardinal">Cardinals</a> and ordinals</em>. Its order of subjects follows <em>Sets, Logic, Computation</em> <span class="cite" data-keys="openlogic-slc">[<a href="../../en/bibliography/references/openlogic-slc/">The Open Logic Project</a>, Part "Sets"]</span>.</p>
+<p>It follows one thread, <a href="#sec:03-models-of-set-theory-zfc">a model of zfc</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 8 modules of <code>Mathlib.SetTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-models-of-set-theory-zfc"></a></p>
+<h3><span class="fa-num">4.2</span> A model of ZFC</h3>
+<p><a id="prose:03-models-of-set-theory-nar-zfc-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Lean is founded on type theory rather than on sets, yet ZFC can be interpreted inside it. A set is modelled as a well-founded tree of sets indexed by a type, and extensionality is imposed by a quotient; the axioms then become theorems, starting with regularity.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:regularity"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 4.1 in this document">Théorème 4.1</a> <strong>The axiom of regularity.</strong> Every <a href="../../en/mathlib-basic/index.html#term-nonempty">nonempty</a> set <code class="language-math math-inline">x</code> has a member <code class="language-math math-inline">y</code> disjoint from <code class="language-math math-inline">x</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>ZFSet.regularity</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:regularity"></a>
+<span class="fa-block-kind">Preuve</span> Membership on <code>ZFSet</code> is well founded (<code>ZFSet.mem_wf</code>), because a set is built as a well-founded tree whose children are its members. A <code class="language-math math-inline">\in</code>-minimal member <code class="language-math math-inline">y</code> of <code class="language-math math-inline">x</code> has no member in <code class="language-math math-inline">x</code>, which is the claim.</p>
+</div>
+<p><a id="prose:03-models-of-set-theory-nar-zfc-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Regularity forbids sets that contain themselves, and separation replaces the naive comprehension that leads to Russell's paradox. The collection of all sets still exists, as a class, but it is not a set.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:universe-not-set"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 4.2 in this document">Théorème 4.2</a> <strong>The universe is not a set.</strong> The class of all sets is not a member of itself; it is a proper class.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Class.univ_notMem_univ</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:universe-not-set"></a>
+<span class="fa-block-kind">Preuve</span> Every class that is a member of a class is a set. If the universal class were a member of itself, it would be a set <code class="language-math math-inline">V</code> with <code class="language-math math-inline">V \in V</code>, contradicting irreflexivity of membership, <code>ZFSet.mem_irrefl</code>, which follows from well-foundedness.</p>
+</div>
+<p><a id="prose:03-models-of-set-theory-nar-zfc-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The same reasoning applies to the <a class="refterm" href="#term-ordinal">ordinals</a> of the model. A set containing every von Neumann ordinal would itself be an ordinal and so a member of itself, which is the set-theoretic form of the Burali-Forti paradox of chapter 2.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:burali-forti-zfc"></a>
+<a class="fa-block-kind" href="../../en/mathlib-set-theory/assets/#theorem" title="Every théorème 4.3 in this document">Théorème 4.3</a> <strong>The Burali-Forti paradox in ZFC.</strong> The class of von Neumann <a class="refterm" href="#term-ordinal">ordinals</a> is not a set.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>ZFSet.isOrdinal_notCMem_univ</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:burali-forti-zfc"></a>
+<span class="fa-block-kind">Preuve</span> A set of <a class="refterm" href="#term-ordinal">ordinals</a> that contains all ordinals would itself be transitive and well ordered by membership, hence an ordinal, hence a member of itself, which regularity forbids.</p>
+</div>
+<p><a id="prose:03-models-of-set-theory-nar-zfc-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The von Neumann <a class="refterm" href="#term-ordinal">ordinals</a> of the model are built from the empty set alone, and the example below shows the first few. The modules of this thread construct pre-sets and sets, classes, ordinals, ranks and the cumulative hierarchy.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:von-neumann"></a>
+<span class="fa-block-kind">Exemple 4.4</span> <strong>Von Neumann numerals.</strong> In the von Neumann encoding <code class="language-math math-inline">0 = \emptyset</code>, <code class="language-math math-inline">1 = \{0\}</code>, <code class="language-math math-inline">2 = \{0, 1\}</code> and <code class="language-math math-inline">n + 1 = n \cup \{n\}</code>, so each natural number is the set of the smaller ones and <code class="language-math math-inline">\omega</code> is the set of all of them. Regularity holds visibly: in <code class="language-math math-inline">3 = \{0, 1, 2\}</code> the member <code class="language-math math-inline">0</code> is disjoint from <code class="language-math math-inline">3</code>. The ordering of the numbers is membership, and the order type of <code class="language-math math-inline">n</code> is <code class="language-math math-inline">n</code>, which is how <code>ZFSet</code> connects with the <a class="refterm" href="#term-ordinal">ordinals</a> of chapter 2.</p>
+</div>
+<p><a id="prose:03-models-of-set-theory-nar-zfc-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The cumulative hierarchy <code class="language-math math-inline">V_\alpha</code> stratifies the universe by rank and links the model back to the <a class="refterm" href="#term-ordinal">ordinals</a> and <a class="refterm" href="#term-cardinal">cardinals</a> of chapters 1 and 2. The modules of this thread prove the ZFC axioms in <code>ZFSet</code> and define the hierarchy.</p>
+</div>
+<p><a id="prose:03-models-of-set-theory-guide-zfc"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a class="refterm" href="#term-mod-mathlib-settheory-zfc-pset"><code>ZFC.PSet</code></a> defines pre-sets as well-founded trees indexed by types of a universe, with membership given by the children and extensional equivalence, and <a class="refterm" href="#term-mod-mathlib-settheory-zfc-basic"><code>ZFC.Basic</code></a> takes the quotient to obtain <code>ZFSet</code> and proves the axioms of ZFC: extensionality, pairing, union, power set, separation, replacement, infinity and regularity. <a class="refterm" href="#term-mod-mathlib-settheory-zfc-class"><code>ZFC.Class</code></a> adds classes, sets of <code>ZFSet</code>s, so that the universe and the <a class="refterm" href="#term-ordinal">ordinals</a> can be named, <a class="refterm" href="#term-mod-mathlib-settheory-zfc-ordinal"><code>ZFC.Ordinal</code></a> defines von Neumann ordinals and proves the Burali-Forti paradox, and <a class="refterm" href="#term-mod-mathlib-settheory-zfc-rank"><code>ZFC.Rank</code></a>, <a class="refterm" href="#term-mod-mathlib-settheory-zfc-vonneumann"><code>ZFC.VonNeumann</code></a> and <a class="refterm" href="#term-mod-mathlib-settheory-zfc-cardinal"><code>ZFC.Cardinal</code></a> define ranks, the cumulative hierarchy <code class="language-math math-inline">V_\alpha</code> and the cardinality of a set. <a class="refterm" href="#term-mod-mathlib-settheory-lists"><code>Lists</code></a> gives a computable model of hereditarily <a href="../../en/mathlib-data/index.html#term-finset">finite sets</a> with atoms, useful for calculations in naive set theory.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-cardinal-numbers-cardinals">cardinals and their order</a>, <a href="#sec:02-ordinal-numbers-ordinals">ordinals and their arithmetic</a>, <a href="#sec:01-cardinal-numbers-arithmetic">infinite arithmetic and the alephs</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
+</div>
+<p><a id="sec:03-models-of-set-theory-modules"></a></p>
+<h3><span class="fa-num">4.3</span> Modules</h3>
+<p><a id="prose:03-models-of-set-theory-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-lists"><code>Mathlib.SetTheory.Lists</code></dfn></td>
+<td>A computable model of ZFA without infinity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Lists.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-zfc-basic"><code>Mathlib.SetTheory.ZFC.Basic</code></dfn></td>
+<td>A model of ZFC</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/ZFC/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-zfc-cardinal"><code>Mathlib.SetTheory.ZFC.Cardinal</code></dfn></td>
+<td>Cardinalities of ZFC sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/ZFC/Cardinal.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-zfc-class"><code>Mathlib.SetTheory.ZFC.Class</code></dfn></td>
+<td>ZFC classes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/ZFC/Class.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-zfc-ordinal"><code>Mathlib.SetTheory.ZFC.Ordinal</code></dfn></td>
+<td>Von Neumann ordinals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/ZFC/Ordinal.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-zfc-pset"><code>Mathlib.SetTheory.ZFC.PSet</code></dfn></td>
+<td>Pre-sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/ZFC/PSet.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-zfc-rank"><code>Mathlib.SetTheory.ZFC.Rank</code></dfn></td>
+<td>Ordinal ranks of PSet and ZFSet</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/ZFC/Rank.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-zfc-vonneumann"><code>Mathlib.SetTheory.ZFC.VonNeumann</code></dfn></td>
+<td>Von Neumann hierarchy</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/ZFC/VonNeumann.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-descriptive-set-theory"></a></p>
+<h2><span class="fa-num">5</span> Descriptive set theory</h2>
+<p><a id="sec:04-descriptive-set-theory-overview"></a></p>
+<h3><span class="fa-num">5.1</span> Overview</h3>
+<p><a id="prose:04-descriptive-set-theory-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Descriptive set theory classifies definable sets of <a href="../../en/mathlib-data/index.html#term-real">reals</a> and of other Polish spaces, through the Borel and projective hierarchies, by how complicated it is to describe them. Its basic combinatorial tool is the tree: a set of finite sequences closed under taking initial segments, whose infinite branches form a closed subset of the Baire space <code class="language-math math-inline">\mathbb{N}^{\mathbb{N}}</code>. Mathlib's descriptive set theory begins with trees, together with the Polish spaces and Borel sets of the topology and measure theory libraries.</p>
+<p>This chapter is part of <em><a class="refterm" href="#term-cardinal">Cardinals</a> and <a class="refterm" href="#term-ordinal">ordinals</a></em>. Its order of subjects follows best practice (definitions before use; one subject per chapter).</p>
+<p>It follows one thread, <a href="#sec:04-descriptive-set-theory-trees">trees</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers one module of <code>Mathlib.SetTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-descriptive-set-theory-trees"></a></p>
+<h3><span class="fa-num">5.2</span> Trees</h3>
+<p><a id="prose:04-descriptive-set-theory-nar-trees-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Descriptive set theory studies definable subsets of Polish spaces, whose topology and Borel sets are developed in the <a href="../../en/mathlib-topology/index.html">topology</a> and <a href="../../en/mathlib-measure-theory/index.html">measure theory</a> volumes. A tree of finite sequences codes a closed set of infinite sequences, its branches, and this coding is the basic tool of the subject. The module of this thread defines trees.</p>
+</div>
+<p><a id="prose:04-descriptive-set-theory-guide-trees"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a class="refterm" href="#term-mod-mathlib-settheory-descriptive-tree"><code>Descriptive.Tree</code></a> defines trees on a type as sets of finite lists closed under taking prefixes, organised as a complete sublattice, with the subtree below a node and the operation of grafting a tree above a node. Trees are the combinatorial form of closed subsets of the Baire space, and they are the starting point for the analysis of analytic and coanalytic sets.</p>
+<p>Judging by what these modules import, this part draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volume.</p>
+</div>
+<p><a id="sec:04-descriptive-set-theory-modules"></a></p>
+<h3><span class="fa-num">5.3</span> Modules</h3>
+<p><a id="prose:04-descriptive-set-theory-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-settheory-descriptive-tree"><code>Mathlib.SetTheory.Descriptive.Tree</code></dfn></td>
+<td>Trees in the sense of descriptive set theory</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Descriptive/Tree.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:set-theory-back-matter"></a></p>
+<h2><span class="fa-num">6</span> Open problems and references</h2>
+<p><a id="sec:set-theory-open-problems"></a></p>
+<h3><span class="fa-num">6.1</span> Open problems</h3>
+<p><a id="prose:set-theory-open-problems"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>These are open problems of mathematics, not merely of formalisation. None is used in this volume.</p>
+<p><strong>The continuum hypothesis</strong> asks whether <code class="language-math math-inline">2^{\aleph_0} = \aleph_1</code>. Gödel (1940) and Cohen (1963) showed that it is <a href="../../en/mathlib-probability/index.html#term-independent">independent</a> of ZFC, so the question is now which new axioms settle it. Woodin's program and the debate between forcing axioms, which give <code class="language-math math-inline">2^{\aleph_0} = \aleph_2</code>, and the ultimate-<code class="language-math math-inline">L</code> conjecture, which would give the continuum hypothesis, are open.</p>
+<p><strong>Singular <a class="refterm" href="#term-cardinal">cardinals</a>.</strong> Shelah's pcf theory proves <code class="language-math math-inline">2^{\aleph_\omega} &#x3C; \aleph_{\omega_4}</code> whenever <code class="language-math math-inline">\aleph_\omega</code> is a strong <a href="../../en/mathlib-category-theory/index.html#term-limit">limit</a>. Whether <code class="language-math math-inline">\omega_4</code> can be lowered to <code class="language-math math-inline">\omega_1</code> is open. The question asks how far the cofinality bound of chapter 1 is from sharp.</p>
+<p><strong>Consistency of large cardinals.</strong> Whether ZFC with a measurable cardinal is consistent cannot be proved in ZFC. Whether Reinhardt-type cardinals, inconsistent with choice by Kunen's theorem, are consistent with ZF alone is open.</p>
+</div>
+<p><a id="sec:set-theory-references"></a></p>
+<h3><span class="fa-num">6.2</span> References</h3>
+<p><a id="prose:set-theory-references"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<ul>
+<li>C. Burali-Forti, Una questione sui numeri transfiniti. <em>Rend. Circ. Mat. Palermo</em> 11 (1897), 154–164.</li>
+<li>G. Cantor, Über eine elementare Frage der Mannigfaltigkeitslehre. <em>Jahresber. DMV</em> 1 (1891), 75–78.</li>
+<li>P. J. Cohen, The independence of the continuum hypothesis. <em>Proc. Natl. Acad. Sci. USA</em> 50 (1963), 1143–1148.</li>
+<li>G. Gentzen, Die Widerspruchsfreiheit der reinen Zahlentheorie. <em>Math. Ann.</em> 112 (1936), 493–565.</li>
+<li>K. Gödel, <em>The Consistency of the Continuum Hypothesis</em>. Princeton University Press 1940.</li>
+<li>T. Jech, <em>Set Theory</em>. Springer, 3rd millennium ed. 2003.</li>
+<li>A. Kechris, <em>Classical Descriptive Set Theory</em>. Springer 1995.</li>
+<li>J. König, Zum Kontinuum-Problem. <em>Math. Ann.</em> 60 (1905), 177–180.</li>
+<li>K. Kunen, <em>Set Theory</em>. College Publications 2011.</li>
+<li>S. Shelah, <em><a class="refterm" href="#term-cardinal">Cardinal</a> Arithmetic</em>. Oxford University Press 1994.</li>
+<li>E. Zermelo, Untersuchungen über die Grundlagen der Mengenlehre I. <em>Math. Ann.</em> 65 (1908), 261–281.</li>
+<li>The mathlib Community, The Lean mathematical library. <em>CPP 2020</em>, 367–381.</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,6 +1,198 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Moved to its own preview</title>
-<meta http-equiv="refresh" content="0; url=https://litlfred.github.io/mathlib4/branches/claude-project-thread-nlpr8f-geometry/zh/mathlib-geometry/index.html">
-<script>location.replace("https://litlfred.github.io/mathlib4/branches/claude-project-thread-nlpr8f-geometry/zh/mathlib-geometry/index.html" + location.hash);</script></head>
+<!doctype html>
+<html lang="zh">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Geometry</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-geometry/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-geometry/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-geometry/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-geometry/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-geometry/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-geometry/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-geometry/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-23z7ocm15h5.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -9,4 +201,812 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><p>This volume's exposition is on its own preview: <a href="https://litlfred.github.io/mathlib4/branches/claude-project-thread-nlpr8f-geometry/zh/mathlib-geometry/index.html">https://litlfred.github.io/mathlib4/branches/claude-project-thread-nlpr8f-geometry/zh/mathlib-geometry/index.html</a>.</p></body></html>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-23z7ocm15h5"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
+<style>
+html[data-fa-open] .fa-blk:not([data-filled]), html[data-fa-open] .fa-blk[data-fold] { min-height: 0; }
+html[data-fa-open] .fa-blk[data-below]:not([data-filled]) { min-height: 3rem; }
+html[data-fa-open] .fa-blk:not([data-below])::before { content: none; }
+html[data-fa-open] p:has(+ .fa-blk:not([data-filled])) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
+.fa-unfold { font: inherit; font-size: .85rem; margin: .2rem 0 .8rem; padding: .35rem .8rem; border-radius: .4rem; cursor: pointer; }
+</style>
+<p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
+<noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
+<h1>Geometry</h1>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/7e6c4006d0d85526e51aa5a014624a5fca0612b4"><code>7e6c4006d0</code></a>)</span></p>
+</div>
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> 前言部分</a></summary><ol><li><a href="#sec:geometry-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> 引言</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-euclidean-geometry"><span class="fa-num">2</span> Euclidean geometry</a></summary><ol><li><a href="#sec:01-euclidean-geometry-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-euclidean-geometry-triangles"><span class="fa-num">2.2</span> Distances, angles and triangles</a></li><li><a href="#sec:01-euclidean-geometry-circles"><span class="fa-num">2.3</span> Spheres, circles and chords</a></li><li><a href="#sec:01-euclidean-geometry-centres"><span class="fa-num">2.4</span> Centres of triangles and simplices</a></li><li><a href="#sec:01-euclidean-geometry-inversion"><span class="fa-num">2.5</span> Inversion</a></li><li><a href="#sec:01-euclidean-geometry-modules"><span class="fa-num">2.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-convex-geometry"><span class="fa-num">3</span> Convex geometry</a></summary><ol><li><a href="#sec:02-convex-geometry-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-convex-geometry-convex-spaces"><span class="fa-num">3.2</span> Convex spaces, hulls and simplices</a></li><li><a href="#sec:02-convex-geometry-cones"><span class="fa-num">3.3</span> Convex cones and duality</a></li><li><a href="#sec:02-convex-geometry-modules"><span class="fa-num">3.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-smooth-manifolds"><span class="fa-num">4</span> Smooth manifolds</a></summary><ol><li><a href="#sec:03-smooth-manifolds-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-smooth-manifolds-charts"><span class="fa-num">4.2</span> Charts, models and manifolds</a></li><li><a href="#sec:03-smooth-manifolds-calculus"><span class="fa-num">4.3</span> Smooth maps, derivatives and partitions of unity</a></li><li><a href="#sec:03-smooth-manifolds-bundles"><span class="fa-num">4.4</span> Vector bundles, vector fields and flows</a></li><li><a href="#sec:03-smooth-manifolds-lie-groups"><span class="fa-num">4.5</span> Lie groups</a></li><li><a href="#sec:03-smooth-manifolds-growth"><span class="fa-num">4.6</span> Word metrics and growth of groups</a></li><li><a href="#sec:03-smooth-manifolds-diffeology"><span class="fa-num">4.7</span> Diffeology</a></li><li><a href="#sec:03-smooth-manifolds-modules"><span class="fa-num">4.8</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-ringed-spaces"><span class="fa-num">5</span> Ringed spaces</a></summary><ol><li><a href="#sec:04-ringed-spaces-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-ringed-spaces-presheafed"><span class="fa-num">5.2</span> Presheafed and sheafed spaces</a></li><li><a href="#sec:04-ringed-spaces-ringed"><span class="fa-num">5.3</span> Ringed spaces and basic open sets</a></li><li><a href="#sec:04-ringed-spaces-locally-ringed"><span class="fa-num">5.4</span> Locally ringed spaces</a></li><li><a href="#sec:04-ringed-spaces-modules"><span class="fa-num">5.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:geometry-back-matter"><span class="fa-num">6</span> Open problems and references</a></summary><ol><li><a href="#sec:geometry-open-problems"><span class="fa-num">6.1</span> Open problems</a></li><li><a href="#sec:geometry-references"><span class="fa-num">6.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-geometry/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-geometry/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-geometry/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-geometry/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-geometry/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-geometry/index.html" hreflang="zh" lang="zh" aria-current="page">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 105 of 211 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+
+<p><a id="chap:front-matter"></a></p>
+<h2><span class="fa-num">1</span> 前言部分</h2>
+<p><a id="sec:geometry-abstract"></a></p>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
+<p><a id="prose:geometry-abstract"></a></p>
+<div class="fa-blk" data-blk="prose:geometry-abstract"></div>
+<p><a id="sec:introduction"></a></p>
+<h3><span class="fa-num">1.2</span> 引言</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-blk" data-blk="prose:introduction"></div>
+<p><a id="chap:01-euclidean-geometry"></a></p>
+<h2><span class="fa-num">2</span> Euclidean geometry</h2>
+<p><a id="sec:01-euclidean-geometry-overview"></a></p>
+<h3><span class="fa-num">2.1</span> Overview</h3>
+<p><a id="prose:01-euclidean-geometry-overview"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-overview"></div>
+<p><a id="sec:01-euclidean-geometry-triangles"></a></p>
+<h3><span class="fa-num">2.2</span> Distances, angles and triangles</h3>
+<p><a id="prose:01-euclidean-geometry-nar-triangles-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-triangles-1"></div>
+<p><a id="thm:pythagoras"></a></p>
+<div class="fa-blk" data-blk="thm:pythagoras"></div>
+<p><a id="prf:pythagoras"></a></p>
+<div class="fa-blk" data-blk="prf:pythagoras"></div>
+<p><a id="prose:01-euclidean-geometry-nar-triangles-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-triangles-2"></div>
+<p><a id="ex:three-four-five"></a></p>
+<div class="fa-blk" data-blk="ex:three-four-five"></div>
+<p><a id="prose:01-euclidean-geometry-nar-triangles-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-triangles-3"></div>
+<p><a id="thm:law-of-cosines"></a></p>
+<div class="fa-blk" data-blk="thm:law-of-cosines"></div>
+<p><a id="prf:law-of-cosines"></a></p>
+<div class="fa-blk" data-blk="prf:law-of-cosines"></div>
+<p><a id="prose:01-euclidean-geometry-nar-triangles-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-triangles-4"></div>
+<p><a id="thm:angle-sum"></a></p>
+<div class="fa-blk" data-blk="thm:angle-sum"></div>
+<p><a id="prf:angle-sum"></a></p>
+<div class="fa-blk" data-blk="prf:angle-sum"></div>
+<p><a id="prose:01-euclidean-geometry-nar-triangles-5"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-triangles-5"></div>
+<p><a id="thm:law-of-sines"></a></p>
+<div class="fa-blk" data-blk="thm:law-of-sines"></div>
+<p><a id="prf:law-of-sines"></a></p>
+<div class="fa-blk" data-blk="prf:law-of-sines"></div>
+<p><a id="prose:01-euclidean-geometry-nar-triangles-6"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-triangles-6"></div>
+<p><a id="thm:isosceles"></a></p>
+<div class="fa-blk" data-blk="thm:isosceles"></div>
+<p><a id="prf:isosceles"></a></p>
+<div class="fa-blk" data-blk="prf:isosceles"></div>
+<p><a id="prose:01-euclidean-geometry-nar-triangles-7"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-triangles-7"></div>
+<p><a id="ex:equilateral"></a></p>
+<div class="fa-blk" data-blk="ex:equilateral"></div>
+<p><a id="prose:01-euclidean-geometry-nar-triangles-8"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-triangles-8"></div>
+<p><a id="thm:stewart"></a></p>
+<div class="fa-blk" data-blk="thm:stewart"></div>
+<p><a id="prf:stewart"></a></p>
+<div class="fa-blk" data-blk="prf:stewart"></div>
+<p><a id="prose:01-euclidean-geometry-nar-triangles-9"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-triangles-9"></div>
+<p><a id="prose:01-euclidean-geometry-guide-triangles"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-guide-triangles"></div>
+<p><a id="sec:01-euclidean-geometry-circles"></a></p>
+<h3><span class="fa-num">2.3</span> Spheres, circles and chords</h3>
+<p><a id="prose:01-euclidean-geometry-nar-circles-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-circles-1"></div>
+<p><a id="def:cospherical"></a></p>
+<div class="fa-blk" data-blk="def:cospherical"></div>
+<p><a id="prose:01-euclidean-geometry-nar-circles-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-circles-2"></div>
+<p><a id="thm:inscribed-angle"></a></p>
+<div class="fa-blk" data-blk="thm:inscribed-angle"></div>
+<p><a id="prf:inscribed-angle"></a></p>
+<div class="fa-blk" data-blk="prf:inscribed-angle"></div>
+<p><a id="prose:01-euclidean-geometry-nar-circles-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-circles-3"></div>
+<p><a id="ex:thales"></a></p>
+<div class="fa-blk" data-blk="ex:thales"></div>
+<p><a id="prose:01-euclidean-geometry-nar-circles-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-circles-4"></div>
+<p><a id="thm:extended-law-of-sines"></a></p>
+<div class="fa-blk" data-blk="thm:extended-law-of-sines"></div>
+<p><a id="prf:extended-law-of-sines"></a></p>
+<div class="fa-blk" data-blk="prf:extended-law-of-sines"></div>
+<p><a id="prose:01-euclidean-geometry-nar-circles-5"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-circles-5"></div>
+<p><a id="thm:intersecting-chords"></a></p>
+<div class="fa-blk" data-blk="thm:intersecting-chords"></div>
+<p><a id="prf:intersecting-chords"></a></p>
+<div class="fa-blk" data-blk="prf:intersecting-chords"></div>
+<p><a id="prose:01-euclidean-geometry-nar-circles-6"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-circles-6"></div>
+<p><a id="thm:ptolemy"></a></p>
+<div class="fa-blk" data-blk="thm:ptolemy"></div>
+<p><a id="prf:ptolemy"></a></p>
+<div class="fa-blk" data-blk="prf:ptolemy"></div>
+<p><a id="prose:01-euclidean-geometry-nar-circles-7"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-circles-7"></div>
+<p><a id="ex:ptolemy-rectangle"></a></p>
+<div class="fa-blk" data-blk="ex:ptolemy-rectangle"></div>
+<p><a id="prose:01-euclidean-geometry-nar-circles-8"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-circles-8"></div>
+<p><a id="prose:01-euclidean-geometry-guide-circles"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-guide-circles"></div>
+<p><a id="sec:01-euclidean-geometry-centres"></a></p>
+<h3><span class="fa-num">2.4</span> Centres of triangles and simplices</h3>
+<p><a id="prose:01-euclidean-geometry-nar-centres-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-centres-1"></div>
+<p><a id="thm:circumcentre"></a></p>
+<div class="fa-blk" data-blk="thm:circumcentre"></div>
+<p><a id="prf:circumcentre"></a></p>
+<div class="fa-blk" data-blk="prf:circumcentre"></div>
+<p><a id="prose:01-euclidean-geometry-nar-centres-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-centres-2"></div>
+<p><a id="thm:euler-line"></a></p>
+<div class="fa-blk" data-blk="thm:euler-line"></div>
+<p><a id="prf:euler-line"></a></p>
+<div class="fa-blk" data-blk="prf:euler-line"></div>
+<p><a id="prose:01-euclidean-geometry-nar-centres-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-centres-3"></div>
+<p><a id="ex:euler-line-equilateral"></a></p>
+<div class="fa-blk" data-blk="ex:euler-line-equilateral"></div>
+<p><a id="prose:01-euclidean-geometry-nar-centres-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-centres-4"></div>
+<p><a id="thm:nine-point-circle"></a></p>
+<div class="fa-blk" data-blk="thm:nine-point-circle"></div>
+<p><a id="prf:nine-point-circle"></a></p>
+<div class="fa-blk" data-blk="prf:nine-point-circle"></div>
+<p><a id="prose:01-euclidean-geometry-nar-centres-5"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-centres-5"></div>
+<p><a id="prose:01-euclidean-geometry-guide-centres"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-guide-centres"></div>
+<p><a id="sec:01-euclidean-geometry-inversion"></a></p>
+<h3><span class="fa-num">2.5</span> Inversion</h3>
+<p><a id="prose:01-euclidean-geometry-nar-inversion-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-inversion-1"></div>
+<p><a id="def:inversion"></a></p>
+<div class="fa-blk" data-blk="def:inversion"></div>
+<p><a id="prose:01-euclidean-geometry-nar-inversion-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-inversion-2"></div>
+<p><a id="thm:inversion-distance"></a></p>
+<div class="fa-blk" data-blk="thm:inversion-distance"></div>
+<p><a id="prf:inversion-distance"></a></p>
+<div class="fa-blk" data-blk="prf:inversion-distance"></div>
+<p><a id="prose:01-euclidean-geometry-nar-inversion-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-inversion-3"></div>
+<p><a id="thm:inversion-sphere"></a></p>
+<div class="fa-blk" data-blk="thm:inversion-sphere"></div>
+<p><a id="prf:inversion-sphere"></a></p>
+<div class="fa-blk" data-blk="prf:inversion-sphere"></div>
+<p><a id="prose:01-euclidean-geometry-nar-inversion-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-inversion-4"></div>
+<p><a id="ex:inversion-unit"></a></p>
+<div class="fa-blk" data-blk="ex:inversion-unit"></div>
+<p><a id="prose:01-euclidean-geometry-nar-inversion-5"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-nar-inversion-5"></div>
+<p><a id="prose:01-euclidean-geometry-guide-inversion"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-guide-inversion"></div>
+<p><a id="sec:01-euclidean-geometry-modules"></a></p>
+<h3><span class="fa-num">2.6</span> Modules</h3>
+<p><a id="prose:01-euclidean-geometry-modules"></a></p>
+<div class="fa-blk" data-blk="prose:01-euclidean-geometry-modules"></div>
+<p><a id="chap:02-convex-geometry"></a></p>
+<h2><span class="fa-num">3</span> Convex geometry</h2>
+<p><a id="sec:02-convex-geometry-overview"></a></p>
+<h3><span class="fa-num">3.1</span> Overview</h3>
+<p><a id="prose:02-convex-geometry-overview"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-overview"></div>
+<p><a id="sec:02-convex-geometry-convex-spaces"></a></p>
+<h3><span class="fa-num">3.2</span> Convex spaces, hulls and simplices</h3>
+<p><a id="prose:02-convex-geometry-nar-convex-spaces-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-convex-spaces-1"></div>
+<p><a id="def:convex-space"></a></p>
+<div class="fa-blk" data-blk="def:convex-space"></div>
+<p><a id="prose:02-convex-geometry-nar-convex-spaces-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-convex-spaces-2"></div>
+<p><a id="ex:probability-convex"></a></p>
+<div class="fa-blk" data-blk="ex:probability-convex"></div>
+<p><a id="prose:02-convex-geometry-nar-convex-spaces-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-convex-spaces-3"></div>
+<p><a id="thm:convex-hull"></a></p>
+<div class="fa-blk" data-blk="thm:convex-hull"></div>
+<p><a id="prf:convex-hull"></a></p>
+<div class="fa-blk" data-blk="prf:convex-hull"></div>
+<p><a id="prose:02-convex-geometry-nar-convex-spaces-4"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-convex-spaces-4"></div>
+<p><a id="thm:simplex-compact"></a></p>
+<div class="fa-blk" data-blk="thm:simplex-compact"></div>
+<p><a id="prf:simplex-compact"></a></p>
+<div class="fa-blk" data-blk="prf:simplex-compact"></div>
+<p><a id="prose:02-convex-geometry-nar-convex-spaces-5"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-convex-spaces-5"></div>
+<p><a id="thm:simplex-path-connected"></a></p>
+<div class="fa-blk" data-blk="thm:simplex-path-connected"></div>
+<p><a id="prf:simplex-path-connected"></a></p>
+<div class="fa-blk" data-blk="prf:simplex-path-connected"></div>
+<p><a id="prose:02-convex-geometry-nar-convex-spaces-6"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-convex-spaces-6"></div>
+<p><a id="thm:convex-contractible"></a></p>
+<div class="fa-blk" data-blk="thm:convex-contractible"></div>
+<p><a id="prf:convex-contractible"></a></p>
+<div class="fa-blk" data-blk="prf:convex-contractible"></div>
+<p><a id="prose:02-convex-geometry-nar-convex-spaces-7"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-convex-spaces-7"></div>
+<p><a id="prose:02-convex-geometry-guide-convex-spaces"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-guide-convex-spaces"></div>
+<p><a id="sec:02-convex-geometry-cones"></a></p>
+<h3><span class="fa-num">3.3</span> Convex cones and duality</h3>
+<p><a id="prose:02-convex-geometry-nar-cones-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-cones-1"></div>
+<p><a id="def:cone-face"></a></p>
+<div class="fa-blk" data-blk="def:cone-face"></div>
+<p><a id="prose:02-convex-geometry-nar-cones-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-cones-2"></div>
+<p><a id="thm:face-extreme"></a></p>
+<div class="fa-blk" data-blk="thm:face-extreme"></div>
+<p><a id="prf:face-extreme"></a></p>
+<div class="fa-blk" data-blk="prf:face-extreme"></div>
+<p><a id="prose:02-convex-geometry-nar-cones-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-cones-3"></div>
+<p><a id="ex:orthant"></a></p>
+<div class="fa-blk" data-blk="ex:orthant"></div>
+<p><a id="prose:02-convex-geometry-nar-cones-4"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-cones-4"></div>
+<p><a id="thm:dual-dual"></a></p>
+<div class="fa-blk" data-blk="thm:dual-dual"></div>
+<p><a id="prf:dual-dual"></a></p>
+<div class="fa-blk" data-blk="prf:dual-dual"></div>
+<p><a id="prose:02-convex-geometry-nar-cones-5"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-cones-5"></div>
+<p><a id="thm:dual-dual-fg"></a></p>
+<div class="fa-blk" data-blk="thm:dual-dual-fg"></div>
+<p><a id="prf:dual-dual-fg"></a></p>
+<div class="fa-blk" data-blk="prf:dual-dual-fg"></div>
+<p><a id="prose:02-convex-geometry-nar-cones-6"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-cones-6"></div>
+<p><a id="thm:cone-tensor"></a></p>
+<div class="fa-blk" data-blk="thm:cone-tensor"></div>
+<p><a id="prf:cone-tensor"></a></p>
+<div class="fa-blk" data-blk="prf:cone-tensor"></div>
+<p><a id="prose:02-convex-geometry-nar-cones-7"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-cones-7"></div>
+<p><a id="ex:psd-cone"></a></p>
+<div class="fa-blk" data-blk="ex:psd-cone"></div>
+<p><a id="prose:02-convex-geometry-nar-cones-8"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-nar-cones-8"></div>
+<p><a id="prose:02-convex-geometry-guide-cones"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-guide-cones"></div>
+<p><a id="sec:02-convex-geometry-modules"></a></p>
+<h3><span class="fa-num">3.4</span> Modules</h3>
+<p><a id="prose:02-convex-geometry-modules"></a></p>
+<div class="fa-blk" data-blk="prose:02-convex-geometry-modules"></div>
+<p><a id="chap:03-smooth-manifolds"></a></p>
+<h2><span class="fa-num">4</span> Smooth manifolds</h2>
+<p><a id="sec:03-smooth-manifolds-overview"></a></p>
+<h3><span class="fa-num">4.1</span> Overview</h3>
+<p><a id="prose:03-smooth-manifolds-overview"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-overview"></div>
+<p><a id="sec:03-smooth-manifolds-charts"></a></p>
+<h3><span class="fa-num">4.2</span> Charts, models and manifolds</h3>
+<p><a id="prose:03-smooth-manifolds-nar-charts-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-charts-1"></div>
+<p><a id="def:charted-space"></a></p>
+<div class="fa-blk" data-blk="def:charted-space"></div>
+<p><a id="prose:03-smooth-manifolds-nar-charts-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-charts-2"></div>
+<p><a id="def:smooth-manifold"></a></p>
+<div class="fa-blk" data-blk="def:smooth-manifold"></div>
+<p><a id="prose:03-smooth-manifolds-nar-charts-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-charts-3"></div>
+<p><a id="thm:sphere-manifold"></a></p>
+<div class="fa-blk" data-blk="thm:sphere-manifold"></div>
+<p><a id="prf:sphere-manifold"></a></p>
+<div class="fa-blk" data-blk="prf:sphere-manifold"></div>
+<p><a id="prose:03-smooth-manifolds-nar-charts-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-charts-4"></div>
+<p><a id="ex:circle"></a></p>
+<div class="fa-blk" data-blk="ex:circle"></div>
+<p><a id="prose:03-smooth-manifolds-nar-charts-5"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-charts-5"></div>
+<p><a id="thm:manifold-metrizable"></a></p>
+<div class="fa-blk" data-blk="thm:manifold-metrizable"></div>
+<p><a id="prf:manifold-metrizable"></a></p>
+<div class="fa-blk" data-blk="prf:manifold-metrizable"></div>
+<p><a id="prose:03-smooth-manifolds-nar-charts-6"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-charts-6"></div>
+<p><a id="prose:03-smooth-manifolds-guide-charts"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-charts"></div>
+<p><a id="sec:03-smooth-manifolds-calculus"></a></p>
+<h3><span class="fa-num">4.3</span> Smooth maps, derivatives and partitions of unity</h3>
+<p><a id="prose:03-smooth-manifolds-nar-calculus-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-calculus-1"></div>
+<p><a id="thm:chain-rule"></a></p>
+<div class="fa-blk" data-blk="thm:chain-rule"></div>
+<p><a id="prf:chain-rule"></a></p>
+<div class="fa-blk" data-blk="prf:chain-rule"></div>
+<p><a id="prose:03-smooth-manifolds-nar-calculus-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-calculus-2"></div>
+<p><a id="thm:partition-of-unity"></a></p>
+<div class="fa-blk" data-blk="thm:partition-of-unity"></div>
+<p><a id="prf:partition-of-unity"></a></p>
+<div class="fa-blk" data-blk="prf:partition-of-unity"></div>
+<p><a id="prose:03-smooth-manifolds-nar-calculus-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-calculus-3"></div>
+<p><a id="thm:whitney"></a></p>
+<div class="fa-blk" data-blk="thm:whitney"></div>
+<p><a id="prf:whitney"></a></p>
+<div class="fa-blk" data-blk="prf:whitney"></div>
+<p><a id="prose:03-smooth-manifolds-nar-calculus-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-calculus-4"></div>
+<p><a id="prose:03-smooth-manifolds-guide-calculus"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-calculus"></div>
+<p><a id="sec:03-smooth-manifolds-bundles"></a></p>
+<h3><span class="fa-num">4.4</span> Vector bundles, vector fields and flows</h3>
+<p><a id="prose:03-smooth-manifolds-nar-bundles-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-bundles-1"></div>
+<p><a id="thm:integral-curve-exists"></a></p>
+<div class="fa-blk" data-blk="thm:integral-curve-exists"></div>
+<p><a id="prf:integral-curve-exists"></a></p>
+<div class="fa-blk" data-blk="prf:integral-curve-exists"></div>
+<p><a id="prose:03-smooth-manifolds-nar-bundles-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-bundles-2"></div>
+<p><a id="thm:integral-curve-unique"></a></p>
+<div class="fa-blk" data-blk="thm:integral-curve-unique"></div>
+<p><a id="prf:integral-curve-unique"></a></p>
+<div class="fa-blk" data-blk="prf:integral-curve-unique"></div>
+<p><a id="prose:03-smooth-manifolds-nar-bundles-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-bundles-3"></div>
+<p><a id="ex:rotation-flow"></a></p>
+<div class="fa-blk" data-blk="ex:rotation-flow"></div>
+<p><a id="prose:03-smooth-manifolds-nar-bundles-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-bundles-4"></div>
+<p><a id="thm:jacobi"></a></p>
+<div class="fa-blk" data-blk="thm:jacobi"></div>
+<p><a id="prf:jacobi"></a></p>
+<div class="fa-blk" data-blk="prf:jacobi"></div>
+<p><a id="prose:03-smooth-manifolds-nar-bundles-5"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-bundles-5"></div>
+<p><a id="prose:03-smooth-manifolds-guide-bundles"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-bundles"></div>
+<p><a id="sec:03-smooth-manifolds-lie-groups"></a></p>
+<h3><span class="fa-num">4.5</span> Lie groups</h3>
+<p><a id="prose:03-smooth-manifolds-nar-lie-groups-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-lie-groups-1"></div>
+<p><a id="thm:lie-group-inverse"></a></p>
+<div class="fa-blk" data-blk="thm:lie-group-inverse"></div>
+<p><a id="prf:lie-group-inverse"></a></p>
+<div class="fa-blk" data-blk="prf:lie-group-inverse"></div>
+<p><a id="prose:03-smooth-manifolds-nar-lie-groups-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-lie-groups-2"></div>
+<p><a id="ex:gl-lie-group"></a></p>
+<div class="fa-blk" data-blk="ex:gl-lie-group"></div>
+<p><a id="prose:03-smooth-manifolds-nar-lie-groups-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-lie-groups-3"></div>
+<p><a id="prose:03-smooth-manifolds-guide-lie-groups"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-lie-groups"></div>
+<p><a id="sec:03-smooth-manifolds-growth"></a></p>
+<h3><span class="fa-num">4.6</span> Word metrics and growth of groups</h3>
+<p><a id="prose:03-smooth-manifolds-nar-growth-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-growth-1"></div>
+<p><a id="thm:word-metric"></a></p>
+<div class="fa-blk" data-blk="thm:word-metric"></div>
+<p><a id="prf:word-metric"></a></p>
+<div class="fa-blk" data-blk="prf:word-metric"></div>
+<p><a id="prose:03-smooth-manifolds-nar-growth-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-growth-2"></div>
+<p><a id="thm:linear-growth"></a></p>
+<div class="fa-blk" data-blk="thm:linear-growth"></div>
+<p><a id="prf:linear-growth"></a></p>
+<div class="fa-blk" data-blk="prf:linear-growth"></div>
+<p><a id="prose:03-smooth-manifolds-nar-growth-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-growth-3"></div>
+<p><a id="ex:free-group-growth"></a></p>
+<div class="fa-blk" data-blk="ex:free-group-growth"></div>
+<p><a id="prose:03-smooth-manifolds-nar-growth-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-growth-4"></div>
+<p><a id="prose:03-smooth-manifolds-guide-growth"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-growth"></div>
+<p><a id="sec:03-smooth-manifolds-diffeology"></a></p>
+<h3><span class="fa-num">4.7</span> Diffeology</h3>
+<p><a id="prose:03-smooth-manifolds-nar-diffeology-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-diffeology-1"></div>
+<p><a id="def:diffeological-space"></a></p>
+<div class="fa-blk" data-blk="def:diffeological-space"></div>
+<p><a id="prose:03-smooth-manifolds-nar-diffeology-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-diffeology-2"></div>
+<p><a id="thm:d-topology"></a></p>
+<div class="fa-blk" data-blk="thm:d-topology"></div>
+<p><a id="prf:d-topology"></a></p>
+<div class="fa-blk" data-blk="prf:d-topology"></div>
+<p><a id="prose:03-smooth-manifolds-nar-diffeology-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-nar-diffeology-3"></div>
+<p><a id="prose:03-smooth-manifolds-guide-diffeology"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-guide-diffeology"></div>
+<p><a id="sec:03-smooth-manifolds-modules"></a></p>
+<h3><span class="fa-num">4.8</span> Modules</h3>
+<p><a id="prose:03-smooth-manifolds-modules"></a></p>
+<div class="fa-blk" data-blk="prose:03-smooth-manifolds-modules"></div>
+<p><a id="chap:04-ringed-spaces"></a></p>
+<h2><span class="fa-num">5</span> Ringed spaces</h2>
+<p><a id="sec:04-ringed-spaces-overview"></a></p>
+<h3><span class="fa-num">5.1</span> Overview</h3>
+<p><a id="prose:04-ringed-spaces-overview"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-overview"></div>
+<p><a id="sec:04-ringed-spaces-presheafed"></a></p>
+<h3><span class="fa-num">5.2</span> Presheafed and sheafed spaces</h3>
+<p><a id="prose:04-ringed-spaces-nar-presheafed-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-presheafed-1"></div>
+<p><a id="thm:open-immersion-pullback"></a></p>
+<div class="fa-blk" data-blk="thm:open-immersion-pullback"></div>
+<p><a id="prf:open-immersion-pullback"></a></p>
+<div class="fa-blk" data-blk="prf:open-immersion-pullback"></div>
+<p><a id="prose:04-ringed-spaces-nar-presheafed-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-presheafed-2"></div>
+<p><a id="prose:04-ringed-spaces-guide-presheafed"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-guide-presheafed"></div>
+<p><a id="sec:04-ringed-spaces-ringed"></a></p>
+<h3><span class="fa-num">5.3</span> Ringed spaces and basic open sets</h3>
+<p><a id="prose:04-ringed-spaces-nar-ringed-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-ringed-1"></div>
+<p><a id="thm:basic-open-unit"></a></p>
+<div class="fa-blk" data-blk="thm:basic-open-unit"></div>
+<p><a id="prf:basic-open-unit"></a></p>
+<div class="fa-blk" data-blk="prf:basic-open-unit"></div>
+<p><a id="prose:04-ringed-spaces-nar-ringed-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-ringed-2"></div>
+<p><a id="thm:basic-open-mul"></a></p>
+<div class="fa-blk" data-blk="thm:basic-open-mul"></div>
+<p><a id="prf:basic-open-mul"></a></p>
+<div class="fa-blk" data-blk="prf:basic-open-mul"></div>
+<p><a id="prose:04-ringed-spaces-nar-ringed-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-ringed-3"></div>
+<p><a id="ex:punctured-line"></a></p>
+<div class="fa-blk" data-blk="ex:punctured-line"></div>
+<p><a id="prose:04-ringed-spaces-nar-ringed-4"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-ringed-4"></div>
+<p><a id="prose:04-ringed-spaces-guide-ringed"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-guide-ringed"></div>
+<p><a id="sec:04-ringed-spaces-locally-ringed"></a></p>
+<h3><span class="fa-num">5.4</span> Locally ringed spaces</h3>
+<p><a id="prose:04-ringed-spaces-nar-locally-ringed-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-locally-ringed-1"></div>
+<p><a id="def:locally-ringed-space"></a></p>
+<div class="fa-blk" data-blk="def:locally-ringed-space"></div>
+<p><a id="prose:04-ringed-spaces-nar-locally-ringed-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-locally-ringed-2"></div>
+<p><a id="thm:stalk-local-hom"></a></p>
+<div class="fa-blk" data-blk="thm:stalk-local-hom"></div>
+<p><a id="prf:stalk-local-hom"></a></p>
+<div class="fa-blk" data-blk="prf:stalk-local-hom"></div>
+<p><a id="prose:04-ringed-spaces-nar-locally-ringed-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-locally-ringed-3"></div>
+<p><a id="thm:evaluation"></a></p>
+<div class="fa-blk" data-blk="thm:evaluation"></div>
+<p><a id="prf:evaluation"></a></p>
+<div class="fa-blk" data-blk="prf:evaluation"></div>
+<p><a id="prose:04-ringed-spaces-nar-locally-ringed-4"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-locally-ringed-4"></div>
+<p><a id="ex:smooth-functions"></a></p>
+<div class="fa-blk" data-blk="ex:smooth-functions"></div>
+<p><a id="prose:04-ringed-spaces-nar-locally-ringed-5"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-locally-ringed-5"></div>
+<p><a id="thm:lrs-colimits"></a></p>
+<div class="fa-blk" data-blk="thm:lrs-colimits"></div>
+<p><a id="prf:lrs-colimits"></a></p>
+<div class="fa-blk" data-blk="prf:lrs-colimits"></div>
+<p><a id="prose:04-ringed-spaces-nar-locally-ringed-6"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-nar-locally-ringed-6"></div>
+<p><a id="prose:04-ringed-spaces-guide-locally-ringed"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-guide-locally-ringed"></div>
+<p><a id="sec:04-ringed-spaces-modules"></a></p>
+<h3><span class="fa-num">5.5</span> Modules</h3>
+<p><a id="prose:04-ringed-spaces-modules"></a></p>
+<div class="fa-blk" data-blk="prose:04-ringed-spaces-modules"></div>
+<p><a id="chap:geometry-back-matter"></a></p>
+<h2><span class="fa-num">6</span> Open problems and references</h2>
+<p><a id="sec:geometry-open-problems"></a></p>
+<h3><span class="fa-num">6.1</span> Open problems</h3>
+<p><a id="prose:geometry-open-problems"></a></p>
+<div class="fa-blk" data-blk="prose:geometry-open-problems"></div>
+<p><a id="sec:geometry-references"></a></p>
+<h3><span class="fa-num">6.2</span> References</h3>
+<p><a id="prose:geometry-references"></a></p>
+<div class="fa-blk" data-blk="prose:geometry-references"></div>
+
+</main>
+<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:geometry-abstract":0,"prose:introduction":0,"prose:01-euclidean-geometry-overview":0,"prose:01-euclidean-geometry-nar-triangles-1":0,"thm:pythagoras":0,"prf:pythagoras":0,"prose:01-euclidean-geometry-nar-triangles-2":0,"ex:three-four-five":0,"prose:01-euclidean-geometry-nar-triangles-3":0,"thm:law-of-cosines":0,"prf:law-of-cosines":0,"prose:01-euclidean-geometry-nar-triangles-4":0,"thm:angle-sum":0,"prf:angle-sum":0,"prose:01-euclidean-geometry-nar-triangles-5":0,"thm:law-of-sines":0,"prf:law-of-sines":0,"prose:01-euclidean-geometry-nar-triangles-6":0,"thm:isosceles":0,"prf:isosceles":0,"prose:01-euclidean-geometry-nar-triangles-7":0,"ex:equilateral":0,"prose:01-euclidean-geometry-nar-triangles-8":0,"thm:stewart":0,"prf:stewart":0,"prose:01-euclidean-geometry-nar-triangles-9":0,"prose:01-euclidean-geometry-guide-triangles":0,"prose:01-euclidean-geometry-nar-circles-1":0,"def:cospherical":0,"prose:01-euclidean-geometry-nar-circles-2":0,"thm:inscribed-angle":0,"prf:inscribed-angle":0,"prose:01-euclidean-geometry-nar-circles-3":0,"ex:thales":0,"prose:01-euclidean-geometry-nar-circles-4":0,"thm:extended-law-of-sines":0,"prf:extended-law-of-sines":0,"prose:01-euclidean-geometry-nar-circles-5":0,"thm:intersecting-chords":0,"prf:intersecting-chords":0,"prose:01-euclidean-geometry-nar-circles-6":1,"thm:ptolemy":1,"prf:ptolemy":1,"prose:01-euclidean-geometry-nar-circles-7":1,"ex:ptolemy-rectangle":1,"prose:01-euclidean-geometry-nar-circles-8":1,"prose:01-euclidean-geometry-guide-circles":1,"prose:01-euclidean-geometry-nar-centres-1":1,"thm:circumcentre":1,"prf:circumcentre":1,"prose:01-euclidean-geometry-nar-centres-2":1,"thm:euler-line":1,"prf:euler-line":1,"prose:01-euclidean-geometry-nar-centres-3":1,"ex:euler-line-equilateral":1,"prose:01-euclidean-geometry-nar-centres-4":1,"thm:nine-point-circle":1,"prf:nine-point-circle":1,"prose:01-euclidean-geometry-nar-centres-5":1,"prose:01-euclidean-geometry-guide-centres":1,"prose:01-euclidean-geometry-nar-inversion-1":1,"def:inversion":1,"prose:01-euclidean-geometry-nar-inversion-2":1,"thm:inversion-distance":1,"prf:inversion-distance":1,"prose:01-euclidean-geometry-nar-inversion-3":1,"thm:inversion-sphere":1,"prf:inversion-sphere":1,"prose:01-euclidean-geometry-nar-inversion-4":1,"ex:inversion-unit":1,"prose:01-euclidean-geometry-nar-inversion-5":1,"prose:01-euclidean-geometry-guide-inversion":1,"prose:01-euclidean-geometry-modules":1,"prose:02-convex-geometry-overview":1,"prose:02-convex-geometry-nar-convex-spaces-1":1,"def:convex-space":1,"prose:02-convex-geometry-nar-convex-spaces-2":1,"ex:probability-convex":1,"prose:02-convex-geometry-nar-convex-spaces-3":1,"thm:convex-hull":1,"prf:convex-hull":2,"prose:02-convex-geometry-nar-convex-spaces-4":2,"thm:simplex-compact":2,"prf:simplex-compact":2,"prose:02-convex-geometry-nar-convex-spaces-5":2,"thm:simplex-path-connected":2,"prf:simplex-path-connected":2,"prose:02-convex-geometry-nar-convex-spaces-6":2,"thm:convex-contractible":2,"prf:convex-contractible":2,"prose:02-convex-geometry-nar-convex-spaces-7":2,"prose:02-convex-geometry-guide-convex-spaces":2,"prose:02-convex-geometry-nar-cones-1":2,"def:cone-face":2,"prose:02-convex-geometry-nar-cones-2":2,"thm:face-extreme":2,"prf:face-extreme":2,"prose:02-convex-geometry-nar-cones-3":2,"ex:orthant":2,"prose:02-convex-geometry-nar-cones-4":2,"thm:dual-dual":2,"prf:dual-dual":2,"prose:02-convex-geometry-nar-cones-5":2,"thm:dual-dual-fg":2,"prf:dual-dual-fg":2,"prose:02-convex-geometry-nar-cones-6":2,"thm:cone-tensor":2,"prf:cone-tensor":2,"prose:02-convex-geometry-nar-cones-7":2,"ex:psd-cone":2,"prose:02-convex-geometry-nar-cones-8":2,"prose:02-convex-geometry-guide-cones":2,"prose:02-convex-geometry-modules":2,"prose:03-smooth-manifolds-overview":2,"prose:03-smooth-manifolds-nar-charts-1":2,"def:charted-space":2,"prose:03-smooth-manifolds-nar-charts-2":2,"def:smooth-manifold":2,"prose:03-smooth-manifolds-nar-charts-3":2,"thm:sphere-manifold":2,"prf:sphere-manifold":3,"prose:03-smooth-manifolds-nar-charts-4":3,"ex:circle":3,"prose:03-smooth-manifolds-nar-charts-5":3,"thm:manifold-metrizable":3,"prf:manifold-metrizable":3,"prose:03-smooth-manifolds-nar-charts-6":3,"prose:03-smooth-manifolds-guide-charts":3,"prose:03-smooth-manifolds-nar-calculus-1":3,"thm:chain-rule":3,"prf:chain-rule":3,"prose:03-smooth-manifolds-nar-calculus-2":3,"thm:partition-of-unity":3,"prf:partition-of-unity":3,"prose:03-smooth-manifolds-nar-calculus-3":3,"thm:whitney":3,"prf:whitney":3,"prose:03-smooth-manifolds-nar-calculus-4":3,"prose:03-smooth-manifolds-guide-calculus":3,"prose:03-smooth-manifolds-nar-bundles-1":3,"thm:integral-curve-exists":3,"prf:integral-curve-exists":3,"prose:03-smooth-manifolds-nar-bundles-2":3,"thm:integral-curve-unique":3,"prf:integral-curve-unique":3,"prose:03-smooth-manifolds-nar-bundles-3":3,"ex:rotation-flow":3,"prose:03-smooth-manifolds-nar-bundles-4":3,"thm:jacobi":3,"prf:jacobi":3,"prose:03-smooth-manifolds-nar-bundles-5":3,"prose:03-smooth-manifolds-guide-bundles":3,"prose:03-smooth-manifolds-nar-lie-groups-1":3,"thm:lie-group-inverse":3,"prf:lie-group-inverse":3,"prose:03-smooth-manifolds-nar-lie-groups-2":3,"ex:gl-lie-group":3,"prose:03-smooth-manifolds-nar-lie-groups-3":3,"prose:03-smooth-manifolds-guide-lie-groups":3,"prose:03-smooth-manifolds-nar-growth-1":3,"thm:word-metric":4,"prf:word-metric":4,"prose:03-smooth-manifolds-nar-growth-2":4,"thm:linear-growth":4,"prf:linear-growth":4,"prose:03-smooth-manifolds-nar-growth-3":4,"ex:free-group-growth":4,"prose:03-smooth-manifolds-nar-growth-4":4,"prose:03-smooth-manifolds-guide-growth":4,"prose:03-smooth-manifolds-nar-diffeology-1":4,"def:diffeological-space":4,"prose:03-smooth-manifolds-nar-diffeology-2":4,"thm:d-topology":4,"prf:d-topology":4,"prose:03-smooth-manifolds-nar-diffeology-3":4,"prose:03-smooth-manifolds-guide-diffeology":4,"prose:03-smooth-manifolds-modules":4,"prose:04-ringed-spaces-overview":4,"prose:04-ringed-spaces-nar-presheafed-1":4,"thm:open-immersion-pullback":4,"prf:open-immersion-pullback":4,"prose:04-ringed-spaces-nar-presheafed-2":4,"prose:04-ringed-spaces-guide-presheafed":4,"prose:04-ringed-spaces-nar-ringed-1":4,"thm:basic-open-unit":4,"prf:basic-open-unit":4,"prose:04-ringed-spaces-nar-ringed-2":4,"thm:basic-open-mul":4,"prf:basic-open-mul":4,"prose:04-ringed-spaces-nar-ringed-3":4,"ex:punctured-line":4,"prose:04-ringed-spaces-nar-ringed-4":4,"prose:04-ringed-spaces-guide-ringed":4,"prose:04-ringed-spaces-nar-locally-ringed-1":4,"def:locally-ringed-space":4,"prose:04-ringed-spaces-nar-locally-ringed-2":4,"thm:stalk-local-hom":4,"prf:stalk-local-hom":4,"prose:04-ringed-spaces-nar-locally-ringed-3":4,"thm:evaluation":4,"prf:evaluation":5,"prose:04-ringed-spaces-nar-locally-ringed-4":5,"ex:smooth-functions":5,"prose:04-ringed-spaces-nar-locally-ringed-5":5,"thm:lrs-colimits":5,"prf:lrs-colimits":5,"prose:04-ringed-spaces-nar-locally-ringed-6":5,"prose:04-ringed-spaces-guide-locally-ringed":5,"prose:04-ringed-spaces-modules":5,"prose:geometry-open-problems":5,"prose:geometry-references":5},"ids":{"term-cospherical":0,"term-inversion":1,"term-mod-mathlib-geometry-euclidean-altitude":1,"term-mod-mathlib-geometry-euclidean-angle-bisector":1,"term-mod-mathlib-geometry-euclidean-angle-incenter":1,"term-mod-mathlib-geometry-euclidean-angle-oriented-affine":1,"term-mod-mathlib-geometry-euclidean-angle-oriented-basic":1,"term-mod-mathlib-geometry-euclidean-angle-oriented-projection":1,"term-mod-mathlib-geometry-euclidean-angle-oriented-rightangle":1,"term-mod-mathlib-geometry-euclidean-angle-oriented-rotation":1,"term-mod-mathlib-geometry-euclidean-angle-sphere":1,"term-mod-mathlib-geometry-euclidean-angle-unoriented-affine":1,"term-mod-mathlib-geometry-euclidean-angle-unoriented-basic":1,"term-mod-mathlib-geometry-euclidean-angle-unoriented-conformal":1,"term-mod-mathlib-geometry-euclidean-angle-unoriented-crossproduct":1,"term-mod-mathlib-geometry-euclidean-angle-unoriented-projection":1,"term-mod-mathlib-geometry-euclidean-angle-unoriented-rightangle":1,"term-mod-mathlib-geometry-euclidean-angle-unoriented-triangleinequality":1,"term-mod-mathlib-geometry-euclidean-basic":1,"term-mod-mathlib-geometry-euclidean-britishflag":1,"term-mod-mathlib-geometry-euclidean-circumcenter":1,"term-mod-mathlib-geometry-euclidean-congruence":1,"term-mod-mathlib-geometry-euclidean-eulerquadrilateral":1,"term-mod-mathlib-geometry-euclidean-incenter":1,"term-mod-mathlib-geometry-euclidean-incenter-basic":1,"term-mod-mathlib-geometry-euclidean-incenter-southpole":1,"term-mod-mathlib-geometry-euclidean-inversion-basic":1,"term-mod-mathlib-geometry-euclidean-inversion-calculus":1,"term-mod-mathlib-geometry-euclidean-inversion-imagehyperplane":1,"term-mod-mathlib-geometry-euclidean-mongepoint":1,"term-mod-mathlib-geometry-euclidean-ninepointcircle":1,"term-mod-mathlib-geometry-euclidean-perpbisector":1,"term-mod-mathlib-geometry-euclidean-projection":1,"term-mod-mathlib-geometry-euclidean-signeddist":1,"term-mod-mathlib-geometry-euclidean-similarity":1,"term-mod-mathlib-geometry-euclidean-simplex":1,"term-mod-mathlib-geometry-euclidean-sphere-basic":1,"term-mod-mathlib-geometry-euclidean-sphere-orthradius":1,"term-mod-mathlib-geometry-euclidean-sphere-polepolar":1,"term-mod-mathlib-geometry-euclidean-sphere-power":1,"term-mod-mathlib-geometry-euclidean-sphere-ptolemy":1,"term-mod-mathlib-geometry-euclidean-sphere-secondinter":1,"term-mod-mathlib-geometry-euclidean-sphere-tangent":1,"term-mod-mathlib-geometry-euclidean-triangle":1,"term-mod-mathlib-geometry-euclidean-volume-basic":1,"term-mod-mathlib-geometry-euclidean-volume-def":1,"term-mod-mathlib-geometry-euclidean-volume-incenter":1,"term-mod-mathlib-geometry-euclidean-volume-measure":1,"term-mod-mathlib-geometry-euclidean-volume-measuresimplex":1,"term-mod-mathlib-geometry-euclidean-volume-triangle":1,"term-mod-mathlib-geometry-polygon-basic":1,"term-convex-space":1,"term-cone-face":2,"term-mod-mathlib-geometry-convex-affinemap-defs":2,"term-mod-mathlib-geometry-convex-affinemap-module":2,"term-mod-mathlib-geometry-convex-cone-basic":2,"term-mod-mathlib-geometry-convex-cone-dual":2,"term-mod-mathlib-geometry-convex-cone-dualfinite":2,"term-mod-mathlib-geometry-convex-cone-face-basic":2,"term-mod-mathlib-geometry-convex-cone-face-lattice":2,"term-mod-mathlib-geometry-convex-cone-pointed":2,"term-mod-mathlib-geometry-convex-cone-simplicial":2,"term-mod-mathlib-geometry-convex-cone-tensorproduct":2,"term-mod-mathlib-geometry-convex-convexspace-affinemap":2,"term-mod-mathlib-geometry-convex-convexspace-affinemapcone":2,"term-mod-mathlib-geometry-convex-convexspace-affinespace":2,"term-mod-mathlib-geometry-convex-convexspace-barycenter":2,"term-mod-mathlib-geometry-convex-convexspace-compactspacestdsimplex":2,"term-mod-mathlib-geometry-convex-convexspace-defs":2,"term-mod-mathlib-geometry-convex-convexspace-module":2,"term-mod-mathlib-geometry-convex-convexspace-moduletopology":2,"term-mod-mathlib-geometry-convex-convexspace-pathconnectedspacestdsimplex":2,"term-mod-mathlib-geometry-convex-convexspace-prod":2,"term-mod-mathlib-geometry-convex-convexspace-tosset":2,"term-mod-mathlib-geometry-convex-convexspace-topology":2,"term-mod-mathlib-geometry-convex-hull":2,"term-mod-mathlib-geometry-convex-segment":2,"term-mod-mathlib-geometry-convex-set":2,"term-mod-mathlib-geometry-convex-star":2,"term-charted-space":2,"term-smooth-manifold":2,"term-diffeological-space":4,"term-mod-mathlib-geometry-diffeology-basic":4,"term-mod-mathlib-geometry-group-growth-linearlowerbound":4,"term-mod-mathlib-geometry-group-growth-quotientinter":4,"term-mod-mathlib-geometry-group-wordmetric":4,"term-mod-mathlib-geometry-group-wordprod":4,"term-mod-mathlib-geometry-manifold-algebra-leftinvariantderivation":4,"term-mod-mathlib-geometry-manifold-algebra-liegroup":4,"term-mod-mathlib-geometry-manifold-algebra-monoid":4,"term-mod-mathlib-geometry-manifold-algebra-smul":4,"term-mod-mathlib-geometry-manifold-algebra-smoothfunctions":4,"term-mod-mathlib-geometry-manifold-algebra-structures":4,"term-mod-mathlib-geometry-manifold-bordism":4,"term-mod-mathlib-geometry-manifold-bumpfunction":4,"term-mod-mathlib-geometry-manifold-category-mfldcat-ofmodel":4,"term-mod-mathlib-geometry-manifold-chartedspace":4,"term-mod-mathlib-geometry-manifold-complex":4,"term-mod-mathlib-geometry-manifold-conformalgroupoid":4,"term-mod-mathlib-geometry-manifold-contmdiff-atlas":4,"term-mod-mathlib-geometry-manifold-contmdiff-basic":4,"term-mod-mathlib-geometry-manifold-contmdiff-constructions":4,"term-mod-mathlib-geometry-manifold-contmdiff-defs":4,"term-mod-mathlib-geometry-manifold-contmdiff-normedspace":4,"term-mod-mathlib-geometry-manifold-contmdiffmfderiv":4,"term-mod-mathlib-geometry-manifold-contmdiffmap":4,"term-mod-mathlib-geometry-manifold-derivationbundle":4,"term-mod-mathlib-geometry-manifold-diffeomorph":4,"term-mod-mathlib-geometry-manifold-groupliealgebra":4,"term-mod-mathlib-geometry-manifold-hasgroupoid":4,"term-mod-mathlib-geometry-manifold-immersion":4,"term-mod-mathlib-geometry-manifold-immersiondiff":4,"term-mod-mathlib-geometry-manifold-instances-icc":4,"term-mod-mathlib-geometry-manifold-instances-quotient":4,"term-mod-mathlib-geometry-manifold-instances-real":4,"term-mod-mathlib-geometry-manifold-instances-sphere":4,"term-mod-mathlib-geometry-manifold-instances-unitsofnormedalgebra":4,"term-mod-mathlib-geometry-manifold-integralcurve-basic":4,"term-mod-mathlib-geometry-manifold-integralcurve-existunique":4,"term-mod-mathlib-geometry-manifold-integralcurve-transform":4,"term-mod-mathlib-geometry-manifold-integralcurve-uniformtime":4,"term-mod-mathlib-geometry-manifold-ismanifold-basic":4,"term-mod-mathlib-geometry-manifold-ismanifold-extchartat":4,"term-mod-mathlib-geometry-manifold-ismanifold-interiorboundary":4,"term-mod-mathlib-geometry-manifold-localdiffeomorph":4,"term-mod-mathlib-geometry-manifold-localinvariantproperties":4,"term-mod-mathlib-geometry-manifold-localsourcetargetproperty":4,"term-mod-mathlib-geometry-manifold-mfderiv-atlas":4,"term-mod-mathlib-geometry-manifold-mfderiv-basic":4,"term-mod-mathlib-geometry-manifold-mfderiv-defs":4,"term-mod-mathlib-geometry-manifold-mfderiv-fderiv":4,"term-mod-mathlib-geometry-manifold-mfderiv-normedspace":4,"term-mod-mathlib-geometry-manifold-mfderiv-specificfunctions":4,"term-mod-mathlib-geometry-manifold-mfderiv-tangent":4,"term-mod-mathlib-geometry-manifold-mfderiv-uniquedifferential":4,"term-mod-mathlib-geometry-manifold-metrizable":4,"term-mod-mathlib-geometry-manifold-notation":4,"term-mod-mathlib-geometry-manifold-partitionofunity":4,"term-mod-mathlib-geometry-manifold-poincareconjecture":4,"term-mod-mathlib-geometry-manifold-riemannian-basic":4,"term-mod-mathlib-geometry-manifold-riemannian-pathelength":4,"term-mod-mathlib-geometry-manifold-sheaf-basic":4,"term-mod-mathlib-geometry-manifold-sheaf-locallyringedspace":4,"term-mod-mathlib-geometry-manifold-sheaf-smooth":4,"term-mod-mathlib-geometry-manifold-smoothapprox":4,"term-mod-mathlib-geometry-manifold-smoothembedding":4,"term-mod-mathlib-geometry-manifold-structuregroupoid":4,"term-mod-mathlib-geometry-manifold-submersion":4,"term-mod-mathlib-geometry-manifold-vectorbundle-basic":4,"term-mod-mathlib-geometry-manifold-vectorbundle-contmdiffsection":4,"term-mod-mathlib-geometry-manifold-vectorbundle-continuousalternatingmap":4,"term-mod-mathlib-geometry-manifold-vectorbundle-covariantderivative-basic":4,"term-mod-mathlib-geometry-manifold-vectorbundle-covariantderivative-levicivita":4,"term-mod-mathlib-geometry-manifold-vectorbundle-covariantderivative-metric":4,"term-mod-mathlib-geometry-manifold-vectorbundle-covariantderivative-torsion":4,"term-mod-mathlib-geometry-manifold-vectorbundle-fiberwiselinear":4,"term-mod-mathlib-geometry-manifold-vectorbundle-hom":4,"term-mod-mathlib-geometry-manifold-vectorbundle-localframe":4,"term-mod-mathlib-geometry-manifold-vectorbundle-mdifferentiable":4,"term-mod-mathlib-geometry-manifold-vectorbundle-pullback":4,"term-mod-mathlib-geometry-manifold-vectorbundle-riemannian":4,"term-mod-mathlib-geometry-manifold-vectorbundle-smoothsection":4,"term-mod-mathlib-geometry-manifold-vectorbundle-tangent":4,"term-mod-mathlib-geometry-manifold-vectorbundle-tensoriality":4,"term-mod-mathlib-geometry-manifold-vectorfield-liebracket":4,"term-mod-mathlib-geometry-manifold-vectorfield-pullback":4,"term-mod-mathlib-geometry-manifold-whitneyembedding":4,"term-locally-ringed-space":4,"term-mod-mathlib-geometry-ringedspace-basic":5,"term-mod-mathlib-geometry-ringedspace-locallyringedspace":5,"term-mod-mathlib-geometry-ringedspace-locallyringedspace-hascolimits":5,"term-mod-mathlib-geometry-ringedspace-locallyringedspace-residuefield":5,"term-mod-mathlib-geometry-ringedspace-openimmersion":5,"term-mod-mathlib-geometry-ringedspace-presheafedspace":5,"term-mod-mathlib-geometry-ringedspace-presheafedspace-gluing":5,"term-mod-mathlib-geometry-ringedspace-presheafedspace-hascolimits":5,"term-mod-mathlib-geometry-ringedspace-sheafedspace":5,"term-mod-mathlib-geometry-ringedspace-stalks":5},"iri":{"at":"../../v0/papers/mathlib-geometry/blocks/","x":{}}}</script>
+<script>
+(() => {
+  const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
+  const pending = new Map();
+  let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
+  const fill = (data) => window.faKeepPlace(() => {
+    for (const [label, html] of Object.entries(data)) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
+      if (!ph || ph.dataset.filled) continue;
+      ph.innerHTML = html;
+      ph.dataset.filled = "1";
+      delete ph.dataset.lost;
+      if (window.faMathObserve) window.faMathObserve(ph);
+    }
+  });
+  // Fetch fails when the page is opened from disk: the whole document is one
+  // page away, so go there rather than show empty blocks.
+  const load = (n) => {
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-geometry/i18n/zh/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
+  };
+  // Blocks above the target fill in after it is reached (and figures and
+  // math render), pushing it down the page. So jump (not the theme's smooth
+  // scroll, which a growing page outruns) and hold the target where it
+  // landed, each frame, until the reader scrolls, clicks or types, or the
+  // page has kept still for a few seconds.
+  let unpin = () => {};
+  let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
+  const pin = (el) => {
+    unpin();
+    pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
+    el.scrollIntoView({ behavior: "instant" });
+    const top = el.getBoundingClientRect().top;
+    let still = performance.now(), frame, lastY = scrollY;
+    const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
+      const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
+      // A scroll that carried the target the other way is someone's own (a
+      // scrollbar drag fires none of the events below, and page-layout lands
+      // a link under the stuck bar): let it stand. Text growing above moves
+      // the target down, and the browser's anchoring then scrolls down too.
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
+      if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
+      lastY = scrollY;
+      if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
+    };
+    const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    unpin = off;
+    for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
+    frame = requestAnimationFrame(hold);
+  };
+  // Whatever a later script adds above the pinned target (a comment count, a
+  // bar), it is put back in the same frame, so it is never seen to move. The
+  // hold above corrects a frame later; this is for additions we can wrap.
+  const keep = (f) => {
+    const t = pinned;
+    const y = t ? t.getBoundingClientRect().top : 0;
+    f();
+    if (!t || y >= innerHeight) return;
+    const d = t.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
+  };
+  window.faKeepPlace = keep;
+  const blks = [...document.querySelectorAll(".fa-blk")];
+  const loadAll = (list) => Promise.all([...new Set(list.map((b) => ix.of[b.dataset.blk]))].map(load));
+  // OPENED AT A LINK (#chap:, #prose:, a term), the page opens there and stays
+  // still (owner, 2026-10-31: "when this loads, it scrolls"). The text before
+  // the link loads in the background too, but stays folded under its chapter
+  // heading, so nothing above the reader grows: one tap opens a chapter, and
+  // the browser's find opens a block (`hidden="until-found"`). Below the
+  // link an empty block keeps its room, so the link can reach the top of the
+  // window before its text arrives. `LAZY_OPEN` drew all this at no height
+  // from the first paint.
+  const folded = new Set();
+  const unfold = (list) => keep(() => { for (const ph of list) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } });
+  let foldAt = null;
+  // In chapter mode nothing above a link is loaded, so nothing needs folding.
+  if (!ix.chap && document.documentElement.hasAttribute("data-fa-open")) {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    foldAt = document.getElementById(id) || (ix.ids[id] !== undefined ? blks.find((b) => ix.of[b.dataset.blk] === ix.ids[id]) : null) || null;
+  }
+  if (!foldAt) document.documentElement.removeAttribute("data-fa-open");
+  else {
+    const before = (a, b) => !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    const heads = [...(blks[0].closest(".fa-doc, main") || document).querySelectorAll("h2")];
+    const groups = new Map();
+    for (const ph of blks) {
+      if (!before(ph, foldAt)) { ph.dataset.below = ""; continue; }
+      ph.dataset.fold = "";
+      ph.setAttribute("hidden", "until-found");
+      folded.add(ph);
+      const h = heads.filter((x) => before(x, ph)).pop() || null;
+      if (!groups.has(h)) groups.set(h, []);
+      groups.get(h).push(ph);
+    }
+    for (const [h, list] of groups) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fa-unfold";
+      b.textContent = "Show this chapter's text";
+      b.addEventListener("click", () => { b.disabled = true; b.textContent = "Opening…"; loadAll(list).then(() => { unfold(list); b.remove(); }); });
+      if (h) h.after(b); else list[0].before(b);
+    }
+    addEventListener("beforematch", (e) => { if (e.target.dataset && "fold" in e.target.dataset) unfold([e.target]); });
+    // Land now, before the first paint: the styles are in (a script waits for
+    // them), and nothing above the link will grow from here on.
+    if (foldAt.id) pin(foldAt);
+  }
+  // CHAPTER MODE: a chapter's structure (sections, block placeholders, their
+  // [edit]/[feedback] rows) is data too, loaded when the reader comes near it,
+  // opens it, or follows a link into it. Its blocks then load as above.
+  const chapters = new Map();
+  const loadChap = (c) => {
+    if (!chapters.has(c)) {
+      const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
+      const btn = ph && ph.querySelector(".fa-chap-open");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-geometry/i18n/zh/chapters/" + String(c).padStart(3, "0") + ".json")
+        .then((d) => {
+          keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
+          for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
+          if (window.faMathObserve) window.faMathObserve(ph);
+          ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
+        })
+        .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+    }
+    return chapters.get(c);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".fa-chap-open");
+    if (b) loadChap(Number(b.closest(".fa-chap").dataset.chap));
+  });
+  // A link to a block, or to a term inside one, loads its chunk and lands on it.
+  // A link back into the folded text opens all of it first.
+  const go = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    if (!id) return Promise.resolve();
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
+    let n = ix.of[id] ?? ix.ids[id];
+    const el = document.getElementById(id);
+    const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
+    const land = () => {
+      if (open.length) { for (const ph of open) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } for (const b of document.querySelectorAll(".fa-unfold")) b.remove(); }
+      const t = document.getElementById(id);
+      if (t) pin(t);
+    };
+    return Promise.all([n === undefined ? null : load(n), loadAll(open)]).then(land);
+  };
+  addEventListener("hashchange", go);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
+  }, { rootMargin: "2000px 0px" });
+  for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
+  const went = go();
+  if (ix.chap) {
+    // The first unloaded chapter near the window loads; when it has, the rest
+    // are measured again, so a long chapter pushes the next out of reach and
+    // only what the reader comes to is fetched.
+    const chs = [...document.querySelectorAll(".fa-chap")];
+    let busy = false;
+    const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
+    const pump = () => {
+      if (busy) return;
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
+      if (!el) return;
+      busy = true;
+      loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pump(); }); } }, { passive: true });
+    Promise.resolve(went).then(() => requestAnimationFrame(pump));
+  }
+  // Then the rest, one chunk at a time while the browser is idle, so the whole
+  // text is there for reading on and for the browser's own find.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  let next = 0;
+  const more = () => { while (next < ix.chunks && pending.has(next)) next++; if (next < ix.chunks) load(next).then(() => idle(more)); };
+  if (!ix.chap) addEventListener("load", () => idle(more));
+})();
+</script>
+</body>
+</html>
