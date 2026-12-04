@@ -1,0 +1,996 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model Theory</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-model-theory/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-model-theory/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-nctzckbgwe.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-nctzckbgwe"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Model Theory</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-model-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-model-theory/index.html" hreflang="ar" lang="ar" aria-current="page">العربية</a></li><li><a href="../../es/mathlib-model-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-model-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-model-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-model-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 41 of 101 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">الصفحات التمهيدية</a><ol><li><a href="#sec:model-theory-abstract">Abstract</a></li><li><a href="#sec:introduction">مقدمة</a></li></ol></li><li><a href="#chap:01-languages-structures-and-syntax">Languages, structures and syntax</a><ol><li><a href="#sec:01-languages-structures-and-syntax-overview">Overview</a></li><li><a href="#sec:01-languages-structures-and-syntax-languages">Languages, structures and maps</a></li><li><a href="#sec:01-languages-structures-and-syntax-syntax">Terms, formulas and their complexity</a></li><li><a href="#sec:01-languages-structures-and-syntax-modules">Modules</a></li></ol></li><li><a href="#chap:02-semantics-and-satisfiability">Semantics and satisfiability</a><ol><li><a href="#sec:02-semantics-and-satisfiability-overview">Overview</a></li><li><a href="#sec:02-semantics-and-satisfiability-semantics">Satisfaction and equivalence</a></li><li><a href="#sec:02-semantics-and-satisfiability-satisfiability">Compactness and Löwenheim–Skolem</a></li><li><a href="#sec:02-semantics-and-satisfiability-definability">Definable sets and types</a></li><li><a href="#sec:02-semantics-and-satisfiability-modules">Modules</a></li></ol></li><li><a href="#chap:03-substructures-and-elementary-maps">Substructures and elementary maps</a><ol><li><a href="#sec:03-substructures-and-elementary-maps-overview">Overview</a></li><li><a href="#sec:03-substructures-and-elementary-maps-substructures">Substructures and quotients</a></li><li><a href="#sec:03-substructures-and-elementary-maps-elementary">Elementary maps and substructures</a></li><li><a href="#sec:03-substructures-and-elementary-maps-ultraproducts">Ultraproducts</a></li><li><a href="#sec:03-substructures-and-elementary-maps-fraisse">Direct limits and Fraïssé limits</a></li><li><a href="#sec:03-substructures-and-elementary-maps-modules">Modules</a></li></ol></li><li><a href="#chap:04-theories-of-particular-structures">Theories of particular structures</a><ol><li><a href="#sec:04-theories-of-particular-structures-overview">Overview</a></li><li><a href="#sec:04-theories-of-particular-structures-orders-graphs">Orders and graphs</a></li><li><a href="#sec:04-theories-of-particular-structures-algebra">Rings and fields</a></li><li><a href="#sec:04-theories-of-particular-structures-presburger">Presburger arithmetic</a></li><li><a href="#sec:04-theories-of-particular-structures-modules">Modules</a></li></ol></li><li><a href="#chap:model-theory-back-matter">Open problems and references</a><ol><li><a href="#sec:model-theory-open-problems">Open problems</a></li><li><a href="#sec:model-theory-references">References</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>الصفحات التمهيدية</h2>
+<p><a id="sec:model-theory-abstract"></a></p>
+<h3>Abstract</h3>
+<p><a id="prose:model-theory-abstract"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Abstract.</strong></p>
+<p>This volume is an expository guide to the <code>ModelTheory</code> library of Mathlib. Following Marker's <em>Model Theory: An Introduction</em>, it treats first-order languages and structures, satisfaction and the compactness and Löwenheim–Skolem theorems, substructures, ultraproducts and Fraïssé limits, and the theories of dense orders, algebraically closed fields and Presburger arithmetic. Each chapter says why its subject matters, states its key results with links to the Lean proofs (compactness, Łoś's theorem, the Łoś–Vaught test, the Lefschetz principle and the Ax–Grothendieck theorem) and works examples by hand. Everything stated as a theorem is proved in Mathlib at revision <code>22d79a1</code>.</p>
+</div>
+<p><a id="sec:introduction"></a></p>
+<h3>مقدمة</h3>
+<p><a id="prose:introduction"></a>
+<strong>مقدمة.</strong></p>
+<h2>Motivation</h2>
+<p>Model theory studies the relation between sentences and the structures that satisfy them. Its basic theorems are about first-order logic in general, but its strength is in applications: once a theory is shown to be complete, a statement can be proved in whichever of its models is most convenient. Mathlib's <code>ModelTheory</code> library builds first-order syntax and semantics for arbitrary languages, proves the compactness and Löwenheim–Skolem theorems, and applies them to dense linear orders, algebraically closed fields and Presburger arithmetic.</p>
+<h2>Key results</h2>
+<p>The volume moves from logic in general to particular theories. Chapter 1 sets up languages and structures, puts every formula in <a href="#thm:prenex-normal-form">prenex normal form</a> and <a href="#thm:count-formulas">counts the formulas</a> of a language. Chapter 2 proves that a theory has a model as soon as its finite parts do, the <a href="#thm:compactness">compactness theorem</a>, and that models can be <a href="#thm:downward-ls">shrunk</a> or <a href="#thm:lowenheim-skolem">grown</a> to any infinite size; together these give the <a href="#thm:los-vaught">Łoś–Vaught test</a> for completeness.</p>
+<p>Chapter 3 builds models: the <a href="#thm:tarski-vaught">Tarski–Vaught test</a> recognises elementary substructures, <a href="#thm:los">Łoś's theorem</a> describes ultraproducts, and <a href="#thm:fraisse-unique">Fraïssé limits are unique</a>. Chapter 4 applies all of this. <a href="#thm:dlo-categorical">Countable dense linear orders</a> and <a href="#thm:acf-categorical">uncountable algebraically closed fields</a> are determined by their size, which gives the <a href="#thm:lefschetz">Lefschetz principle</a> and the <a href="#thm:ax-grothendieck">Ax–Grothendieck theorem</a>, while in Presburger arithmetic the <a href="#thm:presburger-semilinear">definable sets are semilinear</a>, so <a href="#thm:mul-not-definable">multiplication is not definable</a>.</p>
+<h2>How to read this volume</h2>
+<p>Each chapter opens with an overview, then follows its threads one at a time. A thread introduces each definition and result where the story needs it, with a paragraph before saying why it is needed and one after saying what it gives and where it leads, and ends by describing in prose the Mathlib modules that carry it. A table of all the chapter's modules, linked to the Lean documentation, closes the chapter. The <a href="#prose:model-theory-open-problems">closing chapter</a> lists open problems and references.</p>
+<h2>Connections to other volumes</h2>
+<ul>
+<li><a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a>: the first-order syntax of chapter 1 and the <a href="../../en/mathlib-logic/index.html#chap:04-encodable-and-countable-types">encodable types</a> used to count formulas; Gödel's theorems concern the arithmetic that Presburger arithmetic leaves out.</li>
+<li><a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a>: the Löwenheim–Skolem theorems and categoricity are stated with the <a href="../../en/mathlib-set-theory/index.html#chap:01-cardinal-numbers">cardinals</a> of that volume, and the model of ZFC built there is a structure in the sense of chapter 1.</li>
+<li><a href="../../en/mathlib-field-theory/index.html#chap:front-matter">Field theory</a>: algebraic closures and transcendence degree decide the categoricity of <code class="language-math math-inline">\mathrm{ACF}_p</code> in chapter 4.</li>
+<li><a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>: ultrafilters, used for ultraproducts in chapter 3, and the Stone-space view of complete types.</li>
+<li><a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>: dense linear orders and the back-and-forth method, and the Boolean algebras of definable sets.</li>
+<li><a href="../../en/mathlib-combinatorics/index.html#chap:front-matter">Combinatorics</a>: the simple graphs that the language of graphs describes, whose Fraïssé limit is the random graph.</li>
+</ul>
+<h2>How this volume is made</h2>
+<p>This volume narrates Mathlib's <code>ModelTheory</code> library at revision <code>22d79a1</code>: 34 modules arranged in 4 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents.</p>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/ModelTheory/structure.md"><code>folio/ModelTheory/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+<p><a id="chap:01-languages-structures-and-syntax"></a></p>
+<h2>Languages, structures and syntax</h2>
+<p><a id="sec:01-languages-structures-and-syntax-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-languages-structures-and-syntax-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Model theory studies mathematical structures through the sentences that are true in them. A group, a ring, an ordered set or a graph is a set with operations and relations, and a first-order language names those operations and relations so that properties such as commutativity, density or the existence of inverses become formulas. Fixing the language first is what allows one theorem to be applied to every kind of structure at once. Mathlib follows the Flypitch project: a language is a family of function and relation symbols indexed by arity, a structure interprets them, terms and formulas are inductive types with de Bruijn bound variables, and formulas can be put in prenex normal form and counted.</p>
+<p><strong>Key results.</strong> <a href="#thm:prenex-normal-form">Prenex normal form</a>; <a href="#thm:count-formulas">Counting formulas</a>.</p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 1.</p>
+<p>It follows 2 threads in turn: <a href="#sec:01-languages-structures-and-syntax-languages">languages, structures and maps</a> and <a href="#sec:01-languages-structures-and-syntax-syntax">terms, formulas and their complexity</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 6 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-languages-structures-and-syntax-languages"></a></p>
+<h3>Languages, structures and maps</h3>
+<p><a id="prose:01-languages-structures-and-syntax-nar-languages-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Groups, rings, orders and graphs differ in their operations and relations but not in the way statements about them are built. A first-order language records only which symbols are available and how many arguments each takes.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:first-order-language"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>first-order language.</strong> A <dfn class="defterm" id="term-first-order-language">first-order language</dfn> consists of function symbols and relation symbols, each with an arity.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=FirstOrder.Language#doc"><code>FirstOrder.Language</code></a>.</p>
+</div>
+<p><a id="prose:01-languages-structures-and-syntax-nar-languages-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A language says nothing about what its symbols mean. Meaning is supplied by a structure, which assigns to each function symbol an actual function and to each relation symbol an actual relation on a chosen type.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:structure"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>structure for a language.</strong> A <dfn class="defterm" id="term-structure">structure for a language</dfn> <code class="language-math math-inline">L</code> is a type with an interpretation of each function symbol of <code class="language-math math-inline">L</code> as a function and each relation symbol as a relation of the same arity.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=FirstOrder.Language.Structure#doc"><code>FirstOrder.Language.Structure</code></a>.</p>
+</div>
+<p><a id="prose:01-languages-structures-and-syntax-nar-languages-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Every algebraic object of Mathlib becomes a structure for a suitable language, and the maps of the algebra library become homomorphisms of structures. The example below does this for rings and shows which properties can be written as sentences.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:ring-language"></a>
+<span class="fa-block-kind">مثال</span> <strong>Rings as first-order structures.</strong> The language of rings has binary function symbols <code class="language-math math-inline">+</code> and <code class="language-math math-inline">\cdot</code>, a unary symbol <code class="language-math math-inline">-</code> and constants <code class="language-math math-inline">0</code> and <code class="language-math math-inline">1</code>, and no relation symbols. Every ring interprets it, and a ring homomorphism is exactly a homomorphism of structures. The ring axioms are sentences such as <code class="language-math math-inline">\forall x\, \forall y\, (x + y = y + x)</code>, and being a field adds <code class="language-math math-inline">\forall x\, (x \ne 0 \to \exists y\, x \cdot y = 1)</code>, which in prenex form is <code class="language-math math-inline">\forall x\, \exists y\, (x \ne 0 \to x \cdot y = 1)</code>. Being finite, or being a torsion group, is not expressible by one sentence, as the compactness theorem of chapter 2 will show.</p>
+</div>
+<p><a id="prose:01-languages-structures-and-syntax-nar-languages-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The modules of this thread define languages, structures and the maps between them, translations between languages, and the expansion by constants that lets formulas mention elements of a structure as parameters.</p>
+</div>
+<p><a id="prose:01-languages-structures-and-syntax-guide-languages"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Basic.html"><code>Basic</code></a> defines a first-order language as a family of function symbols and relation symbols indexed by arity, an <code class="language-math math-inline">L</code>-structure as a type interpreting them, and the homomorphisms, embeddings and equivalences between structures, with the empty language and languages with constants as first examples. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/LanguageMap.html"><code>LanguageMap</code></a> defines maps between languages, which translate symbols, and the expansion of a language by constants naming elements of a structure, the device behind parameters and elementary diagrams. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Bundled.html"><code>Bundled</code></a> packages a type with a structure as a single object, so that classes of structures and models of a theory can be handled as sets.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-substructures-and-elementary-maps-elementary">elementary maps and substructures</a>; it is in turn used by <a href="#sec:01-languages-structures-and-syntax-syntax">terms, formulas and their complexity</a>, <a href="#sec:02-semantics-and-satisfiability-satisfiability">compactness and Löwenheim–Skolem</a>, <a href="#sec:03-substructures-and-elementary-maps-fraisse">direct limits and Fraïssé limits</a>; it draws on the <a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a>, <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a> volumes.</p>
+</div>
+<p><a id="sec:01-languages-structures-and-syntax-syntax"></a></p>
+<h3>Terms, formulas and their complexity</h3>
+<p><a id="prose:01-languages-structures-and-syntax-nar-syntax-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Formulas are built from atomic statements by connectives and quantifiers, and a formula can mix the two in any order. For proofs about formulas, and for counting quantifier alternations, it is convenient to move every quantifier to the front.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:prenex-normal-form"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>Prenex normal form.</strong> Every formula <code class="language-math math-inline">\varphi</code> has a prenex form <code class="language-math math-inline">\varphi^{\mathrm{pr}}</code>, a string of quantifiers followed by a quantifier-free formula (<code>toPrenex_isPrenex</code>), which is equivalent to <code class="language-math math-inline">\varphi</code> in every nonempty structure.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.BoundedFormula.realize_toPrenex</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:prenex-normal-form"></a>
+<span class="fa-block-kind">برهان</span> Induction on <code class="language-math math-inline">\varphi</code>. Atomic formulas and falsity are quantifier-free, and a universal quantifier in front of a prenex formula leaves it prenex. For an implication <code class="language-math math-inline">\varphi \to \psi</code> of prenex formulas the quantifiers are pulled to the front one at a time: <code class="language-math math-inline">(\forall x\, \varphi) \to \psi</code> becomes <code class="language-math math-inline">\exists x\, (\varphi \to \psi)</code>, <code class="language-math math-inline">(\exists x\, \varphi) \to \psi</code> becomes <code class="language-math math-inline">\forall x\, (\varphi \to \psi)</code>, and <code class="language-math math-inline">\varphi \to \forall x\, \psi</code> becomes <code class="language-math math-inline">\forall x\, (\varphi \to \psi)</code>, after shifting the bound variables of the other side. The first rule needs the structure to be nonempty.</p>
+</div>
+<p><a id="prose:01-languages-structures-and-syntax-nar-syntax-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The prenex form measures the complexity of a formula by its quantifier prefix, the basis of the arithmetic hierarchy. A second syntactic fact, used for every size bound in this volume, is that a language has only as many formulas as it has symbols, up to countably many.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:count-formulas"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>Counting formulas.</strong> The set of formulas of a language <code class="language-math math-inline">L</code> with free variables in <code class="language-math math-inline">\alpha</code> has cardinality at most <code class="language-math math-inline">\max(\aleph_0, |\alpha| + |L|)</code>, where <code class="language-math math-inline">|L|</code> is the number of symbols.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.BoundedFormula.card_le</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:count-formulas"></a>
+<span class="fa-block-kind">برهان</span> <code>Encoding</code> writes each formula as a finite list of symbols, variables and quantifiers, and decoding the list recovers the formula, so encoding is injective (<code>listEncode_sigma_injective</code>). The finite lists over a set of size <code class="language-math math-inline">\kappa</code> number at most <code class="language-math math-inline">\max(\aleph_0, \kappa)</code>.</p>
+</div>
+<p><a id="prose:01-languages-structures-and-syntax-nar-syntax-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>This bound is why the Löwenheim–Skolem theorems of chapter 2 can produce models of size <code class="language-math math-inline">\max(\aleph_0, |L|)</code>. The modules of this thread define terms, formulas and sentences, their complexity classes and their encodings.</p>
+</div>
+<p><a id="prose:01-languages-structures-and-syntax-guide-syntax"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Syntax.html"><code>Syntax</code></a> defines terms built from variables and function symbols, and bounded formulas, in which quantified variables are numbered by de Bruijn indices so that substitution needs no renaming; a sentence is a formula without free variables and a theory is a set of sentences. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Complexity.html"><code>Complexity</code></a> defines atomic, quantifier-free, existential and universal formulas and constructs the prenex normal form, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Encoding.html"><code>Encoding</code></a> encodes terms and formulas as finite lists of symbols, which bounds the number of formulas by the size of the language.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-semantics-and-satisfiability-semantics">satisfaction and equivalence</a>, <a href="#sec:01-languages-structures-and-syntax-languages">languages, structures and maps</a>; it is in turn used by <a href="#sec:02-semantics-and-satisfiability-semantics">satisfaction and equivalence</a>, <a href="#sec:03-substructures-and-elementary-maps-substructures">substructures and quotients</a>, <a href="#sec:04-theories-of-particular-structures-orders-graphs">orders and graphs</a>; it draws on the <a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a>, <a href="../../en/mathlib-computability/index.html#chap:front-matter">Computability</a>, <a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
+</div>
+<p><a id="sec:01-languages-structures-and-syntax-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-languages-structures-and-syntax-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.ModelTheory.Basic</code></td>
+<td>Basics on First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Bundled</code></td>
+<td>Bundled First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Bundled.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Complexity</code></td>
+<td>Quantifier Complexity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Complexity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Encoding</code></td>
+<td>Encodings and Cardinality of First-Order Syntax</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Encoding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.LanguageMap</code></td>
+<td>Language Maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/LanguageMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Syntax</code></td>
+<td>Basics on First-Order Syntax</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Syntax.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-semantics-and-satisfiability"></a></p>
+<h2>Semantics and satisfiability</h2>
+<p><a id="sec:02-semantics-and-satisfiability-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-semantics-and-satisfiability-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Once formulas are defined, the basic relation of model theory is satisfaction: a structure <code class="language-math math-inline">M</code> is a model of a sentence <code class="language-math math-inline">\varphi</code> when <code class="language-math math-inline">\varphi</code> is true in <code class="language-math math-inline">M</code>, and a model of a theory when it satisfies all its sentences. Two questions follow. Which theories have models at all, and how large can those models be? The compactness theorem answers the first by reducing satisfiability to finite pieces, and the Löwenheim–Skolem theorems answer the second by showing that a first-order theory cannot control the infinite size of its models. Together they give the Łoś–Vaught test for completeness. Mathlib also defines definable sets, the sets cut out by formulas, and the space of complete types.</p>
+<p><strong>Key results.</strong> <a href="#thm:compactness">The compactness theorem</a>; <a href="#thm:downward-ls">The downward Löwenheim–Skolem theorem</a>; <a href="#thm:lowenheim-skolem">The Löwenheim–Skolem theorem</a>; <a href="#thm:los-vaught">The Łoś–Vaught test</a>.</p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 1–2.</p>
+<p>It follows 3 threads in turn: <a href="#sec:02-semantics-and-satisfiability-semantics">satisfaction and equivalence</a>, <a href="#sec:02-semantics-and-satisfiability-satisfiability">compactness and löwenheim–skolem</a> and <a href="#sec:02-semantics-and-satisfiability-definability">definable sets and types</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 7 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-semantics-and-satisfiability-semantics"></a></p>
+<h3>Satisfaction and equivalence</h3>
+<p><a id="prose:02-semantics-and-satisfiability-nar-semantics-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A sentence is true or false in a structure, and a formula with free variables is true or false once its variables are assigned elements. A set of sentences singles out the structures in which all of them are true.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:theory"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>theory.</strong> A <dfn class="defterm" id="term-theory">theory</dfn> in a language <code class="language-math math-inline">L</code> is a set of sentences of <code class="language-math math-inline">L</code>.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=FirstOrder.Language.Theory#doc"><code>FirstOrder.Language.Theory</code></a>.</p>
+</div>
+<p><a id="prose:02-semantics-and-satisfiability-nar-semantics-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A structure is a model of a theory when it satisfies all its sentences, and two structures are elementarily equivalent when they satisfy the same sentences. The modules of this thread define satisfaction, models, complete theories and equivalence of formulas modulo a theory.</p>
+</div>
+<p><a id="prose:02-semantics-and-satisfiability-guide-semantics"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Semantics.html"><code>Semantics</code></a> defines the value of a term and the truth of a formula in a structure under an assignment of its free variables, models of a theory, the complete theory of a structure and elementary equivalence, and proves that embeddings preserve quantifier-free formulas and equivalences preserve all formulas. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Equivalence.html"><code>Equivalence</code></a> defines implication and equivalence of formulas modulo a theory, the relations used to compare formulas such as a formula and its prenex form.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-semantics-and-satisfiability-satisfiability">compactness and Löwenheim–Skolem</a>, <a href="#sec:01-languages-structures-and-syntax-syntax">terms, formulas and their complexity</a>; it is in turn used by <a href="#sec:03-substructures-and-elementary-maps-substructures">substructures and quotients</a>, <a href="#sec:01-languages-structures-and-syntax-syntax">terms, formulas and their complexity</a>, <a href="#sec:02-semantics-and-satisfiability-definability">definable sets and types</a>, <a href="#sec:04-theories-of-particular-structures-algebra">rings and fields</a>.</p>
+</div>
+<p><a id="sec:02-semantics-and-satisfiability-satisfiability"></a></p>
+<h3>Compactness and Löwenheim–Skolem</h3>
+<p><a id="prose:02-semantics-and-satisfiability-nar-satisfiability-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Whether a theory has a model is a question about infinitely many sentences at once. The compactness theorem reduces it to finitely many: if every finite part of a theory can be satisfied, so can the whole.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:compactness"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>The compactness theorem.</strong> A theory <code class="language-math math-inline">T</code> has a model if and only if every finite subset of <code class="language-math math-inline">T</code> has a model.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.Theory.isSatisfiable_iff_isFinitelySatisfiable</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:compactness"></a>
+<span class="fa-block-kind">برهان</span> One direction is clear. Conversely, choose for each finite <code class="language-math math-inline">T_0 \subseteq T</code> a model <code class="language-math math-inline">M_{T_0}</code>, and an ultrafilter <code class="language-math math-inline">u</code> on the finite subsets of <code class="language-math math-inline">T</code> extending the filter generated by the sets <code class="language-math math-inline">\{T_0 : T_0 \ni \varphi\}</code>. For each <code class="language-math math-inline">\varphi \in T</code> the set of <code class="language-math math-inline">T_0</code> with <code class="language-math math-inline">M_{T_0} \models \varphi</code> contains one of these generators, so it is in <code class="language-math math-inline">u</code>, and Łoś's theorem (chapter 3) gives that the ultraproduct <code class="language-math math-inline">\prod_u M_{T_0}</code> satisfies <code class="language-math math-inline">\varphi</code>.</p>
+</div>
+<p><a id="prose:02-semantics-and-satisfiability-nar-satisfiability-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Compactness is the source of most limitations of first-order logic. Its first consequence is that no first-order theory can force its models to be finite, or its groups to be torsion, as the following example shows.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:finiteness"></a>
+<span class="fa-block-kind">مثال</span> <strong>Finiteness is not first-order.</strong> Let <code class="language-math math-inline">\lambda_n</code> be the sentence <code class="language-math math-inline">\exists x_1 \dots \exists x_n \bigwedge_{i&#x3C;j} x_i \ne x_j</code>, saying there are at least <code class="language-math math-inline">n</code> elements. If a theory <code class="language-math math-inline">T</code> has arbitrarily large finite models, every finite subset of <code class="language-math math-inline">T \cup \{\lambda_n : n \ge 1\}</code> is satisfied in a large enough finite model, so by compactness <code class="language-math math-inline">T</code> has an infinite model. Hence no theory has exactly the finite groups, or the finite fields, as models. In the same way a torsion group, where every element has some finite order, cannot be axiomatised, since adding a constant <code class="language-math math-inline">c</code> with <code class="language-math math-inline">c^n \ne 1</code> for all <code class="language-math math-inline">n</code> is finitely satisfiable in <code class="language-math math-inline">\mathbb{Z}/m</code> for large <code class="language-math math-inline">m</code>.</p>
+</div>
+<p><a id="prose:02-semantics-and-satisfiability-nar-satisfiability-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The same argument with a new constant produces models of arithmetic that contain infinitely large numbers, while satisfying every first-order truth about the natural numbers. This shows that first-order logic cannot characterise <code class="language-math math-inline">\mathbb{N}</code>.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:nonstandard-arithmetic"></a>
+<span class="fa-block-kind">مثال</span> <strong>Nonstandard models of arithmetic.</strong> Let <code class="language-math math-inline">T</code> be the complete theory of <code class="language-math math-inline">(\mathbb{N}, +, \cdot, 0, 1, &#x3C;)</code> and add a constant <code class="language-math math-inline">c</code> with the sentences <code class="language-math math-inline">c > \underline{n}</code> for every numeral <code class="language-math math-inline">\underline{n}</code>. Any finite subset holds in <code class="language-math math-inline">\mathbb{N}</code> with <code class="language-math math-inline">c</code> interpreted as a large number, so compactness gives a model <code class="language-math math-inline">N</code> of <code class="language-math math-inline">T</code> with an element larger than every standard number. <code class="language-math math-inline">N</code> satisfies every first-order truth about <code class="language-math math-inline">\mathbb{N}</code>, such as unique prime factorisation or the infinitude of primes, yet is not isomorphic to <code class="language-math math-inline">\mathbb{N}</code>. Upward Löwenheim–Skolem gives such models of every infinite cardinality.</p>
+</div>
+<p><a id="prose:02-semantics-and-satisfiability-nar-satisfiability-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Compactness makes models large. To make them small, Skolem functions supply witnesses for every existential formula, and closing a set under them gives an elementary substructure of any prescribed infinite size.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:downward-ls"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>The downward Löwenheim–Skolem theorem.</strong> Let <code class="language-math math-inline">M</code> be an <code class="language-math math-inline">L</code>-structure, <code class="language-math math-inline">s \subseteq M</code>, and <code class="language-math math-inline">\kappa</code> an infinite cardinal with <code class="language-math math-inline">|s| \le \kappa</code>, <code class="language-math math-inline">|L| \le \kappa</code> and <code class="language-math math-inline">\kappa \le |M|</code>. Then <code class="language-math math-inline">M</code> has an elementary substructure of cardinality <code class="language-math math-inline">\kappa</code> containing <code class="language-math math-inline">s</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.exists_elementarySubstructure_card_eq</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:downward-ls"></a>
+<span class="fa-block-kind">برهان</span> Enlarge <code class="language-math math-inline">s</code> to a set of size <code class="language-math math-inline">\kappa</code>. Add a Skolem function for each formula <code class="language-math math-inline">\exists x\, \varphi</code>, which picks a witness whenever one exists; this adds at most <code class="language-math math-inline">\max(\aleph_0, |L|)</code> symbols. The substructure generated by the enlarged set in the expanded language has size <code class="language-math math-inline">\kappa</code>, and it contains a witness for every existential formula with parameters in it, so by the Tarski–Vaught test (chapter 3) its reduct to <code class="language-math math-inline">L</code> is elementary in <code class="language-math math-inline">M</code>.</p>
+</div>
+<p><a id="prose:02-semantics-and-satisfiability-nar-satisfiability-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Combining both directions, a first-order theory with an infinite model has models of every infinite cardinality at least the size of the language, and they can be chosen to extend or embed the given model elementarily.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:lowenheim-skolem"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>The Löwenheim–Skolem theorem.</strong> Let <code class="language-math math-inline">M</code> be an infinite <code class="language-math math-inline">L</code>-structure and <code class="language-math math-inline">\kappa \ge \max(\aleph_0, |L|)</code>. Then there is a structure <code class="language-math math-inline">N</code> of cardinality <code class="language-math math-inline">\kappa</code> and an elementary embedding <code class="language-math math-inline">N \to M</code> or <code class="language-math math-inline">M \to N</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.exists_elementaryEmbedding_card_eq</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:lowenheim-skolem"></a>
+<span class="fa-block-kind">برهان</span> If <code class="language-math math-inline">\kappa \le |M|</code> this is the downward theorem. Otherwise add <code class="language-math math-inline">\kappa</code> new constants, the sentences saying they are pairwise distinct, and the elementary diagram of <code class="language-math math-inline">M</code>. Every finite part is satisfied in <code class="language-math math-inline">M</code> because <code class="language-math math-inline">M</code> is infinite, so by compactness the whole theory has a model, which contains an elementary copy of <code class="language-math math-inline">M</code> and has at least <code class="language-math math-inline">\kappa</code> elements; the downward theorem cuts it to size <code class="language-math math-inline">\kappa</code> while keeping <code class="language-math math-inline">M</code>.</p>
+</div>
+<p><a id="prose:02-semantics-and-satisfiability-nar-satisfiability-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A theory therefore never determines its infinite models up to isomorphism, but it may determine them within one cardinality. Łoś and Vaught observed that this is enough to decide every sentence.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:los-vaught"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>The Łoś–Vaught test.</strong> Let <code class="language-math math-inline">T</code> be a satisfiable theory with only infinite models, and <code class="language-math math-inline">\kappa \ge \max(\aleph_0, |L|)</code>. If all models of <code class="language-math math-inline">T</code> of cardinality <code class="language-math math-inline">\kappa</code> are isomorphic, then <code class="language-math math-inline">T</code> is complete: for every sentence <code class="language-math math-inline">\varphi</code>, either <code class="language-math math-inline">T \models \varphi</code> or <code class="language-math math-inline">T \models \neg\varphi</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Cardinal.Categorical.isComplete</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:los-vaught"></a>
+<span class="fa-block-kind">برهان</span> If neither holds, <code class="language-math math-inline">T \cup \{\varphi\}</code> and <code class="language-math math-inline">T \cup \{\neg\varphi\}</code> both have models. They are infinite, so by Löwenheim–Skolem each has a model of cardinality <code class="language-math math-inline">\kappa</code>. These two models of <code class="language-math math-inline">T</code> are isomorphic by hypothesis, but one satisfies <code class="language-math math-inline">\varphi</code> and the other does not.</p>
+</div>
+<p><a id="prose:02-semantics-and-satisfiability-nar-satisfiability-7"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The Łoś–Vaught test is the route to completeness for the theories of chapter 4. The modules of this thread prove compactness, the Löwenheim–Skolem theorems and the test, and construct Skolem functions.</p>
+</div>
+<p><a id="prose:02-semantics-and-satisfiability-guide-satisfiability"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Satisfiability.html"><code>Satisfiability</code></a> defines satisfiable, finitely satisfiable and complete theories, proves the compactness theorem by an ultraproduct, derives the upward and downward Löwenheim–Skolem theorems, defines <code class="language-math math-inline">\kappa</code>-categoricity and proves the Łoś–Vaught test. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Skolem.html"><code>Skolem</code></a> adds a Skolem function for every existential formula, which turns the search for witnesses into closure under functions, and proves the downward Löwenheim–Skolem theorem for elementary substructures.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:01-languages-structures-and-syntax-languages">languages, structures and maps</a>, <a href="#sec:03-substructures-and-elementary-maps-ultraproducts">ultraproducts</a>, <a href="#sec:03-substructures-and-elementary-maps-elementary">elementary maps and substructures</a>; it is in turn used by <a href="#sec:02-semantics-and-satisfiability-semantics">satisfaction and equivalence</a>, <a href="#sec:02-semantics-and-satisfiability-definability">definable sets and types</a>, <a href="#sec:04-theories-of-particular-structures-algebra">rings and fields</a>, <a href="#sec:04-theories-of-particular-structures-orders-graphs">orders and graphs</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volume.</p>
+</div>
+<p><a id="sec:02-semantics-and-satisfiability-definability"></a></p>
+<h3>Definable sets and types</h3>
+<p><a id="prose:02-semantics-and-satisfiability-nar-definability-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The sets that formulas can describe in a structure are its definable sets, and the possible behaviours of a new element over a set of parameters are its complete types. Both are the vocabulary of stability theory. The modules of this thread define definable sets, complete types and the topology on types.</p>
+</div>
+<p><a id="prose:02-semantics-and-satisfiability-guide-definability"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Definability.html"><code>Definability</code></a> defines the subsets of <code class="language-math math-inline">M^n</code> cut out by formulas with parameters from a fixed set, which form a Boolean algebra closed under projection. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Types.html"><code>Types</code></a> defines complete types, the maximal consistent sets of formulas over a set of parameters, which describe how a new element could sit over them, and shows that each is realised in some model, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Topology/Types.html"><code>Topology.Types</code></a> puts a topology on the complete types whose basic open sets are the types containing a given formula.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-semantics-and-satisfiability-semantics">satisfaction and equivalence</a>, <a href="#sec:02-semantics-and-satisfiability-satisfiability">compactness and Löwenheim–Skolem</a>; it is in turn used by <a href="#sec:03-substructures-and-elementary-maps-elementary">elementary maps and substructures</a>, <a href="#sec:04-theories-of-particular-structures-algebra">rings and fields</a>, <a href="#sec:04-theories-of-particular-structures-presburger">presburger arithmetic</a>; it draws on the <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
+</div>
+<p><a id="sec:02-semantics-and-satisfiability-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-semantics-and-satisfiability-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.ModelTheory.Definability</code></td>
+<td>Definable Sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Definability.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Equivalence</code></td>
+<td>Equivalence of Formulas</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Equivalence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Satisfiability</code></td>
+<td>First-Order Satisfiability</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Satisfiability.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Semantics</code></td>
+<td>Basics on First-Order Semantics</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Semantics.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Skolem</code></td>
+<td>Skolem Functions and Downward Löwenheim–Skolem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Skolem.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Topology.Types</code></td>
+<td>Topology on the space of complete types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Topology/Types.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Types</code></td>
+<td>Type Spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Types.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-substructures-and-elementary-maps"></a></p>
+<h2>Substructures and elementary maps</h2>
+<p><a id="sec:03-substructures-and-elementary-maps-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-substructures-and-elementary-maps-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>A substructure of <code class="language-math math-inline">M</code> is a subset closed under the functions of the language, and it satisfies the same quantifier-free formulas as <code class="language-math math-inline">M</code> at its elements. The stronger notion is an elementary substructure, which satisfies the same first-order formulas with parameters, and comparing structures by elementary maps is the main tool of model theory. Three constructions produce structures with prescribed properties: the Tarski–Vaught test recognises elementary substructures, ultraproducts average a family of structures along an ultrafilter, and Fraïssé limits glue finitely generated structures into a countable homogeneous one. Mathlib proves all three and the uniqueness of Fraïssé limits by a back-and-forth argument.</p>
+<p><strong>Key results.</strong> <a href="#thm:tarski-vaught">The Tarski–Vaught test</a>; <a href="#thm:los">Łoś's theorem</a>; <a href="#thm:fraisse-unique">Uniqueness of Fraïssé limits</a>.</p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 2.</p>
+<p>It follows 4 threads in turn: <a href="#sec:03-substructures-and-elementary-maps-substructures">substructures and quotients</a>, <a href="#sec:03-substructures-and-elementary-maps-elementary">elementary maps and substructures</a>, <a href="#sec:03-substructures-and-elementary-maps-ultraproducts">ultraproducts</a> and <a href="#sec:03-substructures-and-elementary-maps-fraisse">direct limits and fraïssé limits</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 9 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-substructures-and-elementary-maps-substructures"></a></p>
+<h3>Substructures and quotients</h3>
+<p><a id="prose:03-substructures-and-elementary-maps-nar-substructures-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A substructure is a subset closed under the operations, and like subgroups and subrings substructures form a complete lattice with a closure operator. The modules of this thread define them, finitely and countably generated structures, and quotients by congruences.</p>
+</div>
+<p><a id="prose:03-substructures-and-elementary-maps-guide-substructures"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Substructures.html"><code>Substructures</code></a> defines substructures, subsets closed under the functions of the language, together with the closure of a set, the lattice of substructures and images and preimages under homomorphisms, in parallel with subgroups and subrings in the algebra library. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/FinitelyGenerated.html"><code>FinitelyGenerated</code></a> defines finitely and countably generated substructures and structures, the building blocks of Fraïssé theory, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Quotients.html"><code>Quotients</code></a> constructs the quotient of a structure by a congruence.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-semantics-and-satisfiability-semantics">satisfaction and equivalence</a>, <a href="#sec:01-languages-structures-and-syntax-syntax">terms, formulas and their complexity</a>; it is in turn used by <a href="#sec:03-substructures-and-elementary-maps-fraisse">direct limits and Fraïssé limits</a>, <a href="#sec:03-substructures-and-elementary-maps-elementary">elementary maps and substructures</a>, <a href="#sec:03-substructures-and-elementary-maps-ultraproducts">ultraproducts</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
+</div>
+<p><a id="sec:03-substructures-and-elementary-maps-elementary"></a></p>
+<h3>Elementary maps and substructures</h3>
+<p><a id="prose:03-substructures-and-elementary-maps-nar-elementary-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Substructures satisfy the same quantifier-free formulas as the ambient structure, but not the same formulas in general. An elementary substructure is one for which all formulas agree, and Tarski and Vaught gave a test that only needs witnesses for existential formulas.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:tarski-vaught"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>The Tarski–Vaught test.</strong> A substructure <code class="language-math math-inline">S</code> of <code class="language-math math-inline">M</code> is elementary if, for every formula <code class="language-math math-inline">\varphi(\bar{x}, y)</code> and every tuple <code class="language-math math-inline">\bar{a}</code> in <code class="language-math math-inline">S</code>, whenever some <code class="language-math math-inline">b \in M</code> satisfies <code class="language-math math-inline">\varphi(\bar{a}, b)</code> some <code class="language-math math-inline">b \in S</code> does.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.Substructure.isElementary_of_exists</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:tarski-vaught"></a>
+<span class="fa-block-kind">برهان</span> Show by induction on formulas that <code class="language-math math-inline">S \models \psi(\bar{a})</code> if and only if <code class="language-math math-inline">M \models \psi(\bar{a})</code> for tuples in <code class="language-math math-inline">S</code>. Atomic formulas agree because <code class="language-math math-inline">S</code> is closed under the functions of <code class="language-math math-inline">L</code>, and the connectives pass through the induction. For <code class="language-math math-inline">\exists y\, \varphi</code> the direction from <code class="language-math math-inline">S</code> to <code class="language-math math-inline">M</code> is clear, and the hypothesis provides a witness in <code class="language-math math-inline">S</code> for the converse.</p>
+</div>
+<p><a id="prose:03-substructures-and-elementary-maps-nar-elementary-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The test is what makes the Skolem hull of chapter 2 elementary, and it is the standard way to show that a construction of models preserves the theory. The modules of this thread define elementary embeddings and substructures.</p>
+</div>
+<p><a id="prose:03-substructures-and-elementary-maps-guide-elementary"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/ElementaryMaps.html"><code>ElementaryMaps</code></a> defines elementary embeddings, maps that preserve the truth of every formula with parameters, and proves the Tarski–Vaught criterion for an embedding to be elementary. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/ElementarySubstructures.html"><code>ElementarySubstructures</code></a> defines elementary substructures and proves the Tarski–Vaught test, which reduces elementarity to finding witnesses for existential formulas inside the substructure.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-substructures-and-elementary-maps-substructures">substructures and quotients</a>, <a href="#sec:02-semantics-and-satisfiability-definability">definable sets and types</a>; it is in turn used by <a href="#sec:01-languages-structures-and-syntax-languages">languages, structures and maps</a>, <a href="#sec:02-semantics-and-satisfiability-satisfiability">compactness and Löwenheim–Skolem</a>.</p>
+</div>
+<p><a id="sec:03-substructures-and-elementary-maps-ultraproducts"></a></p>
+<h3>Ultraproducts</h3>
+<p><a id="prose:03-substructures-and-elementary-maps-nar-ultraproducts-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Compactness needs a way of combining many models into one. The ultraproduct of a family of structures takes their product and identifies sequences that agree on a set of indices belonging to an ultrafilter, and Łoś proved that it satisfies exactly the sentences true in almost all factors.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:los"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>Łoś's theorem.</strong> Let <code class="language-math math-inline">(M_a)_{a \in A}</code> be structures and <code class="language-math math-inline">u</code> an ultrafilter on <code class="language-math math-inline">A</code>. A sentence holds in the ultraproduct <code class="language-math math-inline">\prod_u M_a</code> if and only if the set of <code class="language-math math-inline">a</code> with <code class="language-math math-inline">M_a \models \varphi</code> belongs to <code class="language-math math-inline">u</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.Ultraproduct.sentence_realize</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:los"></a>
+<span class="fa-block-kind">برهان</span> Prove the statement for formulas with parameters by induction. For atomic formulas it is the definition of the ultraproduct as a quotient of <code class="language-math math-inline">\prod_a M_a</code> by agreement on a set in <code class="language-math math-inline">u</code>. Negation uses that <code class="language-math math-inline">u</code> contains exactly one of a set and its complement, and conjunction that <code class="language-math math-inline">u</code> is closed under intersection. For <code class="language-math math-inline">\exists x\, \varphi</code>, if the set where it holds is in <code class="language-math math-inline">u</code>, choose a witness in each such <code class="language-math math-inline">M_a</code>; these form one element of the product witnessing <code class="language-math math-inline">\varphi</code>.</p>
+</div>
+<p><a id="prose:03-substructures-and-elementary-maps-nar-ultraproducts-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Applied to copies of a single structure, Łoś's theorem gives an elementary extension, the ultrapower. For the real field this is the hyperreal line of nonstandard analysis, which the next example constructs.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:hyperreals"></a>
+<span class="fa-block-kind">مثال</span> <strong>The hyperreals as an ultrapower.</strong> Let <code class="language-math math-inline">u</code> be a nonprincipal ultrafilter on <code class="language-math math-inline">\mathbb{N}</code> and <code class="language-math math-inline">{}^*\mathbb{R} = \prod_u \mathbb{R}</code>. By Łoś's theorem <code class="language-math math-inline">{}^*\mathbb{R}</code> satisfies every first-order sentence true in the ordered field <code class="language-math math-inline">\mathbb{R}</code>, so it is an ordered field, and the diagonal map <code class="language-math math-inline">\mathbb{R} \to {}^*\mathbb{R}</code> is elementary. The class of <code class="language-math math-inline">(1, 1/2, 1/3, \dots)</code> is positive and smaller than every <code class="language-math math-inline">1/n</code>, because for each <code class="language-math math-inline">n</code> the inequality holds at all but finitely many indices. This infinitesimal shows that the Archimedean property is not first-order, and it is the starting point of nonstandard analysis.</p>
+</div>
+<p><a id="prose:03-substructures-and-elementary-maps-nar-ultraproducts-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Ultraproducts give compactness its proof in Mathlib and give elementary extensions with prescribed properties. The module of this thread constructs them and proves Łoś's theorem for formulas and sentences.</p>
+</div>
+<p><a id="prose:03-substructures-and-elementary-maps-guide-ultraproducts"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Ultraproducts.html"><code>Ultraproducts</code></a> constructs the ultraproduct of a family of structures along an ultrafilter, the quotient of their product by agreement on a large set of indices, and proves Łoś's theorem, which computes the truth of a sentence in the ultraproduct from its truth in the factors. It is the construction behind the compactness theorem of chapter 2.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-substructures-and-elementary-maps-substructures">substructures and quotients</a>; it is in turn used by <a href="#sec:02-semantics-and-satisfiability-satisfiability">compactness and Löwenheim–Skolem</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volume.</p>
+</div>
+<p><a id="sec:03-substructures-and-elementary-maps-fraisse"></a></p>
+<h3>Direct limits and Fraïssé limits</h3>
+<p><a id="prose:03-substructures-and-elementary-maps-nar-fraisse-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A countable structure can be built as the union of a chain of finitely generated pieces. Fraïssé showed that if the class of pieces has the amalgamation property, there is a countable structure, its limit, in which every isomorphism between finite pieces extends to an automorphism, and that this structure is unique.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:fraisse-unique"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>Uniqueness of Fraïssé limits.</strong> Two countable Fraïssé limits of the same class <code class="language-math math-inline">K</code> of finitely generated structures are isomorphic.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.IsFraisseLimit.nonempty_equiv</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:fraisse-unique"></a>
+<span class="fa-block-kind">برهان</span> A Fraïssé limit is ultrahomogeneous with age <code class="language-math math-inline">K</code>, so every isomorphism between finitely generated substructures of the two limits extends, one new element at a time, to a larger one in either direction. Enumerate both countable structures and alternate: extend the current partial isomorphism to include the next element of <code class="language-math math-inline">M</code> in its domain, then the next element of <code class="language-math math-inline">N</code> in its range. The union of this chain of partial isomorphisms is an isomorphism <code class="language-math math-inline">M \cong N</code>.</p>
+</div>
+<p><a id="prose:03-substructures-and-elementary-maps-nar-fraisse-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The back-and-forth argument in the proof is Cantor's, and its first application is to the rationals. The next example presents <code class="language-math math-inline">\mathbb{Q}</code> as the limit of the finite linear orders, which chapter 4 turns into a completeness theorem.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:rationals-fraisse"></a>
+<span class="fa-block-kind">مثال</span> <strong>The rationals as a Fraïssé limit.</strong> The finite linear orders form a Fraïssé class: it is closed under substructures, any two embed in a third, and two extensions of one finite order amalgamate over it. Its limit is a countable dense linear order without endpoints, and <code class="language-math math-inline">\mathbb{Q}</code> is one, since any finite configuration of rationals can be extended by a point in any prescribed gap. By uniqueness every countable dense linear order without endpoints is isomorphic to <code class="language-math math-inline">\mathbb{Q}</code>, and the back-and-forth construction above is Cantor's original proof of this fact.</p>
+</div>
+<p><a id="prose:03-substructures-and-elementary-maps-nar-fraisse-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Other Fraïssé limits are the random graph, the countable atomless Boolean algebra and the rational Urysohn space. The modules of this thread construct direct limits, partial isomorphisms and Fraïssé limits.</p>
+</div>
+<p><a id="prose:03-substructures-and-elementary-maps-guide-fraisse"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/DirectLimit.html"><code>DirectLimit</code></a> constructs the direct limit of a directed system of embeddings, the union of a growing chain of structures. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/PartialEquiv.html"><code>PartialEquiv</code></a> defines partial isomorphisms between substructures and the extension pairs used in back-and-forth arguments. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Fraisse.html"><code>Fraisse</code></a> defines the age of a structure, the hereditary, joint-embedding and amalgamation properties of a class, ultrahomogeneous structures and Fraïssé limits, and proves that a countable Fraïssé limit is unique up to isomorphism.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-substructures-and-elementary-maps-substructures">substructures and quotients</a>, <a href="#sec:01-languages-structures-and-syntax-languages">languages, structures and maps</a>; it is in turn used by <a href="#sec:04-theories-of-particular-structures-orders-graphs">orders and graphs</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
+</div>
+<p><a id="sec:03-substructures-and-elementary-maps-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-substructures-and-elementary-maps-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.ModelTheory.DirectLimit</code></td>
+<td>Direct Limits of First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/DirectLimit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.ElementaryMaps</code></td>
+<td>Elementary Maps Between First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/ElementaryMaps.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.ElementarySubstructures</code></td>
+<td>Elementary Substructures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/ElementarySubstructures.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.FinitelyGenerated</code></td>
+<td>Finitely Generated First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/FinitelyGenerated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Fraisse</code></td>
+<td>Fraïssé Classes and Fraïssé Limits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Fraisse.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.PartialEquiv</code></td>
+<td>Partial Isomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/PartialEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Quotients</code></td>
+<td>Quotients of First-Order Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Quotients.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Substructures</code></td>
+<td>First-Order Substructures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Substructures.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Ultraproducts</code></td>
+<td>Ultraproducts and Łoś's Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Ultraproducts.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-theories-of-particular-structures"></a></p>
+<h2>Theories of particular structures</h2>
+<p><a id="sec:04-theories-of-particular-structures-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:04-theories-of-particular-structures-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>The general theorems become powerful when applied to theories of familiar structures. Dense linear orders and algebraically closed fields are categorical in some cardinality, so the Łoś–Vaught test shows they are complete, and completeness transfers statements between models: the Lefschetz principle moves algebraic statements between characteristic zero and characteristic <code class="language-math math-inline">p</code>, and Ax–Grothendieck turns the trivial fact that an injection of a finite set is a bijection into a theorem about polynomial maps of <code class="language-math math-inline">\mathbb{C}^n</code>. In the other direction, Presburger arithmetic, the theory of <code class="language-math math-inline">(\mathbb{N}, +)</code>, has definable sets simple enough to describe completely, which shows that multiplication is not definable from addition.</p>
+<p><strong>Key results.</strong> <a href="#thm:dlo-categorical">Countable dense linear orders are isomorphic</a>; <a href="#thm:acf-categorical">Algebraically closed fields are uncountably categorical</a>; <a href="#thm:lefschetz">The Lefschetz principle</a>; <a href="#thm:ax-grothendieck">The Ax–Grothendieck theorem</a>; <a href="#thm:presburger-semilinear">Presburger-definable sets are semilinear</a>; <a href="#thm:mul-not-definable">Multiplication is not definable from addition</a>.</p>
+<p>This chapter is part of <em>Model theory</em>. Its order of subjects follows D. Marker, <em>Model Theory: An Introduction</em> (Springer 2002), table of contents, chap. 3.</p>
+<p>It follows 3 threads in turn: <a href="#sec:04-theories-of-particular-structures-algebra">rings and fields</a>, <a href="#sec:04-theories-of-particular-structures-presburger">presburger arithmetic</a> and <a href="#sec:04-theories-of-particular-structures-orders-graphs">orders and graphs</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 12 modules of <code>Mathlib.ModelTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-theories-of-particular-structures-orders-graphs"></a></p>
+<h3>Orders and graphs</h3>
+<p><a id="prose:04-theories-of-particular-structures-nar-orders-graphs-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The first theory to which the general results apply is that of dense linear orders without endpoints. By chapter 3 its countable models are Fraïssé limits of the finite linear orders, so they are all isomorphic to <code class="language-math math-inline">\mathbb{Q}</code>.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:dlo-categorical"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>Countable dense linear orders are isomorphic.</strong> The theory of dense linear orders without endpoints is <code class="language-math math-inline">\aleph_0</code>-categorical: any two countable models are isomorphic. It is therefore complete (<code>dlo_isComplete</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.aleph0_categorical_dlo</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:dlo-categorical"></a>
+<span class="fa-block-kind">برهان</span> A countable nonempty dense linear order without endpoints is a Fraïssé limit of the class of finite linear orders (<code>isFraisseLimit_of_countable_nonempty_dlo</code>): its age is that class, and it has the extension property because a point can be added in any gap. Two such orders are isomorphic by uniqueness of Fraïssé limits, and completeness follows from the Łoś–Vaught test.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-nar-orders-graphs-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Completeness says that every model satisfies the same sentences as <code class="language-math math-inline">\mathbb{Q}</code>, including uncountable ones such as <code class="language-math math-inline">\mathbb{R}</code>. The example below compares the two orders and shows what completeness does not say.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:reals-rationals"></a>
+<span class="fa-block-kind">مثال</span> <strong>The reals and the rationals as orders.</strong> The ordered sets <code class="language-math math-inline">\mathbb{Q}</code> and <code class="language-math math-inline">\mathbb{R}</code> are both dense without endpoints, so by completeness of the theory they satisfy the same first-order sentences in the language <code class="language-math math-inline">\{&#x3C;\}</code>. They are not isomorphic, since one is countable and the other is not, and the difference, completeness of <code class="language-math math-inline">\mathbb{R}</code> in the sense of suprema, quantifies over subsets and so is not first-order. The theory is not categorical in <code class="language-math math-inline">2^{\aleph_0}</code> either: <code class="language-math math-inline">\mathbb{R}</code> and <code class="language-math math-inline">\mathbb{R} \times \mathbb{Q}</code> ordered lexicographically are non-isomorphic models of that size.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-nar-orders-graphs-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The modules of this thread define the languages and theories of orders and of graphs, relate their models to Mathlib's orders and simple graphs, and prove the categoricity and completeness of dense linear orders.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-guide-orders-graphs"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Order.html"><code>Order</code></a> defines the language of orders, with one relation symbol for <code class="language-math math-inline">\le</code>, the theories of preorders, partial orders, linear orders and dense linear orders without endpoints, the structure carried by every ordered type and conversely the order induced by a model, and proves that a countable dense linear order is a Fraïssé limit of the finite linear orders, so that the theory is <code class="language-math math-inline">\aleph_0</code>-categorical and complete. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Graph.html"><code>Graph</code></a> defines the language of graphs, with one adjacency relation, the theory of simple graphs saying that adjacency is symmetric and irreflexive, and the translation between its models and Mathlib's simple graphs.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-semantics-and-satisfiability-satisfiability">compactness and Löwenheim–Skolem</a>, <a href="#sec:01-languages-structures-and-syntax-syntax">terms, formulas and their complexity</a>, <a href="#sec:03-substructures-and-elementary-maps-fraisse">direct limits and Fraïssé limits</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-combinatorics/index.html#chap:front-matter">Combinatorics</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
+</div>
+<p><a id="sec:04-theories-of-particular-structures-algebra"></a></p>
+<h3>Rings and fields</h3>
+<p><a id="prose:04-theories-of-particular-structures-nar-algebra-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For algebraically closed fields categoricity holds in every uncountable cardinality, because such a field is determined by its characteristic and its transcendence degree, which equals its size once that is uncountable.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:acf-categorical"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>Algebraically closed fields are uncountably categorical.</strong> For every characteristic <code class="language-math math-inline">p</code> (a prime or <code class="language-math math-inline">0</code>) and every uncountable cardinal <code class="language-math math-inline">\kappa</code>, any two algebraically closed fields of characteristic <code class="language-math math-inline">p</code> and cardinality <code class="language-math math-inline">\kappa</code> are isomorphic. Hence the theory <code class="language-math math-inline">\mathrm{ACF}_p</code> is complete (<code>ACF_isComplete</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Field.ACF_categorical</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:acf-categorical"></a>
+<span class="fa-block-kind">برهان</span> An algebraically closed field is the algebraic closure of its prime field adjoined a transcendence basis, so it is determined up to isomorphism by its characteristic and transcendence degree (<code>IsAlgClosed.ringEquiv_of_equiv_of_char_eq</code>). A field of uncountable cardinality <code class="language-math math-inline">\kappa</code> has transcendence degree <code class="language-math math-inline">\kappa</code>, since the algebraic closure of a field generated by fewer elements has fewer than <code class="language-math math-inline">\kappa</code> elements. Completeness follows from the Łoś–Vaught test at <code class="language-math math-inline">\kappa = \aleph_1</code>.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-nar-algebra-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Completeness of <code class="language-math math-inline">\mathrm{ACF}_p</code> says that a first-order statement about one algebraically closed field of characteristic <code class="language-math math-inline">p</code> holds in all of them. Comparing characteristics by compactness gives the Lefschetz principle, which transfers statements between <code class="language-math math-inline">\mathbb{C}</code> and the algebraic closures of finite fields.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:lefschetz"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>The Lefschetz principle.</strong> A first-order sentence in the language of rings holds in all algebraically closed fields of characteristic <code class="language-math math-inline">0</code> if and only if it holds in all algebraically closed fields of characteristic <code class="language-math math-inline">p</code> for infinitely many primes <code class="language-math math-inline">p</code>, and then it holds for all but finitely many <code class="language-math math-inline">p</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Field.ACF_zero_realize_iff_infinite_ACF_prime_realize</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:lefschetz"></a>
+<span class="fa-block-kind">برهان</span> If <code class="language-math math-inline">\mathrm{ACF}_0 \models \varphi</code>, then <code class="language-math math-inline">\mathrm{ACF}_0 \cup \{\neg\varphi\}</code> has no model, so by compactness a finite part of it has none; that part mentions only finitely many axioms <code class="language-math math-inline">p \ne 0</code>, so <code class="language-math math-inline">\mathrm{ACF}_p \models \varphi</code> for all larger primes. Conversely, if <code class="language-math math-inline">\mathrm{ACF}_0 \not\models \varphi</code>, completeness gives <code class="language-math math-inline">\mathrm{ACF}_0 \models \neg\varphi</code>, and the same argument makes <code class="language-math math-inline">\neg\varphi</code> hold for all but finitely many <code class="language-math math-inline">p</code>.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-nar-algebra-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The principle reduces questions about <code class="language-math math-inline">\mathbb{C}</code> to finite fields, where counting arguments are available. The classical application is Ax and Grothendieck's theorem on polynomial maps, which is trivial for finite sets and true over every algebraically closed field.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:ax-grothendieck"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>The Ax–Grothendieck theorem.</strong> Let <code class="language-math math-inline">K</code> be an algebraically closed field. Every injective polynomial map <code class="language-math math-inline">K^n \to K^n</code> is surjective.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>ax_grothendieck_univ</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:ax-grothendieck"></a>
+<span class="fa-block-kind">برهان</span> Over an algebraic extension of a finite field the statement is elementary: the coefficients and one point generate a finite subfield <code class="language-math math-inline">F</code>, the map sends <code class="language-math math-inline">F^n</code> injectively into itself, hence onto itself (<code>ax_grothendieck_of_locally_finite</code>). For polynomials of bounded degree, injective-implies-surjective is one first-order sentence, true in the algebraic closure of every <code class="language-math math-inline">\mathbb{F}_p</code>, hence in <code class="language-math math-inline">\mathrm{ACF}_p</code> by completeness, hence in <code class="language-math math-inline">\mathrm{ACF}_0</code> by the Lefschetz principle.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-nar-algebra-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>No direct algebraic proof of Ax–Grothendieck is as short, and the same transfer method proves many results in algebraic geometry. The modules of this thread define the languages of rings and fields, express polynomials as terms and prove the completeness of <code class="language-math math-inline">\mathrm{ACF}_p</code>.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-guide-algebra"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/Basic.html"><code>Algebra.Ring.Basic</code></a> defines the language of rings and the compatibility between a ring and a structure for that language, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/FreeCommRing.html"><code>Algebra.Ring.FreeCommRing</code></a> relates terms of the language to polynomials over the integers, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/Definability.html"><code>Algebra.Ring.Definability</code></a> shows that the zero sets of polynomials are definable. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/Basic.html"><code>Algebra.Field.Basic</code></a> gives the theory of fields, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/CharP.html"><code>Algebra.Field.CharP</code></a> the sentences fixing the characteristic, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/IsAlgClosed.html"><code>Algebra.Field.IsAlgClosed</code></a> the theory <code class="language-math math-inline">\mathrm{ACF}_p</code> of algebraically closed fields of characteristic <code class="language-math math-inline">p</code>, which it proves uncountably categorical and complete, with the Lefschetz principle as a consequence.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-semantics-and-satisfiability-satisfiability">compactness and Löwenheim–Skolem</a>, <a href="#sec:02-semantics-and-satisfiability-semantics">satisfaction and equivalence</a>, <a href="#sec:02-semantics-and-satisfiability-definability">definable sets and types</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a>, <a href="../../en/mathlib-field-theory/index.html#chap:front-matter">Field theory</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
+</div>
+<p><a id="sec:04-theories-of-particular-structures-presburger"></a></p>
+<h3>Presburger arithmetic</h3>
+<p><a id="prose:04-theories-of-particular-structures-nar-presburger-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Presburger arithmetic is the theory of the natural numbers with addition alone. Unlike full arithmetic its definable sets can be listed: they are the semilinear sets, finite unions of translated monoids generated by finitely many vectors.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:presburger-semilinear"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>Presburger-definable sets are semilinear.</strong> A subset of <code class="language-math math-inline">\mathbb{N}^k</code> is definable with parameters in <code class="language-math math-inline">(\mathbb{N}, 0, 1, +)</code> if and only if it is semilinear: a finite union of sets <code class="language-math math-inline">a + \mathbb{N} b_1 + \dots + \mathbb{N} b_m</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.presburger.definable_iff_isSemilinearSet</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:presburger-semilinear"></a>
+<span class="fa-block-kind">برهان</span> A linear set <code class="language-math math-inline">a + \mathbb{N} b_1 + \dots + \mathbb{N} b_m</code> is defined by a formula saying that <code class="language-math math-inline">x = a + y_1 b_1 + \dots + y_m b_m</code> for some <code class="language-math math-inline">y_i</code>, so semilinear sets are definable. Conversely, by induction on formulas: atomic formulas define semilinear sets, semilinear sets are closed under union, intersection and complement (Ginsburg–Spanier, <code>Semilinear.Basic</code>), and an existential quantifier projects, which preserves semilinearity because the image of a linear set under a linear map is linear.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-nar-presburger-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>In one variable a semilinear set is a finite union of arithmetic progressions, so the definable subsets of <code class="language-math math-inline">\mathbb{N}</code> are eventually periodic. The example works out a few of them and shows that the primes are not among them.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:even-presburger"></a>
+<span class="fa-block-kind">مثال</span> <strong>Definable subsets of the natural numbers.</strong> The even numbers are defined by <code class="language-math math-inline">\exists y\, (x = y + y)</code> and form the linear set <code class="language-math math-inline">0 + \mathbb{N} \cdot 2</code>; the numbers at least <code class="language-math math-inline">5</code> are defined by <code class="language-math math-inline">\exists y\, (x = y + 1 + 1 + 1 + 1 + 1)</code> and form <code class="language-math math-inline">5 + \mathbb{N}</code>. Every definable subset of <code class="language-math math-inline">\mathbb{N}</code> is a finite union of such arithmetic progressions, so it is eventually periodic. The set of primes is not, since the primes have arbitrarily long gaps, so it is not definable from addition alone.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-nar-presburger-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Eventual periodicity also excludes the squares, and this shows that multiplication cannot be defined from addition, the reason why arithmetic with both operations is so much richer than either alone.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:mul-not-definable"></a>
+<a class="fa-block-kind" href="../../en/mathlib-model-theory/assets/#theorem" title="Every مبرهنة in this document">مبرهنة</a> <strong>Multiplication is not definable from addition.</strong> The graph <code class="language-math math-inline">\{(x, y, z) : x = y z\}</code> of multiplication on <code class="language-math math-inline">\mathbb{N}</code> is not definable in Presburger arithmetic.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>FirstOrder.Language.presburger.mul_not_definable</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:mul-not-definable"></a>
+<span class="fa-block-kind">برهان</span> If it were, the set of squares <code class="language-math math-inline">\{y^2\}</code> would be definable in one variable. A semilinear subset of <code class="language-math math-inline">\mathbb{N}</code> is ultimately periodic: there are <code class="language-math math-inline">k</code> and <code class="language-math math-inline">p > 0</code> with <code class="language-math math-inline">x \in s \iff x + p \in s</code> for all <code class="language-math math-inline">x \ge k</code> (<code>definable₁_iff_ultimately_periodic</code>). But the gaps <code class="language-math math-inline">2y + 1</code> between consecutive squares grow without bound, so beyond some point no interval of length <code class="language-math math-inline">p</code> contains a square, contradicting periodicity.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-nar-presburger-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The richness of full arithmetic, where Gödel's incompleteness theorems apply, is the subject of the <a href="../../en/mathlib-logic/index.html">logic volume</a>. The modules of this thread define Presburger arithmetic and semilinear sets and prove the characterisation of definable sets.</p>
+</div>
+<p><a id="prose:04-theories-of-particular-structures-guide-presburger"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Basic.html"><code>Arithmetic.Presburger.Basic</code></a> defines the language of Presburger arithmetic, with <code class="language-math math-inline">0</code>, <code class="language-math math-inline">1</code> and <code class="language-math math-inline">+</code>, and its standard model <code class="language-math math-inline">\mathbb{N}</code>. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Defs.html"><code>Arithmetic.Presburger.Semilinear.Defs</code></a> defines linear and semilinear subsets of a commutative monoid, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Basic.html"><code>Arithmetic.Presburger.Semilinear.Basic</code></a> proves the Ginsburg–Spanier theorem that semilinear sets are closed under intersection, difference and complement, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Definability.html"><code>Arithmetic.Presburger.Definability</code></a> concludes that the definable subsets of <code class="language-math math-inline">\mathbb{N}^k</code> are exactly the semilinear ones, so that multiplication is not definable.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-semantics-and-satisfiability-semantics">satisfaction and equivalence</a>, <a href="#sec:02-semantics-and-satisfiability-definability">definable sets and types</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-linear-algebra/index.html#chap:front-matter">Linear algebra</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a> volumes.</p>
+</div>
+<p><a id="sec:04-theories-of-particular-structures-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:04-theories-of-particular-structures-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Field.Basic</code></td>
+<td>The First-Order Theory of Fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Field.CharP</code></td>
+<td>First-order theory of fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/CharP.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Field.IsAlgClosed</code></td>
+<td>The First-Order Theory of Algebraically Closed Fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/IsAlgClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Ring.Basic</code></td>
+<td>First-Order Language of Rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Ring.Definability</code></td>
+<td>Definable Subsets in the language of rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/Definability.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Algebra.Ring.FreeCommRing</code></td>
+<td>Making a term in the language of rings from an element of the FreeCommRing</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/FreeCommRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Arithmetic.Presburger.Basic</code></td>
+<td>Presburger arithmetic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Arithmetic.Presburger.Definability</code></td>
+<td>Presburger definability and semilinear sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Definability.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Basic</code></td>
+<td>Semilinear sets are closed under intersection, set difference and complement</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs</code></td>
+<td>Linear and semilinear sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Graph</code></td>
+<td>First-Order Structures in Graph Theory</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Graph.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.ModelTheory.Order</code></td>
+<td>Ordered First-Ordered Structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Order.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:model-theory-back-matter"></a></p>
+<h2>Open problems and references</h2>
+<p><a id="sec:model-theory-open-problems"></a></p>
+<h3>Open problems</h3>
+<p><a id="prose:model-theory-open-problems"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Open problems.</strong></p>
+<p>These are open problems of mathematics, not merely of formalisation. None is used in this volume.</p>
+<p><strong>Vaught's conjecture</strong> asks whether a complete countable first-order theory has either countably many or exactly <code class="language-math math-inline">2^{\aleph_0}</code> countable models up to isomorphism. Morley (1970) showed that the number is countable, <code class="language-math math-inline">\aleph_1</code> or <code class="language-math math-inline">2^{\aleph_0}</code>, so a counterexample would have exactly <code class="language-math math-inline">\aleph_1</code> countable models while <code class="language-math math-inline">\aleph_1 &#x3C; 2^{\aleph_0}</code>. It is known for <code class="language-math math-inline">\omega</code>-stable theories (Shelah, Harrington, Makkai) and for o-minimal theories.</p>
+<p><strong>The Cherlin–Zilber conjecture</strong> asks whether every infinite simple group of finite Morley rank is an algebraic group over an algebraically closed field. It is known in characteristic <code class="language-math math-inline">2</code> (Altınel, Borovik and Cherlin) and open in general.</p>
+<p><strong>Decidability of the real exponential field.</strong> Tarski showed that the theory of the real field is decidable. Whether the theory of <code class="language-math math-inline">(\mathbb{R}, +, \cdot, \exp)</code> is decidable is open, and Macintyre and Wilkie showed that it is decidable if Schanuel's conjecture holds.</p>
+</div>
+<p><a id="sec:model-theory-references"></a></p>
+<h3>References</h3>
+<p><a id="prose:model-theory-references"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>References.</strong></p>
+<ul>
+<li>J. Ax, The elementary theory of finite fields. <em>Ann. of Math.</em> 88 (1968), 239–271.</li>
+<li>C. C. Chang and H. J. Keisler, <em>Model Theory</em>. North-Holland, 3rd ed. 1990.</li>
+<li>R. Fraïssé, Sur l'extension aux relations de quelques propriétés des ordres. <em>Ann. Sci. ÉNS</em> 71 (1954), 363–388.</li>
+<li>S. Ginsburg and E. H. Spanier, Semigroups, Presburger formulas, and languages. <em>Pacific J. Math.</em> 16 (1966), 285–296.</li>
+<li>W. Hodges, <em>Model Theory</em>. Cambridge University Press 1993.</li>
+<li>J. Łoś, Quelques remarques, théorèmes et problèmes sur les classes définissables d'algèbres. <em>Mathematical Interpretation of Formal Systems</em>, North-Holland 1955, 98–113.</li>
+<li>A. Macintyre and A. J. Wilkie, On the decidability of the real exponential field. <em>Kreiseliana</em>, A K Peters 1996, 441–467.</li>
+<li>D. Marker, <em>Model Theory: An Introduction</em>. Springer 2002.</li>
+<li>M. Morley, The number of countable models. <em>J. Symbolic Logic</em> 35 (1970), 14–18.</li>
+<li>M. Morley, Categoricity in power. <em>Trans. Amer. Math. Soc.</em> 114 (1965), 514–538.</li>
+<li>M. Presburger, Über die Vollständigkeit eines gewissen Systems der Arithmetik ganzer Zahlen. <em>Comptes Rendus du I congrès des Mathématiciens des Pays Slaves</em>, Warsaw 1929, 92–101.</li>
+<li>A. Tarski and R. L. Vaught, Arithmetical extensions of relational systems. <em>Compositio Math.</em> 13 (1957), 81–102.</li>
+<li>R. L. Vaught, Denumerable models of complete theories. <em>Infinitistic Methods</em>, Pergamon 1961, 303–321.</li>
+<li>The Flypitch project, A formal proof of the independence of the continuum hypothesis. <em>CPP 2020</em>, 79–95.</li>
+<li>The mathlib Community, The Lean mathematical library. <em>CPP 2020</em>, 367–381.</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>

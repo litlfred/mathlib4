@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condensed Mathematics</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-condensed/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-condensed/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-condensed/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-condensed/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-condensed/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-condensed/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-condensed/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1gtz6y9q9r6.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1gtz6y9q9r6"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Condensed Mathematics</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-condensed/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-condensed/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-condensed/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/mathlib-condensed/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-condensed/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-condensed/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 2 of 8 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">Preliminares</a><ol><li><a href="#sec:introduction">Introducción</a></li></ol></li><li><a href="#chap:01-condensed-sets-and-their-basic-properties">Condensed sets and their basic properties</a><ol><li><a href="#sec:01-condensed-sets-and-their-basic-properties-overview">Overview</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-definitions">Definitions</a></li><li><a href="#sec:01-condensed-sets-and-their-basic-properties-modules">Modules</a></li></ol></li><li><a href="#chap:02-condensed-abelian-groups-and-solid-modules">Condensed abelian groups and solid modules</a><ol><li><a href="#sec:02-condensed-abelian-groups-and-solid-modules-overview">Overview</a></li><li><a href="#sec:02-condensed-abelian-groups-and-solid-modules-modules">Modules</a></li></ol></li><li><a href="#chap:03-light-condensed-sets">Light condensed sets</a><ol><li><a href="#sec:03-light-condensed-sets-overview">Overview</a></li><li><a href="#sec:03-light-condensed-sets-modules">Modules</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>Preliminares</h2>
+<p><a id="sec:introduction"></a></p>
+<h3>Introducción</h3>
+<p><a id="prose:introduction"></a>
+<strong>Introducción.</strong></p>
+<p>This volume narrates Mathlib's <code>Condensed</code> library at revision <code>22d79a1</code>: 32 modules arranged in 3 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
+<ul>
+<li>P. Scholze, <em>Lectures on Condensed Mathematics</em> (free notes, 2019)</li>
+<li>best practice (definitions before use; one subject per chapter)</li>
+</ul>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/Condensed/structure.md"><code>folio/Condensed/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+<p><a id="chap:01-condensed-sets-and-their-basic-properties"></a></p>
+<h2>Condensed sets and their basic properties</h2>
+<p><a id="sec:01-condensed-sets-and-their-basic-properties-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-condensed-sets-and-their-basic-properties-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Condensed mathematics</em>. Its order of subjects follows P. Scholze, <em>Lectures on Condensed Mathematics</em> (free notes, 2019), Lectures I–II.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Characterizing discrete condensed sets and <code>R</code>-modules.</strong> (<code>Mathlib.Condensed.Discrete.Characterization</code>): This file proves a characterization of discrete condensed sets, discrete condensed <code>R</code>-modules over a ring <code>R</code>, discrete light condensed sets, and discrete light condensed <code>R</code>-modules over a ring <code>R</code>.</li>
+<li><strong>The condensed set given by left Kan extension from <code>FintypeCat</code> to <code>Profinite</code>.</strong> (<code>Mathlib.Condensed.Discrete.Colimit</code>): This file provides the necessary API to prove that a condensed set <code>X</code> is discrete if and only if for every profinite set <code>S = limᵢSᵢ</code>, <code>X(S) ≅ colimᵢX(Sᵢ)</code>, and the analogous result for light condensed sets.</li>
+<li><strong>The sheaf of locally constant maps on <code>CompHausLike P</code></strong> (<code>Mathlib.Condensed.Discrete.LocallyConstant</code>).</li>
+<li><strong>Discrete condensed <code>R</code>-modules</strong> (<code>Mathlib.Condensed.Discrete.Module</code>): This file provides the necessary API to prove that a condensed <code>R</code>-module is discrete if and only if the underlying condensed set is (both for light condensed and condensed).</li>
+</ul>
+<p>The chapter gathers 15 modules of <code>Mathlib.Condensed</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-condensed-sets-and-their-basic-properties-definitions"></a></p>
+<h3>Definitions</h3>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:condensed"></a>
+<a class="fa-block-kind" href="../../en/mathlib-condensed/assets/#definition" title="Every definición in this document">Definición</a> <strong>condensed object.</strong> A <dfn class="defterm" id="term-condensed">condensed object</dfn> in a category <code class="language-math math-inline">\mathcal C</code> is a sheaf on the site of compact Hausdorff spaces with values in <code class="language-math math-inline">\mathcal C</code>, for the coherent topology.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Condensed#doc"><code>Condensed</code></a>.</p>
+</div>
+<p><a id="sec:01-condensed-sets-and-their-basic-properties-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-condensed-sets-and-their-basic-properties-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Condensed.AB</code></td>
+<td>AB axioms in condensed modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/AB.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Basic</code></td>
+<td>Condensed Objects</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Discrete.Basic</code></td>
+<td>Discrete-underlying adjunction</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Discrete/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Discrete.Characterization</code></td>
+<td>Characterizing discrete condensed sets and <code>R</code>-modules.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Discrete/Characterization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Discrete.Colimit</code></td>
+<td>The condensed set given by left Kan extension from <code>FintypeCat</code> to <code>Profinite</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Discrete/Colimit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Discrete.LocallyConstant</code></td>
+<td>The sheaf of locally constant maps on <code>CompHausLike P</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Discrete/LocallyConstant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Discrete.Module</code></td>
+<td>Discrete condensed <code>R</code>-modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Discrete/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.EffectiveEpi</code></td>
+<td>The functor from compact Hausdorff spaces to condensed sets preserves effective epimorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/EffectiveEpi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Epi</code></td>
+<td>Epimorphisms of condensed objects</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Epi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Equivalence</code></td>
+<td>Sheaves on CompHaus are equivalent to sheaves on Stonean</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Equivalence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Explicit</code></td>
+<td>The explicit sheaf condition for condensed sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Explicit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Functors</code></td>
+<td>Functors from categories of topological spaces to condensed sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Functors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Limits</code></td>
+<td>Limits in categories of condensed objects</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Limits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.TopCatAdjunction</code></td>
+<td>The adjunction between condensed sets and topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/TopCatAdjunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.TopComparison</code></td>
+<td>The functor from topological spaces to condensed sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/TopComparison.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-condensed-abelian-groups-and-solid-modules"></a></p>
+<h2>Condensed abelian groups and solid modules</h2>
+<p><a id="sec:02-condensed-abelian-groups-and-solid-modules-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-condensed-abelian-groups-and-solid-modules-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Condensed mathematics</em>. Its order of subjects follows P. Scholze, <em>Lectures on Condensed Mathematics</em> (free notes, 2019), Lectures V–VI.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Condensed <code>R</code>-modules</strong> (<code>Mathlib.Condensed.Module</code>): This file defines condensed modules over a ring <code>R</code>.</li>
+<li><strong>Solid modules</strong> (<code>Mathlib.Condensed.Solid</code>): This file contains the definition of a solid <code>R</code>-module: <code>CondensedMod.isSolid R</code>.</li>
+</ul>
+<p>The chapter gathers 2 modules of <code>Mathlib.Condensed</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-condensed-abelian-groups-and-solid-modules-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-condensed-abelian-groups-and-solid-modules-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Condensed.Module</code></td>
+<td>Condensed <code>R</code>-modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Solid</code></td>
+<td>Solid modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Solid.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-light-condensed-sets"></a></p>
+<h2>Light condensed sets</h2>
+<p><a id="sec:03-light-condensed-sets-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-light-condensed-sets-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Condensed mathematics</em>. Its order of subjects follows best practice (definitions before use; one subject per chapter).</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Epimorphisms of light condensed objects</strong> (<code>Mathlib.Condensed.Light.Epi</code>): This file characterises epimorphisms in light condensed sets and modules as the locally surjective morphisms.</li>
+<li><strong>Characterization of internal projectivity in light condensed modules</strong> (<code>Mathlib.Condensed.Light.InternallyProjective</code>).</li>
+<li><strong>The free light condensed <code>R</code>-module <code>R[ℕ∪∞]</code> is internally projective</strong> (<code>Mathlib.Condensed.Light.Sequence</code>).</li>
+<li><strong>The adjunction between light condensed sets and topological spaces</strong> (<code>Mathlib.Condensed.Light.TopCatAdjunction</code>): This file defines the functor <code>lightCondSetToTopCat : LightCondSet.{u} ⥤ TopCat.{u}</code> which is left adjoint to <code>topCatToLightCondSet : TopCat.{u} ⥤ LightCondSet.{u}</code>.</li>
+</ul>
+<p>The chapter gathers 15 modules of <code>Mathlib.Condensed</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-light-condensed-sets-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-light-condensed-sets-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Condensed.Light.AB</code></td>
+<td>Grothendieck's AB axioms for light condensed modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/AB.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.Basic</code></td>
+<td>Light condensed objects</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.EffectiveEpi</code></td>
+<td>The functor from light profinite sets to light condensed sets preserves effective epimorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/EffectiveEpi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.Epi</code></td>
+<td>Epimorphisms of light condensed objects</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Epi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.Explicit</code></td>
+<td>The explicit sheaf condition for light condensed sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Explicit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.Functors</code></td>
+<td>Functors from categories of topological spaces to light condensed sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Functors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.Instances</code></td>
+<td><code>HasSheafify</code> instances</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Instances.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.InternallyProjective</code></td>
+<td>Characterization of internal projectivity in light condensed modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/InternallyProjective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.Limits</code></td>
+<td>Limits in categories of light condensed objects</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Limits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.Module</code></td>
+<td>Light condensed <code>R</code>-modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.Monoidal</code></td>
+<td>Closed symmetric monoidal structure on light condensed modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Monoidal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.Sequence</code></td>
+<td>The free light condensed <code>R</code>-module <code>R[ℕ∪∞]</code> is internally projective</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Sequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.Small</code></td>
+<td>Equivalence of light condensed objects with sheaves on a small site</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/Small.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.TopCatAdjunction</code></td>
+<td>The adjunction between light condensed sets and topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/TopCatAdjunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Condensed.Light.TopComparison</code></td>
+<td>The functor from topological spaces to light condensed sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Condensed/Light/TopComparison.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>
