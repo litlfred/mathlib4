@@ -1,1 +1,1 @@
-The self-equivalences of a type form its permutation group, and conjugating by an equivalence transports structure from one type to another. The modules of this thread set up equivalences and permutations and their basic operations.
+The self-equivalences of a type form its permutation [group](../mathlib-algebra/index.html#term-group), and conjugating by an equivalence transports structure from one type to another. The modules of this thread set up equivalences and permutations and their basic operations.

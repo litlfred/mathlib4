@@ -1,1 +1,1 @@
-Cantor's theorem is the starting point of the comparison of cardinals in the [set theory volume](../mathlib-set-theory/index.html), and in chapter 5 it shows that there is no type of all types. The modules of this thread contain these results.
+Cantor's theorem is the starting point of the comparison of [cardinals](../mathlib-set-theory/index.html#term-cardinal) in the [set theory volume](../mathlib-set-theory/index.html), and in chapter 5 it shows that there is no type of all types. The modules of this thread contain these results.

@@ -1,1 +1,1 @@
-Encodable types are also the setting of computable functions on data in the computability volume, and countability is the hypothesis of most results in the [measure theory volume](../mathlib-measure-theory/index.html). The modules of this thread build the encodings.
+Encodable types are also the setting of computable functions on data in the [computability volume](../mathlib-computability/index.html), and countability is the hypothesis of most results in the [measure theory volume](../mathlib-measure-theory/index.html). The modules of this thread build the encodings.

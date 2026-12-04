@@ -1,1 +1,1 @@
-A type is countable when its elements can be listed by natural numbers, possibly with repetitions or gaps. Mathlib states this as the existence of an injection into $\mathbb{N}$, without specifying one.
+A type is :refterm[countable]{#countable} when its elements can be listed by natural numbers, possibly with repetitions or gaps. Mathlib states this as the existence of an injection into $\mathbb{N}$, without specifying one.
