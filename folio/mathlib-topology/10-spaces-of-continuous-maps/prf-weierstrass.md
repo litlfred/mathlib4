@@ -1,0 +1,1 @@
+Mathlib uses Bernstein polynomials: $B_n f(x) = \sum_{k=0}^n f(k/n)\binom{n}{k}x^k(1-x)^{n-k}$ converges uniformly to $f$, by uniform continuity of $f$ and a variance estimate for the binomial distribution.

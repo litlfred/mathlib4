@@ -1,12 +1,11 @@
+Fréchet's thesis (1906) introduced metric spaces, sets with a distance satisfying the triangle inequality, and with them the abstract study of convergence in spaces of functions. Most spaces in analysis are metric, and the two theorems of this chapter are used constantly there: the Heine–Borel characterisation of compact sets in $\mathbb{R}^n$ and Banach's contraction principle, which proves existence theorems by iteration.
+
+**Key results.** [The Heine–Borel theorem](#thm:heine-borel); [Banach's fixed point theorem](#thm:banach-fixed-point); [The Urysohn metrisation theorem](#thm:urysohn-metrization).
+
 A metric space measures distances between points. Every metric space is uniform, and the completeness of the reals is a property of this structure.
 
 This chapter is part of *Uniform and metric structures (Bourbaki, TG II and IX)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. IX, §2.
 
-Its principal modules describe themselves as follows.
-
-- **Functions of bounded variation** (`Mathlib.Topology.EMetricSpace.BoundedVariation`): We study functions of bounded variation.
-- **Gromov-Hausdorff distance** (`Mathlib.Topology.MetricSpace.GromovHausdorff`): This file defines the Gromov-Hausdorff distance on the space of nonempty compact metric spaces up to isometry.
-- **Topological study of spaces `Π (n : ℕ), E n`** (`Mathlib.Topology.MetricSpace.PiNat`): When `E n` are topological spaces, the space `Π (n : ℕ), E n` is naturally a topological space (with the product topology).
-- **Pseudo-metric spaces** (`Mathlib.Topology.MetricSpace.Pseudo.Defs`): This file defines pseudo-metric spaces: these differ from metric spaces by not imposing the condition `dist x y = 0 → x = y`.
+It follows 5 threads in turn: [metric spaces and completeness](#sec:08-metric-spaces-metric), [lipschitz maps, isometries and contractions](#sec:08-metric-spaces-maps), [polish spaces and cantor schemes](#sec:08-metric-spaces-polish), [hausdorff dimension and gromov–hausdorff distance](#sec:08-metric-spaces-geometry) and [metrisability and dimension](#sec:08-metric-spaces-metrizable). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 80 modules of `Mathlib.Topology`, listed with links to their Lean documentation at the end of the chapter.

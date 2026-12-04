@@ -1,0 +1,1 @@
+Connected sources and continuous maps together give connected images, and a connected subset of the real line contains every point between two of its points. Specialised to real functions on an interval, this is Bolzano's intermediate value theorem.

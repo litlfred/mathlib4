@@ -1,0 +1,1 @@
+Because the neighbourhoods of every point determine the open sets, the topology can be recovered from the neighbourhood filters alone. Mathlib takes advantage of this: limits, continuity at a point and accumulation points are all stated with these filters, as the modules below show.

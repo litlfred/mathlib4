@@ -1,0 +1,1 @@
+The proof gives an algorithm and an a priori error bound along with the fixed point, which is why the theorem is used in numerical analysis as well as in existence proofs. The simplest instance solves $\cos x = x$ on the interval $[0,1]$.

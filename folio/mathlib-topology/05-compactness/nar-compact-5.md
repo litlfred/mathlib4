@@ -1,0 +1,1 @@
+The extreme value theorem is behind every existence argument that minimises a continuous quantity over a compact set. To compare compact sets with closed sets one needs the Hausdorff axiom of chapter 4, under which compactness implies closedness.

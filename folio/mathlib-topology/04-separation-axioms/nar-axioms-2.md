@@ -1,0 +1,1 @@
+Separating points by disjoint open sets is exactly what is needed to make limits unique. The proof is a short argument with filters, and it is the reason Mathlib can speak of the limit of a function in a Hausdorff space.

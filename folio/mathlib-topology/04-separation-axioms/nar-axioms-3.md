@@ -1,0 +1,1 @@
+Without the axiom the conclusion really fails. The line with two origins is locally as good as the real line, yet a single sequence in it has two limits, because neighbourhoods of the two origins always overlap.

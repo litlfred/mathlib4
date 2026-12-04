@@ -1,0 +1,1 @@
+In infinite-dimensional normed spaces closed balls are never compact, which is why the [analysis volume](../mathlib-analysis/index.html) relies on completeness and weak topologies instead. The modules below develop metric spaces and their completeness.

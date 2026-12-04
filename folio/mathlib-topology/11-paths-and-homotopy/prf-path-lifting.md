@@ -1,0 +1,1 @@
+Cover $X$ by evenly covered open sets and use compactness of $[0,1]$ (via a Lebesgue number) to cut $\gamma$ into finitely many pieces, each inside one evenly covered set. Lift piece by piece, choosing each time the sheet containing the end of the previous lift.

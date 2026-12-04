@@ -1,0 +1,1 @@
+Map lifting classifies coverings by subgroups of the fundamental group, and it computes the fundamental group of the circle as $\mathbb{Z}$, the starting point of the [algebraic topology volume](../mathlib-algebraic-topology/index.html). The modules below develop coverings and deck transformations.

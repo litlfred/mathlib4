@@ -1,0 +1,1 @@
+Stone–Weierstrass covers trigonometric polynomials on the circle as well as ordinary polynomials on compact subsets of $\mathbb{R}^n$. The circle case shows that continuous periodic functions are uniform limits of trigonometric polynomials, the starting point of Fourier analysis.

@@ -1,0 +1,1 @@
+Metric spaces support existence proofs by iteration. If a map brings every pair of points closer by a fixed factor less than one, iterating it from any starting point converges, and the limit is a fixed point.

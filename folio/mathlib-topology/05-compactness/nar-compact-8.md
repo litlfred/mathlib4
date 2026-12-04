@@ -1,0 +1,1 @@
+Tychonoff's theorem makes the Cantor set, the Hilbert cube and the spaces of characters of Banach algebras compact, and through them the Stone–Čech compactification and the weak-star compactness of the unit ball in the [analysis volume](../mathlib-analysis/index.html). The modules below develop compactness and its characterisations.

@@ -1,0 +1,1 @@
+The theorem proves that equations have solutions without solving them, and bisection turns the proof into an algorithm. The example applies it to a polynomial equation whose roots cannot be written in radicals.

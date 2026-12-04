@@ -1,0 +1,1 @@
+Take two copies of $\mathbb{R}$ and glue them along $\mathbb{R} \setminus \{0\}$. The result is locally homeomorphic to $\mathbb{R}$ and $T_1$, but not Hausdorff: every neighbourhood of one origin meets every neighbourhood of the other. The sequence $1/n$ converges to both origins, so the uniqueness of limits fails, as the theorem predicts it must without the Hausdorff axiom.

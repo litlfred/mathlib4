@@ -1,0 +1,1 @@
+Suppose $[a,b] \subseteq U \cup V$ with $U, V$ open, $a \in U$, and $b \in V$ (otherwise there is nothing to prove). Let $c$ be the supremum of the points $x$ with $[a, x] \subseteq U$. Openness of $U$ and of $V$ near $c$ forces $c \in U \cap V$, so the two pieces are not disjoint.

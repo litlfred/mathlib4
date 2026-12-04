@@ -1,0 +1,1 @@
+Uniform continuity, Cauchy sequences and completeness are defined with distances in metric spaces, yet they also make sense in topological groups, where there is no metric. A uniform space carries exactly the structure these notions need.

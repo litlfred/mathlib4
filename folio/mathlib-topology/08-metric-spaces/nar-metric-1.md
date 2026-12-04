@@ -1,0 +1,1 @@
+Most spaces of analysis carry a distance, and a distance gives at once a topology and a uniform structure. Fréchet introduced the abstract notion in 1906 to study spaces of functions as geometric objects.

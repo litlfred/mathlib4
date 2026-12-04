@@ -1,0 +1,1 @@
+Applied to a real-valued function, the image of a compact set is a compact subset of the real line, which is closed and bounded and so contains its infimum and supremum. This is the extreme value theorem of calculus.

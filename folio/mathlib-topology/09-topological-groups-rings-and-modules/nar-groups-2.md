@@ -1,0 +1,1 @@
+In a topological group every translation is a homeomorphism, so the neighbourhoods of the identity determine the topology everywhere. One consequence is that a subgroup that is open is automatically closed.

@@ -1,0 +1,1 @@
+Topology asks which properties of a space survive continuous deformation, and for that one needs a notion of nearness that does not depend on measuring distances. The answer, refined over the first decades of the twentieth century, is to specify which subsets count as open.
