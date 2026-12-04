@@ -4,7 +4,7 @@ Polynomial rings are the free commutative algebras, and almost every finitely ge
 
 Polynomial rings and formal power series rings are studied as rings: Hilbert's basis theorem, irreducibility criteria and Gauss's lemma.
 
-This chapter is part of *Algebras over a ring*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IV.
+This chapter is part of *Algebras over a ring*. Its order of subjects follows *Algèbre* \cite[chap. IV]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 4 threads in turn: [polynomials in one variable](#sec:04-polynomials-and-power-series-polynomials), [polynomials in several variables](#sec:04-polynomials-and-power-series-multivariate), [power series](#sec:04-polynomials-and-power-series-power-series) and [witt vectors](#sec:04-polynomials-and-power-series-witt). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

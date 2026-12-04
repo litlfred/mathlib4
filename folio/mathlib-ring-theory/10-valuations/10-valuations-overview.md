@@ -4,7 +4,7 @@ A valuation measures how divisible an element is: the $p$-adic valuation of a ra
 
 A valuation measures the size of elements of a field by values in an ordered group. Discrete valuation rings are the local rings of points on curves.
 
-This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. VI.
+This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows *Algèbre commutative* \cite[chap. VI]{bourbaki-ac,bourbaki-ca-en}.
 
 It follows 2 threads in turn: [valuations and valuation rings](#sec:10-valuations-valuations) and [discrete valuation rings](#sec:10-valuations-dvr). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

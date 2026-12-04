@@ -4,7 +4,7 @@ Localisation inverts a set of elements. It generalises the construction of $\mat
 
 Localising a ring at a multiplicative set inverts its elements universally. Localising at a prime ideal gives a local ring that sees the ring near that prime.
 
-This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. II.
+This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows *Algèbre commutative* \cite[chap. II]{bourbaki-ac,bourbaki-ca-en}.
 
 It follows 3 threads in turn: [localisation](#sec:08-localisation-localisation), [local rings](#sec:08-localisation-local-rings) and [local properties](#sec:08-localisation-local-properties). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

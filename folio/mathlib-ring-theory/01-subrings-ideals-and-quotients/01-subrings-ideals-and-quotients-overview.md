@@ -4,7 +4,7 @@ Ring theory studies a ring through its ideals. An ideal is exactly the kernel of
 
 An ideal is a submodule of a ring over itself, and the quotient by an ideal is again a ring. Prime and maximal ideals are the ones whose quotients are domains and fields.
 
-This chapter is part of *Rings and ideals*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §8.
+This chapter is part of *Rings and ideals*. Its order of subjects follows *Algèbre* \cite[chap. I, §8]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 5 threads in turn: [ideals, primes and decomposition](#sec:01-subrings-ideals-and-quotients-ideals), [finiteness conditions](#sec:01-subrings-ideals-and-quotients-finiteness), [the spectrum and properties of ring maps](#sec:01-subrings-ideals-and-quotients-spectrum), [simple and semisimple rings](#sec:01-subrings-ideals-and-quotients-noncommutative) and [special rings and arithmetic invariants](#sec:01-subrings-ideals-and-quotients-arithmetic). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

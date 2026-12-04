@@ -4,7 +4,7 @@ The fundamental theorem of arithmetic says that every positive integer is a prod
 
 In a unique factorisation domain every nonzero non-unit is a product of irreducibles, unique up to order and units. Principal ideal domains are unique factorisation domains, and Noetherian rings are those whose ideals are finitely generated.
 
-This chapter is part of *Rings and ideals*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VII, §1; AC chap. VII, §3.
+This chapter is part of *Rings and ideals*. Its order of subjects follows *Algèbre* \cite[chap. VII, §1; AC chap. VII, §3]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [euclidean and principal ideal domains](#sec:02-factorisation-pids) and [unique factorisation](#sec:02-factorisation-ufds). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

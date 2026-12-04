@@ -4,7 +4,7 @@ A coalgebra is the formal dual of an algebra: instead of a multiplication $A \ot
 
 A coalgebra is the dual notion to an algebra, with a comultiplication and a counit. A Hopf algebra combines both structures with an antipode.
 
-This chapter is part of *Algebras over a ring*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. III, §11.
+This chapter is part of *Algebras over a ring*. Its order of subjects follows *Algèbre* \cite[chap. III, §11]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [coalgebras](#sec:05-coalgebras-bialgebras-and-hopf-algebras-coalgebras) and [bialgebras and hopf algebras](#sec:05-coalgebras-bialgebras-and-hopf-algebras-bialgebras). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -4,7 +4,7 @@ In the ring of integers of a number field, factorisation of elements may fail, a
 
 In a Dedekind domain the nonzero ideals factor uniquely into primes, even when elements do not. Rings of integers of number fields are the main examples.
 
-This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. VII.
+This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows *Algèbre commutative* \cite[chap. VII]{bourbaki-ac,bourbaki-ca-en}.
 
 It follows 2 threads in turn: [dedekind domains and fractional ideals](#sec:11-divisors-and-dedekind-domains-dedekind) and [ramification and inertia](#sec:11-divisors-and-dedekind-domains-ramification). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

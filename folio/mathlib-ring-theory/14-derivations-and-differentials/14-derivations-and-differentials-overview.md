@@ -4,7 +4,7 @@ A derivation is a linear map satisfying the Leibniz rule $D(ab) = a\,D(b) + b\,D
 
 A derivation satisfies the Leibniz rule $D(xy)=xD(y)+yD(x)$. The module of Kähler differentials represents derivations.
 
-This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tag 00RM (differentials).
+This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows the Stacks Project \cite[Tag 00RM (differentials)]{stacks}.
 
 It follows one thread, [derivations and kähler differentials](#sec:14-derivations-and-differentials-differentials). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

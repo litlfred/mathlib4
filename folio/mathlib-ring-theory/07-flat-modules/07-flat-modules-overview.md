@@ -4,7 +4,7 @@ A module $M$ is flat when tensoring with it preserves injective maps, and hence 
 
 A module is flat when tensoring with it preserves injective maps. Flatness is the algebraic expression of a family varying continuously.
 
-This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. I.
+This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows *Algèbre commutative* \cite[chap. I]{bourbaki-ac,bourbaki-ca-en}.
 
 It follows 2 threads in turn: [flat modules](#sec:07-flat-modules-flatness) and [faithful flatness](#sec:07-flat-modules-faithful). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

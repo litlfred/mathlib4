@@ -4,7 +4,7 @@ An element is integral over a ring $R$ when it is a root of a monic polynomial o
 
 An element is integral over a ring when it is a root of a monic polynomial over it. Integral extensions satisfy going-up and lying-over, which relate their prime ideals.
 
-This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. V.
+This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows *Algèbre commutative* \cite[chap. V]{bourbaki-ac,bourbaki-ca-en}.
 
 It follows 2 threads in turn: [integral elements and integral closure](#sec:09-integral-extensions-integrality) and [noether normalisation and the nullstellensatz](#sec:09-integral-extensions-nullstellensatz). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -4,7 +4,7 @@ A grading on a ring decomposes it as a direct sum $A = \bigoplus_n A_n$ compatib
 
 A graded algebra is a direct sum of pieces indexed by a monoid, with multiplication adding degrees. A filtration is the corresponding increasing family of subspaces.
 
-This chapter is part of *Algebras over a ring*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. III, §1–§2.
+This chapter is part of *Algebras over a ring*. Its order of subjects follows *Algèbre commutative* \cite[chap. III, §1–§2]{bourbaki-ac,bourbaki-ca-en}.
 
 It follows 2 threads in turn: [graded and filtered algebras](#sec:06-graded-and-filtered-algebras-graded) and [adic topology and completion](#sec:06-graded-and-filtered-algebras-adic). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

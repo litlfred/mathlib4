@@ -4,7 +4,7 @@ Smooth, unramified and étale algebras are the algebraic forms of submersions, i
 
 Étale, smooth and unramified morphisms are the algebraic analogues of local diffeomorphisms, submersions and immersions.
 
-This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tags 00U0, 00T1, 02G3.
+This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows the Stacks Project \cite[Tags 00U0, 00T1, 02G3]{stacks}.
 
 It follows 3 threads in turn: [presentations and the cotangent complex](#sec:15-tale-smooth-and-unramified-algebras-presentations), [smooth algebras](#sec:15-tale-smooth-and-unramified-algebras-smooth) and [étale and unramified algebras](#sec:15-tale-smooth-and-unramified-algebras-etale). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
