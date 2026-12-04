@@ -1,1 +1,1 @@
-The sign is determined by its value on transpositions, which generate the symmetric group. That value is $-1$, and this is the property that makes the sign a useful invariant rather than a trivial one.
+The sign is determined by its value on transpositions, which generate the symmetric [group](../mathlib-algebra/index.html#term-group). That value is $-1$, and this is the property that makes the sign a useful invariant rather than a trivial one.

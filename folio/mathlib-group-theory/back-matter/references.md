@@ -1,5 +1,5 @@
 - M. Aschbacher, *Finite Group Theory*. Cambridge Studies in Advanced Mathematics 10, Cambridge University Press 1986.
-- A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*. Graduate Texts in Mathematics 231, Springer 2005.
+- A. Björner and F. Brenti, *Combinatorics of Coxeter [Groups](../mathlib-algebra/index.html#term-group)*. Graduate Texts in Mathematics 231, Springer 2005.
 - N. Bourbaki, *Algèbre*, chapitre I. Hermann 1970.
 - N. Bourbaki, *Groupes et algèbres de Lie*, chapitres IV–VI. Hermann 1968.
 - D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd ed. Wiley 2004.

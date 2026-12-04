@@ -1,1 +1,1 @@
-Groups of prime-power order are therefore the building blocks for Sylow theory. Their most useful structural property is that the centre is never trivial, which follows from the class equation of chapter 4.
+[Groups](../mathlib-algebra/index.html#term-group) of prime-power order are therefore the building blocks for Sylow theory. Their most useful structural property is that the centre is never trivial, which follows from the class equation of chapter 4.

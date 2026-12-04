@@ -1,1 +1,1 @@
-Free groups behave like free modules in one respect and very differently in another. Like free modules over a principal ideal domain their subgroups are again free, which is the Nielsen–Schreier theorem.
+Free [groups](../mathlib-algebra/index.html#term-group) behave like free modules in one respect and very differently in another. Like free modules over a principal [ideal](../mathlib-ring-theory/index.html#term-ideal) domain their :refterm[subgroups]{#subgroup} are again free, which is the Nielsen–Schreier theorem.

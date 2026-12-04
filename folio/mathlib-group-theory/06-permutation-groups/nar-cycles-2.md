@@ -1,1 +1,1 @@
-The conjugacy classes of $S_n$ therefore correspond to partitions of $n$, which is the starting point of the representation theory of symmetric groups. For four letters there are five classes, computed in the example below.
+The conjugacy classes of $S_n$ therefore correspond to partitions of $n$, which is the starting point of the representation theory of symmetric [groups](../mathlib-algebra/index.html#term-group). For four letters there are five classes, computed in the example below.

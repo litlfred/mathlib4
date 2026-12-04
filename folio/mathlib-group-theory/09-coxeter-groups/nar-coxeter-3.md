@@ -1,1 +1,1 @@
-The same parity homomorphism controls the reflections, the conjugates of the generators, which in a geometric reflection group are the actual reflections in hyperplanes. Since the parity of a reflection is that of a generator, its length is odd.
+The same parity homomorphism controls the reflections, the conjugates of the generators, which in a geometric reflection [group](../mathlib-algebra/index.html#term-group) are the actual reflections in hyperplanes. Since the parity of a reflection is that of a generator, its length is odd.

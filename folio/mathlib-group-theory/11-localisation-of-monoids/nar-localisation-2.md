@@ -1,1 +1,1 @@
-Without cancellation the auxiliary factor matters, and localisation can identify elements that were distinct, or even collapse everything. The example below shows the extreme case of a monoid whose localisation at itself is trivial.
+Without cancellation the auxiliary factor matters, and [localisation](../mathlib-ring-theory/index.html#term-localization) can identify elements that were distinct, or even collapse everything. The example below shows the extreme case of a [monoid](../mathlib-algebra/index.html#term-monoid) whose localisation at itself is trivial.

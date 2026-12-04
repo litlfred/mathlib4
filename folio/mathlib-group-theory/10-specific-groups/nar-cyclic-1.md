@@ -1,1 +1,1 @@
-Cyclic groups are the simplest groups, and the groups of prime order are cyclic and have no proper nontrivial subgroups at all. They are the commutative simple groups and the first entries in the classification of finite simple groups.
+Cyclic [groups](../mathlib-algebra/index.html#term-group) are the simplest groups, and the groups of prime order are cyclic and have no proper nontrivial :refterm[subgroups]{#subgroup} at all. They are the commutative simple groups and the first entries in the classification of finite simple groups.

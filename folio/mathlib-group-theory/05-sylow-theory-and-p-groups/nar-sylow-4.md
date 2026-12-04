@@ -1,1 +1,1 @@
-Existence alone does not fix the structure; one also needs to know how the Sylow subgroups sit inside the group. They are all conjugate, so they are all isomorphic and any one of them is normal exactly when it is the only one.
+Existence alone does not fix the structure; one also needs to know how the :refterm[Sylow subgroups]{#sylow-subgroup} sit inside the [group](../mathlib-algebra/index.html#term-group). They are all conjugate, so they are all isomorphic and any one of them is normal exactly when it is the only one.

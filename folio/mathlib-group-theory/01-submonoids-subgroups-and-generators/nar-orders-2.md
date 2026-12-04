@@ -1,1 +1,1 @@
-So in a finite group every element satisfies $x^{|G|} = 1$, which applied to the units of $\mathbb{Z}/n$ is Euler's theorem. A cyclic group realises every divisor of its order as the order of an element, as the following example shows, and other groups need not.
+So in a finite [group](../mathlib-algebra/index.html#term-group) every element satisfies $x^{|G|} = 1$, which applied to the units of $\mathbb{Z}/n$ is Euler's theorem. A cyclic group realises every divisor of its order as the order of an element, as the following example shows, and other groups need not.

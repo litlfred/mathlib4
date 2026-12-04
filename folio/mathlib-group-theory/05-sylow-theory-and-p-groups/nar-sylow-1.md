@@ -1,1 +1,1 @@
-For a prime $p$, a Sylow $p$-subgroup is a maximal subgroup whose elements have $p$-power order. In a finite group these are exactly the subgroups of the largest power of $p$ dividing the order, and their existence is the main theorem of this chapter.
+For a prime $p$, a Sylow $p$-subgroup is a maximal :refterm[subgroup]{#subgroup} whose elements have $p$-power order. In a finite [group](../mathlib-algebra/index.html#term-group) these are exactly the subgroups of the largest power of $p$ dividing the order, and their existence is the main theorem of this chapter.

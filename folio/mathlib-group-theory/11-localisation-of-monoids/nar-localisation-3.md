@@ -1,1 +1,1 @@
-Localising at the whole monoid gives the Grothendieck group, the universal group receiving the monoid. For cancellative monoids nothing is lost in the passage, and the monoid embeds in its Grothendieck group.
+Localising at the whole [monoid](../mathlib-algebra/index.html#term-monoid) gives the Grothendieck [group](../mathlib-algebra/index.html#term-group), the universal group receiving the monoid. For cancellative monoids nothing is lost in the passage, and the monoid embeds in its Grothendieck group.

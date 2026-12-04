@@ -1,1 +1,1 @@
-Every group is a quotient of a free group, which is the meaning of a presentation by generators and relations. The dihedral group gives a first example, where the universal property identifies a group of symmetries with a group given by three relations.
+Every [group](../mathlib-algebra/index.html#term-group) is a quotient of a free group, which is the meaning of a presentation by generators and relations. The dihedral group gives a first example, where the universal property identifies a group of symmetries with a group given by three relations.

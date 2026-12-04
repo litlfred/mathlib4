@@ -1,1 +1,1 @@
-Sylow theory finds subgroups of a group; a related question is when a normal subgroup has a complement, so that the group is a semidirect product. When the order of the normal subgroup is coprime to its index, a complement always exists.
+Sylow theory finds :refterm[subgroups]{#subgroup} of a [group](../mathlib-algebra/index.html#term-group); a related question is when a :refterm[normal subgroup]{#normal-subgroup} has a complement, so that the group is a semidirect product. When the order of the normal subgroup is coprime to its index, a complement always exists.

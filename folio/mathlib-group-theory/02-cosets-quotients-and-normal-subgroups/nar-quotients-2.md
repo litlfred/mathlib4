@@ -1,1 +1,1 @@
-Every homomorphism factors as a surjection onto a quotient followed by an injection. The first isomorphism theorem makes this precise, and it is the tool for computing quotients by finding a homomorphism with the right kernel.
+Every homomorphism factors as a surjection onto a quotient followed by an injection. The first isomorphism theorem makes this precise, and it is the tool for computing quotients by finding a homomorphism with the right [kernel](../mathlib-probability/index.html#term-kernel).

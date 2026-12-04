@@ -1,1 +1,1 @@
-The modules of this thread also treat archimedean ordered groups, whose subgroups are either discrete or dense, and so contain the group-theoretic part of the classification of subgroups of the real line.
+The modules of this thread also treat archimedean ordered [groups](../mathlib-algebra/index.html#term-group), whose :refterm[subgroups]{#subgroup} are either discrete or dense, and so contain the group-theoretic part of the classification of subgroups of the [real](../mathlib-data/index.html#term-real) line.

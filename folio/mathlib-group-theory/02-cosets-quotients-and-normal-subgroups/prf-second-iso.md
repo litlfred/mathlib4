@@ -1,1 +1,1 @@
-The composite $H \to HN \to HN/N$ is surjective, since $hn N = hN$, and its kernel is $H \cap N$. The first isomorphism theorem gives the result.
+The composite $H \to HN \to HN/N$ is [surjective](../mathlib-logic/index.html#term-surjective), since $hn N = hN$, and its [kernel](../mathlib-probability/index.html#term-kernel) is $H \cap N$. The first isomorphism theorem gives the result.

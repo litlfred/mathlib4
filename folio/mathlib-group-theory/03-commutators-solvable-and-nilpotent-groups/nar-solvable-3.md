@@ -1,1 +1,1 @@
-One more letter changes everything. The symmetric group on five letters is not solvable, because it contains a perfect subgroup, and this is the group-theoretic half of the theorem that the general quintic cannot be solved by radicals.
+One more letter changes everything. The symmetric [group](../mathlib-algebra/index.html#term-group) on five letters is not solvable, because it contains a perfect :refterm[subgroup]{#subgroup}, and this is the group-theoretic half of the theorem that the general quintic cannot be solved by radicals.

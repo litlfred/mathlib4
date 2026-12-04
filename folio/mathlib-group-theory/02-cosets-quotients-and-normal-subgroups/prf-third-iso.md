@@ -1,1 +1,1 @@
-The projection $G \to G/M$ kills $N$, so it factors through a surjection $G/N \to G/M$, whose kernel is the image of $M$ in $G/N$. The first isomorphism theorem applied to this surjection gives the result.
+The projection $G \to G/M$ kills $N$, so it factors through a surjection $G/N \to G/M$, whose [kernel](../mathlib-probability/index.html#term-kernel) is the image of $M$ in $G/N$. The first isomorphism theorem applied to this surjection gives the result.

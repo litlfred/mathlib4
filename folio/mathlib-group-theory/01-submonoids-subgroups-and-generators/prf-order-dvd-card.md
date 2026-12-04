@@ -1,1 +1,1 @@
-The powers of $x$ form a cyclic subgroup with exactly $\mathrm{ord}(x)$ elements, because $x^i = x^j$ for $0 \le i < j < \mathrm{ord}(x)$ would give a smaller exponent killing $x$. By Lagrange's theorem in chapter 2 the size of a subgroup divides $|G|$.
+The powers of $x$ form a cyclic :refterm[subgroup]{#subgroup} with exactly $\mathrm{ord}(x)$ elements, because $x^i = x^j$ for $0 \le i < j < \mathrm{ord}(x)$ would give a smaller exponent killing $x$. By Lagrange's theorem in chapter 2 the size of a subgroup divides $|G|$.

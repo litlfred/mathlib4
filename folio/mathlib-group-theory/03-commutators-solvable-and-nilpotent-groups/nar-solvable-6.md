@@ -1,1 +1,1 @@
-The modules of this thread define the derived, lower central and upper central series, solvable and nilpotent groups, subnormal subgroups and the Frattini subgroup.
+The modules of this thread define the derived, lower central and upper central series, solvable and nilpotent [groups](../mathlib-algebra/index.html#term-group), subnormal :refterm[subgroups]{#subgroup} and the Frattini subgroup.

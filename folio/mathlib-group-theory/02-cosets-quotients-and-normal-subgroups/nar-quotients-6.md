@@ -1,1 +1,1 @@
-Normal subgroups of a group are understood through the theorems above, and the subgroups of a product are understood through them too. Goursat's lemma describes every subgroup of $G \times H$ by two sections and an isomorphism between them.
+:refterm[Normal subgroups]{#normal-subgroup} of a [group](../mathlib-algebra/index.html#term-group) are understood through the theorems above, and the :refterm[subgroups]{#subgroup} of a product are understood through them too. Goursat's lemma describes every subgroup of $G \times H$ by two sections and an isomorphism between them.

@@ -1,1 +1,1 @@
-Before Sylow subgroups can be found one needs a single element of order $p$. Cauchy's theorem provides it whenever $p$ divides the order of the group, by a short argument counting fixed points of a cyclic action.
+Before :refterm[Sylow subgroups]{#sylow-subgroup} can be found one needs a single element of order $p$. Cauchy's theorem provides it whenever $p$ divides the order of the [group](../mathlib-algebra/index.html#term-group), by a short argument counting fixed points of a cyclic action.

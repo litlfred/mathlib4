@@ -1,1 +1,1 @@
-The modules of this thread also show that divisibility, order and unique factorisation pass to localisations, and they bound the size of a localisation in terms of the monoid.
+The modules of this thread also show that divisibility, order and unique factorisation pass to [localisations](../mathlib-ring-theory/index.html#term-localization), and they bound the size of a localisation in terms of the [monoid](../mathlib-algebra/index.html#term-monoid).

@@ -1,1 +1,1 @@
-The second and third isomorphism theorems follow from the first. The second compares a subgroup with its image in a quotient, and it is used constantly in arguments by induction on the order of a group.
+The second and third isomorphism theorems follow from the first. The second compares a :refterm[subgroup]{#subgroup} with its image in a quotient, and it is used constantly in arguments by induction on the order of a [group](../mathlib-algebra/index.html#term-group).
