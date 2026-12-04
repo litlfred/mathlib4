@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -94,7 +171,8 @@ addEventListener("DOMContentLoaded", () => {
   .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
 </style>
 
-<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-18bcnhs5he8.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-16r49u0jpy.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -103,31 +181,37 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-18bcnhs5he8"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-16r49u0jpy"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <h1>Category Theory</h1>
-<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-category-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-category-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-category-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-category-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-category-theory/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/mathlib-category-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
-<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 37 of 143 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>3ede4e14de</code>)</span></p>
+</div>
 <nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">Вводная часть</a><ol><li><a href="#sec:category-theory-abstract">Abstract</a></li><li><a href="#sec:introduction">Введение</a></li></ol></li><li><a href="#chap:01-categories">Categories</a><ol><li><a href="#sec:01-categories-overview">Overview</a></li><li><a href="#sec:01-categories-basics">Categories, isomorphisms and the shape of a hom-set</a></li><li><a href="#sec:01-categories-examples">Concrete categories and first examples</a></li><li><a href="#sec:01-categories-groupoids">Groupoids and discrete categories</a></li><li><a href="#sec:01-categories-constructions">Building new categories from old</a></li><li><a href="#sec:01-categories-size">Size and skeletons</a></li><li><a href="#sec:01-categories-karoubi">Idempotents and the Karoubi envelope</a></li><li><a href="#sec:01-categories-objprop">Properties of objects as subcategories</a></li><li><a href="#sec:01-categories-modules">Modules</a></li></ol></li><li><a href="#chap:02-functors-and-natural-transformations">Functors and natural transformations</a><ol><li><a href="#sec:02-functors-and-natural-transformations-overview">Overview</a></li><li><a href="#sec:02-functors-and-natural-transformations-functors">Functors and natural transformations</a></li><li><a href="#sec:02-functors-and-natural-transformations-equivalence">Equivalences of categories</a></li><li><a href="#sec:02-functors-and-natural-transformations-comma">Comma categories, slices and elements</a></li><li><a href="#sec:02-functors-and-natural-transformations-kan">Kan extensions and derived functors</a></li><li><a href="#sec:02-functors-and-natural-transformations-action">Actions, centres and other functor-valued structures</a></li><li><a href="#sec:02-functors-and-natural-transformations-connected">Connectedness and cofiltered systems</a></li><li><a href="#sec:02-functors-and-natural-transformations-modules">Modules</a></li></ol></li><li><a href="#chap:03-universal-properties-and-the-yoneda-lemma">Universal properties and the Yoneda lemma</a><ol><li><a href="#sec:03-universal-properties-and-the-yoneda-lemma-overview">Overview</a></li><li><a href="#sec:03-universal-properties-and-the-yoneda-lemma-yoneda">The Yoneda lemma and representable functors</a></li><li><a href="#sec:03-universal-properties-and-the-yoneda-lemma-subobjects">Subobjects and subfunctors</a></li><li><a href="#sec:03-universal-properties-and-the-yoneda-lemma-generators">Generators and separators</a></li><li><a href="#sec:03-universal-properties-and-the-yoneda-lemma-modules">Modules</a></li></ol></li><li><a href="#chap:04-limits-and-colimits">Limits and colimits</a><ol><li><a href="#sec:04-limits-and-colimits-overview">Overview</a></li><li><a href="#sec:04-limits-and-colimits-cones">Cones, limits and how to have them</a></li><li><a href="#sec:04-limits-and-colimits-shapes">Special shapes</a></li><li><a href="#sec:04-limits-and-colimits-preserves">Functors preserving, reflecting and creating limits</a></li><li><a href="#sec:04-limits-and-colimits-types">Limits in the category of types</a></li><li><a href="#sec:04-limits-and-colimits-filtered">Filtered colimits, final functors and ind-objects</a></li><li><a href="#sec:04-limits-and-colimits-morprop">Classes of morphisms, lifting properties and the small object argument</a></li><li><a href="#sec:04-limits-and-colimits-regular">Regular, extensive and adhesive categories</a></li><li><a href="#sec:04-limits-and-colimits-modules">Modules</a></li></ol></li><li><a href="#chap:05-adjunctions">Adjunctions</a><ol><li><a href="#sec:05-adjunctions-overview">Overview</a></li><li><a href="#sec:05-adjunctions-adj">Adjunctions</a></li><li><a href="#sec:05-adjunctions-lcc">Locally cartesian closed categories</a></li><li><a href="#sec:05-adjunctions-modules">Modules</a></li></ol></li><li><a href="#chap:06-monads">Monads</a><ol><li><a href="#sec:06-monads-overview">Overview</a></li><li><a href="#sec:06-monads-monads">Monads and their algebras</a></li><li><a href="#sec:06-monads-modules">Modules</a></li></ol></li><li><a href="#chap:07-monoidal-and-enriched-categories">Monoidal and enriched categories</a><ol><li><a href="#sec:07-monoidal-and-enriched-categories-overview">Overview</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-monoidal">Monoidal categories and functors</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-braided">Braided, symmetric, closed and rigid structure</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-internal">Monoids, comonoids and modules inside a monoidal category</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-enriched">Enriched categories</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-bicat">Bicategories</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-modules">Modules</a></li></ol></li><li><a href="#chap:08-additive-abelian-and-triangulated-categories">Additive, abelian and triangulated categories</a><ol><li><a href="#sec:08-additive-abelian-and-triangulated-categories-overview">Overview</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-preadd">Preadditive and additive categories</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">Abelian categories</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-graded">Graded and filtered objects</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-shift">Shifts</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-triangulated">Triangulated categories and t-structures</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-localization">Localization of categories</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-modules">Modules</a></li></ol></li><li><a href="#chap:09-sites-sheaves-and-topoi">Sites, sheaves and topoi</a><ol><li><a href="#sec:09-sites-sheaves-and-topoi-overview">Overview</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-sites">Sieves, Grothendieck topologies and sites</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-sheaves">Sheaves and sheafification</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-functoriality">Morphisms of sites</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-cohomology">Points, descent, hypercovers and cohomology</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-fibred">Fibred categories and stacks</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-galois">Galois categories</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-modules">Modules</a></li></ol></li><li><a href="#chap:category-theory-back-matter">Further directions and references</a><ol><li><a href="#sec:category-theory-further">Further directions</a></li><li><a href="#sec:category-theory-references">References</a></li></ol></li></ol>
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Вводная часть</a></summary><ol><li><a href="#sec:category-theory-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Введение</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-categories"><span class="fa-num">2</span> Categories</a></summary><ol><li><a href="#sec:01-categories-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-categories-basics"><span class="fa-num">2.2</span> Categories, isomorphisms and the shape of a hom-set</a></li><li><a href="#sec:01-categories-examples"><span class="fa-num">2.3</span> Concrete categories and first examples</a></li><li><a href="#sec:01-categories-groupoids"><span class="fa-num">2.4</span> Groupoids and discrete categories</a></li><li><a href="#sec:01-categories-constructions"><span class="fa-num">2.5</span> Building new categories from old</a></li><li><a href="#sec:01-categories-size"><span class="fa-num">2.6</span> Size and skeletons</a></li><li><a href="#sec:01-categories-karoubi"><span class="fa-num">2.7</span> Idempotents and the Karoubi envelope</a></li><li><a href="#sec:01-categories-objprop"><span class="fa-num">2.8</span> Properties of objects as subcategories</a></li><li><a href="#sec:01-categories-modules"><span class="fa-num">2.9</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-functors-and-natural-transformations"><span class="fa-num">3</span> Functors and natural transformations</a></summary><ol><li><a href="#sec:02-functors-and-natural-transformations-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-functors-and-natural-transformations-functors"><span class="fa-num">3.2</span> Functors and natural transformations</a></li><li><a href="#sec:02-functors-and-natural-transformations-equivalence"><span class="fa-num">3.3</span> Equivalences of categories</a></li><li><a href="#sec:02-functors-and-natural-transformations-comma"><span class="fa-num">3.4</span> Comma categories, slices and elements</a></li><li><a href="#sec:02-functors-and-natural-transformations-kan"><span class="fa-num">3.5</span> Kan extensions and derived functors</a></li><li><a href="#sec:02-functors-and-natural-transformations-action"><span class="fa-num">3.6</span> Actions, centres and other functor-valued structures</a></li><li><a href="#sec:02-functors-and-natural-transformations-connected"><span class="fa-num">3.7</span> Connectedness and cofiltered systems</a></li><li><a href="#sec:02-functors-and-natural-transformations-modules"><span class="fa-num">3.8</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-universal-properties-and-the-yoneda-lemma"><span class="fa-num">4</span> Universal properties and the Yoneda lemma</a></summary><ol><li><a href="#sec:03-universal-properties-and-the-yoneda-lemma-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-universal-properties-and-the-yoneda-lemma-yoneda"><span class="fa-num">4.2</span> The Yoneda lemma and representable functors</a></li><li><a href="#sec:03-universal-properties-and-the-yoneda-lemma-subobjects"><span class="fa-num">4.3</span> Subobjects and subfunctors</a></li><li><a href="#sec:03-universal-properties-and-the-yoneda-lemma-generators"><span class="fa-num">4.4</span> Generators and separators</a></li><li><a href="#sec:03-universal-properties-and-the-yoneda-lemma-modules"><span class="fa-num">4.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-limits-and-colimits"><span class="fa-num">5</span> Limits and colimits</a></summary><ol><li><a href="#sec:04-limits-and-colimits-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-limits-and-colimits-cones"><span class="fa-num">5.2</span> Cones, limits and how to have them</a></li><li><a href="#sec:04-limits-and-colimits-shapes"><span class="fa-num">5.3</span> Special shapes</a></li><li><a href="#sec:04-limits-and-colimits-preserves"><span class="fa-num">5.4</span> Functors preserving, reflecting and creating limits</a></li><li><a href="#sec:04-limits-and-colimits-types"><span class="fa-num">5.5</span> Limits in the category of types</a></li><li><a href="#sec:04-limits-and-colimits-filtered"><span class="fa-num">5.6</span> Filtered colimits, final functors and ind-objects</a></li><li><a href="#sec:04-limits-and-colimits-morprop"><span class="fa-num">5.7</span> Classes of morphisms, lifting properties and the small object argument</a></li><li><a href="#sec:04-limits-and-colimits-regular"><span class="fa-num">5.8</span> Regular, extensive and adhesive categories</a></li><li><a href="#sec:04-limits-and-colimits-modules"><span class="fa-num">5.9</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-adjunctions"><span class="fa-num">6</span> Adjunctions</a></summary><ol><li><a href="#sec:05-adjunctions-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-adjunctions-adj"><span class="fa-num">6.2</span> Adjunctions</a></li><li><a href="#sec:05-adjunctions-lcc"><span class="fa-num">6.3</span> Locally cartesian closed categories</a></li><li><a href="#sec:05-adjunctions-modules"><span class="fa-num">6.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-monads"><span class="fa-num">7</span> Monads</a></summary><ol><li><a href="#sec:06-monads-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-monads-monads"><span class="fa-num">7.2</span> Monads and their algebras</a></li><li><a href="#sec:06-monads-modules"><span class="fa-num">7.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-monoidal-and-enriched-categories"><span class="fa-num">8</span> Monoidal and enriched categories</a></summary><ol><li><a href="#sec:07-monoidal-and-enriched-categories-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-monoidal"><span class="fa-num">8.2</span> Monoidal categories and functors</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-braided"><span class="fa-num">8.3</span> Braided, symmetric, closed and rigid structure</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-internal"><span class="fa-num">8.4</span> Monoids, comonoids and modules inside a monoidal category</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-enriched"><span class="fa-num">8.5</span> Enriched categories</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-bicat"><span class="fa-num">8.6</span> Bicategories</a></li><li><a href="#sec:07-monoidal-and-enriched-categories-modules"><span class="fa-num">8.7</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-additive-abelian-and-triangulated-categories"><span class="fa-num">9</span> Additive, abelian and triangulated categories</a></summary><ol><li><a href="#sec:08-additive-abelian-and-triangulated-categories-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-preadd"><span class="fa-num">9.2</span> Preadditive and additive categories</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-abelian"><span class="fa-num">9.3</span> Abelian categories</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-graded"><span class="fa-num">9.4</span> Graded and filtered objects</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-shift"><span class="fa-num">9.5</span> Shifts</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-triangulated"><span class="fa-num">9.6</span> Triangulated categories and t-structures</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-localization"><span class="fa-num">9.7</span> Localization of categories</a></li><li><a href="#sec:08-additive-abelian-and-triangulated-categories-modules"><span class="fa-num">9.8</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-sites-sheaves-and-topoi"><span class="fa-num">10</span> Sites, sheaves and topoi</a></summary><ol><li><a href="#sec:09-sites-sheaves-and-topoi-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-sites"><span class="fa-num">10.2</span> Sieves, Grothendieck topologies and sites</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-sheaves"><span class="fa-num">10.3</span> Sheaves and sheafification</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-functoriality"><span class="fa-num">10.4</span> Morphisms of sites</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-cohomology"><span class="fa-num">10.5</span> Points, descent, hypercovers and cohomology</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-fibred"><span class="fa-num">10.6</span> Fibred categories and stacks</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-galois"><span class="fa-num">10.7</span> Galois categories</a></li><li><a href="#sec:09-sites-sheaves-and-topoi-modules"><span class="fa-num">10.8</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:category-theory-back-matter"><span class="fa-num">11</span> Further directions and references</a></summary><ol><li><a href="#sec:category-theory-further"><span class="fa-num">11.1</span> Further directions</a></li><li><a href="#sec:category-theory-references"><span class="fa-num">11.2</span> References</a></li></ol></details></li></ol>
+</details>
 </nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-category-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-category-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-category-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-category-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-category-theory/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/mathlib-category-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 36 of 143 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>Вводная часть</h2>
+<h2><span class="fa-num">1</span> Вводная часть</h2>
 <p><a id="sec:category-theory-abstract"></a></p>
-<h3>Abstract</h3>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
 <p><a id="prose:category-theory-abstract"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Abstract.</strong></p>
 <p>This volume is an expository guide to the <code>CategoryTheory</code> library of Mathlib. It follows Riehl's <em>Category Theory in Context</em> and Leinster's <em>Basic Category Theory</em>: categories, functors and natural transformations, the Yoneda lemma, limits, adjunctions and monads, then monoidal, abelian and sheaf-theoretic structure. Each chapter says why its notions matter, states its key results with links to the Lean proofs, and works examples by hand, including Cayley's theorem as a case of the Yoneda lemma and floor and ceiling as adjoints. Everything stated as a theorem is proved in Mathlib at revision <code>22d79a1</code>.</p>
 </div>
 <p><a id="sec:introduction"></a></p>
-<h3>Введение</h3>
-<p><a id="prose:introduction"></a>
-<strong>Введение.</strong></p>
+<h3><span class="fa-num">1.2</span> Введение</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
 <h2>Motivation</h2>
 <p>Category theory studies mathematical structures through the maps between them. It began as a language for algebraic topology (Eilenberg and Mac Lane, 1945), became the foundation of Grothendieck's algebraic geometry, and is now the organising language of Mathlib itself: groups, rings, spaces and sheaves are all categories in the library, and theorems proved once for categories apply to each.</p>
 <h2>Key results</h2>
@@ -140,14 +224,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007); E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition); T. Leinster, <em>Basic Category Theory</em> (CUP 2014; arXiv:1612.09375, CC BY); The Stacks Project (stacks.math.columbia.edu, GFDL).</p>
 <p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/CategoryTheory/structure.md"><code>folio/CategoryTheory/structure.md</code></a>.</p>
 <p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+</div>
 <p><a id="chap:01-categories"></a></p>
-<h2>Categories</h2>
+<h2><span class="fa-num">2</span> Categories</h2>
 <p><a id="sec:01-categories-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-categories-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Category theory began with Eilenberg and Mac Lane (1945), who needed a precise meaning for "natural" in algebraic topology. A category is a collection of objects and of arrows between them, with an associative composition and identities. The point is to study mathematical objects through the maps between them rather than through their elements.</p>
 <p>A category has objects and morphisms with an associative composition and identities. Isomorphisms, monomorphisms and epimorphisms are defined in this generality.</p>
 <p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), chap. 1.</p>
@@ -155,7 +239,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 148 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:01-categories-basics"></a></p>
-<h3>Categories, isomorphisms and the shape of a hom-set</h3>
+<h3><span class="fa-num">2.2</span> Categories, isomorphisms and the shape of a hom-set</h3>
 <p><a id="prose:01-categories-nar-basics-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -163,7 +247,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:category"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>category.</strong> A <dfn class="defterm" id="term-category">category</dfn> consists of objects, for every two objects <code class="language-math math-inline">X,Y</code> a set of morphisms <code class="language-math math-inline">X\to Y</code>, identities and an associative composition for which identities are neutral.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение 2.1 in this document">Определение 2.1</a> <strong>category.</strong> A <dfn class="defterm" id="term-category">category</dfn> consists of objects, for every two objects <code class="language-math math-inline">X,Y</code> a set of morphisms <code class="language-math math-inline">X\to Y</code>, identities and an associative composition for which identities are neutral.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Category#doc"><code>CategoryTheory.Category</code></a>.</p>
 </div>
 <p><a id="prose:01-categories-nar-basics-2"></a></p>
@@ -180,7 +264,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:03-universal-properties-and-the-yoneda-lemma-subobjects">subobjects and subfunctors</a>, <a href="#sec:01-categories-groupoids">groupoids and discrete categories</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>, <a href="#sec:01-categories-constructions">building new categories from old</a>; it is in turn used by <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:07-monoidal-and-enriched-categories-bicat">bicategories</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-combinatorics/index.html#chap:front-matter">Combinatorics</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
 </div>
 <p><a id="sec:01-categories-examples"></a></p>
-<h3>Concrete categories and first examples</h3>
+<h3><span class="fa-num">2.3</span> Concrete categories and first examples</h3>
 <p><a id="prose:01-categories-nar-examples-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -188,7 +272,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:standard-categories"></a>
-<span class="fa-block-kind">Пример</span> <strong>Standard categories.</strong> Sets and functions; groups and homomorphisms; topological spaces and continuous maps; vector spaces over a field and linear maps. Each is a category, and Mathlib has each one (<code>Type</code>, <code>GrpCat</code>, <code>TopCat</code>, <code>ModuleCat</code>).</p>
+<span class="fa-block-kind">Пример 2.2</span> <strong>Standard categories.</strong> Sets and functions; groups and homomorphisms; topological spaces and continuous maps; vector spaces over a field and linear maps. Each is a category, and Mathlib has each one (<code>Type</code>, <code>GrpCat</code>, <code>TopCat</code>, <code>ModuleCat</code>).</p>
 </div>
 <p><a id="prose:01-categories-nar-examples-2"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -197,7 +281,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:small-categories"></a>
-<span class="fa-block-kind">Пример</span> <strong>A monoid and a poset as categories.</strong> A monoid <code class="language-math math-inline">M</code> is a category with one object <code class="language-math math-inline">\ast</code>, with arrows <code class="language-math math-inline">\ast \to \ast</code> the elements of <code class="language-math math-inline">M</code> and composition the product. A partially ordered set is a category with exactly one arrow <code class="language-math math-inline">x \to y</code> when <code class="language-math math-inline">x \leq y</code> and none otherwise; composition is transitivity and identities are reflexivity. These two extremes, one object or at most one arrow, show that "arrow" need not mean "function".</p>
+<span class="fa-block-kind">Пример 2.3</span> <strong>A monoid and a poset as categories.</strong> A monoid <code class="language-math math-inline">M</code> is a category with one object <code class="language-math math-inline">\ast</code>, with arrows <code class="language-math math-inline">\ast \to \ast</code> the elements of <code class="language-math math-inline">M</code> and composition the product. A partially ordered set is a category with exactly one arrow <code class="language-math math-inline">x \to y</code> when <code class="language-math math-inline">x \leq y</code> and none otherwise; composition is transitivity and identities are reflexivity. These two extremes, one object or at most one arrow, show that "arrow" need not mean "function".</p>
 </div>
 <p><a id="prose:01-categories-nar-examples-3"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -213,7 +297,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-categories-basics">categories, isomorphisms and the shape of a hom-set</a>, <a href="#sec:04-limits-and-colimits-types">limits in the category of types</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>; it is in turn used by <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:01-categories-size">size and skeletons</a>, <a href="#sec:04-limits-and-colimits-types">limits in the category of types</a>, <a href="#sec:01-categories-groupoids">groupoids and discrete categories</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a>, <a href="../../en/mathlib-algebraic-topology/index.html#chap:front-matter">Algebraic topology</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
 </div>
 <p><a id="sec:01-categories-groupoids"></a></p>
-<h3>Groupoids and discrete categories</h3>
+<h3><span class="fa-num">2.4</span> Groupoids and discrete categories</h3>
 <p><a id="prose:01-categories-guide-groupoids"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -223,7 +307,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:04-limits-and-colimits-morprop">classes of morphisms, lifting properties and the small object argument</a>; it is in turn used by <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:01-categories-basics">categories, isomorphisms and the shape of a hom-set</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-combinatorics/index.html#chap:front-matter">Combinatorics</a> volumes.</p>
 </div>
 <p><a id="sec:01-categories-constructions"></a></p>
-<h3>Building new categories from old</h3>
+<h3><span class="fa-num">2.5</span> Building new categories from old</h3>
 <p><a id="prose:01-categories-guide-constructions"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -233,7 +317,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-categories-groupoids">groupoids and discrete categories</a>, <a href="#sec:02-functors-and-natural-transformations-functors">functors and natural transformations</a>, <a href="#sec:01-categories-size">size and skeletons</a>, <a href="#sec:07-monoidal-and-enriched-categories-bicat">bicategories</a>; it is in turn used by <a href="#sec:01-categories-groupoids">groupoids and discrete categories</a>, <a href="#sec:02-functors-and-natural-transformations-functors">functors and natural transformations</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
 </div>
 <p><a id="sec:01-categories-size"></a></p>
-<h3>Size and skeletons</h3>
+<h3><span class="fa-num">2.6</span> Size and skeletons</h3>
 <p><a id="prose:01-categories-guide-size"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -243,7 +327,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:01-categories-basics">categories, isomorphisms and the shape of a hom-set</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>; it is in turn used by <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:01-categories-objprop">properties of objects as subcategories</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>; it draws on the <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a>, <a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a>, <a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a> volumes.</p>
 </div>
 <p><a id="sec:01-categories-karoubi"></a></p>
-<h3>Idempotents and the Karoubi envelope</h3>
+<h3><span class="fa-num">2.7</span> Idempotents and the Karoubi envelope</h3>
 <p><a id="prose:01-categories-guide-karoubi"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -253,7 +337,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-preadd">preadditive and additive categories</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-algebraic-topology/index.html#chap:front-matter">Algebraic topology</a> volumes.</p>
 </div>
 <p><a id="sec:01-categories-objprop"></a></p>
-<h3>Properties of objects as subcategories</h3>
+<h3><span class="fa-num">2.8</span> Properties of objects as subcategories</h3>
 <p><a id="prose:01-categories-guide-objprop"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -263,11 +347,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>; it is in turn used by <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-triangulated">triangulated categories and t-structures</a>, <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
 </div>
 <p><a id="sec:01-categories-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.9</span> Modules</h3>
 <p><a id="prose:01-categories-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order; the threads of the <a href="#sec:01-categories-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1022,13 +1105,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:02-functors-and-natural-transformations"></a></p>
-<h2>Functors and natural transformations</h2>
+<h2><span class="fa-num">3</span> Functors and natural transformations</h2>
 <p><a id="sec:02-functors-and-natural-transformations-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-functors-and-natural-transformations-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A functor maps one category to another, preserving composition and identities. A natural transformation compares two functors, by a family of arrows that commute with every map. Eilenberg and Mac Lane's motivating example was that a finite-dimensional vector space is naturally isomorphic to its double dual but not naturally to its dual.</p>
 <p>Functors map one category to another; natural transformations compare functors. Equivalences of categories are functors invertible up to natural isomorphism.</p>
 <p>This chapter is part of <em>Categories, functors and natural transformations</em>. Its order of subjects follows E. Riehl, <em>Category Theory in Context</em> (Dover 2016; author's free edition), chap. 1, §1.3–§1.7.</p>
@@ -1036,7 +1118,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 114 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:02-functors-and-natural-transformations-functors"></a></p>
-<h3>Functors and natural transformations</h3>
+<h3><span class="fa-num">3.2</span> Functors and natural transformations</h3>
 <p><a id="prose:02-functors-and-natural-transformations-nar-functors-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1044,7 +1126,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:functor"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>functor.</strong> A <dfn class="defterm" id="term-functor">functor</dfn> <code class="language-math math-inline">F\colon\mathcal C\to\mathcal D</code> sends objects to objects and morphisms to morphisms, preserving identities and composition.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение 3.1 in this document">Определение 3.1</a> <strong>functor.</strong> A <dfn class="defterm" id="term-functor">functor</dfn> <code class="language-math math-inline">F\colon\mathcal C\to\mathcal D</code> sends objects to objects and morphisms to morphisms, preserving identities and composition.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Functor#doc"><code>CategoryTheory.Functor</code></a>.</p>
 </div>
 <p><a id="prose:02-functors-and-natural-transformations-nar-functors-2"></a></p>
@@ -1054,7 +1136,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:forgetful"></a>
-<span class="fa-block-kind">Пример</span> <strong>Forgetful and free functors.</strong> Sending a group to its underlying set and a homomorphism to its underlying function is a functor <code class="language-math math-inline">\mathbf{Grp} \to \mathbf{Set}</code>, called forgetful. Sending a set <code class="language-math math-inline">S</code> to the free group <code class="language-math math-inline">F(S)</code> is a functor in the other direction. They are related by an adjunction (chapter 5).</p>
+<span class="fa-block-kind">Пример 3.2</span> <strong>Forgetful and free functors.</strong> Sending a group to its underlying set and a homomorphism to its underlying function is a functor <code class="language-math math-inline">\mathbf{Grp} \to \mathbf{Set}</code>, called forgetful. Sending a set <code class="language-math math-inline">S</code> to the free group <code class="language-math math-inline">F(S)</code> is a functor in the other direction. They are related by an adjunction (chapter 5).</p>
 </div>
 <p><a id="prose:02-functors-and-natural-transformations-nar-functors-3"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -1063,7 +1145,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:nat-trans"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>natural transformation.</strong> A <dfn class="defterm" id="term-nat-trans">natural transformation</dfn> <code class="language-math math-inline">\eta\colon F\Rightarrow G</code> between functors <code class="language-math math-inline">\mathcal C\to\mathcal D</code> is a family of morphisms <code class="language-math math-inline">\eta_X\colon F(X)\to G(X)</code> with <code class="language-math math-inline">G(f)\circ\eta_X=\eta_Y\circ F(f)</code> for every <code class="language-math math-inline">f\colon X\to Y</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение 3.3 in this document">Определение 3.3</a> <strong>natural transformation.</strong> A <dfn class="defterm" id="term-nat-trans">natural transformation</dfn> <code class="language-math math-inline">\eta\colon F\Rightarrow G</code> between functors <code class="language-math math-inline">\mathcal C\to\mathcal D</code> is a family of morphisms <code class="language-math math-inline">\eta_X\colon F(X)\to G(X)</code> with <code class="language-math math-inline">G(f)\circ\eta_X=\eta_Y\circ F(f)</code> for every <code class="language-math math-inline">f\colon X\to Y</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.NatTrans#doc"><code>CategoryTheory.NatTrans</code></a>.</p>
 </div>
 <p><a id="prose:02-functors-and-natural-transformations-nar-functors-4"></a></p>
@@ -1073,7 +1155,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:double-dual"></a>
-<span class="fa-block-kind">Пример</span> <strong>The double dual is natural.</strong> For a vector space <code class="language-math math-inline">V</code> over a field <code class="language-math math-inline">k</code>, the map <code class="language-math math-inline">\mathrm{ev}_V : V \to V^{**}</code>, <code class="language-math math-inline">v \mapsto (\varphi \mapsto \varphi(v))</code>, is defined without choosing a basis, and for every linear map <code class="language-math math-inline">f : V \to W</code> one has <code class="language-math math-inline">f^{**} \circ \mathrm{ev}_V = \mathrm{ev}_W \circ f</code>. So <code class="language-math math-inline">\mathrm{ev}</code> is a natural transformation from the identity functor to the double-dual functor, an isomorphism on finite-dimensional spaces. An isomorphism <code class="language-math math-inline">V \cong V^*</code> exists in finite dimension, but it depends on a basis and is not natural: the dual is contravariant, so there is not even a natural transformation to ask for.</p>
+<span class="fa-block-kind">Пример 3.4</span> <strong>The double dual is natural.</strong> For a vector space <code class="language-math math-inline">V</code> over a field <code class="language-math math-inline">k</code>, the map <code class="language-math math-inline">\mathrm{ev}_V : V \to V^{**}</code>, <code class="language-math math-inline">v \mapsto (\varphi \mapsto \varphi(v))</code>, is defined without choosing a basis, and for every linear map <code class="language-math math-inline">f : V \to W</code> one has <code class="language-math math-inline">f^{**} \circ \mathrm{ev}_V = \mathrm{ev}_W \circ f</code>. So <code class="language-math math-inline">\mathrm{ev}</code> is a natural transformation from the identity functor to the double-dual functor, an isomorphism on finite-dimensional spaces. An isomorphism <code class="language-math math-inline">V \cong V^*</code> exists in finite dimension, but it depends on a basis and is not natural: the dual is contravariant, so there is not even a natural transformation to ask for.</p>
 </div>
 <p><a id="prose:02-functors-and-natural-transformations-nar-functors-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -1089,7 +1171,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:01-categories-basics">categories, isomorphisms and the shape of a hom-set</a>; it is in turn used by <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-combinatorics/index.html#chap:front-matter">Combinatorics</a> volumes.</p>
 </div>
 <p><a id="sec:02-functors-and-natural-transformations-equivalence"></a></p>
-<h3>Equivalences of categories</h3>
+<h3><span class="fa-num">3.3</span> Equivalences of categories</h3>
 <p><a id="prose:02-functors-and-natural-transformations-guide-equivalence"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1099,7 +1181,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-categories-objprop">properties of objects as subcategories</a>, <a href="#sec:02-functors-and-natural-transformations-functors">functors and natural transformations</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>; it is in turn used by <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:01-categories-objprop">properties of objects as subcategories</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volume.</p>
 </div>
 <p><a id="sec:02-functors-and-natural-transformations-comma"></a></p>
-<h3>Comma categories, slices and elements</h3>
+<h3><span class="fa-num">3.4</span> Comma categories, slices and elements</h3>
 <p><a id="prose:02-functors-and-natural-transformations-guide-comma"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1109,7 +1191,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>; it is in turn used by <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:02-functors-and-natural-transformations-kan">Kan extensions and derived functors</a>, <a href="#sec:04-limits-and-colimits-morprop">classes of morphisms, lifting properties and the small object argument</a>; it draws on the <a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
 </div>
 <p><a id="sec:02-functors-and-natural-transformations-kan"></a></p>
-<h3>Kan extensions and derived functors</h3>
+<h3><span class="fa-num">3.5</span> Kan extensions and derived functors</h3>
 <p><a id="prose:02-functors-and-natural-transformations-guide-kan"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1119,7 +1201,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-localization">localization of categories</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>; it is in turn used by <a href="#sec:08-additive-abelian-and-triangulated-categories-localization">localization of categories</a>, <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:09-sites-sheaves-and-topoi-functoriality">morphisms of sites</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>; it draws on the <a href="../../en/mathlib-algebraic-topology/index.html#chap:front-matter">Algebraic topology</a> volume.</p>
 </div>
 <p><a id="sec:02-functors-and-natural-transformations-action"></a></p>
-<h3>Actions, centres and other functor-valued structures</h3>
+<h3><span class="fa-num">3.6</span> Actions, centres and other functor-valued structures</h3>
 <p><a id="prose:02-functors-and-natural-transformations-guide-action"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1129,7 +1211,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:08-additive-abelian-and-triangulated-categories-preadd">preadditive and additive categories</a>, <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>, <a href="#sec:01-categories-groupoids">groupoids and discrete categories</a>; it is in turn used by <a href="#sec:09-sites-sheaves-and-topoi-galois">Galois categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-localization">localization of categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-shift">shifts</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../en/mathlib-group-theory/index.html#chap:front-matter">Group theory</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
 </div>
 <p><a id="sec:02-functors-and-natural-transformations-connected"></a></p>
-<h3>Connectedness and cofiltered systems</h3>
+<h3><span class="fa-num">3.7</span> Connectedness and cofiltered systems</h3>
 <p><a id="prose:02-functors-and-natural-transformations-guide-connected"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1139,11 +1221,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:01-categories-groupoids">groupoids and discrete categories</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>; it is in turn used by <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volumes.</p>
 </div>
 <p><a id="sec:02-functors-and-natural-transformations-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.8</span> Modules</h3>
 <p><a id="prose:02-functors-and-natural-transformations-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order; the threads of the <a href="#sec:02-functors-and-natural-transformations-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1728,13 +1809,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:03-universal-properties-and-the-yoneda-lemma"></a></p>
-<h2>Universal properties and the Yoneda lemma</h2>
+<h2><span class="fa-num">4</span> Universal properties and the Yoneda lemma</h2>
 <p><a id="sec:03-universal-properties-and-the-yoneda-lemma-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-universal-properties-and-the-yoneda-lemma-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The Yoneda lemma is the central fact of category theory. It says that an object is determined, up to unique isomorphism, by the maps into it, and that natural transformations out of a representable functor are computed by evaluating at the identity. Every universal property is an instance.</p>
 <p><strong>Key results.</strong> <a href="#thm:yoneda-lemma">The Yoneda lemma</a>; <a href="#cor:yoneda-embedding">The Yoneda embedding is fully faithful</a>.</p>
 <p>The Yoneda lemma says an object is determined by the functor it represents. Every universal property is a statement about a representable functor.</p>
@@ -1743,7 +1823,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 34 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:03-universal-properties-and-the-yoneda-lemma-yoneda"></a></p>
-<h3>The Yoneda lemma and representable functors</h3>
+<h3><span class="fa-num">4.2</span> The Yoneda lemma and representable functors</h3>
 <p><a id="prose:03-universal-properties-and-the-yoneda-lemma-nar-yoneda-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1751,7 +1831,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:yoneda"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>Yoneda embedding.</strong> The <dfn class="defterm" id="term-yoneda">Yoneda embedding</dfn> sends an object <code class="language-math math-inline">X</code> of <code class="language-math math-inline">\mathcal C</code> to the functor <code class="language-math math-inline">\mathrm{Hom}(-,X)</code>. The Yoneda lemma says it is fully faithful: natural transformations <code class="language-math math-inline">\mathrm{Hom}(-,X)\Rightarrow F</code> correspond to elements of <code class="language-math math-inline">F(X)</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение 4.1 in this document">Определение 4.1</a> <strong>Yoneda embedding.</strong> The <dfn class="defterm" id="term-yoneda">Yoneda embedding</dfn> sends an object <code class="language-math math-inline">X</code> of <code class="language-math math-inline">\mathcal C</code> to the functor <code class="language-math math-inline">\mathrm{Hom}(-,X)</code>. The Yoneda lemma says it is fully faithful: natural transformations <code class="language-math math-inline">\mathrm{Hom}(-,X)\Rightarrow F</code> correspond to elements of <code class="language-math math-inline">F(X)</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.yoneda#doc"><code>CategoryTheory.yoneda</code></a>.</p>
 </div>
 <p><a id="prose:03-universal-properties-and-the-yoneda-lemma-nar-yoneda-2"></a></p>
@@ -1761,7 +1841,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:yoneda-lemma"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>The Yoneda lemma.</strong> For an object <code class="language-math math-inline">X</code> of a category <code class="language-math math-inline">\mathbf{C}</code> and a functor <code class="language-math math-inline">F : \mathbf{C}^{\mathrm{op}} \to \mathbf{Set}</code>, there is a bijection</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема 4.2 in this document">Теорема 4.2</a> <strong>The Yoneda lemma.</strong> For an object <code class="language-math math-inline">X</code> of a category <code class="language-math math-inline">\mathbf{C}</code> and a functor <code class="language-math math-inline">F : \mathbf{C}^{\mathrm{op}} \to \mathbf{Set}</code>, there is a bijection</p>
 <pre><code class="language-math math-display">\mathrm{Nat}(\mathrm{Hom}(-, X), F) \cong F(X),\qquad \alpha \mapsto \alpha_X(\mathrm{id}_X),</code></pre>
 <p>natural in <code class="language-math math-inline">X</code> and <code class="language-math math-inline">F</code>.</p>
 <div class="fa-block-meta" markdown="1">
@@ -1779,7 +1859,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-corollary" markdown="1">
 </div>
 <p><a id="cor:yoneda-embedding"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#corollary" title="Every следствие in this document">Следствие</a> <strong>The Yoneda embedding is fully faithful.</strong> The functor <code class="language-math math-inline">X \mapsto \mathrm{Hom}(-, X)</code> from <code class="language-math math-inline">\mathbf{C}</code> to presheaves on <code class="language-math math-inline">\mathbf{C}</code> is fully faithful: arrows <code class="language-math math-inline">X \to Y</code> correspond bijectively to natural transformations <code class="language-math math-inline">\mathrm{Hom}(-, X) \to \mathrm{Hom}(-, Y)</code>. In particular <code class="language-math math-inline">X \cong Y</code> as soon as their representable functors are isomorphic.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#corollary" title="Every следствие 4.3 in this document">Следствие 4.3</a> <strong>The Yoneda embedding is fully faithful.</strong> The functor <code class="language-math math-inline">X \mapsto \mathrm{Hom}(-, X)</code> from <code class="language-math math-inline">\mathbf{C}</code> to presheaves on <code class="language-math math-inline">\mathbf{C}</code> is fully faithful: arrows <code class="language-math math-inline">X \to Y</code> correspond bijectively to natural transformations <code class="language-math math-inline">\mathrm{Hom}(-, X) \to \mathrm{Hom}(-, Y)</code>. In particular <code class="language-math math-inline">X \cong Y</code> as soon as their representable functors are isomorphic.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.Yoneda.fullyFaithful</code>.</p>
 </div>
@@ -1791,7 +1871,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:yoneda-product"></a>
-<span class="fa-block-kind">Пример</span> <strong>Products are determined by maps into them.</strong> In <code class="language-math math-inline">\mathbf{Set}</code>, a map <code class="language-math math-inline">T \to A \times B</code> is the same as a pair of maps <code class="language-math math-inline">T \to A</code>, <code class="language-math math-inline">T \to B</code>, naturally in <code class="language-math math-inline">T</code>. So <code class="language-math math-inline">A \times B</code> represents the functor <code class="language-math math-inline">T \mapsto \mathrm{Hom}(T, A) \times \mathrm{Hom}(T, B)</code>, and by the Yoneda embedding any other object representing the same functor is isomorphic to <code class="language-math math-inline">A \times B</code>. This is the usual argument that an object defined by a universal property is unique up to unique isomorphism.</p>
+<span class="fa-block-kind">Пример 4.4</span> <strong>Products are determined by maps into them.</strong> In <code class="language-math math-inline">\mathbf{Set}</code>, a map <code class="language-math math-inline">T \to A \times B</code> is the same as a pair of maps <code class="language-math math-inline">T \to A</code>, <code class="language-math math-inline">T \to B</code>, naturally in <code class="language-math math-inline">T</code>. So <code class="language-math math-inline">A \times B</code> represents the functor <code class="language-math math-inline">T \mapsto \mathrm{Hom}(T, A) \times \mathrm{Hom}(T, B)</code>, and by the Yoneda embedding any other object representing the same functor is isomorphic to <code class="language-math math-inline">A \times B</code>. This is the usual argument that an object defined by a universal property is unique up to unique isomorphism.</p>
 </div>
 <p><a id="prose:03-universal-properties-and-the-yoneda-lemma-nar-yoneda-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -1800,7 +1880,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-remark" markdown="1">
 </div>
 <p><a id="rem:cayley"></a>
-<span class="fa-block-kind">Замечание</span> <strong>Classical note: Cayley's theorem.</strong> Apply the Yoneda embedding to a group <code class="language-math math-inline">G</code> viewed as a one-object category. The single representable functor is <code class="language-math math-inline">G</code> acting on itself by multiplication, and full faithfulness says <code class="language-math math-inline">G</code> embeds in the permutations of its own underlying set. This is Cayley's theorem (1854), recovered as the one-object case of the Yoneda lemma (Riehl, <em>Category Theory in Context</em>, §2.2).</p>
+<span class="fa-block-kind">Замечание 4.5</span> <strong>Classical note: Cayley's theorem.</strong> Apply the Yoneda embedding to a group <code class="language-math math-inline">G</code> viewed as a one-object category. The single representable functor is <code class="language-math math-inline">G</code> acting on itself by multiplication, and full faithfulness says <code class="language-math math-inline">G</code> embeds in the permutations of its own underlying set. This is Cayley's theorem (1854), recovered as the one-object case of the Yoneda lemma (Riehl, <em>Category Theory in Context</em>, §2.2).</p>
 </div>
 <p><a id="prose:03-universal-properties-and-the-yoneda-lemma-nar-yoneda-6"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -1816,7 +1896,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-categories-size">size and skeletons</a>, <a href="#sec:02-functors-and-natural-transformations-functors">functors and natural transformations</a>; it is in turn used by <a href="#sec:02-functors-and-natural-transformations-kan">Kan extensions and derived functors</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>.</p>
 </div>
 <p><a id="sec:03-universal-properties-and-the-yoneda-lemma-subobjects"></a></p>
-<h3>Subobjects and subfunctors</h3>
+<h3><span class="fa-num">4.3</span> Subobjects and subfunctors</h3>
 <p><a id="prose:03-universal-properties-and-the-yoneda-lemma-guide-subobjects"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1826,7 +1906,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:01-categories-objprop">properties of objects as subcategories</a>; it is in turn used by <a href="#sec:01-categories-basics">categories, isomorphisms and the shape of a hom-set</a>, <a href="#sec:04-limits-and-colimits-regular">regular, extensive and adhesive categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a> volumes.</p>
 </div>
 <p><a id="sec:03-universal-properties-and-the-yoneda-lemma-generators"></a></p>
-<h3>Generators and separators</h3>
+<h3><span class="fa-num">4.4</span> Generators and separators</h3>
 <p><a id="prose:03-universal-properties-and-the-yoneda-lemma-guide-generators"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1836,11 +1916,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:08-additive-abelian-and-triangulated-categories-preadd">preadditive and additive categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>; it is in turn used by <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>, <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:02-functors-and-natural-transformations-kan">Kan extensions and derived functors</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volume.</p>
 </div>
 <p><a id="sec:03-universal-properties-and-the-yoneda-lemma-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.5</span> Modules</h3>
 <p><a id="prose:03-universal-properties-and-the-yoneda-lemma-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order; the threads of the <a href="#sec:03-universal-properties-and-the-yoneda-lemma-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -2025,13 +2104,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:04-limits-and-colimits"></a></p>
-<h2>Limits and colimits</h2>
+<h2><span class="fa-num">5</span> Limits and colimits</h2>
 <p><a id="sec:04-limits-and-colimits-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">5.1</span> Overview</h3>
 <p><a id="prose:04-limits-and-colimits-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Products, intersections, kernels, pullbacks and inverse limits are all limits: universal cones over a diagram. Colimits dually include coproducts, unions, cokernels and quotients. Defining them once lets one prove their properties once.</p>
 <p><strong>Key results.</strong> <a href="#thm:limit-unique">Limits are unique up to unique isomorphism</a>; <a href="#thm:limits-from-products">Limits from products and equalizers</a>.</p>
 <p>Limits and colimits are universal cones over a diagram. Products, equalisers, pullbacks and their duals are the basic cases.</p>
@@ -2040,7 +2118,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 304 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:04-limits-and-colimits-cones"></a></p>
-<h3>Cones, limits and how to have them</h3>
+<h3><span class="fa-num">5.2</span> Cones, limits and how to have them</h3>
 <p><a id="prose:04-limits-and-colimits-nar-cones-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -2048,7 +2126,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:limit"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>limit.</strong> A cone over a diagram <code class="language-math math-inline">F</code> is a <dfn class="defterm" id="term-limit">limit</dfn> if every other cone over <code class="language-math math-inline">F</code> factors through it by a unique morphism.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение 5.1 in this document">Определение 5.1</a> <strong>limit.</strong> A cone over a diagram <code class="language-math math-inline">F</code> is a <dfn class="defterm" id="term-limit">limit</dfn> if every other cone over <code class="language-math math-inline">F</code> factors through it by a unique morphism.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Limits.IsLimit#doc"><code>CategoryTheory.Limits.IsLimit</code></a>.</p>
 </div>
 <p><a id="prose:04-limits-and-colimits-nar-cones-2"></a></p>
@@ -2058,7 +2136,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:limit-unique"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Limits are unique up to unique isomorphism.</strong> If two cones over the same diagram are both limit cones, their vertices are isomorphic, by an isomorphism compatible with the cones.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема 5.2 in this document">Теорема 5.2</a> <strong>Limits are unique up to unique isomorphism.</strong> If two cones over the same diagram are both limit cones, their vertices are isomorphic, by an isomorphism compatible with the cones.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.Limits.IsLimit.conePointUniqueUpToIso</code>.</p>
 </div>
@@ -2074,7 +2152,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:limits-from-products"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Limits from products and equalizers.</strong> A category with all (small) products and all equalizers has all (small) limits.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема 5.3 in this document">Теорема 5.3</a> <strong>Limits from products and equalizers.</strong> A category with all (small) products and all equalizers has all (small) limits.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.Limits.has_limits_of_hasEqualizers_and_products</code>.</p>
 </div>
@@ -2090,7 +2168,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:pullback-sets"></a>
-<span class="fa-block-kind">Пример</span> <strong>Pullbacks of sets.</strong> For maps <code class="language-math math-inline">f : A \to C</code> and <code class="language-math math-inline">g : B \to C</code> of sets, the pullback is <code class="language-math math-inline">\{(a, b) \in A \times B : f(a) = g(b)\}</code>, the equalizer of <code class="language-math math-inline">f \circ \pi_1</code> and <code class="language-math math-inline">g \circ \pi_2</code> on the product, exactly as the construction from products and equalizers prescribes. With <code class="language-math math-inline">A, B \subseteq C</code> and <code class="language-math math-inline">f, g</code> the inclusions, it is the intersection <code class="language-math math-inline">A \cap B</code>.</p>
+<span class="fa-block-kind">Пример 5.4</span> <strong>Pullbacks of sets.</strong> For maps <code class="language-math math-inline">f : A \to C</code> and <code class="language-math math-inline">g : B \to C</code> of sets, the pullback is <code class="language-math math-inline">\{(a, b) \in A \times B : f(a) = g(b)\}</code>, the equalizer of <code class="language-math math-inline">f \circ \pi_1</code> and <code class="language-math math-inline">g \circ \pi_2</code> on the product, exactly as the construction from products and equalizers prescribes. With <code class="language-math math-inline">A, B \subseteq C</code> and <code class="language-math math-inline">f, g</code> the inclusions, it is the intersection <code class="language-math math-inline">A \cap B</code>.</p>
 </div>
 <p><a id="prose:04-limits-and-colimits-nar-cones-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -2099,7 +2177,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:limits-poset"></a>
-<span class="fa-block-kind">Пример</span> <strong>Limits in a poset.</strong> In a poset viewed as a category, a product of a family of elements is its greatest lower bound and a coproduct is its least upper bound. So a poset has all small limits exactly when it is a complete lattice, e.g. the subsets of a set ordered by inclusion, where the limit is the intersection.</p>
+<span class="fa-block-kind">Пример 5.5</span> <strong>Limits in a poset.</strong> In a poset viewed as a category, a product of a family of elements is its greatest lower bound and a coproduct is its least upper bound. So a poset has all small limits exactly when it is a complete lattice, e.g. the subsets of a set ordered by inclusion, where the limit is the intersection.</p>
 </div>
 <p><a id="prose:04-limits-and-colimits-nar-cones-6"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -2115,7 +2193,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>, <a href="#sec:04-limits-and-colimits-types">limits in the category of types</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>; it is in turn used by <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-algebraic-topology/index.html#chap:front-matter">Algebraic topology</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
 </div>
 <p><a id="sec:04-limits-and-colimits-shapes"></a></p>
-<h3>Special shapes</h3>
+<h3><span class="fa-num">5.3</span> Special shapes</h3>
 <p><a id="prose:04-limits-and-colimits-guide-shapes"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -2125,7 +2203,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-types">limits in the category of types</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>; it is in turn used by <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>, <a href="#sec:04-limits-and-colimits-morprop">classes of morphisms, lifting properties and the small object argument</a>, <a href="#sec:04-limits-and-colimits-types">limits in the category of types</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-group-theory/index.html#chap:front-matter">Group theory</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
 </div>
 <p><a id="sec:04-limits-and-colimits-preserves"></a></p>
-<h3>Functors preserving, reflecting and creating limits</h3>
+<h3><span class="fa-num">5.4</span> Functors preserving, reflecting and creating limits</h3>
 <p><a id="prose:04-limits-and-colimits-guide-preserves"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -2135,7 +2213,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-types">limits in the category of types</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>; it is in turn used by <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-preadd">preadditive and additive categories</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volume.</p>
 </div>
 <p><a id="sec:04-limits-and-colimits-types"></a></p>
-<h3>Limits in the category of types</h3>
+<h3><span class="fa-num">5.5</span> Limits in the category of types</h3>
 <p><a id="prose:04-limits-and-colimits-guide-types"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -2145,7 +2223,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>; it is in turn used by <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>; it draws on the <a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
 </div>
 <p><a id="sec:04-limits-and-colimits-filtered"></a></p>
-<h3>Filtered colimits, final functors and ind-objects</h3>
+<h3><span class="fa-num">5.6</span> Filtered colimits, final functors and ind-objects</h3>
 <p><a id="prose:04-limits-and-colimits-guide-filtered"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -2155,7 +2233,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>, <a href="#sec:04-limits-and-colimits-types">limits in the category of types</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>; it is in turn used by <a href="#sec:02-functors-and-natural-transformations-kan">Kan extensions and derived functors</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>; it draws on the <a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
 </div>
 <p><a id="sec:04-limits-and-colimits-morprop"></a></p>
-<h3>Classes of morphisms, lifting properties and the small object argument</h3>
+<h3><span class="fa-num">5.7</span> Classes of morphisms, lifting properties and the small object argument</h3>
 <p><a id="prose:04-limits-and-colimits-guide-morprop"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -2165,7 +2243,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:09-sites-sheaves-and-topoi-sites">sieves, Grothendieck topologies and sites</a>; it is in turn used by <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:04-limits-and-colimits-filtered">filtered colimits, final functors and ind-objects</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-localization">localization of categories</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a>, <a href="../../en/mathlib-algebraic-topology/index.html#chap:front-matter">Algebraic topology</a>, <a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a> volumes.</p>
 </div>
 <p><a id="sec:04-limits-and-colimits-regular"></a></p>
-<h3>Regular, extensive and adhesive categories</h3>
+<h3><span class="fa-num">5.8</span> Regular, extensive and adhesive categories</h3>
 <p><a id="prose:04-limits-and-colimits-guide-regular"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -2175,11 +2253,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:03-universal-properties-and-the-yoneda-lemma-subobjects">subobjects and subfunctors</a>; it is in turn used by <a href="#sec:09-sites-sheaves-and-topoi-sites">sieves, Grothendieck topologies and sites</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:09-sites-sheaves-and-topoi-sheaves">sheaves and sheafification</a>; it draws on the <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volume.</p>
 </div>
 <p><a id="sec:04-limits-and-colimits-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">5.9</span> Modules</h3>
 <p><a id="prose:04-limits-and-colimits-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order; the threads of the <a href="#sec:04-limits-and-colimits-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3714,13 +3791,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:05-adjunctions"></a></p>
-<h2>Adjunctions</h2>
+<h2><span class="fa-num">6</span> Adjunctions</h2>
 <p><a id="sec:05-adjunctions-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">6.1</span> Overview</h3>
 <p><a id="prose:05-adjunctions-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Kan (1958) introduced adjoint functors, and Mac Lane later wrote that adjoint functors arise everywhere. An adjunction <code class="language-math math-inline">F \dashv G</code> is a bijection between arrows <code class="language-math math-inline">F(X) \to Y</code> and arrows <code class="language-math math-inline">X \to G(Y)</code>, natural in both. Free constructions, tensor–hom, quantifiers and sheafification are all adjunctions.</p>
 <p><strong>Key results.</strong> <a href="#thm:rapl">Right adjoints preserve limits</a>; <a href="#thm:adjoint-unique">Adjoints are unique</a>.</p>
 <p>An adjunction is a pair of functors with a natural bijection of hom-sets. Left adjoints preserve colimits and right adjoints preserve limits.</p>
@@ -3729,7 +3805,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 26 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:05-adjunctions-adj"></a></p>
-<h3>Adjunctions</h3>
+<h3><span class="fa-num">6.2</span> Adjunctions</h3>
 <p><a id="prose:05-adjunctions-nar-adj-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -3737,7 +3813,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:adjunction"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>adjunction.</strong> An <dfn class="defterm" id="term-adjunction">adjunction</dfn> <code class="language-math math-inline">F\dashv G</code> between functors <code class="language-math math-inline">F\colon\mathcal C\to\mathcal D</code> and <code class="language-math math-inline">G\colon\mathcal D\to\mathcal C</code> is a bijection <code class="language-math math-inline">\mathrm{Hom}(FX,Y)\cong\mathrm{Hom}(X,GY)</code> natural in <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение 6.1 in this document">Определение 6.1</a> <strong>adjunction.</strong> An <dfn class="defterm" id="term-adjunction">adjunction</dfn> <code class="language-math math-inline">F\dashv G</code> between functors <code class="language-math math-inline">F\colon\mathcal C\to\mathcal D</code> and <code class="language-math math-inline">G\colon\mathcal D\to\mathcal C</code> is a bijection <code class="language-math math-inline">\mathrm{Hom}(FX,Y)\cong\mathrm{Hom}(X,GY)</code> natural in <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Adjunction#doc"><code>CategoryTheory.Adjunction</code></a>.</p>
 </div>
 <p><a id="prose:05-adjunctions-nar-adj-2"></a></p>
@@ -3747,7 +3823,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:adjoint-unique"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Adjoints are unique.</strong> Two left adjoints of the same functor are naturally isomorphic.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема 6.2 in this document">Теорема 6.2</a> <strong>Adjoints are unique.</strong> Two left adjoints of the same functor are naturally isomorphic.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.Adjunction.leftAdjointUniq</code>.</p>
 </div>
@@ -3759,7 +3835,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:rapl"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Right adjoints preserve limits.</strong> If <code class="language-math math-inline">F \dashv G</code>, then <code class="language-math math-inline">G</code> preserves all limits (and dually <code class="language-math math-inline">F</code> preserves all colimits).</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема 6.3 in this document">Теорема 6.3</a> <strong>Right adjoints preserve limits.</strong> If <code class="language-math math-inline">F \dashv G</code>, then <code class="language-math math-inline">G</code> preserves all limits (and dually <code class="language-math math-inline">F</code> preserves all colimits).</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.Adjunction.rightAdjoint_preservesLimits</code>.</p>
 </div>
@@ -3775,7 +3851,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:floor"></a>
-<span class="fa-block-kind">Пример</span> <strong>Floor and ceiling.</strong> Regard <code class="language-math math-inline">\mathbb{Z} \subseteq \mathbb{R}</code> as posets, hence categories. For <code class="language-math math-inline">n \in \mathbb{Z}</code> and <code class="language-math math-inline">x \in \mathbb{R}</code>, <code class="language-math math-inline">n \leq x \iff n \leq \lfloor x \rfloor</code> and <code class="language-math math-inline">\lceil x \rceil \leq n \iff x \leq n</code>. So the inclusion <code class="language-math math-inline">\mathbb{Z} \to \mathbb{R}</code> has the ceiling as left adjoint and the floor as right adjoint, and the floor preserves limits: <code class="language-math math-inline">\lfloor \min(x, y) \rfloor = \min(\lfloor x \rfloor, \lfloor y \rfloor)</code>.</p>
+<span class="fa-block-kind">Пример 6.4</span> <strong>Floor and ceiling.</strong> Regard <code class="language-math math-inline">\mathbb{Z} \subseteq \mathbb{R}</code> as posets, hence categories. For <code class="language-math math-inline">n \in \mathbb{Z}</code> and <code class="language-math math-inline">x \in \mathbb{R}</code>, <code class="language-math math-inline">n \leq x \iff n \leq \lfloor x \rfloor</code> and <code class="language-math math-inline">\lceil x \rceil \leq n \iff x \leq n</code>. So the inclusion <code class="language-math math-inline">\mathbb{Z} \to \mathbb{R}</code> has the ceiling as left adjoint and the floor as right adjoint, and the floor preserves limits: <code class="language-math math-inline">\lfloor \min(x, y) \rfloor = \min(\lfloor x \rfloor, \lfloor y \rfloor)</code>.</p>
 </div>
 <p><a id="prose:05-adjunctions-nar-adj-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -3784,7 +3860,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:free-group-adj"></a>
-<span class="fa-block-kind">Пример</span> <strong>Free groups.</strong> The free group functor is left adjoint to the forgetful functor <code class="language-math math-inline">\mathbf{Grp} \to \mathbf{Set}</code>. So the forgetful functor preserves limits: the underlying set of a product of groups is the product of the underlying sets. It does not preserve colimits: the underlying set of the free product <code class="language-math math-inline">\mathbb{Z} * \mathbb{Z}</code> is infinite and is not the disjoint union of two copies of <code class="language-math math-inline">\mathbb{Z}</code>.</p>
+<span class="fa-block-kind">Пример 6.5</span> <strong>Free groups.</strong> The free group functor is left adjoint to the forgetful functor <code class="language-math math-inline">\mathbf{Grp} \to \mathbf{Set}</code>. So the forgetful functor preserves limits: the underlying set of a product of groups is the product of the underlying sets. It does not preserve colimits: the underlying set of the free product <code class="language-math math-inline">\mathbb{Z} * \mathbb{Z}</code> is infinite and is not the disjoint union of two copies of <code class="language-math math-inline">\mathbb{Z}</code>.</p>
 </div>
 <p><a id="prose:05-adjunctions-nar-adj-6"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -3800,7 +3876,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:06-monads-monads">monads and their algebras</a>, <a href="#sec:01-categories-basics">categories, isomorphisms and the shape of a hom-set</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>; it is in turn used by <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-localization">localization of categories</a>.</p>
 </div>
 <p><a id="sec:05-adjunctions-lcc"></a></p>
-<h3>Locally cartesian closed categories</h3>
+<h3><span class="fa-num">6.3</span> Locally cartesian closed categories</h3>
 <p><a id="prose:05-adjunctions-guide-lcc"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -3810,11 +3886,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>.</p>
 </div>
 <p><a id="sec:05-adjunctions-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">6.4</span> Modules</h3>
 <p><a id="prose:05-adjunctions-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order; the threads of the <a href="#sec:05-adjunctions-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3959,13 +4034,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:06-monads"></a></p>
-<h2>Monads</h2>
+<h2><span class="fa-num">7</span> Monads</h2>
 <p><a id="sec:06-monads-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">7.1</span> Overview</h3>
 <p><a id="prose:06-monads-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A monad on a category is an endofunctor <code class="language-math math-inline">T</code> with a unit and a multiplication satisfying the laws of a monoid. Monads encode algebraic theories: the algebras for the free-group monad on <code class="language-math math-inline">\mathbf{Set}</code> are exactly groups. Every adjunction produces a monad, and monadicity asks when the converse recovers the original category.</p>
 <p><strong>Key results.</strong> <a href="#prop:adjunction-monad">Every adjunction gives a monad</a>.</p>
 <p>A monad is an endofunctor with a unit and a multiplication. Every adjunction gives one, and algebras over a monad recover structures such as groups and modules.</p>
@@ -3974,7 +4048,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 12 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:06-monads-monads"></a></p>
-<h3>Monads and their algebras</h3>
+<h3><span class="fa-num">7.2</span> Monads and their algebras</h3>
 <p><a id="prose:06-monads-nar-monads-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -3982,7 +4056,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:monad"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>monad.</strong> A <dfn class="defterm" id="term-monad">monad</dfn> on a category <code class="language-math math-inline">\mathcal C</code> is an endofunctor <code class="language-math math-inline">T</code> with natural transformations <code class="language-math math-inline">\eta\colon 1\Rightarrow T</code> and <code class="language-math math-inline">\mu\colon T^2\Rightarrow T</code> satisfying the unit and associativity laws.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение 7.1 in this document">Определение 7.1</a> <strong>monad.</strong> A <dfn class="defterm" id="term-monad">monad</dfn> on a category <code class="language-math math-inline">\mathcal C</code> is an endofunctor <code class="language-math math-inline">T</code> with natural transformations <code class="language-math math-inline">\eta\colon 1\Rightarrow T</code> and <code class="language-math math-inline">\mu\colon T^2\Rightarrow T</code> satisfying the unit and associativity laws.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Monad#doc"><code>CategoryTheory.Monad</code></a>.</p>
 </div>
 <p><a id="prose:06-monads-nar-monads-2"></a></p>
@@ -3992,7 +4066,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-proposition" markdown="1">
 </div>
 <p><a id="prop:adjunction-monad"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#proposition" title="Every предложение in this document">Предложение</a> <strong>Every adjunction gives a monad.</strong> If <code class="language-math math-inline">F \dashv G</code> with <code class="language-math math-inline">F : \mathbf{C} \to \mathbf{D}</code>, then <code class="language-math math-inline">T = G \circ F</code> is a monad on <code class="language-math math-inline">\mathbf{C}</code>, with unit the unit of the adjunction and multiplication <code class="language-math math-inline">G \varepsilon F : GFGF \to GF</code> given by the counit. The comparison functor sends each object of <code class="language-math math-inline">\mathbf{D}</code> to a <code class="language-math math-inline">T</code>-algebra.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#proposition" title="Every предложение 7.2 in this document">Предложение 7.2</a> <strong>Every adjunction gives a monad.</strong> If <code class="language-math math-inline">F \dashv G</code> with <code class="language-math math-inline">F : \mathbf{C} \to \mathbf{D}</code>, then <code class="language-math math-inline">T = G \circ F</code> is a monad on <code class="language-math math-inline">\mathbf{C}</code>, with unit the unit of the adjunction and multiplication <code class="language-math math-inline">G \varepsilon F : GFGF \to GF</code> given by the counit. The comparison functor sends each object of <code class="language-math math-inline">\mathbf{D}</code> to a <code class="language-math math-inline">T</code>-algebra.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.Adjunction.toMonad</code>, <code>CategoryTheory.Monad.comparison</code>.</p>
 </div>
@@ -4004,7 +4078,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:list-monad"></a>
-<span class="fa-block-kind">Пример</span> <strong>The list monad and monoids.</strong> The free monoid on a set <code class="language-math math-inline">S</code> is the set of finite words in <code class="language-math math-inline">S</code>. The free-monoid ⊣ forgetful adjunction gives the monad <code class="language-math math-inline">T(S) = </code> words in <code class="language-math math-inline">S</code>, whose multiplication concatenates a word of words. An algebra for <code class="language-math math-inline">T</code> is a set <code class="language-math math-inline">A</code> with a map from words in <code class="language-math math-inline">A</code> to <code class="language-math math-inline">A</code>, compatible with concatenation, which is the same as a monoid structure on <code class="language-math math-inline">A</code>. In functional programming the same monad is the list monad.</p>
+<span class="fa-block-kind">Пример 7.3</span> <strong>The list monad and monoids.</strong> The free monoid on a set <code class="language-math math-inline">S</code> is the set of finite words in <code class="language-math math-inline">S</code>. The free-monoid ⊣ forgetful adjunction gives the monad <code class="language-math math-inline">T(S) = </code> words in <code class="language-math math-inline">S</code>, whose multiplication concatenates a word of words. An algebra for <code class="language-math math-inline">T</code> is a set <code class="language-math math-inline">A</code> with a map from words in <code class="language-math math-inline">A</code> to <code class="language-math math-inline">A</code>, compatible with concatenation, which is the same as a monoid structure on <code class="language-math math-inline">A</code>. In functional programming the same monad is the list monad.</p>
 </div>
 <p><a id="prose:06-monads-nar-monads-4"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -4020,11 +4094,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>, <a href="#sec:02-functors-and-natural-transformations-functors">functors and natural transformations</a>; it is in turn used by <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>.</p>
 </div>
 <p><a id="sec:06-monads-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">7.3</span> Modules</h3>
 <p><a id="prose:06-monads-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order; the threads of the <a href="#sec:06-monads-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -4099,20 +4172,19 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:07-monoidal-and-enriched-categories"></a></p>
-<h2>Monoidal and enriched categories</h2>
+<h2><span class="fa-num">8</span> Monoidal and enriched categories</h2>
 <p><a id="sec:07-monoidal-and-enriched-categories-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">8.1</span> Overview</h3>
 <p><a id="prose:07-monoidal-and-enriched-categories-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A monoidal category has a tensor product of objects, associative and unital up to coherent isomorphism. Enriched categories have hom-objects in a monoidal category.</p>
 <p>This chapter is part of <em>Additional structure</em>. Its order of subjects follows T. Leinster, <em>Basic Category Theory</em> (CUP 2014; arXiv:1612.09375, CC BY), Appendix; Riehl §3.7.</p>
 <p>It follows 5 threads in turn: <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>, <a href="#sec:07-monoidal-and-enriched-categories-internal">monoids, comonoids and modules inside a monoidal category</a>, <a href="#sec:07-monoidal-and-enriched-categories-enriched">enriched categories</a> and <a href="#sec:07-monoidal-and-enriched-categories-bicat">bicategories</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 161 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:07-monoidal-and-enriched-categories-monoidal"></a></p>
-<h3>Monoidal categories and functors</h3>
+<h3><span class="fa-num">8.2</span> Monoidal categories and functors</h3>
 <p><a id="prose:07-monoidal-and-enriched-categories-nar-monoidal-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -4120,7 +4192,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:coherence"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Mac Lane's coherence theorem.</strong> In the free monoidal category on a set of objects, there is at most one arrow between any two objects. Consequently any two arrows built only from associators, unitors and their inverses, between the same two objects of a monoidal category, are equal.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема 8.1 in this document">Теорема 8.1</a> <strong>Mac Lane's coherence theorem.</strong> In the free monoidal category on a set of objects, there is at most one arrow between any two objects. Consequently any two arrows built only from associators, unitors and their inverses, between the same two objects of a monoidal category, are equal.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.FreeMonoidalCategory.subsingleton_hom</code> (the <code>monoidal_coherence</code> tactic applies it).</p>
 </div>
@@ -4132,7 +4204,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:vector-tensor"></a>
-<span class="fa-block-kind">Пример</span> <strong>Re-bracketing tensor products.</strong> For vector spaces <code class="language-math math-inline">U, V, W, Z</code> there are five bracketings of <code class="language-math math-inline">U \otimes V \otimes W \otimes Z</code> and two ways to go from <code class="language-math math-inline">((U \otimes V) \otimes W) \otimes Z</code> to <code class="language-math math-inline">U \otimes (V \otimes (W \otimes Z))</code> using associators. The pentagon axiom says they agree, and coherence says no further checks are ever needed, however many factors.</p>
+<span class="fa-block-kind">Пример 8.2</span> <strong>Re-bracketing tensor products.</strong> For vector spaces <code class="language-math math-inline">U, V, W, Z</code> there are five bracketings of <code class="language-math math-inline">U \otimes V \otimes W \otimes Z</code> and two ways to go from <code class="language-math math-inline">((U \otimes V) \otimes W) \otimes Z</code> to <code class="language-math math-inline">U \otimes (V \otimes (W \otimes Z))</code> using associators. The pentagon axiom says they agree, and coherence says no further checks are ever needed, however many factors.</p>
 </div>
 <p><a id="prose:07-monoidal-and-enriched-categories-nar-monoidal-3"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -4148,7 +4220,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:07-monoidal-and-enriched-categories-internal">monoids, comonoids and modules inside a monoidal category</a>, <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>; it is in turn used by <a href="#sec:07-monoidal-and-enriched-categories-internal">monoids, comonoids and modules inside a monoidal category</a>, <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>, <a href="#sec:04-limits-and-colimits-regular">regular, extensive and adhesive categories</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-group-theory/index.html#chap:front-matter">Group theory</a> volumes.</p>
 </div>
 <p><a id="sec:07-monoidal-and-enriched-categories-braided"></a></p>
-<h3>Braided, symmetric, closed and rigid structure</h3>
+<h3><span class="fa-num">8.3</span> Braided, symmetric, closed and rigid structure</h3>
 <p><a id="prose:07-monoidal-and-enriched-categories-guide-braided"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -4158,7 +4230,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:02-functors-and-natural-transformations-functors">functors and natural transformations</a>, <a href="#sec:06-monads-monads">monads and their algebras</a>; it is in turn used by <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>, <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:04-limits-and-colimits-regular">regular, extensive and adhesive categories</a>.</p>
 </div>
 <p><a id="sec:07-monoidal-and-enriched-categories-internal"></a></p>
-<h3>Monoids, comonoids and modules inside a monoidal category</h3>
+<h3><span class="fa-num">8.4</span> Monoids, comonoids and modules inside a monoidal category</h3>
 <p><a id="prose:07-monoidal-and-enriched-categories-guide-internal"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -4168,7 +4240,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>, <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>; it is in turn used by <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:06-monads-monads">monads and their algebras</a>, <a href="#sec:07-monoidal-and-enriched-categories-bicat">bicategories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-preadd">preadditive and additive categories</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volume.</p>
 </div>
 <p><a id="sec:07-monoidal-and-enriched-categories-enriched"></a></p>
-<h3>Enriched categories</h3>
+<h3><span class="fa-num">8.5</span> Enriched categories</h3>
 <p><a id="prose:07-monoidal-and-enriched-categories-guide-enriched"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -4178,7 +4250,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>; it is in turn used by <a href="#sec:07-monoidal-and-enriched-categories-braided">braided, symmetric, closed and rigid structure</a>, <a href="#sec:02-functors-and-natural-transformations-functors">functors and natural transformations</a>, <a href="#sec:07-monoidal-and-enriched-categories-bicat">bicategories</a>.</p>
 </div>
 <p><a id="sec:07-monoidal-and-enriched-categories-bicat"></a></p>
-<h3>Bicategories</h3>
+<h3><span class="fa-num">8.6</span> Bicategories</h3>
 <p><a id="prose:07-monoidal-and-enriched-categories-guide-bicat"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -4188,11 +4260,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-categories-basics">categories, isomorphisms and the shape of a hom-set</a>, <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:01-categories-constructions">building new categories from old</a>; it is in turn used by <a href="#sec:09-sites-sheaves-and-topoi-cohomology">points, descent, hypercovers and cohomology</a>, <a href="#sec:01-categories-constructions">building new categories from old</a>, <a href="#sec:09-sites-sheaves-and-topoi-fibred">fibred categories and stacks</a>, <a href="#sec:01-categories-examples">concrete categories and first examples</a>.</p>
 </div>
 <p><a id="sec:07-monoidal-and-enriched-categories-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">8.7</span> Modules</h3>
 <p><a id="prose:07-monoidal-and-enriched-categories-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order; the threads of the <a href="#sec:07-monoidal-and-enriched-categories-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -5012,13 +5083,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:08-additive-abelian-and-triangulated-categories"></a></p>
-<h2>Additive, abelian and triangulated categories</h2>
+<h2><span class="fa-num">9</span> Additive, abelian and triangulated categories</h2>
 <p><a id="sec:08-additive-abelian-and-triangulated-categories-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">9.1</span> Overview</h3>
 <p><a id="prose:08-additive-abelian-and-triangulated-categories-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Abelian categories, introduced by Buchsbaum and by Grothendieck in his Tôhoku paper (1957), are the setting in which homological algebra works: every map has a kernel and a cokernel, and the image computed both ways agrees. The Freyd–Mitchell theorem explains why diagram chases with elements are valid in them.</p>
 <p><strong>Key results.</strong> <a href="#thm:freyd-mitchell">The Freyd–Mitchell embedding theorem</a>.</p>
 <p>Additive categories have hom-groups and biproducts. Abelian categories add kernels and cokernels, and are the setting for homological algebra.</p>
@@ -5027,7 +5097,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 201 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:08-additive-abelian-and-triangulated-categories-preadd"></a></p>
-<h3>Preadditive and additive categories</h3>
+<h3><span class="fa-num">9.2</span> Preadditive and additive categories</h3>
 <p><a id="prose:08-additive-abelian-and-triangulated-categories-guide-preadd"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -5037,7 +5107,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:01-categories-basics">categories, isomorphisms and the shape of a hom-set</a>; it is in turn used by <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-shift">shifts</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>, <a href="#sec:03-universal-properties-and-the-yoneda-lemma-generators">generators and separators</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-linear-algebra/index.html#chap:front-matter">Linear algebra</a>, <a href="../../en/mathlib-group-theory/index.html#chap:front-matter">Group theory</a> volumes.</p>
 </div>
 <p><a id="sec:08-additive-abelian-and-triangulated-categories-abelian"></a></p>
-<h3>Abelian categories</h3>
+<h3><span class="fa-num">9.3</span> Abelian categories</h3>
 <p><a id="prose:08-additive-abelian-and-triangulated-categories-nar-abelian-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -5045,7 +5115,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:abelian-category"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>abelian category.</strong> An <dfn class="defterm" id="term-abelian-category">abelian category</dfn> is a preadditive category with finite products and coproducts, kernels and cokernels, in which every monomorphism is a kernel and every epimorphism is a cokernel.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#definition" title="Every определение 9.1 in this document">Определение 9.1</a> <strong>abelian category.</strong> An <dfn class="defterm" id="term-abelian-category">abelian category</dfn> is a preadditive category with finite products and coproducts, kernels and cokernels, in which every monomorphism is a kernel and every epimorphism is a cokernel.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.Abelian#doc"><code>CategoryTheory.Abelian</code></a>.</p>
 </div>
 <p><a id="prose:08-additive-abelian-and-triangulated-categories-nar-abelian-2"></a></p>
@@ -5055,7 +5125,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:free-ab-not-abelian"></a>
-<span class="fa-block-kind">Пример</span> <strong>Free abelian groups do not form an abelian category.</strong> In the category of free abelian groups, the map <code class="language-math math-inline">2 : \mathbb{Z} \to \mathbb{Z}</code> is a monomorphism and an epimorphism (any map <code class="language-math math-inline">g</code> with <code class="language-math math-inline">g \circ 2 = 0</code> into a torsion-free group is <code class="language-math math-inline">0</code>), but not an isomorphism. In an abelian category a map that is both mono and epi is an isomorphism, so this category is not abelian. In all abelian groups the cokernel <code class="language-math math-inline">\mathbb{Z}/2</code> exists and <code class="language-math math-inline">2</code> is not epi.</p>
+<span class="fa-block-kind">Пример 9.2</span> <strong>Free abelian groups do not form an abelian category.</strong> In the category of free abelian groups, the map <code class="language-math math-inline">2 : \mathbb{Z} \to \mathbb{Z}</code> is a monomorphism and an epimorphism (any map <code class="language-math math-inline">g</code> with <code class="language-math math-inline">g \circ 2 = 0</code> into a torsion-free group is <code class="language-math math-inline">0</code>), but not an isomorphism. In an abelian category a map that is both mono and epi is an isomorphism, so this category is not abelian. In all abelian groups the cokernel <code class="language-math math-inline">\mathbb{Z}/2</code> exists and <code class="language-math math-inline">2</code> is not epi.</p>
 </div>
 <p><a id="prose:08-additive-abelian-and-triangulated-categories-nar-abelian-3"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -5064,7 +5134,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:freyd-mitchell"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>The Freyd–Mitchell embedding theorem.</strong> For every abelian category <code class="language-math math-inline">\mathbf{A}</code> there is a ring <code class="language-math math-inline">R</code> and a functor <code class="language-math math-inline">\mathbf{A} \to R\text{-}\mathbf{Mod}</code> that is full, faithful and exact. Mathlib proves it for all abelian categories, not only small ones, by enlarging the universe.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема 9.3 in this document">Теорема 9.3</a> <strong>The Freyd–Mitchell embedding theorem.</strong> For every abelian category <code class="language-math math-inline">\mathbf{A}</code> there is a ring <code class="language-math math-inline">R</code> and a functor <code class="language-math math-inline">\mathbf{A} \to R\text{-}\mathbf{Mod}</code> that is full, faithful and exact. Mathlib proves it for all abelian categories, not only small ones, by enlarging the universe.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.Abelian.FreydMitchell.functor</code> with its <code>Full</code>, <code>Faithful</code> and exactness instances.</p>
 </div>
@@ -5083,7 +5153,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:08-additive-abelian-and-triangulated-categories-preadd">preadditive and additive categories</a>, <a href="#sec:01-categories-objprop">properties of objects as subcategories</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>; it is in turn used by <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>, <a href="#sec:03-universal-properties-and-the-yoneda-lemma-generators">generators and separators</a>, <a href="#sec:09-sites-sheaves-and-topoi-sheaves">sheaves and sheafification</a>, <a href="#sec:01-categories-karoubi">idempotents and the Karoubi envelope</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
 </div>
 <p><a id="sec:08-additive-abelian-and-triangulated-categories-graded"></a></p>
-<h3>Graded and filtered objects</h3>
+<h3><span class="fa-num">9.4</span> Graded and filtered objects</h3>
 <p><a id="prose:08-additive-abelian-and-triangulated-categories-guide-graded"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -5093,7 +5163,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-morprop">classes of morphisms, lifting properties and the small object argument</a>, <a href="#sec:03-universal-properties-and-the-yoneda-lemma-subobjects">subobjects and subfunctors</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-shift">shifts</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
 </div>
 <p><a id="sec:08-additive-abelian-and-triangulated-categories-shift"></a></p>
-<h3>Shifts</h3>
+<h3><span class="fa-num">9.5</span> Shifts</h3>
 <p><a id="prose:08-additive-abelian-and-triangulated-categories-guide-shift"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -5103,7 +5173,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:08-additive-abelian-and-triangulated-categories-preadd">preadditive and additive categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-localization">localization of categories</a>, <a href="#sec:07-monoidal-and-enriched-categories-monoidal">monoidal categories and functors</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>; it is in turn used by <a href="#sec:08-additive-abelian-and-triangulated-categories-triangulated">triangulated categories and t-structures</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-localization">localization of categories</a>, <a href="#sec:01-categories-objprop">properties of objects as subcategories</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volume.</p>
 </div>
 <p><a id="sec:08-additive-abelian-and-triangulated-categories-triangulated"></a></p>
-<h3>Triangulated categories and t-structures</h3>
+<h3><span class="fa-num">9.6</span> Triangulated categories and t-structures</h3>
 <p><a id="prose:08-additive-abelian-and-triangulated-categories-guide-triangulated"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -5113,7 +5183,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-categories-objprop">properties of objects as subcategories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-shift">shifts</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-preadd">preadditive and additive categories</a>; it is in turn used by <a href="#sec:02-functors-and-natural-transformations-kan">Kan extensions and derived functors</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-localization">localization of categories</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-shift">shifts</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
 </div>
 <p><a id="sec:08-additive-abelian-and-triangulated-categories-localization"></a></p>
-<h3>Localization of categories</h3>
+<h3><span class="fa-num">9.7</span> Localization of categories</h3>
 <p><a id="prose:08-additive-abelian-and-triangulated-categories-guide-localization"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -5123,11 +5193,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-functors-and-natural-transformations-kan">Kan extensions and derived functors</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:04-limits-and-colimits-morprop">classes of morphisms, lifting properties and the small object argument</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>; it is in turn used by <a href="#sec:02-functors-and-natural-transformations-kan">Kan extensions and derived functors</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-shift">shifts</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>, <a href="#sec:09-sites-sheaves-and-topoi-sheaves">sheaves and sheafification</a>; it draws on the <a href="../../en/mathlib-algebraic-topology/index.html#chap:front-matter">Algebraic topology</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
 </div>
 <p><a id="sec:08-additive-abelian-and-triangulated-categories-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">9.8</span> Modules</h3>
 <p><a id="prose:08-additive-abelian-and-triangulated-categories-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order; the threads of the <a href="#sec:08-additive-abelian-and-triangulated-categories-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -6147,13 +6216,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:09-sites-sheaves-and-topoi"></a></p>
-<h2>Sites, sheaves and topoi</h2>
+<h2><span class="fa-num">10</span> Sites, sheaves and topoi</h2>
 <p><a id="sec:09-sites-sheaves-and-topoi-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">10.1</span> Overview</h3>
 <p><a id="prose:09-sites-sheaves-and-topoi-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A sheaf assigns data to the open sets of a space so that compatible local data glue uniquely. Grothendieck replaced open covers by covering families in any category, a <em>site</em>, which made sheaf cohomology available in algebraic geometry. Categories of sheaves on a site are the Grothendieck topoi.</p>
 <p><strong>Key results.</strong> <a href="#thm:sheafification">Sheafification is left adjoint to inclusion</a>.</p>
 <p>A Grothendieck topology on a category says which families of maps are covers. Sheaves on a site generalise sheaves on a space and form a topos.</p>
@@ -6162,7 +6230,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 142 modules of <code>Mathlib.CategoryTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:09-sites-sheaves-and-topoi-sites"></a></p>
-<h3>Sieves, Grothendieck topologies and sites</h3>
+<h3><span class="fa-num">10.2</span> Sieves, Grothendieck topologies and sites</h3>
 <p><a id="prose:09-sites-sheaves-and-topoi-guide-sites"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -6172,7 +6240,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:09-sites-sheaves-and-topoi-sheaves">sheaves and sheafification</a>, <a href="#sec:04-limits-and-colimits-regular">regular, extensive and adhesive categories</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:09-sites-sheaves-and-topoi-functoriality">morphisms of sites</a>; it is in turn used by <a href="#sec:09-sites-sheaves-and-topoi-sheaves">sheaves and sheafification</a>, <a href="#sec:09-sites-sheaves-and-topoi-functoriality">morphisms of sites</a>, <a href="#sec:09-sites-sheaves-and-topoi-cohomology">points, descent, hypercovers and cohomology</a>, <a href="#sec:04-limits-and-colimits-morprop">classes of morphisms, lifting properties and the small object argument</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-logic/index.html#chap:front-matter">Logic</a>, <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volumes.</p>
 </div>
 <p><a id="sec:09-sites-sheaves-and-topoi-sheaves"></a></p>
-<h3>Sheaves and sheafification</h3>
+<h3><span class="fa-num">10.3</span> Sheaves and sheafification</h3>
 <p><a id="prose:09-sites-sheaves-and-topoi-nar-sheaves-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -6180,7 +6248,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:sheafification"></a>
-<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема in this document">Теорема</a> <strong>Sheafification is left adjoint to inclusion.</strong> For a site <code class="language-math math-inline">(\mathbf{C}, J)</code> and a suitable target category <code class="language-math math-inline">\mathbf{A}</code>, the inclusion of sheaves into presheaves has a left adjoint, sheafification.</p>
+<a class="fa-block-kind" href="../../en/mathlib-category-theory/assets/#theorem" title="Every теорема 10.1 in this document">Теорема 10.1</a> <strong>Sheafification is left adjoint to inclusion.</strong> For a site <code class="language-math math-inline">(\mathbf{C}, J)</code> and a suitable target category <code class="language-math math-inline">\mathbf{A}</code>, the inclusion of sheaves into presheaves has a left adjoint, sheafification.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.sheafificationAdjunction</code>.</p>
 </div>
@@ -6192,7 +6260,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:constant-presheaf"></a>
-<span class="fa-block-kind">Пример</span> <strong>The constant presheaf is not a sheaf.</strong> On a space with two disjoint nonempty open sets <code class="language-math math-inline">U, V</code>, the constant presheaf with value <code class="language-math math-inline">\{0, 1\}</code> assigns <code class="language-math math-inline">\{0,1\}</code> to <code class="language-math math-inline">U \cup V</code>, but the sections <code class="language-math math-inline">0</code> on <code class="language-math math-inline">U</code> and <code class="language-math math-inline">1</code> on <code class="language-math math-inline">V</code> are compatible (they agree on <code class="language-math math-inline">U \cap V = \emptyset</code>) and do not glue. Sheafification repairs this: the constant sheaf assigns to an open set the locally constant functions to <code class="language-math math-inline">\{0, 1\}</code>, of which there are four on <code class="language-math math-inline">U \cup V</code>.</p>
+<span class="fa-block-kind">Пример 10.2</span> <strong>The constant presheaf is not a sheaf.</strong> On a space with two disjoint nonempty open sets <code class="language-math math-inline">U, V</code>, the constant presheaf with value <code class="language-math math-inline">\{0, 1\}</code> assigns <code class="language-math math-inline">\{0,1\}</code> to <code class="language-math math-inline">U \cup V</code>, but the sections <code class="language-math math-inline">0</code> on <code class="language-math math-inline">U</code> and <code class="language-math math-inline">1</code> on <code class="language-math math-inline">V</code> are compatible (they agree on <code class="language-math math-inline">U \cap V = \emptyset</code>) and do not glue. Sheafification repairs this: the constant sheaf assigns to an open set the locally constant functions to <code class="language-math math-inline">\{0, 1\}</code>, of which there are four on <code class="language-math math-inline">U \cup V</code>.</p>
 </div>
 <p><a id="prose:09-sites-sheaves-and-topoi-nar-sheaves-3"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -6208,7 +6276,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:09-sites-sheaves-and-topoi-sites">sieves, Grothendieck topologies and sites</a>, <a href="#sec:09-sites-sheaves-and-topoi-functoriality">morphisms of sites</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:04-limits-and-colimits-preserves">functors preserving, reflecting and creating limits</a>; it is in turn used by <a href="#sec:09-sites-sheaves-and-topoi-sites">sieves, Grothendieck topologies and sites</a>, <a href="#sec:09-sites-sheaves-and-topoi-cohomology">points, descent, hypercovers and cohomology</a>, <a href="#sec:09-sites-sheaves-and-topoi-functoriality">morphisms of sites</a>, <a href="#sec:08-additive-abelian-and-triangulated-categories-abelian">abelian categories</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volume.</p>
 </div>
 <p><a id="sec:09-sites-sheaves-and-topoi-functoriality"></a></p>
-<h3>Morphisms of sites</h3>
+<h3><span class="fa-num">10.4</span> Morphisms of sites</h3>
 <p><a id="prose:09-sites-sheaves-and-topoi-guide-functoriality"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -6218,7 +6286,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:09-sites-sheaves-and-topoi-sites">sieves, Grothendieck topologies and sites</a>, <a href="#sec:09-sites-sheaves-and-topoi-sheaves">sheaves and sheafification</a>, <a href="#sec:05-adjunctions-adj">adjunctions</a>, <a href="#sec:02-functors-and-natural-transformations-kan">Kan extensions and derived functors</a>; it is in turn used by <a href="#sec:09-sites-sheaves-and-topoi-sheaves">sheaves and sheafification</a>, <a href="#sec:09-sites-sheaves-and-topoi-sites">sieves, Grothendieck topologies and sites</a>, <a href="#sec:09-sites-sheaves-and-topoi-cohomology">points, descent, hypercovers and cohomology</a>.</p>
 </div>
 <p><a id="sec:09-sites-sheaves-and-topoi-cohomology"></a></p>
-<h3>Points, descent, hypercovers and cohomology</h3>
+<h3><span class="fa-num">10.5</span> Points, descent, hypercovers and cohomology</h3>
 <p><a id="prose:09-sites-sheaves-and-topoi-guide-cohomology"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -6228,7 +6296,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:09-sites-sheaves-and-topoi-sheaves">sheaves and sheafification</a>, <a href="#sec:07-monoidal-and-enriched-categories-bicat">bicategories</a>, <a href="#sec:09-sites-sheaves-and-topoi-sites">sieves, Grothendieck topologies and sites</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>; it is in turn used by <a href="#sec:09-sites-sheaves-and-topoi-sites">sieves, Grothendieck topologies and sites</a>, <a href="#sec:01-categories-objprop">properties of objects as subcategories</a>, <a href="#sec:04-limits-and-colimits-morprop">classes of morphisms, lifting properties and the small object argument</a>, <a href="#sec:09-sites-sheaves-and-topoi-functoriality">morphisms of sites</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-algebraic-topology/index.html#chap:front-matter">Algebraic topology</a> volumes.</p>
 </div>
 <p><a id="sec:09-sites-sheaves-and-topoi-fibred"></a></p>
-<h3>Fibred categories and stacks</h3>
+<h3><span class="fa-num">10.6</span> Fibred categories and stacks</h3>
 <p><a id="prose:09-sites-sheaves-and-topoi-guide-fibred"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -6238,7 +6306,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:07-monoidal-and-enriched-categories-bicat">bicategories</a>, <a href="#sec:02-functors-and-natural-transformations-functors">functors and natural transformations</a>, <a href="#sec:02-functors-and-natural-transformations-comma">comma categories, slices and elements</a>, <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>.</p>
 </div>
 <p><a id="sec:09-sites-sheaves-and-topoi-galois"></a></p>
-<h3>Galois categories</h3>
+<h3><span class="fa-num">10.7</span> Galois categories</h3>
 <p><a id="prose:09-sites-sheaves-and-topoi-guide-galois"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -6248,11 +6316,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-limits-and-colimits-cones">cones, limits and how to have them</a>, <a href="#sec:04-limits-and-colimits-shapes">special shapes</a>, <a href="#sec:02-functors-and-natural-transformations-action">actions, centres and other functor-valued structures</a>, <a href="#sec:01-categories-objprop">properties of objects as subcategories</a>; it draws on the <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
 </div>
 <p><a id="sec:09-sites-sheaves-and-topoi-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">10.8</span> Modules</h3>
 <p><a id="prose:09-sites-sheaves-and-topoi-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order; the threads of the <a href="#sec:09-sites-sheaves-and-topoi-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -6977,24 +7044,22 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:category-theory-back-matter"></a></p>
-<h2>Further directions and references</h2>
+<h2><span class="fa-num">11</span> Further directions and references</h2>
 <p><a id="sec:category-theory-further"></a></p>
-<h3>Further directions</h3>
+<h3><span class="fa-num">11.1</span> Further directions</h3>
 <p><a id="prose:category-theory-further"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Further directions.</strong></p>
 <p><strong>Higher categories.</strong> Much modern use of category theory is in <code class="language-math math-inline">\infty</code>-categories (Joyal, Lurie), where composition is associative only up to coherent homotopy. Mathlib has the beginnings, in the Algebraic Topology library (<code>Mathlib.AlgebraicTopology.Quasicategory</code>: quasicategories, nerves, inner fibrations), but not the <code class="language-math math-inline">\infty</code>-categorical Yoneda lemma or adjoint functor theorems at revision <code>22d79a1</code>.</p>
 <p><strong>Coherence beyond monoidal categories.</strong> Coherence for braided and symmetric monoidal categories (Joyal–Street 1993) says which diagrams commute; unlike the monoidal case, not all of them do, and the answer involves the braid groups.</p>
 <p><strong>Elementary topoi.</strong> Lawvere and Tierney's elementary topoi axiomatise categories of sheaves by a subobject classifier. Mathlib defines subobject classifiers (<code>Mathlib.CategoryTheory.Subobject.Classifier</code>); the internal logic of a topos is a natural next step.</p>
 <p>No open conjecture of category theory is stated as settled here.</p>
 </div>
 <p><a id="sec:category-theory-references"></a></p>
-<h3>References</h3>
+<h3><span class="fa-num">11.2</span> References</h3>
 <p><a id="prose:category-theory-references"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>References.</strong></p>
 <ul>
 <li>D. A. Buchsbaum, Exact categories and duality. <em>Trans. AMS</em> 80 (1955), 1–34.</li>
 <li>S. Eilenberg and S. Mac Lane, General theory of natural equivalences. <em>Trans. AMS</em> 58 (1945), 231–294.</li>

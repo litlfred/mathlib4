@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -94,7 +171,8 @@ addEventListener("DOMContentLoaded", () => {
   .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
 </style>
 
-<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-18bcnhs5he8.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-16r49u0jpy.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -103,23 +181,30 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-18bcnhs5he8"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-16r49u0jpy"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <h1>Ring Theory</h1>
-<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-ring-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-ring-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-ring-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-ring-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-ring-theory/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/mathlib-ring-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
-<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 9 of 39 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>3ede4e14de</code>)</span></p>
+</div>
 <nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">Вводная часть</a><ol><li><a href="#sec:introduction">Введение</a></li></ol></li><li><a href="#chap:01-subrings-ideals-and-quotients">Subrings, ideals and quotients</a><ol><li><a href="#sec:01-subrings-ideals-and-quotients-overview">Overview</a></li><li><a href="#sec:01-subrings-ideals-and-quotients-definitions">Definitions</a></li><li><a href="#sec:01-subrings-ideals-and-quotients-modules">Modules</a></li></ol></li><li><a href="#chap:02-factorisation">Factorisation</a><ol><li><a href="#sec:02-factorisation-overview">Overview</a></li><li><a href="#sec:02-factorisation-definitions">Definitions</a></li><li><a href="#sec:02-factorisation-modules">Modules</a></li></ol></li><li><a href="#chap:03-algebras-adjunction-and-towers">Algebras, adjunction and towers</a><ol><li><a href="#sec:03-algebras-adjunction-and-towers-overview">Overview</a></li><li><a href="#sec:03-algebras-adjunction-and-towers-modules">Modules</a></li></ol></li><li><a href="#chap:04-polynomials-and-power-series">Polynomials and power series</a><ol><li><a href="#sec:04-polynomials-and-power-series-overview">Overview</a></li><li><a href="#sec:04-polynomials-and-power-series-modules">Modules</a></li></ol></li><li><a href="#chap:05-coalgebras-bialgebras-and-hopf-algebras">Coalgebras, bialgebras and Hopf algebras</a><ol><li><a href="#sec:05-coalgebras-bialgebras-and-hopf-algebras-overview">Overview</a></li><li><a href="#sec:05-coalgebras-bialgebras-and-hopf-algebras-modules">Modules</a></li></ol></li><li><a href="#chap:06-graded-and-filtered-algebras">Graded and filtered algebras</a><ol><li><a href="#sec:06-graded-and-filtered-algebras-overview">Overview</a></li><li><a href="#sec:06-graded-and-filtered-algebras-modules">Modules</a></li></ol></li><li><a href="#chap:07-flat-modules">Flat modules</a><ol><li><a href="#sec:07-flat-modules-overview">Overview</a></li><li><a href="#sec:07-flat-modules-modules">Modules</a></li></ol></li><li><a href="#chap:08-localisation">Localisation</a><ol><li><a href="#sec:08-localisation-overview">Overview</a></li><li><a href="#sec:08-localisation-definitions">Definitions</a></li><li><a href="#sec:08-localisation-modules">Modules</a></li></ol></li><li><a href="#chap:09-integral-extensions">Integral extensions</a><ol><li><a href="#sec:09-integral-extensions-overview">Overview</a></li><li><a href="#sec:09-integral-extensions-definitions">Definitions</a></li><li><a href="#sec:09-integral-extensions-modules">Modules</a></li></ol></li><li><a href="#chap:10-valuations">Valuations</a><ol><li><a href="#sec:10-valuations-overview">Overview</a></li><li><a href="#sec:10-valuations-definitions">Definitions</a></li><li><a href="#sec:10-valuations-modules">Modules</a></li></ol></li><li><a href="#chap:11-divisors-and-dedekind-domains">Divisors and Dedekind domains</a><ol><li><a href="#sec:11-divisors-and-dedekind-domains-overview">Overview</a></li><li><a href="#sec:11-divisors-and-dedekind-domains-definitions">Definitions</a></li><li><a href="#sec:11-divisors-and-dedekind-domains-modules">Modules</a></li></ol></li><li><a href="#chap:12-dimension">Dimension</a><ol><li><a href="#sec:12-dimension-overview">Overview</a></li><li><a href="#sec:12-dimension-modules">Modules</a></li></ol></li><li><a href="#chap:13-depth-and-regularity">Depth and regularity</a><ol><li><a href="#sec:13-depth-and-regularity-overview">Overview</a></li><li><a href="#sec:13-depth-and-regularity-modules">Modules</a></li></ol></li><li><a href="#chap:14-derivations-and-differentials">Derivations and differentials</a><ol><li><a href="#sec:14-derivations-and-differentials-overview">Overview</a></li><li><a href="#sec:14-derivations-and-differentials-modules">Modules</a></li></ol></li><li><a href="#chap:15-tale-smooth-and-unramified-algebras">Étale, smooth and unramified algebras</a><ol><li><a href="#sec:15-tale-smooth-and-unramified-algebras-overview">Overview</a></li><li><a href="#sec:15-tale-smooth-and-unramified-algebras-modules">Modules</a></li></ol></li></ol>
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Вводная часть</a></summary><ol><li><a href="#sec:introduction"><span class="fa-num">1.1</span> Введение</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-subrings-ideals-and-quotients"><span class="fa-num">2</span> Subrings, ideals and quotients</a></summary><ol><li><a href="#sec:01-subrings-ideals-and-quotients-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-subrings-ideals-and-quotients-definitions"><span class="fa-num">2.2</span> Definitions</a></li><li><a href="#sec:01-subrings-ideals-and-quotients-modules"><span class="fa-num">2.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-factorisation"><span class="fa-num">3</span> Factorisation</a></summary><ol><li><a href="#sec:02-factorisation-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-factorisation-definitions"><span class="fa-num">3.2</span> Definitions</a></li><li><a href="#sec:02-factorisation-modules"><span class="fa-num">3.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-algebras-adjunction-and-towers"><span class="fa-num">4</span> Algebras, adjunction and towers</a></summary><ol><li><a href="#sec:03-algebras-adjunction-and-towers-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-algebras-adjunction-and-towers-modules"><span class="fa-num">4.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-polynomials-and-power-series"><span class="fa-num">5</span> Polynomials and power series</a></summary><ol><li><a href="#sec:04-polynomials-and-power-series-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-polynomials-and-power-series-modules"><span class="fa-num">5.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-coalgebras-bialgebras-and-hopf-algebras"><span class="fa-num">6</span> Coalgebras, bialgebras and Hopf algebras</a></summary><ol><li><a href="#sec:05-coalgebras-bialgebras-and-hopf-algebras-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-coalgebras-bialgebras-and-hopf-algebras-modules"><span class="fa-num">6.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-graded-and-filtered-algebras"><span class="fa-num">7</span> Graded and filtered algebras</a></summary><ol><li><a href="#sec:06-graded-and-filtered-algebras-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-graded-and-filtered-algebras-modules"><span class="fa-num">7.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-flat-modules"><span class="fa-num">8</span> Flat modules</a></summary><ol><li><a href="#sec:07-flat-modules-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-flat-modules-modules"><span class="fa-num">8.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-localisation"><span class="fa-num">9</span> Localisation</a></summary><ol><li><a href="#sec:08-localisation-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-localisation-definitions"><span class="fa-num">9.2</span> Definitions</a></li><li><a href="#sec:08-localisation-modules"><span class="fa-num">9.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-integral-extensions"><span class="fa-num">10</span> Integral extensions</a></summary><ol><li><a href="#sec:09-integral-extensions-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-integral-extensions-definitions"><span class="fa-num">10.2</span> Definitions</a></li><li><a href="#sec:09-integral-extensions-modules"><span class="fa-num">10.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-valuations"><span class="fa-num">11</span> Valuations</a></summary><ol><li><a href="#sec:10-valuations-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-valuations-definitions"><span class="fa-num">11.2</span> Definitions</a></li><li><a href="#sec:10-valuations-modules"><span class="fa-num">11.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-divisors-and-dedekind-domains"><span class="fa-num">12</span> Divisors and Dedekind domains</a></summary><ol><li><a href="#sec:11-divisors-and-dedekind-domains-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-divisors-and-dedekind-domains-definitions"><span class="fa-num">12.2</span> Definitions</a></li><li><a href="#sec:11-divisors-and-dedekind-domains-modules"><span class="fa-num">12.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:12-dimension"><span class="fa-num">13</span> Dimension</a></summary><ol><li><a href="#sec:12-dimension-overview"><span class="fa-num">13.1</span> Overview</a></li><li><a href="#sec:12-dimension-modules"><span class="fa-num">13.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:13-depth-and-regularity"><span class="fa-num">14</span> Depth and regularity</a></summary><ol><li><a href="#sec:13-depth-and-regularity-overview"><span class="fa-num">14.1</span> Overview</a></li><li><a href="#sec:13-depth-and-regularity-modules"><span class="fa-num">14.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:14-derivations-and-differentials"><span class="fa-num">15</span> Derivations and differentials</a></summary><ol><li><a href="#sec:14-derivations-and-differentials-overview"><span class="fa-num">15.1</span> Overview</a></li><li><a href="#sec:14-derivations-and-differentials-modules"><span class="fa-num">15.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:15-tale-smooth-and-unramified-algebras"><span class="fa-num">16</span> Étale, smooth and unramified algebras</a></summary><ol><li><a href="#sec:15-tale-smooth-and-unramified-algebras-overview"><span class="fa-num">16.1</span> Overview</a></li><li><a href="#sec:15-tale-smooth-and-unramified-algebras-modules"><span class="fa-num">16.2</span> Modules</a></li></ol></details></li></ol>
+</details>
 </nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-ring-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-ring-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-ring-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-ring-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-ring-theory/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/mathlib-ring-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 8 of 39 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>Вводная часть</h2>
+<h2><span class="fa-num">1</span> Вводная часть</h2>
 <p><a id="sec:introduction"></a></p>
-<h3>Введение</h3>
-<p><a id="prose:introduction"></a>
-<strong>Введение.</strong></p>
+<h3><span class="fa-num">1.1</span> Введение</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
 <p>This volume narrates Mathlib's <code>RingTheory</code> library at revision <code>22d79a1</code>: 736 modules arranged in 15 chapters.</p>
 <p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
 <p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
@@ -130,14 +215,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </ul>
 <p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/RingTheory/structure.md"><code>folio/RingTheory/structure.md</code></a>.</p>
 <p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+</div>
 <p><a id="chap:01-subrings-ideals-and-quotients"></a></p>
-<h2>Subrings, ideals and quotients</h2>
+<h2><span class="fa-num">2</span> Subrings, ideals and quotients</h2>
 <p><a id="sec:01-subrings-ideals-and-quotients-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-subrings-ideals-and-quotients-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>An ideal is a submodule of a ring over itself, and the quotient by an ideal is again a ring. Prime and maximal ideals are the ones whose quotients are domains and fields.</p>
 <p>This chapter is part of <em>Rings and ideals</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §8.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -150,28 +235,27 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 231 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:01-subrings-ideals-and-quotients-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">2.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:ideal"></a>
-<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>ideal.</strong> A (left) <dfn class="defterm" id="term-ideal">ideal</dfn> of a ring <code class="language-math math-inline">R</code> is an additive subgroup <code class="language-math math-inline">I</code> with <code class="language-math math-inline">rx\in I</code> for all <code class="language-math math-inline">r\in R</code> and <code class="language-math math-inline">x\in I</code>, that is, a submodule of <code class="language-math math-inline">R</code> over itself.</p>
+<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение 2.1 in this document">Определение 2.1</a> <strong>ideal.</strong> A (left) <dfn class="defterm" id="term-ideal">ideal</dfn> of a ring <code class="language-math math-inline">R</code> is an additive subgroup <code class="language-math math-inline">I</code> with <code class="language-math math-inline">rx\in I</code> for all <code class="language-math math-inline">r\in R</code> and <code class="language-math math-inline">x\in I</code>, that is, a submodule of <code class="language-math math-inline">R</code> over itself.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ideal#doc"><code>Ideal</code></a>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:prime-ideal"></a>
-<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>prime ideal.</strong> An ideal <code class="language-math math-inline">P\neq R</code> of a commutative ring is a <dfn class="defterm" id="term-prime-ideal">prime ideal</dfn> if <code class="language-math math-inline">ab\in P</code> implies <code class="language-math math-inline">a\in P</code> or <code class="language-math math-inline">b\in P</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение 2.2 in this document">Определение 2.2</a> <strong>prime ideal.</strong> An ideal <code class="language-math math-inline">P\neq R</code> of a commutative ring is a <dfn class="defterm" id="term-prime-ideal">prime ideal</dfn> if <code class="language-math math-inline">ab\in P</code> implies <code class="language-math math-inline">a\in P</code> or <code class="language-math math-inline">b\in P</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ideal.IsPrime#doc"><code>Ideal.IsPrime</code></a>.</p>
 </div>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:maximal-ideal"></a>
-<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>maximal ideal.</strong> An ideal <code class="language-math math-inline">\mathfrak m\neq R</code> is a <dfn class="defterm" id="term-maximal-ideal">maximal ideal</dfn> if no ideal lies strictly between <code class="language-math math-inline">\mathfrak m</code> and <code class="language-math math-inline">R</code>. Then <code class="language-math math-inline">R/\mathfrak m</code> is a field.</p>
+<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение 2.3 in this document">Определение 2.3</a> <strong>maximal ideal.</strong> An ideal <code class="language-math math-inline">\mathfrak m\neq R</code> is a <dfn class="defterm" id="term-maximal-ideal">maximal ideal</dfn> if no ideal lies strictly between <code class="language-math math-inline">\mathfrak m</code> and <code class="language-math math-inline">R</code>. Then <code class="language-math math-inline">R/\mathfrak m</code> is a field.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Ideal.IsMaximal#doc"><code>Ideal.IsMaximal</code></a>.</p>
 </div>
 <p><a id="sec:01-subrings-ideals-and-quotients-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.3</span> Modules</h3>
 <p><a id="prose:01-subrings-ideals-and-quotients-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1341,13 +1425,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:02-factorisation"></a></p>
-<h2>Factorisation</h2>
+<h2><span class="fa-num">3</span> Factorisation</h2>
 <p><a id="sec:02-factorisation-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-factorisation-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>In a unique factorisation domain every nonzero non-unit is a product of irreducibles, unique up to order and units. Principal ideal domains are unique factorisation domains, and Noetherian rings are those whose ideals are finitely generated.</p>
 <p>This chapter is part of <em>Rings and ideals</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VII, §1; AC chap. VII, §3.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1360,18 +1443,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 19 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:02-factorisation-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">3.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:noetherian-ring"></a>
-<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>Noetherian ring.</strong> A commutative ring is a <dfn class="defterm" id="term-noetherian-ring">Noetherian ring</dfn> if every ideal is finitely generated, or equivalently, every increasing chain of ideals is eventually constant.</p>
+<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение 3.1 in this document">Определение 3.1</a> <strong>Noetherian ring.</strong> A commutative ring is a <dfn class="defterm" id="term-noetherian-ring">Noetherian ring</dfn> if every ideal is finitely generated, or equivalently, every increasing chain of ideals is eventually constant.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsNoetherianRing#doc"><code>IsNoetherianRing</code></a>.</p>
 </div>
 <p><a id="sec:02-factorisation-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.3</span> Modules</h3>
 <p><a id="prose:02-factorisation-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1481,13 +1563,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:03-algebras-adjunction-and-towers"></a></p>
-<h2>Algebras, adjunction and towers</h2>
+<h2><span class="fa-num">4</span> Algebras, adjunction and towers</h2>
 <p><a id="sec:03-algebras-adjunction-and-towers-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-algebras-adjunction-and-towers-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>An algebra <code class="language-math math-inline">B</code> over <code class="language-math math-inline">A</code> can be generated by adjoining elements, and algebras can be stacked in towers <code class="language-math math-inline">A\to B\to C</code> whose properties combine.</p>
 <p>This chapter is part of <em>Algebras over a ring</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. III, §1.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1500,11 +1581,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 55 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:03-algebras-adjunction-and-towers-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.2</span> Modules</h3>
 <p><a id="prose:03-algebras-adjunction-and-towers-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1794,13 +1874,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:04-polynomials-and-power-series"></a></p>
-<h2>Polynomials and power series</h2>
+<h2><span class="fa-num">5</span> Polynomials and power series</h2>
 <p><a id="sec:04-polynomials-and-power-series-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">5.1</span> Overview</h3>
 <p><a id="prose:04-polynomials-and-power-series-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Polynomial rings and formal power series rings are studied as rings: Hilbert's basis theorem, irreducibility criteria and Gauss's lemma.</p>
 <p>This chapter is part of <em>Algebras over a ring</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IV.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1813,11 +1892,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 144 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:04-polynomials-and-power-series-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">5.2</span> Modules</h3>
 <p><a id="prose:04-polynomials-and-power-series-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -2552,13 +2630,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:05-coalgebras-bialgebras-and-hopf-algebras"></a></p>
-<h2>Coalgebras, bialgebras and Hopf algebras</h2>
+<h2><span class="fa-num">6</span> Coalgebras, bialgebras and Hopf algebras</h2>
 <p><a id="sec:05-coalgebras-bialgebras-and-hopf-algebras-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">6.1</span> Overview</h3>
 <p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A coalgebra is the dual notion to an algebra, with a comultiplication and a counit. A Hopf algebra combines both structures with an antipode.</p>
 <p>This chapter is part of <em>Algebras over a ring</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. III, §11.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -2571,11 +2648,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 30 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:05-coalgebras-bialgebras-and-hopf-algebras-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">6.2</span> Modules</h3>
 <p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -2740,13 +2816,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:06-graded-and-filtered-algebras"></a></p>
-<h2>Graded and filtered algebras</h2>
+<h2><span class="fa-num">7</span> Graded and filtered algebras</h2>
 <p><a id="sec:06-graded-and-filtered-algebras-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">7.1</span> Overview</h3>
 <p><a id="prose:06-graded-and-filtered-algebras-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A graded algebra is a direct sum of pieces indexed by a monoid, with multiplication adding degrees. A filtration is the corresponding increasing family of subspaces.</p>
 <p>This chapter is part of <em>Algebras over a ring</em>. Its order of subjects follows Bourbaki, <em>Algèbre commutative</em>, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. III, §1–§2.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -2759,11 +2834,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 32 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:06-graded-and-filtered-algebras-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">7.2</span> Modules</h3>
 <p><a id="prose:06-graded-and-filtered-algebras-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -2938,13 +3012,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:07-flat-modules"></a></p>
-<h2>Flat modules</h2>
+<h2><span class="fa-num">8</span> Flat modules</h2>
 <p><a id="sec:07-flat-modules-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">8.1</span> Overview</h3>
 <p><a id="prose:07-flat-modules-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A module is flat when tensoring with it preserves injective maps. Flatness is the algebraic expression of a family varying continuously.</p>
 <p>This chapter is part of <em>Commutative algebra (Bourbaki, Algèbre commutative)</em>. Its order of subjects follows Bourbaki, <em>Algèbre commutative</em>, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. I.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -2957,11 +3030,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 15 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:07-flat-modules-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">8.2</span> Modules</h3>
 <p><a id="prose:07-flat-modules-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3051,13 +3123,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:08-localisation"></a></p>
-<h2>Localisation</h2>
+<h2><span class="fa-num">9</span> Localisation</h2>
 <p><a id="sec:08-localisation-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">9.1</span> Overview</h3>
 <p><a id="prose:08-localisation-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Localising a ring at a multiplicative set inverts its elements universally. Localising at a prime ideal gives a local ring that sees the ring near that prime.</p>
 <p>This chapter is part of <em>Commutative algebra (Bourbaki, Algèbre commutative)</em>. Its order of subjects follows Bourbaki, <em>Algèbre commutative</em>, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. II.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3070,18 +3141,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 64 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:08-localisation-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">9.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:localization"></a>
-<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>localisation.</strong> The <dfn class="defterm" id="term-localization">localisation</dfn> <code class="language-math math-inline">S^{-1}R</code> of a commutative ring <code class="language-math math-inline">R</code> at a submonoid <code class="language-math math-inline">S</code> is the ring obtained by making the elements of <code class="language-math math-inline">S</code> invertible, universally: every ring homomorphism out of <code class="language-math math-inline">R</code> that sends <code class="language-math math-inline">S</code> to units factors through <code class="language-math math-inline">S^{-1}R</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение 9.1 in this document">Определение 9.1</a> <strong>localisation.</strong> The <dfn class="defterm" id="term-localization">localisation</dfn> <code class="language-math math-inline">S^{-1}R</code> of a commutative ring <code class="language-math math-inline">R</code> at a submonoid <code class="language-math math-inline">S</code> is the ring obtained by making the elements of <code class="language-math math-inline">S</code> invertible, universally: every ring homomorphism out of <code class="language-math math-inline">R</code> that sends <code class="language-math math-inline">S</code> to units factors through <code class="language-math math-inline">S^{-1}R</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Localization#doc"><code>Localization</code></a>.</p>
 </div>
 <p><a id="sec:08-localisation-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">9.3</span> Modules</h3>
 <p><a id="prose:08-localisation-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3416,13 +3486,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:09-integral-extensions"></a></p>
-<h2>Integral extensions</h2>
+<h2><span class="fa-num">10</span> Integral extensions</h2>
 <p><a id="sec:09-integral-extensions-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">10.1</span> Overview</h3>
 <p><a id="prose:09-integral-extensions-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>An element is integral over a ring when it is a root of a monic polynomial over it. Integral extensions satisfy going-up and lying-over, which relate their prime ideals.</p>
 <p>This chapter is part of <em>Commutative algebra (Bourbaki, Algèbre commutative)</em>. Its order of subjects follows Bourbaki, <em>Algèbre commutative</em>, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. V.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3435,18 +3504,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 17 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:09-integral-extensions-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">10.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:integral-element"></a>
-<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>integral element.</strong> An element <code class="language-math math-inline">x</code> of an <code class="language-math math-inline">R</code>-algebra is <dfn class="defterm" id="term-integral-element">integral element</dfn> over <code class="language-math math-inline">R</code> if it is a root of a monic polynomial with coefficients in <code class="language-math math-inline">R</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение 10.1 in this document">Определение 10.1</a> <strong>integral element.</strong> An element <code class="language-math math-inline">x</code> of an <code class="language-math math-inline">R</code>-algebra is <dfn class="defterm" id="term-integral-element">integral element</dfn> over <code class="language-math math-inline">R</code> if it is a root of a monic polynomial with coefficients in <code class="language-math math-inline">R</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsIntegral#doc"><code>IsIntegral</code></a>.</p>
 </div>
 <p><a id="sec:09-integral-extensions-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">10.3</span> Modules</h3>
 <p><a id="prose:09-integral-extensions-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3546,13 +3614,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:10-valuations"></a></p>
-<h2>Valuations</h2>
+<h2><span class="fa-num">11</span> Valuations</h2>
 <p><a id="sec:10-valuations-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">11.1</span> Overview</h3>
 <p><a id="prose:10-valuations-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A valuation measures the size of elements of a field by values in an ordered group. Discrete valuation rings are the local rings of points on curves.</p>
 <p>This chapter is part of <em>Commutative algebra (Bourbaki, Algèbre commutative)</em>. Its order of subjects follows Bourbaki, <em>Algèbre commutative</em>, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. VI.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3565,18 +3632,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 27 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:10-valuations-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">11.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:valuation"></a>
-<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>valuation.</strong> A <dfn class="defterm" id="term-valuation">valuation</dfn> on a ring <code class="language-math math-inline">R</code> with values in a linearly ordered commutative group with zero <code class="language-math math-inline">\Gamma_0</code> is a map <code class="language-math math-inline">v\colon R\to\Gamma_0</code> with <code class="language-math math-inline">v(0)=0</code>, <code class="language-math math-inline">v(1)=1</code>, <code class="language-math math-inline">v(xy)=v(x)v(y)</code> and <code class="language-math math-inline">v(x+y)\le\max(v(x),v(y))</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение 11.1 in this document">Определение 11.1</a> <strong>valuation.</strong> A <dfn class="defterm" id="term-valuation">valuation</dfn> on a ring <code class="language-math math-inline">R</code> with values in a linearly ordered commutative group with zero <code class="language-math math-inline">\Gamma_0</code> is a map <code class="language-math math-inline">v\colon R\to\Gamma_0</code> with <code class="language-math math-inline">v(0)=0</code>, <code class="language-math math-inline">v(1)=1</code>, <code class="language-math math-inline">v(xy)=v(x)v(y)</code> and <code class="language-math math-inline">v(x+y)\le\max(v(x),v(y))</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Valuation#doc"><code>Valuation</code></a>.</p>
 </div>
 <p><a id="sec:10-valuations-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">11.3</span> Modules</h3>
 <p><a id="prose:10-valuations-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3726,13 +3792,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:11-divisors-and-dedekind-domains"></a></p>
-<h2>Divisors and Dedekind domains</h2>
+<h2><span class="fa-num">12</span> Divisors and Dedekind domains</h2>
 <p><a id="sec:11-divisors-and-dedekind-domains-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">12.1</span> Overview</h3>
 <p><a id="prose:11-divisors-and-dedekind-domains-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>In a Dedekind domain the nonzero ideals factor uniquely into primes, even when elements do not. Rings of integers of number fields are the main examples.</p>
 <p>This chapter is part of <em>Commutative algebra (Bourbaki, Algèbre commutative)</em>. Its order of subjects follows Bourbaki, <em>Algèbre commutative</em>, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. VII.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3745,18 +3810,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 29 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:11-divisors-and-dedekind-domains-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">12.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:dedekind-domain"></a>
-<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение in this document">Определение</a> <strong>Dedekind domain.</strong> A <dfn class="defterm" id="term-dedekind-domain">Dedekind domain</dfn> is a Noetherian integral domain, integrally closed in its field of fractions, in which every nonzero prime ideal is maximal. Its nonzero ideals factor uniquely into prime ideals.</p>
+<a class="fa-block-kind" href="../../en/mathlib-ring-theory/assets/#definition" title="Every определение 12.1 in this document">Определение 12.1</a> <strong>Dedekind domain.</strong> A <dfn class="defterm" id="term-dedekind-domain">Dedekind domain</dfn> is a Noetherian integral domain, integrally closed in its field of fractions, in which every nonzero prime ideal is maximal. Its nonzero ideals factor uniquely into prime ideals.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsDedekindDomain#doc"><code>IsDedekindDomain</code></a>.</p>
 </div>
 <p><a id="sec:11-divisors-and-dedekind-domains-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">12.3</span> Modules</h3>
 <p><a id="prose:11-divisors-and-dedekind-domains-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3916,13 +3980,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:12-dimension"></a></p>
-<h2>Dimension</h2>
+<h2><span class="fa-num">13</span> Dimension</h2>
 <p><a id="sec:12-dimension-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">13.1</span> Overview</h3>
 <p><a id="prose:12-dimension-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The Krull dimension of a ring is the supremum of the lengths of chains of prime ideals. It agrees with the geometric dimension of the corresponding variety.</p>
 <p>This chapter is part of <em>Commutative algebra (Bourbaki, Algèbre commutative)</em>. Its order of subjects follows Bourbaki, <em>Algèbre commutative</em>, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. VIII.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -3935,11 +3998,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 9 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:12-dimension-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">13.2</span> Modules</h3>
 <p><a id="prose:12-dimension-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -3999,13 +4061,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:13-depth-and-regularity"></a></p>
-<h2>Depth and regularity</h2>
+<h2><span class="fa-num">14</span> Depth and regularity</h2>
 <p><a id="sec:13-depth-and-regularity-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">14.1</span> Overview</h3>
 <p><a id="prose:13-depth-and-regularity-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Regular sequences and depth measure how far a local ring is from being regular. Regular local rings are those whose maximal ideal is generated by a system of parameters.</p>
 <p>This chapter is part of <em>Commutative algebra (Bourbaki, Algèbre commutative)</em>. Its order of subjects follows Bourbaki, <em>Algèbre commutative</em>, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. X.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -4018,11 +4079,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 11 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:13-depth-and-regularity-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">14.2</span> Modules</h3>
 <p><a id="prose:13-depth-and-regularity-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -4092,13 +4152,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:14-derivations-and-differentials"></a></p>
-<h2>Derivations and differentials</h2>
+<h2><span class="fa-num">15</span> Derivations and differentials</h2>
 <p><a id="sec:14-derivations-and-differentials-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">15.1</span> Overview</h3>
 <p><a id="prose:14-derivations-and-differentials-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A derivation satisfies the Leibniz rule <code class="language-math math-inline">D(xy)=xD(y)+yD(x)</code>. The module of Kähler differentials represents derivations.</p>
 <p>This chapter is part of <em>Commutative algebra (Bourbaki, Algèbre commutative)</em>. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tag 00RM (differentials).</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -4111,11 +4170,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 9 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:14-derivations-and-differentials-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">15.2</span> Modules</h3>
 <p><a id="prose:14-derivations-and-differentials-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -4175,13 +4233,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:15-tale-smooth-and-unramified-algebras"></a></p>
-<h2>Étale, smooth and unramified algebras</h2>
+<h2><span class="fa-num">16</span> Étale, smooth and unramified algebras</h2>
 <p><a id="sec:15-tale-smooth-and-unramified-algebras-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">16.1</span> Overview</h3>
 <p><a id="prose:15-tale-smooth-and-unramified-algebras-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Étale, smooth and unramified morphisms are the algebraic analogues of local diffeomorphisms, submersions and immersions.</p>
 <p>This chapter is part of <em>Commutative algebra (Bourbaki, Algèbre commutative)</em>. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tags 00U0, 00T1, 02G3.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -4194,11 +4251,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 44 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:15-tale-smooth-and-unramified-algebras-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">16.2</span> Modules</h3>
 <p><a id="prose:15-tale-smooth-and-unramified-algebras-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
