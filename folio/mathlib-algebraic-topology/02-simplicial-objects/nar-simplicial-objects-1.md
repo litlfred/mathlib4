@@ -1,1 +1,1 @@
-With the simplex category understood, a simplicial object in any category is a sequence of objects with faces and degeneracies satisfying the simplicial identities, which is the same as a contravariant functor on the simplex category.
+With the simplex category understood, a :refterm[simplicial object]{#simplicial-object} in any category is a sequence of objects with faces and degeneracies satisfying the simplicial identities, which is the same as a contravariant [functor](../mathlib-category-theory/index.html#term-functor) on the simplex category.

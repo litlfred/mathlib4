@@ -1,1 +1,1 @@
-A natural isomorphism rather than an equality is the right conclusion, because a homotopy moves base points along its tracks. It is exactly what is needed to show that spaces with the same homotopy type have equivalent fundamental groupoids.
+A natural isomorphism rather than an equality is the right conclusion, because a homotopy moves base points along its tracks. It is exactly what is needed to show that spaces with the same homotopy type have equivalent :refterm[fundamental groupoids]{#fundamental-groupoid}.

@@ -1,1 +1,1 @@
-Once degeneracies are discarded, the normalised complex turns out to remember everything about the simplicial object, and every connective chain complex arises this way. This is the Dold–Kan correspondence, an equivalence of categories.
+Once degeneracies are discarded, the normalised complex turns out to remember everything about the :refterm[simplicial object]{#simplicial-object}, and every connective chain complex arises this way. This is the Dold–Kan correspondence, an equivalence of categories.

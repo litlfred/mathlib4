@@ -1,1 +1,1 @@
-The modules of this thread define cylinders and path objects with their homotopy relations, study the homotopy categories of cofibrant, fibrant and bifibrant objects, prove the fundamental lemma and construct derivability structures for derived functors.
+The modules of this thread define cylinders and path objects with their homotopy relations, study the homotopy categories of cofibrant, fibrant and bifibrant objects, prove the fundamental lemma and construct derivability structures for derived [functors](../mathlib-category-theory/index.html#term-functor).

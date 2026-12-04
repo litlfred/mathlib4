@@ -1,1 +1,1 @@
-For a Kan complex every edge is invertible up to homotopy, because outer horns can be filled. The homotopy category is then a groupoid, and it coincides with the fundamental groupoid that Mathlib builds independently from the low-dimensional simplices.
+For a :refterm[Kan complex]{#kan-complex} every edge is invertible up to homotopy, because outer :refterm[horns]{#horn} can be filled. The homotopy category is then a groupoid, and it coincides with the :refterm[fundamental groupoid]{#fundamental-groupoid} that Mathlib builds independently from the low-dimensional simplices.

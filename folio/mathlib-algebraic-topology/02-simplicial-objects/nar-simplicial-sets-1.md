@@ -1,1 +1,1 @@
-Simplicial objects in the category of sets are the combinatorial models of spaces. Each $n$-simplex is a formal copy of the topological $n$-simplex, and the faces and degeneracies say how these copies are glued and collapsed.
+:refterm[Simplicial objects]{#simplicial-object} in the category of sets are the combinatorial models of spaces. Each $n$-simplex is a formal copy of the topological $n$-simplex, and the faces and degeneracies say how these copies are glued and collapsed.

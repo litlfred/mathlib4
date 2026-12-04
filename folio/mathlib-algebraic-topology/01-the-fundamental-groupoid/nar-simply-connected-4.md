@@ -1,1 +1,1 @@
-Convex sets are the standard contractible spaces, and the straight-line homotopy that contracts them is the same device used throughout analysis. The example makes the argument explicit for a convex subset of a normed space.
+Convex sets are the standard contractible spaces, and the straight-line homotopy that contracts them is the same device used throughout analysis. The example makes the argument explicit for a convex subset of a [normed space](../mathlib-analysis/index.html#term-normed-space).

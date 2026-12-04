@@ -1,1 +1,1 @@
-The isomorphism depends on the path, and changes by an inner automorphism when the path is changed, which is why the groupoid, which needs no base point, is the more natural object. The modules of this thread construct it and the fundamental groups.
+The isomorphism depends on the path, and changes by an inner automorphism when the path is changed, which is why the groupoid, which needs no base point, is the more natural object. The modules of this thread construct it and the fundamental [groups](../mathlib-algebra/index.html#term-group).

@@ -1,7 +1,7 @@
-- A. K. Bousfield and D. M. Kan, *Homotopy Limits, Completions and Localizations*. Lecture Notes in Mathematics 304, Springer 1972.
+- A. K. Bousfield and D. M. Kan, *Homotopy [Limits](../mathlib-category-theory/index.html#term-limit), Completions and [Localizations](../mathlib-ring-theory/index.html#term-localization)*. Lecture Notes in Mathematics 304, Springer 1972.
 - P. G. Goerss and J. F. Jardine, *Simplicial Homotopy Theory*. Progress in Mathematics 174, Birkhäuser 1999.
 - A. Hatcher, *Algebraic Topology*. Cambridge University Press 2002.
-- M. Hovey, *Model Categories*. Mathematical Surveys and Monographs 63, American Mathematical Society 1999.
+- M. Hovey, *:refterm[Model Categories]{#model-category}*. Mathematical Surveys and Monographs 63, American Mathematical Society 1999.
 - J. Lurie, *Kerodon*, an online resource for homotopy-coherent mathematics.
 - D. G. Quillen, *Homotopical Algebra*. Lecture Notes in Mathematics 43, Springer 1967.
 - C. A. Weibel, *An Introduction to Homological Algebra*, chapter 8. Cambridge University Press 1994.

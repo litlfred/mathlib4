@@ -1,1 +1,1 @@
-Together the factorisation and the identities present the simplex category by generators and relations, so a simplicial object can be given by its faces and degeneracies alone. The modules of this thread develop this presentation and its normal forms.
+Together the factorisation and the identities present the simplex category by generators and relations, so a :refterm[simplicial object]{#simplicial-object} can be given by its faces and degeneracies alone. The modules of this thread develop this presentation and its normal forms.

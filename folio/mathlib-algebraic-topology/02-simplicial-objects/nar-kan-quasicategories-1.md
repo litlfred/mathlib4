@@ -1,1 +1,1 @@
-Requiring every horn to be filled gives the simplicial sets that behave like spaces, and requiring only the inner horns to be filled gives those that behave like categories up to coherent homotopy, the quasicategories of Joyal and Lurie.
+Requiring every :refterm[horn]{#horn} to be filled gives the :refterm[simplicial sets]{#simplicial-set} that behave like spaces, and requiring only the inner horns to be filled gives those that behave like categories up to coherent homotopy, the quasicategories of Joyal and Lurie.
