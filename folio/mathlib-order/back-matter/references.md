@@ -1,6 +1,6 @@
 - G. Birkhoff, *Lattice Theory*, 3rd ed. American Mathematical Society Colloquium Publications 25, 1967.
 - N. Bourbaki, *Théorie des ensembles*, chapitre III. Hermann 1970; Springer 2006.
-- B. A. Davey and H. A. Priestley, *Introduction to Lattices and Order*, 2nd ed. Cambridge University Press 2002.
+- B. A. Davey and H. A. Priestley, *Introduction to :refterm[Lattices]{#lattice} and Order*, 2nd ed. Cambridge University Press 2002.
 - G. Grätzer, *Lattice Theory: Foundation*. Birkhäuser 2011.
 - P. T. Johnstone, *Stone Spaces*. Cambridge Studies in Advanced Mathematics 3, Cambridge University Press 1982.
 - E. Riehl, *Category Theory in Context*. Dover 2016.

@@ -1,1 +1,1 @@
-In a partial order two elements need not have a least upper bound. When every pair has one, and also a greatest lower bound, the order becomes an algebraic structure with two operations, which is the subject of lattice theory.
+In a :refterm[partial order]{#partial-order} two elements need not have a least upper bound. When every pair has one, and also a greatest lower bound, the order becomes an algebraic structure with two operations, which is the subject of lattice theory.

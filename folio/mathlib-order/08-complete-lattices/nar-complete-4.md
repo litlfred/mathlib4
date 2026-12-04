@@ -1,1 +1,1 @@
-The modules of this thread define complete and conditionally complete lattices, compactly generated lattices, and the completion of a partial order by Dedekind cuts.
+The modules of this thread define complete and conditionally :refterm[complete lattices]{#complete-lattice}, compactly generated :refterm[lattices]{#lattice}, and the completion of a :refterm[partial order]{#partial-order} by Dedekind cuts.

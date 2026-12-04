@@ -1,1 +1,1 @@
-Zorn's lemma asks for upper bounds of chains. An equivalent form, the Hausdorff maximal principle, works inside the family of chains itself and is often the step that a proof of Zorn's lemma starts from.
+:refterm[Zorn's lemma]{#zorn} asks for upper bounds of chains. An equivalent form, the [Hausdorff](../mathlib-topology/index.html#term-hausdorff) maximal principle, works inside the family of chains itself and is often the step that a proof of Zorn's lemma starts from.

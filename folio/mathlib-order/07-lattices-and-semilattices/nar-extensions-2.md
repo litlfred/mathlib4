@@ -1,1 +1,1 @@
-Szpilrajn's theorem is the abstract form of topological sorting, which produces a linear schedule compatible with given precedence constraints. Chains inside modular lattices lead to a different kind of result, about the lengths of maximal chains.
+Szpilrajn's theorem is the abstract form of topological sorting, which produces a linear schedule compatible with given precedence constraints. Chains inside modular :refterm[lattices]{#lattice} lead to a different kind of result, about the lengths of maximal chains.

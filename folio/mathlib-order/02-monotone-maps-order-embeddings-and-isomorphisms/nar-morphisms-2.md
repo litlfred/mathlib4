@@ -1,1 +1,1 @@
-The theorem is a purely combinatorial statement about relations, yet applied to the order of the real line it gives the classical result of analysis behind compactness of closed bounded intervals, as the following example shows.
+The theorem is a purely combinatorial statement about relations, yet applied to the order of the [real](../mathlib-data/index.html#term-real) line it gives the classical result of analysis behind compactness of closed bounded intervals, as the following example shows.

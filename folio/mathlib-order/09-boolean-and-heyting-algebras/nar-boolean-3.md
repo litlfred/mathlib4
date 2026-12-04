@@ -1,1 +1,1 @@
-For Boolean algebras the join-irreducible elements are atoms and the representation becomes a power set, so the finite Boolean algebras are exactly the power sets of finite sets, as the example explains.
+For :refterm[Boolean algebras]{#boolean-algebra} the join-irreducible elements are atoms and the [representation](../mathlib-representation-theory/index.html#term-representation) becomes a power set, so the finite Boolean algebras are exactly the power sets of [finite sets](../mathlib-data/index.html#term-finset), as the example explains.

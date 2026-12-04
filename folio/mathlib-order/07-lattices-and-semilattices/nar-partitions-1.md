@@ -1,1 +1,1 @@
-The partitions of a set are ordered by refinement and form a lattice, and so do the equivalence relations on a set. The modules of this thread define these lattices, together with partitions of an element of a lattice and the lattice of closure operators.
+The partitions of a set are ordered by refinement and form a :refterm[lattice]{#lattice}, and so do the equivalence relations on a set. The modules of this thread define these lattices, together with partitions of an element of a lattice and the lattice of closure operators.

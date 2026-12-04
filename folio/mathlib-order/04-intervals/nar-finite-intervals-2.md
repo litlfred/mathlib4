@@ -1,1 +1,1 @@
-Counting elements of intervals is the basis for sums over ranges and for the Möbius functions of combinatorics. The modules of this thread define locally finite orders and compute the cardinalities of intervals in the natural numbers, the integers and products.
+Counting elements of intervals is the [basis](../mathlib-linear-algebra/index.html#term-basis) for sums over ranges and for the Möbius functions of combinatorics. The modules of this thread define locally finite orders and compute the cardinalities of intervals in the natural numbers, the integers and products.

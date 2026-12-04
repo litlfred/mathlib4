@@ -1,1 +1,1 @@
-Prime ideals of a Boolean algebra correspond to points of its Stone space, and the separation theorem is the reason a Boolean algebra embeds in a power set. The finite case, worked out in the example, recovers the points of the underlying set.
+[Prime ideals](../mathlib-ring-theory/index.html#term-prime-ideal) of a :refterm[Boolean algebra]{#boolean-algebra} correspond to points of its Stone space, and the separation theorem is the reason a Boolean algebra embeds in a power set. The finite case, worked out in the example, recovers the points of the underlying set.

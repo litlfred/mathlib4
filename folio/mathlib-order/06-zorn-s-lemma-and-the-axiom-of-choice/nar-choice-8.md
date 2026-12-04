@@ -1,1 +1,1 @@
-The modules of this thread prove Zorn's lemma in several forms from the axiom of choice in the [logic volume](../mathlib-logic/index.html), together with the Hausdorff, Teichmüller–Tukey, Bourbaki–Witt and König principles.
+The modules of this thread prove :refterm[Zorn's lemma]{#zorn} in several forms from the axiom of choice in the [logic volume](../mathlib-logic/index.html), together with the [Hausdorff](../mathlib-topology/index.html#term-hausdorff), Teichmüller–Tukey, Bourbaki–Witt and König principles.

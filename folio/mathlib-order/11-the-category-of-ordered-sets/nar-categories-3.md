@@ -1,1 +1,1 @@
-The modules of this chapter define the categories of preorders, partial orders, lattices, distributive lattices, Boolean algebras and frames, and the forgetful and duality functors between them.
+The modules of this chapter define the categories of preorders, :refterm[partial orders]{#partial-order}, :refterm[lattices]{#lattice}, distributive lattices, :refterm[Boolean algebras]{#boolean-algebra} and frames, and the forgetful and duality [functors](../mathlib-category-theory/index.html#term-functor) between them.

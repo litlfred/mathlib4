@@ -1,1 +1,1 @@
-Finite character is the form most often met in algebra. Linear independence has it, which gives every vector space a basis in the [linear algebra volume](../mathlib-linear-algebra/index.html), as the example explains.
+Finite character is the form most often met in algebra. [Linear independence](../mathlib-linear-algebra/index.html#term-linear-independence) has it, which gives every vector space a [basis](../mathlib-linear-algebra/index.html#term-basis) in the [linear algebra volume](../mathlib-linear-algebra/index.html), as the example explains.

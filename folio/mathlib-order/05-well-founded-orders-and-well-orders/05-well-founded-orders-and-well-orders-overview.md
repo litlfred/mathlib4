@@ -1,4 +1,4 @@
-A relation is well-founded when every nonempty subset has a minimal element, which is exactly what makes induction along it valid.
+A relation is well-founded when every [nonempty](../mathlib-basic/index.html#term-nonempty) subset has a minimal element, which is exactly what makes induction along it valid.
 
 This chapter is part of *Ordered sets*. Its order of subjects follows *Théorie des ensembles* \cite[chap. III, §2]{bourbaki-ens,bourbaki-sets-en}.
 

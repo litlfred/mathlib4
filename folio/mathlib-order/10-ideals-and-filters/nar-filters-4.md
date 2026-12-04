@@ -1,1 +1,1 @@
-Ultrafilters give compactness theorems in topology and ultraproducts in model theory. The modules of this thread define filters and ultrafilters in Mathlib's order library, together with their order and lattice operations.
+Ultrafilters give compactness theorems in topology and ultraproducts in model theory. The modules of this thread define :refterm[filters]{#filter} and ultrafilters in Mathlib's order library, together with their order and :refterm[lattice]{#lattice} operations.
