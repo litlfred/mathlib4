@@ -1,1 +1,1 @@
-The point of cohomology is that it repairs the failure of invariants to be exact. A short exact sequence of representations gives a long exact sequence in which the invariants are followed by the higher cohomology groups.
+The point of cohomology is that it repairs the failure of invariants to be exact. A short exact sequence of :refterm[representations]{#representation} gives a long exact sequence in which the invariants are followed by the higher cohomology [groups](../mathlib-algebra/index.html#term-group).

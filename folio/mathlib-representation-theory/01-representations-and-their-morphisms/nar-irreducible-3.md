@@ -1,1 +1,1 @@
-Even one-dimensional representations, where Schur's lemma is trivial, show what the statement says. The example contrasts these with the two-dimensional representation of $S_3$, where the lemma has real content.
+Even one-dimensional :refterm[representations]{#representation}, where Schur's lemma is trivial, show what the statement says. The example contrasts these with the two-dimensional representation of $S_3$, where the lemma has [real](../mathlib-data/index.html#term-real) content.

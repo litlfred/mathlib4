@@ -1,1 +1,1 @@
-Applied to the representation on linear maps between two representations, whose invariants are the intertwining maps, the same computation gives the dimension of the space of intertwining maps as an inner product of characters.
+Applied to the :refterm[representation]{#representation} on linear maps between two representations, whose invariants are the intertwining maps, the same computation gives the dimension of the space of intertwining maps as an inner product of characters.

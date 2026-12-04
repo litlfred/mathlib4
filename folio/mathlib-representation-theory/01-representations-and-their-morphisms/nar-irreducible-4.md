@@ -1,1 +1,1 @@
-For a commutative group every element of the group is itself an endomorphism of each representation, so Schur's lemma makes it act by a scalar. This forces the irreducible representations to be lines.
+For a [commutative group](../mathlib-algebra/index.html#term-commutative-group) every element of the [group](../mathlib-algebra/index.html#term-group) is itself an endomorphism of each :refterm[representation]{#representation}, so Schur's lemma makes it act by a scalar. This forces the irreducible representations to be lines.

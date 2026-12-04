@@ -1,1 +1,1 @@
-The group of order two is the first test case, and the two simplest coefficient modules already show different behaviour in even and odd degrees, as well as the link with the topology of [classifying spaces](../mathlib-algebraic-topology/index.html).
+The [group](../mathlib-algebra/index.html#term-group) of order two is the first test case, and the two simplest coefficient modules already show different behaviour in even and odd degrees, as well as the link with the topology of [classifying spaces](../mathlib-algebraic-topology/index.html).

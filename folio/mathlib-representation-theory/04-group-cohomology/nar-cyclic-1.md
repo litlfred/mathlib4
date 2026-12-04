@@ -1,1 +1,1 @@
-For a cyclic group the standard resolution can be replaced by a much smaller one of period two, built from multiplication by $g - 1$ and by the norm element. Cohomology then becomes a computation with two maps on the coefficients.
+For a cyclic [group](../mathlib-algebra/index.html#term-group) the standard resolution can be replaced by a much smaller one of period two, built from multiplication by $g - 1$ and by the norm element. Cohomology then becomes a computation with two maps on the coefficients.

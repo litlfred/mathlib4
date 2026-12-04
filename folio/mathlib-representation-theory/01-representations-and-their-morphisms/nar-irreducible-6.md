@@ -1,1 +1,1 @@
-The modules of this thread define irreducible and semisimple representations through the corresponding notions for modules over the group algebra, and prove Schur's lemma in both forms.
+The modules of this thread define irreducible and semisimple :refterm[representations]{#representation} through the corresponding notions for modules over the [group](../mathlib-algebra/index.html#term-group) algebra, and prove Schur's lemma in both forms.
