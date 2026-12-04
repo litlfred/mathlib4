@@ -2,13 +2,13 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 
 | Module | Subject | Lean |
 |---|---|---|
-| `Mathlib.Topology.FiberBundle.Basic` | Fiber bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html) |
-| `Mathlib.Topology.FiberBundle.Constructions` | Standard constructions on fiber bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Constructions.html) |
-| `Mathlib.Topology.FiberBundle.IsHomeomorphicTrivialBundle` | Maps equivariantly-homeomorphic to projection in a product | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/IsHomeomorphicTrivialBundle.html) |
-| `Mathlib.Topology.FiberBundle.Trivialization` | Trivializations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Trivialization.html) |
-| `Mathlib.Topology.VectorBundle.Basic` | Vector bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/Basic.html) |
-| `Mathlib.Topology.VectorBundle.Constructions` | Standard constructions on vector bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/Constructions.html) |
-| `Mathlib.Topology.VectorBundle.ContinuousAlternatingMap` | The vector bundle of continuous alternating multilinear maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/ContinuousAlternatingMap.html) |
-| `Mathlib.Topology.VectorBundle.FiniteDimensional` | Finite-rank vector bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/FiniteDimensional.html) |
-| `Mathlib.Topology.VectorBundle.Hom` | The vector bundle of continuous (semi)linear maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/Hom.html) |
-| `Mathlib.Topology.VectorBundle.Riemannian` | Riemannian vector bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/Riemannian.html) |
+| :defterm[`Mathlib.Topology.FiberBundle.Basic`]{#mod-mathlib-topology-fiberbundle-basic} | Fiber bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Basic.html) |
+| :defterm[`Mathlib.Topology.FiberBundle.Constructions`]{#mod-mathlib-topology-fiberbundle-constructions} | Standard constructions on fiber bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Constructions.html) |
+| :defterm[`Mathlib.Topology.FiberBundle.IsHomeomorphicTrivialBundle`]{#mod-mathlib-topology-fiberbundle-ishomeomorphictrivialbundle} | Maps equivariantly-homeomorphic to projection in a product | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/IsHomeomorphicTrivialBundle.html) |
+| :defterm[`Mathlib.Topology.FiberBundle.Trivialization`]{#mod-mathlib-topology-fiberbundle-trivialization} | Trivializations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberBundle/Trivialization.html) |
+| :defterm[`Mathlib.Topology.VectorBundle.Basic`]{#mod-mathlib-topology-vectorbundle-basic} | Vector bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/Basic.html) |
+| :defterm[`Mathlib.Topology.VectorBundle.Constructions`]{#mod-mathlib-topology-vectorbundle-constructions} | Standard constructions on vector bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/Constructions.html) |
+| :defterm[`Mathlib.Topology.VectorBundle.ContinuousAlternatingMap`]{#mod-mathlib-topology-vectorbundle-continuousalternatingmap} | The vector bundle of continuous alternating multilinear maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/ContinuousAlternatingMap.html) |
+| :defterm[`Mathlib.Topology.VectorBundle.FiniteDimensional`]{#mod-mathlib-topology-vectorbundle-finitedimensional} | Finite-rank vector bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/FiniteDimensional.html) |
+| :defterm[`Mathlib.Topology.VectorBundle.Hom`]{#mod-mathlib-topology-vectorbundle-hom} | The vector bundle of continuous (semi)linear maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/Hom.html) |
+| :defterm[`Mathlib.Topology.VectorBundle.Riemannian`]{#mod-mathlib-topology-vectorbundle-riemannian} | Riemannian vector bundles | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/VectorBundle/Riemannian.html) |
