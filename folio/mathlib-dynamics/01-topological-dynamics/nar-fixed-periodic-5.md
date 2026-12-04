@@ -1,0 +1,1 @@
+Newton's method is the most important iterative method of this kind, and it has a purely algebraic form. Over a ring with nilpotents, iterating the Newton map of a polynomial converges in finitely many steps and lifts an approximate root to an exact one.

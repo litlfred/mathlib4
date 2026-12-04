@@ -1,0 +1,1 @@
+A map usually has many invariant measures, and they form a convex set. Its extreme points, the measures that are not mixtures of others, are exactly the ergodic ones, so ergodic measures are the building blocks of all invariant measures.

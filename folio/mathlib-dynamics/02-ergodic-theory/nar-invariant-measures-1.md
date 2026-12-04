@@ -1,0 +1,1 @@
+Ergodic theory needs invariant measures, and the first question is whether they exist. For a continuous map of a compact space they always do, by averaging point masses along an orbit and taking a weak limit.

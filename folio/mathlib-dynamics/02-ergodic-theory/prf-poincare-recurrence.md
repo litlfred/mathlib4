@@ -1,0 +1,1 @@
+For finite measure preserving $f$, the preimages $f^{-n}(s)$ all have the measure of $s$ and cannot be pairwise almost disjoint in a finite space, so two of them meet, which means that a positive-measure part of $s$ returns. Applied to the set of points of $s$ that never return after time $N$, this shows that set is null, for every $N$.

@@ -1,0 +1,1 @@
+Take the empirical measures $\frac1n \sum_{k<n} \delta_{f^k(x)}$ along the orbit of a point of $K$. They are probability measures on a compact set, so they have a weak cluster point $\mu$. For a continuous $g$, the integrals of $g \circ f$ and $g$ against the $n$-th empirical measure differ by at most $2\|g\|_\infty/n$, so in the limit $\mu$ is invariant.

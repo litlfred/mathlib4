@@ -1,0 +1,1 @@
+The first consequence is that ergodic systems have no nonconstant invariant observables. A function preserved along orbits is constant almost everywhere, so any limit of time averages, which is invariant, must be a constant.

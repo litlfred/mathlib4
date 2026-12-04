@@ -1,0 +1,1 @@
+Nonempty, closed and invariant, the $\omega$-limit set is where attractors, equilibria and limit cycles live. The modules of this thread define flows, $\omega$-limit sets and the minimal and transitive actions in which every orbit spreads over the whole space.

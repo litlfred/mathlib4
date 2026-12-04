@@ -1,0 +1,1 @@
+Adding an invariant measure changes the questions one can answer. A map preserving a finite measure, in the sense of the [measure theory volume](../mathlib-measure-theory/index.html), cannot push a set of positive measure away for ever: a positive part of it must come back, and Poincaré made this precise.

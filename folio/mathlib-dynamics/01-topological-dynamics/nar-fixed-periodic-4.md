@@ -1,0 +1,1 @@
+Fixed points also arise as limits. If an orbit converges and the map is continuous at the limit, the limit cannot move, which is the principle behind every iterative method for solving equations, from contractions to Newton's method.

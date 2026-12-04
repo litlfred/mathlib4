@@ -1,10 +1,9 @@
+Ergodic theory studies dynamical systems that preserve a measure. It began with Boltzmann's hypothesis that a gas, followed long enough, spends time in each region of phase space in proportion to its volume, so that time averages equal space averages. Poincaré proved that measure-preserving systems return near their starting point. Von Neumann (1932) and Birkhoff (1931) proved the mean and pointwise ergodic theorems, and ergodicity, the impossibility of splitting the space into two invariant pieces of positive measure, is exactly the condition under which the limits are constant. Mathlib develops measure-preserving and conservative maps, ergodic maps and actions, Birkhoff sums and averages with the maximal ergodic inequality, invariant measures by Krylov–Bogolyubov, and the ergodicity of rotations and multiplication maps on the circle.
+
+**Key results.** [The Poincaré recurrence theorem](#thm:poincare-recurrence); [The maximal ergodic theorem](#thm:maximal-ergodic); [Von Neumann's mean ergodic theorem](#thm:mean-ergodic); [Invariant functions of ergodic maps are constant](#thm:ergodic-const); [Ergodicity of circle rotations](#thm:rotation-ergodic); [The Krylov–Bogolyubov theorem](#thm:krylov-bogolyubov).
+
 This chapter is part of *Dynamics*. Its order of subjects follows P. Walters, *An Introduction to Ergodic Theory* (Springer 1982), table of contents, chap. 1–4.
 
-Its principal modules describe themselves as follows.
-
-- **Maximal ergodic theorem.** (`Mathlib.Dynamics.BirkhoffSum.Maximal`): In this file we prove two closely related versions of maximal ergodic theorem for a measure-preserving map `f`.
-- **Ergodicity from minimality** (`Mathlib.Dynamics.Ergodic.Action.OfMinimal`): In this file we prove that the left shift `(a * ·)` on a compact topological group `G` is ergodic with respect to the Haar measure if and only if it is minimal, i.e., the powers `a ^ n` are dense in `G`.
-- **Ergodic maps and measures** (`Mathlib.Dynamics.Ergodic.Ergodic`): Let `f : α → α` be measure preserving with respect to a measure `μ`.
-- **Measure-preserving maps** (`Mathlib.Dynamics.Ergodic.MeasurePreserving`): We say that `f : α → β` is a measure-preserving map w.r.t.
+It follows 4 threads in turn: [measure-preserving and conservative maps](#sec:02-ergodic-theory-measure-preserving), [ergodic maps and actions](#sec:02-ergodic-theory-ergodic), [birkhoff averages and the ergodic theorems](#sec:02-ergodic-theory-birkhoff) and [invariant measures](#sec:02-ergodic-theory-invariant-measures). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 18 modules of `Mathlib.Dynamics`, listed with links to their Lean documentation at the end of the chapter.

@@ -12,5 +12,6 @@ export default paper({
     chapterRef({ dir: "front-matter" }),
     chapterRef({ dir: "01-topological-dynamics" }),
     chapterRef({ dir: "02-ergodic-theory" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

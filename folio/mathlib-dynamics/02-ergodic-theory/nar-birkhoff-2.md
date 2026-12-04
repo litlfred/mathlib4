@@ -1,0 +1,1 @@
+The maximal inequality plays for ergodic averages the role that Doob's maximal inequality plays for martingales in the probability volume. Convergence in mean is easier and holds for any contraction of a Hilbert space, as in the [analysis volume](../mathlib-analysis/index.html).

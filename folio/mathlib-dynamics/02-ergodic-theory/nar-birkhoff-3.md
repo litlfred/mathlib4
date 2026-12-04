@@ -1,0 +1,1 @@
+For a measure-preserving map, the Koopman operator $g \mapsto g \circ f$ is an isometry of $L^2$, and its fixed vectors are the invariant functions. For an ergodic map these are the constants, so the averages converge in $L^2$ to the space average, as Boltzmann hoped.

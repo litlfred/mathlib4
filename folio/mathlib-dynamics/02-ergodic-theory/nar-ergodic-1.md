@@ -1,0 +1,1 @@
+Ergodicity is the condition that the system cannot be split into two invariant parts of positive measure. It is the dynamical form of indecomposability, and it is what makes time averages independent of the starting point.

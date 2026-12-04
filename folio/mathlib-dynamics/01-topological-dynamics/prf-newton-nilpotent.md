@@ -1,0 +1,1 @@
+Iterate the Newton map $N(y) = y - P(y)/P'(y)$ starting at $x$. One Newton step squares the error: $P(x)^{2^n}$ divides $P(N^n(x))$ (`aeval_pow_two_pow_dvd_aeval_iterate_newtonMap`). So if $P(x)^k = 0$, then $P(N^n(x)) = 0$ as soon as $2^n \ge k$, and every iterate differs from $x$ by a nilpotent. Uniqueness comes from the invertibility of $P'$ near $x$.

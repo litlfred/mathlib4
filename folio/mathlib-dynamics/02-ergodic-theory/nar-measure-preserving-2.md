@@ -1,0 +1,1 @@
+Recurrence holds almost everywhere but says nothing about how often points return. The example below reads recurrence for the doubling map as a statement about binary digits, and notes what the ergodic theorem adds.

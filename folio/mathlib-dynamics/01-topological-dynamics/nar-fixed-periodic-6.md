@@ -1,0 +1,1 @@
+This is the algebraic core of Hensel's lemma, used for $p$-adic numbers in the number theory volume and for Jordan–Chevalley decompositions in linear algebra. The modules of this thread develop fixed points, periodic points and the Newton map.

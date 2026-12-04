@@ -1,0 +1,1 @@
+Replacing $g$ by $g - a$ reduces to $a = 0$. Garsia's argument compares the running maxima $M_n$ of the Birkhoff sums with $g + M_n \circ f$: on the set where $M_n > 0$ one has $M_n \le g + M_n \circ f$, and integrating, using invariance of $\mu$, gives $\int_{\{M_n > 0\}} g \ge 0$. Letting $n \to \infty$ gives the inequality.

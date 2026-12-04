@@ -1,0 +1,1 @@
+For a rigid rotation the translation number is the angle of rotation, and for perturbed rotations it detects periodic orbits. The following example computes it and describes the locking phenomenon that a perturbation produces.
