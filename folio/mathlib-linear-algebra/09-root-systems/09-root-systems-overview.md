@@ -1,4 +1,4 @@
-A root system is a [finite set](../mathlib-data/index.html#term-finset) of vectors stable under the reflections it defines. Root systems classify semisimple Lie algebras and their Weyl [groups](../mathlib-algebra/index.html#term-group).
+A root system is a [finite set](../mathlib-data/index.html#term-finset) of vectors stable under the reflections it defines. Root systems classify semisimple Lie [algebras](../mathlib-algebra/index.html#term-algebra) and their Weyl [groups](../mathlib-algebra/index.html#term-group).
 
 This chapter is part of *Forms (Bourbaki, Algèbre IX)*. Its order of subjects follows *Groupes et algèbres de Lie* \cite[chap. VI]{bourbaki-lie,bourbaki-lie-en}.
 

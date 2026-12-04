@@ -1,1 +1,1 @@
-The modules of this thread define rank and dimension, the ring-theoretic conditions under which they behave, finite-dimensional spaces and free modules, and compute the dimensions of the standard constructions, including the dual of an infinite-dimensional space.
+The modules of this thread define rank and dimension, the ring-theoretic conditions under which they behave, finite-dimensional spaces and free [modules](../mathlib-algebra/index.html#term-module), and compute the dimensions of the standard constructions, including the dual of an infinite-dimensional space.

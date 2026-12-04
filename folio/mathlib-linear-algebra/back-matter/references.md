@@ -2,7 +2,7 @@
 - N. Bourbaki, *Algèbre*, chapitres II, III et IX. Hermann 1970, Masson 1981, Springer 2007.
 - N. Bourbaki, *Groupes et algèbres de Lie*, chapitres IV–VI. Hermann 1968.
 - P. R. Halmos, *Finite-Dimensional Vector Spaces*, 2nd ed. Van Nostrand 1958.
-- J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*. Graduate Texts in Mathematics 9, Springer 1972.
+- J. E. Humphreys, *Introduction to Lie [Algebras](../mathlib-algebra/index.html#term-algebra) and Representation Theory*. Graduate Texts in Mathematics 9, Springer 1972.
 - S. Lang, *Algebra*, revised 3rd ed. Graduate Texts in Mathematics 211, Springer 2002.
 - J. W. Milnor and D. Husemoller, *Symmetric Bilinear Forms*. Springer 1973.
 - The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.
