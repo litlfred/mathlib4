@@ -1,6 +1,6 @@
 ## Motivation
 
-Topology and algebra do not mix well: topological abelian groups do not form an abelian category, so homological algebra cannot be applied to them directly. Condensed mathematics, developed by Clausen and Scholze from 2018 and independently by Barwick and Haine as pyknotic objects, replaces a topological space by the functor of its continuous maps from compact Hausdorff spaces. Condensed sets contain compactly generated spaces, and condensed abelian groups form an abelian category with exact products and filtered colimits. Mathlib's `Condensed` library builds this theory and its light variant.
+Topology and algebra do not mix well: topological abelian [groups](../mathlib-algebra/index.html#term-group) do not form an [abelian category](../mathlib-category-theory/index.html#term-abelian-category), so homological algebra cannot be applied to them directly. :refterm[Condensed]{#condensed} mathematics, developed by Clausen and Scholze from 2018 and independently by Barwick and Haine as pyknotic objects, replaces a [topological space](../mathlib-topology/index.html#term-topological-space) by the [functor](../mathlib-category-theory/index.html#term-functor) of its [continuous maps](../mathlib-topology/index.html#term-continuous) from compact [Hausdorff spaces](../mathlib-topology/index.html#term-hausdorff). Condensed sets contain compactly generated spaces, and condensed abelian groups form an abelian category with exact products and filtered colimits. Mathlib's `Condensed` library builds this theory and its light variant.
 
 ## Key results
 
@@ -15,10 +15,10 @@ Each chapter opens with an overview, then follows its threads one at a time. A t
 ## Connections to other volumes
 
 - [Topology](../mathlib-topology/index.html#chap:front-matter): compact Hausdorff, profinite and Stonean spaces, and the compactly generated and sequential spaces that embed into condensed and light condensed sets.
-- [Category theory](../mathlib-category-theory/index.html#chap:front-matter): Grothendieck topologies, sheaves and coherent sites, which define condensed objects, and the adjunctions and equivalences of sheaf categories used throughout.
+- [Category theory](../mathlib-category-theory/index.html#chap:front-matter): Grothendieck topologies, sheaves and coherent sites, which define condensed objects, and the [adjunctions](../mathlib-category-theory/index.html#term-adjunction) and equivalences of sheaf categories used throughout.
 - [Algebra](../mathlib-algebra/index.html#chap:front-matter): the abelian groups and modules whose condensed versions form the abelian categories of chapters 2 and 3.
-- [Ring theory](../mathlib-ring-theory/index.html#chap:front-matter): the rings over which condensed modules and solid modules are defined.
-- [Set theory](../mathlib-set-theory/index.html#chap:front-matter): the cardinal bounds that make light profinite sets a small category, the reason chapter 3 avoids the size issues of chapter 1.
+- [Ring theory](../mathlib-ring-theory/index.html#chap:front-matter): the [rings](../mathlib-algebra/index.html#term-ring) over which condensed modules and solid modules are defined.
+- [Set theory](../mathlib-set-theory/index.html#chap:front-matter): the [cardinal](../mathlib-set-theory/index.html#term-cardinal) bounds that make light profinite sets a small category, the reason chapter 3 avoids the size issues of chapter 1.
 
 ## How this volume is made
 

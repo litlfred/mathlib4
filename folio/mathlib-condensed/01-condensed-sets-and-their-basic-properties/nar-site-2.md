@@ -1,1 +1,1 @@
-The test spaces can be cut down. Every compact Hausdorff space is covered by an extremally disconnected one, and on extremally disconnected spaces every covering splits, so the sheaf condition reduces to preservation of finite products.
+The test spaces can be cut down. Every compact [Hausdorff space](../mathlib-topology/index.html#term-hausdorff) is covered by an extremally disconnected one, and on extremally disconnected spaces every covering splits, so the sheaf condition reduces to preservation of finite products.

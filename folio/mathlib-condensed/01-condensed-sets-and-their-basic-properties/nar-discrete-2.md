@@ -1,1 +1,1 @@
-The colimit description is the useful test in practice: to check that a condensed set is discrete, it is enough to compute its values on profinite sets from their finite quotients. The modules of this thread prove these descriptions for condensed sets and modules.
+The colimit description is the useful test in practice: to check that a :refterm[condensed]{#condensed} set is discrete, it is enough to compute its values on profinite sets from their finite quotients. The modules of this thread prove these descriptions for condensed sets and modules.

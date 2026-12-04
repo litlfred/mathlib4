@@ -1,1 +1,1 @@
-Being abelian is the property that topological modules lack. The example below computes the cokernel of the map from discrete to Euclidean $\mathbb{R}$, which vanishes in topological groups but not in condensed ones.
+Being abelian is the property that topological modules lack. The example below computes the cokernel of the map from discrete to Euclidean $\mathbb{R}$, which vanishes in [topological groups](../mathlib-topology/index.html#term-topological-group) but not in :refterm[condensed]{#condensed} ones.

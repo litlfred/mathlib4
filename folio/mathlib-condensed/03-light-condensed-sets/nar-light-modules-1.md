@@ -1,1 +1,1 @@
-For light condensed modules, extremally disconnected test spaces are no longer available, since they are rarely light. Epimorphisms must therefore be described by local surjectivity, refining by a surjection of light profinite sets.
+For light :refterm[condensed]{#condensed} modules, extremally disconnected test spaces are no longer available, since they are rarely light. Epimorphisms must therefore be described by local surjectivity, refining by a surjection of light profinite sets.

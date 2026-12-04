@@ -1,1 +1,1 @@
-Condensed modules exist for the same reason as sheaves of modules on any site, and they inherit the abelian structure. Free modules make every condensed set the generator of a module, as for sets and ordinary modules.
+:refterm[Condensed]{#condensed} modules exist for the same reason as sheaves of modules on any site, and they inherit the abelian structure. Free modules make every condensed set the generator of a module, as for sets and ordinary modules.

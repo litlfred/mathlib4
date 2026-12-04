@@ -1,1 +1,1 @@
-The modules of this thread embed compact Hausdorff spaces and general topological spaces into condensed sets and construct the adjunction with topological spaces.
+The modules of this thread embed compact [Hausdorff spaces](../mathlib-topology/index.html#term-hausdorff) and general [topological spaces](../mathlib-topology/index.html#term-topological-space) into :refterm[condensed]{#condensed} sets and construct the [adjunction](../mathlib-category-theory/index.html#term-adjunction) with topological spaces.

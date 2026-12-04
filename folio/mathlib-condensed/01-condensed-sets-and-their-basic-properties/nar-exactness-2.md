@@ -1,1 +1,1 @@
-This criterion lets one check exactness of sequences of condensed modules pointwise on extremally disconnected spaces, where taking sections is exact. It is the key to the exactness axioms proved in the modules of this thread.
+This criterion lets one check exactness of sequences of :refterm[condensed]{#condensed} modules pointwise on extremally disconnected spaces, where taking sections is exact. It is the key to the exactness axioms proved in the modules of this thread.
