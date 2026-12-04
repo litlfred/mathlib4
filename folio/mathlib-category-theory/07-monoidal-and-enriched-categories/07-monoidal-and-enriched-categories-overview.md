@@ -1,12 +1,7 @@
-A monoidal category has a tensor product of objects, associative and unital up to coherent isomorphism. Enriched categories have hom-objects in a monoidal category.
+A monoidal :refterm[category]{#category} has a [tensor product](../mathlib-linear-algebra/index.html#term-tensor-product) of objects, associative and unital up to coherent isomorphism. Enriched categories have hom-objects in a monoidal category.
 
-This chapter is part of *Additional structure*. Its order of subjects follows T. Leinster, *Basic Category Theory* (CUP 2014; arXiv:1612.09375, CC BY), Appendix; Riehl §3.7.
+This chapter is part of *Additional structure*. Its order of subjects follows *Basic Category Theory* \cite[Appendix]{leinster-basic} and *Category Theory in Context* \cite[§3.7]{riehl-context}.
 
-Its principal modules describe themselves as follows.
-
-- **Monoidal categories** (`Mathlib.CategoryTheory.Monoidal.Category`): A monoidal category is a category equipped with a tensor product, unitors, and an associator.
-- **Day convolution monoidal structure** (`Mathlib.CategoryTheory.Monoidal.DayConvolution`).
-- **(Lax) monoidal functors** (`Mathlib.CategoryTheory.Monoidal.Functor`): A lax monoidal functor `F` between monoidal categories `C` and `D` is a functor between the underlying categories equipped with morphisms * `ε : 𝟙_ D ⟶ F.obj (𝟙_ C)` (called the unit morphism) * `μ X Y : (F.obj X) ⊗ (F.obj Y) ⟶ F.obj (X ⊗ Y)` (called the tensorator, or strength).
-- **The category of monoids in a monoidal category.** (`Mathlib.CategoryTheory.Monoidal.Mon`): We define monoids in a monoidal category `C` and show that the category of monoids is equivalent to the category of lax monoidal functors from the unit monoidal category to `C`.
+It follows 5 threads in turn: [monoidal categories and functors](#sec:07-monoidal-and-enriched-categories-monoidal), [braided, symmetric, closed and rigid structure](#sec:07-monoidal-and-enriched-categories-braided), [monoids, comonoids and modules inside a monoidal category](#sec:07-monoidal-and-enriched-categories-internal), [enriched categories](#sec:07-monoidal-and-enriched-categories-enriched) and [bicategories](#sec:07-monoidal-and-enriched-categories-bicat). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 161 modules of `Mathlib.CategoryTheory`, listed with links to their Lean documentation at the end of the chapter.

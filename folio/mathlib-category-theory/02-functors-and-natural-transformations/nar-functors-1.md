@@ -1,0 +1,1 @@
+:refterm[Categories]{#category} become useful when they can be compared. A :refterm[functor]{#functor} is the structure-preserving map between categories, the way a homomorphism is the structure-preserving map between [groups](../mathlib-algebra/index.html#term-group), and it is the means by which a construction in one area is transported into another.

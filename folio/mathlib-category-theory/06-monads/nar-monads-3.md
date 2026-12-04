@@ -1,0 +1,1 @@
+So the :refterm[monad]{#monad} remembers how objects of the target :refterm[category]{#category} look from the source, through their [algebra](../mathlib-algebra/index.html#term-algebra) structures. For the free [monoid](../mathlib-algebra/index.html#term-monoid) :refterm[adjunction]{#adjunction} this is a familiar list construction, and its algebras are exactly monoids.

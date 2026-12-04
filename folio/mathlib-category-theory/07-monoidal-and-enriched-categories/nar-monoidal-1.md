@@ -1,0 +1,1 @@
+Many :refterm[categories]{#category} carry a product of objects, such as the [tensor product](../mathlib-linear-algebra/index.html#term-tensor-product) of vector spaces or the cartesian product of sets, that is associative only up to isomorphism. Monoidal categories axiomatise this, and the first question is whether the isomorphisms are consistent.

@@ -1,0 +1,1 @@
+The bijection is the reason universal properties determine objects. Specialising the :refterm[functor]{#functor} to another representable gives the statement that the embedding is fully faithful, so an object is known up to isomorphism by the maps into it.

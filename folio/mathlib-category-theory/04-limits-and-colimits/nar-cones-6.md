@@ -1,0 +1,1 @@
+These two theorems are what the special-shape and preservation threads below build on: a :refterm[functor]{#functor} preserving products and equalizers preserves all :refterm[limits]{#limit} by the same reduction.

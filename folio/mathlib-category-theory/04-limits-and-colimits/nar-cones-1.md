@@ -1,0 +1,1 @@
+Products, equalizers, pullbacks, [kernels](../mathlib-probability/index.html#term-kernel) and inverse :refterm[limits]{#limit} are all instances of one universal property. A limit of a diagram is the best object mapping to every object of the diagram compatibly, which a cone records.

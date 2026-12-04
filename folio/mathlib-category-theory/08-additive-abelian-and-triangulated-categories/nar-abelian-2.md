@@ -1,0 +1,1 @@
+The conditions make every map factor through its image and every map that is both monic and epic invertible. Not every reasonable :refterm[category]{#category} of [groups](../mathlib-algebra/index.html#term-group) satisfies them, as free abelian groups show.
