@@ -1,0 +1,1 @@
+The theorem separates compactness into total boundedness, which is about size, and completeness, which is about holes. Completion fills the holes, and the modules below construct it, along with the comparison showing that completing $\mathbb{Q}$ gives Mathlib's [real numbers](../mathlib-data/index.html#term-real).

@@ -1,0 +1,1 @@
+On $\mathbb{N}$ with the discrete metric $d(m,n) = 1$ for $m \neq n$, the whole space is closed and bounded (diameter $1$) but not compact: the singletons form an open cover with no finite subcover. The space is complete, but its closed balls of radius $1$ are infinite and not compact, so it is not proper and Heine–Borel does not apply.

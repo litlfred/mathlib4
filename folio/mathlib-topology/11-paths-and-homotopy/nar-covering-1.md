@@ -1,0 +1,1 @@
+A covering map such as $t \mapsto (\cos 2\pi t, \sin 2\pi t)$ from the line to the circle looks locally like a disjoint union of copies of its target. That local triviality is enough to lift paths, uniquely once the starting point is fixed.

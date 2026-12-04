@@ -1,0 +1,1 @@
+Three axioms suffice, and they are chosen so that every :refterm[metric space]{#metric-space} gives an example: open balls generate the open sets. The smallest example shows that the axioms admit spaces very different from metric ones, and points to the problems the later chapters solve.

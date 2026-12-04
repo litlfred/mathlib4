@@ -1,0 +1,1 @@
+Compactness and completeness have a common consequence, discovered by Baire in 1899: a [countable](../mathlib-logic/index.html#term-countable) family of dense open sets has a dense intersection. It is a statement about the size of sets, and it is used to prove existence by showing that the exceptions are small.

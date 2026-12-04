@@ -1,12 +1,9 @@
+New spaces are built from old ones in three ways: by taking a subset with the induced topology, by gluing points together with the quotient topology, and by forming products. Each topology is the coarsest or finest that makes the relevant maps :refterm[continuous]{#continuous}, so each is characterised by a universal property, which is how Mathlib defines them, as induced and coinduced topologies.
+
 Subsets, quotients and products of spaces receive the initial or final topologies for the natural maps. Tychonoff's theorem says products of compact spaces are compact.
 
-This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §3–§4.
+This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows *Topologie générale* \cite[chap. I, §3–§4]{bourbaki-tg,bourbaki-topology-en}.
 
-Its principal modules describe themselves as follows.
-
-- **Constructions of new topological spaces from old ones** (`Mathlib.Topology.Constructions`).
-- **Disjoint unions and products of topological spaces** (`Mathlib.Topology.Constructions.SumProd`).
-- **Discrete quotients of a topological space.** (`Mathlib.Topology.DiscreteQuotient`): This file defines the type of discrete quotients of a topological space, denoted `DiscreteQuotient X`.
-- **Gluing Topological spaces** (`Mathlib.Topology.Gluing`): Given a family of gluing data (see `Mathlib/CategoryTheory/GlueData.lean`), we can then glue them together.
+It follows one thread, [subspaces, quotients, products and sums](#sec:03-subspaces-quotients-and-products-constructions). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 5 modules of `Mathlib.Topology`, listed with links to their Lean documentation at the end of the chapter.

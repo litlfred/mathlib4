@@ -1,0 +1,1 @@
+In a :refterm[topological group]{#topological-group} every translation is a homeomorphism, so the neighbourhoods of the identity determine the topology everywhere. One consequence is that a [subgroup](../mathlib-group-theory/index.html#term-subgroup) that is open is automatically closed.

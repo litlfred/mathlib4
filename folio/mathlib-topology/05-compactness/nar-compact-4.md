@@ -1,0 +1,1 @@
+Applied to a real-valued function, the image of a :refterm[compact set]{#compact-set} is a compact subset of the [real](../mathlib-data/index.html#term-real) line, which is closed and bounded and so contains its infimum and supremum. This is the extreme value theorem of calculus.

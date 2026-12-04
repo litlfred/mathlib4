@@ -1,0 +1,1 @@
+Successive iterates satisfy $d(f^{n+1}x, f^n x) \le K^n d(fx, x)$, so by the geometric series the sequence is Cauchy and converges by completeness. The [limit](../mathlib-category-theory/index.html#term-limit) is fixed because $f$ is :refterm[continuous]{#continuous}, and unique because two fixed points satisfy $d(x^*, y^*) \le K d(x^*, y^*)$.

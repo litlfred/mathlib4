@@ -1,0 +1,1 @@
+Topology and algebra meet when the [group](../mathlib-algebra/index.html#term-group) operations are required to be :refterm[continuous]{#continuous}. Lie groups, the additive groups of [normed spaces](../mathlib-analysis/index.html#term-normed-space) and Galois groups of infinite [field](../mathlib-algebra/index.html#term-field) extensions are all examples.

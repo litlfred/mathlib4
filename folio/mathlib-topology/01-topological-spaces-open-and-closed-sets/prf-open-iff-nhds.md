@@ -1,0 +1,1 @@
+If $s$ is open, it is itself an open set containing $x$ inside $s$. Conversely, if $s$ is a neighbourhood of each of its points, choose for each $x \in s$ an open $U_x$ with $x \in U_x \subseteq s$; then $s = \bigcup_x U_x$ is a union of open sets, hence open.

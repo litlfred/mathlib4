@@ -1,0 +1,1 @@
+$f(x) = x^5 - x - 1$ has $f(1) = -1 < 0$ and $f(2) = 29 > 0$, so it has a root in $(1, 2)$. Bisecting: $f(1.5) \approx 5.09$, $f(1.25) \approx 0.80$, $f(1.125) \approx -0.32$, so the root lies in $(1.125, 1.25)$; it is about $1.1673$. By Abel–Ruffini this root is not expressible in radicals, which is why an existence theorem is needed.

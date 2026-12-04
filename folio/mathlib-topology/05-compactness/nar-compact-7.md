@@ -1,0 +1,1 @@
+This theorem is used whenever a space is identified with a model, as when the quotient $[0,1]/(0 \sim 1)$ is identified with the circle in chapter 3. The most important theorem about compactness concerns products, which may be infinite.

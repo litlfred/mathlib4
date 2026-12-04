@@ -1,12 +1,9 @@
+Continuity was first made precise for [real](../mathlib-data/index.html#term-real) functions by Bolzano and Cauchy, with $\varepsilon$ and $\delta$. In a :refterm[topological space]{#topological-space} there are no distances, and the definition becomes a statement about open sets: preimages of open sets are open. Homeomorphisms, :refterm[continuous]{#continuous} bijections with continuous inverse, are the isomorphisms of topology.
+
 A map is continuous when preimages of open sets are open. Homeomorphisms are the continuous bijections with continuous inverses.
 
-This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. I, §2.
+This chapter is part of *Topological structures (Bourbaki, TG I)*. Its order of subjects follows *Topologie générale* \cite[chap. I, §2]{bourbaki-tg,bourbaki-topology-en}.
 
-Its principal modules describe themselves as follows.
-
-- **Neighborhoods and continuity relative to a subset** (`Mathlib.Topology.ContinuousOn`): This file develops API on the relative versions * `ContinuousOn`        of `Continuous` * `ContinuousWithinAt`  of `ContinuousAt` related to continuity, which are defined in previous definition files.
-- **Homeomorphisms** (`Mathlib.Topology.Homeomorph.Defs`): This file defines homeomorphisms between two topological spaces.
-- **Further properties of homeomorphisms** (`Mathlib.Topology.Homeomorph.Lemmas`): This file proves further properties of homeomorphisms between topological spaces.
-- **Specific classes of maps between topological spaces** (`Mathlib.Topology.Maps.Basic`): This file introduces the following properties of a map `f : X → Y` between topological spaces: * `IsOpenMap f` means the image of an open set under `f` is open.
+It follows 3 threads in turn: [continuous maps](#sec:02-continuous-maps-and-homeomorphisms-continuity), [embeddings, quotient maps and proper maps](#sec:02-continuous-maps-and-homeomorphisms-embeddings) and [homeomorphisms and partial homeomorphisms](#sec:02-continuous-maps-and-homeomorphisms-homeomorphisms). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 32 modules of `Mathlib.Topology`, listed with links to their Lean documentation at the end of the chapter.

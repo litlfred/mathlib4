@@ -25,5 +25,6 @@ export default paper({
     chapterRef({ dir: "13-cw-complexes" }),
     chapterRef({ dir: "14-sheaves-on-spaces" }),
     chapterRef({ dir: "15-the-category-of-topological-spaces" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

@@ -1,0 +1,1 @@
+Mathlib's proof is constructive, through Bernstein [polynomials](../mathlib-algebra/index.html#term-polynomial), and so gives explicit approximations. Computing one by hand shows both how they work and how slowly they converge at a corner.

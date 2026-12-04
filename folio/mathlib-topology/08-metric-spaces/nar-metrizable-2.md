@@ -1,0 +1,1 @@
+The proof embeds the space in the Hilbert cube $[0,1]^\mathbb{N}$ using countably many Urysohn functions from chapter 4, and the cube is metrisable. The theorem lets topological results about second-countable manifolds use metric arguments; the modules below collect metrisability criteria.

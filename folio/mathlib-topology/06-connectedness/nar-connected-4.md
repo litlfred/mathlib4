@@ -1,0 +1,1 @@
+Connected sources and :refterm[continuous maps]{#continuous} together give connected images, and a connected subset of the [real](../mathlib-data/index.html#term-real) line contains every point between two of its points. Specialised to real functions on an interval, this is Bolzano's intermediate value theorem.

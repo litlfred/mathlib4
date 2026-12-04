@@ -1,0 +1,1 @@
+The intermediate value theorem is also the source of the fixed point theorem in dimension one and of the existence of $n$th roots of positive [reals](../mathlib-data/index.html#term-real). The modules below develop connected components and the opposite extreme, totally disconnected spaces.

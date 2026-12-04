@@ -1,0 +1,1 @@
+Many :refterm[topological spaces]{#topological-space} carry a metric that they were not defined with. Urysohn found in 1925 which ones do, among the spaces with a [countable](../mathlib-logic/index.html#term-countable) [basis](../mathlib-linear-algebra/index.html#term-basis): the answer is exactly the regular spaces.

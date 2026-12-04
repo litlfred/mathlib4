@@ -1,0 +1,1 @@
+:refterm[Metric spaces]{#metric-space} support existence proofs by iteration. If a map brings every pair of points closer by a fixed factor less than one, iterating it from any starting point converges, and the [limit](../mathlib-category-theory/index.html#term-limit) is a fixed point.

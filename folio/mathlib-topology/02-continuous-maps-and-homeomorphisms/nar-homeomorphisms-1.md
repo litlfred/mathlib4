@@ -1,0 +1,1 @@
+Two spaces are the same for topology when a homeomorphism, a :refterm[continuous]{#continuous} bijection with continuous inverse, joins them. The inverse must be required separately, because a continuous bijection can fail to have a continuous inverse, as the next example shows.

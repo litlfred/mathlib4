@@ -1,0 +1,1 @@
+Path-connectedness is therefore a strictly stronger notion than connectedness, and the one that algebraic topology uses, since paths are the objects from which fundamental [groups](../mathlib-algebra/index.html#term-group) are built in chapter 11. The modules below define path components and local path-connectedness.

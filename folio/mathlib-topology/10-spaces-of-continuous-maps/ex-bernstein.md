@@ -1,0 +1,1 @@
+For $f(x) = |x - \tfrac12|$ and $n = 2$: $B_2 f(x) = \tfrac12(1-x)^2 + 0 + \tfrac12 x^2 = x^2 - x + \tfrac12$. At $x = 1/2$ it gives $1/4$ against $f(1/2) = 0$. The error at the kink shrinks like $1/\sqrt{n}$, slowly, which is why the theorem is about existence rather than efficient approximation.
