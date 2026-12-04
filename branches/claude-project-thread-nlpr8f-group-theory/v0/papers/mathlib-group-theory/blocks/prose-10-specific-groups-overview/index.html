@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,16 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:10-specific-groups-overview</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-group-theory/blocks/prose-10-specific-groups-overview</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-group-theory/#prose:10-specific-groups-overview">en/mathlib-group-theory/#prose:10-specific-groups-overview</a>.</p>
+<section class="fa-node-text">
+<p>The general theory of the earlier chapters is tested on a small number of families that recur everywhere. Cyclic groups are the simplest, and a group of prime order is cyclic and simple. Dihedral groups are the symmetries of regular polygons, quaternion groups the smallest groups with a unique involution that are not cyclic, and the Klein four-group the smallest group that is not cyclic. Alternating groups, the even permutations, are the first infinite family of nonabelian finite simple groups, and their simplicity for <code class="language-math math-inline">n \ge 5</code> is what makes the general quintic unsolvable by radicals. Mathlib develops each family with its order, its elements and their orders, its subgroups and its centre, together with virtually cyclic groups and Z-groups, the groups whose Sylow subgroups are all cyclic.</p>
+<p><strong>Key results.</strong> <a href="../../../../../en/mathlib-group-theory/#thm:prime-simple">A group of prime order is simple</a>; <a href="../../../../../en/mathlib-group-theory/#thm:dihedral-card">The order of the dihedral group</a>; <a href="../../../../../en/mathlib-group-theory/#thm:alternating-simple">The alternating groups are simple</a>.</p>
+<p>Cyclic, dihedral, quaternion and other named groups are defined concretely, with their orders and subgroup structure.</p>
+<p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows best practice (definitions before use; one subject per chapter).</p>
+<p>It follows 3 threads in turn: <a href="../../../../../en/mathlib-group-theory/#sec:10-specific-groups-cyclic">cyclic groups</a>, <a href="../../../../../en/mathlib-group-theory/#sec:10-specific-groups-families">dihedral, quaternion and klein groups</a> and <a href="../../../../../en/mathlib-group-theory/#sec:10-specific-groups-alternating">alternating groups</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 13 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-group-theory/10-specific-groups/10-specific-groups-overview.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-group-theory/10-specific-groups/10-specific-groups-overview.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:10-specific-groups-overview</dd>

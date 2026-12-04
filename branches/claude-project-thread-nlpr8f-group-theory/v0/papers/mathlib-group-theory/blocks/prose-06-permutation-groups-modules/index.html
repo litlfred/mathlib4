@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,122 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:06-permutation-groups-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-group-theory/blocks/prose-06-permutation-groups-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-group-theory/#prose:06-permutation-groups-modules">en/mathlib-group-theory/#prose:06-permutation-groups-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Basic</code></td>
+<td>Extra lemmas about permutations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Centralizer</code></td>
+<td>Centralizer of a permutation and cardinality of conjugacy classes in the symmetric groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Centralizer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Closure</code></td>
+<td>Closure results for permutation groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Closure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.ClosureSwap</code></td>
+<td>Subgroups generated by transpositions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/ClosureSwap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.ConjAct</code></td>
+<td>Some lemmas pertaining to the action of <code>ConjAct (Perm α)</code> on <code>Perm α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/ConjAct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Cycle.Basic</code></td>
+<td>Cycles of a permutation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Cycle/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Cycle.Concrete</code></td>
+<td>Properties of cyclic permutations constructed from lists/cycles</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Cycle/Concrete.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Cycle.Factors</code></td>
+<td>Cycle factors of a permutation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Cycle/Factors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Cycle.PossibleTypes</code></td>
+<td>Possible cycle types of permutations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Cycle/PossibleTypes.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Cycle.Type</code></td>
+<td>Cycle Types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Cycle/Type.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.DomMulAct</code></td>
+<td>Subgroup of <code>Equiv.Perm α</code> preserving a function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/DomMulAct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Fin</code></td>
+<td>Permutations of <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Finite</code></td>
+<td>Permutations on <code>Fintype</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.List</code></td>
+<td>Permutations from a list</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.MaximalSubgroups</code></td>
+<td>Maximal subgroups of the symmetric groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/MaximalSubgroups.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Option</code></td>
+<td>Permutations of <code>Option α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Option.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Sign</code></td>
+<td>Sign of a permutation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Sign.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Subgroup</code></td>
+<td>Lemmas about subgroups within the permutations (self-equivalences) of a type <code>α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Subgroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.Support</code></td>
+<td>support of a permutation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.GroupTheory.Perm.ViaEmbedding</code></td>
+<td><code>Equiv.Perm.viaEmbedding</code>, a noncomputable analogue of <code>Equiv.Perm.viaFintypeEmbedding</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Perm/ViaEmbedding.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-group-theory/06-permutation-groups/06-permutation-groups-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-group-theory/06-permutation-groups/06-permutation-groups-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:06-permutation-groups-modules</dd>
