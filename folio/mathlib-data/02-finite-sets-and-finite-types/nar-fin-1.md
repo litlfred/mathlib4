@@ -1,0 +1,1 @@
+Every finite type with $n$ elements is in bijection with the standard type `Fin n` of natural numbers below $n$. Tuples indexed by `Fin n` are the vectors of linear algebra, and their notation is used for concrete matrices in chapter 10. The modules of this thread develop these types.

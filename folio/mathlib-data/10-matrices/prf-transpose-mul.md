@@ -1,0 +1,1 @@
+The $(k, i)$ entry of $(AB)^{\mathsf T}$ is $\sum_j A_{ij} B_{jk}$, and the $(k, i)$ entry of $B^{\mathsf T} A^{\mathsf T}$ is $\sum_j B_{jk} A_{ij}$. They agree because the entries commute; over a noncommutative ring the identity fails.

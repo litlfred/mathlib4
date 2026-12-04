@@ -1,0 +1,1 @@
+The prime factors of $360$ in increasing order are $[2, 2, 2, 3, 3, 5]$, so its factorisation is the finitely supported function $2 \mapsto 3$, $3 \mapsto 2$, $5 \mapsto 1$, and $360 = 2^3 \cdot 3^2 \cdot 5$. Its number of divisors is $(3 + 1)(2 + 1)(1 + 1) = 24$, read off from the exponents.

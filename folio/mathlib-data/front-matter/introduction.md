@@ -1,13 +1,46 @@
+## Motivation
+
+Before a proof assistant can state a theorem of algebra or analysis it needs the objects those theorems are about: sets and functions, finite collections that can be counted, sequences, and the number systems $\mathbb N \subset \mathbb Z \subset \mathbb Q \subset \mathbb R \subset \mathbb C$. Mathlib's `Data` library supplies them, and it does so with two constraints that shape every chapter of this volume. First, the objects are built from one another by definitions rather than postulated: finite sets are lists up to order without repetition, the rationals are reduced fractions of integers, the reals are Cauchy sequences of rationals, the complex numbers are pairs of reals, and matrices are functions on pairs of indices. Second, many of the constructions are computable, so that equality of rational numbers, membership in a finite set or arithmetic modulo $n$ can be decided by evaluation. The theorems of this volume are the classical facts that make these constructions behave as mathematicians expect, from Cantor's theorem and the pigeonhole principle to unique factorisation, Fermat's little theorem and the completeness of the reals.
+
+## Key results
+
+Chapter 1 proves [Cantor's theorem](#thm:cantor) that no set maps onto its power set, defines [finite](#def:set-finite) and [countable](#def:set-countable) sets, proves [induction over finite sets](#thm:finite-induction), that [countable unions of countable sets are countable](#thm:countable-union) and [how cardinalities of unions combine](#thm:encard-union), and ends with [the first isomorphism theorem for quotients by a map](#thm:first-isomorphism).
+
+Chapter 2 builds [multisets](#def:multiset) and [finite sets](#def:finset) from lists, defines [finite types](#def:fintype), and proves the laws of counting: [the size of a union](#thm:finset-card-union), [the pigeonhole principle](#thm:pigeonhole), and the numbers of [subsets](#thm:card-powerset), [functions](#thm:card-fun) and [permutations](#thm:card-perm).
+
+Chapter 3 defines [permutations of lists](#def:list-perm), proves that [they are detected by counts](#thm:perm-count) and that [multisets are lists up to order](#thm:multiset-coe), counts [the permutations of a list](#thm:length-permutations), shows that [insertion sort produces a sorted list](#thm:insertion-sort), and defines [possibly infinite sequences](#def:seq).
+
+Chapter 4 defines [finitely supported functions](#def:finsupp), proves [their induction principle](#thm:finsupp-induction) and [how sums over them add](#thm:sum-add-index), identifies them with [all functions on a finite type](#thm:equiv-fun-on-finite), defines [the dependent version](#def:dfinsupp) and proves that [the lexicographic order on them is well founded](#thm:lex-well-founded).
+
+Chapter 5 defines [primes](#def:nat-prime), proves [Euclid's lemma](#thm:euclid-lemma), [the infinitude of primes](#thm:infinite-primes), [unique factorisation](#thm:unique-factorisation) and [its exponent form](#thm:factorization), [the binomial theorem](#thm:binomial-theorem) and [the Chinese remainder theorem](#thm:chinese-remainder-nat).
+
+Chapter 6 proves [Bézout's identity](#thm:bezout), defines [the integers modulo $n$](#def:zmod), shows that [they have $n$ elements](#thm:zmod-card) and [when a number vanishes in them](#thm:zmod-zero-iff), and proves [the Chinese remainder theorem as a ring isomorphism](#thm:chinese-remainder-zmod), [Fermat's little theorem](#thm:fermat-little) and [Wilson's theorem](#thm:wilson).
+
+Chapter 7 defines [the rationals](#def:rat), proves that [every rational is its numerator over its denominator](#thm:num-div-den), that [the rationals are countable](#thm:rat-denumerable), that [they embed in every field of characteristic zero](#thm:cast-injective) and that [no rational squares to two](#thm:rat-square).
+
+Chapter 8 defines [the reals](#def:real), proves that [they are complete](#thm:real-complete), that [they have only the identity ring endomorphism](#thm:real-ring-hom) and that [they have the cardinality of the continuum](#thm:card-real), and defines [the extended nonnegative reals](#def:ennreal), with [their conventions for infinity](#thm:ennreal-mul-top), and [the extended reals](#def:ereal).
+
+Chapter 9 defines [the complex numbers](#def:complex), identifies them with [the plane](#thm:complex-equiv-prod), proves that [$i^2 = -1$](#thm:i-squared), that [a number times its conjugate is its squared length](#thm:mul-conj), that [the squared length is multiplicative](#thm:norm-sq-mul), and states [the fundamental theorem of algebra](#thm:fta).
+
+Chapter 10 defines [matrices](#def:matrix) and proves that [multiplication is associative](#thm:matrix-mul-assoc), that [transposition reverses products](#thm:transpose-mul), that [diagonal matrices multiply entrywise](#thm:diagonal-mul) and that [blocks multiply like entries](#thm:block-mul).
+
+Chapter 11 defines [the strengths of inequalities used by linarith](#def:ineq) and [realizers of filters](#def:filter-realizer), and proves that [realizers describe membership](#thm:realizer-mem) and [openness](#thm:ctop-open).
+
+## How to read this volume
+
+Chapter 1 is the foundation and should be read first. Chapters 2 and 3 belong together: lists come first in the order of construction, since multisets and finite sets are built from them, but chapter 2 is placed earlier because counting is used throughout. Chapter 4 builds on finite sets and is used by the polynomial rings of the ring theory volume. Chapters 5 to 9 follow the number systems in order of construction, each depending on the previous one; chapter 6 uses the primes of chapter 5, and the reals of chapter 8 are completed from the rationals of chapter 7. Chapter 10 needs only finite types and a semiring of entries, and chapter 11 can be read at any point. Each chapter ends with a guide to its modules.
+
+## Connections to other volumes
+
+This volume draws on and feeds into several others in the series. Cardinals and ordinals refine the finite and countable sets of chapter 1, and Cantor's theorem there becomes the strict growth of cardinal exponentiation (see the [Set theory](../mathlib-set-theory/index.html#chap:front-matter) volume). The counting laws of chapter 2 and the binomial coefficients of chapter 5 are its starting point, from inclusion and exclusion to Ramsey theory and generating functions (see the [Combinatorics](../mathlib-combinatorics/index.html#chap:front-matter) volume). Primes, factorisations and the integers modulo $n$ of chapters 5 and 6 are developed there into quadratic reciprocity, Dirichlet's theorem and the arithmetic of number fields (see the [Number theory](../mathlib-number-theory/index.html#chap:front-matter) volume). The number systems of chapters 5 to 9 are its first examples of semirings, rings and fields, and the finitely supported functions of chapter 4 are the carriers of its polynomial and monoid algebras (see the [Algebra](../mathlib-algebra/index.html#chap:front-matter) volume). Polynomial rings are built from the finitely supported functions of chapter 4, and the Chinese remainder theorem of chapter 6 is a special case of its theorem for coprime ideals (see the [Ring theory](../mathlib-ring-theory/index.html#chap:front-matter) volume). The matrices of chapter 10 represent its linear maps, and determinants, inverses and canonical forms are proved there (see the [Linear algebra](../mathlib-linear-algebra/index.html#chap:front-matter) volume). The completeness of the reals in chapter 8 is the axiom of analysis, and the fundamental theorem of algebra stated in chapter 9 is proved there by complex analysis (see the [Analysis](../mathlib-analysis/index.html#chap:front-matter) volume). The real line and the realizers of chapter 11 are topological objects, and filters, limits and completions are developed there in general (see the [Topology](../mathlib-topology/index.html#chap:front-matter) volume). Measures and integrals take values in the extended nonnegative reals of chapter 8, whose convention for zero times infinity is designed for them (see the [Measure theory](../mathlib-measure-theory/index.html#chap:front-matter) volume). The complex numbers of chapter 9 are the algebraic closure of the reals, and the finite fields $\mathbb Z/p$ of chapter 6 are the prime fields of characteristic $p$ (see the [Field theory](../mathlib-field-theory/index.html#chap:front-matter) volume). The computable constructions of this volume, lists, finite sets and rational arithmetic, are the data that its models of computation manipulate (see the [Computability](../mathlib-computability/index.html#chap:front-matter) volume).
+
+## How this volume is made
+
 This volume narrates Mathlib's `Data` library at revision `22d79a1`: 663 modules arranged in 11 chapters.
 
 The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.
 
-The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's *Éléments de mathématique* is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:
-
-- Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007)
-- Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006)
-- Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007)
-- best practice (definitions before use; one subject per chapter)
+The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's *Éléments de mathématique* is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007); Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006); Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007); best practice (definitions before use; one subject per chapter).
 
 The full assignment of modules to chapters, with the source of every heading, is in [`folio/Data/structure.md`](https://github.com/litlfred/mathlib4/blob/master/folio/Data/structure.md).
 

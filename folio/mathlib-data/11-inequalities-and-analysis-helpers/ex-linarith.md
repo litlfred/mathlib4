@@ -1,0 +1,1 @@
+To refute $x < 1$ and $x \ge 2$, the tactic `linarith` rewrites them as $x - 1 < 0$ and $2 - x \le 0$ and adds them, obtaining $1 < 0$ with strength $\max(\mathrm{lt}, \mathrm{le}) = \mathrm{lt}$. A positive constant that is strictly negative is a contradiction, so the hypotheses are inconsistent.

@@ -1,0 +1,1 @@
+The Lebesgue measure of the whole real line is $\infty \in [0, \infty]$, and the integral of the constant function $0$ over it is $0 \cdot \infty = 0$. The integral of the constant function $1$ is $1 \cdot \infty = \infty$. Working in $[0, \infty]$ lets the measure theory volume state countable additivity without finiteness hypotheses.

@@ -1,0 +1,1 @@
+Induct on the size of the support. A function with empty support is $0$. If $a$ belongs to the support of $f$, then $f$ is $\operatorname{single}(a, f(a))$ plus the function $f'$ that agrees with $f$ away from $a$ and vanishes at $a$; the support of $f'$ is the support of $f$ without $a$, so $P(f')$ holds by induction and $P(f)$ follows from the hypothesis.

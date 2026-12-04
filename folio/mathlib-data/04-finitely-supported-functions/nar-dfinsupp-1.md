@@ -1,0 +1,1 @@
+When the values at different points live in different types, as in a direct sum of different modules, one needs a dependent version. Mathlib defines it so that it can be used without decidable equality, at the cost of storing the support only up to truncation.

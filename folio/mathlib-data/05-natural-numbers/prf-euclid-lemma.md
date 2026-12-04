@@ -1,0 +1,1 @@
+If $p$ does not divide $m$, then $\gcd(p, m) = 1$, since the only divisors of $p$ are $1$ and $p$. Then $p$ and $m$ are coprime, and a number coprime to $m$ that divides $mn$ divides $n$: by Bézout's identity $1 = ap + bm$ for integers $a, b$, so $n = apn + bmn$ is a multiple of $p$.

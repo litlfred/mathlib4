@@ -1,0 +1,1 @@
+If $C = 0$ and $C' = 0$, the product of block upper triangular matrices is again block upper triangular, with diagonal blocks $AA'$ and $DD'$. This is why the determinant of a block triangular matrix is the product of the determinants of its diagonal blocks, a result of the linear algebra volume proved by induction on the number of blocks.

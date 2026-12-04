@@ -1,0 +1,1 @@
+The convention is the one under which integrals over sets of infinite measure behave correctly, as the [measure theory volume](../mathlib-measure-theory/index.html) requires. An example shows how the conventions combine.

@@ -1,0 +1,1 @@
+Strengths combine by taking the maximum, because adding a strict inequality to a weak one gives a strict inequality. An example shows how this bookkeeping proves that two hypotheses contradict each other.

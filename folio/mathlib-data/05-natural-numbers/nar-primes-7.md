@@ -1,0 +1,1 @@
+The deeper distribution of primes, from Dirichlet's theorem to the prime number theorem, is the subject of the [number theory volume](../mathlib-number-theory/index.html). The modules of this thread treat primes, factorisations, valuations and Euler's totient function.

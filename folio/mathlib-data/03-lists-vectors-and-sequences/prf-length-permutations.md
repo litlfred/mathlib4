@@ -1,0 +1,1 @@
+Mathlib builds the list of permutations of $a :: l$ by inserting $a$ in each of the $n + 1$ positions of each permutation of $l$, so the length is multiplied by $n + 1$ at each step and equals $n!$ by induction. Membership follows from the same recursion: a permutation of $a :: l$ is a permutation of $l$ with $a$ inserted somewhere.

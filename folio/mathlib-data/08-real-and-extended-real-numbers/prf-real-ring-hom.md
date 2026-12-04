@@ -1,0 +1,1 @@
+A ring homomorphism sends squares to squares, and the nonnegative reals are exactly the squares, so $f$ is monotone. It fixes $\mathbb Q$ because it fixes $1$. A monotone function fixing every rational number is the identity, since each real is the supremum of the rationals below it, by completeness and density.

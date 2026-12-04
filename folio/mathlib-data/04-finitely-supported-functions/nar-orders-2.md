@@ -1,0 +1,1 @@
+Well-foundedness of the lexicographic order and of the pointwise order, which is Dickson's lemma, are the termination arguments for Gröbner bases. An example shows how a lexicographically decreasing sequence of monomials is forced to stop.

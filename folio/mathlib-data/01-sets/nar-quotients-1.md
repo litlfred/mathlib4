@@ -1,0 +1,1 @@
+Many constructions identify elements that share a property, such as integers with the same remainder. Lean provides quotient types as a primitive, and Mathlib develops equivalence relations, partitions and the quotients they define, ending with the first isomorphism theorem for sets.

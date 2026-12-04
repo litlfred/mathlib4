@@ -21,5 +21,6 @@ export default paper({
     chapterRef({ dir: "09-complex-numbers" }),
     chapterRef({ dir: "10-matrices" }),
     chapterRef({ dir: "11-inequalities-and-analysis-helpers" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

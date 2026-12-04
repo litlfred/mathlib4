@@ -1,0 +1,1 @@
+Mathlib defines the polynomials over $R$ as a structure wrapping $\mathbb N \to_0 R$, so that $3 + 2X^5$ is the function with value $3$ at $0$, value $2$ at $5$ and support $\{0, 5\}$. Multivariate polynomials in variables $\sigma$ are $(\sigma \to_0 \mathbb N) \to_0 R$: the monomial $x^2 y$ is the finitely supported function sending $x$ to $2$ and $y$ to $1$.

@@ -1,10 +1,9 @@
+Counting is the oldest part of mathematics, and to count in a proof assistant one needs finite collections that can be computed with. Mathlib builds them in two steps from lists: a multiset is a list up to reordering, and a finite set is a multiset without repeated elements. A type is finite when a finite set of all its elements is given, and then every function on it can be summed and every predicate on it decided. This chapter proves the basic laws of counting: inclusion and exclusion for two finite sets, the pigeonhole principle, the number $2^n$ of subsets, the number $|\beta|^{|\alpha|}$ of functions and the number $n!$ of permutations. These results support the combinatorics volume and every finite sum in algebra and analysis.
+
+**Key results.** [Inclusion and exclusion for finite sets](#thm:finset-card-union); [The pigeonhole principle](#thm:pigeonhole); [The number of subsets](#thm:card-powerset); [The number of functions](#thm:card-fun); [The number of permutations](#thm:card-perm).
+
 This chapter is part of *Sets and functions*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §5.
 
-Its principal modules describe themselves as follows.
-
-- **Successors and predecessor operations of `Fin n`** (`Mathlib.Data.Fin.SuccPred`): This file contains a number of definitions and lemmas related to `Fin.succ`, `Fin.pred`, and related operations on `Fin n`.
-- **Operation on tuples** (`Mathlib.Data.Fin.Tuple.Basic`): We interpret maps `∀ i : Fin n, α i` as `n`-tuples of elements of possibly varying type `α i`, `(α 0, …, α (n-1))`.
-- **Cardinality of a finite set** (`Mathlib.Data.Finset.Card`): This defines the cardinality of a `Finset` and provides induction principles for finsets.
-- **The symmetric square** (`Mathlib.Data.Sym.Sym2`): This file defines the symmetric square, which is `α × α` modulo swapping.
+It follows 5 threads in turn: [multisets](#sec:02-finite-sets-and-finite-types-multisets), [finite sets and counting](#sec:02-finite-sets-and-finite-types-finsets), [finite types](#sec:02-finite-sets-and-finite-types-fintypes), [the standard finite types](#sec:02-finite-sets-and-finite-types-fin) and [symmetric powers](#sec:02-finite-sets-and-finite-types-sym). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 146 modules of `Mathlib.Data`, listed with links to their Lean documentation at the end of the chapter.

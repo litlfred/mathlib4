@@ -1,0 +1,1 @@
+Mathlib defines $[0, \infty]$ as `WithTop` of the nonnegative reals, and the multiplication of `WithTop` sets $a \cdot \top = \top$ for $a \neq 0$ and $0 \cdot \top = 0$. The convention $0 \cdot \infty = 0$ is the one under which the integral of the zero function over a set of infinite measure is zero, and it keeps multiplication continuous where it can be.

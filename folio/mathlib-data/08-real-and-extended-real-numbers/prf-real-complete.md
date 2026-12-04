@@ -1,0 +1,1 @@
+Mathlib builds a Cauchy sequence of rationals approximating the supremum: for each $n$ it takes the least integer $k$ such that $k/n$ is an upper bound of $S$, which exists because $S$ is bounded above and nonempty and the reals are archimedean. The $n$-th term is within $1/n$ of every later term, so the sequence is Cauchy, and its limit is an upper bound that no smaller real is.

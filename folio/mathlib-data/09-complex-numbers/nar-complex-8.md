@@ -1,0 +1,1 @@
+The main reason for introducing complex numbers is that they are algebraically closed. The proof uses complex analysis and is formalised in the analysis volume, but the statement belongs with the definition.

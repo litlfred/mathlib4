@@ -1,0 +1,1 @@
+The condition $h(a, 0) = 0$ lets each sum be taken over any finite set containing the support, so all three sums can be computed over the union of the supports of $f$ and $g$. There the identity is the additivity of each $h(a, -)$ summed over a fixed finite set. This is the lemma that makes linear maps out of free modules and evaluation of polynomials additive.

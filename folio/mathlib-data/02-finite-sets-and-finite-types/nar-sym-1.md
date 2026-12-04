@@ -1,0 +1,1 @@
+The symmetric powers of a type are its multisets of a fixed size, the unordered tuples. The symmetric square, unordered pairs, gives the edges of simple graphs in the combinatorics volume, and the stars and bars formula counts the symmetric powers. The modules of this thread treat them.

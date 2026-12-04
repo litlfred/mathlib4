@@ -1,0 +1,1 @@
+The rational numbers are the union over $d \ge 1$ of the sets $\{n/d \mid n \in \mathbb Z\}$. Each of these is the image of $\mathbb Z$, hence countable, and the index set of denominators is countable, so the rationals are countable. The same argument shows that the algebraic numbers are countable, as a countable union of finite sets of roots.

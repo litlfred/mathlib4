@@ -1,0 +1,1 @@
+Two subsets of the rationals carry structures of their own: the nonnegative rationals, a semifield, and the dyadic rationals, a ring of numbers exactly representable in binary. The modules of this thread develop them.

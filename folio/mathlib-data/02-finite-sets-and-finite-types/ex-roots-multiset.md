@@ -1,0 +1,1 @@
+The roots of the polynomial $(X - 1)^2 (X - 2)$ form the multiset $\{1, 1, 2\}$, while its set of roots is the finite set $\{1, 2\}$. Mathlib's `Polynomial.roots` returns a multiset so that the number of roots of a split polynomial equals its degree, and taking the underlying finite set forgets the multiplicities.

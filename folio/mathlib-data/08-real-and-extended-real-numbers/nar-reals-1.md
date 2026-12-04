@@ -1,0 +1,1 @@
+The rationals have gaps, such as the missing square root of two. Mathlib fills them by completing the rationals with respect to Cauchy sequences, as Cantor did, and the result is the field of real numbers.

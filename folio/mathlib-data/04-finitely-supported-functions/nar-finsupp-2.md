@@ -1,0 +1,1 @@
+Most statements about finitely supported functions are proved by building them from single nonzero values. This is the analogue for functions of the induction on insertion for finite sets in chapter 2.

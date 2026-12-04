@@ -1,0 +1,1 @@
+The pigeonhole principle underlies existence proofs throughout combinatorics and number theory, from Dirichlet's approximation theorem to Ramsey theory. Its everyday form concerns shared birthdays, where the boxes are the days of the year and the objects are the people in a room.

@@ -1,0 +1,1 @@
+Matrices encode linear maps between free modules in coordinates. Mathlib defines a matrix as a function of a row and a column index, with arbitrary finite index types, so that block decompositions and reindexings are as natural as the usual numbering.

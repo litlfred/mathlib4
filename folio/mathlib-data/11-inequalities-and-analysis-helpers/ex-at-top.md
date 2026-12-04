@@ -1,0 +1,1 @@
+The filter `atTop` on $\mathbb N$, which on the natural numbers coincides with the filter of cofinite sets, is realised by the index type $\mathbb N$ and the basis $F(n) = \{m \mid m \ge n\}$. A set belongs to the filter exactly when it contains some tail $\{m \mid m \ge n\}$, which is the usual definition of eventually.

@@ -1,0 +1,1 @@
+Induction reduces additivity statements to single values, and the most used of them concerns sums over the support. It is the lemma that makes evaluation of polynomials and linear extension from a basis additive.

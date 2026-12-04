@@ -1,0 +1,1 @@
+Reading off a factorisation makes divisors, greatest common divisors and least common multiples transparent: they are computed exponentwise. A familiar number illustrates the bookkeeping, showing how its divisors, and its greatest common divisor with another number, can be read directly from the exponents of its primes.

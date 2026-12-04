@@ -1,0 +1,1 @@
+A set is open exactly when it is a neighbourhood of each of its points, and the neighbourhood filter of $a$ is realised by the basis sets containing $a$. Applying the membership criterion for realised filters at each point gives the statement.

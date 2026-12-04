@@ -1,0 +1,1 @@
+Induction on $s$. The empty set has one subset. If $a \notin s$, every subset of $s \cup \{a\}$ either omits $a$, and is a subset of $s$, or contains $a$, and is obtained from a unique subset of $s$ by inserting $a$. These two families are disjoint and each has $|\mathcal P(s)|$ elements, so the count doubles.

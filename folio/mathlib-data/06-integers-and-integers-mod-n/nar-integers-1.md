@@ -1,0 +1,1 @@
+The integers extend the natural numbers by negatives and are the initial commutative ring: every ring receives a unique ring homomorphism from them. Their basic arithmetic fact expresses the greatest common divisor of two integers as a combination of them.

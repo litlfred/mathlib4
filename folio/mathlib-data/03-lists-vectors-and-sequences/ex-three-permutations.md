@@ -1,0 +1,1 @@
+The permutations of $[a, b, c]$ are obtained from the two permutations $[b, c]$ and $[c, b]$ of $[b, c]$ by inserting $a$ in three positions each, giving $[a, b, c], [b, a, c], [b, c, a], [a, c, b], [c, a, b], [c, b, a]$. These six lists define one multiset, by the identification of multisets with lists up to permutation.

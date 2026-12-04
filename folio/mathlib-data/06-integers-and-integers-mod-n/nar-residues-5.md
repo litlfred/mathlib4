@@ -1,0 +1,1 @@
+For a prime modulus the ring is a field, and its multiplicative group has $p - 1$ elements. Lagrange's theorem then gives Fermat's little theorem, the basis of primality tests and of public key cryptography.

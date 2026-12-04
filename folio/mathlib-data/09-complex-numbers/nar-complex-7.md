@@ -1,0 +1,1 @@
+Taking square roots shows that the length itself is multiplicative, which makes the length an absolute value on the field. The two-squares identity also has arithmetic consequences, since it shows that products of sums of two squares are again sums of two squares.

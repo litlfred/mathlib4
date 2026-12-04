@@ -1,0 +1,1 @@
+Every function on a finite type has finite support, namely the finite set of points where it is nonzero, and Mathlib chooses it with classical decidability of equality to zero. Two finitely supported functions with the same underlying function have the same support, by the defining property, so the map is injective.

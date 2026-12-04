@@ -1,0 +1,1 @@
+Mathlib's proof, in the analysis volume, uses Liouville's theorem. If a nonconstant polynomial $f$ had no root, then $1/f$ would be an entire function, and it tends to $0$ at infinity because $|f(z)|$ grows like $|z|^{\deg f}$. A bounded entire function is constant, so $f$ would be constant, a contradiction.

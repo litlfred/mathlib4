@@ -1,0 +1,1 @@
+Inclusion and exclusion for two sets is the first instance of the general formula proved for finite sets in chapter 2 and in the combinatorics volume. The modules of this thread develop finite and countable sets and types and their cardinalities.

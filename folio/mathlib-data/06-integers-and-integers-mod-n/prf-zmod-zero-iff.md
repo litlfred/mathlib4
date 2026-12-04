@@ -1,0 +1,1 @@
+The map $\mathbb Z \to \mathbb Z/n\mathbb Z$ is the unique ring homomorphism, and its value at $a$ is the residue of $a$ modulo $n$. That residue is zero exactly when $n$ divides $a$. For $n = 0$ the ring is $\mathbb Z$ itself and the statement reads $a = 0 \iff 0 \mid a$.

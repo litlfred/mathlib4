@@ -1,0 +1,1 @@
+Diagonal matrices therefore form a commutative subring isomorphic to functions on the index type, and diagonalising a matrix means finding coordinates in which it acts this simply. The modules of this thread define matrix operations, multiplication, diagonal and basis matrices, and the action of matrices on vectors.

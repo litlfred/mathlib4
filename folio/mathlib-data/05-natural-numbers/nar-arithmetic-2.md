@@ -1,0 +1,1 @@
+Chapter 6 restates the theorem as an isomorphism of rings, which is the form used in algebra. Its original form was a puzzle about remainders, posed in the Chinese mathematical classic of Sun Tzu, which asks for a number leaving given remainders on division by three, five and seven.

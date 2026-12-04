@@ -1,0 +1,1 @@
+Contrast this with the complex numbers, which have uncountably many field automorphisms. The real numbers are also large in the sense of cardinality, being as numerous as the subsets of the natural numbers.

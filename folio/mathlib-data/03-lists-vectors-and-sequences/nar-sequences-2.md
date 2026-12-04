@@ -1,0 +1,1 @@
+Possibly infinite sequences model computations that may not terminate, and they are the first example of a final coalgebra. The general theory of initial and final coalgebras of polynomial functors, which explains inductive and coinductive types alike, closes this chapter. The modules of this thread develop it.

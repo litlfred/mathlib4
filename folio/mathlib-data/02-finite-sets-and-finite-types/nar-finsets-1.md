@@ -1,0 +1,1 @@
+The second step removes repetitions. A finite set is a multiset in which every element occurs at most once, so the operations on finite sets are inherited from multisets and lists and remain computable.

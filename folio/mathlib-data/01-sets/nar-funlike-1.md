@@ -1,0 +1,1 @@
+Algebraic morphisms in Mathlib are bundled structures, a function together with proofs of its properties, and they must still be applied like functions. The classes of this thread make that possible uniformly, and the parallel classes for substructures let a subgroup or a submodule be treated as a set.

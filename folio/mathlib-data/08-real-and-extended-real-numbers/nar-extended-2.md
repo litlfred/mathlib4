@@ -1,0 +1,1 @@
+Adjoining infinity forces a decision about the product of zero and infinity, which no limit argument settles. Mathlib sets it to zero, and the remaining products with infinity are then determined by monotonicity, as the following statement records.

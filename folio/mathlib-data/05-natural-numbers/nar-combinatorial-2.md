@@ -1,0 +1,1 @@
+The binomial theorem holds in every commutative semiring, so it is used in the [algebra volume](../mathlib-algebra/index.html) as much as in combinatorics. Specialising the variables gives the classical identities for rows of Pascal's triangle.

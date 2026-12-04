@@ -1,0 +1,1 @@
+Proof automation needs data structures of its own. The tactic `linarith` proves goals by adding hypotheses with nonnegative coefficients until a contradiction appears, and it records the strength of each hypothesis in a small type.

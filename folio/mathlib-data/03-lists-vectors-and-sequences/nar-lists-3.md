@@ -1,0 +1,1 @@
+The counting criterion is what makes multisets computable. It also shows that the quotient of lists by permutation, which Mathlib takes as the definition of multisets, identifies exactly the lists with the same multiplicities.

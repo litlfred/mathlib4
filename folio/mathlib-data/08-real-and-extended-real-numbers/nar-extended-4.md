@@ -1,0 +1,1 @@
+For limits superior and inferior one needs both infinities, and the extended real line provides them. It is a complete linear order, so every set of extended reals has a supremum and an infimum, at the cost of an addition in which the sum of the two infinities must be fixed by convention.

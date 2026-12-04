@@ -1,0 +1,1 @@
+In this way a realizer turns an abstract question about a filter into a search through an explicit indexed family of sets. The tails of the natural numbers form the most common realizer, describing the filter of eventually true statements used in every convergence argument.

@@ -1,0 +1,1 @@
+The sizes of the basic constructions are products, powers and factorials of the sizes of their components. The count of functions between two finite types is the prototype, and it follows from the formula for dependent functions.

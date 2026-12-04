@@ -1,0 +1,1 @@
+Limits superior and inferior of real sequences always exist in the extended reals, which is why the analysis volume states its convergence criteria there. The modules of this thread construct the nonnegative reals, the extended nonnegative reals and the extended reals with their arithmetic and order.

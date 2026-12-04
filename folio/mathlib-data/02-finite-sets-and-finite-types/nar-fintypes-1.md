@@ -1,0 +1,1 @@
+A type is finite when one finite set contains all its elements. Making this a typeclass lets Mathlib sum over a whole type, decide quantified statements by enumeration, and compute the sizes of types built from finite ones.
