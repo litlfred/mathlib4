@@ -4,7 +4,7 @@ Zorn's lemma is the form of the axiom of choice used in algebra and analysis: to
 
 Zorn's lemma gives maximal elements in partial orders whose chains are bounded. It is the form in which the axiom of choice is used across the library.
 
-This chapter is part of *Ordered sets*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §2, no. 4.
+This chapter is part of *Ordered sets*. Its order of subjects follows *Théorie des ensembles* \cite[chap. III, §2, no. 4]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows one thread, [zorn’s lemma and its equivalents](#sec:06-zorn-s-lemma-and-the-axiom-of-choice-choice). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

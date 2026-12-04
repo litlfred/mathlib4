@@ -4,7 +4,7 @@ Boolean algebras are the algebras of classical logic and of sets: bounded distri
 
 A Heyting algebra is a lattice with an implication; a Boolean algebra is one in which every element has a complement. Subsets of a set form a Boolean algebra.
 
-This chapter is part of *Lattices*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 4.
+This chapter is part of *Lattices*. Its order of subjects follows *Introduction to Lattices and Order* \cite[chap. 4]{davey-priestley}.
 
 It follows 2 threads in turn: [boolean algebras and birkhoff duality](#sec:09-boolean-and-heyting-algebras-boolean) and [heyting algebras](#sec:09-boolean-and-heyting-algebras-heyting). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

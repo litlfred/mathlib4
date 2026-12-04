@@ -4,7 +4,7 @@ A lattice is a partial order in which every pair of elements has a supremum $x \
 
 A lattice has binary suprema and infima. Distributive and modular lattices are the important subclasses.
 
-This chapter is part of *Lattices*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 2.
+This chapter is part of *Lattices*. Its order of subjects follows *Introduction to Lattices and Order* \cite[chap. 2]{davey-priestley}.
 
 It follows 3 threads in turn: [lattices and their elements](#sec:07-lattices-and-semilattices-lattices), [linear extensions and composition series](#sec:07-lattices-and-semilattices-extensions) and [equivalence relations and partitions](#sec:07-lattices-and-semilattices-partitions). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

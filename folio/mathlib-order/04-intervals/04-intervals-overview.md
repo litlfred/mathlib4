@@ -4,7 +4,7 @@ Intervals are the simplest subsets of an ordered set: $[a, b]$, $[a, b)$, $(a, b
 
 Intervals are the subsets $[a,b]$, $(a,b)$ and their half-open and unbounded variants. They are the basic sets of an ordered space.
 
-This chapter is part of *Ordered sets*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 1.
+This chapter is part of *Ordered sets*. Its order of subjects follows *Introduction to Lattices and Order* \cite[chap. 1]{davey-priestley}.
 
 It follows 3 threads in turn: [intervals as sets](#sec:04-intervals-set-intervals), [locally finite orders](#sec:04-intervals-finite-intervals) and [upper and lower sets](#sec:04-intervals-upper-lower). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -4,7 +4,7 @@ An upper bound of a set is an element above all of its elements, and a least upp
 
 Upper and lower bounds, suprema and infima, and greatest and least elements are defined for arbitrary subsets.
 
-This chapter is part of *Ordered sets*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §1, nos. 7–9.
+This chapter is part of *Ordered sets*. Its order of subjects follows *Théorie des ensembles* \cite[chap. III, §1, nos. 7–9]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows 2 threads in turn: [bounds, suprema, maxima and minima](#sec:03-bounds-maxima-and-minima-bounds) and [directed and cofinal sets](#sec:03-bounds-maxima-and-minima-directed). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

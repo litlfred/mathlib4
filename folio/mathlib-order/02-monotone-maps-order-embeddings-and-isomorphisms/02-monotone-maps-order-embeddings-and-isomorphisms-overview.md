@@ -4,7 +4,7 @@ The maps between ordered sets that respect the order are the monotone ones, and 
 
 A monotone map preserves the order. Embeddings and isomorphisms preserve and reflect it.
 
-This chapter is part of *Ordered sets*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §1, no. 5.
+This chapter is part of *Ordered sets*. Its order of subjects follows *Théorie des ensembles* \cite[chap. III, §1, no. 5]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows 2 threads in turn: [order homomorphisms and isomorphisms](#sec:02-monotone-maps-order-embeddings-and-isomorphisms-morphisms) and [monotone functions](#sec:02-monotone-maps-order-embeddings-and-isomorphisms-monotone). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

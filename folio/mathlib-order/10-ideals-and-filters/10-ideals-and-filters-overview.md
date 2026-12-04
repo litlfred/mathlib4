@@ -4,7 +4,7 @@ An order ideal is a nonempty lower set closed under joins, and a filter is the d
 
 Filters are upward-closed families closed under finite meets. They are the order-theoretic tool behind limits in topology.
 
-This chapter is part of *Lattices*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 10.
+This chapter is part of *Lattices*. Its order of subjects follows *Introduction to Lattices and Order* \cite[chap. 10]{davey-priestley}.
 
 It follows 2 threads in turn: [filters and limits](#sec:10-ideals-and-filters-filters) and [order ideals, prime ideals and related constructions](#sec:10-ideals-and-filters-ideals). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

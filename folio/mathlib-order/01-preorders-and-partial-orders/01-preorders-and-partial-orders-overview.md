@@ -4,7 +4,7 @@ Order theory studies sets equipped with a notion of one element being below anot
 
 A preorder is a reflexive and transitive relation; a partial order is also antisymmetric. Most other structures in the volume are partial orders with extra properties.
 
-This chapter is part of *Ordered sets*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §1.
+This chapter is part of *Ordered sets*. Its order of subjects follows *Théorie des ensembles* \cite[chap. III, §1]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows 2 threads in turn: [the hierarchy of order classes](#sec:01-preorders-and-partial-orders-hierarchy) and [duals, products, sums and order types](#sec:01-preorders-and-partial-orders-constructions). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

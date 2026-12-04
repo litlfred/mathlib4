@@ -4,7 +4,7 @@ A complete lattice is a partial order in which every subset has a supremum and a
 
 In a complete lattice every subset has a supremum and an infimum. Complete lattices have fixed points of monotone maps (Knaster–Tarski).
 
-This chapter is part of *Lattices*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 2 and 7.
+This chapter is part of *Lattices*. Its order of subjects follows *Introduction to Lattices and Order* \cite[chap. 2 and 7]{davey-priestley}.
 
 It follows 2 threads in turn: [complete and conditionally complete lattices](#sec:08-complete-lattices-complete) and [fixed points, galois connections and closure](#sec:08-complete-lattices-fixed-points). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
