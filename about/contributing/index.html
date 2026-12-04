@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Contributing</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-28bnnsh45bc.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-28bnnsh45bc"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+<h1>Contributing</h1>
+<p class="block-actions fa-source-chrome"><a class="ba-edit" data-fa-link="edit" data-src=".github/CONTRIBUTING.md" href="https://github.com/litlfred/mathlib4/edit/main/.github/CONTRIBUTING.md" title="Edit .github/CONTRIBUTING.md on GitHub">✎ Edit</a> · <a data-fa-link="source" data-src=".github/CONTRIBUTING.md" href="https://github.com/litlfred/mathlib4/blob/main/.github/CONTRIBUTING.md" title=".github/CONTRIBUTING.md on GitHub">Source</a> · <a class="ba-feedback" data-fa-link="feedback" data-src=".github/CONTRIBUTING.md" href="https://github.com/litlfred/mathlib4/issues/new?title=Feedback%3A+CONTRIBUTING.md&amp;body=**Block%3A**+%60CONTRIBUTING.md%60%0A**Source%3A**+https%3A%2F%2Fgithub.com%2Flitlfred%2Fmathlib4%2Fblob%2Fmain%2F.github%2FCONTRIBUTING.md%0A%0A**Type%3A**+general+%7C+technical+%7C+editorial%0A%0A**Comment%3A**%0A%0A%0A**Proposed+change%3A**%0A" title="Give feedback on .github/CONTRIBUTING.md (opens a GitHub issue)">📣 Feedback</a></p>
+<div class="fa-standard-page">
+<p>Please see <a href="https://leanprover-community.github.io/contribute/index.html">our contribution guide</a> on our website.</p>
+</div>
+
+</main>
+</body>
+</html>
