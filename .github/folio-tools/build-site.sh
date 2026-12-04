@@ -74,3 +74,14 @@ HTML
   done
   echo "build-site: other volumes redirect to their own previews (own: $OWN)"
 fi
+
+# QA report (skill lean-library-ingestion, step 9): one report per volume and a
+# summary dashboard, published with the preview at en/qa/. A branch checks only
+# the volume it rewrites; the other volumes in its tree are redirected above.
+# Not --strict yet: every volume still has open findings (owner decides when the
+# gate blocks deploys). Owner, 2026-12-04: "make sure qa reports for issues we
+# are finding in the mathlib4 lean -> paper process".
+QA_ARGS=()
+[ -n "$OWN" ] && QA_ARGS=(--folio "folio/$OWN")
+bun run folio-assistant-sci/scripts/lean-volume-qa.ts --repo . "${QA_ARGS[@]}" --site "$OUT" --out "$OUT/en/qa" \
+  --blob "https://github.com/${GITHUB_REPOSITORY:-litlfred/mathlib4}/blob/${GITHUB_SHA:-HEAD}" || echo "::warning::lean-volume-qa failed to run"
