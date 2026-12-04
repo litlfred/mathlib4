@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:02-factorisation-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/mathlib4/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/mathlib4/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "papers/mathlib-ring-theory/blocks/prose-02-factorisation-modules",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:02-factorisation-modules",
+  "kind": "prose",
+  "title": "Modules",
+  "defines": [
+    "mod-mathlib-ringtheory-bezout",
+    "mod-mathlib-ringtheory-euclideandomain",
+    "mod-mathlib-ringtheory-principalidealdomain",
+    "mod-mathlib-ringtheory-principalidealdomainofprime",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-basic",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-classgroup",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-defs",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-factorset",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-finite",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-finsupp",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-gcdmonoid",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-ideal",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-kaplansky",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-localization",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-moebius",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-multiplicative",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-multiplicity",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-nat",
+    "mod-mathlib-ringtheory-uniquefactorizationdomain-normalizedfactors"
+  ],
+  "text": "02-factorisation-modules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-28bnnsh45bc.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-28bnnsh45bc"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:02-factorisation-modules</h1>
+<p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-ring-theory/blocks/prose-02-factorisation-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/mathlib-ring-theory/#prose:02-factorisation-modules">en/mathlib-ring-theory/#prose:02-factorisation-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-bezout"><code>Mathlib.RingTheory.Bezout</code></dfn></td>
+<td>Bézout rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Bezout.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-euclideandomain"><code>Mathlib.RingTheory.EuclideanDomain</code></dfn></td>
+<td>Lemmas about Euclidean domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/EuclideanDomain.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-principalidealdomain"><code>Mathlib.RingTheory.PrincipalIdealDomain</code></dfn></td>
+<td>Principal ideal rings, principal ideal domains, and Bézout rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/PrincipalIdealDomain.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-principalidealdomainofprime"><code>Mathlib.RingTheory.PrincipalIdealDomainOfPrime</code></dfn></td>
+<td>Principal ideal domains and prime ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/PrincipalIdealDomainOfPrime.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-basic"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Basic</code></dfn></td>
+<td>Basic results on unique factorization monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-classgroup"><code>Mathlib.RingTheory.UniqueFactorizationDomain.ClassGroup</code></dfn></td>
+<td>The class group of a Unique Factorization Domain is trivial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/ClassGroup.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-defs"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Defs</code></dfn></td>
+<td>Unique factorization</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-factorset"><code>Mathlib.RingTheory.UniqueFactorizationDomain.FactorSet</code></dfn></td>
+<td>Set of factors</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/FactorSet.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-finite"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Finite</code></dfn></td>
+<td>Finiteness of divisors</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-finsupp"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Finsupp</code></dfn></td>
+<td>Factors as finsupp</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-gcdmonoid"><code>Mathlib.RingTheory.UniqueFactorizationDomain.GCDMonoid</code></dfn></td>
+<td>Building GCD out of unique factorization</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/GCDMonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-ideal"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Ideal</code></dfn></td>
+<td>Unique factorization and ascending chain condition on ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Ideal.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-kaplansky"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Kaplansky</code></dfn></td>
+<td>Kaplansky criterion for factoriality</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Kaplansky.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-localization"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Localization</code></dfn></td>
+<td>Deprecated since 2026-07-12: superseded by <code>GroupTheory.MonoidLocalization.UniqueFactorization</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Localization.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-moebius"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Moebius</code></dfn></td>
+<td>The Moebius function on a unique factorization monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Moebius.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-multiplicative"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicative</code></dfn></td>
+<td>Multiplicative maps on unique factorization domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Multiplicative.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-multiplicity"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Multiplicity</code></dfn></td>
+<td>Unique factorization and multiplicity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Multiplicity.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-nat"><code>Mathlib.RingTheory.UniqueFactorizationDomain.Nat</code></dfn></td>
+<td>Unique factorization of natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-uniquefactorizationdomain-normalizedfactors"><code>Mathlib.RingTheory.UniqueFactorizationDomain.NormalizedFactors</code></dfn></td>
+<td>Unique factorization and normalization</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/UniqueFactorizationDomain/NormalizedFactors.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/claude/repin-sci-lean-render/folio/mathlib-ring-theory/02-factorisation/02-factorisation-modules.md">https://github.com/litlfred/mathlib4/blob/claude/repin-sci-lean-render/folio/mathlib-ring-theory/02-factorisation/02-factorisation-modules.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:02-factorisation-modules</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Modules</dd>
+<dt>defines</dt><dd><ul><li>mod-mathlib-ringtheory-bezout</li><li>mod-mathlib-ringtheory-euclideandomain</li><li>mod-mathlib-ringtheory-principalidealdomain</li><li>mod-mathlib-ringtheory-principalidealdomainofprime</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-basic</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-classgroup</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-defs</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-factorset</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-finite</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-finsupp</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-gcdmonoid</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-ideal</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-kaplansky</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-localization</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-moebius</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-multiplicative</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-multiplicity</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-nat</li><li>mod-mathlib-ringtheory-uniquefactorizationdomain-normalizedfactors</li></ul></dd>
+<dt>text</dt><dd>02-factorisation-modules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

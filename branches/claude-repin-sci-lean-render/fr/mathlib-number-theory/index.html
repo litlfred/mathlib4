@@ -1,0 +1,1040 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Number Theory</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-number-theory/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-number-theory/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-number-theory/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-number-theory/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-number-theory/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-number-theory/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-number-theory/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-26o23ojkwji.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-26o23ojkwji"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Number Theory</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
+<style>
+html[data-fa-open] .fa-blk:not([data-filled]), html[data-fa-open] .fa-blk[data-fold] { min-height: 0; }
+html[data-fa-open] .fa-blk[data-below]:not([data-filled]) { min-height: 3rem; }
+html[data-fa-open] .fa-blk:not([data-below])::before { content: none; }
+html[data-fa-open] p:has(+ .fa-blk:not([data-filled])) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
+.fa-unfold { font: inherit; font-size: .85rem; margin: .2rem 0 .8rem; padding: .35rem .8rem; border-radius: .4rem; cursor: pointer; }
+</style>
+<p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
+<noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Number Theory</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-number-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-number-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-number-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-number-theory/index.html" hreflang="fr" lang="fr" aria-current="page">français</a></li><li><a href="../../ru/mathlib-number-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-number-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 93 of 207 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/7315de2af19c44a01a866701b01c94b03d247364"><code>7315de2af1</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Pages liminaires</a></summary><ol><li><a href="#sec:number-theory-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introduction</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-elementary-number-theory"><span class="fa-num">2</span> Elementary number theory</a></summary><ol><li><a href="#sec:01-elementary-number-theory-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-elementary-number-theory-congruences"><span class="fa-num">2.2</span> Congruences, primes and primality</a></li><li><a href="#sec:01-elementary-number-theory-diophantine"><span class="fa-num">2.3</span> Diophantine equations</a></li><li><a href="#sec:01-elementary-number-theory-special-numbers"><span class="fa-num">2.4</span> Bernoulli numbers and harmonic numbers</a></li><li><a href="#sec:01-elementary-number-theory-modules"><span class="fa-num">2.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-quadratic-reciprocity-and-characters"><span class="fa-num">3</span> Quadratic reciprocity and characters</a></summary><ol><li><a href="#sec:02-quadratic-reciprocity-and-characters-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-quadratic-reciprocity-and-characters-reciprocity"><span class="fa-num">3.2</span> The Legendre symbol and quadratic reciprocity</a></li><li><a href="#sec:02-quadratic-reciprocity-and-characters-characters"><span class="fa-num">3.3</span> Characters and Gauss sums</a></li><li><a href="#sec:02-quadratic-reciprocity-and-characters-modules"><span class="fa-num">3.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-analytic-number-theory"><span class="fa-num">4</span> Analytic number theory</a></summary><ol><li><a href="#sec:03-analytic-number-theory-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-analytic-number-theory-arithmetic-functions"><span class="fa-num">4.2</span> Arithmetic functions and elementary estimates</a></li><li><a href="#sec:03-analytic-number-theory-l-series"><span class="fa-num">4.3</span> L-series, the zeta function and primes in progressions</a></li><li><a href="#sec:03-analytic-number-theory-modules"><span class="fa-num">4.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-diophantine-approximation-and-transcendence"><span class="fa-num">5</span> Diophantine approximation and transcendence</a></summary><ol><li><a href="#sec:04-diophantine-approximation-and-transcendence-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-diophantine-approximation-and-transcendence-approximation"><span class="fa-num">5.2</span> Rational approximation</a></li><li><a href="#sec:04-diophantine-approximation-and-transcendence-transcendence"><span class="fa-num">5.3</span> Transcendental numbers</a></li><li><a href="#sec:04-diophantine-approximation-and-transcendence-heights"><span class="fa-num">5.4</span> Heights</a></li><li><a href="#sec:04-diophantine-approximation-and-transcendence-modules"><span class="fa-num">5.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-algebraic-number-theory"><span class="fa-num">6</span> Algebraic number theory</a></summary><ol><li><a href="#sec:05-algebraic-number-theory-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-algebraic-number-theory-number-fields"><span class="fa-num">6.2</span> Number fields, embeddings and units</a></li><li><a href="#sec:05-algebraic-number-theory-ramification"><span class="fa-num">6.3</span> Splitting of primes</a></li><li><a href="#sec:05-algebraic-number-theory-cyclotomic"><span class="fa-num">6.4</span> Cyclotomic fields</a></li><li><a href="#sec:05-algebraic-number-theory-adeles"><span class="fa-num">6.5</span> Completions, adeles and local fields</a></li><li><a href="#sec:05-algebraic-number-theory-modules"><span class="fa-num">6.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-p-adic-numbers"><span class="fa-num">7</span> p-adic numbers</a></summary><ol><li><a href="#sec:06-p-adic-numbers-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-p-adic-numbers-construction"><span class="fa-num">7.2</span> p-adic valuations, numbers and integers</a></li><li><a href="#sec:06-p-adic-numbers-analysis"><span class="fa-num">7.3</span> p-adic analysis</a></li><li><a href="#sec:06-p-adic-numbers-modules"><span class="fa-num">7.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-modular-forms"><span class="fa-num">8</span> Modular forms</a></summary><ol><li><a href="#sec:07-modular-forms-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-modular-forms-modular-group"><span class="fa-num">8.2</span> The modular group and its actions</a></li><li><a href="#sec:07-modular-forms-forms"><span class="fa-num">8.3</span> Modular forms and cusp forms</a></li><li><a href="#sec:07-modular-forms-eisenstein"><span class="fa-num">8.4</span> Eisenstein series</a></li><li><a href="#sec:07-modular-forms-theta"><span class="fa-num">8.5</span> Theta functions</a></li><li><a href="#sec:07-modular-forms-modules"><span class="fa-num">8.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:number-theory-back-matter"><span class="fa-num">9</span> Open problems and references</a></summary><ol><li><a href="#sec:number-theory-open-problems"><span class="fa-num">9.1</span> Open problems</a></li><li><a href="#sec:number-theory-references"><span class="fa-num">9.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:front-matter"></a></p>
+<h2><span class="fa-num">1</span> Pages liminaires</h2>
+<p><a id="sec:number-theory-abstract"></a></p>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
+<p><a id="prose:number-theory-abstract"></a></p>
+<div class="fa-blk" data-blk="prose:number-theory-abstract"></div>
+<p><a id="sec:introduction"></a></p>
+<h3><span class="fa-num">1.2</span> Introduction</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-blk" data-blk="prose:introduction"></div>
+<p><a id="chap:01-elementary-number-theory"></a></p>
+<h2><span class="fa-num">2</span> Elementary number theory</h2>
+<p><a id="sec:01-elementary-number-theory-overview"></a></p>
+<h3><span class="fa-num">2.1</span> Overview</h3>
+<p><a id="prose:01-elementary-number-theory-overview"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-overview"></div>
+<p><a id="sec:01-elementary-number-theory-congruences"></a></p>
+<h3><span class="fa-num">2.2</span> Congruences, primes and primality</h3>
+<p><a id="prose:01-elementary-number-theory-nar-congruences-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-congruences-1"></div>
+<p><a id="thm:fermat-little"></a></p>
+<div class="fa-blk" data-blk="thm:fermat-little"></div>
+<p><a id="prf:fermat-little"></a></p>
+<div class="fa-blk" data-blk="prf:fermat-little"></div>
+<p><a id="prose:01-elementary-number-theory-nar-congruences-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-congruences-2"></div>
+<p><a id="thm:wilson"></a></p>
+<div class="fa-blk" data-blk="thm:wilson"></div>
+<p><a id="prf:wilson"></a></p>
+<div class="fa-blk" data-blk="prf:wilson"></div>
+<p><a id="prose:01-elementary-number-theory-nar-congruences-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-congruences-3"></div>
+<p><a id="ex:wilson-small"></a></p>
+<div class="fa-blk" data-blk="ex:wilson-small"></div>
+<p><a id="prose:01-elementary-number-theory-nar-congruences-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-congruences-4"></div>
+<p><a id="def:legendre-symbol"></a></p>
+<div class="fa-blk" data-blk="def:legendre-symbol"></div>
+<p><a id="prose:01-elementary-number-theory-nar-congruences-5"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-congruences-5"></div>
+<p><a id="thm:lucas-lehmer"></a></p>
+<div class="fa-blk" data-blk="thm:lucas-lehmer"></div>
+<p><a id="prf:lucas-lehmer"></a></p>
+<div class="fa-blk" data-blk="prf:lucas-lehmer"></div>
+<p><a id="prose:01-elementary-number-theory-nar-congruences-6"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-congruences-6"></div>
+<p><a id="ex:mersenne"></a></p>
+<div class="fa-blk" data-blk="ex:mersenne"></div>
+<p><a id="prose:01-elementary-number-theory-nar-congruences-7"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-congruences-7"></div>
+<p><a id="thm:bertrand"></a></p>
+<div class="fa-blk" data-blk="thm:bertrand"></div>
+<p><a id="prf:bertrand"></a></p>
+<div class="fa-blk" data-blk="prf:bertrand"></div>
+<p><a id="prose:01-elementary-number-theory-nar-congruences-8"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-congruences-8"></div>
+<p><a id="thm:primes-one-mod-n"></a></p>
+<div class="fa-blk" data-blk="thm:primes-one-mod-n"></div>
+<p><a id="prf:primes-one-mod-n"></a></p>
+<div class="fa-blk" data-blk="prf:primes-one-mod-n"></div>
+<p><a id="prose:01-elementary-number-theory-nar-congruences-9"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-congruences-9"></div>
+<p><a id="prose:01-elementary-number-theory-guide-congruences"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-guide-congruences"></div>
+<p><a id="sec:01-elementary-number-theory-diophantine"></a></p>
+<h3><span class="fa-num">2.3</span> Diophantine equations</h3>
+<p><a id="prose:01-elementary-number-theory-nar-diophantine-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-diophantine-1"></div>
+<p><a id="thm:two-squares"></a></p>
+<div class="fa-blk" data-blk="thm:two-squares"></div>
+<p><a id="prf:two-squares"></a></p>
+<div class="fa-blk" data-blk="prf:two-squares"></div>
+<p><a id="prose:01-elementary-number-theory-nar-diophantine-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-diophantine-2"></div>
+<p><a id="ex:two-squares"></a></p>
+<div class="fa-blk" data-blk="ex:two-squares"></div>
+<p><a id="prose:01-elementary-number-theory-nar-diophantine-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-diophantine-3"></div>
+<p><a id="thm:four-squares"></a></p>
+<div class="fa-blk" data-blk="thm:four-squares"></div>
+<p><a id="prf:four-squares"></a></p>
+<div class="fa-blk" data-blk="prf:four-squares"></div>
+<p><a id="prose:01-elementary-number-theory-nar-diophantine-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-diophantine-4"></div>
+<p><a id="thm:pythagorean"></a></p>
+<div class="fa-blk" data-blk="thm:pythagorean"></div>
+<p><a id="prf:pythagorean"></a></p>
+<div class="fa-blk" data-blk="prf:pythagorean"></div>
+<p><a id="prose:01-elementary-number-theory-nar-diophantine-5"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-diophantine-5"></div>
+<p><a id="thm:pell"></a></p>
+<div class="fa-blk" data-blk="thm:pell"></div>
+<p><a id="prf:pell"></a></p>
+<div class="fa-blk" data-blk="prf:pell"></div>
+<p><a id="prose:01-elementary-number-theory-nar-diophantine-6"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-diophantine-6"></div>
+<p><a id="ex:pell-two"></a></p>
+<div class="fa-blk" data-blk="ex:pell-two"></div>
+<p><a id="prose:01-elementary-number-theory-nar-diophantine-7"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-diophantine-7"></div>
+<p><a id="thm:flt-four"></a></p>
+<div class="fa-blk" data-blk="thm:flt-four"></div>
+<p><a id="prf:flt-four"></a></p>
+<div class="fa-blk" data-blk="prf:flt-four"></div>
+<p><a id="prose:01-elementary-number-theory-nar-diophantine-8"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-diophantine-8"></div>
+<p><a id="thm:flt-three"></a></p>
+<div class="fa-blk" data-blk="thm:flt-three"></div>
+<p><a id="prf:flt-three"></a></p>
+<div class="fa-blk" data-blk="prf:flt-three"></div>
+<p><a id="prose:01-elementary-number-theory-nar-diophantine-9"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-diophantine-9"></div>
+<p><a id="prose:01-elementary-number-theory-guide-diophantine"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-guide-diophantine"></div>
+<p><a id="sec:01-elementary-number-theory-special-numbers"></a></p>
+<h3><span class="fa-num">2.4</span> Bernoulli numbers and harmonic numbers</h3>
+<p><a id="prose:01-elementary-number-theory-nar-special-numbers-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-nar-special-numbers-1"></div>
+<p><a id="prose:01-elementary-number-theory-guide-special-numbers"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-guide-special-numbers"></div>
+<p><a id="sec:01-elementary-number-theory-modules"></a></p>
+<h3><span class="fa-num">2.5</span> Modules</h3>
+<p><a id="prose:01-elementary-number-theory-modules"></a></p>
+<div class="fa-blk" data-blk="prose:01-elementary-number-theory-modules"></div>
+<p><a id="chap:02-quadratic-reciprocity-and-characters"></a></p>
+<h2><span class="fa-num">3</span> Quadratic reciprocity and characters</h2>
+<p><a id="sec:02-quadratic-reciprocity-and-characters-overview"></a></p>
+<h3><span class="fa-num">3.1</span> Overview</h3>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-overview"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-overview"></div>
+<p><a id="sec:02-quadratic-reciprocity-and-characters-reciprocity"></a></p>
+<h3><span class="fa-num">3.2</span> The Legendre symbol and quadratic reciprocity</h3>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-1"></div>
+<p><a id="thm:euler-criterion"></a></p>
+<div class="fa-blk" data-blk="thm:euler-criterion"></div>
+<p><a id="prf:euler-criterion"></a></p>
+<div class="fa-blk" data-blk="prf:euler-criterion"></div>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-2"></div>
+<p><a id="thm:quadratic-reciprocity"></a></p>
+<div class="fa-blk" data-blk="thm:quadratic-reciprocity"></div>
+<p><a id="prf:quadratic-reciprocity"></a></p>
+<div class="fa-blk" data-blk="prf:quadratic-reciprocity"></div>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-3"></div>
+<p><a id="ex:reciprocity"></a></p>
+<div class="fa-blk" data-blk="ex:reciprocity"></div>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-4"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-4"></div>
+<p><a id="thm:two-supplement"></a></p>
+<div class="fa-blk" data-blk="thm:two-supplement"></div>
+<p><a id="prf:two-supplement"></a></p>
+<div class="fa-blk" data-blk="prf:two-supplement"></div>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-5"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-5"></div>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-guide-reciprocity"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-guide-reciprocity"></div>
+<p><a id="sec:02-quadratic-reciprocity-and-characters-characters"></a></p>
+<h3><span class="fa-num">3.3</span> Characters and Gauss sums</h3>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-nar-characters-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-nar-characters-1"></div>
+<p><a id="thm:gauss-sum-square"></a></p>
+<div class="fa-blk" data-blk="thm:gauss-sum-square"></div>
+<p><a id="prf:gauss-sum-square"></a></p>
+<div class="fa-blk" data-blk="prf:gauss-sum-square"></div>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-nar-characters-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-nar-characters-2"></div>
+<p><a id="ex:gauss-sum"></a></p>
+<div class="fa-blk" data-blk="ex:gauss-sum"></div>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-nar-characters-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-nar-characters-3"></div>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-guide-characters"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-guide-characters"></div>
+<p><a id="sec:02-quadratic-reciprocity-and-characters-modules"></a></p>
+<h3><span class="fa-num">3.4</span> Modules</h3>
+<p><a id="prose:02-quadratic-reciprocity-and-characters-modules"></a></p>
+<div class="fa-blk" data-blk="prose:02-quadratic-reciprocity-and-characters-modules"></div>
+<p><a id="chap:03-analytic-number-theory"></a></p>
+<h2><span class="fa-num">4</span> Analytic number theory</h2>
+<p><a id="sec:03-analytic-number-theory-overview"></a></p>
+<h3><span class="fa-num">4.1</span> Overview</h3>
+<p><a id="prose:03-analytic-number-theory-overview"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-overview"></div>
+<p><a id="sec:03-analytic-number-theory-arithmetic-functions"></a></p>
+<h3><span class="fa-num">4.2</span> Arithmetic functions and elementary estimates</h3>
+<p><a id="prose:03-analytic-number-theory-nar-arithmetic-functions-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-nar-arithmetic-functions-1"></div>
+<p><a id="thm:moebius-inversion"></a></p>
+<div class="fa-blk" data-blk="thm:moebius-inversion"></div>
+<p><a id="prf:moebius-inversion"></a></p>
+<div class="fa-blk" data-blk="prf:moebius-inversion"></div>
+<p><a id="prose:03-analytic-number-theory-nar-arithmetic-functions-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-nar-arithmetic-functions-2"></div>
+<p><a id="ex:totient"></a></p>
+<div class="fa-blk" data-blk="ex:totient"></div>
+<p><a id="prose:03-analytic-number-theory-nar-arithmetic-functions-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-nar-arithmetic-functions-3"></div>
+<p><a id="thm:prime-reciprocals"></a></p>
+<div class="fa-blk" data-blk="thm:prime-reciprocals"></div>
+<p><a id="prf:prime-reciprocals"></a></p>
+<div class="fa-blk" data-blk="prf:prime-reciprocals"></div>
+<p><a id="prose:03-analytic-number-theory-nar-arithmetic-functions-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-nar-arithmetic-functions-4"></div>
+<p><a id="prose:03-analytic-number-theory-guide-arithmetic-functions"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-guide-arithmetic-functions"></div>
+<p><a id="sec:03-analytic-number-theory-l-series"></a></p>
+<h3><span class="fa-num">4.3</span> L-series, the zeta function and primes in progressions</h3>
+<p><a id="prose:03-analytic-number-theory-nar-l-series-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-nar-l-series-1"></div>
+<p><a id="thm:euler-product"></a></p>
+<div class="fa-blk" data-blk="thm:euler-product"></div>
+<p><a id="prf:euler-product"></a></p>
+<div class="fa-blk" data-blk="prf:euler-product"></div>
+<p><a id="prose:03-analytic-number-theory-nar-l-series-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-nar-l-series-2"></div>
+<p><a id="thm:zeta-two"></a></p>
+<div class="fa-blk" data-blk="thm:zeta-two"></div>
+<p><a id="prf:zeta-two"></a></p>
+<div class="fa-blk" data-blk="prf:zeta-two"></div>
+<p><a id="prose:03-analytic-number-theory-nar-l-series-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-nar-l-series-3"></div>
+<p><a id="thm:zeta-nonvanishing"></a></p>
+<div class="fa-blk" data-blk="thm:zeta-nonvanishing"></div>
+<p><a id="prf:zeta-nonvanishing"></a></p>
+<div class="fa-blk" data-blk="prf:zeta-nonvanishing"></div>
+<p><a id="prose:03-analytic-number-theory-nar-l-series-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-nar-l-series-4"></div>
+<p><a id="thm:dirichlet-primes"></a></p>
+<div class="fa-blk" data-blk="thm:dirichlet-primes"></div>
+<p><a id="prf:dirichlet-primes"></a></p>
+<div class="fa-blk" data-blk="prf:dirichlet-primes"></div>
+<p><a id="prose:03-analytic-number-theory-nar-l-series-5"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-nar-l-series-5"></div>
+<p><a id="ex:two-progressions"></a></p>
+<div class="fa-blk" data-blk="ex:two-progressions"></div>
+<p><a id="prose:03-analytic-number-theory-nar-l-series-6"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-nar-l-series-6"></div>
+<p><a id="prose:03-analytic-number-theory-guide-l-series"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-guide-l-series"></div>
+<p><a id="sec:03-analytic-number-theory-modules"></a></p>
+<h3><span class="fa-num">4.4</span> Modules</h3>
+<p><a id="prose:03-analytic-number-theory-modules"></a></p>
+<div class="fa-blk" data-blk="prose:03-analytic-number-theory-modules"></div>
+<p><a id="chap:04-diophantine-approximation-and-transcendence"></a></p>
+<h2><span class="fa-num">5</span> Diophantine approximation and transcendence</h2>
+<p><a id="sec:04-diophantine-approximation-and-transcendence-overview"></a></p>
+<h3><span class="fa-num">5.1</span> Overview</h3>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-overview"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-overview"></div>
+<p><a id="sec:04-diophantine-approximation-and-transcendence-approximation"></a></p>
+<h3><span class="fa-num">5.2</span> Rational approximation</h3>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-nar-approximation-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-nar-approximation-1"></div>
+<p><a id="thm:dirichlet-approximation"></a></p>
+<div class="fa-blk" data-blk="thm:dirichlet-approximation"></div>
+<p><a id="prf:dirichlet-approximation"></a></p>
+<div class="fa-blk" data-blk="prf:dirichlet-approximation"></div>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-nar-approximation-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-nar-approximation-2"></div>
+<p><a id="thm:legendre-convergent"></a></p>
+<div class="fa-blk" data-blk="thm:legendre-convergent"></div>
+<p><a id="prf:legendre-convergent"></a></p>
+<div class="fa-blk" data-blk="prf:legendre-convergent"></div>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-nar-approximation-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-nar-approximation-3"></div>
+<p><a id="ex:sqrt-two-convergents"></a></p>
+<div class="fa-blk" data-blk="ex:sqrt-two-convergents"></div>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-nar-approximation-4"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-nar-approximation-4"></div>
+<p><a id="thm:siegel"></a></p>
+<div class="fa-blk" data-blk="thm:siegel"></div>
+<p><a id="prf:siegel"></a></p>
+<div class="fa-blk" data-blk="prf:siegel"></div>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-nar-approximation-5"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-nar-approximation-5"></div>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-guide-approximation"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-guide-approximation"></div>
+<p><a id="sec:04-diophantine-approximation-and-transcendence-transcendence"></a></p>
+<h3><span class="fa-num">5.3</span> Transcendental numbers</h3>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-nar-transcendence-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-nar-transcendence-1"></div>
+<p><a id="thm:liouville"></a></p>
+<div class="fa-blk" data-blk="thm:liouville"></div>
+<p><a id="prf:liouville"></a></p>
+<div class="fa-blk" data-blk="prf:liouville"></div>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-nar-transcendence-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-nar-transcendence-2"></div>
+<p><a id="ex:liouville-constant"></a></p>
+<div class="fa-blk" data-blk="ex:liouville-constant"></div>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-nar-transcendence-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-nar-transcendence-3"></div>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-guide-transcendence"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-guide-transcendence"></div>
+<p><a id="sec:04-diophantine-approximation-and-transcendence-heights"></a></p>
+<h3><span class="fa-num">5.4</span> Heights</h3>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-nar-heights-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-nar-heights-1"></div>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-guide-heights"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-guide-heights"></div>
+<p><a id="sec:04-diophantine-approximation-and-transcendence-modules"></a></p>
+<h3><span class="fa-num">5.5</span> Modules</h3>
+<p><a id="prose:04-diophantine-approximation-and-transcendence-modules"></a></p>
+<div class="fa-blk" data-blk="prose:04-diophantine-approximation-and-transcendence-modules"></div>
+<p><a id="chap:05-algebraic-number-theory"></a></p>
+<h2><span class="fa-num">6</span> Algebraic number theory</h2>
+<p><a id="sec:05-algebraic-number-theory-overview"></a></p>
+<h3><span class="fa-num">6.1</span> Overview</h3>
+<p><a id="prose:05-algebraic-number-theory-overview"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-overview"></div>
+<p><a id="sec:05-algebraic-number-theory-number-fields"></a></p>
+<h3><span class="fa-num">6.2</span> Number fields, embeddings and units</h3>
+<p><a id="prose:05-algebraic-number-theory-nar-number-fields-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-number-fields-1"></div>
+<p><a id="def:number-field"></a></p>
+<div class="fa-blk" data-blk="def:number-field"></div>
+<p><a id="prose:05-algebraic-number-theory-nar-number-fields-2"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-number-fields-2"></div>
+<p><a id="thm:minkowski-bound"></a></p>
+<div class="fa-blk" data-blk="thm:minkowski-bound"></div>
+<p><a id="prf:minkowski-bound"></a></p>
+<div class="fa-blk" data-blk="prf:minkowski-bound"></div>
+<p><a id="prose:05-algebraic-number-theory-nar-number-fields-3"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-number-fields-3"></div>
+<p><a id="ex:gaussian-class-number"></a></p>
+<div class="fa-blk" data-blk="ex:gaussian-class-number"></div>
+<p><a id="prose:05-algebraic-number-theory-nar-number-fields-4"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-number-fields-4"></div>
+<p><a id="thm:class-number-finite"></a></p>
+<div class="fa-blk" data-blk="thm:class-number-finite"></div>
+<p><a id="prf:class-number-finite"></a></p>
+<div class="fa-blk" data-blk="prf:class-number-finite"></div>
+<p><a id="prose:05-algebraic-number-theory-nar-number-fields-5"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-number-fields-5"></div>
+<p><a id="thm:hermite"></a></p>
+<div class="fa-blk" data-blk="thm:hermite"></div>
+<p><a id="prf:hermite"></a></p>
+<div class="fa-blk" data-blk="prf:hermite"></div>
+<p><a id="prose:05-algebraic-number-theory-nar-number-fields-6"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-number-fields-6"></div>
+<p><a id="thm:unit-theorem"></a></p>
+<div class="fa-blk" data-blk="thm:unit-theorem"></div>
+<p><a id="prf:unit-theorem"></a></p>
+<div class="fa-blk" data-blk="prf:unit-theorem"></div>
+<p><a id="prose:05-algebraic-number-theory-nar-number-fields-7"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-number-fields-7"></div>
+<p><a id="ex:units-sqrt-two"></a></p>
+<div class="fa-blk" data-blk="ex:units-sqrt-two"></div>
+<p><a id="prose:05-algebraic-number-theory-nar-number-fields-8"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-number-fields-8"></div>
+<p><a id="prose:05-algebraic-number-theory-guide-number-fields"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-guide-number-fields"></div>
+<p><a id="sec:05-algebraic-number-theory-ramification"></a></p>
+<h3><span class="fa-num">6.3</span> Splitting of primes</h3>
+<p><a id="prose:05-algebraic-number-theory-nar-ramification-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-ramification-1"></div>
+<p><a id="thm:discriminant-gt-two"></a></p>
+<div class="fa-blk" data-blk="thm:discriminant-gt-two"></div>
+<p><a id="prf:discriminant-gt-two"></a></p>
+<div class="fa-blk" data-blk="prf:discriminant-gt-two"></div>
+<p><a id="prose:05-algebraic-number-theory-nar-ramification-2"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-ramification-2"></div>
+<p><a id="prose:05-algebraic-number-theory-guide-ramification"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-guide-ramification"></div>
+<p><a id="sec:05-algebraic-number-theory-cyclotomic"></a></p>
+<h3><span class="fa-num">6.4</span> Cyclotomic fields</h3>
+<p><a id="prose:05-algebraic-number-theory-nar-cyclotomic-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-cyclotomic-1"></div>
+<p><a id="prose:05-algebraic-number-theory-guide-cyclotomic"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-guide-cyclotomic"></div>
+<p><a id="sec:05-algebraic-number-theory-adeles"></a></p>
+<h3><span class="fa-num">6.5</span> Completions, adeles and local fields</h3>
+<p><a id="prose:05-algebraic-number-theory-nar-adeles-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-nar-adeles-1"></div>
+<p><a id="prose:05-algebraic-number-theory-guide-adeles"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-guide-adeles"></div>
+<p><a id="sec:05-algebraic-number-theory-modules"></a></p>
+<h3><span class="fa-num">6.6</span> Modules</h3>
+<p><a id="prose:05-algebraic-number-theory-modules"></a></p>
+<div class="fa-blk" data-blk="prose:05-algebraic-number-theory-modules"></div>
+<p><a id="chap:06-p-adic-numbers"></a></p>
+<h2><span class="fa-num">7</span> p-adic numbers</h2>
+<p><a id="sec:06-p-adic-numbers-overview"></a></p>
+<h3><span class="fa-num">7.1</span> Overview</h3>
+<p><a id="prose:06-p-adic-numbers-overview"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-overview"></div>
+<p><a id="sec:06-p-adic-numbers-construction"></a></p>
+<h3><span class="fa-num">7.2</span> p-adic valuations, numbers and integers</h3>
+<p><a id="prose:06-p-adic-numbers-nar-construction-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-nar-construction-1"></div>
+<p><a id="thm:ostrowski"></a></p>
+<div class="fa-blk" data-blk="thm:ostrowski"></div>
+<p><a id="prf:ostrowski"></a></p>
+<div class="fa-blk" data-blk="prf:ostrowski"></div>
+<p><a id="prose:06-p-adic-numbers-nar-construction-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-nar-construction-2"></div>
+<p><a id="def:padic"></a></p>
+<div class="fa-blk" data-blk="def:padic"></div>
+<p><a id="prose:06-p-adic-numbers-nar-construction-3"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-nar-construction-3"></div>
+<p><a id="thm:padic-dense"></a></p>
+<div class="fa-blk" data-blk="thm:padic-dense"></div>
+<p><a id="prf:padic-dense"></a></p>
+<div class="fa-blk" data-blk="prf:padic-dense"></div>
+<p><a id="prose:06-p-adic-numbers-nar-construction-4"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-nar-construction-4"></div>
+<p><a id="thm:padic-ideals"></a></p>
+<div class="fa-blk" data-blk="thm:padic-ideals"></div>
+<p><a id="prf:padic-ideals"></a></p>
+<div class="fa-blk" data-blk="prf:padic-ideals"></div>
+<p><a id="prose:06-p-adic-numbers-nar-construction-5"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-nar-construction-5"></div>
+<p><a id="ex:minus-one"></a></p>
+<div class="fa-blk" data-blk="ex:minus-one"></div>
+<p><a id="prose:06-p-adic-numbers-nar-construction-6"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-nar-construction-6"></div>
+<p><a id="thm:hensel"></a></p>
+<div class="fa-blk" data-blk="thm:hensel"></div>
+<p><a id="prf:hensel"></a></p>
+<div class="fa-blk" data-blk="prf:hensel"></div>
+<p><a id="prose:06-p-adic-numbers-nar-construction-7"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-nar-construction-7"></div>
+<p><a id="ex:sqrt-seven"></a></p>
+<div class="fa-blk" data-blk="ex:sqrt-seven"></div>
+<p><a id="prose:06-p-adic-numbers-nar-construction-8"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-nar-construction-8"></div>
+<p><a id="prose:06-p-adic-numbers-guide-construction"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-guide-construction"></div>
+<p><a id="sec:06-p-adic-numbers-analysis"></a></p>
+<h3><span class="fa-num">7.3</span> p-adic analysis</h3>
+<p><a id="prose:06-p-adic-numbers-nar-analysis-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-nar-analysis-1"></div>
+<p><a id="prose:06-p-adic-numbers-guide-analysis"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-guide-analysis"></div>
+<p><a id="sec:06-p-adic-numbers-modules"></a></p>
+<h3><span class="fa-num">7.4</span> Modules</h3>
+<p><a id="prose:06-p-adic-numbers-modules"></a></p>
+<div class="fa-blk" data-blk="prose:06-p-adic-numbers-modules"></div>
+<p><a id="chap:07-modular-forms"></a></p>
+<h2><span class="fa-num">8</span> Modular forms</h2>
+<p><a id="sec:07-modular-forms-overview"></a></p>
+<h3><span class="fa-num">8.1</span> Overview</h3>
+<p><a id="prose:07-modular-forms-overview"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-overview"></div>
+<p><a id="sec:07-modular-forms-modular-group"></a></p>
+<h3><span class="fa-num">8.2</span> The modular group and its actions</h3>
+<p><a id="prose:07-modular-forms-nar-modular-group-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-nar-modular-group-1"></div>
+<p><a id="prose:07-modular-forms-guide-modular-group"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-guide-modular-group"></div>
+<p><a id="sec:07-modular-forms-forms"></a></p>
+<h3><span class="fa-num">8.3</span> Modular forms and cusp forms</h3>
+<p><a id="prose:07-modular-forms-nar-forms-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-nar-forms-1"></div>
+<p><a id="thm:weight-zero"></a></p>
+<div class="fa-blk" data-blk="thm:weight-zero"></div>
+<p><a id="prf:weight-zero"></a></p>
+<div class="fa-blk" data-blk="prf:weight-zero"></div>
+<p><a id="prose:07-modular-forms-nar-forms-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-nar-forms-2"></div>
+<p><a id="prose:07-modular-forms-guide-forms"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-guide-forms"></div>
+<p><a id="sec:07-modular-forms-eisenstein"></a></p>
+<h3><span class="fa-num">8.4</span> Eisenstein series</h3>
+<p><a id="prose:07-modular-forms-nar-eisenstein-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-nar-eisenstein-1"></div>
+<p><a id="thm:eisenstein-modular"></a></p>
+<div class="fa-blk" data-blk="thm:eisenstein-modular"></div>
+<p><a id="prf:eisenstein-modular"></a></p>
+<div class="fa-blk" data-blk="prf:eisenstein-modular"></div>
+<p><a id="prose:07-modular-forms-nar-eisenstein-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-nar-eisenstein-2"></div>
+<p><a id="ex:eisenstein-q-expansion"></a></p>
+<div class="fa-blk" data-blk="ex:eisenstein-q-expansion"></div>
+<p><a id="prose:07-modular-forms-nar-eisenstein-3"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-nar-eisenstein-3"></div>
+<p><a id="prose:07-modular-forms-guide-eisenstein"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-guide-eisenstein"></div>
+<p><a id="sec:07-modular-forms-theta"></a></p>
+<h3><span class="fa-num">8.5</span> Theta functions</h3>
+<p><a id="prose:07-modular-forms-nar-theta-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-nar-theta-1"></div>
+<p><a id="thm:theta-functional-equation"></a></p>
+<div class="fa-blk" data-blk="thm:theta-functional-equation"></div>
+<p><a id="prf:theta-functional-equation"></a></p>
+<div class="fa-blk" data-blk="prf:theta-functional-equation"></div>
+<p><a id="prose:07-modular-forms-nar-theta-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-nar-theta-2"></div>
+<p><a id="ex:theta-squares"></a></p>
+<div class="fa-blk" data-blk="ex:theta-squares"></div>
+<p><a id="prose:07-modular-forms-nar-theta-3"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-nar-theta-3"></div>
+<p><a id="prose:07-modular-forms-guide-theta"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-guide-theta"></div>
+<p><a id="sec:07-modular-forms-modules"></a></p>
+<h3><span class="fa-num">8.6</span> Modules</h3>
+<p><a id="prose:07-modular-forms-modules"></a></p>
+<div class="fa-blk" data-blk="prose:07-modular-forms-modules"></div>
+<p><a id="chap:number-theory-back-matter"></a></p>
+<h2><span class="fa-num">9</span> Open problems and references</h2>
+<p><a id="sec:number-theory-open-problems"></a></p>
+<h3><span class="fa-num">9.1</span> Open problems</h3>
+<p><a id="prose:number-theory-open-problems"></a></p>
+<div class="fa-blk" data-blk="prose:number-theory-open-problems"></div>
+<p><a id="sec:number-theory-references"></a></p>
+<h3><span class="fa-num">9.2</span> References</h3>
+<p><a id="prose:number-theory-references"></a></p>
+<div class="fa-blk" data-blk="prose:number-theory-references"></div>
+
+</main>
+<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:number-theory-abstract":0,"prose:introduction":0,"prose:01-elementary-number-theory-overview":0,"prose:01-elementary-number-theory-nar-congruences-1":0,"thm:fermat-little":0,"prf:fermat-little":0,"prose:01-elementary-number-theory-nar-congruences-2":0,"thm:wilson":0,"prf:wilson":0,"prose:01-elementary-number-theory-nar-congruences-3":0,"ex:wilson-small":0,"prose:01-elementary-number-theory-nar-congruences-4":0,"def:legendre-symbol":0,"prose:01-elementary-number-theory-nar-congruences-5":0,"thm:lucas-lehmer":0,"prf:lucas-lehmer":0,"prose:01-elementary-number-theory-nar-congruences-6":0,"ex:mersenne":0,"prose:01-elementary-number-theory-nar-congruences-7":0,"thm:bertrand":0,"prf:bertrand":0,"prose:01-elementary-number-theory-nar-congruences-8":0,"thm:primes-one-mod-n":0,"prf:primes-one-mod-n":0,"prose:01-elementary-number-theory-nar-congruences-9":0,"prose:01-elementary-number-theory-guide-congruences":0,"prose:01-elementary-number-theory-nar-diophantine-1":0,"thm:two-squares":0,"prf:two-squares":0,"prose:01-elementary-number-theory-nar-diophantine-2":0,"ex:two-squares":0,"prose:01-elementary-number-theory-nar-diophantine-3":0,"thm:four-squares":0,"prf:four-squares":0,"prose:01-elementary-number-theory-nar-diophantine-4":0,"thm:pythagorean":0,"prf:pythagorean":0,"prose:01-elementary-number-theory-nar-diophantine-5":0,"thm:pell":0,"prf:pell":0,"prose:01-elementary-number-theory-nar-diophantine-6":1,"ex:pell-two":1,"prose:01-elementary-number-theory-nar-diophantine-7":1,"thm:flt-four":1,"prf:flt-four":1,"prose:01-elementary-number-theory-nar-diophantine-8":1,"thm:flt-three":1,"prf:flt-three":1,"prose:01-elementary-number-theory-nar-diophantine-9":1,"prose:01-elementary-number-theory-guide-diophantine":1,"prose:01-elementary-number-theory-nar-special-numbers-1":1,"prose:01-elementary-number-theory-guide-special-numbers":1,"prose:01-elementary-number-theory-modules":1,"prose:02-quadratic-reciprocity-and-characters-overview":1,"prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-1":1,"thm:euler-criterion":1,"prf:euler-criterion":1,"prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-2":1,"thm:quadratic-reciprocity":1,"prf:quadratic-reciprocity":1,"prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-3":1,"ex:reciprocity":1,"prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-4":1,"thm:two-supplement":1,"prf:two-supplement":1,"prose:02-quadratic-reciprocity-and-characters-nar-reciprocity-5":1,"prose:02-quadratic-reciprocity-and-characters-guide-reciprocity":1,"prose:02-quadratic-reciprocity-and-characters-nar-characters-1":1,"thm:gauss-sum-square":1,"prf:gauss-sum-square":1,"prose:02-quadratic-reciprocity-and-characters-nar-characters-2":1,"ex:gauss-sum":1,"prose:02-quadratic-reciprocity-and-characters-nar-characters-3":1,"prose:02-quadratic-reciprocity-and-characters-guide-characters":1,"prose:02-quadratic-reciprocity-and-characters-modules":1,"prose:03-analytic-number-theory-overview":1,"prose:03-analytic-number-theory-nar-arithmetic-functions-1":1,"thm:moebius-inversion":1,"prf:moebius-inversion":1,"prose:03-analytic-number-theory-nar-arithmetic-functions-2":1,"ex:totient":2,"prose:03-analytic-number-theory-nar-arithmetic-functions-3":2,"thm:prime-reciprocals":2,"prf:prime-reciprocals":2,"prose:03-analytic-number-theory-nar-arithmetic-functions-4":2,"prose:03-analytic-number-theory-guide-arithmetic-functions":2,"prose:03-analytic-number-theory-nar-l-series-1":2,"thm:euler-product":2,"prf:euler-product":2,"prose:03-analytic-number-theory-nar-l-series-2":2,"thm:zeta-two":2,"prf:zeta-two":2,"prose:03-analytic-number-theory-nar-l-series-3":2,"thm:zeta-nonvanishing":2,"prf:zeta-nonvanishing":2,"prose:03-analytic-number-theory-nar-l-series-4":2,"thm:dirichlet-primes":2,"prf:dirichlet-primes":2,"prose:03-analytic-number-theory-nar-l-series-5":2,"ex:two-progressions":2,"prose:03-analytic-number-theory-nar-l-series-6":2,"prose:03-analytic-number-theory-guide-l-series":2,"prose:03-analytic-number-theory-modules":2,"prose:04-diophantine-approximation-and-transcendence-overview":2,"prose:04-diophantine-approximation-and-transcendence-nar-approximation-1":2,"thm:dirichlet-approximation":2,"prf:dirichlet-approximation":2,"prose:04-diophantine-approximation-and-transcendence-nar-approximation-2":2,"thm:legendre-convergent":2,"prf:legendre-convergent":2,"prose:04-diophantine-approximation-and-transcendence-nar-approximation-3":2,"ex:sqrt-two-convergents":2,"prose:04-diophantine-approximation-and-transcendence-nar-approximation-4":2,"thm:siegel":2,"prf:siegel":2,"prose:04-diophantine-approximation-and-transcendence-nar-approximation-5":2,"prose:04-diophantine-approximation-and-transcendence-guide-approximation":2,"prose:04-diophantine-approximation-and-transcendence-nar-transcendence-1":2,"thm:liouville":2,"prf:liouville":2,"prose:04-diophantine-approximation-and-transcendence-nar-transcendence-2":3,"ex:liouville-constant":3,"prose:04-diophantine-approximation-and-transcendence-nar-transcendence-3":3,"prose:04-diophantine-approximation-and-transcendence-guide-transcendence":3,"prose:04-diophantine-approximation-and-transcendence-nar-heights-1":3,"prose:04-diophantine-approximation-and-transcendence-guide-heights":3,"prose:04-diophantine-approximation-and-transcendence-modules":3,"prose:05-algebraic-number-theory-overview":3,"prose:05-algebraic-number-theory-nar-number-fields-1":3,"def:number-field":3,"prose:05-algebraic-number-theory-nar-number-fields-2":3,"thm:minkowski-bound":3,"prf:minkowski-bound":3,"prose:05-algebraic-number-theory-nar-number-fields-3":3,"ex:gaussian-class-number":3,"prose:05-algebraic-number-theory-nar-number-fields-4":3,"thm:class-number-finite":3,"prf:class-number-finite":3,"prose:05-algebraic-number-theory-nar-number-fields-5":3,"thm:hermite":3,"prf:hermite":3,"prose:05-algebraic-number-theory-nar-number-fields-6":3,"thm:unit-theorem":3,"prf:unit-theorem":3,"prose:05-algebraic-number-theory-nar-number-fields-7":3,"ex:units-sqrt-two":3,"prose:05-algebraic-number-theory-nar-number-fields-8":3,"prose:05-algebraic-number-theory-guide-number-fields":3,"prose:05-algebraic-number-theory-nar-ramification-1":3,"thm:discriminant-gt-two":3,"prf:discriminant-gt-two":3,"prose:05-algebraic-number-theory-nar-ramification-2":3,"prose:05-algebraic-number-theory-guide-ramification":3,"prose:05-algebraic-number-theory-nar-cyclotomic-1":3,"prose:05-algebraic-number-theory-guide-cyclotomic":3,"prose:05-algebraic-number-theory-nar-adeles-1":3,"prose:05-algebraic-number-theory-guide-adeles":3,"prose:05-algebraic-number-theory-modules":3,"prose:06-p-adic-numbers-overview":3,"prose:06-p-adic-numbers-nar-construction-1":3,"thm:ostrowski":4,"prf:ostrowski":4,"prose:06-p-adic-numbers-nar-construction-2":4,"def:padic":4,"prose:06-p-adic-numbers-nar-construction-3":4,"thm:padic-dense":4,"prf:padic-dense":4,"prose:06-p-adic-numbers-nar-construction-4":4,"thm:padic-ideals":4,"prf:padic-ideals":4,"prose:06-p-adic-numbers-nar-construction-5":4,"ex:minus-one":4,"prose:06-p-adic-numbers-nar-construction-6":4,"thm:hensel":4,"prf:hensel":4,"prose:06-p-adic-numbers-nar-construction-7":4,"ex:sqrt-seven":4,"prose:06-p-adic-numbers-nar-construction-8":4,"prose:06-p-adic-numbers-guide-construction":4,"prose:06-p-adic-numbers-nar-analysis-1":4,"prose:06-p-adic-numbers-guide-analysis":4,"prose:06-p-adic-numbers-modules":4,"prose:07-modular-forms-overview":4,"prose:07-modular-forms-nar-modular-group-1":4,"prose:07-modular-forms-guide-modular-group":4,"prose:07-modular-forms-nar-forms-1":4,"thm:weight-zero":4,"prf:weight-zero":4,"prose:07-modular-forms-nar-forms-2":4,"prose:07-modular-forms-guide-forms":4,"prose:07-modular-forms-nar-eisenstein-1":4,"thm:eisenstein-modular":4,"prf:eisenstein-modular":4,"prose:07-modular-forms-nar-eisenstein-2":4,"ex:eisenstein-q-expansion":4,"prose:07-modular-forms-nar-eisenstein-3":4,"prose:07-modular-forms-guide-eisenstein":4,"prose:07-modular-forms-nar-theta-1":4,"thm:theta-functional-equation":4,"prf:theta-functional-equation":4,"prose:07-modular-forms-nar-theta-2":5,"ex:theta-squares":5,"prose:07-modular-forms-nar-theta-3":5,"prose:07-modular-forms-guide-theta":5,"prose:07-modular-forms-modules":5,"prose:number-theory-open-problems":5,"prose:number-theory-references":5},"ids":{"term-legendre-symbol":0,"term-mod-mathlib-numbertheory-adeinequality":1,"term-mod-mathlib-numbertheory-almostprime":1,"term-mod-mathlib-numbertheory-basic":1,"term-mod-mathlib-numbertheory-bernoulli":1,"term-mod-mathlib-numbertheory-bernoullipolynomials":1,"term-mod-mathlib-numbertheory-bertrand":1,"term-mod-mathlib-numbertheory-carmichaelnumber":1,"term-mod-mathlib-numbertheory-dioph":1,"term-mod-mathlib-numbertheory-divisors":1,"term-mod-mathlib-numbertheory-ellipticdivisibilitysequence":1,"term-mod-mathlib-numbertheory-flt-basic":1,"term-mod-mathlib-numbertheory-flt-four":1,"term-mod-mathlib-numbertheory-flt-masonstothers":1,"term-mod-mathlib-numbertheory-flt-polynomial":1,"term-mod-mathlib-numbertheory-flt-three":1,"term-mod-mathlib-numbertheory-factorisationproperties":1,"term-mod-mathlib-numbertheory-fermat":1,"term-mod-mathlib-numbertheory-fermatpsp":1,"term-mod-mathlib-numbertheory-frobeniusnumber":1,"term-mod-mathlib-numbertheory-harmonic-bounds":1,"term-mod-mathlib-numbertheory-harmonic-defs":1,"term-mod-mathlib-numbertheory-harmonic-eulermascheroni":1,"term-mod-mathlib-numbertheory-harmonic-gammaderiv":1,"term-mod-mathlib-numbertheory-harmonic-int":1,"term-mod-mathlib-numbertheory-harmonic-zetaasymp":1,"term-mod-mathlib-numbertheory-lucaslehmer":1,"term-mod-mathlib-numbertheory-lucasprimality":1,"term-mod-mathlib-numbertheory-maricaschoenheim":1,"term-mod-mathlib-numbertheory-multiplicity":1,"term-mod-mathlib-numbertheory-niven":1,"term-mod-mathlib-numbertheory-pell":1,"term-mod-mathlib-numbertheory-pellmatiyasevic":1,"term-mod-mathlib-numbertheory-powmodtotient":1,"term-mod-mathlib-numbertheory-primecounting":1,"term-mod-mathlib-numbertheory-primescongruentone":1,"term-mod-mathlib-numbertheory-primorial":1,"term-mod-mathlib-numbertheory-pythagoreantriples":1,"term-mod-mathlib-numbertheory-rayleigh":1,"term-mod-mathlib-numbertheory-smoothnumbers":1,"term-mod-mathlib-numbertheory-sumfoursquares":1,"term-mod-mathlib-numbertheory-sumtwosquares":1,"term-mod-mathlib-numbertheory-wilson":1,"term-mod-mathlib-numbertheory-zsqrtd-basic":1,"term-mod-mathlib-numbertheory-zsqrtd-gaussianint":1,"term-mod-mathlib-numbertheory-zsqrtd-quadraticreciprocity":1,"term-mod-mathlib-numbertheory-zsqrtd-toreal":1,"term-mod-mathlib-numbertheory-addcharacter-trace":1,"term-mod-mathlib-numbertheory-dirichletcharacter-basic":1,"term-mod-mathlib-numbertheory-dirichletcharacter-bounds":1,"term-mod-mathlib-numbertheory-dirichletcharacter-gausssum":1,"term-mod-mathlib-numbertheory-dirichletcharacter-orthogonality":1,"term-mod-mathlib-numbertheory-gausssum":1,"term-mod-mathlib-numbertheory-jacobisum-basic":1,"term-mod-mathlib-numbertheory-legendresymbol-addcharacter":1,"term-mod-mathlib-numbertheory-legendresymbol-basic":1,"term-mod-mathlib-numbertheory-legendresymbol-complex":1,"term-mod-mathlib-numbertheory-legendresymbol-gausseisensteinlemmas":1,"term-mod-mathlib-numbertheory-legendresymbol-jacobisymbol":1,"term-mod-mathlib-numbertheory-legendresymbol-quadraticchar-basic":1,"term-mod-mathlib-numbertheory-legendresymbol-quadraticchar-gausssum":1,"term-mod-mathlib-numbertheory-legendresymbol-quadraticreciprocity":1,"term-mod-mathlib-numbertheory-legendresymbol-zmodchar":1,"term-mod-mathlib-numbertheory-mulchar-basic":1,"term-mod-mathlib-numbertheory-mulchar-duality":1,"term-mod-mathlib-numbertheory-mulchar-lemmas":1,"term-mod-mathlib-numbertheory-abelsummation":2,"term-mod-mathlib-numbertheory-arithmeticfunction-carmichael":2,"term-mod-mathlib-numbertheory-arithmeticfunction-defs":2,"term-mod-mathlib-numbertheory-arithmeticfunction-lfunction":2,"term-mod-mathlib-numbertheory-arithmeticfunction-liouville":2,"term-mod-mathlib-numbertheory-arithmeticfunction-misc":2,"term-mod-mathlib-numbertheory-arithmeticfunction-moebius":2,"term-mod-mathlib-numbertheory-arithmeticfunction-vonmangoldt":2,"term-mod-mathlib-numbertheory-arithmeticfunction-zeta":2,"term-mod-mathlib-numbertheory-chebyshev":2,"term-mod-mathlib-numbertheory-eulerproduct-basic":2,"term-mod-mathlib-numbertheory-eulerproduct-dirichletlseries":2,"term-mod-mathlib-numbertheory-eulerproduct-explog":2,"term-mod-mathlib-numbertheory-lseries-abstractfunceq":2,"term-mod-mathlib-numbertheory-lseries-basic":2,"term-mod-mathlib-numbertheory-lseries-convergence":2,"term-mod-mathlib-numbertheory-lseries-convolution":2,"term-mod-mathlib-numbertheory-lseries-deriv":2,"term-mod-mathlib-numbertheory-lseries-dirichlet":2,"term-mod-mathlib-numbertheory-lseries-dirichletcontinuation":2,"term-mod-mathlib-numbertheory-lseries-hardyz":2,"term-mod-mathlib-numbertheory-lseries-hurwitzzeta":2,"term-mod-mathlib-numbertheory-lseries-hurwitzzetaeven":2,"term-mod-mathlib-numbertheory-lseries-hurwitzzetaodd":2,"term-mod-mathlib-numbertheory-lseries-hurwitzzetavalues":2,"term-mod-mathlib-numbertheory-lseries-injectivity":2,"term-mod-mathlib-numbertheory-lseries-linearity":2,"term-mod-mathlib-numbertheory-lseries-mellineqdirichlet":2,"term-mod-mathlib-numbertheory-lseries-nonvanishing":2,"term-mod-mathlib-numbertheory-lseries-positivity":2,"term-mod-mathlib-numbertheory-lseries-primesinap":2,"term-mod-mathlib-numbertheory-lseries-riemannzeta":2,"term-mod-mathlib-numbertheory-lseries-riemannzetalogderiv":2,"term-mod-mathlib-numbertheory-lseries-sumcoeff":2,"term-mod-mathlib-numbertheory-lseries-weakpnt":2,"term-mod-mathlib-numbertheory-lseries-wienerikehara":2,"term-mod-mathlib-numbertheory-lseries-zmod":2,"term-mod-mathlib-numbertheory-lseries-zetazeros":2,"term-mod-mathlib-numbertheory-selbergsieve":2,"term-mod-mathlib-numbertheory-sumprimereciprocals":2,"term-mod-mathlib-numbertheory-tsumdivisorsantidiagonal":2,"term-mod-mathlib-numbertheory-zetavalues":2,"term-mod-mathlib-numbertheory-diophantineapproximation-basic":3,"term-mod-mathlib-numbertheory-diophantineapproximation-continuedfractions":3,"term-mod-mathlib-numbertheory-diophantineapproximation-hurwitz":3,"term-mod-mathlib-numbertheory-height-basic":3,"term-mod-mathlib-numbertheory-height-ellipticcurve":3,"term-mod-mathlib-numbertheory-height-mvpolynomial":3,"term-mod-mathlib-numbertheory-height-northcott":3,"term-mod-mathlib-numbertheory-height-numberfield":3,"term-mod-mathlib-numbertheory-height-projectivization":3,"term-mod-mathlib-numbertheory-mahlermeasure":3,"term-mod-mathlib-numbertheory-real-goldenratio":3,"term-mod-mathlib-numbertheory-real-irrational":3,"term-mod-mathlib-numbertheory-siegelslemma":3,"term-mod-mathlib-numbertheory-transcendental-lindemann-analyticalpart":3,"term-mod-mathlib-numbertheory-transcendental-liouville-basic":3,"term-mod-mathlib-numbertheory-transcendental-liouville-liouvillenumber":3,"term-mod-mathlib-numbertheory-transcendental-liouville-liouvillewith":3,"term-mod-mathlib-numbertheory-transcendental-liouville-measure":3,"term-mod-mathlib-numbertheory-transcendental-liouville-residual":3,"term-mod-mathlib-numbertheory-wellapproximable":3,"term-number-field":3,"term-mod-mathlib-numbertheory-classnumber-admissibleabs":3,"term-mod-mathlib-numbertheory-classnumber-admissibleabsolutevalue":3,"term-mod-mathlib-numbertheory-classnumber-admissiblecardpowdegree":3,"term-mod-mathlib-numbertheory-classnumber-finite":3,"term-mod-mathlib-numbertheory-classnumber-functionfield":3,"term-mod-mathlib-numbertheory-cyclotomic-basic":3,"term-mod-mathlib-numbertheory-cyclotomic-cyclotomiccharacter":3,"term-mod-mathlib-numbertheory-cyclotomic-discriminant":3,"term-mod-mathlib-numbertheory-cyclotomic-gal":3,"term-mod-mathlib-numbertheory-cyclotomic-primitiveroots":3,"term-mod-mathlib-numbertheory-functionfield":3,"term-mod-mathlib-numbertheory-fundamentaldiscriminant":3,"term-mod-mathlib-numbertheory-kummerdedekind":3,"term-mod-mathlib-numbertheory-localfield-basic":3,"term-mod-mathlib-numbertheory-numberfield-adelering":3,"term-mod-mathlib-numbertheory-numberfield-basic":3,"term-mod-mathlib-numbertheory-numberfield-cmfield":3,"term-mod-mathlib-numbertheory-numberfield-canonicalembedding-basic":3,"term-mod-mathlib-numbertheory-numberfield-canonicalembedding-convexbody":3,"term-mod-mathlib-numbertheory-numberfield-canonicalembedding-fundamentalcone":3,"term-mod-mathlib-numbertheory-numberfield-canonicalembedding-normleone":3,"term-mod-mathlib-numbertheory-numberfield-canonicalembedding-polarcoord":3,"term-mod-mathlib-numbertheory-numberfield-classnumber":3,"term-mod-mathlib-numbertheory-numberfield-completion-finiteplace":3,"term-mod-mathlib-numbertheory-numberfield-completion-infiniteplace":3,"term-mod-mathlib-numbertheory-numberfield-completion-liesoverinstances":3,"term-mod-mathlib-numbertheory-numberfield-completion-ramification":3,"term-mod-mathlib-numbertheory-numberfield-cyclotomic-basic":3,"term-mod-mathlib-numbertheory-numberfield-cyclotomic-embeddings":3,"term-mod-mathlib-numbertheory-numberfield-cyclotomic-galois":3,"term-mod-mathlib-numbertheory-numberfield-cyclotomic-ideal":3,"term-mod-mathlib-numbertheory-numberfield-cyclotomic-pid":3,"term-mod-mathlib-numbertheory-numberfield-cyclotomic-three":3,"term-mod-mathlib-numbertheory-numberfield-dedekindzeta":3,"term-mod-mathlib-numbertheory-numberfield-dirichletdensity":3,"term-mod-mathlib-numbertheory-numberfield-discriminant-basic":3,"term-mod-mathlib-numbertheory-numberfield-discriminant-defs":3,"term-mod-mathlib-numbertheory-numberfield-discriminant-different":3,"term-mod-mathlib-numbertheory-numberfield-equivreindex":3,"term-mod-mathlib-numbertheory-numberfield-existsramified":3,"term-mod-mathlib-numbertheory-numberfield-finiteadelering":3,"term-mod-mathlib-numbertheory-numberfield-fractionalideal":3,"term-mod-mathlib-numbertheory-numberfield-heckelfunction":3,"term-mod-mathlib-numbertheory-numberfield-house":3,"term-mod-mathlib-numbertheory-numberfield-ideal-asymptotics":3,"term-mod-mathlib-numbertheory-numberfield-ideal-basic":3,"term-mod-mathlib-numbertheory-numberfield-ideal-kummerdedekind":3,"term-mod-mathlib-numbertheory-numberfield-infiniteadelering":3,"term-mod-mathlib-numbertheory-numberfield-infiniteplace-basic":3,"term-mod-mathlib-numbertheory-numberfield-infiniteplace-embeddings":3,"term-mod-mathlib-numbertheory-numberfield-infiniteplace-ramification":3,"term-mod-mathlib-numbertheory-numberfield-infiniteplace-totallyrealcomplex":3,"term-mod-mathlib-numbertheory-numberfield-norm":3,"term-mod-mathlib-numbertheory-numberfield-productformula":3,"term-mod-mathlib-numbertheory-numberfield-units-basic":3,"term-mod-mathlib-numbertheory-numberfield-units-dirichlettheorem":3,"term-mod-mathlib-numbertheory-numberfield-units-regulator":3,"term-mod-mathlib-numbertheory-ostrowski":3,"term-mod-mathlib-numbertheory-ramificationinertia-basic":3,"term-mod-mathlib-numbertheory-ramificationinertia-galois":3,"term-mod-mathlib-numbertheory-ramificationinertia-hilberttheory":3,"term-mod-mathlib-numbertheory-ramificationinertia-inertia":3,"term-mod-mathlib-numbertheory-ramificationinertia-ramification":3,"term-mod-mathlib-numbertheory-ramificationinertia-unramified":3,"term-mod-mathlib-numbertheory-ramificationinertia-valuation":3,"term-mod-mathlib-numbertheory-ratfunc-ostrowski":3,"term-padic":4,"term-mod-mathlib-numbertheory-padics-addchar":4,"term-mod-mathlib-numbertheory-padics-complex":4,"term-mod-mathlib-numbertheory-padics-heightonespectrum":4,"term-mod-mathlib-numbertheory-padics-hensel":4,"term-mod-mathlib-numbertheory-padics-localfield":4,"term-mod-mathlib-numbertheory-padics-mahlerbasis":4,"term-mod-mathlib-numbertheory-padics-measure-amicetransform":4,"term-mod-mathlib-numbertheory-padics-measure-basic":4,"term-mod-mathlib-numbertheory-padics-measure-monoid":4,"term-mod-mathlib-numbertheory-padics-measure-topology":4,"term-mod-mathlib-numbertheory-padics-padicintegers":4,"term-mod-mathlib-numbertheory-padics-padicnorm":4,"term-mod-mathlib-numbertheory-padics-padicnumbers":4,"term-mod-mathlib-numbertheory-padics-padicval-basic":4,"term-mod-mathlib-numbertheory-padics-padicval-defs":4,"term-mod-mathlib-numbertheory-padics-properspace":4,"term-mod-mathlib-numbertheory-padics-ringhoms":4,"term-mod-mathlib-numbertheory-padics-valuativerel":4,"term-mod-mathlib-numbertheory-padics-withval":4,"term-mod-mathlib-numbertheory-heckering-defs":5,"term-mod-mathlib-numbertheory-modular":5,"term-mod-mathlib-numbertheory-modularforms-arithmeticsubgroups":5,"term-mod-mathlib-numbertheory-modularforms-basic":5,"term-mod-mathlib-numbertheory-modularforms-boundedatcusp":5,"term-mod-mathlib-numbertheory-modularforms-bounds":5,"term-mod-mathlib-numbertheory-modularforms-congruencesubgroups":5,"term-mod-mathlib-numbertheory-modularforms-cuspformsubmodule":5,"term-mod-mathlib-numbertheory-modularforms-cusps":5,"term-mod-mathlib-numbertheory-modularforms-dedekindeta":5,"term-mod-mathlib-numbertheory-modularforms-derivative":5,"term-mod-mathlib-numbertheory-modularforms-dimensionformulas-levelone":5,"term-mod-mathlib-numbertheory-modularforms-discriminant":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-basic":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-defs":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-e2-defs":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-e2-mdifferentiable":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-e2-summable":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-e2-transform":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-isboundedatiminfty":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-mdifferentiable":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-qexpansion":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-summable":5,"term-mod-mathlib-numbertheory-modularforms-eisensteinseries-uniformconvergence":5,"term-mod-mathlib-numbertheory-modularforms-identities":5,"term-mod-mathlib-numbertheory-modularforms-jacobitheta-bounds":5,"term-mod-mathlib-numbertheory-modularforms-jacobitheta-manifold":5,"term-mod-mathlib-numbertheory-modularforms-jacobitheta-onevariable":5,"term-mod-mathlib-numbertheory-modularforms-jacobitheta-twovariable":5,"term-mod-mathlib-numbertheory-modularforms-lfunction":5,"term-mod-mathlib-numbertheory-modularforms-levelone":5,"term-mod-mathlib-numbertheory-modularforms-levelone-basic":5,"term-mod-mathlib-numbertheory-modularforms-levelone-dimensionformula":5,"term-mod-mathlib-numbertheory-modularforms-levelone-gradedring":5,"term-mod-mathlib-numbertheory-modularforms-normtrace":5,"term-mod-mathlib-numbertheory-modularforms-orderatinfty":5,"term-mod-mathlib-numbertheory-modularforms-petersson":5,"term-mod-mathlib-numbertheory-modularforms-properlydiscontinuous":5,"term-mod-mathlib-numbertheory-modularforms-qexpansion":5,"term-mod-mathlib-numbertheory-modularforms-qexpansioninjective":5,"term-mod-mathlib-numbertheory-modularforms-ramanujanformula":5,"term-mod-mathlib-numbertheory-modularforms-slashactions":5,"term-mod-mathlib-numbertheory-modularforms-slashinvariantforms":5},"iri":{"at":"../../v0/papers/mathlib-number-theory/blocks/","x":{}}}</script>
+<script>
+(() => {
+  const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
+  const pending = new Map();
+  let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
+  const fill = (data) => window.faKeepPlace(() => {
+    for (const [label, html] of Object.entries(data)) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
+      if (!ph || ph.dataset.filled) continue;
+      ph.innerHTML = html;
+      ph.dataset.filled = "1";
+      delete ph.dataset.lost;
+      if (window.faMathObserve) window.faMathObserve(ph);
+    }
+  });
+  // Fetch fails when the page is opened from disk: the whole document is one
+  // page away, so go there rather than show empty blocks.
+  const load = (n) => {
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-number-theory/i18n/fr/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
+  };
+  // Blocks above the target fill in after it is reached (and figures and
+  // math render), pushing it down the page. So jump (not the theme's smooth
+  // scroll, which a growing page outruns) and hold the target where it
+  // landed, each frame, until the reader scrolls, clicks or types, or the
+  // page has kept still for a few seconds.
+  let unpin = () => {};
+  let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
+  const pin = (el) => {
+    unpin();
+    pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
+    el.scrollIntoView({ behavior: "instant" });
+    const top = el.getBoundingClientRect().top;
+    let still = performance.now(), frame, lastY = scrollY;
+    const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
+      const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
+      // A scroll that carried the target the other way is someone's own (a
+      // scrollbar drag fires none of the events below, and page-layout lands
+      // a link under the stuck bar): let it stand. Text growing above moves
+      // the target down, and the browser's anchoring then scrolls down too.
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
+      if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
+      lastY = scrollY;
+      if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
+    };
+    const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    unpin = off;
+    for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
+    frame = requestAnimationFrame(hold);
+  };
+  // Whatever a later script adds above the pinned target (a comment count, a
+  // bar), it is put back in the same frame, so it is never seen to move. The
+  // hold above corrects a frame later; this is for additions we can wrap.
+  const keep = (f) => {
+    const t = pinned;
+    const y = t ? t.getBoundingClientRect().top : 0;
+    f();
+    if (!t || y >= innerHeight) return;
+    const d = t.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
+  };
+  window.faKeepPlace = keep;
+  const blks = [...document.querySelectorAll(".fa-blk")];
+  const loadAll = (list) => Promise.all([...new Set(list.map((b) => ix.of[b.dataset.blk]))].map(load));
+  // OPENED AT A LINK (#chap:, #prose:, a term), the page opens there and stays
+  // still (owner, 2026-10-31: "when this loads, it scrolls"). The text before
+  // the link loads in the background too, but stays folded under its chapter
+  // heading, so nothing above the reader grows: one tap opens a chapter, and
+  // the browser's find opens a block (`hidden="until-found"`). Below the
+  // link an empty block keeps its room, so the link can reach the top of the
+  // window before its text arrives. `LAZY_OPEN` drew all this at no height
+  // from the first paint.
+  const folded = new Set();
+  const unfold = (list) => keep(() => { for (const ph of list) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } });
+  let foldAt = null;
+  // In chapter mode nothing above a link is loaded, so nothing needs folding.
+  if (!ix.chap && document.documentElement.hasAttribute("data-fa-open")) {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    foldAt = document.getElementById(id) || (ix.ids[id] !== undefined ? blks.find((b) => ix.of[b.dataset.blk] === ix.ids[id]) : null) || null;
+  }
+  if (!foldAt) document.documentElement.removeAttribute("data-fa-open");
+  else {
+    const before = (a, b) => !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    const heads = [...(blks[0].closest(".fa-doc, main") || document).querySelectorAll("h2")];
+    const groups = new Map();
+    for (const ph of blks) {
+      if (!before(ph, foldAt)) { ph.dataset.below = ""; continue; }
+      ph.dataset.fold = "";
+      ph.setAttribute("hidden", "until-found");
+      folded.add(ph);
+      const h = heads.filter((x) => before(x, ph)).pop() || null;
+      if (!groups.has(h)) groups.set(h, []);
+      groups.get(h).push(ph);
+    }
+    for (const [h, list] of groups) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fa-unfold";
+      b.textContent = "Show this chapter's text";
+      b.addEventListener("click", () => { b.disabled = true; b.textContent = "Opening…"; loadAll(list).then(() => { unfold(list); b.remove(); }); });
+      if (h) h.after(b); else list[0].before(b);
+    }
+    addEventListener("beforematch", (e) => { if (e.target.dataset && "fold" in e.target.dataset) unfold([e.target]); });
+    // Land now, before the first paint: the styles are in (a script waits for
+    // them), and nothing above the link will grow from here on.
+    if (foldAt.id) pin(foldAt);
+  }
+  // CHAPTER MODE: a chapter's structure (sections, block placeholders, their
+  // [edit]/[feedback] rows) is data too, loaded when the reader comes near it,
+  // opens it, or follows a link into it. Its blocks then load as above.
+  const chapters = new Map();
+  const loadChap = (c) => {
+    if (!chapters.has(c)) {
+      const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
+      const btn = ph && ph.querySelector(".fa-chap-open");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-number-theory/i18n/fr/chapters/" + String(c).padStart(3, "0") + ".json")
+        .then((d) => {
+          keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
+          for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
+          if (window.faMathObserve) window.faMathObserve(ph);
+          ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
+        })
+        .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+    }
+    return chapters.get(c);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".fa-chap-open");
+    if (b) loadChap(Number(b.closest(".fa-chap").dataset.chap));
+  });
+  // A link to a block, or to a term inside one, loads its chunk and lands on it.
+  // A link back into the folded text opens all of it first.
+  const go = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    if (!id) return Promise.resolve();
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
+    let n = ix.of[id] ?? ix.ids[id];
+    const el = document.getElementById(id);
+    const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
+    const land = () => {
+      if (open.length) { for (const ph of open) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } for (const b of document.querySelectorAll(".fa-unfold")) b.remove(); }
+      const t = document.getElementById(id);
+      if (t) pin(t);
+    };
+    return Promise.all([n === undefined ? null : load(n), loadAll(open)]).then(land);
+  };
+  addEventListener("hashchange", go);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
+  }, { rootMargin: "2000px 0px" });
+  for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
+  const went = go();
+  if (ix.chap) {
+    // The first unloaded chapter near the window loads; when it has, the rest
+    // are measured again, so a long chapter pushes the next out of reach and
+    // only what the reader comes to is fetched.
+    const chs = [...document.querySelectorAll(".fa-chap")];
+    let busy = false;
+    const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
+    const pump = () => {
+      if (busy) return;
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
+      if (!el) return;
+      busy = true;
+      loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pump(); }); } }, { passive: true });
+    Promise.resolve(went).then(() => requestAnimationFrame(pump));
+  }
+  // Then the rest, one chunk at a time while the browser is idle, so the whole
+  // text is there for reading on and for the browser's own find.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  let next = 0;
+  const more = () => { while (next < ix.chunks && pending.has(next)) next++; if (next < ix.chunks) load(next).then(() => idle(more)); };
+  if (!ix.chap) addEventListener("load", () => idle(more));
+})();
+</script>
+</body>
+</html>

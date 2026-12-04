@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:02-convex-geometry-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/mathlib4/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/mathlib4/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "papers/mathlib-geometry/blocks/prose-02-convex-geometry-modules",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:02-convex-geometry-modules",
+  "kind": "prose",
+  "title": "Modules",
+  "defines": [
+    "mod-mathlib-geometry-convex-affinemap-defs",
+    "mod-mathlib-geometry-convex-affinemap-module",
+    "mod-mathlib-geometry-convex-cone-basic",
+    "mod-mathlib-geometry-convex-cone-dual",
+    "mod-mathlib-geometry-convex-cone-dualfinite",
+    "mod-mathlib-geometry-convex-cone-face-basic",
+    "mod-mathlib-geometry-convex-cone-face-lattice",
+    "mod-mathlib-geometry-convex-cone-pointed",
+    "mod-mathlib-geometry-convex-cone-simplicial",
+    "mod-mathlib-geometry-convex-cone-tensorproduct",
+    "mod-mathlib-geometry-convex-convexspace-affinemap",
+    "mod-mathlib-geometry-convex-convexspace-affinemapcone",
+    "mod-mathlib-geometry-convex-convexspace-affinespace",
+    "mod-mathlib-geometry-convex-convexspace-barycenter",
+    "mod-mathlib-geometry-convex-convexspace-compactspacestdsimplex",
+    "mod-mathlib-geometry-convex-convexspace-defs",
+    "mod-mathlib-geometry-convex-convexspace-module",
+    "mod-mathlib-geometry-convex-convexspace-moduletopology",
+    "mod-mathlib-geometry-convex-convexspace-pathconnectedspacestdsimplex",
+    "mod-mathlib-geometry-convex-convexspace-prod",
+    "mod-mathlib-geometry-convex-convexspace-tosset",
+    "mod-mathlib-geometry-convex-convexspace-topology",
+    "mod-mathlib-geometry-convex-hull",
+    "mod-mathlib-geometry-convex-segment",
+    "mod-mathlib-geometry-convex-set",
+    "mod-mathlib-geometry-convex-star"
+  ],
+  "text": "02-convex-geometry-modules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-28bnnsh45bc.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-28bnnsh45bc"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:02-convex-geometry-modules</h1>
+<p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-geometry/blocks/prose-02-convex-geometry-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/mathlib-geometry/#prose:02-convex-geometry-modules">en/mathlib-geometry/#prose:02-convex-geometry-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-affinemap-defs"><code>Mathlib.Geometry.Convex.AffineMap.Defs</code></dfn></td>
+<td>The convex space of affine maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/AffineMap/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-affinemap-module"><code>Mathlib.Geometry.Convex.AffineMap.Module</code></dfn></td>
+<td>The module of affine maps from a convex space to a module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/AffineMap/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-cone-basic"><code>Mathlib.Geometry.Convex.Cone.Basic</code></dfn></td>
+<td>Convex cones</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Cone/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-cone-dual"><code>Mathlib.Geometry.Convex.Cone.Dual</code></dfn></td>
+<td>The algebraic dual of a cone</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Cone/Dual.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-cone-dualfinite"><code>Mathlib.Geometry.Convex.Cone.DualFinite</code></dfn></td>
+<td>Duals of finitely generated cones</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Cone/DualFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-cone-face-basic"><code>Mathlib.Geometry.Convex.Cone.Face.Basic</code></dfn></td>
+<td>Faces of pointed cones</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Cone/Face/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-cone-face-lattice"><code>Mathlib.Geometry.Convex.Cone.Face.Lattice</code></dfn></td>
+<td>The face lattice of a pointed cone</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Cone/Face/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-cone-pointed"><code>Mathlib.Geometry.Convex.Cone.Pointed</code></dfn></td>
+<td>Pointed cones</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Cone/Pointed.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-cone-simplicial"><code>Mathlib.Geometry.Convex.Cone.Simplicial</code></dfn></td>
+<td>Simplicial cones</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Cone/Simplicial.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-cone-tensorproduct"><code>Mathlib.Geometry.Convex.Cone.TensorProduct</code></dfn></td>
+<td>Tensor products of cones</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Cone/TensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-affinemap"><code>Mathlib.Geometry.Convex.ConvexSpace.AffineMap</code></dfn></td>
+<td>Bundled affine maps between convex spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/AffineMap.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-affinemapcone"><code>Mathlib.Geometry.Convex.ConvexSpace.AffineMapCone</code></dfn></td>
+<td>The cone of an affine map from the standard simplex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/AffineMapCone.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-affinespace"><code>Mathlib.Geometry.Convex.ConvexSpace.AffineSpace</code></dfn></td>
+<td>Affine spaces are convex spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/AffineSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-barycenter"><code>Mathlib.Geometry.Convex.ConvexSpace.Barycenter</code></dfn></td>
+<td>The barycenter of the standard simplex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/Barycenter.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-compactspacestdsimplex"><code>Mathlib.Geometry.Convex.ConvexSpace.CompactSpaceStdSimplex</code></dfn></td>
+<td>The standard simplex is compact</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/CompactSpaceStdSimplex.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-defs"><code>Mathlib.Geometry.Convex.ConvexSpace.Defs</code></dfn></td>
+<td>Convex spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-module"><code>Mathlib.Geometry.Convex.ConvexSpace.Module</code></dfn></td>
+<td>Modules are convex spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-moduletopology"><code>Mathlib.Geometry.Convex.ConvexSpace.ModuleTopology</code></dfn></td>
+<td>Continuity of affine maps from the standard simplex to modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/ModuleTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-pathconnectedspacestdsimplex"><code>Mathlib.Geometry.Convex.ConvexSpace.PathConnectedSpaceStdSimplex</code></dfn></td>
+<td>The standard simplex is path-connected</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/PathConnectedSpaceStdSimplex.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-prod"><code>Mathlib.Geometry.Convex.ConvexSpace.Prod</code></dfn></td>
+<td>Product of convex spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-tosset"><code>Mathlib.Geometry.Convex.ConvexSpace.ToSSet</code></dfn></td>
+<td>The simplicial set of affine simplices in a convex space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/ToSSet.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-convexspace-topology"><code>Mathlib.Geometry.Convex.ConvexSpace.Topology</code></dfn></td>
+<td>The topology on the standard simplex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/ConvexSpace/Topology.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-hull"><code>Mathlib.Geometry.Convex.Hull</code></dfn></td>
+<td>Convex hull</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Hull.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-segment"><code>Mathlib.Geometry.Convex.Segment</code></dfn></td>
+<td>Segments in convex spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Segment.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-set"><code>Mathlib.Geometry.Convex.Set</code></dfn></td>
+<td>Convex sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-convex-star"><code>Mathlib.Geometry.Convex.Star</code></dfn></td>
+<td>Star-convex sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Convex/Star.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/claude/repin-sci-lean-render/folio/mathlib-geometry/02-convex-geometry/02-convex-geometry-modules.md">https://github.com/litlfred/mathlib4/blob/claude/repin-sci-lean-render/folio/mathlib-geometry/02-convex-geometry/02-convex-geometry-modules.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:02-convex-geometry-modules</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Modules</dd>
+<dt>defines</dt><dd><ul><li>mod-mathlib-geometry-convex-affinemap-defs</li><li>mod-mathlib-geometry-convex-affinemap-module</li><li>mod-mathlib-geometry-convex-cone-basic</li><li>mod-mathlib-geometry-convex-cone-dual</li><li>mod-mathlib-geometry-convex-cone-dualfinite</li><li>mod-mathlib-geometry-convex-cone-face-basic</li><li>mod-mathlib-geometry-convex-cone-face-lattice</li><li>mod-mathlib-geometry-convex-cone-pointed</li><li>mod-mathlib-geometry-convex-cone-simplicial</li><li>mod-mathlib-geometry-convex-cone-tensorproduct</li><li>mod-mathlib-geometry-convex-convexspace-affinemap</li><li>mod-mathlib-geometry-convex-convexspace-affinemapcone</li><li>mod-mathlib-geometry-convex-convexspace-affinespace</li><li>mod-mathlib-geometry-convex-convexspace-barycenter</li><li>mod-mathlib-geometry-convex-convexspace-compactspacestdsimplex</li><li>mod-mathlib-geometry-convex-convexspace-defs</li><li>mod-mathlib-geometry-convex-convexspace-module</li><li>mod-mathlib-geometry-convex-convexspace-moduletopology</li><li>mod-mathlib-geometry-convex-convexspace-pathconnectedspacestdsimplex</li><li>mod-mathlib-geometry-convex-convexspace-prod</li><li>mod-mathlib-geometry-convex-convexspace-tosset</li><li>mod-mathlib-geometry-convex-convexspace-topology</li><li>mod-mathlib-geometry-convex-hull</li><li>mod-mathlib-geometry-convex-segment</li><li>mod-mathlib-geometry-convex-set</li><li>mod-mathlib-geometry-convex-star</li></ul></dd>
+<dt>text</dt><dd>02-convex-geometry-modules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
