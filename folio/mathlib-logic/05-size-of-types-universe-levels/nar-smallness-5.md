@@ -1,1 +1,1 @@
-This theorem is Girard's paradox seen through Cantor's theorem. It also explains a distinction that runs through category theory, between categories whose objects form a small type and those whose objects do not.
+This theorem is Girard's paradox seen through Cantor's theorem. It also explains a distinction that runs through category theory, between [categories](../mathlib-category-theory/index.html#term-category) whose objects form a small type and those whose objects do not.

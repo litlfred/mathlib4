@@ -4,7 +4,7 @@
 - K. Gödel, Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. *Monatsh. Math. Phys.* 38 (1931), 173–198.
 - R. Kaye, *Models of Peano Arithmetic*. Oxford University Press 1991.
 - L. Kirby and J. Paris, Accessible independence results for Peano arithmetic. *Bull. London Math. Soc.* 14 (1982), 285–293.
-- F. W. Lawvere, Diagonal arguments and cartesian closed categories. *Category Theory, Homology Theory and their Applications II*, Lecture Notes in Math. 92, Springer 1969, 134–145.
+- F. W. Lawvere, Diagonal arguments and cartesian closed [categories](../mathlib-category-theory/index.html#term-category). *Category Theory, Homology Theory and their Applications II*, Lecture Notes in Math. 92, Springer 1969, 134–145.
 - M. H. A. Newman, On theories with a combinatorial definition of “equivalence”. *Ann. of Math.* 43 (1942), 223–243.
 - The Open Logic Project, *Sets, Logic, Computation*. Open textbook, CC BY.
 - The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.
