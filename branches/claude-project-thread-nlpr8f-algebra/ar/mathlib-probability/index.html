@@ -1,0 +1,1086 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Probability</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-probability/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-probability/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-probability/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-probability/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-probability/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-probability/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-probability/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-nctzckbgwe.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-nctzckbgwe"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Probability</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-probability/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-probability/index.html" hreflang="ar" lang="ar" aria-current="page">العربية</a></li><li><a href="../../es/mathlib-probability/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-probability/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-probability/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-probability/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 4 of 16 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">الصفحات التمهيدية</a><ol><li><a href="#sec:introduction">مقدمة</a></li></ol></li><li><a href="#chap:01-probability-spaces-and-distributions">Probability spaces and distributions</a><ol><li><a href="#sec:01-probability-spaces-and-distributions-overview">Overview</a></li><li><a href="#sec:01-probability-spaces-and-distributions-modules">Modules</a></li></ol></li><li><a href="#chap:02-independence-and-laws-of-large-numbers">Independence and laws of large numbers</a><ol><li><a href="#sec:02-independence-and-laws-of-large-numbers-overview">Overview</a></li><li><a href="#sec:02-independence-and-laws-of-large-numbers-definitions">Definitions</a></li><li><a href="#sec:02-independence-and-laws-of-large-numbers-modules">Modules</a></li></ol></li><li><a href="#chap:03-central-limit-theorems">Central limit theorems</a><ol><li><a href="#sec:03-central-limit-theorems-overview">Overview</a></li><li><a href="#sec:03-central-limit-theorems-modules">Modules</a></li></ol></li><li><a href="#chap:04-conditional-expectation-and-kernels">Conditional expectation and kernels</a><ol><li><a href="#sec:04-conditional-expectation-and-kernels-overview">Overview</a></li><li><a href="#sec:04-conditional-expectation-and-kernels-definitions">Definitions</a></li><li><a href="#sec:04-conditional-expectation-and-kernels-modules">Modules</a></li></ol></li><li><a href="#chap:05-martingales">Martingales</a><ol><li><a href="#sec:05-martingales-overview">Overview</a></li><li><a href="#sec:05-martingales-definitions">Definitions</a></li><li><a href="#sec:05-martingales-modules">Modules</a></li></ol></li><li><a href="#chap:06-stochastic-processes-and-brownian-motion">Stochastic processes and Brownian motion</a><ol><li><a href="#sec:06-stochastic-processes-and-brownian-motion-overview">Overview</a></li><li><a href="#sec:06-stochastic-processes-and-brownian-motion-modules">Modules</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>الصفحات التمهيدية</h2>
+<p><a id="sec:introduction"></a></p>
+<h3>مقدمة</h3>
+<p><a id="prose:introduction"></a>
+<strong>مقدمة.</strong></p>
+<p>This volume narrates Mathlib's <code>Probability</code> library at revision <code>22d79a1</code>: 141 modules arranged in 6 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
+<ul>
+<li>R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition)</li>
+</ul>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/Probability/structure.md"><code>folio/Probability/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+<p><a id="chap:01-probability-spaces-and-distributions"></a></p>
+<h2>Probability spaces and distributions</h2>
+<p><a id="sec:01-probability-spaces-and-distributions-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-probability-spaces-and-distributions-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>A probability space is a measure space of total mass one. Random variables are measurable functions, and their distributions are the image measures.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 1.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Fernique's theorem for rotation-invariant measures</strong> (<code>Mathlib.Probability.Distributions.Fernique</code>): Let <code>μ</code> be a finite measure on a second-countable normed space <code>E</code> such that the product measure <code>μ.prod μ</code> on <code>E × E</code> is invariant by rotation of angle <code>-π/4</code>.</li>
+<li><strong>Independence of Gaussian random variables</strong> (<code>Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence</code>): In this file we prove some results linking Gaussian random variables and independence.</li>
+<li><strong>Gaussian distributions over ℝ</strong> (<code>Mathlib.Probability.Distributions.Gaussian.Real</code>): We define a Gaussian measure over the reals.</li>
+<li><strong>Infinite product of probability measures</strong> (<code>Mathlib.Probability.ProductMeasure</code>): This file provides a definition for the product measure of an arbitrary family of probability measures.</li>
+</ul>
+<p>The chapter gathers 40 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-probability-spaces-and-distributions-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-probability-spaces-and-distributions-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Probability.CDF</code></td>
+<td>Cumulative distribution function of a real probability measure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/CDF.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Combinatorics.BinomialRandomGraph.Defs</code></td>
+<td>Binomial random graphs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Combinatorics/BinomialRandomGraph/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Density</code></td>
+<td>Probability density function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Density.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Bernoulli</code></td>
+<td>Bernoulli distribution</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Bernoulli.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Beta</code></td>
+<td>Beta distributions over ℝ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Beta.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Binomial</code></td>
+<td>Binomial random variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Binomial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Cauchy</code></td>
+<td>Cauchy Distribution over ℝ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Cauchy.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Exponential</code></td>
+<td>Exponential distributions over ℝ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Exponential.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Fernique</code></td>
+<td>Fernique's theorem for rotation-invariant measures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Fernique.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gamma</code></td>
+<td>Gamma distributions over ℝ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gamma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.Basic</code></td>
+<td>Gaussian distributions in Banach spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.CharFun</code></td>
+<td>Facts about Gaussian characteristic function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/CharFun.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.Fernique</code></td>
+<td>Fernique's theorem for Gaussian measures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/Fernique.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic</code></td>
+<td>Gaussian random variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/HasGaussianLaw/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Def</code></td>
+<td>Gaussian random variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/HasGaussianLaw/Def.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Independence</code></td>
+<td>Independence of Gaussian random variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/HasGaussianLaw/Independence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic</code></td>
+<td>Gaussian processes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/IsGaussianProcess/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Def</code></td>
+<td>Gaussian processes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/IsGaussianProcess/Def.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Independence</code></td>
+<td>Independence of Gaussian processes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/IsGaussianProcess/Independence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.Multivariate</code></td>
+<td>Multivariate Gaussian distributions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/Multivariate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Gaussian.Real</code></td>
+<td>Gaussian distributions over ℝ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Gaussian/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Geometric</code></td>
+<td>Geometric distributions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Geometric.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Pareto</code></td>
+<td>Pareto distributions over ℝ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Pareto.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Poisson.Basic</code></td>
+<td>Poisson distributions over ℕ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Poisson/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Poisson.PoissonLimitThm</code></td>
+<td>Poisson limit of binomial probabilities</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Poisson/PoissonLimitThm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.SetBernoulli</code></td>
+<td>Product of bernoulli distributions on a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/SetBernoulli.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.TwoValued</code></td>
+<td>Distributions on two values</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/TwoValued.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Distributions.Uniform</code></td>
+<td>Uniform distributions and probability mass functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Distributions/Uniform.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.HasLaw</code></td>
+<td>Law of a random variable</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/HasLaw.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.HasLawExists</code></td>
+<td>Existence of Random Variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/HasLawExists.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.IdentDistrib</code></td>
+<td>Identically distributed random variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/IdentDistrib.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.IdentDistribIndep</code></td>
+<td>Results about identically distributed random variables and independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/IdentDistribIndep.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Notation</code></td>
+<td>Notations for probability theory</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Notation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.ProbabilityMassFunction.Basic</code></td>
+<td>Probability mass functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProbabilityMassFunction/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.ProbabilityMassFunction.Binomial</code></td>
+<td>The binomial distribution</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProbabilityMassFunction/Binomial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.ProbabilityMassFunction.Constructions</code></td>
+<td>Specific Constructions of Probability Mass Functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProbabilityMassFunction/Constructions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.ProbabilityMassFunction.Integrals</code></td>
+<td>Integrals with a measure derived from probability mass functions.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProbabilityMassFunction/Integrals.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.ProbabilityMassFunction.Monad</code></td>
+<td>Monad Operations for Probability Mass Functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProbabilityMassFunction/Monad.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.ProductMeasure</code></td>
+<td>Infinite product of probability measures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ProductMeasure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.UniformOn</code></td>
+<td>Classical probability</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/UniformOn.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-independence-and-laws-of-large-numbers"></a></p>
+<h2>Independence and laws of large numbers</h2>
+<p><a id="sec:02-independence-and-laws-of-large-numbers-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-independence-and-laws-of-large-numbers-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Independent events and random variables are defined through product measures. The strong law of large numbers says sample means converge almost surely.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 2.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Independence of sets of sets and measure spaces (σ-algebras)</strong> (<code>Mathlib.Probability.Independence.Basic</code>): * A family of sets of sets <code>π : ι → Set (Set Ω)</code> is independent with respect to a measure <code>μ</code> if for   any finite set of indices <code>s = {i_1, ..., i_n}</code>, for any sets <code>f i_1 ∈ π i_1, ..., f i_n ∈ π i_n</code>,   <code>μ (⋂ i in s, f i) = ∏ i ∈ s, μ (f i)</code>.</li>
+<li><strong>Conditional Independence</strong> (<code>Mathlib.Probability.Independence.Conditional</code>): We define conditional independence of sets/σ-algebras/functions with respect to a σ-algebra.</li>
+<li><strong>Sub-Gaussian random variables</strong> (<code>Mathlib.Probability.Moments.SubGaussian</code>): This presentation of sub-Gaussian random variables is inspired by section 2.5 of [vershynin2018high].</li>
+<li><strong>The strong law of large numbers</strong> (<code>Mathlib.Probability.StrongLaw</code>): We prove the strong law of large numbers, in <code>ProbabilityTheory.strong_law_ae</code>: If <code>X n</code> is a sequence of independent identically distributed integrable random variables, then <code>∑ i ∈ range n, X i / n</code> converges almost surely to <code>𝔼[X 0]</code>.</li>
+</ul>
+<p>The chapter gathers 26 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-independence-and-laws-of-large-numbers-definitions"></a></p>
+<h3>Definitions</h3>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:independent"></a>
+<a class="fa-block-kind" href="../../en/mathlib-probability/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>independent random variables.</strong> A family of random variables is <dfn class="defterm" id="term-independent">independent random variables</dfn> if the joint law of any finitely many of them is the product of their laws.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=ProbabilityTheory.iIndepFun#doc"><code>ProbabilityTheory.iIndepFun</code></a>.</p>
+</div>
+<p><a id="sec:02-independence-and-laws-of-large-numbers-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-independence-and-laws-of-large-numbers-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Probability.BorelCantelli</code></td>
+<td>The second Borel-Cantelli lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/BorelCantelli.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.CondVar</code></td>
+<td>Conditional variance</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/CondVar.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.Basic</code></td>
+<td>Independence of sets of sets and measure spaces (σ-algebras)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.BoundedContinuousFunction</code></td>
+<td>Characterizing independence via bounded continuous functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/BoundedContinuousFunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.CharacteristicFunction</code></td>
+<td>Links between independence and characteristic function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/CharacteristicFunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.Conditional</code></td>
+<td>Conditional Independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Conditional.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.InfinitePi</code></td>
+<td>Independence of an infinite family of random variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/InfinitePi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.Integrable</code></td>
+<td>Independence of functions implies that the measure is a probability measure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Integrable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.Integration</code></td>
+<td>Integration in Probability Theory</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Integration.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.Kernel.Indep</code></td>
+<td>Independence of families of sets with respect to a kernel and a measure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Kernel/Indep.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.Kernel.IndepFun</code></td>
+<td>Independence of random variables with respect to a kernel and a measure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Kernel/IndepFun.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.Process.Basic</code></td>
+<td>Independence of stochastic processes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Process/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.Process.HasIndepIncrements.Basic</code></td>
+<td>Stochastic processes with independent increments</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Process/HasIndepIncrements/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.Process.HasIndepIncrements.IsGaussianProcess</code></td>
+<td>A stochastic process with independent increments and Gaussian marginals is Gaussian</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/Process/HasIndepIncrements/IsGaussianProcess.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Independence.ZeroOne</code></td>
+<td>Kolmogorov's 0-1 law</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Independence/ZeroOne.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Moments.Basic</code></td>
+<td>Moments and moment-generating function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Moments.ComplexMGF</code></td>
+<td>The complex-valued moment-generating function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/ComplexMGF.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Moments.Covariance</code></td>
+<td>Covariance</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/Covariance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Moments.CovarianceBilin</code></td>
+<td>Covariance in Hilbert spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/CovarianceBilin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Moments.CovarianceBilinDual</code></td>
+<td>Covariance in Banach spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/CovarianceBilinDual.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Moments.IntegrableExpMul</code></td>
+<td>Domain of the moment-generating function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/IntegrableExpMul.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Moments.MGFAnalytic</code></td>
+<td>The moment-generating function is analytic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/MGFAnalytic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Moments.SubGaussian</code></td>
+<td>Sub-Gaussian random variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/SubGaussian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Moments.Tilted</code></td>
+<td>Results relating <code>Measure.tilted</code> to <code>mgf</code> and <code>cgf</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/Tilted.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Moments.Variance</code></td>
+<td>Variance of random variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Moments/Variance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.StrongLaw</code></td>
+<td>The strong law of large numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/StrongLaw.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-central-limit-theorems"></a></p>
+<h2>Central limit theorems</h2>
+<p><a id="sec:03-central-limit-theorems-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-central-limit-theorems-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Normalised sums of independent identically distributed variables converge in distribution to a Gaussian.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 3.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Central limit theorem</strong> (<code>Mathlib.Probability.CentralLimitTheorem</code>): We prove the central limit theorem in dimension 1 and in finite-dimensional Euclidean spaces.</li>
+<li><strong>Cramér-Wold Theorem</strong> (<code>Mathlib.Probability.CramerWold</code>): We prove the Cramér-Wold theorem.</li>
+</ul>
+<p>The chapter gathers 2 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-central-limit-theorems-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-central-limit-theorems-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Probability.CentralLimitTheorem</code></td>
+<td>Central limit theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/CentralLimitTheorem.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.CramerWold</code></td>
+<td>Cramér-Wold Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/CramerWold.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-conditional-expectation-and-kernels"></a></p>
+<h2>Conditional expectation and kernels</h2>
+<p><a id="sec:04-conditional-expectation-and-kernels-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:04-conditional-expectation-and-kernels-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Conditional expectation is the orthogonal projection onto the square-integrable functions measurable for a sub-<code class="language-math math-inline">\sigma</code>-algebra. Markov kernels describe conditional distributions.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 4.1.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Map of a kernel by a measurable function</strong> (<code>Mathlib.Probability.Kernel.Composition.MapComap</code>): We define the map and comap of a kernel along a measurable function, as well as some often useful particular cases.</li>
+<li><strong>Kernel density</strong> (<code>Mathlib.Probability.Kernel.Disintegration.Density</code>): Let <code>κ : Kernel α (γ × β)</code> and <code>ν : Kernel α γ</code> be two finite kernels with <code>Kernel.fst κ ≤ ν</code>, where <code>γ</code> has a countably generated σ-algebra (true in particular for standard Borel spaces).</li>
+<li><strong>Ionescu-Tulcea theorem</strong> (<code>Mathlib.Probability.Kernel.IonescuTulcea.Traj</code>): This file proves the <em>Ionescu-Tulcea theorem</em>.</li>
+<li><strong>Radon-Nikodym derivative and Lebesgue decomposition for kernels</strong> (<code>Mathlib.Probability.Kernel.RadonNikodym</code>): Let <code>α</code> and <code>γ</code> be two measurable spaces, where either <code>α</code> is countable or <code>γ</code> is countably generated.</li>
+</ul>
+<p>The chapter gathers 53 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-conditional-expectation-and-kernels-definitions"></a></p>
+<h3>Definitions</h3>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:kernel"></a>
+<a class="fa-block-kind" href="../../en/mathlib-probability/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>Markov kernel.</strong> A <dfn class="defterm" id="term-kernel">Markov kernel</dfn> from <code class="language-math math-inline">X</code> to <code class="language-math math-inline">Y</code> is a measurable map from <code class="language-math math-inline">X</code> to the probability measures on <code class="language-math math-inline">Y</code>.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=ProbabilityTheory.IsMarkovKernel#doc"><code>ProbabilityTheory.IsMarkovKernel</code></a>.</p>
+</div>
+<p><a id="sec:04-conditional-expectation-and-kernels-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:04-conditional-expectation-and-kernels-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Probability.ConditionalExpectation</code></td>
+<td>Probabilistic properties of the conditional expectation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ConditionalExpectation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.ConditionalProbability</code></td>
+<td>Conditional Probability</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/ConditionalProbability.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Decision.BayesEstimator</code></td>
+<td>Bayes estimator</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Decision/BayesEstimator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Decision.Risk.Basic</code></td>
+<td>Basic properties of the risk of an estimator</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Decision/Risk/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Decision.Risk.Countable</code></td>
+<td>Risk in countable spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Decision/Risk/Countable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Decision.Risk.Defs</code></td>
+<td>Risk of an estimator</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Decision/Risk/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Decision.Risk.RiskIncrease</code></td>
+<td>Risk increase (or statistical information)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Decision/Risk/RiskIncrease.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.HasCondDistrib</code></td>
+<td>A predicate for having a specified conditional distribution</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/HasCondDistrib.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Basic</code></td>
+<td>Basic kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Category.SFinKer</code></td>
+<td>SFinKer</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Category/SFinKer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Category.Stoch</code></td>
+<td>Stoch</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Category/Stoch.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.CompProdEqIff</code></td>
+<td>Condition for two kernels to be equal almost everywhere</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/CompProdEqIff.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.AbsolutelyContinuous</code></td>
+<td>Absolute continuity of the composition of measures and kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/AbsolutelyContinuous.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.Comp</code></td>
+<td>Composition of kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/Comp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.CompMap</code></td>
+<td>Lemmas about compositions and maps of kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/CompMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.CompNotation</code></td>
+<td>Notation for the composition of a measure and a kernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/CompNotation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.CompProd</code></td>
+<td>Composition-product of kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/CompProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.IntegralCompProd</code></td>
+<td>Bochner integral of a function against the composition and the composition-products of two kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/IntegralCompProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.KernelLemmas</code></td>
+<td>Lemmas relating different ways to compose kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/KernelLemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.Lemmas</code></td>
+<td>Lemmas relating different ways to compose measures and kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.MapComap</code></td>
+<td>Map of a kernel by a measurable function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/MapComap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.MeasureComp</code></td>
+<td>Lemmas about the composition of a measure and a kernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/MeasureComp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.MeasureCompProd</code></td>
+<td>Composition-Product of a measure and a kernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/MeasureCompProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.ParallelComp</code></td>
+<td>Parallel composition of kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/ParallelComp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.Prod</code></td>
+<td>Product and composition of kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.RadonNikodym</code></td>
+<td>Radon-Nikodym derivative of a composition product</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/RadonNikodym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Composition.WithDensity</code></td>
+<td>Composition of kernels and measures with density</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Composition/WithDensity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.CondDistrib</code></td>
+<td>Regular conditional probability distribution</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/CondDistrib.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Condexp</code></td>
+<td>Kernel associated with a conditional expectation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Condexp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Defs</code></td>
+<td>Markov Kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Deterministic</code></td>
+<td>Class <code>IsDeterministic</code> of deterministic kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Deterministic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Disintegration.Basic</code></td>
+<td>Disintegration of measures and kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Disintegration/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Disintegration.CDFToKernel</code></td>
+<td>Building a Markov kernel from a conditional cumulative distribution function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Disintegration/CDFToKernel.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Disintegration.CondCDF</code></td>
+<td>Conditional cumulative distribution function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Disintegration/CondCDF.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Disintegration.Density</code></td>
+<td>Kernel density</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Disintegration/Density.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Disintegration.Integral</code></td>
+<td>Lebesgue and Bochner integrals of conditional kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Disintegration/Integral.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Disintegration.MeasurableStieltjes</code></td>
+<td>Measurable parametric Stieltjes functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Disintegration/MeasurableStieltjes.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Disintegration.StandardBorel</code></td>
+<td>Existence of disintegration of measures and kernels for standard Borel spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Disintegration/StandardBorel.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Disintegration.Unique</code></td>
+<td>Uniqueness of the conditional kernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Disintegration/Unique.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Integral</code></td>
+<td>Bochner integrals of kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Integral.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Invariance</code></td>
+<td>Invariance of measures along a kernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Invariance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.IonescuTulcea.Maps</code></td>
+<td>Auxiliary maps for Ionescu-Tulcea theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/IonescuTulcea/Maps.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.IonescuTulcea.PartialTraj</code></td>
+<td>Consecutive composition of kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/IonescuTulcea/PartialTraj.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.IonescuTulcea.Traj</code></td>
+<td>Ionescu-Tulcea theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/IonescuTulcea/Traj.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Irreducible</code></td>
+<td>Irreducibility of kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Irreducible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.MeasurableIntegral</code></td>
+<td>Measurability of the integral against a kernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/MeasurableIntegral.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.MeasurableLIntegral</code></td>
+<td>Measurability of the integral against a kernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/MeasurableLIntegral.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Posterior</code></td>
+<td>Posterior kernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Posterior.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Proper</code></td>
+<td>Proper kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Proper.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.RadonNikodym</code></td>
+<td>Radon-Nikodym derivative and Lebesgue decomposition for kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/RadonNikodym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.Representation</code></td>
+<td>Representation of kernels</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/Representation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.SetIntegral</code></td>
+<td>Integral against a kernel over a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/SetIntegral.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Kernel.WithDensity</code></td>
+<td>With Density</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Kernel/WithDensity.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:05-martingales"></a></p>
+<h2>Martingales</h2>
+<p><a id="sec:05-martingales-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:05-martingales-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>A martingale is a process whose conditional expectation of the next value is the current one. Doob's convergence and optional stopping theorems hold.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 4.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Martingales</strong> (<code>Mathlib.Probability.Martingale.Basic</code>): A family of functions <code>f : ι → Ω → E</code> is a martingale with respect to a filtration <code>ℱ</code> if every <code>f i</code> is integrable, <code>f</code> is strongly adapted with respect to <code>ℱ</code> and for all <code>i ≤ j</code>, <code>μ[f j | ℱ i] =ᵐ[μ] f i</code>.</li>
+<li><strong>Generalized Borel-Cantelli lemma</strong> (<code>Mathlib.Probability.Martingale.BorelCantelli</code>): This file proves Lévy's generalized Borel-Cantelli lemma which is a generalization of the Borel-Cantelli lemmas.</li>
+<li><strong>Martingale convergence theorems</strong> (<code>Mathlib.Probability.Martingale.Convergence</code>): The martingale convergence theorems are a collection of theorems characterizing the convergence of a martingale provided it satisfies some boundedness conditions.</li>
+<li><strong>Doob's upcrossing estimate</strong> (<code>Mathlib.Probability.Martingale.Upcrossing</code>).</li>
+</ul>
+<p>The chapter gathers 7 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:05-martingales-definitions"></a></p>
+<h3>Definitions</h3>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:martingale"></a>
+<a class="fa-block-kind" href="../../en/mathlib-probability/assets/#definition" title="Every تعريف in this document">تعريف</a> <strong>martingale.</strong> A process <code class="language-math math-inline">(f_n)</code> adapted to a filtration <code class="language-math math-inline">(\mathcal F_n)</code> is a <dfn class="defterm" id="term-martingale">martingale</dfn> if each <code class="language-math math-inline">f_n</code> is integrable and <code class="language-math math-inline">\mathbb E[f_m\mid\mathcal F_n]=f_n</code> almost surely for <code class="language-math math-inline">n\le m</code>.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=MeasureTheory.Martingale#doc"><code>MeasureTheory.Martingale</code></a>.</p>
+</div>
+<p><a id="sec:05-martingales-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:05-martingales-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Probability.Martingale.Basic</code></td>
+<td>Martingales</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Martingale.BorelCantelli</code></td>
+<td>Generalized Borel-Cantelli lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/BorelCantelli.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Martingale.Centering</code></td>
+<td>Centering lemma for stochastic processes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Centering.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Martingale.Convergence</code></td>
+<td>Martingale convergence theorems</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Convergence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Martingale.OptionalSampling</code></td>
+<td>Optional sampling theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/OptionalSampling.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Martingale.OptionalStopping</code></td>
+<td>Optional stopping theorem (fair game theorem)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/OptionalStopping.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Martingale.Upcrossing</code></td>
+<td>Doob's upcrossing estimate</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Martingale/Upcrossing.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:06-stochastic-processes-and-brownian-motion"></a></p>
+<h2>Stochastic processes and Brownian motion</h2>
+<p><a id="sec:06-stochastic-processes-and-brownian-motion-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:06-stochastic-processes-and-brownian-motion-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>A stochastic process is a family of random variables indexed by time. Brownian motion is the continuous process with independent Gaussian increments.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 7–8.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Adapted and progressively measurable processes</strong> (<code>Mathlib.Probability.Process.Adapted</code>): This file defines the related notions of a process <code>u</code> being (strongly) <code>Adapted</code> or <code>Progressive</code> (progressively measurable) with respect to a filtration <code>f</code>, and proves some basic facts about them.</li>
+<li><strong>Filtrations</strong> (<code>Mathlib.Probability.Process.Filtration</code>): This file defines filtrations of a measurable space and σ-finite filtrations.</li>
+<li><strong>Hitting times</strong> (<code>Mathlib.Probability.Process.HittingTime</code>): Given a stochastic process, the hitting time provides the first time the process "hits" some subset of the state space.</li>
+<li><strong>Stopping times, stopped processes and stopped values</strong> (<code>Mathlib.Probability.Process.Stopping</code>): Definition and properties of stopping times.</li>
+</ul>
+<p>The chapter gathers 13 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:06-stochastic-processes-and-brownian-motion-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:06-stochastic-processes-and-brownian-motion-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Probability.BrownianMotion.Basic</code></td>
+<td>Brownian motion</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/BrownianMotion/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.BrownianMotion.GaussianProjectiveFamily</code></td>
+<td>Finite dimensional distributions of Brownian motion</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/BrownianMotion/GaussianProjectiveFamily.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.Adapted</code></td>
+<td>Adapted and progressively measurable processes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/Adapted.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.Filtration</code></td>
+<td>Filtrations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/Filtration.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.FiniteDimensionalLaws</code></td>
+<td>Finite-dimensional distributions of a stochastic process</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/FiniteDimensionalLaws.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.HittingTime</code></td>
+<td>Hitting times</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/HittingTime.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.Indistinguishable</code></td>
+<td>Indistinguishability of processes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/Indistinguishable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.Kolmogorov</code></td>
+<td>Stochastic processes satisfying the Kolmogorov condition</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/Kolmogorov.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.LimitProcess</code></td>
+<td>Limit of a stochastic process</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/LimitProcess.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.LocalProperty</code></td>
+<td>Local properties of processes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/LocalProperty.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.PartitionFiltration</code></td>
+<td>Filtration built from the finite partitions of a countably generated measurable space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/PartitionFiltration.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.Predictable</code></td>
+<td>Predictable σ-algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/Predictable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Probability.Process.Stopping</code></td>
+<td>Stopping times, stopped processes and stopped values</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Probability/Process/Stopping.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>
