@@ -1,1 +1,1 @@
-Analysis compares functions by growth rather than by value. Landau's big O notation says that one function is eventually bounded by a constant multiple of another, and Mathlib states it along a filter.
+Analysis compares functions by growth rather than by value. Landau's :refterm[big O]{#is-big-o} notation says that one function is eventually bounded by a constant multiple of another, and Mathlib states it along a [filter](../mathlib-order/index.html#term-filter).

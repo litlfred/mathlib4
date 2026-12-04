@@ -1,1 +1,1 @@
-Equivalence of norms is a finite-dimensional phenomenon; in infinite dimension the choice of norm matters. What survives in every normed space is a supply of continuous linear functionals, guaranteed by the Hahn–Banach theorem.
+Equivalence of norms is a finite-dimensional phenomenon; in infinite dimension the choice of norm matters. What survives in every :refterm[normed space]{#normed-space} is a supply of [continuous](../mathlib-topology/index.html#term-continuous) linear functionals, guaranteed by the Hahn–Banach theorem.

@@ -1,1 +1,1 @@
-Analyticity is local, but it has global consequences: the zeros of an analytic function are isolated, and this forces two analytic functions that agree near one point to agree everywhere on a connected domain.
+Analyticity is local, but it has global consequences: the zeros of an :refterm[analytic function]{#analytic-at} are isolated, and this forces two analytic functions that agree near one point to agree everywhere on a connected domain.

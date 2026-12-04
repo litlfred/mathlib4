@@ -5,10 +5,10 @@
 - H. Bohr and J. Mollerup, *Lærebog i matematisk analyse* III. Copenhagen 1922.
 - L. Euler, De summis serierum reciprocarum. *Comment. Acad. Sci. Petrop.* 7 (1740), 123–134 (read 1735).
 - J. Fourier, *Théorie analytique de la chaleur*. Paris 1822.
-- I. Gelfand and M. Naimark, On the imbedding of normed rings into the ring of operators in Hilbert space. *Mat. Sb.* 12 (1943), 197–213.
+- I. Gelfand and M. Naimark, On the imbedding of normed [rings](../mathlib-algebra/index.html#term-ring) into the ring of operators in Hilbert space. *Mat. Sb.* 12 (1943), 197–213.
 - J. L. W. V. Jensen, Sur les fonctions convexes et les inégalités entre les valeurs moyennes. *Acta Math.* 30 (1906), 175–193.
 - E. Lindelöf, Sur l'application de la méthode des approximations successives aux équations différentielles ordinaires du premier ordre. *C. R. Acad. Sci. Paris* 118 (1894), 454–457.
-- W. Rudin, *Real and Complex Analysis*, 3rd ed. McGraw-Hill 1987.
+- W. Rudin, *[Real](../mathlib-data/index.html#term-real) and Complex Analysis*, 3rd ed. McGraw-Hill 1987.
 - W. Rudin, *Functional Analysis*, 2nd ed. McGraw-Hill 1991.
 - J. Stirling, *Methodus differentialis*. London 1730.
 - J. Wallis, *Arithmetica infinitorum*. Oxford 1656.

@@ -1,1 +1,1 @@
-Cauchy–Schwarz shows that the inner product is continuous and that $\langle x, y\rangle / \|x\|\|y\|$ lies in $[-1, 1]$, so angles are well defined. It is also the step that proves the triangle inequality for the norm the inner product defines.
+Cauchy–Schwarz shows that the inner product is [continuous](../mathlib-topology/index.html#term-continuous) and that $\langle x, y\rangle / \|x\|\|y\|$ lies in $[-1, 1]$, so angles are well defined. It is also the step that proves the triangle inequality for the norm the inner product defines.

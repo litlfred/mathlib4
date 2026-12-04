@@ -1,8 +1,8 @@
-Analysis in infinite dimensions began with Hilbert, Riesz and Banach in the early twentieth century, when spaces of functions were treated as geometric spaces with a length, the norm. Three theorems of Banach's school are the foundation: Hahn–Banach (enough continuous linear functionals), the open mapping theorem and the uniform boundedness principle (completeness forces uniformity).
+Analysis in infinite dimensions began with Hilbert, Riesz and Banach in the early twentieth century, when spaces of functions were treated as geometric spaces with a length, the norm. Three theorems of Banach's school are the foundation: Hahn–Banach (enough [continuous](../mathlib-topology/index.html#term-continuous) linear functionals), the open mapping theorem and the uniform boundedness principle (completeness forces uniformity).
 
 **Key results.** [The Hahn–Banach theorem](#thm:hahn-banach); [The open mapping theorem](#thm:open-mapping); [The uniform boundedness principle](#thm:banach-steinhaus).
 
-A norm measures the size of vectors. Banach spaces are the complete normed spaces, and bounded linear maps between them form a normed space.
+A norm measures the size of vectors. Banach spaces are the complete :refterm[normed spaces]{#normed-space}, and bounded linear maps between them form a normed space.
 
 This chapter is part of *Normed spaces (Bourbaki, EVT I–V; TS I)*. Its order of subjects follows *Espaces vectoriels topologiques* \cite[chap. I]{bourbaki-evt,bourbaki-tvs-en}.
 

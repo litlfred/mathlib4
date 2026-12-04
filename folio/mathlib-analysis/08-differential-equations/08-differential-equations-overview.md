@@ -4,7 +4,7 @@ Picard (1890) and Lindelöf (1894) proved that an ordinary differential equation
 
 The Picard–Lindelöf theorem gives local existence and uniqueness of solutions to $\dot x=v(t,x)$ for Lipschitz $v$.
 
-This chapter is part of *Functions of a real variable (Bourbaki, FVR)*. Its order of subjects follows *Fonctions d'une variable réelle* \cite[chap. IV]{bourbaki-fvr,bourbaki-frv-en}.
+This chapter is part of *Functions of a [real](../mathlib-data/index.html#term-real) variable (Bourbaki, FVR)*. Its order of subjects follows *Fonctions d'une variable réelle* \cite[chap. IV]{bourbaki-fvr,bourbaki-frv-en}.
 
 It follows one thread, [existence, uniqueness and gronwall](#sec:08-differential-equations-ode). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

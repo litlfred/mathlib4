@@ -1,1 +1,1 @@
-Along $n \to \infty$, $n^2 = O(2^n)$, since $n^2 \leq 2^n$ for $n \geq 4$; but $2^n$ is not $O(n^2)$. Along $x \to 0$ the order reverses: $x^2 = O(x)$ but not conversely. The filter records which limit is meant.
+Along $n \to \infty$, $n^2 = O(2^n)$, since $n^2 \leq 2^n$ for $n \geq 4$; but $2^n$ is not $O(n^2)$. Along $x \to 0$ the order reverses: $x^2 = O(x)$ but not conversely. The [filter](../mathlib-order/index.html#term-filter) records which [limit](../mathlib-category-theory/index.html#term-limit) is meant.

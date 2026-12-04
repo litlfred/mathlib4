@@ -1,4 +1,4 @@
-Box integrals are Riemann-type integrals over rectangular boxes, defined by limits of Riemann sums along filters of tagged partitions. Varying the filter gives the Riemann, McShane and Henstock–Kurzweil integrals at once. The divergence theorem holds for the Henstock–Kurzweil-type integral under very weak hypotheses.
+Box integrals are Riemann-type integrals over rectangular boxes, defined by [limits](../mathlib-category-theory/index.html#term-limit) of Riemann sums along [filters](../mathlib-order/index.html#term-filter) of tagged partitions. Varying the filter gives the Riemann, McShane and Henstock–Kurzweil integrals at once. The divergence theorem holds for the Henstock–Kurzweil-type integral under very weak hypotheses.
 
 **Key results.** [Lebesgue-integrable functions have a box integral](#thm:box-integrable); [The divergence theorem for boxes](#thm:divergence).
 

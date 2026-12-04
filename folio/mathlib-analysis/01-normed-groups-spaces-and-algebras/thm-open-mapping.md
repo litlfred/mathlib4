@@ -1,4 +1,4 @@
-A surjective continuous linear map between Banach spaces is open.
+A [surjective](../mathlib-logic/index.html#term-surjective) [continuous](../mathlib-topology/index.html#term-continuous) linear map between Banach spaces is open.
 
 *Lean:* `ContinuousLinearMap.isOpenMap`.
 

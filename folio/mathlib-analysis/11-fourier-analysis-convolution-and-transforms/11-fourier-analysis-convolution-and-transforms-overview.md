@@ -1,4 +1,4 @@
-Fourier (1807) proposed expanding any periodic function in sines and cosines. The modern theory places this in the Hilbert space $L^2$ of the circle, where the exponentials form an orthonormal basis and Parseval's identity holds; the Riemann–Lebesgue lemma says high frequencies of an integrable function fade out.
+Fourier (1807) proposed expanding any periodic function in sines and cosines. The modern theory places this in the Hilbert space $L^2$ of the circle, where the exponentials form an orthonormal [basis](../mathlib-linear-algebra/index.html#term-basis) and Parseval's identity holds; the Riemann–Lebesgue lemma says high frequencies of an integrable function fade out.
 
 **Key results.** [Parseval's identity](#thm:parseval); [The Riemann–Lebesgue lemma](#thm:riemann-lebesgue).
 

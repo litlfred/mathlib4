@@ -1,4 +1,4 @@
-Every non-constant complex polynomial has a root.
+Every non-constant complex [polynomial](../mathlib-algebra/index.html#term-polynomial) has a root.
 
 *Lean:* `Complex.exists_root`.
 

@@ -1,1 +1,1 @@
-The last example rearranges to $\sum_{n\geq1} 1/n^2 = \pi^2/6$, Euler's solution (1734) of the Basel problem. Mathlib derives it from Parseval in exactly this way (`hasSum_zeta_two`, in the Number Theory library).
+The last example rearranges to $\sum_{n\geq1} 1/n^2 = \pi^2/6$, Euler's solution (1734) of the Basel problem. Mathlib derives it from Parseval in exactly this way (`hasSum_zeta_two`, in the [Number Theory library](../mathlib-number-theory/index.html)).
