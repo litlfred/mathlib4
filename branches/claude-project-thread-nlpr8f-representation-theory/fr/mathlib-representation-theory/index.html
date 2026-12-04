@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -187,7 +208,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>Representation Theory</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>ff9bcda2ad</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/23f294166e585449d590c57fb40ddc90b2ee300d"><code>23f294166e</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -244,7 +265,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>A group is understood through the ways it acts, and the most tractable actions are linear: a representation lets each group element act by an invertible linear map on a vector space, so that questions about the group become questions of linear algebra. Representations of finite groups organise the character theory of chapter 2, representations of Galois groups are the coefficients of the cohomology of chapter 4, and representations of Lie groups are the symmetries of quantum mechanics. Mathlib works with representations in two languages, as homomorphisms <code class="language-math math-inline">\rho : G \to \mathrm{End}_k(V)</code> and as modules over the group algebra <code class="language-math math-inline">k[G]</code>, and moves between them freely; it also packages representations into categories. The first structural fact is Schur's lemma, which says that irreducible representations admit very few morphisms, and it governs everything that follows.</p>
 <p><strong>Key results.</strong> <a href="#thm:schur">Schur’s lemma</a>; <a href="#thm:schur-closed">Schur’s lemma over an algebraically closed field</a>; <a href="#thm:abelian-one-dim">Irreducible representations of commutative groups are one-dimensional</a>.</p>
-<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827), chap. 2.</p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows <em>Introduction to Representation Theory</em> <span class="cite" data-keys="etingof-reptheory">[<a href="../../en/folio-assistant-core/bibliography/references/etingof-reptheory/">Etingof and et al. 2011</a>, chap. 2]</span>.</p>
 <p>It follows 4 threads in turn: <a href="#sec:01-representations-and-their-morphisms-representations">representations and intertwining maps</a>, <a href="#sec:01-representations-and-their-morphisms-irreducible">irreducible and semisimple representations</a>, <a href="#sec:01-representations-and-their-morphisms-categories">categories of representations</a> and <a href="#sec:01-representations-and-their-morphisms-continuous">continuous representations</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 16 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -475,7 +496,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>For a finite group whose order is invertible in the field, representation theory is as clean as linear algebra over a field: every representation is a direct sum of irreducible ones, and an irreducible representation is determined by a single function on the group, its character, the trace of the action. This is Frobenius's theory, and it turns questions about representations into computations with finitely many numbers arranged in a character table. The theory is used throughout algebra, from Burnside's theorem that groups of order <code class="language-math math-inline">p^a q^b</code> are solvable to the structure of quantum systems with symmetry, and it is the model for the representation theory of compact groups. Mathlib proves Maschke's theorem, defines characters and proves the orthogonality relations and the criterion for irreducibility by the norm of a character.</p>
 <p><strong>Key results.</strong> <a href="#thm:maschke">Maschke’s theorem</a>; <a href="#thm:average-char">The average of a character counts invariants</a>; <a href="#thm:char-inner">The inner product of characters</a>; <a href="#thm:orthonormal">Orthonormality of irreducible characters</a>; <a href="#thm:norm-one">Irreducibility is detected by the character</a>; <a href="#thm:char-integral">Characters are algebraic integers</a>.</p>
-<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827), chap. 4.</p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows <em>Introduction to Representation Theory</em> <span class="cite" data-keys="etingof-reptheory">[<a href="../../en/folio-assistant-core/bibliography/references/etingof-reptheory/">Etingof and et al. 2011</a>, chap. 4]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:02-finite-groups-maschke-and-characters-maschke">maschke’s theorem</a> and <a href="#sec:02-finite-groups-maschke-and-characters-characters">characters and orthogonality</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 3 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -648,7 +669,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Two constructions relate representations to plain vector spaces, and two relate representations of different groups. Invariants <code class="language-math math-inline">V^G</code> are the largest subspace on which the group acts trivially and coinvariants <code class="language-math math-inline">V_G</code> are the largest trivial quotient; they are the degree-zero cases of the cohomology and homology of chapter 4. Restriction turns a representation of a group into a representation of a subgroup, and induction and coinduction go the other way, building representations of a group from those of its subgroups; Frobenius reciprocity says that they are adjoint to restriction. Induction is how characters of large groups are constructed from characters of small ones, and Shapiro's lemma of chapter 4 is its cohomological form. The chapter ends with Tannaka duality, which recovers a finite group from its category of representations.</p>
 <p><strong>Key results.</strong> <a href="#thm:average-projection">Averaging projects onto invariants</a>; <a href="#thm:frobenius">Frobenius reciprocity</a>; <a href="#thm:coind-adjoint">Restriction is left adjoint to coinduction</a>; <a href="#thm:ind-coind">Induction equals coinduction for finite index</a>; <a href="#thm:tannaka">Tannaka duality for finite groups</a>.</p>
-<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows P. Etingof et al., <em>Introduction to Representation Theory</em> (AMS 2011; arXiv:0901.0827), chap. 4–5.</p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows <em>Introduction to Representation Theory</em> <span class="cite" data-keys="etingof-reptheory">[<a href="../../en/folio-assistant-core/bibliography/references/etingof-reptheory/">Etingof and et al. 2011</a>, chap. 4–5]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:03-invariants-coinvariants-induction-invariants">invariants and coinvariants</a>, <a href="#sec:03-invariants-coinvariants-induction-induction">induction and coinduction</a> and <a href="#sec:03-invariants-coinvariants-induction-tannaka">tannaka duality</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 6 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -829,7 +850,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Invariants are not exact: if <code class="language-math math-inline">0 \to A \to B \to C \to 0</code> is a short exact sequence of representations, an invariant element of <code class="language-math math-inline">C</code> need not lift to an invariant element of <code class="language-math math-inline">B</code>. Group cohomology measures the failure. The groups <code class="language-math math-inline">H^n(G, A)</code> form a long exact sequence beginning with the invariants, and in low degrees they have concrete meanings: <code class="language-math math-inline">H^1</code> classifies crossed homomorphisms up to principal ones and governs twisted forms of algebraic structures, <code class="language-math math-inline">H^2</code> classifies extensions of <code class="language-math math-inline">G</code> by <code class="language-math math-inline">A</code>. Galois cohomology, the case of Galois groups acting on field elements, is a basic tool of number theory, from Hilbert's Theorem 90 to class field theory and the Tate–Shafarevich group of an elliptic curve. Mathlib defines group cohomology and homology by inhomogeneous cochains and by projective resolutions, computes them in low degree and for cyclic groups, and proves the long exact sequence, Shapiro's lemma and Hilbert's Theorem 90.</p>
 <p><strong>Key results.</strong> <a href="#thm:h1-trivial">First cohomology with trivial coefficients</a>; <a href="#thm:long-exact">The long exact sequence</a>; <a href="#thm:shapiro">Shapiro’s lemma</a>; <a href="#thm:cyclic">Cohomology of cyclic groups is periodic</a>; <a href="#thm:hilbert-90">Hilbert’s Theorem 90</a>; <a href="#thm:hilbert-90-cyclic">Hilbert’s Theorem 90 for cyclic extensions</a>.</p>
-<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X, §8.</p>
+<p>This chapter is part of <em>Representation theory</em>. Its order of subjects follows <em>Algèbre</em> <span class="cite" data-keys="bourbaki-alg bourbaki-algebra-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-alg/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-algebra-en/">Bourbaki 1989</a>, chap. X, §8]</span>.</p>
 <p>It follows 4 threads in turn: <a href="#sec:04-group-cohomology-cochains">cochains, resolutions and low degrees</a>, <a href="#sec:04-group-cohomology-long-exact">long exact sequences and shapiro’s lemma</a>, <a href="#sec:04-group-cohomology-cyclic">cyclic groups and hilbert’s theorem 90</a> and <a href="#sec:04-group-cohomology-continuous-cohomology">continuous cohomology</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 20 modules of <code>Mathlib.RepresentationTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
