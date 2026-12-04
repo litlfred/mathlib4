@@ -1,0 +1,1 @@
+When the objects to be counted are a union of overlapping sets, the third principle corrects the overcount by alternately subtracting and adding the sizes of intersections. It turns a count of objects avoiding several properties into counts of objects having them.

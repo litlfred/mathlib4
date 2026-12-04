@@ -1,0 +1,1 @@
+Turán's theorem was preceded by Mantel's result for triangles, which the example recovers. For general forbidden graphs the Erdős–Stone–Simonovits theorem shows that the chromatic number determines the extremal density asymptotically.

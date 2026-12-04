@@ -1,0 +1,1 @@
+Submodularity characterises :refterm[matroids]{#matroid} among integer-valued set functions, and it is what makes the greedy algorithm optimal. The modules of this thread define rank functions, restriction, deletion, contraction and the minor order.

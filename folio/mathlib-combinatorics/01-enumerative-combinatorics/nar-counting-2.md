@@ -1,0 +1,1 @@
+The pigeonhole principle compares a set with the fibres of a map. Counting the same set in two different ways is the second principle, and it is how most combinatorial identities, including the handshaking lemma of chapter 2, are proved.

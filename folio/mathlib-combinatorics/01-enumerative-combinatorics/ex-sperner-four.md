@@ -1,0 +1,1 @@
+The six two-element subsets of $\{1, 2, 3, 4\}$ form an antichain of the maximal size $\binom{4}{2} = 6$. An antichain mixing layers is smaller: $\{1\}$ together with the three two-element subsets of $\{2, 3, 4\}$ has LYM sum $\frac14 + \frac36 = \frac34$, and only four members.

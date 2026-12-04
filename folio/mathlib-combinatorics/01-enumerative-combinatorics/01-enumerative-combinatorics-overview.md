@@ -1,10 +1,9 @@
+Enumerative combinatorics counts finite configurations: arrangements, selections, partitions, paths and families of sets. Its methods are few and powerful. Two ways of counting the same set give an identity, a map from a larger set to a smaller one must have a large fibre, overcounting can be corrected by inclusion and exclusion, and recursive structure gives recurrences and generating functions. Mathlib formalises these principles over `Finset`, counts derangements, Catalan objects, Bell numbers and integer partitions, proves Glaisher's and Euler's partition identities, and develops extremal set theory, the study of how large a family of subsets can be under a restriction, with Sperner's theorem, the LYM inequality, the Kruskal–Katona and Erdős–Ko–Rado theorems and Hall's marriage theorem.
+
+**Key results.** [The pigeonhole principle](#thm:pigeonhole); [Double counting](#thm:double-counting); [Inclusion and exclusion](#thm:inclusion-exclusion); [Counting derangements](#thm:derangements); [The closed form of the Catalan numbers](#thm:catalan); [Glaisher’s theorem on partitions](#thm:glaisher); [The LYM inequality and Sperner’s theorem](#thm:lym); [The Erdős–Ko–Rado theorem](#thm:erdos-ko-rado); [The Harris–Kleitman inequality](#thm:harris-kleitman); [Hall’s marriage theorem](#thm:hall).
+
 This chapter is part of *Combinatorics*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
 
-Its principal modules describe themselves as follows.
-
-- **Colexicographic order** (`Mathlib.Combinatorics.Colex`): We define the colex order for finite sets, and give a couple of important lemmas and properties relating to it.
-- **Compositions** (`Mathlib.Combinatorics.Enumerative.Composition`).
-- **Dyck words** (`Mathlib.Combinatorics.Enumerative.DyckWord`): A Dyck word is a sequence consisting of an equal number `n` of symbols of two types such that for all prefixes one symbol occurs at least as many times as the other.
-- **Incidence algebras** (`Mathlib.Combinatorics.Enumerative.IncidenceAlgebra`): Given a locally finite order `α` the incidence algebra over `α` is the type of functions from non-empty intervals of `α` to some algebraic codomain.
+It follows 4 threads in turn: [counting principles and classical numbers](#sec:01-enumerative-combinatorics-counting), [integer partitions and young diagrams](#sec:01-enumerative-combinatorics-partitions), [extremal set theory](#sec:01-enumerative-combinatorics-set-families) and [matchings, designs and configurations](#sec:01-enumerative-combinatorics-matchings). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 45 modules of `Mathlib.Combinatorics`, listed with links to their Lean documentation at the end of the chapter.

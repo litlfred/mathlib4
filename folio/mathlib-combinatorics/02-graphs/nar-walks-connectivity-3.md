@@ -1,0 +1,1 @@
+Trees are the connected graphs without cycles, the minimal connected graphs on their vertex sets. Their edge count is fixed by the number of vertices, which is why spanning trees all have the same size and why they are the bases of the graphic :refterm[matroid]{#matroid} of chapter 5.

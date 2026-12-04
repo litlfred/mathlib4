@@ -1,0 +1,1 @@
+For two colours and progressions of length $3$ the van der Waerden number is $9$: every 2-colouring of $\{1, \dots, 9\}$ contains a monochromatic three-term progression, while the colouring $RRBBRRBB$ of $\{1, \dots, 8\}$ contains none. The Hales–Jewett proof gives far worse bounds, and the true growth of these numbers is an open problem.

@@ -1,0 +1,1 @@
+The $r$-sets containing a fixed element form an intersecting family of size exactly $\binom{n-1}{r-1}$, a star, so the Erdős–Ko–Rado bound is sharp. The hypothesis $r \le n/2$ is needed: if $r > n/2$, any two $r$-sets intersect, and all $\binom{n}{r}$ of them form an intersecting family.

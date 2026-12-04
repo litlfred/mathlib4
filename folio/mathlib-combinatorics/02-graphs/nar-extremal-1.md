@@ -1,0 +1,1 @@
+Extremal graph theory asks for the largest number of edges in a graph that avoids a given subgraph. For complete subgraphs the answer is exact, and the extremal graphs are the balanced complete multipartite Turán graphs.

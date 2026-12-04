@@ -1,0 +1,1 @@
+Walks are the paths through a graph, and they define connectivity, distances and cycles. Euler's question of whether a walk can use every edge exactly once has an answer in terms of the parities of the degrees alone.

@@ -1,0 +1,1 @@
+Roth's theorem gives no useful explicit rate, and constructions show that the rate cannot be [polynomial](../mathlib-algebra/index.html#term-polynomial). A naive construction by ternary digits avoids progressions but loses a power of $N$, as the example explains.

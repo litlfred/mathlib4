@@ -16,5 +16,6 @@ export default paper({
     chapterRef({ dir: "04-ramsey-theory" }),
     chapterRef({ dir: "05-matroids" }),
     chapterRef({ dir: "06-the-combinatorial-nullstellensatz" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

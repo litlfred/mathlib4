@@ -1,0 +1,1 @@
+Finite colouring theorems often have infinite versions, and compactness passes between them. Rado's selection principle is the combinatorial form of Tychonoff's theorem from the [topology volume](../mathlib-topology/index.html), and it glues compatible finite choices into a global one.

@@ -1,0 +1,1 @@
+The degree condition settles Euler's original puzzle about the bridges of a city, which is often counted as the beginning of graph theory. Its converse, that the degree condition suffices for connected graphs, is also classical.

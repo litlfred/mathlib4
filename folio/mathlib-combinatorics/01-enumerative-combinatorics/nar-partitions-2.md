@@ -1,0 +1,1 @@
+Glaisher's theorem generalises Euler's theorem on odd and distinct parts, and the bijection behind it merges equal parts. Checking it on a small number shows how the two kinds of partitions correspond.

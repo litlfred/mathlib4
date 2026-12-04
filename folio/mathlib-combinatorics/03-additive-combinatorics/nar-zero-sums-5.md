@@ -1,0 +1,1 @@
+The Erdős–Ginzburg–Ziv constant $2n - 1$ is the zero-sum analogue of a Ramsey number, and Olson and Davenport constants generalise it to other finite abelian [groups](../mathlib-algebra/index.html#term-group), which is the setting of zero-sum theory.

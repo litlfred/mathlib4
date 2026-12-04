@@ -1,0 +1,1 @@
+Permutations without fixed points are the classical application. Inclusion and exclusion over the sets of permutations fixing a given point gives an alternating sum, and that sum is the beginning of the exponential series at $-1$.

@@ -1,0 +1,1 @@
+Sumsets in $\mathbb{Z}/n$ also answer questions about zero sums. Erdős, Ginzburg and Ziv proved that $2n - 1$ elements always contain $n$ with sum zero, by an argument through the Chevalley–Warning theorem of the [field theory volume](../mathlib-field-theory/index.html).

@@ -1,0 +1,1 @@
+The number $2n - 1$ cannot be lowered, as a simple list of zeros and ones shows. The modules of this thread prove the Cauchy–Davenport and Erdős–Ginzburg–Ziv theorems and study subset sums and Schnirelmann density.

@@ -1,0 +1,1 @@
+For $n = 3$ the Dyck words are $((()))$, $(()())$, $(())()$, $()(())$ and $()()()$, and indeed $C_3 = \binom{6}{3}/4 = 5$. The same number counts the triangulations of a pentagon, the binary trees with three internal nodes and the ways to parenthesise a product of four factors, all through bijections with Dyck words.

@@ -1,0 +1,1 @@
+Idempotent ultrafilters turn the combinatorics into algebra in the Stone–Čech compactification of a semigroup, and the same method proves many other partition theorems. The module of this thread constructs idempotent ultrafilters and proves Hindman's theorem.

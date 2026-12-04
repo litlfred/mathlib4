@@ -1,0 +1,1 @@
+Apply the regularity lemma and delete the edges inside parts, between non-uniform pairs and between pairs of low density; this removes fewer than $\varepsilon n^2$ edges. If a triangle remains, its three parts are pairwise uniform and dense, and the counting lemma for uniform triples then produces at least $\delta n^3$ triangles, contradicting the hypothesis.

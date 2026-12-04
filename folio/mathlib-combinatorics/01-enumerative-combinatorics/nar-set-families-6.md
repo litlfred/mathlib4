@@ -1,0 +1,1 @@
+Correlation inequalities of this kind lead to the FKG inequality of statistical mechanics. The modules of this thread develop shadows, compressions and the colexicographic order, a combinatorial order in the sense of the [order volume](../mathlib-order/index.html), and prove these extremal theorems.

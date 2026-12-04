@@ -1,0 +1,1 @@
+The modules of this thread define colourings and the chromatic number, bipartite and complete multipartite graphs, cliques, vertex covers and matchings, and prove Hall's and Tutte's theorems for graphs.

@@ -1,0 +1,1 @@
+The recurrence determines the numbers but hides their size. A closed formula through central binomial coefficients shows that they grow like $4^n n^{-3/2}$, and it identifies them with the count of balanced bracket sequences.

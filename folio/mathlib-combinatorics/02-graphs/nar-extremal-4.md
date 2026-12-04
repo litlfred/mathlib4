@@ -1,0 +1,1 @@
+The bound in the regularity lemma is a tower of exponentials, and Gowers showed this is necessary. The first consequence of the lemma is that a graph with few triangles is close to a triangle-free graph.

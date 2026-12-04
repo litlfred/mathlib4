@@ -1,0 +1,1 @@
+The definition is designed so that linear algebra and graph theory are its first examples, the vector :refterm[matroids]{#matroid} of matrices and the graphic matroids of graphs, as the example explains.

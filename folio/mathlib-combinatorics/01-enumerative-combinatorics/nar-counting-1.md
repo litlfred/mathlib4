@@ -1,0 +1,1 @@
+Counting rests on a few principles that are each obvious on its own and powerful in combination. The first says that when many objects are distributed into few boxes, some box receives many of them, and it already settles many existence questions.

@@ -1,0 +1,1 @@
+:refterm[Matroids]{#matroid} abstract the notion of independence shared by linearly [independent](../mathlib-probability/index.html#term-independent) vectors and acyclic sets of edges. Mathlib takes the bases as primitive, subject to an exchange axiom and a maximality axiom that make infinite ground sets possible.
