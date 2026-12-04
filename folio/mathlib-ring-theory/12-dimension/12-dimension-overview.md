@@ -1,4 +1,4 @@
-The Krull dimension of a ring is the supremum of the lengths of chains of prime ideals. It agrees with the geometric dimension of the corresponding variety.
+The Krull dimension of a [ring](../mathlib-algebra/index.html#term-ring) is the supremum of the lengths of chains of :refterm[prime ideals]{#prime-ideal}. It agrees with the geometric dimension of the corresponding variety.
 
 This chapter is part of *Commutative algebra (Bourbaki, Algèbre commutative)*. Its order of subjects follows *Algèbre commutative* \cite[chap. VIII]{bourbaki-ac,bourbaki-ca-en}.
 

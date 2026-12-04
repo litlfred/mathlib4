@@ -1,1 +1,1 @@
-The modules of this thread define valuations, valuation rings and valuation subrings, extend valuations along localisations and algebraic extensions, and treat rank-one valuations and ramification groups.
+The modules of this thread define :refterm[valuations]{#valuation}, valuation [rings](../mathlib-algebra/index.html#term-ring) and valuation subrings, extend valuations along :refterm[localisations]{#localization} and algebraic extensions, and treat rank-one valuations and ramification [groups](../mathlib-algebra/index.html#term-group).

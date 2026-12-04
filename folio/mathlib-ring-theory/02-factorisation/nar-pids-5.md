@@ -1,1 +1,1 @@
-The Noetherian property guarantees that every nonzero nonunit is a product of irreducibles, because an infinite descent of factors would give an infinite ascending chain of principal ideals. Uniqueness of the factorisation is a separate matter taken up in the next thread.
+The Noetherian property guarantees that every nonzero nonunit is a product of irreducibles, because an infinite descent of factors would give an infinite ascending chain of principal :refterm[ideals]{#ideal}. Uniqueness of the factorisation is a separate matter taken up in the next thread.

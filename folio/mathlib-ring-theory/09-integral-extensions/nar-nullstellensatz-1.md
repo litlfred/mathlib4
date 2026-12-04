@@ -1,1 +1,1 @@
-Integrality gives a normal form for finitely generated algebras over a field. After a suitable change of variables every such algebra is a finite extension of a polynomial ring, and the number of variables is its dimension.
+Integrality gives a normal form for finitely generated algebras over a field. After a suitable change of variables every such algebra is a finite extension of a [polynomial ring](../mathlib-algebra/index.html#term-polynomial), and the number of variables is its dimension.

@@ -1,1 +1,1 @@
-A principal ideal domain is Noetherian in the strongest possible way, since every ideal has a single generator. The Noetherian condition itself is the right finiteness hypothesis for most of what follows, and it is defined by the ascending chain condition on ideals.
+A principal :refterm[ideal]{#ideal} domain is Noetherian in the strongest possible way, since every ideal has a single generator. The Noetherian condition itself is the right finiteness hypothesis for most of what follows, and it is defined by the ascending chain condition on ideals.

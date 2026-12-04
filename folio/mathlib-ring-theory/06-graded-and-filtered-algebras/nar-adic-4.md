@@ -1,1 +1,1 @@
-Completing in the $I$-adic topology produces rings in which approximate solutions can be refined into exact ones. For local rings this is Hensel's lemma, which holds in every adically complete local ring.
+Completing in the $I$-adic topology produces [rings](../mathlib-algebra/index.html#term-ring) in which approximate solutions can be refined into exact ones. For local rings this is Hensel's lemma, which holds in every adically complete local ring.

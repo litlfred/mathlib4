@@ -1,1 +1,1 @@
-In the ring $\mathbb{Z}[\sqrt{-5}]$ the two factorisations of six into irreducible elements become the same factorisation into prime ideals, as the example below shows. The obstruction to principality is measured by the class group.
+In the [ring](../mathlib-algebra/index.html#term-ring) $\mathbb{Z}[\sqrt{-5}]$ the two factorisations of six into irreducible elements become the same factorisation into :refterm[prime ideals]{#prime-ideal}, as the example below shows. The obstruction to principality is measured by the class [group](../mathlib-algebra/index.html#term-group).

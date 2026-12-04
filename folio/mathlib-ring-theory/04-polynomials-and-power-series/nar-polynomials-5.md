@@ -1,1 +1,1 @@
-For composite indices Eisenstein's criterion is not enough, and the irreducibility of every cyclotomic polynomial over the rationals needs a different argument, comparing a primitive root of unity with its $p$-th powers modulo $p$.
+For composite indices Eisenstein's criterion is not enough, and the irreducibility of every cyclotomic [polynomial](../mathlib-algebra/index.html#term-polynomial) over the rationals needs a different argument, comparing a primitive root of unity with its $p$-th powers modulo $p$.

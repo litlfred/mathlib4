@@ -1,1 +1,1 @@
-Two kinds of ideals carry most of the structure. An ideal is maximal when its quotient is a field and prime when its quotient is a domain, and the primes are the points of the spectrum that geometry later builds from the ring.
+Two kinds of :refterm[ideals]{#ideal} carry most of the structure. An ideal is maximal when its quotient is a field and prime when its quotient is a domain, and the primes are the points of the spectrum that geometry later builds from the [ring](../mathlib-algebra/index.html#term-ring).

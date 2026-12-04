@@ -1,1 +1,1 @@
-A valuation measures the size of elements multiplicatively, the way the $p$-adic absolute value measures divisibility by $p$. Mathlib allows values in any linearly ordered commutative monoid with zero, which covers valuations of every rank.
+A :refterm[valuation]{#valuation} measures the size of elements multiplicatively, the way the $p$-adic absolute value measures divisibility by $p$. Mathlib allows values in any linearly ordered commutative [monoid](../mathlib-algebra/index.html#term-monoid) with zero, which covers valuations of every rank.

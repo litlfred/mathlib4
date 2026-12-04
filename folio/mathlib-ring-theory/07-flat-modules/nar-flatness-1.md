@@ -1,1 +1,1 @@
-A module is flat when tensoring with it preserves injective maps, so that it preserves exact sequences. Flatness is the algebraic form of a family varying continuously, and the first task is a practical criterion for it.
+A module is flat when tensoring with it preserves [injective](../mathlib-logic/index.html#term-injective) maps, so that it preserves exact sequences. Flatness is the algebraic form of a family varying continuously, and the first task is a practical criterion for it.

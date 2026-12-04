@@ -1,1 +1,1 @@
-Krull's principal ideal theorem says that one equation cuts down dimension by at most one, generalising to $n$ equations by induction. At the other end of the scale it is easy to compute the dimension of the simplest rings that are not fields.
+Krull's principal :refterm[ideal]{#ideal} theorem says that one equation cuts down dimension by at most one, generalising to $n$ equations by induction. At the other end of the scale it is easy to compute the dimension of the simplest [rings](../mathlib-algebra/index.html#term-ring) that are not fields.

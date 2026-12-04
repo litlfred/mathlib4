@@ -1,1 +1,1 @@
-The modules of this thread construct localisations of rings and modules, treat localisation at a prime and at one element, fraction fields and integrality, and localise noncommutative rings at Ore sets.
+The modules of this thread construct :refterm[localisations]{#localization} of [rings](../mathlib-algebra/index.html#term-ring) and modules, treat localisation at a prime and at one element, fraction fields and integrality, and localise noncommutative rings at Ore sets.

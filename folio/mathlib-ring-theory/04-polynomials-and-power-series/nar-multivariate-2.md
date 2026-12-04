@@ -1,1 +1,1 @@
-Other generating sets of the symmetric polynomials, such as the power sums, are related to the elementary ones by explicit recursions. These are Newton's identities, worked out in the example below.
+Other generating sets of the symmetric [polynomials](../mathlib-algebra/index.html#term-polynomial), such as the power sums, are related to the elementary ones by explicit recursions. These are Newton's identities, worked out in the example below.

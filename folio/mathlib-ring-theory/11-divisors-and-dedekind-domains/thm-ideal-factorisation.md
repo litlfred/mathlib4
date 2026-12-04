@@ -1,3 +1,3 @@
-In a Dedekind domain, every nonzero ideal is a product of nonzero prime ideals, uniquely up to order.
+In a :refterm[Dedekind domain]{#dedekind-domain}, every nonzero :refterm[ideal]{#ideal} is a product of nonzero :refterm[prime ideals]{#prime-ideal}, uniquely up to order.
 
 *Lean:* `Ideal.uniqueFactorizationMonoid` (an instance).

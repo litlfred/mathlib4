@@ -1,1 +1,1 @@
-The modules of this thread define the Krull dimension of rings and modules and compute it for fields, principal ideal domains, local rings and polynomial rings.
+The modules of this thread define the Krull dimension of [rings](../mathlib-algebra/index.html#term-ring) and modules and compute it for fields, principal :refterm[ideal]{#ideal} domains, local rings and [polynomial rings](../mathlib-algebra/index.html#term-polynomial).

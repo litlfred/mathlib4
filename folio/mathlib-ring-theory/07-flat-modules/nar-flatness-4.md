@@ -1,1 +1,1 @@
-Flatness of localisation is what makes the local properties of chapter 8 work. The modules of this thread prove the equational criterion, stability under base change, the behaviour over domains, and the local freeness of finitely presented flat modules.
+Flatness of :refterm[localisation]{#localization} is what makes the local properties of chapter 8 work. The modules of this thread prove the equational criterion, stability under base change, the behaviour over domains, and the local freeness of finitely presented flat modules.

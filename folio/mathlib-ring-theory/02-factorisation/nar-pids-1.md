@@ -1,1 +1,1 @@
-The integers have unique factorisation because they have division with remainder, and that argument goes through ideals: a Euclidean function lets one take, in any nonzero ideal, an element of least size, which must then generate the ideal.
+The integers have unique factorisation because they have division with remainder, and that argument goes through :refterm[ideals]{#ideal}: a Euclidean function lets one take, in any nonzero ideal, an element of least size, which must then generate the ideal.

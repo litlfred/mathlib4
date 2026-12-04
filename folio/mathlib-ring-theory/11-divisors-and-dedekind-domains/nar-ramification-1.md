@@ -1,1 +1,1 @@
-When a Dedekind domain is extended, a prime ideal of the base factors into primes of the extension, each with a ramification index and an inertia degree. The fundamental identity says that these numbers add up to the degree of the extension.
+When a :refterm[Dedekind domain]{#dedekind-domain} is extended, a :refterm[prime ideal]{#prime-ideal} of the base factors into primes of the extension, each with a ramification index and an inertia degree. The fundamental identity says that these numbers add up to the degree of the extension.

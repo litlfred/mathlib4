@@ -1,1 +1,1 @@
-The Krull dimension of a ring is the supremum of the lengths of chains of prime ideals, the algebraic counterpart of the dimension of a space. Its first nontrivial theorem bounds the height of the primes minimal over a principal ideal.
+The Krull dimension of a [ring](../mathlib-algebra/index.html#term-ring) is the supremum of the lengths of chains of :refterm[prime ideals]{#prime-ideal}, the algebraic counterpart of the dimension of a space. Its first nontrivial theorem bounds the height of the primes minimal over a principal :refterm[ideal]{#ideal}.
