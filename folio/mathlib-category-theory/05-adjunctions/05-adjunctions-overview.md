@@ -4,7 +4,7 @@ Kan (1958) introduced adjoint functors, and Mac Lane later wrote that adjoint fu
 
 An adjunction is a pair of functors with a natural bijection of hom-sets. Left adjoints preserve colimits and right adjoints preserve limits.
 
-This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 4.
+This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows *Category Theory in Context* \cite[chap. 4]{riehl-context}.
 
 It follows 2 threads in turn: [adjunctions](#sec:05-adjunctions-adj) and [locally cartesian closed categories](#sec:05-adjunctions-lcc). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
