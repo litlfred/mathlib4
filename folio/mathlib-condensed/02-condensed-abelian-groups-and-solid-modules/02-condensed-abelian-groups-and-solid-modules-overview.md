@@ -2,7 +2,7 @@ The reason for condensed sets is algebra. A condensed $R$-module is a sheaf of $
 
 **Key results.** [Free condensed modules](#thm:free-forget).
 
-This chapter is part of *Condensed mathematics*. Its order of subjects follows P. Scholze, *Lectures on Condensed Mathematics* (free notes, 2019), Lectures V–VI.
+This chapter is part of *Condensed mathematics*. Its order of subjects follows *Lectures on Condensed Mathematics* \cite[Lectures V–VI]{scholze-condensed}.
 
 It follows 2 threads in turn: [condensed modules](#sec:02-condensed-abelian-groups-and-solid-modules-modules) and [solid modules](#sec:02-condensed-abelian-groups-and-solid-modules-solid). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

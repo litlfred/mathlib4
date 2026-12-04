@@ -2,7 +2,7 @@ Topological abelian groups do not form an abelian category. The identity map fro
 
 **Key results.** [Condensed objects are sheaves on extremally disconnected spaces](#thm:stonean-equivalence); [Epimorphisms are surjective on extremally disconnected spaces](#thm:epi-stonean); [Compactly generated spaces are condensed sets](#thm:compactly-generated); [Discrete condensed sets](#thm:discrete-tfae).
 
-This chapter is part of *Condensed mathematics*. Its order of subjects follows P. Scholze, *Lectures on Condensed Mathematics* (free notes, 2019), Lectures I–II.
+This chapter is part of *Condensed mathematics*. Its order of subjects follows *Lectures on Condensed Mathematics* \cite[Lectures I–II]{scholze-condensed}.
 
 It follows 4 threads in turn: [condensed objects and the sheaf condition](#sec:01-condensed-sets-and-their-basic-properties-site), [topological spaces as condensed sets](#sec:01-condensed-sets-and-their-basic-properties-spaces), [discrete condensed sets](#sec:01-condensed-sets-and-their-basic-properties-discrete) and [epimorphisms and exactness](#sec:01-condensed-sets-and-their-basic-properties-exactness). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
