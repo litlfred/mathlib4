@@ -1,1 +1,1 @@
-Lengths, norms, probabilities and measures are never negative, and theorems about them become simpler when the nonnegativity is part of the type. The :refterm[nonnegative reals]{#nnreal} form a semiring in which these quantities naturally live.
+Lengths, norms, probabilities and [measures](../mathlib-measure-theory/index.html#term-measure) are never negative, and theorems about them become simpler when the nonnegativity is part of the type. The :refterm[nonnegative reals]{#nnreal} form a semiring in which these quantities naturally live.
