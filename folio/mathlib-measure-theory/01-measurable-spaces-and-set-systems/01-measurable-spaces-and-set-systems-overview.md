@@ -4,7 +4,7 @@ Not every subset of the line can be given a length: Vitali (1905) showed, using 
 
 A $\sigma$-algebra is a family of subsets closed under complements and countable unions. The $\pi$–$\lambda$ theorem is the main tool for proving that two measures agree.
 
-This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows T. Tao, *An Introduction to Measure Theory* (AMS 2011; author's free edition), chap. 1.
+This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows *An Introduction to Measure Theory* \cite[chap. 1]{tao-measure}.
 
 It follows 2 threads in turn: [measurable spaces and measurable maps](#sec:01-measurable-spaces-and-set-systems-sigma-algebras) and [generating $\sigma$-algebras](#sec:01-measurable-spaces-and-set-systems-generators). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

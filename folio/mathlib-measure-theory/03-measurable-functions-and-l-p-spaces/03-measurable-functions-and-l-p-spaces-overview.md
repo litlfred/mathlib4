@@ -4,7 +4,7 @@ Measures are made to integrate functions, and the functions one can integrate ar
 
 Measurable functions are those whose preimages of measurable sets are measurable. The $L^p$ spaces are the quotients by almost-everywhere equality of functions with $\int|f|^p<\infty$.
 
-This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. IV, §3–§6.
+This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows *Intégration* \cite[chap. IV, §3–§6]{bourbaki-int,bourbaki-integration-en}.
 
 It follows 3 threads in turn: [measurable functions and modes of convergence](#sec:03-measurable-functions-and-l-p-spaces-measurable-functions), [the $L^p$ spaces](#sec:03-measurable-functions-and-l-p-spaces-lp-spaces) and [conditional expectation](#sec:03-measurable-functions-and-l-p-spaces-conditional-expectation). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

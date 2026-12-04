@@ -4,7 +4,7 @@ A charge in electrostatics can be positive or negative, and the difference of tw
 
 Vector and signed measures take values in a vector space. The Radon–Nikodym and Lebesgue decomposition theorems compare measures.
 
-This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. VI.
+This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows *Intégration* \cite[chap. VI]{bourbaki-int,bourbaki-integration-en}.
 
 It follows 2 threads in turn: [signed measures and their decompositions](#sec:06-vector-measures-signed) and [variation and integration against vector measures](#sec:06-vector-measures-variation). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

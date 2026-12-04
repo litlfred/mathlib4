@@ -4,7 +4,7 @@ Lebesgue (1902) built a length for far more sets than Jordan's content could han
 
 A measure assigns a size in $[0,\infty]$ to measurable sets, additively over countable disjoint unions. Carathéodory's construction produces measures from outer measures.
 
-This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. IV, §1.
+This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows *Intégration* \cite[chap. IV, §1]{bourbaki-int,bourbaki-integration-en}.
 
 It follows 5 threads in turn: [outer measures, measures and their operations](#sec:02-outer-measures-and-measures-measures), [lebesgue, hausdorff and haar measures](#sec:02-outer-measures-and-measures-concrete), [densities and the decomposition of measures](#sec:02-outer-measures-and-measures-decompositions), [covering theorems and differentiation](#sec:02-outer-measures-and-measures-differentiation) and [finite measures and weak convergence](#sec:02-outer-measures-and-measures-weak-convergence). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

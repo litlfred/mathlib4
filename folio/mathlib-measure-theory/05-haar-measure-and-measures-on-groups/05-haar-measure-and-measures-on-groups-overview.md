@@ -4,7 +4,7 @@ Lebesgue measure is the one measure on $\mathbb{R}^n$, up to scaling, that is in
 
 Every locally compact group has a left-invariant measure, unique up to scalar. Lebesgue measure on $\mathbb R^n$ is the Haar measure of the additive group.
 
-This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. VII.
+This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows *Intégration* \cite[chap. VII]{bourbaki-int,bourbaki-integration-en}.
 
 It follows 2 threads in turn: [invariant measures and integrals on groups](#sec:05-haar-measure-and-measures-on-groups-invariant) and [convolution, fundamental domains and lattice points](#sec:05-haar-measure-and-measures-on-groups-lattices). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
