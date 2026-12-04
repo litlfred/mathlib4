@@ -1,0 +1,1 @@
+The interval is the image of the list $a, a + 1, \dots, b$, which Mathlib constructs as `List.range' a (b + 1 - a)`, a list without repetitions of that length. When $b < a$ both the interval and $b + 1 - a$ are zero.

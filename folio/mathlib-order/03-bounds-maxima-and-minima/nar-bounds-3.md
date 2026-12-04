@@ -1,0 +1,1 @@
+Maximal and greatest elements are also different notions: a maximal element has nothing strictly above it, while a greatest element is above everything. The distinction matters for :refterm[Zorn's lemma]{#zorn} in chapter 6, which only produces maximal elements.

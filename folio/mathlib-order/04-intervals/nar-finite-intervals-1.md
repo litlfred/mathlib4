@@ -1,0 +1,1 @@
+In a locally finite order every bounded interval is finite, which makes it possible to count. The natural numbers are the basic example, and the count of a closed interval is the formula every reader expects, with truncated subtraction covering the case of an empty interval.

@@ -1,0 +1,1 @@
+Completeness is what distinguishes the [reals](../mathlib-data/index.html#term-real) from the rationals. Cantor's back-and-forth argument shows that, apart from completeness, the rationals are determined by order alone: any [countable](../mathlib-logic/index.html#term-countable) dense linear order without endpoints is isomorphic to them.

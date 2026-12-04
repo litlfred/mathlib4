@@ -1,0 +1,1 @@
+Directed sets generalise sequences: any two elements have a common upper bound, so it makes sense to move upward through them. They index nets in topology and the colimits of chapter 11, and the modules of this thread define directedness and cofinality and prove their basic properties.

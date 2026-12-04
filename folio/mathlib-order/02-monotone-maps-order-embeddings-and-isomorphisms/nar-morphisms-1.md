@@ -1,0 +1,1 @@
+The maps that respect order are as important as the orders themselves, and even a single order on the natural numbers already constrains every sequence. Ramsey's argument for two colours shows that any sequence has a subsequence on which a transitive relation either always holds or always fails.

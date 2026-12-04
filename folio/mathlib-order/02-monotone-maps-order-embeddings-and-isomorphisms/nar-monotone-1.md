@@ -1,0 +1,1 @@
+A :refterm[monotone map]{#monotone} is the morphism of ordered sets, and it is the notion every later chapter relies on: closure operators, Galois connections and the fixed-point theorems of chapter 8 are all statements about monotone maps.

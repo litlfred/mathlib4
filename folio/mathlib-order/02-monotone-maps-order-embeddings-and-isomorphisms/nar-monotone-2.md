@@ -1,0 +1,1 @@
+When a :refterm[monotone map]{#monotone} has a monotone inverse it is an order isomorphism, and isomorphic orders are indistinguishable for order theory. The example shows that being bounded is not an order-theoretic property of a set of [reals](../mathlib-data/index.html#term-real), since an unbounded line and a bounded interval are isomorphic.

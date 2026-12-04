@@ -1,0 +1,1 @@
+The theorem says that the length of a maximal chain and its list of factors are invariants, [independent](../mathlib-probability/index.html#term-independent) of how the chain was chosen. The abstract statement covers the classical Jordan–Hölder theorem of the [group theory volume](../mathlib-group-theory/index.html) and its counterpart for modules, as the example explains.

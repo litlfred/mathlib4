@@ -1,0 +1,1 @@
+This is the defining property of Heyting implication, stated as a Galois connection between $x \mapsto x \sqcap b$ and $y \mapsto b \Rightarrow y$. In a :refterm[Boolean algebra]{#boolean-algebra} the implication is $b^c \sqcup c$, and the equivalence follows from distributivity and the complement laws.

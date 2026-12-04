@@ -1,0 +1,1 @@
+Order theory starts from a relation $\le$ and asks which axioms it satisfies. Reflexivity and transitivity give a preorder, the weakest notion in which comparison makes sense, and adding antisymmetry, which forbids two distinct elements from lying below each other, gives the central notion of the subject.

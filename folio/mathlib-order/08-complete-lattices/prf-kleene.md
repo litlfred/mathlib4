@@ -1,0 +1,1 @@
+The iterates $f^n(\bot)$ increase, and continuity gives $f(\sup_n f^n(\bot)) = \sup_n f^{n+1}(\bot)$, which is the same supremum; so it is a fixed point. Every fixed point $a$ satisfies $f^n(\bot) \le a$ by induction, so the supremum is the least fixed point.

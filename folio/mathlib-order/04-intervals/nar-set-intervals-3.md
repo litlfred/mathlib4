@@ -1,0 +1,1 @@
+In the [real](../mathlib-data/index.html#term-real) line the order-connected sets are exactly the intervals, which connects this chapter with connectedness in the [topology volume](../mathlib-topology/index.html). In the rationals the same order condition describes many more sets, as the example explains.

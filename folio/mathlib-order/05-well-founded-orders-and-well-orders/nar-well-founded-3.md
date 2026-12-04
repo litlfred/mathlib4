@@ -1,0 +1,1 @@
+A well-order is a linear well-founded order, and in a well-order no strictly increasing map can move an element down. This rigidity has a strong consequence: a well-order has no automorphism other than the identity, and the isomorphisms between two well-orders are unique.

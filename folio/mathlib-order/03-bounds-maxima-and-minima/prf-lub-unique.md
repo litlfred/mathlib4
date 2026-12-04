@@ -1,0 +1,1 @@
+Since $b$ is an upper bound and $a$ is least among upper bounds, $a \le b$; symmetrically $b \le a$, and antisymmetry gives $a = b$. In a preorder the same argument shows only that least upper bounds are equivalent, which is one reason to work with :refterm[partial orders]{#partial-order}.

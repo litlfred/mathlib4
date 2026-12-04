@@ -1,0 +1,1 @@
+In the natural numbers and in the integers every element has an immediate successor, and induction runs along successors. The modules of this thread axiomatise successor and predecessor orders, prove that a locally finite linear order has them, and develop the induction principles they support.

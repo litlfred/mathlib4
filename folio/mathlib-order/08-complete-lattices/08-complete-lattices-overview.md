@@ -1,12 +1,11 @@
-In a complete lattice every subset has a supremum and an infimum. Complete lattices have fixed points of monotone maps (Knaster–Tarski).
+A :refterm[complete lattice]{#complete-lattice} is a :refterm[partial order]{#partial-order} in which every subset has a supremum and an infimum. Power sets, [subgroups](../mathlib-group-theory/index.html#term-subgroup), closed subsets, topologies and :refterm[filters]{#filter} all form complete lattices, and their completeness is what makes the constructions of mathematics by generation and closure work. The chapter proves the Knaster–Tarski and Kleene fixed point theorems, which underlie inductive definitions and the semantics of recursion, develops Galois connections, the order-theoretic form of [adjunctions](../mathlib-category-theory/index.html#term-adjunction), and closure operators, treats conditionally complete lattices such as the [real numbers](../mathlib-data/index.html#term-real), and proves Cantor's theorem that [countable](../mathlib-logic/index.html#term-countable) dense linear orders without endpoints are all isomorphic to the rationals.
 
-This chapter is part of *Lattices*. Its order of subjects follows B. A. Davey, H. A. Priestley, *Introduction to Lattices and Order* (CUP 2002), table of contents, chap. 2 and 7.
+**Key results.** [The Knaster–Tarski fixed point theorem](#thm:knaster-tarski); [Kleene’s fixed point theorem](#thm:kleene); [Left adjoints preserve suprema](#thm:galois-sup); [Cantor’s back-and-forth theorem](#thm:cantor-dense).
 
-Its principal modules describe themselves as follows.
+In a complete lattice every subset has a supremum and an infimum. Complete lattices have fixed points of :refterm[monotone maps]{#monotone} (Knaster–Tarski).
 
-- **Compactness properties for complete lattices** (`Mathlib.Order.CompactlyGenerated.Basic`): For complete lattices, there are numerous equivalent ways to express the fact that the relation `>` is well-founded.
-- **Theory of complete lattices** (`Mathlib.Order.CompleteLattice.Basic`): This file contains basic results on complete lattices.
-- **Formal concept analysis** (`Mathlib.Order.Concept`): This file defines concept lattices.
-- **Omega Complete Partial Orders** (`Mathlib.Order.OmegaCompletePartialOrder`): An omega-complete partial order is a partial order with a supremum operation on increasing sequences indexed by natural numbers (which we call `ωSup`).
+This chapter is part of *:refterm[Lattices]{#lattice}*. Its order of subjects follows *Introduction to Lattices and Order* \cite[chap. 2 and 7]{davey-priestley}.
+
+It follows 2 threads in turn: [complete and conditionally complete lattices](#sec:08-complete-lattices-complete) and [fixed points, galois connections and closure](#sec:08-complete-lattices-fixed-points). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 37 modules of `Mathlib.Order`, listed with links to their Lean documentation at the end of the chapter.

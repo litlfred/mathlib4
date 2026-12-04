@@ -1,0 +1,1 @@
+A rooted tree in which every vertex has finitely many children and which has infinitely many vertices has an infinite branch. Without finiteness of branching this fails: a root with infinitely many children, each a leaf, is an infinite tree with no infinite branch. Kőnig's lemma is the combinatorial core of the compactness theorem of propositional logic.

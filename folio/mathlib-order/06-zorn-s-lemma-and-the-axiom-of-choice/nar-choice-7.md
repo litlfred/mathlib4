@@ -1,0 +1,1 @@
+For trees the lemma says that a finitely branching infinite tree has an infinite branch, which is the form used in logic and combinatorics. The example also shows why finite branching cannot be dropped.
