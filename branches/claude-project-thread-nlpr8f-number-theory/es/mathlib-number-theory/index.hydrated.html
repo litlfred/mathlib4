@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -187,7 +208,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>Number Theory</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>d8322caa8a</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/c90304820f122735a62e0763b03752bcd4932f08"><code>c90304820f</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -765,7 +786,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Whether an integer <code class="language-math math-inline">a</code> is a square modulo a prime <code class="language-math math-inline">p</code> is recorded by the Legendre symbol, and quadratic reciprocity relates the answers for <code class="language-math math-inline">a = q</code> modulo <code class="language-math math-inline">p</code> and <code class="language-math math-inline">a = p</code> modulo <code class="language-math math-inline">q</code>. It was conjectured by Euler and Legendre and first proved by Gauss, who gave several proofs; the one formalised in Mathlib goes through Gauss's lemma, and Gauss sums give another. The chapter places the Legendre symbol inside the general theory of characters: multiplicative characters of finite rings, additive characters, Dirichlet characters, which are the input to Dirichlet's theorem on primes in arithmetic progressions in chapter 3, and the Gauss and Jacobi sums that combine the two kinds.</p>
 <p><strong>Key results.</strong> <a href="#thm:euler-criterion">Euler’s criterion</a>; <a href="#thm:quadratic-reciprocity">Quadratic reciprocity</a>; <a href="#thm:two-supplement">The second supplementary law</a>; <a href="#thm:gauss-sum-square">The square of a quadratic Gauss sum</a>.</p>
 <p>Quadratic reciprocity relates whether <code class="language-math math-inline">p</code> is a square modulo <code class="language-math math-inline">q</code> to whether <code class="language-math math-inline">q</code> is a square modulo <code class="language-math math-inline">p</code>. Dirichlet characters generalise the Legendre symbol.</p>
-<p>This chapter is part of <em>Number theory</em>. Its order of subjects follows J. S. Milne, <em>Algebraic Number Theory</em> (author's free notes), chap. 1 (background).</p>
+<p>This chapter is part of <em>Number theory</em>. Its order of subjects follows <em>Algebraic Number Theory</em> <span class="cite" data-keys="milne-ant">[<a href="../../en/folio-assistant-core/bibliography/references/milne-ant/">Milne</a>, chap. 1 (background)]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:02-quadratic-reciprocity-and-characters-reciprocity">the Legendre symbol and quadratic reciprocity</a> and <a href="#sec:02-quadratic-reciprocity-and-characters-characters">characters and gauss sums</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 19 modules of <code>Mathlib.NumberTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1642,7 +1663,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Algebraic number theory studies finite extensions of <code class="language-math math-inline">\mathbb{Q}</code> through their rings of integers. Unique factorisation of elements fails in these rings, but by Dedekind's theorem they factor ideals uniquely, and the failure of unique factorisation is measured by the class group. The two finiteness theorems of the subject, that the class group is finite and that the unit group is finitely generated of rank <code class="language-math math-inline">r_1 + r_2 - 1</code>, both come from Minkowski's geometry of numbers applied to the embedding of the field into <code class="language-math math-inline">\mathbb{R}^{r_1} \times \mathbb{C}^{r_2}</code>. The same method bounds the discriminant from below and shows that only finitely many number fields have a given discriminant. Mathlib also covers cyclotomic fields, ramification, the Kummer–Dedekind theorem, function fields, local fields and Ostrowski's classification of absolute values.</p>
 <p><strong>Key results.</strong> <a href="#thm:minkowski-bound">Ideals of small norm in each class</a>; <a href="#thm:class-number-finite">Class number one means principal</a>; <a href="#thm:unit-theorem">Dirichlet’s unit theorem</a>; <a href="#thm:hermite">Hermite’s theorem</a>; <a href="#thm:discriminant-gt-two">Every proper extension of <code class="language-math math-inline">\mathbb{Q}</code> ramifies</a>.</p>
 <p>A number field is a finite extension of <code class="language-math math-inline">\mathbb Q</code>. Its ring of integers is a Dedekind domain, with a finite class group.</p>
-<p>This chapter is part of <em>Number theory</em>. Its order of subjects follows J. S. Milne, <em>Algebraic Number Theory</em> (author's free notes), chap. 2–8.</p>
+<p>This chapter is part of <em>Number theory</em>. Its order of subjects follows <em>Algebraic Number Theory</em> <span class="cite" data-keys="milne-ant">[<a href="../../en/folio-assistant-core/bibliography/references/milne-ant/">Milne</a>, chap. 2–8]</span>.</p>
 <p>It follows 4 threads in turn: <a href="#sec:05-algebraic-number-theory-number-fields">number fields, embeddings and units</a>, <a href="#sec:05-algebraic-number-theory-ramification">splitting of primes</a>, <a href="#sec:05-algebraic-number-theory-cyclotomic">cyclotomic fields</a> and <a href="#sec:05-algebraic-number-theory-adeles">completions, adeles and local fields</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 66 modules of <code>Mathlib.NumberTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -2168,7 +2189,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Completing <code class="language-math math-inline">\mathbb{Q}</code> with respect to the usual absolute value gives the real numbers, and completing it with respect to the <code class="language-math math-inline">p</code>-adic absolute value <code class="language-math math-inline">|x|_p = p^{-v_p(x)}</code> gives the field <code class="language-math math-inline">\mathbb{Q}_p</code> of <code class="language-math math-inline">p</code>-adic numbers. Ostrowski's theorem says that these are all the completions. In <code class="language-math math-inline">\mathbb{Q}_p</code> the triangle inequality strengthens to the ultrametric inequality, the closed unit ball <code class="language-math math-inline">\mathbb{Z}_p</code> is a complete discrete valuation ring, and Hensel's lemma lifts simple roots modulo <code class="language-math math-inline">p</code> to roots in <code class="language-math math-inline">\mathbb{Z}_p</code>. The <code class="language-math math-inline">p</code>-adic numbers make congruences modulo all powers of <code class="language-math math-inline">p</code> into a single object, and they are the local pieces from which the adeles of a number field are built.</p>
 <p><strong>Key results.</strong> <a href="#thm:ostrowski">Ostrowski’s theorem</a>; <a href="#thm:padic-ideals">Ideals of the <code class="language-math math-inline">p</code>-adic integers</a>; <a href="#thm:hensel">Hensel’s lemma</a>; <a href="#thm:padic-dense">The rationals are dense in <code class="language-math math-inline">\mathbb{Q}_p</code></a>.</p>
 <p>The <code class="language-math math-inline">p</code>-adic numbers are the completion of <code class="language-math math-inline">\mathbb Q</code> for the <code class="language-math math-inline">p</code>-adic absolute value. Hensel's lemma lifts roots modulo <code class="language-math math-inline">p</code>.</p>
-<p>This chapter is part of <em>Number theory</em>. Its order of subjects follows J. S. Milne, <em>Algebraic Number Theory</em> (author's free notes), chap. 7.</p>
+<p>This chapter is part of <em>Number theory</em>. Its order of subjects follows <em>Algebraic Number Theory</em> <span class="cite" data-keys="milne-ant">[<a href="../../en/folio-assistant-core/bibliography/references/milne-ant/">Milne</a>, chap. 7]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:06-p-adic-numbers-construction">p-adic valuations, numbers and integers</a> and <a href="#sec:06-p-adic-numbers-analysis">p-adic analysis</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 19 modules of <code>Mathlib.NumberTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -2413,7 +2434,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Modular forms are holomorphic functions on the upper half-plane satisfying a transformation law under a congruence subgroup.</p>
-<p>This chapter is part of <em>Number theory</em>. Its order of subjects follows J. S. Milne, <em>Modular Functions and Modular Forms</em> (author's free notes), chap. 1–4.</p>
+<p>This chapter is part of <em>Number theory</em>. Its order of subjects follows <em>Modular Functions and Modular Forms</em> <span class="cite" data-keys="milne-mf">[<a href="../../en/folio-assistant-core/bibliography/references/milne-mf/">Milne</a>, chap. 1–4]</span>.</p>
 <p>It follows 4 threads in turn: <a href="#sec:07-modular-forms-modular-group">the modular group and its actions</a>, <a href="#sec:07-modular-forms-forms">modular forms and cusp forms</a>, <a href="#sec:07-modular-forms-eisenstein">eisenstein series</a> and <a href="#sec:07-modular-forms-theta">theta functions</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 43 modules of <code>Mathlib.NumberTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>

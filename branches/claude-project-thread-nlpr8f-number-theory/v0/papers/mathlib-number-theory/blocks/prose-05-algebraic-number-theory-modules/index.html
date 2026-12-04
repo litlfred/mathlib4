@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,352 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:05-algebraic-number-theory-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-number-theory/blocks/prose-05-algebraic-number-theory-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-number-theory/#prose:05-algebraic-number-theory-modules">en/mathlib-number-theory/#prose:05-algebraic-number-theory-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.NumberTheory.ClassNumber.AdmissibleAbs</code></td>
+<td>Admissible absolute value on the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ClassNumber/AdmissibleAbs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ClassNumber.AdmissibleAbsoluteValue</code></td>
+<td>Admissible absolute values</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ClassNumber/AdmissibleAbsoluteValue.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ClassNumber.AdmissibleCardPowDegree</code></td>
+<td>Admissible absolute values on polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ClassNumber/AdmissibleCardPowDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ClassNumber.Finite</code></td>
+<td>Class numbers of global fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ClassNumber/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ClassNumber.FunctionField</code></td>
+<td>Class numbers of function fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ClassNumber/FunctionField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.Cyclotomic.Basic</code></td>
+<td>Cyclotomic extensions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.Cyclotomic.CyclotomicCharacter</code></td>
+<td>The cyclotomic character</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/CyclotomicCharacter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.Cyclotomic.Discriminant</code></td>
+<td>Discriminant of cyclotomic fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/Discriminant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.Cyclotomic.Gal</code></td>
+<td>Galois group of cyclotomic extensions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/Gal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.Cyclotomic.PrimitiveRoots</code></td>
+<td>Primitive roots in cyclotomic fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/PrimitiveRoots.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.FunctionField</code></td>
+<td>Function fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FunctionField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.FundamentalDiscriminant</code></td>
+<td>Fundamental discriminants</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FundamentalDiscriminant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.KummerDedekind</code></td>
+<td>Kummer-Dedekind theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/KummerDedekind.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.LocalField.Basic</code></td>
+<td>Definition of (Non-archimedean) local fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LocalField/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.AdeleRing</code></td>
+<td>The adele ring of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/AdeleRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Basic</code></td>
+<td>Number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.CMField</code></td>
+<td>CM-extension of number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CMField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.CanonicalEmbedding.Basic</code></td>
+<td>Canonical embedding of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.CanonicalEmbedding.ConvexBody</code></td>
+<td>Convex Bodies</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/ConvexBody.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.CanonicalEmbedding.FundamentalCone</code></td>
+<td>Fundamental Cone</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/FundamentalCone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.CanonicalEmbedding.NormLeOne</code></td>
+<td>Fundamental Cone: set of elements of norm ≤ 1</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/NormLeOne.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.CanonicalEmbedding.PolarCoord</code></td>
+<td>Polar coordinate change of variables for the mixed space of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/CanonicalEmbedding/PolarCoord.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.ClassNumber</code></td>
+<td>Class numbers of number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/ClassNumber.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Completion.FinitePlace</code></td>
+<td>Finite places of number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Completion/FinitePlace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Completion.InfinitePlace</code></td>
+<td>The completion of a number field at an infinite place</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Completion/InfinitePlace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Completion.LiesOverInstances</code></td>
+<td><code>LiesOver</code> instances for completions of number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Completion/LiesOverInstances.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Completion.Ramification</code></td>
+<td>Ramification theory of completions of number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Completion/Ramification.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Cyclotomic.Basic</code></td>
+<td>Ring of integers of cyclotomic fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Cyclotomic.Embeddings</code></td>
+<td>Cyclotomic extensions of <code>ℚ</code> are totally complex number fields.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Embeddings.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Cyclotomic.Galois</code></td>
+<td>Galois theory for cyclotomic fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Galois.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Cyclotomic.Ideal</code></td>
+<td>Ideals in cyclotomic fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Cyclotomic.PID</code></td>
+<td>Cyclotomic fields whose ring of integers is a PID.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/PID.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Cyclotomic.Three</code></td>
+<td>Third Cyclotomic Field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Three.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.DedekindZeta</code></td>
+<td>The Dedekind zeta function of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/DedekindZeta.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.DirichletDensity</code></td>
+<td>Dirichlet density of a set of prime ideals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/DirichletDensity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Discriminant.Basic</code></td>
+<td>Number field discriminant</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Discriminant/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Discriminant.Defs</code></td>
+<td>Number field discriminant</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Discriminant/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Discriminant.Different</code></td>
+<td>(Absolute) Discriminant and Different Ideal</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Discriminant/Different.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.EquivReindex</code></td>
+<td>Reindexed basis</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/EquivReindex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.ExistsRamified</code></td>
+<td>Every number field has a ramified prime over <code>ℚ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/ExistsRamified.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.FiniteAdeleRing</code></td>
+<td>The finite adele ring of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/FiniteAdeleRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.FractionalIdeal</code></td>
+<td>Fractional ideals of number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/FractionalIdeal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.HeckeLFunction</code></td>
+<td>Hecke L-Functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/HeckeLFunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.House</code></td>
+<td>House of an algebraic number</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/House.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Ideal.Asymptotics</code></td>
+<td>Asymptotics on integral ideals of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Ideal/Asymptotics.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Ideal.Basic</code></td>
+<td>Basic results on integral ideals of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Ideal/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Ideal.KummerDedekind</code></td>
+<td>Kummer-Dedekind criterion for the splitting of prime numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Ideal/KummerDedekind.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.InfiniteAdeleRing</code></td>
+<td>The infinite adele ring of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/InfiniteAdeleRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.InfinitePlace.Basic</code></td>
+<td>Infinite places of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/InfinitePlace/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.InfinitePlace.Embeddings</code></td>
+<td>Embeddings of number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/InfinitePlace/Embeddings.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.InfinitePlace.Ramification</code></td>
+<td>Ramification of infinite places of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/InfinitePlace/Ramification.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.InfinitePlace.TotallyRealComplex</code></td>
+<td>Totally real and totally complex number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/InfinitePlace/TotallyRealComplex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Norm</code></td>
+<td>Norm in number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Norm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.ProductFormula</code></td>
+<td>The Product Formula for number fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/ProductFormula.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Units.Basic</code></td>
+<td>Units of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Units/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Units.DirichletTheorem</code></td>
+<td>Dirichlet theorem on the group of units of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Units/DirichletTheorem.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.NumberField.Units.Regulator</code></td>
+<td>Regulator of a number field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Units/Regulator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.Ostrowski</code></td>
+<td>Ostrowski’s Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Ostrowski.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.RamificationInertia.Basic</code></td>
+<td>Ramification index and inertia degree</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.RamificationInertia.Galois</code></td>
+<td>Ramification theory in Galois extensions of Dedekind domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Galois.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.RamificationInertia.HilbertTheory</code></td>
+<td>Decomposition and inertia rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/HilbertTheory.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.RamificationInertia.Inertia</code></td>
+<td>Ramification index and inertia degree</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Inertia.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.RamificationInertia.Ramification</code></td>
+<td>Ramification index</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Ramification.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.RamificationInertia.Unramified</code></td>
+<td>Unramified and ramification index</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Unramified.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.RamificationInertia.Valuation</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Valuation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.RatFunc.Ostrowski</code></td>
+<td>Ostrowski's theorem for <code>K(X)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RatFunc/Ostrowski.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-number-theory/05-algebraic-number-theory/05-algebraic-number-theory-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-number-theory/05-algebraic-number-theory/05-algebraic-number-theory-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:05-algebraic-number-theory-modules</dd>

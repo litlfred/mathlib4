@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,237 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:07-modular-forms-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-number-theory/blocks/prose-07-modular-forms-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-number-theory/#prose:07-modular-forms-modules">en/mathlib-number-theory/#prose:07-modular-forms-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.NumberTheory.HeckeRing.Defs</code></td>
+<td>Hecke rings: definitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/HeckeRing/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.Modular</code></td>
+<td>The action of the modular group SL(2, ℤ) on the upper half-plane</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Modular.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.ArithmeticSubgroups</code></td>
+<td>Arithmetic subgroups of <code>GL(2, ℝ)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/ArithmeticSubgroups.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.Basic</code></td>
+<td>Modular forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.BoundedAtCusp</code></td>
+<td>Boundedness and vanishing at cusps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/BoundedAtCusp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.Bounds</code></td>
+<td>Bounds for the norm of a modular form</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/Bounds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.CongruenceSubgroups</code></td>
+<td>Congruence subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/CongruenceSubgroups.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.CuspFormSubmodule</code></td>
+<td>Cusp form submodule and IsCuspForm predicate</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/CuspFormSubmodule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.Cusps</code></td>
+<td>Cusps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/Cusps.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.DedekindEta</code></td>
+<td>Dedekind eta function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/DedekindEta.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.Derivative</code></td>
+<td>Derivatives of modular forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/Derivative.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.DimensionFormulas.LevelOne</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/DimensionFormulas/LevelOne.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.Discriminant</code></td>
+<td>The modular discriminant Δ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/Discriminant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.Basic</code></td>
+<td>Eisenstein series are Modular Forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.Defs</code></td>
+<td>Eisenstein Series</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Defs</code></td>
+<td>Eisenstein Series E2</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/E2/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.MDifferentiable</code></td>
+<td>MDifferentiability of the weight 2 Eisenstein series</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/E2/MDifferentiable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Summable</code></td>
+<td>Summability of E2</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/E2/Summable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.E2.Transform</code></td>
+<td>Slash action on E2</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/E2/Transform.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.IsBoundedAtImInfty</code></td>
+<td>Boundedness of Eisenstein series</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/IsBoundedAtImInfty.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.MDifferentiable</code></td>
+<td>Holomorphicity of Eisenstein series</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/MDifferentiable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.QExpansion</code></td>
+<td>Eisenstein series q-expansions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/QExpansion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.Summable</code></td>
+<td>Summability of Eisenstein series</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/Summable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.EisensteinSeries.UniformConvergence</code></td>
+<td>Uniform convergence of Eisenstein series</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/EisensteinSeries/UniformConvergence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.Identities</code></td>
+<td>Identities of ModularForms and SlashInvariantForms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/Identities.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.JacobiTheta.Bounds</code></td>
+<td>Asymptotic bounds for Jacobi theta functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/JacobiTheta/Bounds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.JacobiTheta.Manifold</code></td>
+<td>Manifold differentiability of the Jacobi theta function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/JacobiTheta/Manifold.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.JacobiTheta.OneVariable</code></td>
+<td>Jacobi's theta function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/JacobiTheta/OneVariable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.JacobiTheta.TwoVariable</code></td>
+<td>The two-variable Jacobi theta function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/JacobiTheta/TwoVariable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.LFunction</code></td>
+<td>The <code>L</code>-function of a modular form</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/LFunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.LevelOne</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/LevelOne.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.LevelOne.Basic</code></td>
+<td>Level one modular forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/LevelOne/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.LevelOne.DimensionFormula</code></td>
+<td>Dimension formula and Sturm bound for level 1 modular forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/LevelOne/DimensionFormula.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.LevelOne.GradedRing</code></td>
+<td>The graded ring of level-1 modular forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/LevelOne/GradedRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.NormTrace</code></td>
+<td>Restriction, translation, norm and trace</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/NormTrace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.OrderAtInfty</code></td>
+<td>Order at infinity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/OrderAtInfty.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.Petersson</code></td>
+<td>The Petersson scalar product</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/Petersson.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.ProperlyDiscontinuous</code></td>
+<td>Arithmetic subgroups act properly discontinuously</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/ProperlyDiscontinuous.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.QExpansion</code></td>
+<td>q-expansions of functions on the upper half plane</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.QExpansionInjective</code></td>
+<td>Injectivity of the <code>q</code>-expansion on the graded ring of modular forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/QExpansionInjective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.RamanujanFormula</code></td>
+<td>Ramanujan's formulas for derivatives of Eisenstein series</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/RamanujanFormula.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.SlashActions</code></td>
+<td>Slash actions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/SlashActions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.NumberTheory.ModularForms.SlashInvariantForms</code></td>
+<td>Slash invariant forms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/ModularForms/SlashInvariantForms.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-number-theory/07-modular-forms/07-modular-forms-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-number-theory/07-modular-forms/07-modular-forms-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:07-modular-forms-modules</dd>

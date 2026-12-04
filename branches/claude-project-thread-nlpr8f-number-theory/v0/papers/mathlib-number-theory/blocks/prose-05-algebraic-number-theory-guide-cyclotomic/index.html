@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,13 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:05-algebraic-number-theory-guide-cyclotomic</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-number-theory/blocks/prose-05-algebraic-number-theory-guide-cyclotomic</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-number-theory/#prose:05-algebraic-number-theory-guide-cyclotomic">en/mathlib-number-theory/#prose:05-algebraic-number-theory-guide-cyclotomic</a>.</p>
+<section class="fa-node-text">
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/Basic.html"><code>Cyclotomic.Basic</code></a> defines cyclotomic extensions as splitting fields of <code class="language-math math-inline">X^n - 1</code>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/PrimitiveRoots.html"><code>Cyclotomic.PrimitiveRoots</code></a> relates them to primitive roots of unity, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/Gal.html"><code>Cyclotomic.Gal</code></a> computes their Galois group as <code class="language-math math-inline">(\mathbb{Z}/n)^\times</code>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/Discriminant.html"><code>Cyclotomic.Discriminant</code></a> computes the discriminant, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Cyclotomic/CyclotomicCharacter.html"><code>Cyclotomic.CyclotomicCharacter</code></a> defines the cyclotomic character of a Galois group. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Basic.html"><code>NumberField.Cyclotomic.Basic</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Embeddings.html"><code>NumberField.Cyclotomic.Embeddings</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Galois.html"><code>NumberField.Cyclotomic.Galois</code></a> prove that the ring of integers of <code class="language-math math-inline">\mathbb{Q}(\zeta_n)</code> is <code class="language-math math-inline">\mathbb{Z}[\zeta_n]</code> and describe its embeddings, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Ideal.html"><code>NumberField.Cyclotomic.Ideal</code></a> factors primes there, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/PID.html"><code>NumberField.Cyclotomic.PID</code></a> proves that small cyclotomic fields have class number one, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/NumberField/Cyclotomic/Three.html"><code>NumberField.Cyclotomic.Three</code></a> treats the units of <code class="language-math math-inline">\mathbb{Q}(\zeta_3)</code> used for Fermat's last theorem with exponent three.</p>
+<p>Judging by what these modules import, this part rests on <a href="../../../../../en/mathlib-number-theory/#sec:05-algebraic-number-theory-number-fields">number fields, embeddings and units</a>, <a href="../../../../../en/mathlib-number-theory/#sec:02-quadratic-reciprocity-and-characters-characters">characters and Gauss sums</a>, <a href="../../../../../en/mathlib-number-theory/#sec:06-p-adic-numbers-construction">p-adic valuations, numbers and integers</a>, <a href="../../../../../en/mathlib-number-theory/#sec:05-algebraic-number-theory-ramification">splitting of primes</a>; it is in turn used by <a href="../../../../../en/mathlib-number-theory/#sec:01-elementary-number-theory-diophantine">diophantine equations</a>, <a href="../../../../../en/mathlib-number-theory/#sec:05-algebraic-number-theory-number-fields">number fields, embeddings and units</a>, <a href="../../../../../en/mathlib-number-theory/#sec:02-quadratic-reciprocity-and-characters-reciprocity">the Legendre symbol and quadratic reciprocity</a>; it draws on the <a href="../../../../../en/mathlib-ring-theory/index.html#chap:front-matter">Ring theory</a>, <a href="../../../../../en/mathlib-field-theory/index.html#chap:front-matter">Field theory</a>, <a href="../../../../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../../../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-number-theory/05-algebraic-number-theory/guide-cyclotomic.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-number-theory/05-algebraic-number-theory/guide-cyclotomic.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:05-algebraic-number-theory-guide-cyclotomic</dd>
