@@ -1,1 +1,1 @@
-Monotone convergence handles increasing sequences. For arbitrary nonnegative sequences one cannot expect equality, but one inequality survives, and it is the tool used to prove most other convergence statements, including the completeness of $L^p$ in chapter 3.
+[Monotone](../mathlib-order/index.html#term-monotone) convergence handles increasing sequences. For arbitrary nonnegative sequences one cannot expect equality, but one inequality survives, and it is the tool used to prove most other convergence statements, including the completeness of $L^p$ in chapter 3.

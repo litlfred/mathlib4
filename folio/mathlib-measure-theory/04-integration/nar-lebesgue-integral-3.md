@@ -1,1 +1,1 @@
-Fatou's inequality can be strict, as the example of the dominated convergence thread shows, so further hypotheses are needed to exchange limit and integral in general. The modules of this thread develop the nonnegative integral and its inequalities.
+Fatou's inequality can be strict, as the example of the dominated convergence thread shows, so further hypotheses are needed to exchange [limit](../mathlib-category-theory/index.html#term-limit) and integral in general. The modules of this thread develop the nonnegative integral and its inequalities.

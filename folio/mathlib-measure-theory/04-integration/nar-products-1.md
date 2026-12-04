@@ -1,1 +1,1 @@
-Integrals over a product are computed by integrating one variable at a time. For nonnegative functions this is always allowed, whatever the order, as long as both measures are $\sigma$-finite; this is Tonelli's form of the theorem.
+Integrals over a product are computed by integrating one variable at a time. For nonnegative functions this is always allowed, whatever the order, as long as both :refterm[measures]{#measure} are $\sigma$-finite; this is Tonelli's form of the theorem.

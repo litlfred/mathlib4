@@ -1,1 +1,1 @@
-In general a measure splits into a part with a density and a singular part concentrated on a null set, which is Lebesgue's decomposition theorem. The modules of this thread prove the decomposition, compute with densities and lead to the signed measures of chapter 6.
+In general a :refterm[measure]{#measure} splits into a part with a density and a singular part concentrated on a null set, which is Lebesgue's decomposition theorem. The modules of this thread prove the decomposition, compute with densities and lead to the signed measures of chapter 6.

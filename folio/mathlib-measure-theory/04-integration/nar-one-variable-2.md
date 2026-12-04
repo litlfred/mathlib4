@@ -1,1 +1,1 @@
-The fundamental theorem turns integrals into antiderivatives, which is how most integrals in Mathlib are computed. In several variables the corresponding tool is the change of variables formula, with the Jacobian determinant measuring how a map distorts volume.
+The fundamental theorem turns integrals into antiderivatives, which is how most integrals in Mathlib are computed. In several variables the corresponding tool is the change of variables formula, with the Jacobian [determinant](../mathlib-linear-algebra/index.html#term-determinant) measuring how a map distorts volume.

@@ -1,1 +1,1 @@
-The modules of this thread develop invariant measures and integrals on groups, the modular character that compares left and right Haar measures, and measures invariant under group actions.
+The modules of this thread develop invariant :refterm[measures]{#measure} and integrals on [groups](../mathlib-algebra/index.html#term-group), the modular character that compares left and right :refterm[Haar measures]{#haar-measure}, and measures invariant under group actions.
