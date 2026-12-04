@@ -1,0 +1,1 @@
+Since the [group](../mathlib-algebra/index.html#term-group) of units modulo $p$ is cyclic of even order, exactly half of its elements are squares. Whether a residue is a square is recorded by the :refterm[Legendre symbol]{#legendre-symbol}, which is the subject of the whole of chapter 2 and is defined here because it is a purely elementary notion.

@@ -1,0 +1,1 @@
+Algebraic numbers cannot be approximated too well by rationals, because a [polynomial](../mathlib-algebra/index.html#term-polynomial) with integer coefficients takes values at rationals that are either zero or at least the reciprocal of a power of the denominator. A number that is approximable to every order is therefore transcendental.

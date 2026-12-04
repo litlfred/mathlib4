@@ -1,0 +1,1 @@
+The number $\sum_{k \geq 1} 10^{-k!} = 0.110001000\ldots$ is a Liouville number: truncating after $k$ terms gives a fraction with denominator $b = 10^{k!}$ that differs from it by less than $2 \cdot 10^{-(k+1)!} = 2 b^{-(k+1)}$. It was the first number shown to be transcendental, in 1844, thirty years before Hermite's proof for $e$.

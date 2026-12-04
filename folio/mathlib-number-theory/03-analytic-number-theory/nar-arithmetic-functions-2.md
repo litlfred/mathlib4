@@ -1,0 +1,1 @@
+Möbius inversion turns a sum over divisors back into the function summed, which is how multiplicative formulas are proved. Euler's totient function is the standard example, recovered below from Gauss's identity that its divisor sum is $n$.

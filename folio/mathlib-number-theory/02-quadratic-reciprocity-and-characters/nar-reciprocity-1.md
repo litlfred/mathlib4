@@ -1,0 +1,1 @@
+The :refterm[Legendre symbol]{#legendre-symbol} of chapter 1 asks whether a residue is a square modulo $p$. Since the [group](../mathlib-algebra/index.html#term-group) of units is cyclic of order $p - 1$, the squares are exactly the elements killed by raising to the power $(p - 1)/2$, which turns the question into a computation.

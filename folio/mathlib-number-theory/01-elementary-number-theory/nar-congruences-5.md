@@ -1,0 +1,1 @@
+Fermat's theorem gives a necessary condition for primality that composite numbers can fail. Lucas turned the argument around: knowing the order of an element exactly certifies that the modulus is prime. For Mersenne numbers $2^p - 1$ this becomes a fast test, run on a quadratic recurrence.

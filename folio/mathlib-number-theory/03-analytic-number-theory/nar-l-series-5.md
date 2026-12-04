@@ -1,0 +1,1 @@
+The orthogonality of characters from chapter 2 isolates one residue class from the sum over all primes. The example below records what the theorem says modulo four and why the elementary method of chapter 1 does not reach the general case.

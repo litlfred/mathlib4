@@ -1,0 +1,1 @@
+The Lucas–Lehmer test finds the largest known primes, all of them Mersenne primes, because it needs only $p - 2$ squarings modulo $2^p - 1$. The example below runs it by hand for the exponent five, where it succeeds, and recalls a case where it fails.

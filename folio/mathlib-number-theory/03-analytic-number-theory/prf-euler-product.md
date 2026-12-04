@@ -1,0 +1,1 @@
+Each factor is the geometric series $\sum_k p^{-ks}$, absolutely convergent for $\mathrm{Re}\, s > 1$. Multiplying the factors for the primes up to $N$ gives $\sum n^{-s}$ over the integers whose prime factors are all at most $N$, by unique factorisation, and this tends to $\zeta(s)$ as $N \to \infty$ since the remaining terms are bounded by a tail of $\sum n^{-\mathrm{Re}\, s}$.

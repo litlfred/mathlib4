@@ -1,0 +1,1 @@
+Primality tests decide whether one number is prime; the distribution of primes is a different question. Euclid proved that there are infinitely many, and Bertrand conjectured, with Chebyshev proving it, that there is always one between $n$ and $2n$.

@@ -1,0 +1,1 @@
+The simplest modular forms of positive weight are obtained by averaging $(cz + d)^{-k}$ over the [group](../mathlib-algebra/index.html#term-group), which converges absolutely when the weight is at least three. Mathlib proves the result for every congruence class at every level.

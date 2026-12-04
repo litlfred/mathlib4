@@ -1,0 +1,1 @@
+Legendre's theorem makes continued fractions the canonical tool for best approximations. For the square root of two they are periodic, and they connect the approximation problem to the Pell equation of chapter 1, as the example shows.

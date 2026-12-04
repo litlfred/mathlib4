@@ -1,0 +1,1 @@
+More generally $\zeta(2k)$ is a rational multiple of $\pi^{2k}$ involving the Bernoulli numbers of chapter 1, while almost nothing is known about the values at odd integers. For the distribution of primes the decisive property is not a value but the absence of zeros on the boundary of the region of convergence.

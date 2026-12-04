@@ -1,0 +1,1 @@
+A Diophantine equation asks for integer solutions, and the oldest one asks which numbers are sums of two squares. Fermat's answer for primes depends only on the residue modulo four, and its proof is the first appearance of the Gaussian integers in arithmetic.

@@ -1,0 +1,1 @@
+Pell's equation and its solutions are the units of the [ring](../mathlib-algebra/index.html#term-ring) $\mathbb{Z}[\sqrt d]$, and chapter 5 generalises them to Dirichlet's unit theorem. Equations of higher degree behave differently. Fermat claimed that $x^n + y^n = z^n$ has no positive solutions for $n \ge 3$, and proved the case $n = 4$ by infinite descent.

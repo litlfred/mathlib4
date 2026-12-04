@@ -1,0 +1,1 @@
+Nonvanishing on the line $\operatorname{Re} s = 1$ is equivalent, through a Tauberian theorem, to the [prime number](../mathlib-data/index.html#term-nat-prime) theorem. Dirichlet applied the same circle of ideas to the L-series of characters, whose nonvanishing at $s = 1$ proves that every admissible progression contains infinitely many primes.

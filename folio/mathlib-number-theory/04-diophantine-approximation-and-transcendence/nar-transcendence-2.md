@@ -1,0 +1,1 @@
+Liouville's theorem gave the first explicit transcendental numbers, before Hermite and Lindemann proved the transcendence of $e$ and $\pi$. The classical example is the decimal with ones at the factorial places.

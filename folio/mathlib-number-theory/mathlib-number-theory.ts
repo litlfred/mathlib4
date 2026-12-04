@@ -17,5 +17,6 @@ export default paper({
     chapterRef({ dir: "05-algebraic-number-theory" }),
     chapterRef({ dir: "06-p-adic-numbers" }),
     chapterRef({ dir: "07-modular-forms" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

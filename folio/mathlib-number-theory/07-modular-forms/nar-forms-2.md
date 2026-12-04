@@ -1,0 +1,1 @@
+Rigidity in low weight is what makes modular forms useful: two forms of the same weight whose first few coefficients agree must be equal, so identities between infinite series follow from finite checks. The modules of this thread define modular and cusp forms, $q$-expansions, the discriminant and eta function, and dimension formulas.

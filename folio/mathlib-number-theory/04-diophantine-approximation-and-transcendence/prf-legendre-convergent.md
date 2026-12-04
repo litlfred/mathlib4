@@ -1,0 +1,1 @@
+Write $q = u/v$ in lowest terms and expand $u/v$ as a finite continued fraction, choosing its length so that a parity condition holds. Define $\omega$ by requiring that appending it as a final partial quotient gives $\xi$. The inequality forces $\omega > 1$, so the expansion of $\xi$ begins with that of $u/v$, which is therefore a convergent.

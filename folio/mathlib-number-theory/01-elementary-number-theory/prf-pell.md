@@ -1,0 +1,1 @@
+By Dirichlet's approximation theorem of chapter 4 there are infinitely many pairs with $|x - y\sqrt d| < 1/y$, and for them $|x^2 - d y^2| < 2\sqrt d + 1$. Some value $c$ is therefore taken by infinitely many pairs, and two of them that agree modulo $|c|$ divide to give a unit $(x + y\sqrt d)/(x' + y'\sqrt d)$ of norm one with integer coordinates, which is the required solution.

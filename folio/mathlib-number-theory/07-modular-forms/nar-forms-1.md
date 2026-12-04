@@ -1,0 +1,1 @@
+A modular form of weight $k$ is a holomorphic function on the upper half plane with $f(\gamma z) = (cz + d)^k f(z)$ for every $\gamma$ in the [group](../mathlib-algebra/index.html#term-group), bounded at the cusps. The space of such forms is finite-dimensional, and the smallest weights are already rigid.
