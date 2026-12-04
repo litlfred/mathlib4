@@ -1,0 +1,1 @@
+A real number is determined by a Dedekind cut of rationals, so $\#\mathbb{R} \le 2^{\aleph_0}$. Conversely, sending a sequence of bits $(b_n)$ to $\sum_n 2 b_n / 3^{n+1}$ is injective, since its image is the Cantor set and distinct sequences give distinct ternary expansions, so $2^{\aleph_0} \le \#\mathbb{R}$. Cantor's theorem gives $\aleph_0 < 2^{\aleph_0}$.

@@ -1,0 +1,1 @@
+Cantor's theorem produces an unbounded ladder of infinite sizes from any starting set. The modules of this thread define cardinals, their order and their basic arithmetic, and connect them with the finite cardinalities used throughout Mathlib.

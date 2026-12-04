@@ -1,0 +1,1 @@
+Let $e_1$ be the largest exponent with $b^{e_1} \le o$, the logarithm of $o$. Divide $o$ by $b^{e_1}$: the quotient $c_1$ is smaller than $b$ by maximality of $e_1$, and the remainder is smaller than $b^{e_1}$. Repeat with the remainder; the exponents decrease, so the process stops. Uniqueness follows because $b^{e_1} c_1$ dominates every expression with smaller leading exponent.

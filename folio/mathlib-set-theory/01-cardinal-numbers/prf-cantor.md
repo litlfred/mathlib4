@@ -1,0 +1,1 @@
+The map $x \mapsto \{x\}$ shows $a \le 2^a$. If $F : \alpha \to \mathcal{P}(\alpha)$ were surjective, the set $D = \{x : x \notin F(x)\}$ would equal $F(d)$ for some $d$, and then $d \in D$ if and only if $d \notin D$.

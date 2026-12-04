@@ -1,0 +1,1 @@
+Given a map $F$ from the disjoint union of sets of sizes $f_i$ to the product of sets of sizes $g_i$, the $i$-th coordinates of the images of the $i$-th summand form a set of size at most $f_i < g_i$, so one can pick $y_i$ outside it. The element $(y_i)_i$ of the product is not in the image of $F$, by a diagonal argument across the summands.

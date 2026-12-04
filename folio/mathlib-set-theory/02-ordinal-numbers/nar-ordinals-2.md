@@ -1,0 +1,1 @@
+The ordinals are themselves well ordered, and it is tempting to take the order type of all of them. That ordinal would have to be larger than itself, which is the paradox Burali-Forti found and which Lean resolves by universe levels.

@@ -1,0 +1,1 @@
+Regularity forbids sets that contain themselves, and separation replaces the naive comprehension that leads to Russell's paradox. The collection of all sets still exists, as a class, but it is not a set.

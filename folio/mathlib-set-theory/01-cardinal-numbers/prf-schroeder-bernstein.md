@@ -1,0 +1,1 @@
+Consider the monotone map $s \mapsto (g(f(s)^c))^c$ on subsets of $\alpha$. By the Knaster–Tarski theorem it has a fixed point $s$. Then $f$ maps $s$ bijectively onto $f(s)$, and $g$ maps the complement of $f(s)$ bijectively onto the complement of $s$; gluing $f$ on $s$ with $g^{-1}$ on its complement gives the bijection.

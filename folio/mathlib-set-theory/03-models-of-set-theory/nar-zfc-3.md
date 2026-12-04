@@ -1,0 +1,1 @@
+The same reasoning applies to the ordinals of the model. A set containing every von Neumann ordinal would itself be an ordinal and so a member of itself, which is the set-theoretic form of the Burali-Forti paradox of chapter 2.

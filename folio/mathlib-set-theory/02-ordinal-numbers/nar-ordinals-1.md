@@ -1,0 +1,1 @@
+Ordinals answer a different question from cardinals: not how many elements a set has, but how long a well-ordered process is. An ordinal is a well order up to isomorphism, and any two of them are comparable.

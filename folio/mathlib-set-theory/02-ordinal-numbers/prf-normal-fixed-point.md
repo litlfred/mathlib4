@@ -1,0 +1,1 @@
+The iterates $a, f(a), f(f(a)), \dots$ form an increasing sequence, or stabilise at a fixed point. In the increasing case their supremum $s$ is a limit, and continuity gives $f(s) = \sup_n f(f^n(a)) = \sup_n f^{n+1}(a) = s$.

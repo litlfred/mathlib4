@@ -1,0 +1,1 @@
+Transfinite constructions keep going by taking limits, and a function that commutes with these limits must eventually catch up with its argument. Normal functions, strictly increasing and continuous, always have fixed points above any given ordinal.

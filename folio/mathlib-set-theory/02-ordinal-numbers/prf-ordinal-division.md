@@ -1,0 +1,1 @@
+Take $a / b$ to be the largest $q$ with $b \cdot q \le a$, which exists because the multiples $b \cdot q$ form a normal, hence continuous and increasing, function of $q$. The remainder is the unique $r$ with $b \cdot q + r = a$, and maximality of $q$ forces $r < b$.

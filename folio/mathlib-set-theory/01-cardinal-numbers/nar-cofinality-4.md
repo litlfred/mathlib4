@@ -1,0 +1,1 @@
+Cofinality divides cardinals into regular ones, which cannot be reached by fewer smaller steps, and singular ones like $\aleph_\omega$. Successors are always regular, because idempotence bounds the size of a union of few small sets.

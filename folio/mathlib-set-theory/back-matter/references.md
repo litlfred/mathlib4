@@ -1,0 +1,12 @@
+- C. Burali-Forti, Una questione sui numeri transfiniti. *Rend. Circ. Mat. Palermo* 11 (1897), 154–164.
+- G. Cantor, Über eine elementare Frage der Mannigfaltigkeitslehre. *Jahresber. DMV* 1 (1891), 75–78.
+- P. J. Cohen, The independence of the continuum hypothesis. *Proc. Natl. Acad. Sci. USA* 50 (1963), 1143–1148.
+- G. Gentzen, Die Widerspruchsfreiheit der reinen Zahlentheorie. *Math. Ann.* 112 (1936), 493–565.
+- K. Gödel, *The Consistency of the Continuum Hypothesis*. Princeton University Press 1940.
+- T. Jech, *Set Theory*. Springer, 3rd millennium ed. 2003.
+- A. Kechris, *Classical Descriptive Set Theory*. Springer 1995.
+- J. König, Zum Kontinuum-Problem. *Math. Ann.* 60 (1905), 177–180.
+- K. Kunen, *Set Theory*. College Publications 2011.
+- S. Shelah, *Cardinal Arithmetic*. Oxford University Press 1994.
+- E. Zermelo, Untersuchungen über die Grundlagen der Mengenlehre I. *Math. Ann.* 65 (1908), 261–281.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.
