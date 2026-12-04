@@ -1,0 +1,242 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:01-submonoids-subgroups-and-generators-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/mathlib4/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/mathlib4/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "papers/mathlib-group-theory/blocks/prose-01-submonoids-subgroups-and-generators-modules",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:01-submonoids-subgroups-and-generators-modules",
+  "kind": "prose",
+  "title": "Modules",
+  "defines": [
+    "mod-mathlib-grouptheory-archimedean",
+    "mod-mathlib-grouptheory-archimedeandensely",
+    "mod-mathlib-grouptheory-commensurable",
+    "mod-mathlib-grouptheory-dedekindfinite",
+    "mod-mathlib-grouptheory-divisible",
+    "mod-mathlib-grouptheory-divisiblehull",
+    "mod-mathlib-grouptheory-eckmannhilton",
+    "mod-mathlib-grouptheory-exponent",
+    "mod-mathlib-grouptheory-finiteness",
+    "mod-mathlib-grouptheory-generators",
+    "mod-mathlib-grouptheory-order-min",
+    "mod-mathlib-grouptheory-orderofelement",
+    "mod-mathlib-grouptheory-rank",
+    "mod-mathlib-grouptheory-subgroup-center",
+    "mod-mathlib-grouptheory-subgroup-centralizer",
+    "mod-mathlib-grouptheory-subgroup-saturated",
+    "mod-mathlib-grouptheory-subgroup-simple",
+    "mod-mathlib-grouptheory-submonoid-center",
+    "mod-mathlib-grouptheory-submonoid-centralizer",
+    "mod-mathlib-grouptheory-submonoid-inverses",
+    "mod-mathlib-grouptheory-subsemigroup-center",
+    "mod-mathlib-grouptheory-subsemigroup-centralizer",
+    "mod-mathlib-grouptheory-subsemigroup-lemmas",
+    "mod-mathlib-grouptheory-torsion"
+  ],
+  "text": "01-submonoids-subgroups-and-generators-modules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-21yz3qlmwox"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:01-submonoids-subgroups-and-generators-modules</h1>
+<p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-group-theory/blocks/prose-01-submonoids-subgroups-and-generators-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/mathlib-group-theory/#prose:01-submonoids-subgroups-and-generators-modules">en/mathlib-group-theory/#prose:01-submonoids-subgroups-and-generators-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-archimedean"><code>Mathlib.GroupTheory.Archimedean</code></dfn></td>
+<td>Archimedean groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Archimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-archimedeandensely"><code>Mathlib.GroupTheory.ArchimedeanDensely</code></dfn></td>
+<td>Archimedean groups are either discrete or densely ordered</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/ArchimedeanDensely.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-commensurable"><code>Mathlib.GroupTheory.Commensurable</code></dfn></td>
+<td>Commensurability for subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Commensurable.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-dedekindfinite"><code>Mathlib.GroupTheory.DedekindFinite</code></dfn></td>
+<td>Finite monoids are Dedekind-finite</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/DedekindFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-divisible"><code>Mathlib.GroupTheory.Divisible</code></dfn></td>
+<td>Divisible Group and rootable group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Divisible.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-divisiblehull"><code>Mathlib.GroupTheory.DivisibleHull</code></dfn></td>
+<td>Divisible Hull of an abelian group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/DivisibleHull.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-eckmannhilton"><code>Mathlib.GroupTheory.EckmannHilton</code></dfn></td>
+<td>Eckmann-Hilton argument</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/EckmannHilton.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-exponent"><code>Mathlib.GroupTheory.Exponent</code></dfn></td>
+<td>Exponent of a group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Exponent.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-finiteness"><code>Mathlib.GroupTheory.Finiteness</code></dfn></td>
+<td>Finitely generated monoids and groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Finiteness.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-generators"><code>Mathlib.GroupTheory.Generators</code></dfn></td>
+<td>Group generators as data</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Generators.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-order-min"><code>Mathlib.GroupTheory.Order.Min</code></dfn></td>
+<td>Minimum order of an element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Order/Min.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-orderofelement"><code>Mathlib.GroupTheory.OrderOfElement</code></dfn></td>
+<td>Order of an element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/OrderOfElement.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-rank"><code>Mathlib.GroupTheory.Rank</code></dfn></td>
+<td>Rank of a group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Rank.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-subgroup-center"><code>Mathlib.GroupTheory.Subgroup.Center</code></dfn></td>
+<td>Centers of subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Subgroup/Center.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-subgroup-centralizer"><code>Mathlib.GroupTheory.Subgroup.Centralizer</code></dfn></td>
+<td>Centralizers of subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Subgroup/Centralizer.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-subgroup-saturated"><code>Mathlib.GroupTheory.Subgroup.Saturated</code></dfn></td>
+<td>Saturated subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Subgroup/Saturated.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-subgroup-simple"><code>Mathlib.GroupTheory.Subgroup.Simple</code></dfn></td>
+<td>Simple groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Subgroup/Simple.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-submonoid-center"><code>Mathlib.GroupTheory.Submonoid.Center</code></dfn></td>
+<td>Centers of monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Submonoid/Center.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-submonoid-centralizer"><code>Mathlib.GroupTheory.Submonoid.Centralizer</code></dfn></td>
+<td>Centralizers of magmas and monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Submonoid/Centralizer.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-submonoid-inverses"><code>Mathlib.GroupTheory.Submonoid.Inverses</code></dfn></td>
+<td>Submonoid of inverses</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Submonoid/Inverses.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-subsemigroup-center"><code>Mathlib.GroupTheory.Subsemigroup.Center</code></dfn></td>
+<td>Centers of semigroups, as subsemigroups.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Subsemigroup/Center.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-subsemigroup-centralizer"><code>Mathlib.GroupTheory.Subsemigroup.Centralizer</code></dfn></td>
+<td>Centralizers in semigroups, as subsemigroups.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Subsemigroup/Centralizer.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-subsemigroup-lemmas"><code>Mathlib.GroupTheory.Subsemigroup.Lemmas</code></dfn></td>
+<td>Lemmas about subsemigroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Subsemigroup/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-grouptheory-torsion"><code>Mathlib.GroupTheory.Torsion</code></dfn></td>
+<td>Torsion groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Torsion.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/claude/project-thread-nlpr8f-main-repin/folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/01-submonoids-subgroups-and-generators-modules.md">https://github.com/litlfred/mathlib4/blob/claude/project-thread-nlpr8f-main-repin/folio/mathlib-group-theory/01-submonoids-subgroups-and-generators/01-submonoids-subgroups-and-generators-modules.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:01-submonoids-subgroups-and-generators-modules</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Modules</dd>
+<dt>defines</dt><dd><ul><li>mod-mathlib-grouptheory-archimedean</li><li>mod-mathlib-grouptheory-archimedeandensely</li><li>mod-mathlib-grouptheory-commensurable</li><li>mod-mathlib-grouptheory-dedekindfinite</li><li>mod-mathlib-grouptheory-divisible</li><li>mod-mathlib-grouptheory-divisiblehull</li><li>mod-mathlib-grouptheory-eckmannhilton</li><li>mod-mathlib-grouptheory-exponent</li><li>mod-mathlib-grouptheory-finiteness</li><li>mod-mathlib-grouptheory-generators</li><li>mod-mathlib-grouptheory-order-min</li><li>mod-mathlib-grouptheory-orderofelement</li><li>mod-mathlib-grouptheory-rank</li><li>mod-mathlib-grouptheory-subgroup-center</li><li>mod-mathlib-grouptheory-subgroup-centralizer</li><li>mod-mathlib-grouptheory-subgroup-saturated</li><li>mod-mathlib-grouptheory-subgroup-simple</li><li>mod-mathlib-grouptheory-submonoid-center</li><li>mod-mathlib-grouptheory-submonoid-centralizer</li><li>mod-mathlib-grouptheory-submonoid-inverses</li><li>mod-mathlib-grouptheory-subsemigroup-center</li><li>mod-mathlib-grouptheory-subsemigroup-centralizer</li><li>mod-mathlib-grouptheory-subsemigroup-lemmas</li><li>mod-mathlib-grouptheory-torsion</li></ul></dd>
+<dt>text</dt><dd>01-submonoids-subgroups-and-generators-modules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
