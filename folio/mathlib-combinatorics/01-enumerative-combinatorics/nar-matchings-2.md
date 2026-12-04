@@ -1,0 +1,1 @@
+Hall's theorem is the basic existence theorem for matchings, and chapter 2 applies it to bipartite graphs, while chapter 4 explains the compactness argument for infinite families. The modules of this thread prove it and define configurations, designs and tilings.

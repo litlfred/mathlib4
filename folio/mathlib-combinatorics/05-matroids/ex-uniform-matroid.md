@@ -1,0 +1,1 @@
+The uniform :refterm[matroid]{#matroid} $U_{k,n}$ has as bases all $k$-subsets of an $n$-set, and its dual is $U_{n-k,n}$. The matroid $U_{2,4}$, four points on a line, is the smallest matroid that is not graphic, and it is representable over a [field](../mathlib-algebra/index.html#term-field) exactly when the field has at least three elements.

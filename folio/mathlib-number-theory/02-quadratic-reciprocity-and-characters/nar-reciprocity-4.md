@@ -1,0 +1,1 @@
+The reduction in the second example needed the symbol at $2$, which is the second supplementary law. Like reciprocity itself it can be proved by counting with Gauss's lemma, or as Mathlib does through the quadratic character of the [field](../mathlib-algebra/index.html#term-field) with $p^2$ elements.

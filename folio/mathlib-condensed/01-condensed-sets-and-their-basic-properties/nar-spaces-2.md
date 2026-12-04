@@ -1,0 +1,1 @@
+Compactly generated spaces include metrisable and locally compact [Hausdorff spaces](../mathlib-topology/index.html#term-hausdorff), so nearly every space of analysis embeds. The example below compares the [real](../mathlib-data/index.html#term-real) line with its discrete version, which have the same points but different :refterm[condensed]{#condensed} sets.

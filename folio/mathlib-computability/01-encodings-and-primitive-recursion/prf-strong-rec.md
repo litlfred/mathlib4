@@ -1,0 +1,1 @@
+Define by ordinary primitive recursion the function $F(a,n) = [f(a,0), \dots, f(a,n-1)]$, whose step appends $g(a, F(a,n))$ to the list. Appending is primitive recursive on codes of lists, and $f(a,n)$ is the last entry of $F(a, n+1)$.

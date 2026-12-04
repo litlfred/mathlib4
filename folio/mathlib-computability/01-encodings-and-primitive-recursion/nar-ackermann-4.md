@@ -1,0 +1,1 @@
+Ackermann's function is nevertheless computable by an evident procedure, unwinding the recursion until it terminates. In Mathlib this is shown with the universal program of chapter 2, applied to a code for each row that is produced primitive recursively.

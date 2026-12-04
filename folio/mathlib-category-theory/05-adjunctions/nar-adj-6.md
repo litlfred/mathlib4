@@ -1,0 +1,1 @@
+Every :refterm[adjunction]{#adjunction} also produces a :refterm[monad]{#monad} on its source :refterm[category]{#category}, which is how chapter 6 continues; the module guide below shows where adjunctions sit in Mathlib.

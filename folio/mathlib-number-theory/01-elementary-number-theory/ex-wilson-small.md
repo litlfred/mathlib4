@@ -1,0 +1,1 @@
+For $p = 7$, $6! = 720 = 103 \cdot 7 - 1$, so $6! \equiv -1 \pmod 7$. Pairing the residues as in the proof, $2 \cdot 4 \equiv 1$ and $3 \cdot 5 \equiv 1$, leaving $1 \cdot 6 \equiv -1$. For a composite $n > 4$ the factorial $(n-1)!$ is divisible by $n$, so Wilson's congruence characterises primes, although it is useless as a primality test.

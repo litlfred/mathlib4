@@ -1,0 +1,1 @@
+For an honest [category](../mathlib-category-theory/index.html#term-category) the composite is unique, and so the nerve of a category, the :refterm[simplicial set]{#simplicial-set} of its chains of composable morphisms, is the basic example of a quasicategory, with fillers that exist and are unique.

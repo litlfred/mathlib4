@@ -1,0 +1,1 @@
+Bayes' theorem is the rule by which evidence updates belief, and its counterintuitive consequences come from forgetting the prior $\mu(t)$ or the normalisation $\mu(s)$. The classical puzzle below shows how the computation corrects intuition.

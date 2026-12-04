@@ -1,0 +1,1 @@
+Every encodable type is :refterm[countable]{#countable}, and the converse holds as soon as one is willing to choose the encoding. The resulting encoding cannot be computed, which is why Mathlib keeps the two notions apart.

@@ -1,0 +1,1 @@
+A prime $p$ dividing both divides their difference $(m - n) a$, hence divides $a$, since a prime dividing $m - n$ also divides $a$. But then $p$ divides $n a$ and $n a + 1$, so $p$ divides $1$, which is impossible.

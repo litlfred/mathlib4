@@ -1,0 +1,1 @@
+The single morphism $f$ is an fpqc cover, so every representable [functor](../mathlib-category-theory/index.html#term-functor) $\operatorname{Hom}(-, Z)$ satisfies the sheaf condition for it, which is exactly the statement that $\operatorname{Hom}(Y, Z)$ is the equaliser of the two maps $\operatorname{Hom}(X, Z) \rightrightarrows \operatorname{Hom}(X \times_Y X, Z)$.

@@ -1,0 +1,1 @@
+The axioms are symmetric under reversing all arrows, which exchanges fibrations and cofibrations, so every result has a dual. The opposite :refterm[model category]{#model-category} of the example is the formal expression of this symmetry.

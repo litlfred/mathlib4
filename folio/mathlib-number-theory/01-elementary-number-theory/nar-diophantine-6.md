@@ -1,0 +1,1 @@
+The existence proof uses Dirichlet's approximation theorem of chapter 4 to produce many small values of $x^2 - d y^2$, one of which must recur. For $d = 2$ the fundamental solution and its powers can be listed explicitly.

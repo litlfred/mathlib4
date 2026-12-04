@@ -1,0 +1,1 @@
+The theorem is the foundation of symbolic integration, as in the Risch algorithm used by computer algebra systems. Its most famous consequence is that the Gaussian, central to probability, has no elementary antiderivative.

@@ -1,0 +1,1 @@
+The orbit–stabiliser theorem computes the order of a symmetry [group](../mathlib-algebra/index.html#term-group) from the size of an orbit and of a stabiliser, both of which are often visible. The rotation group of a cube is the classical example, and it turns out to be the symmetric group on four letters.

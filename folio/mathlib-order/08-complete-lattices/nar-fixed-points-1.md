@@ -1,0 +1,1 @@
+:refterm[Complete lattices]{#complete-lattice} are the natural setting for fixed points. A :refterm[monotone map]{#monotone} on a complete :refterm[lattice]{#lattice} always has a least fixed point, obtained as the infimum of all elements the map sends downward, and this theorem of Knaster and Tarski underlies definitions by induction.

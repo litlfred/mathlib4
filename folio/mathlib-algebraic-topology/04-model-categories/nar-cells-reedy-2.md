@@ -1,0 +1,1 @@
+The Reedy structure is what lets one construct model structures on :refterm[simplicial objects]{#simplicial-object} in a :refterm[model category]{#model-category}, and relative cell complexes describe the cofibrations of cofibrantly generated model structures. The modules of this thread define both.

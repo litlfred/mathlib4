@@ -1,0 +1,1 @@
+An algebra is formally smooth when solutions modulo a square-zero :refterm[ideal]{#ideal} can always be lifted, the algebraic form of the implicit function theorem. Smooth [algebras](../mathlib-algebra/index.html#term-algebra) are formally smooth algebras of finite presentation, and like submersions in geometry they are flat.

@@ -1,0 +1,1 @@
+Boltzmann's question is whether time averages $\frac1n \sum_{k<n} g(f^k x)$ converge to the space average $\int g$. The :refterm[ergodic]{#ergodic} theorems answer it in two senses, and the key estimate behind the pointwise version is a bound on how large the averages can become.

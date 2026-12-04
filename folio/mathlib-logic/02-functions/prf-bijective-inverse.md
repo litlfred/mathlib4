@@ -1,0 +1,1 @@
+An inverse makes $f$ :refterm[injective]{#injective}, since $f(a) = f(a')$ gives $a = g(f(a)) = g(f(a')) = a'$, and :refterm[surjective]{#surjective}, since $b = f(g(b))$. Conversely, if $f$ is bijective, choose for each $b$ the unique $a$ with $f(a) = b$ and call it $g(b)$; both identities hold by construction.

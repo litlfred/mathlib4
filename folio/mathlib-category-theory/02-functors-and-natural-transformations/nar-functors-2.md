@@ -1,0 +1,1 @@
+Because a :refterm[functor]{#functor} preserves composition, it sends isomorphisms to isomorphisms, so any invariant defined by a functor (homology, the fundamental [group](../mathlib-algebra/index.html#term-group), the underlying set) cannot distinguish isomorphic objects. The standard first examples forget structure or freely add it.

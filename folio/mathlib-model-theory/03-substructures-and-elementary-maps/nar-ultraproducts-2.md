@@ -1,0 +1,1 @@
+Applied to copies of a single :refterm[structure]{#structure}, Łoś's theorem gives an elementary extension, the ultrapower. For the [real](../mathlib-data/index.html#term-real) [field](../mathlib-algebra/index.html#term-field) this is the hyperreal line of nonstandard analysis, which the next example constructs.

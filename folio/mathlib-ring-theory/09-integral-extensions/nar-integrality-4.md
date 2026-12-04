@@ -1,0 +1,1 @@
+Every prime of the base [ring](../mathlib-algebra/index.html#term-ring) lies under some prime of an integral extension, and chains of primes can be lifted. These are the lying over and going up theorems of Cohen and Seidenberg, which imply that integral extensions preserve Krull dimension.

@@ -1,0 +1,1 @@
+With automata in place, regular expressions and the Myhill–Nerode theorem give two further descriptions of the same class. The modules of this thread define the three kinds of automaton and prove their equivalence.

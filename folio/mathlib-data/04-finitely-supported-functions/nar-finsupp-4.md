@@ -1,0 +1,1 @@
+On a :refterm[finite]{#set-finite} domain the support adds no information, because every function has finite support. Making this precise identifies :refterm[finitely supported functions]{#finsupp} with all functions, so that $\mathbb R^n$ and the free [module](../mathlib-algebra/index.html#term-module) on $n$ generators agree.

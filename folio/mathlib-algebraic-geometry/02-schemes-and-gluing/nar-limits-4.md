@@ -1,0 +1,1 @@
+Although the underlying set of a fibre product is not the set-theoretic one, the fibre of a morphism over a point does have the expected underlying space, which is what allows one to speak of the fibres of a family.

@@ -1,0 +1,1 @@
+For this integral the right [limit](../mathlib-category-theory/index.html#term-limit) theorem asks for a single integrable function dominating the whole sequence. Under that hypothesis, pointwise convergence almost everywhere implies convergence of the integrals, which is the form used throughout analysis and probability.

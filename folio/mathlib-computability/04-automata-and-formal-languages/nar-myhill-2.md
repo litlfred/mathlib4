@@ -1,0 +1,1 @@
+The theorem gives a way to prove non-regularity without pumping, by exhibiting infinitely many distinct quotients, and a way to minimise automata, by identifying states with the same quotient. The module of this thread contains the theorem and the quotient automaton.

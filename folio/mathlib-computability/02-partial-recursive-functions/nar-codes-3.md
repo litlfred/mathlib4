@@ -1,0 +1,1 @@
+Programs of two arguments can also be specialised to a fixed first argument, and the specialised code depends computably on the original code and the argument. This is Kleene's s-m-n theorem, the form of partial evaluation in programming.

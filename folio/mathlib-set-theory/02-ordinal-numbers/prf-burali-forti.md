@@ -1,0 +1,1 @@
+If the :refterm[ordinals]{#ordinal} of universe $u$ formed a small type, that type would be well ordered and so would have an order type $\Omega$ in universe $u$. Every ordinal is the order type of the ordinals below it, so $\Omega$ would be the order type of a proper initial segment of itself, namely the ordinals below $\Omega$, which is impossible for a well order.

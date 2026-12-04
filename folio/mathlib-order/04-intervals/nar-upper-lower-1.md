@@ -1,0 +1,1 @@
+Upper sets and lower sets are the subsets closed upward or downward, and they form :refterm[complete lattices]{#complete-lattice} of their own. Birkhoff's theorem in chapter 9 represents every finite distributive :refterm[lattice]{#lattice} as a lattice of lower sets, and the modules of this thread define these sets and their operations.

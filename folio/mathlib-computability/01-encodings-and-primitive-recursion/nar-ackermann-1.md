@@ -1,0 +1,1 @@
+Primitive recursion contains nearly every function of ordinary mathematics, so it is natural to ask whether it contains every computable function. Ackermann answered no in 1928, with a function defined by a double recursion that grows faster than any fixed nesting of bounded loops.

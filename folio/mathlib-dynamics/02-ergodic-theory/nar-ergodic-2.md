@@ -1,0 +1,1 @@
+The first consequence is that :refterm[ergodic]{#ergodic} systems have no nonconstant invariant observables. A function preserved along orbits is constant almost everywhere, so any [limit](../mathlib-category-theory/index.html#term-limit) of time averages, which is invariant, must be a constant.

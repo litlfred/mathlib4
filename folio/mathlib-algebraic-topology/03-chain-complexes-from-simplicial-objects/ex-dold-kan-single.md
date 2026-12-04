@@ -1,0 +1,1 @@
+Under the Dold–Kan correspondence, the complex with an abelian [group](../mathlib-algebra/index.html#term-group) $A$ in degree $n$ and zero elsewhere corresponds to a simplicial abelian group $K(A, n)$ whose realisation is an Eilenberg–MacLane space, with $\pi_n = A$ and all other homotopy groups zero. These spaces represent ordinary cohomology.

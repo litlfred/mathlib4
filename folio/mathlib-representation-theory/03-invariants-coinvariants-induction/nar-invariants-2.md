@@ -1,0 +1,1 @@
+The averaging projection is the engine behind Maschke's theorem and behind the formula for the dimension of invariants as an average of characters. The smallest example already shows how averaging splits a :refterm[representation]{#representation}, and what goes wrong when the order of the [group](../mathlib-algebra/index.html#term-group) is not invertible.

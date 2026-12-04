@@ -1,0 +1,1 @@
+The two constraints are enough to determine every [group](../mathlib-algebra/index.html#term-group) of order fifteen, as the example shows, and similar counts show that groups of many orders are not simple. The same fixed-point counting applied to the conjugation action of a $p$-group on itself gives information about its centre.

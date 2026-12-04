@@ -1,0 +1,1 @@
+Euler's criterion makes the :refterm[Legendre symbol]{#legendre-symbol} multiplicative, so it suffices to compute it at $-1$, at $2$ and at odd primes $q$. For $-1$ the criterion gives the answer at once. For an odd prime $q$, Gauss's law of quadratic reciprocity relates the symbol modulo $p$ to the symbol modulo $q$.

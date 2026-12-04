@@ -1,0 +1,1 @@
+For rationals $a < b$, Doob's upcrossing inequality bounds the expected number of crossings from below $a$ to above $b$ by $\mathbb{E}[(f_n - a)^+]/(b - a)$, which stays bounded. So almost surely each pair $a < b$ is crossed finitely often, the sequence cannot oscillate, and Fatou's lemma rules out escape to infinity.

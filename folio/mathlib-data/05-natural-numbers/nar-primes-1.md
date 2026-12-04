@@ -1,0 +1,1 @@
+The natural numbers are built into Lean as an inductive type, and their arithmetic comes with the core library. Their multiplicative structure is controlled by the primes, the numbers with exactly two divisors.

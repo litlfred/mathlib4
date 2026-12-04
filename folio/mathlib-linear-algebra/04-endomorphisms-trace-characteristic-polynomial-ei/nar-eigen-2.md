@@ -1,0 +1,1 @@
+The :refterm[characteristic polynomial]{#char-poly} $\det(XI - A)$ is unchanged under conjugation, by the multiplicativity of the :refterm[determinant]{#determinant}. Its constant term is $\pm\det A$, and its next coefficient is minus the trace, an invariant that can also be seen directly from a commutation identity.

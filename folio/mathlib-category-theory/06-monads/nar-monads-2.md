@@ -1,0 +1,1 @@
+The unit and multiplication laws are those of a [monoid](../mathlib-algebra/index.html#term-monoid), one level up. The basic source of :refterm[monads]{#monad} is the :refterm[adjunctions]{#adjunction} of chapter 5, and the comparison back to the adjunction is the first theorem about them.

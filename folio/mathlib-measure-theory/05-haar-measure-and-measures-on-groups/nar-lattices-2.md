@@ -1,0 +1,1 @@
+Minkowski's theorem is the geometric input for the finiteness of the class [group](../mathlib-algebra/index.html#term-group) and for Dirichlet's unit theorem in the [number theory volume](../mathlib-number-theory/index.html). The modules of this thread define convolution and fundamental domains and prove the theorem.

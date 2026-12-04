@@ -1,0 +1,1 @@
+Codes are encodable, and the evaluation of a code for a bounded number of steps, `evaln`, is primitive recursive by course-of-values recursion on the pair (step bound, code). Searching with unbounded search for a step bound at which `evaln` returns a value computes $\mathrm{eval}$, and `evaln` agrees with $\mathrm{eval}$ whenever it returns.

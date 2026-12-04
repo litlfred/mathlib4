@@ -1,0 +1,1 @@
+In infinite dimension, convex sets are studied through the [continuous](../mathlib-topology/index.html#term-continuous) linear functionals that separate them. The geometric form of the Hahn–Banach theorem guarantees such a separating hyperplane whenever one of the two sets is open.

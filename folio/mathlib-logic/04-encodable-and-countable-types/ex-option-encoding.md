@@ -1,0 +1,1 @@
+The encoding of $\mathrm{Option}\, \alpha$ sends $\mathrm{none}$ to $0$ and $\mathrm{some}\, a$ to $\mathrm{encode}(a) + 1$. With $\alpha = \mathbb{N}$ this is the bijection $\mathrm{Option}\, \mathbb{N} \simeq \mathbb{N}$ that shifts everything up by one, Hilbert's hotel in miniature, and decoding $0$ returns $\mathrm{none}$ while decoding $5$ returns $\mathrm{some}\, 4$.

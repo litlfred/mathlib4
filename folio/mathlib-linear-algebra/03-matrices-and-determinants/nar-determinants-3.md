@@ -1,0 +1,1 @@
+Multiplicativity gives $\det(P^{-1}AP) = \det A$, so the :refterm[determinant]{#determinant} of a linear endomorphism is well defined independently of the :refterm[basis]{#basis}. The determinant also treats rows and columns symmetrically, a fact that lets every statement about columns be read for rows.

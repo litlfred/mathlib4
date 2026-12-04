@@ -1,0 +1,1 @@
+The $\omega$-limit set is the intersection over all eventual time sets $u$ of the closures of the images of $u \times s$. These closures are [nonempty](../mathlib-basic/index.html#term-nonempty) and closed, and they form a directed family, so in a compact space their intersection is nonempty.

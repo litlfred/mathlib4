@@ -1,0 +1,1 @@
+The function $f(x) = e^{-1/x}$ for $x > 0$, $f(x) = 0$ for $x \leq 0$ is $C^\infty$ on $\mathbb{R}$ (Mathlib's `expNegInvGlue`). It agrees with $0$ on $(-\infty, 0)$ but is not identically zero, so by the identity theorem it is not analytic on any interval containing $0$: all its derivatives vanish at $0$, so its Taylor series there is $0$.

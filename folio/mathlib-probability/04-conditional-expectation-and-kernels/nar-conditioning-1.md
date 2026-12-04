@@ -1,0 +1,1 @@
+Conditioning on the value of a [continuous](../mathlib-topology/index.html#term-continuous) random variable means conditioning on events of probability zero, where the elementary formula fails. Kolmogorov's conditional expectation, a Radon–Nikodym derivative, solves this for expectations, and conditional distributions solve it for laws.

@@ -1,0 +1,1 @@
+In the other direction, the axioms are strong enough that every :refterm[abelian category]{#abelian-category} behaves like a :refterm[category]{#category} of [modules](../mathlib-algebra/index.html#term-module) over some [ring](../mathlib-algebra/index.html#term-ring), so diagram chases in an abelian category can be carried out with elements, as one would for modules.

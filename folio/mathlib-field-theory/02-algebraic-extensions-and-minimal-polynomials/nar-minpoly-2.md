@@ -1,0 +1,1 @@
+The :refterm[minimal polynomial]{#minimal-polynomial} exists because the [polynomials](../mathlib-algebra/index.html#term-polynomial) vanishing at the element form an [ideal](../mathlib-ring-theory/index.html#term-ideal) of $K[X]$, a principal ideal domain, and it generates this ideal. Two properties follow at once from that description, and they are used throughout the volume.

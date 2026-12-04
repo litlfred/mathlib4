@@ -1,0 +1,1 @@
+Pythagoras' theorem in this form is an equivalence, and its converse is the practical half: it detects right angles from lengths alone. The ancient rope with knots dividing it into twelve equal pieces uses exactly this converse.

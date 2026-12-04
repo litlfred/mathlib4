@@ -1,0 +1,1 @@
+Solvability is defined through repeated commutator :refterm[subgroups]{#subgroup}, so the first step is to understand one of them. The quotient by the commutator subgroup has a universal property among commutative quotients, which is how abelianisations are computed in practice.

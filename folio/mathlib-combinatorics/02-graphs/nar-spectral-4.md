@@ -1,0 +1,1 @@
+The second smallest eigenvalue of the Laplacian, the algebraic connectivity, measures how well connected a graph is, and it is the subject of Cheeger-type inequalities. The modules of this thread define adjacency, incidence and Laplacian matrices, strongly regular graphs and Cayley graphs.

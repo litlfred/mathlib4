@@ -1,0 +1,1 @@
+The main reason for introducing :refterm[complex numbers]{#complex} is that they are algebraically closed. The proof uses complex analysis and is formalised in the [analysis volume](../mathlib-analysis/index.html), but the statement belongs with the definition.

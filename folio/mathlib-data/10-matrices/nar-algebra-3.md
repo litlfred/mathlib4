@@ -1,0 +1,1 @@
+With associativity, square matrices form a [ring](../mathlib-algebra/index.html#term-ring), and the :refterm[matrix]{#matrix} ring is the standard source of noncommutative examples in algebra. Associativity is also visible in the rotation matrices of the plane, where the product corresponds to adding angles.

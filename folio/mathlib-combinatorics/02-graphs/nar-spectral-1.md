@@ -1,0 +1,1 @@
+Linear algebra gives another view of graphs through their matrices. The adjacency [matrix](../mathlib-data/index.html#term-matrix) encodes adjacency, and the entries of its powers count walks, so the spectrum of the matrix controls the growth of walks.

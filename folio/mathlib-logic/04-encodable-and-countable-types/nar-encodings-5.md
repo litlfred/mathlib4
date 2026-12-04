@@ -1,0 +1,1 @@
+Sums are encoded by the interleaving that chapter 3 used to show $\mathbb{N} \oplus \mathbb{N} \simeq \mathbb{N}$. The same pattern, with Cantor's pairing function in place of interleaving, encodes products and lists.

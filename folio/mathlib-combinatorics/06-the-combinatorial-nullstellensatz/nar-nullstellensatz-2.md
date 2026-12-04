@@ -1,0 +1,1 @@
+Alon's Combinatorial Nullstellensatz turns this into an existence statement controlled by a single coefficient: a nonzero top coefficient forces a non-vanishing point on any grid that is large enough in each direction.

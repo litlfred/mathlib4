@@ -1,0 +1,1 @@
+Uniform continuity, Cauchy sequences and completeness are defined with distances in :refterm[metric spaces]{#metric-space}, yet they also make sense in :refterm[topological groups]{#topological-group}, where there is no metric. A :refterm[uniform space]{#uniform-space} carries exactly the structure these notions need.

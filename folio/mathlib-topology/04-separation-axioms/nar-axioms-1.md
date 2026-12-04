@@ -1,0 +1,1 @@
+General :refterm[topological spaces]{#topological-space} can be badly behaved: the Sierpiński space of chapter 1 has a sequence converging to two different points. The weakest condition that rules this out and is satisfied by all spaces of analysis is the :refterm[Hausdorff]{#hausdorff} axiom.

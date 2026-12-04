@@ -1,0 +1,1 @@
+The criterion also explains why :refterm[affine schemes]{#affine-scheme} of positive dimension are not proper: a point that runs off to infinity in the affine line has no [limit](../mathlib-category-theory/index.html#term-limit) inside it, while in the projective line it converges to the point at infinity.

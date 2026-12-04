@@ -1,0 +1,1 @@
+Rice showed that halting is not special: any property of programs that depends only on the function they compute, and that some programs have and others lack, is undecidable. The proof repeats the self-referential construction with the property in place of halting.

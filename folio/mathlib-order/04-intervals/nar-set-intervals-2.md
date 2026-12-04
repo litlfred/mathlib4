@@ -1,0 +1,1 @@
+Gluing is a property of intervals in linear orders, and the general notion behind it is order-connectedness: a set is order-connected when it contains the interval between any two of its points. This property is preserved under intersection, which is what makes it a closure condition.

@@ -1,0 +1,1 @@
+The $q$-expansion of an Eisenstein series has the divisor sums as coefficients, and its constant term is a value of zeta from chapter 3. Because spaces of small weight have dimension one, products of Eisenstein series give divisor-sum identities, as the example shows.

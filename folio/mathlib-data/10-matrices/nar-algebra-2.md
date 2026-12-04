@@ -1,0 +1,1 @@
+Entries are added and scaled pointwise, so matrices of a fixed shape form a [module](../mathlib-algebra/index.html#term-module), and the interesting structure comes from multiplication. Multiplication of matrices corresponds to composition of linear maps, so it must be associative. In coordinates this is an exchange of two :refterm[finite]{#set-finite} sums.

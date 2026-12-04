@@ -1,0 +1,1 @@
+Lean is founded on type theory rather than on sets, yet ZFC can be interpreted inside it. A set is modelled as a well-founded tree of sets indexed by a type, and extensionality is imposed by a quotient; the axioms then become theorems, starting with regularity.

@@ -1,0 +1,1 @@
+The alternating face map complex contains a great deal of redundancy coming from the degenerate simplices, and the normalised Moore complex removes it by keeping only chains killed by all faces but the first. The modules of this thread define both complexes.

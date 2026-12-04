@@ -1,0 +1,1 @@
+Continuity defined globally by preimages agrees with continuity defined point by point through neighbourhood [filters](../mathlib-order/index.html#term-filter). This is what lets analysis check continuity one point at a time, as in the epsilon-delta definition, and the next theorem says so.

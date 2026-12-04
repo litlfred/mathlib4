@@ -1,0 +1,1 @@
+Topology supplies the basic example. The open sets of a space form a Heyting algebra that is usually not Boolean, because the pseudocomplement of an open set is the interior of its complement, and the law of excluded middle fails.

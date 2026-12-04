@@ -1,0 +1,1 @@
+A proper colouring assigns colours to vertices so that adjacent vertices differ. Two colours suffice exactly for the bipartite graphs, and the obstruction to two-colouring is the presence of odd cycles.

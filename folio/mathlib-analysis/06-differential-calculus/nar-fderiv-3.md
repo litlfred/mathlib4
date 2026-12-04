@@ -1,0 +1,1 @@
+The chain rule reduces derivatives of complicated maps to those of their building blocks; products, inverses and powers are all treated this way. The modules below collect these rules, in the general and the one-variable form.

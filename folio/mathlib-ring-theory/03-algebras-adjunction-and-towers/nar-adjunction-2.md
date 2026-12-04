@@ -1,0 +1,1 @@
+Read backwards, the theorem says that adjoining an element is a quotient of a [polynomial ring](../mathlib-algebra/index.html#term-polynomial), and when the element is a root of a given polynomial the quotient can be taken by that polynomial. The complex numbers arise this way from the [real numbers](../mathlib-data/index.html#term-real).

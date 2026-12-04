@@ -1,0 +1,1 @@
+Whitehead's theorem says that inverting weak equivalences between bifibrant objects is the same as passing to homotopy classes. The fundamental lemma extends this to the whole [category](../mathlib-category-theory/index.html#term-category), identifying its [localisation](../mathlib-ring-theory/index.html#term-localization) concretely.

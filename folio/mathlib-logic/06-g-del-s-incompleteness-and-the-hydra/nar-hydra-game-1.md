@@ -1,0 +1,1 @@
+The hydra is a game against a monster whose heads grow back when cut, but only as heads of smaller kinds. Whatever the player does, the monster eventually dies, and this is a statement about well-founded relations on multisets.

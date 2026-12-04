@@ -1,0 +1,1 @@
+The inductive definition is convenient for proofs by induction but not for deciding whether two given lists are :refterm[permutations]{#list-perm}. A criterion by counting reduces the question to comparing finitely many numbers.

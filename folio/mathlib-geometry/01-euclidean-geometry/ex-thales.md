@@ -1,0 +1,1 @@
+If $p_1$ and $p_4$ are diametrically opposite on a circle, the central angle $\measuredangle p_1 c p_4$ is $\pi$, so twice every inscribed angle $\measuredangle p_1 p_2 p_4$ is $\pi$ and the angle is a right angle. The same right angle is what places the altitude feet on the nine-point circle.

@@ -1,0 +1,1 @@
+Many natural relations are only preorders: divisibility on the integers, where $2 \mid -2$ and $-2 \mid 2$, or reachability in a directed graph. The first construction of the volume repairs this by collapsing the elements that the preorder cannot tell apart.

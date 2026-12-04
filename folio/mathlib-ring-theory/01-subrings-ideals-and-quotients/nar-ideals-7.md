@@ -1,0 +1,1 @@
+:refterm[Prime ideals]{#prime-ideal} are also badly behaved with respect to unions, which is what makes them useful in general position arguments. An :refterm[ideal]{#ideal} contained in a finite union of primes must already be contained in one of them, so one can always choose an element outside finitely many primes.

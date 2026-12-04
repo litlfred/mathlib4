@@ -1,0 +1,1 @@
+Convexity is usually defined inside a vector space, where a set is convex if it contains the segment between any two of its points. Mathlib also axiomatises :refterm[convex spaces]{#convex-space} directly, by the operation of taking convex combinations, so that probability distributions and other spaces without a linear structure are covered.

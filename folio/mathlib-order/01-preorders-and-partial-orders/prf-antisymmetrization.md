@@ -1,0 +1,1 @@
+The relation $a \le b \wedge b \le a$ is an equivalence relation by reflexivity and transitivity of $\le$. If $a \sim a'$ and $b \sim b'$, then $a \le b$ implies $a' \le a \le b \le b'$, so $\le$ is well defined on classes, and it is still reflexive and transitive. Antisymmetry on classes is the definition of the identification.

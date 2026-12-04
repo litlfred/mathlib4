@@ -1,0 +1,1 @@
+Spaces like this one appear when manifolds are glued carelessly, which is why the definition of a manifold demands the :refterm[Hausdorff]{#hausdorff} axiom explicitly. The modules below define the whole ladder of separation axioms, from $T_0$ to perfect normality.

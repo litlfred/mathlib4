@@ -1,0 +1,1 @@
+A set in Mathlib is not a primitive notion as in Zermelo–Fraenkel set theory: every set lives inside a type, and it is nothing more than a predicate on that type. This choice makes the algebra of sets a special case of the algebra of predicates.

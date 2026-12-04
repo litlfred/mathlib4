@@ -1,0 +1,1 @@
+Most spaces of analysis are metrisable, hence sequential, so nothing is lost for them; the [topology volume](../mathlib-topology/index.html) treats sequential and compactly generated spaces. The modules of this thread construct the [adjunction](../mathlib-category-theory/index.html#term-adjunction) with [topological spaces](../mathlib-topology/index.html#term-topological-space).

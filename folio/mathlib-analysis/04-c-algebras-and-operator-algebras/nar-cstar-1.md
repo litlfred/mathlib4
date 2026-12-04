@@ -1,0 +1,1 @@
+Bounded operators on a Hilbert space form a Banach [algebra](../mathlib-algebra/index.html#term-algebra) with an extra operation, the adjoint. One identity relating the adjoint to the norm captures this structure abstractly and defines the C*-algebras.

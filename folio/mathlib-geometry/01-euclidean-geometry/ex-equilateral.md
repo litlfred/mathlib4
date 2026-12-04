@@ -1,0 +1,1 @@
+A triangle with all sides equal is isosceles at every vertex, so its three angles are equal, and by the angle sum each is $\pi/3$. The law of cosines confirms this: $a^2 = a^2 + a^2 - 2a^2 \cos \theta$ gives $\cos \theta = 1/2$.

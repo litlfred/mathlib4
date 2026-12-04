@@ -1,0 +1,1 @@
+For $F(x, y) = (x, y)$ on $[0,1]^2$, $\operatorname{div} F = 2$, so the box integral is $2$. The outward flux: through $x = 1$ it is $\int_0^1 1\,dy = 1$; through $y = 1$ it is $1$; through $x = 0$ and $y = 0$ it is $0$. Total $2$, as the theorem says.

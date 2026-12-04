@@ -1,0 +1,1 @@
+The weight-two series converges only conditionally and is quasi-modular, transforming with an extra term; it is still needed for Ramanujan's differential equations. The modules of this thread construct the series, prove convergence and holomorphy and compute their $q$-expansions.

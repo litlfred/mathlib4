@@ -1,0 +1,15 @@
+- N. Bourbaki, *Algèbre*, chap. I–X. Hermann 1970; Masson 1981; Springer 2007.
+- N. Bourbaki, *Groupes et algèbres de Lie*, chap. I–IX. Hermann 1971–75; Masson 1982; Springer 2006–07.
+- Brahmagupta, *Brāhmasphuṭasiddhānta*, 628.
+- A.-L. Cauchy, *Cours d'analyse de l'École royale polytechnique*, 1821, note II.
+- R. Descartes, *La Géométrie*, 1637, book III.
+- D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd ed. Wiley 2004.
+- G. Gardam, A counterexample to the unit conjecture for :refterm[group]{#group} :refterm[rings]{#ring}. *Annals of Mathematics* 194 (2021), 967–979.
+- J. E. Humphreys, *Introduction to Lie :refterm[Algebras]{#algebra} and Representation Theory*. Springer GTM 9, 1972.
+- I. Kaplansky, *:refterm[Fields]{#field} and Rings*. University of Chicago Press 1969.
+- O.-H. Keller, Ganze Cremona-Transformationen. *Monatshefte für Mathematik und Physik* 47 (1939), 299–306.
+- S. Lang, *Algebra*, revised 3rd ed. Springer GTM 211, 2002.
+- E. Riehl, *Category Theory in Context*. Dover 2016.
+- W. Sartorius von Waltershausen, *Gauss zum Gedächtniss*. Hirzel 1856.
+- C. A. Weibel, *An Introduction to Homological Algebra*. Cambridge 1994.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

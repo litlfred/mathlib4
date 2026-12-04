@@ -1,0 +1,1 @@
+Counting fixed points instead of orbit sizes gives a formula for the number of orbits. This is Burnside's lemma, also called the Cauchy–Frobenius lemma, and it is the basic tool for counting objects up to symmetry.

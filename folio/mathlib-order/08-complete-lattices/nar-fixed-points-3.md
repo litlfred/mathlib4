@@ -1,0 +1,1 @@
+Kleene's construction turns the existence statement of Knaster and Tarski into an approximation [scheme](../mathlib-algebraic-geometry/index.html#term-scheme), in which each iterate is a better lower estimate. Inductive definitions are least fixed points, and both descriptions apply to them, as the example below works out for the even numbers.

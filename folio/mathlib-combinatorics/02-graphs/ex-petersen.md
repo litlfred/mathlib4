@@ -1,0 +1,1 @@
+The star $K_{1,3}$ has four vertices and no perfect matching, and Tutte's condition detects this: deleting the centre $U$ leaves three isolated vertices, three odd components for $|U| = 1$. Every bridgeless cubic graph, such as the Petersen graph, satisfies Tutte's condition, which is Petersen's theorem of 1891.

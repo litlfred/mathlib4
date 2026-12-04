@@ -1,0 +1,1 @@
+The modules of this thread define rational functions with their numerators, denominators and degrees, define their [valuations](../mathlib-ring-theory/index.html#term-valuation) at $X$ and at infinity and their Laurent expansions, and prove Lüroth's theorem.

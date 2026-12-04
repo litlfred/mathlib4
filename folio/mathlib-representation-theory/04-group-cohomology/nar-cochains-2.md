@@ -1,0 +1,1 @@
+In low degrees the definition is concrete. A $1$-cocycle is a crossed homomorphism $G \to A$, and when the action is trivial both the cocycle condition and the coboundaries simplify, so that the first cohomology is a [group](../mathlib-algebra/index.html#term-group) of homomorphisms.

@@ -1,0 +1,1 @@
+Among all :refterm[permutations]{#list-perm} of a list, one is distinguished when the entries are ordered: the sorted one. Sorting is the basic algorithm on lists, and its correctness has two parts, that the output is sorted and that it is a permutation of the input.

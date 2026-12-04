@@ -1,0 +1,1 @@
+Fermat's method of infinite descent proves more, that $x^4 + y^4 = z^2$ has no solution in positive integers. Given one with $z$ minimal, $(x^2, y^2, z)$ is a primitive Pythagorean triple, and two applications of the classification of Pythagorean triples produce a smaller solution, a contradiction.

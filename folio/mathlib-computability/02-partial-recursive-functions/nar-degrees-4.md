@@ -1,0 +1,1 @@
+The structure of the Turing degrees, which Post asked about in 1944 and which turned out to be immensely complicated, is the subject of classical recursion theory. The modules of this thread provide the definitions on which that theory can be built.

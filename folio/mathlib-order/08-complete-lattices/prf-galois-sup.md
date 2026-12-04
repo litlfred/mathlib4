@@ -1,0 +1,1 @@
+For any $b$, $l(\sup s) \le b$ holds iff $\sup s \le u(b)$, iff $a \le u(b)$ for all $a \in s$, iff $l(a) \le b$ for all $a \in s$. So $l(\sup s)$ and $\sup_{a \in s} l(a)$ have the same upper bounds and are equal. This is the order-theoretic case of the fact that left adjoints preserve colimits.

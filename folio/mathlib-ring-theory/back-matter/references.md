@@ -1,0 +1,10 @@
+- M. F. Atiyah and I. G. Macdonald, *Introduction to Commutative Algebra*. Addison-Wesley 1969.
+- N. Bourbaki, *Algèbre commutative*, chapitres I–X. Hermann, Masson and Springer 1961–2006.
+- J. Conde-Lago, A short proof of smooth implies flat. *Comm. Algebra* 45 (2017), 774–775.
+- D. Eisenbud, *Commutative Algebra with a View Toward Algebraic Geometry*. Graduate Texts in Mathematics 150, Springer 1995.
+- S. Lang, *Algebra*, revised 3rd ed. Graduate Texts in Mathematics 211, Springer 2002.
+- H. Matsumura, *Commutative Ring Theory*. Cambridge University Press 1986.
+- J. Neukirch, *Algebraic Number Theory*. Grundlehren 322, Springer 1999.
+- J.-P. Serre, *Local Algebra*. Springer 2000.
+- The Stacks project authors, *The Stacks project*, https://stacks.math.columbia.edu.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

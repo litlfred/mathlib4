@@ -1,0 +1,1 @@
+A joint law of two variables can be built from the law of the first and a :refterm[kernel]{#kernel} giving the conditional law of the second. The converse, that every joint law arises this way, is the disintegration theorem, and it needs the second space to be standard Borel.

@@ -1,0 +1,1 @@
+Besides sets, Mathlib builds new types from old by type constructors: products, disjoint unions, dependent pairs, options and subtypes. These constructions are the type-theoretic counterparts of the set-theoretic operations, and each carries the order and finiteness structure that later chapters use. The modules of this thread develop them.

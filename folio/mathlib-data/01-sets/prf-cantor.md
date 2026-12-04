@@ -1,0 +1,1 @@
+Given $f \colon \alpha \to \operatorname{Set} \alpha$, consider the diagonal set $D = \{a \mid a \notin f(a)\}$. If $D = f(a)$ for some $a$, then $a \in D$ holds exactly when $a \notin f(a) = D$, which is a contradiction. So $D$ is not in the range of $f$.

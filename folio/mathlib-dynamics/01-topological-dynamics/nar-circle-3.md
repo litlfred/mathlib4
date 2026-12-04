@@ -1,0 +1,1 @@
+Poincaré showed that a circle homeomorphism with irrational rotation number is semiconjugate to the rotation by that number, and Mathlib proves Ghys' version of this for [group](../mathlib-algebra/index.html#term-group) actions. The modules of this thread cover translation numbers and the shift spaces of symbolic dynamics.

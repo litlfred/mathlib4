@@ -1,0 +1,1 @@
+Distributivity leaves no freedom for the action of the integers: on any abelian :refterm[group]{#group}, $n \cdot a$ must be the $n$-fold sum of $a$. So abelian groups are exactly the :refterm[modules]{#module} over the integers.

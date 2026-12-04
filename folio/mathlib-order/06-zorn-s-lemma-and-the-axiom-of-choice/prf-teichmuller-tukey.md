@@ -1,0 +1,1 @@
+Apply :refterm[Zorn's lemma]{#zorn} to the members of $F$ containing the given set. The union of a chain belongs to $F$: each finite subset of the union lies in a single member of the chain, so it belongs to $F$, and finite character then puts the union in $F$.

@@ -1,0 +1,1 @@
+Lagrange's theorem says which orders are possible but not which occur. Its converse fails already for a [group](../mathlib-algebra/index.html#term-group) of order twelve, as the example shows, and Sylow's theorems in chapter 5 recover the converse for prime powers.

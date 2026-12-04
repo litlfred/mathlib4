@@ -1,0 +1,1 @@
+On the :refterm[affine]{#affine-scheme} line these rules reduce to counting the multiplicity of each root in the numerator and the denominator, and the divisor of a rational function is a formal sum of points with integer coefficients.

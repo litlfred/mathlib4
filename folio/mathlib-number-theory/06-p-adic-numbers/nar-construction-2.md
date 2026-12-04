@@ -1,0 +1,1 @@
+Completing $\mathbb{Q}$ for the usual absolute value gives the [reals](../mathlib-data/index.html#term-real); completing for a $p$-adic one gives a new [field](../mathlib-algebra/index.html#term-field) in which congruences modulo all powers of $p$ become a single equation.

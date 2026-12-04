@@ -1,0 +1,1 @@
+Descent shows that a solution would produce a smaller one, using the parametrisation of Pythagorean triples twice. The case $n = 3$, first proved by Euler, needs arithmetic in the Eisenstein integers $\mathbb{Z}[\zeta_3]$, a [ring](../mathlib-algebra/index.html#term-ring) of integers of the kind studied in chapter 5.

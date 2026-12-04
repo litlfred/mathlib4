@@ -1,0 +1,1 @@
+Since each root removes one degree, a :refterm[polynomial]{#polynomial} can have no more roots than its degree, provided degrees add under multiplication, which is where the absence of zero divisors enters.

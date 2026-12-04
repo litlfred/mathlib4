@@ -1,0 +1,1 @@
+The definition uses finitely supported distributions rather than pairs of points because that is the form in which mixtures arise in practice, and probability [measures](../mathlib-measure-theory/index.html#term-measure) are the guiding example of a :refterm[convex space]{#convex-space} that is not naturally a subset of a vector space.

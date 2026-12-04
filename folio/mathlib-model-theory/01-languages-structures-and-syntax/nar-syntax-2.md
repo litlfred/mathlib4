@@ -1,0 +1,1 @@
+The prenex form measures the complexity of a formula by its quantifier prefix, the [basis](../mathlib-linear-algebra/index.html#term-basis) of the arithmetic hierarchy. A second syntactic fact, used for every size bound in this volume, is that a language has only as many formulas as it has symbols, up to countably many.

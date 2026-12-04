@@ -1,0 +1,1 @@
+Projective geometry adds points at infinity so that any two lines in a plane meet. Linear algebra makes this precise: the projective space of a vector space $V$ is the set of lines through its origin, and projective subspaces are the images of linear subspaces.

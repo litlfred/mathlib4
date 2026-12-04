@@ -1,0 +1,1 @@
+The character of a :refterm[representation]{#representation} is the function $g \mapsto \mathrm{tr}\, \rho(g)$. It is constant on conjugacy classes, takes the value $\dim V$ at the identity, and carries much more information than these facts suggest, beginning with the dimension of the invariant subspace.

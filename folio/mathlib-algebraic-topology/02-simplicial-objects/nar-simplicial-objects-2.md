@@ -1,0 +1,1 @@
+:refterm[Simplicial objects]{#simplicial-object} carry a homotopy theory of their own, and the first tool for showing that one is contractible is an extra degeneracy, a degeneracy in degree minus one that the ordinary simplicial structure does not provide.

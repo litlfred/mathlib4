@@ -1,0 +1,1 @@
+Applied to subsets, which are functions into propositions, Lawvere's theorem gives Cantor's theorem, because negation has no fixed point. It is the reason that the power set of a set is strictly larger than the set.

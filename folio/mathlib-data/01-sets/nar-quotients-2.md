@@ -1,0 +1,1 @@
+Each first isomorphism theorem of algebra, for [groups](../mathlib-algebra/index.html#term-group), [rings](../mathlib-algebra/index.html#term-ring) and modules, is this bijection with the structure checked to be preserved. The simplest example splits the integers by parity, a construction that chapter 6 promotes to the ring of integers modulo two.

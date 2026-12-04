@@ -1,0 +1,1 @@
+For a cyclic extension the cohomological statement becomes the classical form: an element of norm one is a quotient of a conjugate pair. Over the Gaussian numbers the theorem becomes a parametrisation of the rational points on the unit circle, and so of the Pythagorean triples.

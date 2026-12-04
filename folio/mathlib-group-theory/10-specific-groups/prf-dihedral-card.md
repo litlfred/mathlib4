@@ -1,0 +1,1 @@
+Mathlib defines $D_n$ with underlying set two copies of $\mathbb{Z}/n$, the rotations and the reflections, and the multiplication given by the dihedral relations, so its cardinality is $2n$ by construction.

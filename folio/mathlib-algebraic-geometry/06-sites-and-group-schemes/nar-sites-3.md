@@ -1,0 +1,1 @@
+This is the starting point of descent theory, which underlies the proof that flat monomorphisms are open immersions in chapter 4. The modules of this thread define the Zariski, étale, fpqc and pro-étale topologies, small sites and their points, using the sites of the [category theory volume](../mathlib-category-theory/index.html).

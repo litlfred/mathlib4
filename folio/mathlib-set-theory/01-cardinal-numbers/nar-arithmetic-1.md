@@ -1,0 +1,1 @@
+Arithmetic of infinite :refterm[cardinals]{#cardinal} is much simpler than arithmetic of finite ones. Addition and multiplication of infinite cardinals collapse to taking the maximum, because an infinite set is as large as its square.

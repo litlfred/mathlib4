@@ -1,0 +1,1 @@
+The constructions are concrete enough to carry out by hand. The example builds the automaton for words with an even number of a given letter and combines it with others through the product construction.

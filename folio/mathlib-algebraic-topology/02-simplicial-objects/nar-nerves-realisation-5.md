@@ -1,0 +1,1 @@
+The modules of this thread define nerves and the homotopy [category](../mathlib-category-theory/index.html#term-category), prove the nerve [adjunction](../mathlib-category-theory/index.html#term-adjunction), and construct the topological simplices, the singular :refterm[simplicial set]{#simplicial-set} and geometric realisation.

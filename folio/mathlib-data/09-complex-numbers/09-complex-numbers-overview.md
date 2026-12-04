@@ -1,0 +1,7 @@
+The :refterm[complex numbers]{#complex} are the :refterm[real]{#real} plane with the multiplication that makes $i^2 = -1$. Mathlib defines them as a structure of two real numbers, the real and imaginary parts, so that every identity is proved by comparing two real equations. The Data library contains the algebra: the [field](../mathlib-algebra/index.html#term-field) structure, complex conjugation, and the norm squared $|z|^2 = x^2 + y^2$, which is multiplicative and makes $\mathbb C$ a normed field; the analytic results, such as the fundamental theorem of algebra and the exponential function, are in the [analysis volume](../mathlib-analysis/index.html). This chapter states the identification with $\mathbb R^2$, the defining identity $i^2 = -1$, the relation $z \bar z = |z|^2$ and the multiplicativity of the norm squared, and closes with the fundamental theorem of algebra, which is the reason the complex numbers are used everywhere.
+
+**Key results.** [The complex numbers as the real plane](#thm:complex-equiv-prod); [The imaginary unit squares to minus one](#thm:i-squared); [The product of a number with its conjugate](#thm:mul-conj); [The norm squared is multiplicative](#thm:norm-sq-mul); [The fundamental theorem of algebra](#thm:fta).
+
+This chapter is part of *Numbers*. Its order of subjects follows *Topologie générale* \cite[chap. VIII]{bourbaki-tg,bourbaki-topology-en}.
+
+The chapter gathers 2 modules of `Mathlib.Data`, listed with links to their Lean documentation at the end of the chapter.

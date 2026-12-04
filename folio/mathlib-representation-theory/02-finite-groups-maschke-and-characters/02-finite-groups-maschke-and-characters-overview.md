@@ -1,0 +1,9 @@
+For a finite [group](../mathlib-algebra/index.html#term-group) whose order is invertible in the [field](../mathlib-algebra/index.html#term-field), representation theory is as clean as linear algebra over a field: every :refterm[representation]{#representation} is a direct sum of irreducible ones, and an irreducible representation is determined by a single function on the group, its character, the trace of the action. This is Frobenius's theory, and it turns questions about representations into computations with finitely many numbers arranged in a character table. The theory is used throughout algebra, from Burnside's theorem that groups of order $p^a q^b$ are solvable to the structure of quantum systems with symmetry, and it is the model for the representation theory of compact groups. Mathlib proves Maschke's theorem, defines characters and proves the orthogonality relations and the criterion for irreducibility by the norm of a character.
+
+**Key results.** [Maschke’s theorem](#thm:maschke); [The average of a character counts invariants](#thm:average-char); [The inner product of characters](#thm:char-inner); [Orthonormality of irreducible characters](#thm:orthonormal); [Irreducibility is detected by the character](#thm:norm-one); [Characters are algebraic integers](#thm:char-integral).
+
+This chapter is part of *Representation theory*. Its order of subjects follows *Introduction to Representation Theory* \cite[chap. 4]{etingof-reptheory}.
+
+It follows 2 threads in turn: [maschke’s theorem](#sec:02-finite-groups-maschke-and-characters-maschke) and [characters and orthogonality](#sec:02-finite-groups-maschke-and-characters-characters). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
+
+The chapter gathers 3 modules of `Mathlib.RepresentationTheory`, listed with links to their Lean documentation at the end of the chapter.

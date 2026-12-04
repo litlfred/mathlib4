@@ -1,0 +1,1 @@
+The integers under multiplication form a :refterm[monoid]{#monoid} with neutral element $1$, but $0 \cdot 2 = 0 \cdot 3$ while $2 \neq 3$. Cancellation fails because $0$ has no inverse, which is why the cancellation law is a theorem about :refterm[groups]{#group} (or cancellative monoids), not about monoids in general.

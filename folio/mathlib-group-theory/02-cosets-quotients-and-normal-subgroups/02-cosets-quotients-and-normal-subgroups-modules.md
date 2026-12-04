@@ -1,0 +1,28 @@
+The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.
+
+| Module | Subject | Lean |
+|---|---|---|
+| :defterm[`Mathlib.GroupTheory.Complement`]{#mod-mathlib-grouptheory-complement} | Complements | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Complement.html) |
+| :defterm[`Mathlib.GroupTheory.Congruence.Basic`]{#mod-mathlib-grouptheory-congruence-basic} | Congruence relations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Congruence/Basic.html) |
+| :defterm[`Mathlib.GroupTheory.Congruence.BigOperators`]{#mod-mathlib-grouptheory-congruence-bigoperators} | Interactions between `∑, ∏` and `(Add)Con` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Congruence/BigOperators.html) |
+| :defterm[`Mathlib.GroupTheory.Congruence.Defs`]{#mod-mathlib-grouptheory-congruence-defs} | Congruence relations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Congruence/Defs.html) |
+| :defterm[`Mathlib.GroupTheory.Congruence.Hom`]{#mod-mathlib-grouptheory-congruence-hom} | Congruence relations and homomorphisms | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Congruence/Hom.html) |
+| :defterm[`Mathlib.GroupTheory.Congruence.Opposite`]{#mod-mathlib-grouptheory-congruence-opposite} | Congruences on the opposite of a group | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Congruence/Opposite.html) |
+| :defterm[`Mathlib.GroupTheory.Congruence.Star`]{#mod-mathlib-grouptheory-congruence-star} | Helpers for working with star operators on quotients. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Congruence/Star.html) |
+| :defterm[`Mathlib.GroupTheory.Coset.Basic`]{#mod-mathlib-grouptheory-coset-basic} | Cosets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Coset/Basic.html) |
+| :defterm[`Mathlib.GroupTheory.Coset.Card`]{#mod-mathlib-grouptheory-coset-card} | Lagrange's theorem: the order of a subgroup divides the order of the group. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Coset/Card.html) |
+| :defterm[`Mathlib.GroupTheory.Coset.Defs`]{#mod-mathlib-grouptheory-coset-defs} | Cosets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Coset/Defs.html) |
+| :defterm[`Mathlib.GroupTheory.CosetCover`]{#mod-mathlib-grouptheory-cosetcover} | Lemma of B. H. Neumann on coverings of a group by cosets. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/CosetCover.html) |
+| :defterm[`Mathlib.GroupTheory.Descent`]{#mod-mathlib-grouptheory-descent} | Descent Theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Descent.html) |
+| :defterm[`Mathlib.GroupTheory.DoubleCoset`]{#mod-mathlib-grouptheory-doublecoset} | Double cosets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/DoubleCoset.html) |
+| :defterm[`Mathlib.GroupTheory.FiniteIndexNormalSubgroup`]{#mod-mathlib-grouptheory-finiteindexnormalsubgroup} | Finite-index normal subgroups | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/FiniteIndexNormalSubgroup.html) |
+| :defterm[`Mathlib.GroupTheory.Goursat`]{#mod-mathlib-grouptheory-goursat} | Goursat's lemma for subgroups | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Goursat.html) |
+| :defterm[`Mathlib.GroupTheory.Index`]{#mod-mathlib-grouptheory-index} | Index of a Subgroup | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/Index.html) |
+| :defterm[`Mathlib.GroupTheory.IndexNSmul`]{#mod-mathlib-grouptheory-indexnsmul} | Lemmas about index and multiplication-by-n | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/IndexNSmul.html) |
+| :defterm[`Mathlib.GroupTheory.IndexNormal`]{#mod-mathlib-grouptheory-indexnormal} | Subgroups of small index are normal | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/IndexNormal.html) |
+| :defterm[`Mathlib.GroupTheory.QuotientGroup.Basic`]{#mod-mathlib-grouptheory-quotientgroup-basic} | Quotients of groups by normal subgroups | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/QuotientGroup/Basic.html) |
+| :defterm[`Mathlib.GroupTheory.QuotientGroup.Defs`]{#mod-mathlib-grouptheory-quotientgroup-defs} | Quotients of groups by normal subgroups | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/QuotientGroup/Defs.html) |
+| :defterm[`Mathlib.GroupTheory.QuotientGroup.Finite`]{#mod-mathlib-grouptheory-quotientgroup-finite} | Deducing finiteness of a group. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/QuotientGroup/Finite.html) |
+| :defterm[`Mathlib.GroupTheory.QuotientGroup.ModEq`]{#mod-mathlib-grouptheory-quotientgroup-modeq} | Congruence modulo multiples and congruence modulo `AddSubgroup.zmultiples _` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/QuotientGroup/ModEq.html) |
+| :defterm[`Mathlib.GroupTheory.QuotientGroup.Simple`]{#mod-mathlib-grouptheory-quotientgroup-simple} | Simplicity of quotient groups | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/QuotientGroup/Simple.html) |
+| :defterm[`Mathlib.GroupTheory.QuotientGroup.UnitsModPow`]{#mod-mathlib-grouptheory-quotientgroup-unitsmodpow} | Units modulo `n`-th powers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/GroupTheory/QuotientGroup/UnitsModPow.html) |

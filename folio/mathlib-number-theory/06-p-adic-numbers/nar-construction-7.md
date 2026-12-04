@@ -1,0 +1,1 @@
+Hensel's lemma reduces solving [polynomial](../mathlib-algebra/index.html#term-polynomial) equations in $\mathbb{Z}_p$ to solving congruences modulo $p$. The example below finds a square root of two in the $7$-adic integers from a single congruence.

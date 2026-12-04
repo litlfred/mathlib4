@@ -1,0 +1,5 @@
+A $\mathbb Z$-lattice is a discrete [subgroup](../mathlib-group-theory/index.html#term-subgroup) spanning a [real](../mathlib-data/index.html#term-real) vector space, like $\mathbb Z^n\subset\mathbb R^n$. Its covolume and fundamental domains are the input of Minkowski's theorem and of the geometry of numbers in the [Number theory volume](../mathlib-number-theory/index.html).
+
+Among the other modules of this part, the ones most imported elsewhere treat ℤ-lattices in :refterm[`Module.ZLattice.Basic`]{#mod-mathlib-algebra-module-zlattice-basic}; covolume of ℤ-lattices in :refterm[`Module.ZLattice.Covolume`]{#mod-mathlib-algebra-module-zlattice-covolume}; convergence of `p`-series on [lattices](../mathlib-order/index.html#term-lattice) in :refterm[`Module.ZLattice.Summable`]{#mod-mathlib-algebra-module-zlattice-summable}.
+
+Judging by what these modules import, this part draws on the [Linear algebra](../mathlib-linear-algebra/index.html#chap:front-matter), [Measure theory](../mathlib-measure-theory/index.html#chap:front-matter), [Analysis](../mathlib-analysis/index.html#chap:front-matter), [Ring theory](../mathlib-ring-theory/index.html#chap:front-matter) volumes.

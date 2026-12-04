@@ -1,0 +1,1 @@
+In $\mathbb{Z}/8\mathbb{Z}$ the :refterm[polynomial]{#polynomial} $X^2 - 1$ has degree $2$ but four roots, $1, 3, 5, 7$, since each squares to $1$ modulo $8$. The bound fails because $\mathbb{Z}/8$ has zero divisors ($2 \cdot 4 = 0$); this is why `Polynomial.card_roots'` assumes an integral domain.

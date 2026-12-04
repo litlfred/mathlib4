@@ -1,0 +1,1 @@
+Two flows generally fail to commute, and the Lie bracket of the corresponding vector [fields](../mathlib-algebra/index.html#term-field) measures the failure to second order. The bracket makes vector fields a Lie [algebra](../mathlib-algebra/index.html#term-algebra), and the Jacobi identity is its defining axiom.

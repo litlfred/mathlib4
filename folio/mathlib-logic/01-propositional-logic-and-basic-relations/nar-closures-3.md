@@ -1,0 +1,1 @@
+Some restriction on how the square is closed is necessary. The next example closes every fork, but only by going back through a cycle, and two different normal forms survive; Newman's lemma recovers confluence when the relation terminates.

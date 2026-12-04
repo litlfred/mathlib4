@@ -1,0 +1,1 @@
+Prove the formula for indicators of measurable rectangles, extend to all measurable sets by the $\pi$-$\lambda$ theorem, to simple functions by linearity, and to integrable functions by density of simple functions in $L^1$, using Tonelli to control the inner integrals.

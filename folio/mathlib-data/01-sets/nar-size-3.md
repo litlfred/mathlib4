@@ -1,0 +1,1 @@
+Induction over insertion is how most statements about :refterm[finite]{#set-finite} sums and products are proved in the [algebra volume](../mathlib-algebra/index.html). The weaker condition of countability allows a set to be infinite but still listable by a sequence, which is enough for many limiting arguments.

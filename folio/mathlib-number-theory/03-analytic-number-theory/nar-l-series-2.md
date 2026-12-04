@@ -1,0 +1,1 @@
+Euler used the product to compute special values. Expanding $\sin(\pi x)/(\pi x)$ as a product over its zeros and comparing coefficients gave him the solution of the Basel problem, the value of zeta at two.

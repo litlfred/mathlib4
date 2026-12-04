@@ -1,0 +1,1 @@
+Once :refterm[normed spaces]{#normed-space} are in place, the maps between them are the bounded linear operators. Completeness, through the Baire [category](../mathlib-category-theory/index.html#term-category) theorem, makes them far more rigid than arbitrary linear maps, and the first instance is the open mapping theorem.

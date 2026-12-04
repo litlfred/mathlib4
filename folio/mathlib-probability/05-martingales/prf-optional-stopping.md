@@ -1,0 +1,1 @@
+Write $f_\pi - f_\tau = \sum_{k < N} \mathbf{1}_{\{\tau \le k < \pi\}} (f_{k+1} - f_k)$. The event $\{\tau \le k < \pi\}$ is known at time $k$, and the submartingale property gives each term nonnegative expectation.

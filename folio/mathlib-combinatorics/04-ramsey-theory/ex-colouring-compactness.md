@@ -1,0 +1,1 @@
+The de Bruijn–Erdős theorem follows from Rado's principle: an infinite graph is $k$-colourable as soon as all its finite subgraphs are. Take $g_s$ to be a proper colouring of the subgraph on $t \supseteq s$; the resulting $\chi$ agrees on each edge with some proper colouring, so it is proper. The same argument proves the infinite version of Hall's theorem of chapter 1.

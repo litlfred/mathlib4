@@ -1,0 +1,1 @@
+The antipode axiom says that $m \circ (S \otimes \mathrm{id}) \circ \Delta = \eta \circ \varepsilon$. Applied to $g$, with $\Delta g = g \otimes g$ and $\varepsilon(g) = 1$, it gives $S(g)\,g = 1$, and the other antipode axiom gives $g\,S(g) = 1$.

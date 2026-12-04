@@ -1,0 +1,1 @@
+In the semisimple case Maschke's theorem leaves the question of which irreducible :refterm[representations]{#representation} occur and how often. Frobenius answered it with characters, the subject of the next thread, and the module of this thread contains the averaging argument and its intermediate steps.

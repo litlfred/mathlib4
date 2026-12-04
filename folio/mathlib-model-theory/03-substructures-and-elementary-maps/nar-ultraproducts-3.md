@@ -1,0 +1,1 @@
+Ultraproducts give compactness its proof in Mathlib and give elementary extensions with prescribed properties. The module of this thread constructs them and proves Łoś's theorem for formulas and sentences.

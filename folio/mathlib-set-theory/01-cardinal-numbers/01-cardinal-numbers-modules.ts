@@ -1,0 +1,41 @@
+import { prose } from "../../schema/builders";
+
+export default prose({
+  "label": "prose:01-cardinal-numbers-modules",
+  "defines": [
+    "mod-mathlib-settheory-cardinal-aleph",
+    "mod-mathlib-settheory-cardinal-arithmetic",
+    "mod-mathlib-settheory-cardinal-basic",
+    "mod-mathlib-settheory-cardinal-cofinality",
+    "mod-mathlib-settheory-cardinal-cofinality-basic",
+    "mod-mathlib-settheory-cardinal-cofinality-club",
+    "mod-mathlib-settheory-cardinal-cofinality-enum",
+    "mod-mathlib-settheory-cardinal-cofinality-ordinal",
+    "mod-mathlib-settheory-cardinal-continuum",
+    "mod-mathlib-settheory-cardinal-countablecover",
+    "mod-mathlib-settheory-cardinal-defs",
+    "mod-mathlib-settheory-cardinal-directlimit",
+    "mod-mathlib-settheory-cardinal-divisibility",
+    "mod-mathlib-settheory-cardinal-ennreal",
+    "mod-mathlib-settheory-cardinal-enat",
+    "mod-mathlib-settheory-cardinal-embedding",
+    "mod-mathlib-settheory-cardinal-eventuallyconst",
+    "mod-mathlib-settheory-cardinal-finite",
+    "mod-mathlib-settheory-cardinal-finsupp",
+    "mod-mathlib-settheory-cardinal-free",
+    "mod-mathlib-settheory-cardinal-hascardinallt",
+    "mod-mathlib-settheory-cardinal-natcard",
+    "mod-mathlib-settheory-cardinal-natcount",
+    "mod-mathlib-settheory-cardinal-order",
+    "mod-mathlib-settheory-cardinal-ordinal",
+    "mod-mathlib-settheory-cardinal-pigeonhole",
+    "mod-mathlib-settheory-cardinal-rat",
+    "mod-mathlib-settheory-cardinal-regular",
+    "mod-mathlib-settheory-cardinal-schroederbernstein",
+    "mod-mathlib-settheory-cardinal-subfield",
+    "mod-mathlib-settheory-cardinal-tonat",
+    "mod-mathlib-settheory-cardinal-univle"
+  ],
+  "title": "Modules",
+  "uses": []
+});

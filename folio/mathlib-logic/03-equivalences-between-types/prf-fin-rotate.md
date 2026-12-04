@@ -1,0 +1,1 @@
+The permutation is built by moving the last element to the front of $\mathrm{Fin}(n+1) \simeq \mathrm{Fin}\,n \oplus 1$ and swapping the summands, so the computation reduces to the definition of the two embeddings of $\mathrm{Fin}\,n$ into $\mathrm{Fin}(n+1)$.

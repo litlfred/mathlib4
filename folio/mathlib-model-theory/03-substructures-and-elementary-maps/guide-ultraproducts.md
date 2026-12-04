@@ -1,0 +1,3 @@
+:refterm[`Ultraproducts`]{#mod-mathlib-modeltheory-ultraproducts} constructs the ultraproduct of a family of :refterm[structures]{#structure} along an ultrafilter, the quotient of their product by agreement on a large set of indices, and proves Łoś's theorem, which computes the truth of a sentence in the ultraproduct from its truth in the factors. It is the construction behind the compactness theorem of chapter 2.
+
+Judging by what these modules import, this part rests on [substructures and quotients](#sec:03-substructures-and-elementary-maps-substructures); it is in turn used by [compactness and Löwenheim–Skolem](#sec:02-semantics-and-satisfiability-satisfiability); it draws on the [Order](../mathlib-order/index.html#chap:front-matter) volume.

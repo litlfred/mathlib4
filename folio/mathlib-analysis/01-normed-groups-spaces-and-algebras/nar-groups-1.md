@@ -1,0 +1,1 @@
+Every notion of convergence in this volume is measured by a norm. A norm on an additive [group](../mathlib-algebra/index.html#term-group) assigns each element a length, and the one axiom that turns lengths into a usable distance is the triangle inequality.

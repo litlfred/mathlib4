@@ -1,0 +1,1 @@
+The first question about a fair game is whether a clever rule for stopping can make it favourable. For stopping times bounded by a constant the answer is no, and for submartingales the expected value can only increase with the stopping time.

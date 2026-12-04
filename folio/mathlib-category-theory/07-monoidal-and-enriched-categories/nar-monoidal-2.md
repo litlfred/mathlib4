@@ -1,0 +1,1 @@
+Coherence is what licenses writing a [tensor product](../mathlib-linear-algebra/index.html#term-tensor-product) of many objects without brackets: any two ways of rebracketing agree, so the choice never matters. The tensor product of vector spaces shows how much it saves.

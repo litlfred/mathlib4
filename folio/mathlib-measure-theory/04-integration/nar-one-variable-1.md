@@ -1,0 +1,1 @@
+On the line the integral meets differentiation. The fundamental theorem of calculus says that integrating a derivative recovers the change in the function, and in Mathlib it holds under the weakest natural hypothesis, integrability of the derivative.

@@ -1,0 +1,1 @@
+Machines with several stacks are compiled to one-tape machines in the same way, by laying the stacks out on one tape. The modules of this thread define tapes, the machine models and the compilations between them.

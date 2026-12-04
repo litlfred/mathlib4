@@ -1,0 +1,1 @@
+Compactness of the simplex is what makes [continuous](../mathlib-topology/index.html#term-continuous) functions on polytopes attain their extrema, the [basis](../mathlib-linear-algebra/index.html#term-basis) of linear programming. Connectedness is equally direct, since a straight segment joins any two probability vectors.

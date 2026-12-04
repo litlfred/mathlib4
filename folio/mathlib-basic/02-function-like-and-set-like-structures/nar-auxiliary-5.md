@@ -1,0 +1,1 @@
+The sign of a nonzero element records only whether it is positive or negative, and this information is preserved by multiplication. The following statement makes the sign function a homomorphism of multiplicative [monoids](../mathlib-algebra/index.html#term-monoid) on any ordered [ring](../mathlib-algebra/index.html#term-ring) without zero divisors.

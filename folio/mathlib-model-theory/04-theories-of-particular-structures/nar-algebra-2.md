@@ -1,0 +1,1 @@
+Completeness of $\mathrm{ACF}_p$ says that a first-order statement about one algebraically closed [field](../mathlib-algebra/index.html#term-field) of characteristic $p$ holds in all of them. Comparing characteristics by compactness gives the Lefschetz principle, which transfers statements between $\mathbb{C}$ and the algebraic closures of finite fields.

@@ -1,0 +1,1 @@
+The finite-sum form is due to Cauchy, *Cours d'analyse* (1821), note II. Bunyakovsky (1859) and Schwarz (1888) proved the integral form, which is in the [Analysis volume](../mathlib-analysis/index.html). The version here is stated in an ordered :refterm[ring]{#ring} without square roots, so it also gives the inequality for $\mathbb{Q}$.

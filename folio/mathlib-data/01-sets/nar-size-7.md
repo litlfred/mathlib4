@@ -1,0 +1,1 @@
+Inclusion and exclusion for two sets is the first instance of the general formula proved for :refterm[finite sets]{#finset} in chapter 2 and in the [combinatorics volume](../mathlib-combinatorics/index.html). The modules of this thread develop :refterm[finite]{#set-finite} and :refterm[countable]{#set-countable} sets and types and their cardinalities.

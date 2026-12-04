@@ -1,0 +1,1 @@
+This theorem is used constantly: once a :refterm[functor]{#functor} is known to be a right adjoint, every :refterm[limit]{#limit} is computed through it. Between posets, an :refterm[adjunction]{#adjunction} is a Galois connection, as rounding shows.

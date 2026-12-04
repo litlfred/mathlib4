@@ -1,0 +1,43 @@
+import { prose } from "../../schema/builders";
+
+export default prose({
+  "label": "prose:03-universal-properties-and-the-yoneda-lemma-modules",
+  "defines": [
+    "mod-mathlib-categorytheory-generator-abelian",
+    "mod-mathlib-categorytheory-generator-basic",
+    "mod-mathlib-categorytheory-generator-homologicalcomplex",
+    "mod-mathlib-categorytheory-generator-indization",
+    "mod-mathlib-categorytheory-generator-preadditive",
+    "mod-mathlib-categorytheory-generator-presheaf",
+    "mod-mathlib-categorytheory-generator-sheaf",
+    "mod-mathlib-categorytheory-generator-stronggenerator",
+    "mod-mathlib-categorytheory-generator-type",
+    "mod-mathlib-categorytheory-representedby",
+    "mod-mathlib-categorytheory-restrictedyoneda",
+    "mod-mathlib-categorytheory-shrinkyoneda",
+    "mod-mathlib-categorytheory-subfunctor-basic",
+    "mod-mathlib-categorytheory-subfunctor-equalizer",
+    "mod-mathlib-categorytheory-subfunctor-finite",
+    "mod-mathlib-categorytheory-subfunctor-image",
+    "mod-mathlib-categorytheory-subfunctor-ofsection",
+    "mod-mathlib-categorytheory-subfunctor-sieves",
+    "mod-mathlib-categorytheory-subfunctor-submonoidfunctor",
+    "mod-mathlib-categorytheory-subfunctor-subobject",
+    "mod-mathlib-categorytheory-subobject-artinianobject",
+    "mod-mathlib-categorytheory-subobject-basic",
+    "mod-mathlib-categorytheory-subobject-classifier-defs",
+    "mod-mathlib-categorytheory-subobject-comma",
+    "mod-mathlib-categorytheory-subobject-factorthru",
+    "mod-mathlib-categorytheory-subobject-hascardinallt",
+    "mod-mathlib-categorytheory-subobject-lattice",
+    "mod-mathlib-categorytheory-subobject-limits",
+    "mod-mathlib-categorytheory-subobject-monoover",
+    "mod-mathlib-categorytheory-subobject-noetherianobject",
+    "mod-mathlib-categorytheory-subobject-presheaf",
+    "mod-mathlib-categorytheory-subobject-types",
+    "mod-mathlib-categorytheory-subobject-wellpowered",
+    "mod-mathlib-categorytheory-yoneda"
+  ],
+  "title": "Modules",
+  "uses": []
+});

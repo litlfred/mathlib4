@@ -1,0 +1,1 @@
+For $n \ge 1$ Mathlib defines $\mathbb Z/n\mathbb Z$ as the type `Fin n` of natural numbers below $n$, with addition and multiplication modulo $n$. That type has $n$ elements by definition of its enumeration, so the cardinality is $n$.

@@ -1,0 +1,1 @@
+The strong law says that averages converge to the mean; the next question is how the error behaves. The central [limit](../mathlib-category-theory/index.html#term-limit) theorem answers that, scaled by $\sqrt{n}$, it has a Gaussian distribution, whatever the distribution of the summands as long as the variance is finite.

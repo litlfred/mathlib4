@@ -1,0 +1,1 @@
+In a [partial order](../mathlib-order/index.html#term-partial-order) the same universal property becomes a familiar one, and the theorem becomes a statement about [complete lattices](../mathlib-order/index.html#term-complete-lattice).

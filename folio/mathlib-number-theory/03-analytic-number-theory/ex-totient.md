@@ -1,0 +1,1 @@
+Gauss's identity $\sum_{d \mid n} \varphi(d) = n$ counts the fractions $k/n$ by their reduced denominators. Möbius inversion turns it into the formula $\varphi(n) = \sum_{d \mid n} \mu(d)\, n/d = n \prod_{p \mid n} (1 - 1/p)$. For $n = 12$ this gives $12 \cdot \frac12 \cdot \frac23 = 4$, counting $1, 5, 7, 11$.

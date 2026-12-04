@@ -1,0 +1,12 @@
+- M. Akra and L. Bazzi, On the solution of linear recurrence equations. *Comput. Optim. Appl.* 10 (1998), 195–210.
+- W. Ackermann, Zum Hilbertschen Aufbau der reellen Zahlen. *Math. Ann.* 99 (1928), 118–133.
+- J. A. Brzozowski, Derivatives of regular expressions. *J. ACM* 11 (1964), 481–494.
+- M. Carneiro, Formalizing computability theory via :refterm[partial recursive functions]{#partrec}. *ITP 2019*, LIPIcs 141, 12:1–12:17.
+- J. E. Hopcroft, R. Motwani and J. D. Ullman, *Introduction to Automata Theory, Languages, and Computation*. 3rd ed., Addison-Wesley 2006.
+- S. C. Kleene, On notation for [ordinal numbers](../mathlib-set-theory/index.html#term-ordinal). *J. Symbolic Logic* 3 (1938), 150–155.
+- A. Nerode, Linear automaton transformations. *Proc. Amer. Math. Soc.* 9 (1958), 541–544.
+- H. G. Rice, Classes of recursively enumerable sets and their decision problems. *Trans. Amer. Math. Soc.* 74 (1953), 358–366.
+- M. Sipser, *Introduction to the Theory of Computation*. 3rd ed., Cengage 2013.
+- R. I. Soare, *Turing Computability*. Springer 2016.
+- A. M. Turing, On computable numbers, with an application to the Entscheidungsproblem. *Proc. London Math. Soc.* (2) 42 (1937), 230–265.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

@@ -1,0 +1,1 @@
+An open bijection has a [continuous](../mathlib-topology/index.html#term-continuous) inverse, so a continuous linear bijection between Banach spaces is automatically an isomorphism. A second consequence of Baire's theorem controls whole families of operators rather than a single one.

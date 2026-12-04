@@ -1,0 +1,1 @@
+The sets $U_n = (1/n, 1)$ cover $(0, 1)$, but no finite subfamily does, since a finite union of them is $(1/N, 1)$. Correspondingly $x \mapsto x$ has no minimum on $(0,1)$, and $x \mapsto 1/x$ is :refterm[continuous]{#continuous} but unbounded there. On $[0,1]$ neither failure can happen.

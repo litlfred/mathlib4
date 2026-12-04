@@ -1,0 +1,1 @@
+The Radon–Nikodym theorem gives a density only as an abstract function, defined up to null sets. Lebesgue showed how to recover it at almost every point by taking ratios of :refterm[measures]{#measure} of small balls, which needs covering theorems to control the overlaps.

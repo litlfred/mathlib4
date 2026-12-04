@@ -1,0 +1,22 @@
+The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.
+
+| Module | Subject | Lean |
+|---|---|---|
+| :defterm[`Mathlib.Dynamics.BirkhoffSum.Average`]{#mod-mathlib-dynamics-birkhoffsum-average} | Birkhoff average | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/BirkhoffSum/Average.html) |
+| :defterm[`Mathlib.Dynamics.BirkhoffSum.Basic`]{#mod-mathlib-dynamics-birkhoffsum-basic} | Birkhoff sums | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/BirkhoffSum/Basic.html) |
+| :defterm[`Mathlib.Dynamics.BirkhoffSum.Integrable`]{#mod-mathlib-dynamics-birkhoffsum-integrable} | Measurability and integrability of Birkhoff sums | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/BirkhoffSum/Integrable.html) |
+| :defterm[`Mathlib.Dynamics.BirkhoffSum.Maximal`]{#mod-mathlib-dynamics-birkhoffsum-maximal} | Maximal ergodic theorem. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/BirkhoffSum/Maximal.html) |
+| :defterm[`Mathlib.Dynamics.BirkhoffSum.NormedSpace`]{#mod-mathlib-dynamics-birkhoffsum-normedspace} | Birkhoff average in a normed space | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/BirkhoffSum/NormedSpace.html) |
+| :defterm[`Mathlib.Dynamics.BirkhoffSum.QuasiMeasurePreserving`]{#mod-mathlib-dynamics-birkhoffsum-quasimeasurepreserving} | Birkhoff sum and average for quasi-measure-preserving maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/BirkhoffSum/QuasiMeasurePreserving.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.Action.Basic`]{#mod-mathlib-dynamics-ergodic-action-basic} | Ergodic group actions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/Action/Basic.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.Action.OfMinimal`]{#mod-mathlib-dynamics-ergodic-action-ofminimal} | Ergodicity from minimality | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/Action/OfMinimal.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.Action.Regular`]{#mod-mathlib-dynamics-ergodic-action-regular} | Regular action of a group on itself is ergodic | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/Action/Regular.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.AddCircle`]{#mod-mathlib-dynamics-ergodic-addcircle} | Ergodic maps of the additive circle | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/AddCircle.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.AddCircleAdd`]{#mod-mathlib-dynamics-ergodic-addcircleadd} | Ergodicity of an irrational rotation | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/AddCircleAdd.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.Conservative`]{#mod-mathlib-dynamics-ergodic-conservative} | Conservative systems | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/Conservative.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.EmpiricalMeasure`]{#mod-mathlib-dynamics-ergodic-empiricalmeasure} | Empirical measures and the Krylov–Bogolyubov theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/EmpiricalMeasure.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.Ergodic`]{#mod-mathlib-dynamics-ergodic-ergodic} | Ergodic maps and measures | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/Ergodic.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.Extreme`]{#mod-mathlib-dynamics-ergodic-extreme} | Ergodic measures as extreme points | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/Extreme.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.Function`]{#mod-mathlib-dynamics-ergodic-function} | Functions invariant under a (quasi)ergodic map | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/Function.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.MeasurePreserving`]{#mod-mathlib-dynamics-ergodic-measurepreserving} | Measure-preserving maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/MeasurePreserving.html) |
+| :defterm[`Mathlib.Dynamics.Ergodic.RadonNikodym`]{#mod-mathlib-dynamics-ergodic-radonnikodym} | Radon-Nikodym derivative of invariant measures | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Dynamics/Ergodic/RadonNikodym.html) |

@@ -1,0 +1,1 @@
+In practice a $\sigma$-algebra is described by generators, such as the intervals for the Borel sets of the line, because its general member has no explicit description. A statement about all measurable sets then has to be reduced to a statement about generators, and that is what the next theorem does.

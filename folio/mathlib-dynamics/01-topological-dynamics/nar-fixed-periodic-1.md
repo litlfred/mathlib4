@@ -1,0 +1,1 @@
+The simplest long-run behaviour is not moving at all. A point is fixed when the map leaves it in place, and periodic when some iterate does. Periodic orbits are the skeleton of a dynamical system, and the first fact about them is that their periods are arithmetic.

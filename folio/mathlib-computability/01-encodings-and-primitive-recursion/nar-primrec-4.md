@@ -1,0 +1,1 @@
+With these two results, functions on lists, options and pairs written in Lean can be shown primitive recursive by composing library lemmas, which is how the codes of chapter 2 and the machine configurations of chapter 3 are handled. The modules of this thread contain these lemmas.

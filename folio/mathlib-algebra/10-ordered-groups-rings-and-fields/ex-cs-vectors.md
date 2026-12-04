@@ -1,0 +1,1 @@
+With $f = (1, 2, 3)$ and $g = (4, 5, 6)$: $(4 + 10 + 18)^2 = 1024$ and $(1 + 4 + 9)(16 + 25 + 36) = 14 \cdot 77 = 1078$, so $1024 \leq 1078$. Equality holds exactly when $f$ and $g$ are proportional, e.g. $g = (2, 4, 6)$ gives $28^2 = 784 = 14 \cdot 56$.

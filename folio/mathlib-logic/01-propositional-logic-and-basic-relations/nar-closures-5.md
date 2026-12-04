@@ -1,0 +1,1 @@
+With these two results, deciding equality in a quotient reduces to rewriting both sides and comparing, which is how Mathlib decides equality in free [groups](../mathlib-algebra/index.html#term-group). The modules of this thread provide the closures and joins that the statements use.

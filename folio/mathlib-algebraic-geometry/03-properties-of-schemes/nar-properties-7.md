@@ -1,0 +1,1 @@
+Finiteness conditions are the last ingredient of a well-behaved :refterm[scheme]{#scheme}. Noetherian schemes are covered by finitely many spectra of [Noetherian rings](../mathlib-ring-theory/index.html#term-noetherian-ring), and their underlying spaces have the descending chain condition on closed sets.

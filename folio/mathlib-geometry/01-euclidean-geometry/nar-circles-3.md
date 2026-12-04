@@ -1,0 +1,1 @@
+When the chord is a diameter the central angle is a straight angle, and the inscribed angle theorem becomes the oldest result of geometry attributed to a named mathematician, Thales' theorem on angles in a semicircle.

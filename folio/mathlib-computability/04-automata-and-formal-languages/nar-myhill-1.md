@@ -1,0 +1,1 @@
+The automata above depend on choices, but a regular language has a canonical automaton. Its states are the left quotients of the language, the sets of continuations of each prefix, and regularity means exactly that there are finitely many.

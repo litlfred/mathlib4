@@ -1,0 +1,1 @@
+Properness of projective spectra is what makes intersection theory, cohomology and the theory of curves work, and it is the main application of the valuative criterion proved in chapter 4. The modules of this thread construct the projective spectrum and its structure sheaf.

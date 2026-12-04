@@ -1,0 +1,1 @@
+Growth ranges from linear, for the integers, to exponential, for free [groups](../mathlib-algebra/index.html#term-group), and Gromov's theorem on groups of [polynomial](../mathlib-algebra/index.html#term-polynomial) growth relates the growth rate to algebraic structure. The example computes the two extreme cases.

@@ -1,0 +1,16 @@
+The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.
+
+| Module | Subject | Lean |
+|---|---|---|
+| :defterm[`Mathlib.ModelTheory.Algebra.Field.Basic`]{#mod-mathlib-modeltheory-algebra-field-basic} | The First-Order Theory of Fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/Basic.html) |
+| :defterm[`Mathlib.ModelTheory.Algebra.Field.CharP`]{#mod-mathlib-modeltheory-algebra-field-charp} | First-order theory of fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/CharP.html) |
+| :defterm[`Mathlib.ModelTheory.Algebra.Field.IsAlgClosed`]{#mod-mathlib-modeltheory-algebra-field-isalgclosed} | The First-Order Theory of Algebraically Closed Fields | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Field/IsAlgClosed.html) |
+| :defterm[`Mathlib.ModelTheory.Algebra.Ring.Basic`]{#mod-mathlib-modeltheory-algebra-ring-basic} | First-Order Language of Rings | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/Basic.html) |
+| :defterm[`Mathlib.ModelTheory.Algebra.Ring.Definability`]{#mod-mathlib-modeltheory-algebra-ring-definability} | Definable Subsets in the language of rings | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/Definability.html) |
+| :defterm[`Mathlib.ModelTheory.Algebra.Ring.FreeCommRing`]{#mod-mathlib-modeltheory-algebra-ring-freecommring} | Making a term in the language of rings from an element of the FreeCommRing | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Algebra/Ring/FreeCommRing.html) |
+| :defterm[`Mathlib.ModelTheory.Arithmetic.Presburger.Basic`]{#mod-mathlib-modeltheory-arithmetic-presburger-basic} | Presburger arithmetic | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Basic.html) |
+| :defterm[`Mathlib.ModelTheory.Arithmetic.Presburger.Definability`]{#mod-mathlib-modeltheory-arithmetic-presburger-definability} | Presburger definability and semilinear sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Definability.html) |
+| :defterm[`Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Basic`]{#mod-mathlib-modeltheory-arithmetic-presburger-semilinear-basic} | Semilinear sets are closed under intersection, set difference and complement | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Basic.html) |
+| :defterm[`Mathlib.ModelTheory.Arithmetic.Presburger.Semilinear.Defs`]{#mod-mathlib-modeltheory-arithmetic-presburger-semilinear-defs} | Linear and semilinear sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Arithmetic/Presburger/Semilinear/Defs.html) |
+| :defterm[`Mathlib.ModelTheory.Graph`]{#mod-mathlib-modeltheory-graph} | First-Order Structures in Graph Theory | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Graph.html) |
+| :defterm[`Mathlib.ModelTheory.Order`]{#mod-mathlib-modeltheory-order} | Ordered First-Ordered Structures | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/ModelTheory/Order.html) |

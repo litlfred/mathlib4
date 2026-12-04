@@ -1,0 +1,1 @@
+The chain rule is what makes the derivative functorial, and it is the reason the tangent bundle is a [functor](../mathlib-category-theory/index.html#term-functor) from manifolds to vector bundles. Local constructions, however, need a way to glue functions defined on different charts, and partitions of unity provide it.

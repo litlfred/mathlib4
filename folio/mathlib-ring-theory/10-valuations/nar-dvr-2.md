@@ -1,0 +1,1 @@
+Since a :refterm[Dedekind domain]{#dedekind-domain} is locally a discrete :refterm[valuation]{#valuation} [ring](../mathlib-algebra/index.html#term-ring), these characterisations are what chapter 11 uses to pass between :refterm[ideals]{#ideal} of a Dedekind domain and valuations. The modules of this thread define discrete valuation rings and the order of vanishing.

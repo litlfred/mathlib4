@@ -1,0 +1,1 @@
+The most famous consequence of self-reference is that no program decides, given a program and an input, whether the program halts on that input. Turing proved this in 1936, and in Mathlib it is a short argument from the recursion theorem.

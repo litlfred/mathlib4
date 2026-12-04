@@ -1,0 +1,13 @@
+- G. D. Birkhoff, Proof of the :refterm[ergodic]{#ergodic} theorem. *Proc. Natl. Acad. Sci. USA* 17 (1931), 656–660.
+- H. Furstenberg, Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation. *Math. Systems Theory* 1 (1967), 1–49.
+- A. M. Garsia, A simple proof of E. Hopf's maximal ergodic theorem. *J. Math. Mech.* 14 (1965), 381–382.
+- A. Katok and B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*. Cambridge University Press 1995.
+- N. Krylov and N. Bogolyubov, La théorie générale de la mesure dans son application à l'étude des systèmes dynamiques de la mécanique non linéaire. *Ann. of Math.* 38 (1937), 65–113.
+- H. Masur, Closed trajectories for quadratic differentials with an application to billiards. *Duke Math. J.* 53 (1986), 307–314.
+- H. Poincaré, Sur le problème des trois corps et les équations de la dynamique. *Acta Math.* 13 (1890), 1–270.
+- D. Rudolph, ×2 and ×3 invariant [measures](../mathlib-measure-theory/index.html#term-measure) and entropy. *Ergodic Theory Dynam. Systems* 10 (1990), 395–406.
+- P. Sarnak, Three lectures on the Möbius function, randomness and dynamics. IAS lecture notes, 2011.
+- R. E. Schwartz, Obtuse triangular billiards II: 100 degrees worth of periodic trajectories. *Experiment. Math.* 18 (2009), 137–171.
+- J. von Neumann, Proof of the quasi-ergodic hypothesis. *Proc. Natl. Acad. Sci. USA* 18 (1932), 70–82.
+- P. Walters, *An Introduction to Ergodic Theory*. Springer 1982.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

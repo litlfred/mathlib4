@@ -1,0 +1,1 @@
+The singular :refterm[simplicial set]{#simplicial-set} of a space is always a :refterm[Kan complex]{#kan-complex}, and its :refterm[fundamental groupoid]{#fundamental-groupoid} recovers the fundamental groupoid of the space. For a totally disconnected space, the example shows that it carries no information beyond the underlying set.

@@ -1,0 +1,1 @@
+Every algebraic object of Mathlib becomes a :refterm[structure]{#structure} for a suitable language, and the maps of the [algebra library](../mathlib-algebra/index.html) become homomorphisms of structures. The example below does this for [rings](../mathlib-algebra/index.html#term-ring) and shows which properties can be written as sentences.

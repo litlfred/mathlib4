@@ -1,0 +1,1 @@
+Two kinds of :refterm[ideals]{#ideal} carry most of the structure. An ideal is maximal when its quotient is a [field](../mathlib-algebra/index.html#term-field) and prime when its quotient is a domain, and the primes are the points of the spectrum that geometry later builds from the [ring](../mathlib-algebra/index.html#term-ring).

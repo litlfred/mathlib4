@@ -1,0 +1,1 @@
+Many existence theorems of algebra assert that a maximal object exists, such as a [maximal ideal](../mathlib-ring-theory/index.html#term-maximal-ideal) or a [basis](../mathlib-linear-algebra/index.html#term-basis), and the general tool for them is a statement about :refterm[partial orders]{#partial-order} equivalent to the axiom of choice.

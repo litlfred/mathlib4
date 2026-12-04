@@ -1,0 +1,1 @@
+A :refterm[field]{#field} is a :refterm[commutative ring]{#commutative-ring} in which division by nonzero elements is possible, so its nonzero elements form the :refterm[group with zero]{#group-with-zero} of chapter 2.

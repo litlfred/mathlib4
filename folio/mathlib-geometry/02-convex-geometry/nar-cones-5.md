@@ -1,0 +1,1 @@
+Equality in the double dual fails in general and is the content of separation theorems, proved for closed convex cones by Hahn–Banach in the [analysis volume](../mathlib-analysis/index.html). For cones cut out by finitely many inequalities it holds algebraically, which is Mathlib's form of the Minkowski–Weyl duality.

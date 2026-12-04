@@ -1,0 +1,1 @@
+Some bundled maps are invertible, such as isomorphisms of [rings](../mathlib-algebra/index.html#term-ring) and linear equivalences. The class of :refterm[equivalence-like]{#equiv-like} types adds an inverse function to the forward one and requires the two to be mutually inverse, which makes these maps bijections.

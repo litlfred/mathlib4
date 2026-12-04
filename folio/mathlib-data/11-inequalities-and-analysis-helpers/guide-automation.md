@@ -1,0 +1,1 @@
+:refterm[`Ineq`]{#mod-mathlib-data-ineq} defines the three strengths of a comparison and their combination, the data structure on which the tactics `linarith` and `linear_combination` operate when they add and scale hypotheses.

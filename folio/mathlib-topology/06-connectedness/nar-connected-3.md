@@ -1,0 +1,1 @@
+To use this, one needs :refterm[connected spaces]{#connected-space} to start from, and the basic ones are the intervals of the [real](../mathlib-data/index.html#term-real) line. Their connectedness rests on the least upper bound property of the reals.

@@ -1,0 +1,9 @@
+A dynamical system is a space together with a rule of motion: a self-map $f$ iterated in discrete time, or a flow in [continuous](../mathlib-topology/index.html#term-continuous) time. Poincaré (1890) turned the study of such systems from solving equations of motion into describing the long-run behaviour of orbits qualitatively: which points return, which are fixed or periodic, and where orbits accumulate. Mathlib develops this for self-maps of arbitrary types and for flows and [monoid](../mathlib-algebra/index.html#term-monoid) actions on [topological spaces](../mathlib-topology/index.html#term-topological-space). It covers fixed and :refterm[periodic points]{#periodic-point}, minimal periods, $\omega$-limit sets, minimal and topologically transitive actions, the translation number of circle maps, symbolic dynamics and topological entropy.
+
+**Key results.** [Limits of orbits are fixed points](#thm:fixed-limit); [Periods are multiples of the minimal period](#thm:minimal-period-dvd); [$\omega$-limit sets in compact spaces are nonempty](#thm:omega-nonempty); [The translation number](#thm:translation-number); [Newton's method lifts roots along nilpotents](#thm:newton-nilpotent).
+
+This chapter is part of *Dynamics*. Its order of subjects follows *An Introduction to Ergodic Theory* \cite[chap. 5–7]{walters-ergodic}.
+
+It follows 4 threads in turn: [fixed points, periodic points and newton's method](#sec:01-topological-dynamics-fixed-periodic), [orbits, flows and limit sets](#sec:01-topological-dynamics-orbits), [circle maps and symbolic dynamics](#sec:01-topological-dynamics-circle) and [topological entropy](#sec:01-topological-dynamics-entropy). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
+
+The chapter gathers 19 modules of `Mathlib.Dynamics`, listed with links to their Lean documentation at the end of the chapter.

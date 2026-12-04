@@ -1,0 +1,1 @@
+Let $x \notin K$. For each $y \in K$ separate $x$ and $y$ by disjoint open sets $U_y \ni x$, $V_y \ni y$. Finitely many $V_y$ cover $K$, and the intersection of the corresponding $U_y$ is a neighbourhood of $x$ missing $K$.

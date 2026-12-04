@@ -1,0 +1,1 @@
+The compilation is a step-by-step simulation, and the same pattern is used for every translation in this chapter. A small example shows what a basic machine looks like and how it carries out an arithmetic operation on the binary codes of chapter 1.

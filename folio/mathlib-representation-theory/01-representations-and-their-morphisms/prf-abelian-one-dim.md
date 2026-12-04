@@ -1,0 +1,1 @@
+When $G$ is commutative each $\rho(g)$ commutes with the action, so it is an intertwining map and hence a scalar by the previous theorem. Then every line in $V$ is a subrepresentation, and irreducibility forces $V$ to be a line.

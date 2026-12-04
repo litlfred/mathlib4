@@ -1,0 +1,1 @@
+With these [adjunctions](../mathlib-category-theory/index.html#term-adjunction), a character of a large [group](../mathlib-algebra/index.html#term-group) can be computed from characters of its [subgroups](../mathlib-group-theory/index.html#term-subgroup). The modules of this thread define induction and coinduction and prove the three statements above.

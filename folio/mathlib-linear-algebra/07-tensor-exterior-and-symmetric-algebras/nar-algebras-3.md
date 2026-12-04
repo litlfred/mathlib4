@@ -1,0 +1,1 @@
+The modules of this thread construct the tensor [algebra](../mathlib-algebra/index.html#term-algebra), the free algebra on a [module](../mathlib-algebra/index.html#term-module); the symmetric algebra, the free commutative algebra, which is a [polynomial ring](../mathlib-algebra/index.html#term-polynomial); and the exterior algebra, together with their gradings and bases.

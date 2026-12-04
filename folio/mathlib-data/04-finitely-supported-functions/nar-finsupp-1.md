@@ -1,0 +1,1 @@
+[Polynomials](../mathlib-algebra/index.html#term-polynomial), linear combinations and monomials are all functions that vanish at all but finitely many points. Mathlib gives this common structure one definition, which stores the support so that sums over it are :refterm[finite]{#set-finite}.

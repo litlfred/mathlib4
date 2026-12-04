@@ -1,0 +1,1 @@
+The convex hull of finitely many points is the image of a standard simplex, the space of probability vectors on the points. The topology of these simplices therefore controls the topology of every polytope, and the next two theorems record that they are compact and connected.

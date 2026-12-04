@@ -1,0 +1,1 @@
+Transfinite constructions keep going by taking [limits](../mathlib-category-theory/index.html#term-limit), and a function that commutes with these limits must eventually catch up with its argument. Normal functions, strictly increasing and [continuous](../mathlib-topology/index.html#term-continuous), always have fixed points above any given :refterm[ordinal]{#ordinal}.

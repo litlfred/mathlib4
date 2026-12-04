@@ -1,0 +1,1 @@
+The Sierpiński space is the prototype of the non-Hausdorff spaces that algebraic geometry needs, treated in the third thread of this chapter. The modules of this thread build closure, interior, bases and the [lattice](../mathlib-order/index.html#term-lattice) of topologies on one set.

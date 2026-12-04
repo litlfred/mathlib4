@@ -1,0 +1,1 @@
+In the $p$-adic integers Hensel's lemma decides which integers have square roots, as the example below shows, and it is the basic tool for solving equations $p$-adically. The modules of this thread treat filtrations, Rees [algebras](../mathlib-algebra/index.html#term-algebra), adic completion and Henselian [rings](../mathlib-algebra/index.html#term-ring).

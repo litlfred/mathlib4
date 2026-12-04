@@ -1,0 +1,1 @@
+The modules of this thread define affine spaces, affine maps and subspaces, affine combinations, barycentric coordinates and simplices, and prove Ceva's theorem on the concurrence of lines through the vertices of a triangle.

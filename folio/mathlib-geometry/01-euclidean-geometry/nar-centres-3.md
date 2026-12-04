@@ -1,0 +1,1 @@
+The identity determines the orthocentre from the circumcentre and the centroid, and it degenerates in the most symmetric case. A right triangle shows the other extreme, in which the orthocentre has moved to a vertex.

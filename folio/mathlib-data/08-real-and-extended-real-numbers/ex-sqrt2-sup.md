@@ -1,0 +1,1 @@
+The set $S = \{x \in \mathbb R \mid x^2 < 2\}$ is [nonempty](../mathlib-basic/index.html#term-nonempty) and bounded above by $2$, so it has a least upper bound $s$. Comparing $s$ with $s \pm \varepsilon$ shows $s^2 = 2$. Over $\mathbb Q$ the corresponding set has no least upper bound, by the irrationality of $\sqrt 2$ in chapter 7, which is exactly the failure of completeness.

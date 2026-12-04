@@ -1,0 +1,1 @@
+The zero-one law says that tail events are trivial but not which of the two values they take. For the event that infinitely many :refterm[independent]{#independent} events occur, the second Borel–Cantelli lemma decides: it happens almost surely when the probabilities have an infinite sum.

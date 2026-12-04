@@ -1,0 +1,1 @@
+Epimorphisms of sheaves are subtle in general, since surjectivity need only hold after refining by a covering. For :refterm[condensed]{#condensed} sets the extremally disconnected spaces remove this subtlety, because their coverings split.

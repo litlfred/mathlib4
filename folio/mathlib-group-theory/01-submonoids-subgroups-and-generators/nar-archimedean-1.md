@@ -1,0 +1,1 @@
+Two [group](../mathlib-algebra/index.html#term-group) structures on the same set can be compatible with each other, and the compatibility is surprisingly restrictive. The Eckmann–Hilton argument shows that the interchange law alone forces the two operations to coincide and to be commutative, without any assumption of associativity or inverses.

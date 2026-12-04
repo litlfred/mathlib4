@@ -1,0 +1,1 @@
+Induction on the construction of $f$. Projections and successor are short list programs; composition evaluates the inner functions into a list and feeds it to the outer one; primitive recursion and unbounded search are expressed by the fixed-point combinator, which repeats a body until a flag in the result says to stop.

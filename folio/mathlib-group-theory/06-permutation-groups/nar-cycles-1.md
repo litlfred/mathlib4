@@ -1,0 +1,1 @@
+The finer structure of a permutation is its decomposition into disjoint cycles. The lengths of the cycles form its cycle type, and conjugation only relabels the points in the cycles, so the cycle type is a complete invariant for conjugacy.

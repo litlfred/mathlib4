@@ -1,0 +1,1 @@
+If $n$ guests leave their hats and the hats are returned at random, the probability that nobody receives their own hat is $d_n/n!$, which is $1/2$ for $n = 2$, $1/3$ for $n = 3$, $3/8$ for $n = 4$ and $11/30$ for $n = 5$. It converges to $e^{-1} \approx 0.3679$, and very quickly: for $n \ge 1$, $d_n$ is the integer nearest to $n!/e$.

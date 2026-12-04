@@ -1,0 +1,10 @@
+- E. Artin, *Galois Theory*. Notre Dame Mathematical Lectures 2, 1942.
+- N. Bourbaki, *Algèbre*, chapitre V. Masson 1981.
+- D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd ed. Wiley 2004.
+- I. M. Isaacs, Roots of [polynomials](../mathlib-algebra/index.html#term-polynomial) in algebraic extensions of [fields](../mathlib-algebra/index.html#term-field). *Amer. Math. Monthly* 87 (1980), 543–544.
+- S. Lang, *Algebra*, revised 3rd ed. Graduate Texts in Mathematics 211, Springer 2002.
+- R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed. Cambridge University Press 1997.
+- J. S. Milne, *Fields and Galois Theory*. Course notes, 2022.
+- M. Rosenlicht, Integration in finite terms. *Amer. Math. Monthly* 79 (1972), 963–972.
+- E. Steinitz, Algebraische Theorie der Körper. *J. reine angew. Math.* 137 (1910), 167–309.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

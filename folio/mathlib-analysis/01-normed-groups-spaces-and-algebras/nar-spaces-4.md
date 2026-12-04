@@ -1,0 +1,1 @@
+Extending functionals without increasing their norm means the dual space separates points, so a vector is zero exactly when every functional kills it. That is what makes duality arguments work, from the double-dual embedding to the weak topologies of chapter 2.

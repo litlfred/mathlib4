@@ -1,0 +1,1 @@
+The proof uses only the first two terms of the characteristic function, which is why the Gaussian appears universally. For coin tossing the theorem is de Moivre's normal approximation to the binomial, which the example below evaluates numerically.

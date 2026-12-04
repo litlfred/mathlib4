@@ -1,0 +1,1 @@
+The algebraic closure is essential, since otherwise an :refterm[ideal]{#ideal} can be proper while its zero set is empty, as the example below shows over the [real numbers](../mathlib-data/index.html#term-real). The modules of this thread prove normalisation, the Nullstellensatz, and Zariski's main theorem for quasi-finite [algebras](../mathlib-algebra/index.html#term-algebra).

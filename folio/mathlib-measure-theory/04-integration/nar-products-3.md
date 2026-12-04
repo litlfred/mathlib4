@@ -1,0 +1,1 @@
+Fubini's theorem together with the change of variables formula of the next thread gives the classical computation of the Gaussian integral, which underlies the normal distribution of the [probability volume](../mathlib-probability/index.html).

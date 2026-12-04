@@ -1,0 +1,1 @@
+The unit and inverse laws are proved the same way, so the :refterm[fundamental groupoid]{#fundamental-groupoid} is a groupoid. Its automorphism [groups](../mathlib-algebra/index.html#term-group) are the fundamental groups, and the groupoid structure explains at once how these groups depend on the choice of base point.

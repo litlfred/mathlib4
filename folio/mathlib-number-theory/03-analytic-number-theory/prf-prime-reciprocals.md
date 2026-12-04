@@ -1,0 +1,1 @@
+Erdős's argument: if the series converged, there would be $k$ with $\sum_{p > k} 1/p < 1/2$. For large $N$, at most $N/2$ of the integers up to $N$ have a prime factor larger than $k$, while those whose prime factors are all at most $k$ are of the form $a b^2$ with $a$ squarefree, at most $2^k \sqrt N$ of them. For $N$ large $N/2 + 2^k \sqrt N < N$, a contradiction.

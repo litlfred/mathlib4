@@ -1,0 +1,1 @@
+The bound is obtained from estimates of the series for sine and cosine, and the same files refine it to several decimal places. Lambert's theorem goes further and shows that $\pi$ is not a ratio of integers.

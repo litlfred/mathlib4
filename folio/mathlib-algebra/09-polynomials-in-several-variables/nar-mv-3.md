@@ -1,0 +1,1 @@
+This universal property is how Mathlib defines evaluation, substitution and renaming of variables, each as the :refterm[algebra]{#algebra} map with prescribed values on the variables. A small evaluation shows it at work.

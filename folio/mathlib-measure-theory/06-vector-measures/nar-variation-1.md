@@ -1,0 +1,1 @@
+A vector :refterm[measure]{#measure} with values in a Banach space has a size of its own, the variation, the smallest positive measure dominating its norm. The modules of this thread define it, use it to integrate against vector measures, and relate measures on the line to functions of bounded variation.

@@ -1,0 +1,1 @@
+Conjugation reflects the plane in the :refterm[real]{#real} axis, and multiplying a number by its conjugate gives the square of its length. This identity is how Mathlib inverts :refterm[complex numbers]{#complex} and makes them a [field](../mathlib-algebra/index.html#term-field).

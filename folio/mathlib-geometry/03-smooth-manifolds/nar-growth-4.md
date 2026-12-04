@@ -1,0 +1,1 @@
+Growth bounds pass to [subgroups](../mathlib-group-theory/index.html#term-subgroup) and quotients, which is how one reduces the study of growth to that of simpler [groups](../mathlib-algebra/index.html#term-group). The modules of this thread evaluate words, define the word metric and prove the growth bounds.

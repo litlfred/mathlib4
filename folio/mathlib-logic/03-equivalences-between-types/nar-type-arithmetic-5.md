@@ -1,0 +1,1 @@
+[Finite types](../mathlib-data/index.html#term-fintype) have their own permutations, of which the most basic is the cyclic rotation of $\{0, \dots, n-1\}$. It is used to reindex tuples and to relate appending an element at the end with inserting it at the front.

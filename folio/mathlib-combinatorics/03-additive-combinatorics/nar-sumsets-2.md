@@ -1,0 +1,1 @@
+The Ruzsa distance $\log \frac{|A - B|}{\sqrt{|A||B|}}$ satisfies the triangle inequality by this theorem. Iterated sums and differences of a set with small doubling are controlled by the Plünnecke–Ruzsa inequality, whose modern proof by Petridis is a short induction.

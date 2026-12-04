@@ -1,0 +1,1 @@
+So étale morphisms are exactly the smooth ones with zero-dimensional fibres, and they form the covers of the étale topology of chapter 6. The modules of this thread define flat, smooth, unramified, étale and weakly étale morphisms.

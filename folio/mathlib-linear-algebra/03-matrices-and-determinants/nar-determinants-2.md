@@ -1,0 +1,1 @@
+The Leibniz formula $\det A = \sum_\sigma \operatorname{sgn}(\sigma) \prod_i A_{\sigma(i), i}$ makes sense over every [commutative ring](../mathlib-algebra/index.html#term-commutative-ring), and its main property is that it converts the product of matrices into the product of numbers. That property is what makes the :refterm[determinant]{#determinant} an invariant of linear maps.

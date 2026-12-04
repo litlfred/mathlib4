@@ -1,0 +1,1 @@
+New ordered sets are built from old ones by a small set of constructions: the dual, which reverses the order, products and lexicographic products, sums, subtypes, and orders pulled back along [injective](../mathlib-logic/index.html#term-injective) maps. The modules of this thread provide these constructions and the instances that carry the order classes through them.

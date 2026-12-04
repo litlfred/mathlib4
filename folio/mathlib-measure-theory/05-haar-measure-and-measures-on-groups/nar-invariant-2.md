@@ -1,0 +1,1 @@
+Haar's existence proof constructs such a :refterm[measure]{#measure} by comparing how many translates of a small open set are needed to cover a [compact set](../mathlib-topology/index.html#term-compact-set). The defining property is invariance, which Mathlib states on preimages so that it applies to every measurable set.

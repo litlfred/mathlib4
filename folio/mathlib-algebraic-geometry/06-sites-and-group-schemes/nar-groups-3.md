@@ -1,0 +1,1 @@
+Proper [group](../mathlib-algebra/index.html#term-group) :refterm[schemes]{#scheme} behave very differently from :refterm[affine]{#affine-scheme} ones. The rigidity of maps from a product of proper varieties forces them to be commutative, which explains the name abelian variety.

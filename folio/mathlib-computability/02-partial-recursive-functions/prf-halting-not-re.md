@@ -1,0 +1,1 @@
+The halting set is the domain of $c \mapsto \mathrm{eval}\, c\, n$, which is partial computable by the universal function. If its complement were also enumerable, Post's theorem would make halting computable, contradicting the halting theorem.

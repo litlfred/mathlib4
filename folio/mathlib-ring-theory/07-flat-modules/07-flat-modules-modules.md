@@ -1,0 +1,19 @@
+The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.
+
+| Module | Subject | Lean |
+|---|---|---|
+| :defterm[`Mathlib.RingTheory.Flat.Basic`]{#mod-mathlib-ringtheory-flat-basic} | Flat modules | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/Basic.html) |
+| :defterm[`Mathlib.RingTheory.Flat.CategoryTheory`]{#mod-mathlib-ringtheory-flat-categorytheory} | Tensoring with a flat module is an exact functor | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/CategoryTheory.html) |
+| :defterm[`Mathlib.RingTheory.Flat.Domain`]{#mod-mathlib-ringtheory-flat-domain} | Flat modules in domains | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/Domain.html) |
+| :defterm[`Mathlib.RingTheory.Flat.Equalizer`]{#mod-mathlib-ringtheory-flat-equalizer} | Base change along flat modules preserves equalizers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/Equalizer.html) |
+| :defterm[`Mathlib.RingTheory.Flat.EquationalCriterion`]{#mod-mathlib-ringtheory-flat-equationalcriterion} | The equational criterion for flatness | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/EquationalCriterion.html) |
+| :defterm[`Mathlib.RingTheory.Flat.FaithfullyFlat.Algebra`]{#mod-mathlib-ringtheory-flat-faithfullyflat-algebra} | Properties of faithfully flat algebras | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/FaithfullyFlat/Algebra.html) |
+| :defterm[`Mathlib.RingTheory.Flat.FaithfullyFlat.Basic`]{#mod-mathlib-ringtheory-flat-faithfullyflat-basic} | Faithfully flat modules | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/FaithfullyFlat/Basic.html) |
+| :defterm[`Mathlib.RingTheory.Flat.FaithfullyFlat.Descent`]{#mod-mathlib-ringtheory-flat-faithfullyflat-descent} | Properties satisfying faithfully flat descent for rings | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/FaithfullyFlat/Descent.html) |
+| :defterm[`Mathlib.RingTheory.Flat.IsBaseChange`]{#mod-mathlib-ringtheory-flat-isbasechange} | Lemmas about `IsBaseChange` under exact sequences | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/IsBaseChange.html) |
+| :defterm[`Mathlib.RingTheory.Flat.Localization`]{#mod-mathlib-ringtheory-flat-localization} | Flatness and localization | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/Localization.html) |
+| :defterm[`Mathlib.RingTheory.Flat.LocallyFree`]{#mod-mathlib-ringtheory-flat-locallyfree} | A finite flat module `M` is locally free if `rankAtStalk M` is constant | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/LocallyFree.html) |
+| :defterm[`Mathlib.RingTheory.Flat.Rank`]{#mod-mathlib-ringtheory-flat-rank} | Results for the rank of a finite flat algebra | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/Rank.html) |
+| :defterm[`Mathlib.RingTheory.Flat.Stability`]{#mod-mathlib-ringtheory-flat-stability} | Flatness is stable under composition and base change | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/Stability.html) |
+| :defterm[`Mathlib.RingTheory.Flat.Tensor`]{#mod-mathlib-ringtheory-flat-tensor} | Flat modules | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/Tensor.html) |
+| :defterm[`Mathlib.RingTheory.Flat.TorsionFree`]{#mod-mathlib-ringtheory-flat-torsionfree} | Relationships between flatness and torsionfreeness. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Flat/TorsionFree.html) |

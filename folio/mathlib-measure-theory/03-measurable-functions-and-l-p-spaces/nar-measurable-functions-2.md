@@ -1,0 +1,1 @@
+Egorov's theorem is the measure-theoretic form of Littlewood's principle that almost-everywhere convergent sequences are nearly uniformly convergent. The modules below define simple and strongly measurable functions, the classes up to null sets, and the other modes of convergence.

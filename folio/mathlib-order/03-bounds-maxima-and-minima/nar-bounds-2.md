@@ -1,0 +1,1 @@
+Uniqueness justifies the notation $\sup s$, but existence is a separate question, and the supremum need not belong to the set. The open unit interval shows this, and its rational analogue shows that existence itself can fail.

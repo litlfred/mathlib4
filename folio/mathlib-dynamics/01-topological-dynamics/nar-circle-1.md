@@ -1,0 +1,1 @@
+Circle maps are the first case where dynamics is fully classified by one number. Lift an orientation-preserving map of the circle to the [real](../mathlib-data/index.html#term-real) line; the average displacement per step exists and is the same for every starting point, so it measures how fast the map turns the circle.

@@ -1,0 +1,1 @@
+The handshaking lemma is the first instance of a parity argument, and it already has consequences for walks through a graph, as the next thread shows. The modules of this thread define graphs, their homomorphisms and subgraphs and the standard constructions on them.

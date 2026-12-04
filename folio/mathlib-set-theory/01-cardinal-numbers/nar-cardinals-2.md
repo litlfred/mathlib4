@@ -1,0 +1,1 @@
+For this comparison to be an order, two injections in opposite directions must give a bijection. This is not obvious for infinite sets, where the injections need not be inverse to each other, and it is the content of the Schröder–Bernstein theorem.

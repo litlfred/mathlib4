@@ -1,0 +1,1 @@
+Rank–nullity is the most used dimension count in mathematics: it says that a linear map loses exactly as many dimensions in its [kernel](../mathlib-probability/index.html#term-kernel) as it fails to reach in its image. Its first application is to systems of linear equations.

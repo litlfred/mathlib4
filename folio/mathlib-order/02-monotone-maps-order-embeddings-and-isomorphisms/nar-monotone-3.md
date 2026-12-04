@@ -1,0 +1,1 @@
+The modules of this thread define :refterm[monotone]{#monotone}, antitone and strictly monotone maps, prove that they compose and restrict well, and relate monotonicity of a function to monotonicity of its values on a sequence.

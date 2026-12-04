@@ -1,0 +1,1 @@
+The Riesz–Markov–Kakutani theorem identifies :refterm[measures]{#measure} with functionals and so lets duality arguments of the [analysis volume](../mathlib-analysis/index.html) produce measures. The modules of this thread construct the :refterm[Bochner integral]{#bochner-integral} and prove its properties on sets, sums and averages.

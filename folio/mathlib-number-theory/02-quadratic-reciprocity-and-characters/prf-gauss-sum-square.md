@@ -1,0 +1,1 @@
+Expanding $g^2$ and substituting $y = tx$ gives $\sum_{t} \chi(t) \sum_{x \neq 0} \psi(x(1 + t))$. The inner sum is $|\mathbb{F}| - 1$ when $t = -1$ and $-1$ otherwise, because $\psi$ is primitive, and $\sum_t \chi(t) = 0$ because $\chi$ is nontrivial. What remains is $\chi(-1)\,|\mathbb{F}|$.

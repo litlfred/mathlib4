@@ -1,0 +1,1 @@
+The :refterm[modules]{#module} below develop ordered :refterm[monoids]{#monoid}, :refterm[rings]{#ring} and :refterm[fields]{#field} in the generality these inequalities need, so that the same lemma serves the natural numbers, the rationals and the [reals](../mathlib-data/index.html#term-real).

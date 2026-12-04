@@ -1,0 +1,1 @@
+The Gamma function connects to the Beta function, the Gaussian integral and the Mellin transform of chapter 11. The modules below prove log-convexity, the reflection formula and Bohr–Mollerup uniqueness.

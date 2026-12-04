@@ -1,0 +1,1 @@
+Uniqueness lets one speak of the :refterm[limit]{#limit}, but it says nothing about existence. Existence reduces to two shapes: every limit can be built from a product and an equalizer, which turns a general question into two special ones.

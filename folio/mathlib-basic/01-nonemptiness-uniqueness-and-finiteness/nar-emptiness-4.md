@@ -1,0 +1,1 @@
+The two cases behave very differently under the formation of function types. A short calculation shows how the dichotomy determines the number of functions between two types, the first place where the size of a type controls a construction.

@@ -1,0 +1,1 @@
+The defining property says that a [ring](../mathlib-algebra/index.html#term-ring) map inverting the multiplicative set factors through the :refterm[localisation]{#localization}, and that every element of the localisation is a fraction with denominator in the set. The factorisation is then unique, which is the universal property used in practice.

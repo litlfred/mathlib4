@@ -1,0 +1,1 @@
+Write $C = D^*$. Taking duals reverses inclusion, so the inclusion $D \subseteq (D^*)^*$ from the double dual theorem gives $((D^*)^*)^* \subseteq D^*$, while the double dual theorem applied to $D^*$ gives the reverse inclusion. Hence $(C^*)^* = ((D^*)^*)^* = D^* = C$; the triple dual equals the single dual for any set.

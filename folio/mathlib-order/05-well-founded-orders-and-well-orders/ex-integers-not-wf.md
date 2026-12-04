@@ -1,0 +1,1 @@
+The sequence $0, -1, -2, \dots$ descends forever in $\mathbb{Z}$, so the usual order of the integers is not well-founded, and the set of negative integers has no least element. The order $0, 1, -1, 2, -2, \dots$ by absolute value with ties broken by sign is a well-order of $\mathbb{Z}$ of type $\omega$, so whether a set is well-ordered depends on the order, not only on the set.

@@ -1,0 +1,1 @@
+Lebesgue :refterm[measure]{#measure} is characterised by its invariance under translation, and the same idea applies to any locally compact [group](../mathlib-algebra/index.html#term-group): one asks for a nonzero measure, finite on [compact sets](../mathlib-topology/index.html#term-compact-set) and positive on open sets, invariant under left translation.

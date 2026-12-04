@@ -1,0 +1,1 @@
+Distributivity gives $0 \cdot b = (0+0)b = 0b + 0b$, so $0 \cdot b = 0$. Then $ab + (-a)b = (a + (-a))b = 0$, so $(-a)b = -(ab)$, and likewise $a(-b) = -(ab)$. Hence $(-a)(-b) = -(a(-b)) = -(-(ab)) = ab$.

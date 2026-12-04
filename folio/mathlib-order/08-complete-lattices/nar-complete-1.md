@@ -1,0 +1,1 @@
+A :refterm[complete lattice]{#complete-lattice} has suprema and infima of all subsets, not only of pairs. Power sets, :refterm[lattices]{#lattice} of [subgroups](../mathlib-group-theory/index.html#term-subgroup) and lattices of open sets are complete, and the [real](../mathlib-data/index.html#term-real) line becomes complete after adding $\pm\infty$.

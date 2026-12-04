@@ -1,0 +1,1 @@
+Expanding $d \circ d$ gives the sum of $(-1)^{i+j} d_i d_j$ over all pairs. The simplicial identity $d_i d_{j} = d_{j-1} d_i$ for $i < j$ pairs each term with $i < j$ with a term with $i \ge j$ of opposite sign, so the sum vanishes. Mathlib performs this cancellation with an explicit involution on the index set (`Finset.sum_involution`).

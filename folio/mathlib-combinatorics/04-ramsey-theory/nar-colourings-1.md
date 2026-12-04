@@ -1,0 +1,1 @@
+Ramsey theory shows that every finite colouring of a large enough structure contains a monochromatic copy of a prescribed substructure. The Hales–Jewett theorem is the most general such result for arithmetic structures, phrased for words over a finite alphabet.

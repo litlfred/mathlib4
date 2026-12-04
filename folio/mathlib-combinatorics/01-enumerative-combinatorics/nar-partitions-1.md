@@ -1,0 +1,1 @@
+A partition of an integer writes it as an unordered sum of positive parts. Partitions have no simple closed count, but their generating functions are infinite products, and identities between products become bijections between kinds of partitions.

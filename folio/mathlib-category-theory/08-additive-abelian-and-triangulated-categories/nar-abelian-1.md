@@ -1,0 +1,1 @@
+Homological algebra needs a setting with [kernels](../mathlib-probability/index.html#term-kernel), cokernels and exactness that behaves like [modules](../mathlib-algebra/index.html#term-module) over a [ring](../mathlib-algebra/index.html#term-ring). An :refterm[abelian category]{#abelian-category} is that setting, stated through universal properties alone.

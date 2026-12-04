@@ -1,0 +1,1 @@
+The coercion to sets is [injective](../mathlib-logic/index.html#term-injective), so a substructure is determined by its elements. This gives an extensionality principle parallel to the one for :refterm[function-like]{#dfun-like} types, and it is how two substructures are shown to be equal.

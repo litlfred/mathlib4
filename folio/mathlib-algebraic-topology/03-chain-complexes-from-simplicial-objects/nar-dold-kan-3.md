@@ -1,0 +1,1 @@
+The correspondence turns questions about simplicial abelian [groups](../mathlib-algebra/index.html#term-group) into questions about chain complexes and back again. Its most famous application builds spaces with a single non-trivial homotopy group from complexes with a single non-zero term.

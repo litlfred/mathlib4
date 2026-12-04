@@ -1,0 +1,1 @@
+Combining the isosceles theorem at all three vertices with the angle sum determines the angles of the most symmetric triangle, and the law of cosines gives the same value independently, a useful check that the conventions agree.

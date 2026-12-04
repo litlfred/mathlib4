@@ -1,0 +1,1 @@
+A presheaf assigns data to each open set or each object of a site, and a sheaf is a presheaf whose local data glue uniquely. Turning a presheaf into the best approximating sheaf is the basic construction of the theory.

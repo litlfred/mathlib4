@@ -1,0 +1,1 @@
+A prime of $\mathbb{Z}$ factors in the [ring](../mathlib-algebra/index.html#term-ring) of integers of a :refterm[number field]{#number-field}, and it ramifies when a prime factor occurs with multiplicity greater than one. The ramified primes are exactly those dividing the discriminant, and Minkowski showed that the discriminant of a proper extension is never a unit.

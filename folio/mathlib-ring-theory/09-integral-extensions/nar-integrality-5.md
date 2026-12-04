@@ -1,0 +1,1 @@
+Lying over and going up show that an integral extension has the same Krull dimension as its base, a fact used in chapter 12. The modules of this thread define :refterm[integral elements]{#integral-element} and [algebras](../mathlib-algebra/index.html#term-algebra), integral closures and integrally closed domains, and prove the going-down theorem for integrally closed domains.

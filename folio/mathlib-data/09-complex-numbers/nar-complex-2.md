@@ -1,0 +1,1 @@
+Because a :refterm[complex number]{#complex} is a pair of :refterm[reals]{#real}, equality and linear algebra over $\mathbb R$ reduce to the plane $\mathbb R^2$. This identification is the bridge between complex numbers and plane geometry.

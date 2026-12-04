@@ -1,0 +1,1 @@
+From the cosines of the three angles one can compute their sum, and the result is the theorem that distinguishes Euclidean geometry from the spherical and hyperbolic geometries in which the angle sum is larger or smaller than $\pi$.

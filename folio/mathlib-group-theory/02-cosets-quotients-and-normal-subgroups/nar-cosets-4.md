@@ -1,0 +1,1 @@
+The modules of this thread define cosets, the index and double cosets, prove that :refterm[subgroups]{#subgroup} of small index are normal, and treat complements and coverings of a [group](../mathlib-algebra/index.html#term-group) by finitely many cosets.

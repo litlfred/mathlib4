@@ -1,0 +1,1 @@
+Rado's principle reduces an infinite colouring problem to all of its finite subproblems at once. Its best-known application is to colourings of infinite graphs, and the same argument extends Hall's theorem of chapter 1 to infinite families of [finite sets](../mathlib-data/index.html#term-finset).

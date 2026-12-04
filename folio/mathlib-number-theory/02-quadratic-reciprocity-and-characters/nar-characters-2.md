@@ -1,0 +1,1 @@
+For the quadratic character this computes $g^2 = \pm p$, and comparing $g^{q-1}$ with the Frobenius automorphism modulo $q$ gives a proof of quadratic reciprocity. The example below evaluates the Gauss sum for the prime five, where it equals $\sqrt 5$.

@@ -1,0 +1,1 @@
+In the set of [nonempty](../mathlib-basic/index.html#term-nonempty) proper subsets of $\{1, 2, 3\}$ ordered by inclusion, the three two-element subsets are maximal, since nothing in the set lies above them, but none is greatest, since none contains the others. A greatest element is always the unique maximal element, and in a linear order the two notions coincide.

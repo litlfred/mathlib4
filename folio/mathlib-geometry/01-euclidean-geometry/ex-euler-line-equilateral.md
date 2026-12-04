@@ -1,0 +1,1 @@
+For an equilateral triangle the circumcentre, centroid and orthocentre coincide, so the formula $H = O + 3(G - O)$ holds with $G = O$ and the Euler line is not determined. For a right triangle the orthocentre is the vertex of the right angle and the circumcentre is the midpoint of the hypotenuse, and the Euler line is the median from the right angle.

@@ -1,0 +1,1 @@
+The :refterm[real numbers]{#real} are the setting of analysis. Mathlib constructs them from the rational numbers by completion, so that every property of the reals is proved rather than assumed, and the construction fixes the arithmetic used by every later volume.

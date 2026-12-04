@@ -1,0 +1,1 @@
+The example is the reason uniform convergence and equicontinuity are studied separately from pointwise notions. The modules below develop them on function spaces, leading to the Arzelà–Ascoli theorem of chapter 10.

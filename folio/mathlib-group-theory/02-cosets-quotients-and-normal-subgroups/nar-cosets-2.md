@@ -1,0 +1,1 @@
+Lagrange's theorem is the source of every divisibility argument in finite group theory, including the theorem on orders of elements in chapter 1. For a chain of :refterm[subgroups]{#subgroup} the indices multiply, so that indices can be computed one step at a time.

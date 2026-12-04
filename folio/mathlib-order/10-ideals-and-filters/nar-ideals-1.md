@@ -1,0 +1,1 @@
+[Ideals](../mathlib-ring-theory/index.html#term-ideal) are the dual notion of :refterm[filters]{#filter}, families closed downward and under finite joins, and in a distributive :refterm[lattice]{#lattice} the [prime ideals](../mathlib-ring-theory/index.html#term-prime-ideal) separate elements. The separation theorem is the lattice form of the prime ideal theorem of ring theory.

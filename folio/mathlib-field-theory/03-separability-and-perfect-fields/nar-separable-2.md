@@ -1,0 +1,1 @@
+Coprimality with the derivative is equivalent to having distinct roots in a splitting [field](../mathlib-algebra/index.html#term-field), because a multiple root is a common root of $f$ and $f'$. For irreducible [polynomials](../mathlib-algebra/index.html#term-polynomial) the criterion becomes very simple.

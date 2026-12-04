@@ -1,0 +1,1 @@
+The modules of this thread prove the structure of finite [fields](../mathlib-algebra/index.html#term-field) and their extensions, construct Galois fields, study [polynomial](../mathlib-algebra/index.html#term-polynomial) functions, traces and [valuations](../mathlib-ring-theory/index.html#term-valuation), and prove the Chevalley–Warning theorem.

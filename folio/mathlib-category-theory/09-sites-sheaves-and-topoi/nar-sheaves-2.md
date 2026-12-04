@@ -1,0 +1,1 @@
+Because sheafification is a left adjoint, by chapter 5 it preserves colimits, and cokernels and images of sheaves are computed by sheafifying the presheaf ones. The constant presheaf shows why the step is needed.

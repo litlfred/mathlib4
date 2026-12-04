@@ -1,0 +1,1 @@
+The defining relations make the symbol $m \otimes n$ bilinear in $m$ and $n$, and nothing more. The universal property expresses this precisely, and it is the only property of the construction used in practice.

@@ -1,0 +1,25 @@
+The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.
+
+| Module | Subject | Lean |
+|---|---|---|
+| :defterm[`Mathlib.Topology.Covering.AddCircle`]{#mod-mathlib-topology-covering-addcircle} | Covering maps involving `AddCircle` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Covering/AddCircle.html) |
+| :defterm[`Mathlib.Topology.Covering.Basic`]{#mod-mathlib-topology-covering-basic} | Covering Maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Covering/Basic.html) |
+| :defterm[`Mathlib.Topology.Covering.Deck`]{#mod-mathlib-topology-covering-deck} | Deck transformations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Covering/Deck.html) |
+| :defterm[`Mathlib.Topology.Covering.FundamentalGroupCircle`]{#mod-mathlib-topology-covering-fundamentalgroupcircle} | The fundamental group of the circle | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Covering/FundamentalGroupCircle.html) |
+| :defterm[`Mathlib.Topology.Covering.Quotient`]{#mod-mathlib-topology-covering-quotient} | Covering maps to quotients by free and properly discontinuous group actions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Covering/Quotient.html) |
+| :defterm[`Mathlib.Topology.Homotopy.Affine`]{#mod-mathlib-topology-homotopy-affine} | Affine homotopy between two continuous maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/Affine.html) |
+| :defterm[`Mathlib.Topology.Homotopy.Basic`]{#mod-mathlib-topology-homotopy-basic} | Homotopy between functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/Basic.html) |
+| :defterm[`Mathlib.Topology.Homotopy.Contractible`]{#mod-mathlib-topology-homotopy-contractible} | Contractible spaces | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/Contractible.html) |
+| :defterm[`Mathlib.Topology.Homotopy.Equiv`]{#mod-mathlib-topology-homotopy-equiv} | Homotopy equivalences between topological spaces | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/Equiv.html) |
+| :defterm[`Mathlib.Topology.Homotopy.HSpaces`]{#mod-mathlib-topology-homotopy-hspaces} | H-spaces | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/HSpaces.html) |
+| :defterm[`Mathlib.Topology.Homotopy.HomotopyGroup`]{#mod-mathlib-topology-homotopy-homotopygroup} | `n`th homotopy group | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/HomotopyGroup.html) |
+| :defterm[`Mathlib.Topology.Homotopy.Lifting`]{#mod-mathlib-topology-homotopy-lifting} | The homotopy lifting property for covering maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/Lifting.html) |
+| :defterm[`Mathlib.Topology.Homotopy.LocallyContractible`]{#mod-mathlib-topology-homotopy-locallycontractible} | Strongly locally contractible spaces | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/LocallyContractible.html) |
+| :defterm[`Mathlib.Topology.Homotopy.Path`]{#mod-mathlib-topology-homotopy-path} | Homotopy between paths | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/Path.html) |
+| :defterm[`Mathlib.Topology.Homotopy.Product`]{#mod-mathlib-topology-homotopy-product} | Product of homotopies | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/Product.html) |
+| :defterm[`Mathlib.Topology.Homotopy.TopCat.Basic`]{#mod-mathlib-topology-homotopy-topcat-basic} | Homotopies between morphisms in `TopCat` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/TopCat/Basic.html) |
+| :defterm[`Mathlib.Topology.Homotopy.TopCat.Path`]{#mod-mathlib-topology-homotopy-topcat-path} | Paths between points of an object of `TopCat` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/TopCat/Path.html) |
+| :defterm[`Mathlib.Topology.Homotopy.TopCat.ToSSet`]{#mod-mathlib-topology-homotopy-topcat-tosset} | The singular simplicial set functor preserves homotopies | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/TopCat/ToSSet.html) |
+| :defterm[`Mathlib.Topology.Homotopy.TopCat.ZerothHomotopy`]{#mod-mathlib-topology-homotopy-topcat-zerothhomotopy} | `ZerothHomotopy` and connected components of `TopCat.toSSet.obj X` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homotopy/TopCat/ZerothHomotopy.html) |
+| :defterm[`Mathlib.Topology.Path`]{#mod-mathlib-topology-path} | Paths in topological spaces | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Path.html) |
+| :defterm[`Mathlib.Topology.Subpath`]{#mod-mathlib-topology-subpath} | Subpaths and concatenation of paths | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Subpath.html) |

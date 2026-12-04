@@ -1,0 +1,1 @@
+On $[0, 2\pi]$ let $s(A) = \int_A \sin x \, dx$. This is a signed :refterm[measure]{#measure}. A Hahn decomposition is $P = [0, \pi]$ and $N = (\pi, 2\pi]$, and the Jordan parts are $s^+(A) = \int_A \max(\sin x, 0) \, dx$ and $s^-(A) = \int_A \max(-\sin x, 0) \, dx$. Their sum, the total variation $|s|$, has total mass $4$, while $s$ of the whole interval is $0$.

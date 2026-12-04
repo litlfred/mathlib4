@@ -1,0 +1,1 @@
+The second step removes repetitions. A :refterm[finite set]{#finset} is a :refterm[multiset]{#multiset} in which every element occurs at most once, so the operations on :refterm[finite]{#set-finite} sets are inherited from multisets and lists and remain computable.

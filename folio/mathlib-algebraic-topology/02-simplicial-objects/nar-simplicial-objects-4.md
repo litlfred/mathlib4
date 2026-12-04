@@ -1,0 +1,1 @@
+The second is the Čech nerve of a morphism with a section, which is the :refterm[simplicial object]{#simplicial-object} behind descent theory and the Čech complex of a covering, and where the section itself provides the extra degeneracy.

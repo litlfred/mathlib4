@@ -1,0 +1,1 @@
+The growth is easy to see in the first rows, which are addition, multiplication and exponentiation in disguise, followed by towers of exponentials. The example below computes them and shows how quickly the values leave any practical range.

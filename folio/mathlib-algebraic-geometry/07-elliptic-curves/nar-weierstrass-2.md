@@ -1,0 +1,1 @@
+Different Weierstrass equations can describe isomorphic curves, related by changes of variables that preserve the form of the equation. The $j$-invariant is a function of the coefficients that does not see these changes.

@@ -1,0 +1,1 @@
+Ergodic theory needs invariant [measures](../mathlib-measure-theory/index.html#term-measure), and the first question is whether they exist. For a [continuous map](../mathlib-topology/index.html#term-continuous) of a compact space they always do, by averaging point masses along an orbit and taking a weak [limit](../mathlib-category-theory/index.html#term-limit).

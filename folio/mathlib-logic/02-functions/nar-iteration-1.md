@@ -1,0 +1,1 @@
+A function from a type to itself can be applied repeatedly, and the resulting sequence of iterates is the subject of dynamics. The first question is how iteration interacts with a map relating two such systems.

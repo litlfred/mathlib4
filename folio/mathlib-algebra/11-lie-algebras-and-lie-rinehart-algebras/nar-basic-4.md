@@ -1,0 +1,1 @@
+It also holds for the commutator $xy - yx$ in any associative :refterm[ring]{#ring}, which is the main source of Lie :refterm[algebras]{#algebra}, including the Lie algebras of matrices behind every linear Lie :refterm[group]{#group}.

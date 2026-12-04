@@ -1,0 +1,1 @@
+Each coset $gK$ of $K$ in $G$ is a union of cosets $gkH$ of $H$, and the cosets of $H$ inside $gK$ are in bijection with the cosets of $H$ in $K$ via left multiplication by $g$. So the cosets of $H$ in $G$ are counted as the number of cosets of $K$ times the number of cosets of $H$ in $K$.

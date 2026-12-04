@@ -1,0 +1,1 @@
+Localising at a prime therefore produces a local [ring](../mathlib-algebra/index.html#term-ring) whose primes are those contained in the given one, which explains the name. The :refterm[localisations]{#localization} of the integers, worked out below, include the rationals and the rings with denominators prime to a given prime.

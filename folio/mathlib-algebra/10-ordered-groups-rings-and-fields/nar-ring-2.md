@@ -1,0 +1,1 @@
+Expanding $(a - b)^2 \geq 0$ gives the inequality. Applying it coordinate by coordinate to two suitably scaled vectors and summing leads to the Cauchy–Schwarz inequality, the most used inequality in analysis and geometry.

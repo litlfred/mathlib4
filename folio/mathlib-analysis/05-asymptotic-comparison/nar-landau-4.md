@@ -1,0 +1,1 @@
+Statements of this kind are the language of Taylor expansions, derivatives and the Stirling estimate later in the volume. The modules below develop the calculus of $O$, $o$ and $\sim$ along arbitrary [filters](../mathlib-order/index.html#term-filter).

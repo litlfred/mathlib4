@@ -1,0 +1,1 @@
+A manifold is a space that looks locally like a model space, and the first step is to record the local identifications. Mathlib separates this topological data, an atlas of charts, from the condition that makes calculus possible.

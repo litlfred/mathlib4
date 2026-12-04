@@ -1,0 +1,1 @@
+Density says which functions can be approximated; compactness says which families of functions have convergent subsequences. The answer, equicontinuity together with pointwise boundedness, is the Arzelà–Ascoli theorem.

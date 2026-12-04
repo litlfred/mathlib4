@@ -1,0 +1,1 @@
+Every element of $F(S)$ is a product of generators and their inverses, and a homomorphism is determined by its values on generators, which gives uniqueness. Existence is the construction of `FreeGroup.lift`, which sends a word to the corresponding product in $H$ and is well defined because cancelling $s s^{-1}$ does not change that product.

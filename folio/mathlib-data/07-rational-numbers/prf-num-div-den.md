@@ -1,0 +1,1 @@
+The division of integers in $\mathbb Q$ normalises $\operatorname{num}(q)/\operatorname{den}(q)$ by the greatest common divisor of numerator and denominator. Since these are coprime by the definition of $q$, normalisation does nothing and returns $q$. The second claim is the extensionality of the structure, the coprimality proof being unique.

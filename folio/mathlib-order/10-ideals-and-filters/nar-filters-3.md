@@ -1,0 +1,1 @@
+Ultrafilters are the maximal proper :refterm[filters]{#filter}, which decide every subset. :refterm[Zorn's lemma]{#zorn} from chapter 6 shows that every proper filter extends to one, and this gives nonprincipal ultrafilters, which cannot be described explicitly.

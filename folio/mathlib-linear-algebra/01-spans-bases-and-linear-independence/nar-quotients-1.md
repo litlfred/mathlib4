@@ -1,0 +1,1 @@
+Linear maps transport the structure studied so far, and every linear map $f : V \to W$ comes with two subspaces, its [kernel](../mathlib-probability/index.html#term-kernel) in $V$ and its image in $W$. The first isomorphism theorem identifies $V/\ker f$ with the image, and in finite dimension this becomes a count of dimensions.

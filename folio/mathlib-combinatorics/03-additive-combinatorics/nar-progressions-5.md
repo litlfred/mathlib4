@@ -1,0 +1,1 @@
+Behrend's bound remains essentially the best lower bound, while the upper bounds were improved by Kelley and Meka in 2023. The modules of this thread define progression-free sets and corners and prove Roth's and Behrend's theorems.

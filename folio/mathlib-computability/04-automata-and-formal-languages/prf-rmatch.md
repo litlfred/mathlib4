@@ -1,0 +1,1 @@
+The derivative $\partial_a P$ is defined by structural recursion so that its language is the left quotient $a^{-1} L(P)$; the cases of union, concatenation and star use the test for the empty word. Induction on $x$ then gives $x \in L(P)$ if and only if $\varepsilon \in L(\partial_x P)$.

@@ -1,0 +1,1 @@
+A stochastic process in [continuous](../mathlib-topology/index.html#term-continuous) time needs a framework of information flow: filtrations, processes adapted to them, and random times whose occurrence can be decided from the past. The modules of this thread provide it, together with tools to compare processes through their finite-dimensional laws and their paths.

@@ -1,0 +1,1 @@
+This Leibniz rule is what makes [representations](../mathlib-representation-theory/index.html#term-representation) of Lie :refterm[algebras]{#algebra} compatible with the bracket. Representations, [ideals](../mathlib-ring-theory/index.html#term-ideal), solvability and root systems are developed in the threads below, which describe the :refterm[modules]{#module} that carry them.

@@ -1,0 +1,1 @@
+Both sides equal twice the area of the triangle divided by $d(p_1, p_2)$. Mathlib proves the vector form $\sin \angle(x, y) \|y\| = \sin \angle(x, x - y)\|x - y\|$, after expressing $\sin \angle(x, y) \|x\|\|y\|$ as $\sqrt{\|x\|^2\|y\|^2 - \langle x, y\rangle^2}$, an expression that is unchanged when $y$ is replaced by $x - y$.

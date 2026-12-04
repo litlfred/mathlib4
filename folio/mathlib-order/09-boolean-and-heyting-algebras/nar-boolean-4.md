@@ -1,0 +1,1 @@
+The laws that relate complements to the :refterm[lattice]{#lattice} operations are those of De Morgan. In a Heyting algebra the pseudocomplement satisfies the first of them, and in a :refterm[Boolean algebra]{#boolean-algebra} both of them hold.

@@ -1,0 +1,1 @@
+Fourier analysis also relies on the [integration theory](../mathlib-measure-theory/index.html#chap:04-integration) of the measure-theory volume. The modules below build the transform on the circle and on inner-product spaces, inversion, Poisson summation and the finite case.

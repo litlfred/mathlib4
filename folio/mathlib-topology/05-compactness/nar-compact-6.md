@@ -1,0 +1,1 @@
+Combining the last two results answers the question left open in chapter 2, when a :refterm[continuous]{#continuous} bijection is a homeomorphism. Compactness of the domain and the :refterm[Hausdorff]{#hausdorff} property of the target are enough.

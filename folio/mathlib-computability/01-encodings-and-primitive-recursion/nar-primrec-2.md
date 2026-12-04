@@ -1,0 +1,1 @@
+Mathlib states this definition twice, once for functions on vectors of natural numbers and once for functions between encodable types, and the two have to be reconciled before results can be moved between them. They agree, which is the first theorem of the chapter.

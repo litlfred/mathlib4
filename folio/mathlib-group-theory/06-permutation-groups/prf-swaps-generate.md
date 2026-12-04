@@ -1,0 +1,1 @@
+Induct on the number of points a permutation $\sigma$ moves. If $\sigma(x) = y \ne x$, then $(x\ y)\sigma$ fixes $x$ and every point fixed by $\sigma$, so it moves fewer points and is a product of transpositions by induction; then so is $\sigma$.

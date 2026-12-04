@@ -1,0 +1,1 @@
+Much of what is true about :refterm[polynomials]{#polynomial} is controlled by their degree, the largest power of the variable that occurs. Over a :refterm[ring]{#ring} without zero divisors, degrees add under multiplication.

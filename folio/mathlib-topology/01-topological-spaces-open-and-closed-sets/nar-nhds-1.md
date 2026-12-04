@@ -1,0 +1,1 @@
+Open sets are global objects, while convergence is local, so one wants a description of the topology from the point of view of each point. Neighbourhoods supply it, and the first result says that they determine the topology completely.

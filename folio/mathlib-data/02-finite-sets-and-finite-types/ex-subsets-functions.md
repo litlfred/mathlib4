@@ -1,0 +1,1 @@
+A subset of $\alpha$ is the same as its indicator function $\alpha \to \{0, 1\}$, so the count of functions gives $2^{|\alpha|}$ subsets, agreeing with the count of subsets of a :refterm[finite set]{#finset}. Mathlib records this agreement as `Fintype.card_set`, and it is the :refterm[finite]{#set-finite} shadow of Cantor's theorem of chapter 1, since $2^n > n$.

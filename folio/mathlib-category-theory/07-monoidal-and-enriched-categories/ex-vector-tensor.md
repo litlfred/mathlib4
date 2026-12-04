@@ -1,0 +1,1 @@
+For vector spaces $U, V, W, Z$ there are five bracketings of $U \otimes V \otimes W \otimes Z$ and two ways to go from $((U \otimes V) \otimes W) \otimes Z$ to $U \otimes (V \otimes (W \otimes Z))$ using associators. The pentagon axiom says they agree, and coherence says no further checks are ever needed, however many factors.

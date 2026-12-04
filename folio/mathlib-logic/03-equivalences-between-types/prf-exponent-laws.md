@@ -1,0 +1,1 @@
+A function on $\alpha \oplus \beta$ is determined by its restrictions to the two summands, and any pair of functions glues by case analysis; the two constructions are inverse by the computation rules of the sum type. For products, currying and uncurrying are inverse by the computation rules of pairs.

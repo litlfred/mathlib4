@@ -1,0 +1,1 @@
+:refterm[Groups]{#group}, :refterm[rings]{#ring} and :refterm[modules]{#module} each form a [category](../mathlib-category-theory/index.html#term-category), and the free constructions of earlier chapters are left adjoints to forgetful [functors](../mathlib-category-theory/index.html#term-functor). The group case shows the pattern.

@@ -1,0 +1,1 @@
+The theorem is the standard way to prove that two :refterm[measures]{#measure} agree, or that a property holds for all measurable sets: check it on a $\pi$-system of generators and verify that it survives complements and disjoint unions. The example shows it at work on the [real](../mathlib-data/index.html#term-real) line.

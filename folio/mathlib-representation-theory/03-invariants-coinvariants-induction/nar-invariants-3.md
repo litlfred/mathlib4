@@ -1,0 +1,1 @@
+Coinvariants are the dual notion, the largest trivial quotient. The modules of this thread define both, show that they are adjoint to the trivial-action [functor](../mathlib-category-theory/index.html#term-functor) on opposite sides, and prepare them as the degree-zero parts of cohomology and homology in chapter 4.

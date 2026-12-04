@@ -1,0 +1,1 @@
+A flow generalises iteration to [continuous](../mathlib-topology/index.html#term-continuous) time, and the natural question about a flow is where orbits end up. The $\omega$-limit set collects the accumulation points of an orbit as time goes to infinity; in a compact space, as in the [topology volume](../mathlib-topology/index.html), it cannot be empty.

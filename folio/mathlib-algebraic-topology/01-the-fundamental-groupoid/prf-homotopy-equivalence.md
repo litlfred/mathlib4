@@ -1,0 +1,1 @@
+If $f \colon X \to Y$ and $g \colon Y \to X$ are inverse up to homotopy, then $\pi_1(g) \circ \pi_1(f) = \pi_1(g \circ f)$ is naturally isomorphic to $\pi_1(\mathrm{id}) = \mathrm{id}$ by the previous theorem, and likewise in the other order. These two natural isomorphisms are the unit and counit of an equivalence.

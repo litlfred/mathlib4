@@ -1,0 +1,1 @@
+Programs in the intermediate language are then compiled to stack machines, with numbers stored in binary on the stacks and the remaining work stored as a continuation. The compiled machine halts with the same result as the program.

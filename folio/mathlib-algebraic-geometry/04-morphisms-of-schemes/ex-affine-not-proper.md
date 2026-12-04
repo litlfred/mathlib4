@@ -1,0 +1,1 @@
+The structure morphism $\mathbb A^1_k \to \operatorname{Spec} k$ is not proper: the point $1/t$ of $\mathbb A^1$ over $k((t))$ does not extend over $k[[t]]$, since $1/t$ is not in $k[[t]]$. In $\mathbb P^1_k$ the same point is $[1 : t]$ in homogeneous coordinates, which does extend, and the extension passes through the point at infinity.

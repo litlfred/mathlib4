@@ -1,0 +1,1 @@
+Localising at a prime produces a local [ring](../mathlib-algebra/index.html#term-ring), a ring with a single :refterm[maximal ideal]{#maximal-ideal} whose quotient is the residue [field](../mathlib-algebra/index.html#term-field). Local rings are where most of commutative algebra is done, because Nakayama's lemma and linear algebra over the residue field are available there.

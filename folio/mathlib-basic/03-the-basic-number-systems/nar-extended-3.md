@@ -1,0 +1,1 @@
+The price of adjoining infinity is a set of conventions for arithmetic with it. Addition with infinity gives infinity, and multiplication by infinity gives infinity except for the factor zero, as the following theorem states.

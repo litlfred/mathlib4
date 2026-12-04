@@ -1,0 +1,1 @@
+Dirichlet's theorem gives infinitely many fractions $p/q$ with $|\xi - p/q| < 1/q^2$ when $\xi$ is irrational. The continued fraction expansion produces them explicitly, and Legendre showed that it produces every approximation that is better by a factor of two.

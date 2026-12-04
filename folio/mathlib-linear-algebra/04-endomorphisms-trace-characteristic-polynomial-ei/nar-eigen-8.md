@@ -1,0 +1,1 @@
+The modules of this thread define characteristic and [minimal polynomials](../mathlib-field-theory/index.html#term-minimal-polynomial), eigenvalues, eigenspaces and generalised eigenspaces, and prove that over an algebraically closed [field](../mathlib-algebra/index.html#term-field) the generalised eigenspaces :refterm[span]{#span} the space.

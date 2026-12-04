@@ -1,0 +1,1 @@
+Compactness needs a way of combining many models into one. The ultraproduct of a family of :refterm[structures]{#structure} takes their product and identifies sequences that agree on a set of indices belonging to an ultrafilter, and Łoś proved that it satisfies exactly the sentences true in almost all factors.

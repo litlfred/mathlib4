@@ -1,0 +1,1 @@
+The Clifford algebra of a :refterm[quadratic form]{#quadratic-form}, whose universal property was proved in chapter 7, carries the geometry of the form into an [algebra](../mathlib-algebra/index.html#term-algebra), and its units contain a double cover of the orthogonal [group](../mathlib-algebra/index.html#term-group) of the form.

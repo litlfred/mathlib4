@@ -1,0 +1,1 @@
+With :refterm[functors]{#functor} and :refterm[natural transformations]{#nat-trans} in hand, functors between two fixed :refterm[categories]{#category} form a category of their own. Equivalences, comma categories and Kan extensions, the subjects of the next threads, are all defined inside such functor categories.

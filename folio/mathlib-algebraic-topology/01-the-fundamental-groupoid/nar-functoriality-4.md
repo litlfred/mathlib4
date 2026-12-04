@@ -1,0 +1,1 @@
+Together with the computation of the circle in the [topology volume](../mathlib-topology/index.html), the product formula determines the fundamental [group](../mathlib-algebra/index.html#term-group) of the torus, as the example below shows. The modules of this thread construct the induced [functors](../mathlib-category-theory/index.html#term-functor) and the product isomorphisms.

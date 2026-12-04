@@ -1,0 +1,1 @@
+The modules of this thread construct free [groups](../mathlib-algebra/index.html#term-group) by reduced words, characterise them by their universal property, prove the Nielsen–Schreier theorem, and define presented and finitely presented groups and free [commutative groups](../mathlib-algebra/index.html#term-commutative-group).

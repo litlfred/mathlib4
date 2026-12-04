@@ -1,0 +1,1 @@
+Linear algebra over a :refterm[field]{#field} and the theory of abelian :refterm[groups]{#group} turn out to be the same subject at different levels of generality: an abelian group on which a :refterm[ring]{#ring} acts. That is a :refterm[module]{#module}.

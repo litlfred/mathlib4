@@ -1,0 +1,1 @@
+The Hopkins–Levitzki theorem places Artinian [rings](../mathlib-algebra/index.html#term-ring) at the bottom of the dimension scale studied in chapter 12. The modules of this thread define finitely generated and finitely presented modules and [algebras](../mathlib-algebra/index.html#term-algebra), Noetherian and Artinian rings, length, Jacobson rings and Nakayama's lemma.

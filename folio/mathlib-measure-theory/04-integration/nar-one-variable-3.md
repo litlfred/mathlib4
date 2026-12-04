@@ -1,0 +1,1 @@
+Change of variables gives polar coordinates, the volumes of balls and the Gaussian integral, and the contour integrals of the modules below give the complex analysis of the [analysis volume](../mathlib-analysis/index.html). This thread contains the interval integral, improper integrals and integrals along curves.

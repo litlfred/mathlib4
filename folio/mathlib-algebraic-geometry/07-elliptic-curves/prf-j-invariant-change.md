@@ -1,0 +1,1 @@
+A direct computation shows that the change of variables scales $c_4$ by $u^{-4}$ and $\Delta$ by $u^{-12}$ (`WeierstrassCurve.variableChange_c₄`, `WeierstrassCurve.variableChange_Δ`), and the translations $r, s, t$ leave both unchanged. The quotient $c_4^3/\Delta$ is therefore scaled by $u^{-12}/u^{-12} = 1$.

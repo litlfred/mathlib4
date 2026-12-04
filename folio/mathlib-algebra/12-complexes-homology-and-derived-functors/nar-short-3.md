@@ -1,0 +1,1 @@
+Applied degree by degree to a short exact sequence of chain complexes, the snake lemma produces connecting maps between homology :refterm[groups]{#group}, and with them the long exact sequence of homology, the main computational tool of the subject.

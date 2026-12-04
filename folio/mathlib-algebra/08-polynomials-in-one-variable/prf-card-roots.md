@@ -1,0 +1,1 @@
+If $a$ is a root, the factor theorem gives $p = (X-a)q$, and by the degree formula $\deg q = \deg p - 1$. Every other root $b$ of $p$ satisfies $(b - a)q(b) = 0$, hence $q(b) = 0$ because there are no zero divisors. Induction on the degree finishes the proof.

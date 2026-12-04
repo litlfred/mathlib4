@@ -1,0 +1,1 @@
+Let $p$ be the least prime factor of $n! + 1$, which exists because $n! + 1 \ge 2$. If $p < n$, then $p$ divides $n!$, and dividing both $n!$ and $n! + 1$ it would divide $1$, which is impossible. So $p \ge n$.

@@ -1,0 +1,1 @@
+In the [analysis volume](../mathlib-analysis/index.html) the same argument gives the open mapping theorem and the uniform boundedness principle, and in descriptive set theory it shows that typical :refterm[continuous]{#continuous} functions are nowhere differentiable. The modules below prove the theorem in its various settings.

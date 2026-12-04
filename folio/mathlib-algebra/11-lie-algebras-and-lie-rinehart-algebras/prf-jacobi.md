@@ -1,0 +1,1 @@
+Mathlib takes as axiom the Leibniz form $[x,[y,z]] = [[x,y],z] + [y,[x,z]]$ (`leibniz_lie`), which says that $[x, -]$ is a derivation. Rewriting it with antisymmetry $[a,b] = -[b,a]$ gives the cyclic form above.

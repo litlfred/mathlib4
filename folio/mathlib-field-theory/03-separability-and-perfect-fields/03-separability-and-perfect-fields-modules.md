@@ -1,0 +1,18 @@
+The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.
+
+| Module | Subject | Lean |
+|---|---|---|
+| :defterm[`Mathlib.FieldTheory.IsPerfectClosure`]{#mod-mathlib-fieldtheory-isperfectclosure} | `IsPerfectClosure` predicate | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/IsPerfectClosure.html) |
+| :defterm[`Mathlib.FieldTheory.IsSepClosed`]{#mod-mathlib-fieldtheory-issepclosed} | Separably Closed Field | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/IsSepClosed.html) |
+| :defterm[`Mathlib.FieldTheory.Perfect`]{#mod-mathlib-fieldtheory-perfect} | Perfect fields and rings | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Perfect.html) |
+| :defterm[`Mathlib.FieldTheory.PerfectClosure`]{#mod-mathlib-fieldtheory-perfectclosure} | The perfect closure of a characteristic `p` ring | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/PerfectClosure.html) |
+| :defterm[`Mathlib.FieldTheory.PurelyInseparable.AdjoinPthRoots`]{#mod-mathlib-fieldtheory-purelyinseparable-adjoinpthroots} | The extension adjoining all `p`-th roots to a field of characteristic `p` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/PurelyInseparable/AdjoinPthRoots.html) |
+| :defterm[`Mathlib.FieldTheory.PurelyInseparable.Basic`]{#mod-mathlib-fieldtheory-purelyinseparable-basic} | Basic results about purely inseparable extensions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/PurelyInseparable/Basic.html) |
+| :defterm[`Mathlib.FieldTheory.PurelyInseparable.Exponent`]{#mod-mathlib-fieldtheory-purelyinseparable-exponent} | The exponent of purely inseparable extensions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/PurelyInseparable/Exponent.html) |
+| :defterm[`Mathlib.FieldTheory.PurelyInseparable.PerfectClosure`]{#mod-mathlib-fieldtheory-purelyinseparable-perfectclosure} | Basic results about relative perfect closure | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/PurelyInseparable/PerfectClosure.html) |
+| :defterm[`Mathlib.FieldTheory.PurelyInseparable.Tower`]{#mod-mathlib-fieldtheory-purelyinseparable-tower} | Tower law for purely inseparable extensions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/PurelyInseparable/Tower.html) |
+| :defterm[`Mathlib.FieldTheory.Separable`]{#mod-mathlib-fieldtheory-separable} | Separable polynomials | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/Separable.html) |
+| :defterm[`Mathlib.FieldTheory.SeparableClosure`]{#mod-mathlib-fieldtheory-separableclosure} | Separable closure | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/SeparableClosure.html) |
+| :defterm[`Mathlib.FieldTheory.SeparableDegree`]{#mod-mathlib-fieldtheory-separabledegree} | Separable degree | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/SeparableDegree.html) |
+| :defterm[`Mathlib.FieldTheory.SeparablyGenerated`]{#mod-mathlib-fieldtheory-separablygenerated} | Separably generated extensions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/SeparablyGenerated.html) |
+| :defterm[`Mathlib.FieldTheory.TranscendentalSeparable`]{#mod-mathlib-fieldtheory-transcendentalseparable} | Transcendental separable extensions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/FieldTheory/TranscendentalSeparable.html) |

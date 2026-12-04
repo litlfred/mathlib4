@@ -1,0 +1,1 @@
+Most statements about :refterm[finitely supported functions]{#finsupp} are proved by building them from single nonzero values. This is the analogue for functions of the induction on insertion for :refterm[finite sets]{#finset} in chapter 2.

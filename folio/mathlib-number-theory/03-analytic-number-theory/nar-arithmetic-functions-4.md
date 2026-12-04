@@ -1,0 +1,1 @@
+The divergence is the first quantitative statement about the density of primes, and the Euler product of the next thread explains it: the product over primes equals the harmonic series, which diverges. The modules of this thread define the [ring](../mathlib-algebra/index.html#term-ring) of arithmetic functions, the classical examples, Abel summation and Chebyshev's bounds.

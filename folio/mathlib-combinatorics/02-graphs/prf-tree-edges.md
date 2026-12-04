@@ -1,0 +1,1 @@
+Fix a root. In a tree each vertex other than the root has a unique path to the root, and the first edge of that path assigns to it an edge. The assignment is a bijection between the non-root vertices and the edges: every edge is assigned to its endpoint farther from the root, and uniqueness of paths makes this endpoint well defined.

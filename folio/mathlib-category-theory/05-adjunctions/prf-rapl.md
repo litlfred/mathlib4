@@ -1,0 +1,1 @@
+A cone over $G \circ D$ with vertex $X$ corresponds, under the :refterm[adjunction]{#adjunction} bijection, to a cone over $D$ with vertex $F(X)$. Such cones factor uniquely through the :refterm[limit]{#limit} $L$ of $D$, and transporting back gives the unique factorisation through $G(L)$.

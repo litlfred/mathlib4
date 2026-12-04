@@ -1,0 +1,1 @@
+Applied to the average of $n$ :refterm[independent]{#independent} variables, whose variance is $\sigma^2/n$, Chebyshev's inequality gives the weak law. The strong law asserts more, convergence for almost every sequence of outcomes, and Etemadi showed that pairwise independence and integrability suffice.

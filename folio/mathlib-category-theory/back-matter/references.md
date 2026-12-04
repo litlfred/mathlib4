@@ -1,0 +1,14 @@
+- D. A. Buchsbaum, Exact :refterm[categories]{#category} and duality. *Trans. AMS* 80 (1955), 1–34.
+- S. Eilenberg and S. Mac Lane, General theory of natural equivalences. *Trans. AMS* 58 (1945), 231–294.
+- P. Freyd, *:refterm[Abelian Categories]{#abelian-category}*. Harper and Row 1964.
+- A. Grothendieck, Sur quelques points d'algèbre homologique. *Tôhoku Math. J.* 9 (1957), 119–221.
+- A. Joyal and R. Street, Braided tensor categories. *Adv. Math.* 102 (1993), 20–78.
+- D. M. Kan, Adjoint :refterm[functors]{#functor}. *Trans. AMS* 87 (1958), 294–329.
+- T. Leinster, *Basic Category Theory*. Cambridge 2014; arXiv:1612.09375.
+- J. Lurie, *Higher Topos Theory*. Princeton 2009.
+- S. Mac Lane, Natural associativity and commutativity. *Rice Univ. Studies* 49 (1963), 28–46.
+- S. Mac Lane, *Categories for the Working Mathematician*, 2nd ed. Springer GTM 5, 1998.
+- B. Mitchell, The full imbedding theorem. *Amer. J. Math.* 86 (1964), 619–637.
+- E. Riehl, *Category Theory in Context*. Dover 2016.
+- The Stacks Project, stacks.math.columbia.edu.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

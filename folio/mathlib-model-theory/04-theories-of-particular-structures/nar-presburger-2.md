@@ -1,0 +1,1 @@
+In one variable a semilinear set is a finite union of arithmetic progressions, so the definable subsets of $\mathbb{N}$ are eventually periodic. The example works out a few of them and shows that the primes are not among them.

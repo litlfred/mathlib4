@@ -1,0 +1,1 @@
+Forms can be symmetric, as the dot product is, or alternating, as the :refterm[determinant]{#determinant} of a pair of plane vectors is, and over the complex numbers one also needs forms that are conjugate-linear in one variable. The modules of this thread develop bilinear and sesquilinear forms, orthogonality, nondegeneracy and isometries.

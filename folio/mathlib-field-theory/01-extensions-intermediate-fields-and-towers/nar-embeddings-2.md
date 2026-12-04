@@ -1,0 +1,1 @@
+Artin's lemma is one half of the fundamental theorem of Galois theory in chapter 4: it says that every finite [group](../mathlib-algebra/index.html#term-group) of automorphisms is the full Galois group of the extension over its fixed [field](../mathlib-algebra/index.html#term-field). The simplest instance is complex conjugation.

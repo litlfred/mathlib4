@@ -1,0 +1,1 @@
+Mathlib's proof uses [filters](../mathlib-order/index.html#term-filter): a set is compact when every ultrafilter on it converges to a point of it. An ultrafilter on the product projects to an ultrafilter on each factor, which converges by compactness of the factor, and a family converges in the product exactly when each coordinate does.

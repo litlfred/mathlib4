@@ -1,0 +1,17 @@
+The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.
+
+| Module | Subject | Lean |
+|---|---|---|
+| :defterm[`Mathlib.Analysis.BoxIntegral.Basic`]{#mod-mathlib-analysis-boxintegral-basic} | Integrals of Riemann, Henstock-Kurzweil, and McShane | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Basic.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.Box.Basic`]{#mod-mathlib-analysis-boxintegral-box-basic} | Rectangular boxes in `ℝⁿ` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Box/Basic.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.Box.SubboxInduction`]{#mod-mathlib-analysis-boxintegral-box-subboxinduction} | Induction on subboxes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Box/SubboxInduction.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.DivergenceTheorem`]{#mod-mathlib-analysis-boxintegral-divergencetheorem} | Divergence integral for Henstock-Kurzweil integral | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/DivergenceTheorem.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.Integrability`]{#mod-mathlib-analysis-boxintegral-integrability} | McShane integrability vs Bochner integrability | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Integrability.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.Partition.Additive`]{#mod-mathlib-analysis-boxintegral-partition-additive} | Box additive functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Partition/Additive.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.Partition.Basic`]{#mod-mathlib-analysis-boxintegral-partition-basic} | Partitions of rectangular boxes in `ℝⁿ` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Partition/Basic.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.Partition.Filter`]{#mod-mathlib-analysis-boxintegral-partition-filter} | Filters used in box-based integrals | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Partition/Filter.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.Partition.Measure`]{#mod-mathlib-analysis-boxintegral-partition-measure} | Box-additive functions defined by measures | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Partition/Measure.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.Partition.Split`]{#mod-mathlib-analysis-boxintegral-partition-split} | Split a box along one or more hyperplanes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Partition/Split.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.Partition.SubboxInduction`]{#mod-mathlib-analysis-boxintegral-partition-subboxinduction} | Induction on subboxes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Partition/SubboxInduction.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.Partition.Tagged`]{#mod-mathlib-analysis-boxintegral-partition-tagged} | Tagged partitions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/Partition/Tagged.html) |
+| :defterm[`Mathlib.Analysis.BoxIntegral.UnitPartition`]{#mod-mathlib-analysis-boxintegral-unitpartition} | Unit Partition | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/BoxIntegral/UnitPartition.html) |

@@ -1,0 +1,1 @@
+The nonzero residues modulo $p$ form a [group](../mathlib-algebra/index.html#term-group) under multiplication of order $p - 1$, because $\mathbb{Z}/p$ is a [field](../mathlib-algebra/index.html#term-field). By Lagrange's theorem the order of $a$ in this group divides $p - 1$, so $a^{p-1} = 1$.

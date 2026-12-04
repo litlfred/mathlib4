@@ -1,0 +1,1 @@
+Both maps are :refterm[monotone]{#monotone} and land in the stated intervals. For $x \in [a \sqcap b, a]$, modularity gives $(x \sqcup b) \sqcap a = x \sqcup (b \sqcap a) = x$, since $x \le a$, and dually $(y \sqcap a) \sqcup b = y$ for $y \in [b, a \sqcup b]$. So the maps are mutually inverse.

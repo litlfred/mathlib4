@@ -1,0 +1,1 @@
+If neither holds, $T \cup \{\varphi\}$ and $T \cup \{\neg\varphi\}$ both have models. They are infinite, so by Löwenheim–Skolem each has a model of cardinality $\kappa$. These two models of $T$ are isomorphic by hypothesis, but one satisfies $\varphi$ and the other does not.

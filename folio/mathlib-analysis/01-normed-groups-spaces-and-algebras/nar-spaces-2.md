@@ -1,0 +1,1 @@
+Mathlib asks only for the inequality $\|cx\| \le |c|\,\|x\|$, and equality follows by applying it to $c^{-1}$. One vector space can carry many norms, and the example compares three on the plane that turn out to define the same topology.

@@ -1,0 +1,1 @@
+The definition is designed so that :refterm[faces]{#cone-face} are exactly the parts of a cone that cannot be reached from its interior. The first theorem makes this precise in the language of extreme sets used in Krein–Milman type arguments.

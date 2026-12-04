@@ -1,0 +1,1 @@
+The LYM inequality is sharper than Sperner's bound, because it weights each set by the size of its layer, and it shows that families mixing several layers are smaller than a full middle layer, as the example checks.

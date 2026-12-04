@@ -1,0 +1,1 @@
+Subrings, quotients, :refterm[fields]{#field} and characteristic, treated in the threads below, all build on the definition of a :refterm[ring]{#ring} and its homomorphisms, and the :refterm[modules]{#module} that carry them are described there.

@@ -1,0 +1,7 @@
+- N. Bourbaki, *Théorie des ensembles*. Hermann 1970; Springer 2006.
+- N. Bourbaki, *Algèbre*, chapitres I à III. Hermann 1970; Springer 2007.
+- N. Bourbaki, *Topologie générale*, chapitres I à IV. Hermann 1971; Springer 2007.
+- O. Hölder, Die Axiome der Quantität und die Lehre vom Mass. *Berichte über die Verhandlungen der Königlich Sächsischen Gesellschaft der Wissenschaften zu Leipzig* 53 (1901), 1–64.
+- W. Rudin, *Principles of Mathematical Analysis*, third edition. McGraw-Hill 1976.
+- A. Baanen, Use and abuse of instance parameters in the Lean mathematical library. *ITP 2022*, 4:1–4:20.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

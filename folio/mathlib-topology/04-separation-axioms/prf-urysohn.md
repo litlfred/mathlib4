@@ -1,0 +1,1 @@
+Normality lets one insert an open set with closure between any closed set and an open set containing it. Repeating this for every dyadic rational $r \in [0,1]$ gives open sets $U_r$ with $\overline{U_r} \subseteq U_{r'}$ for $r < r'$, and $f(x) = \inf\{r : x \in U_r\}$ is the required function.

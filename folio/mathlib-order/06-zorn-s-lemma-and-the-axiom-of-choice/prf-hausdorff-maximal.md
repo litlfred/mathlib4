@@ -1,0 +1,1 @@
+The chains containing the given chain, ordered by inclusion, satisfy the hypothesis of :refterm[Zorn's lemma]{#zorn}, because the union of a chain of chains is a chain. A maximal element of this family is a maximal chain.

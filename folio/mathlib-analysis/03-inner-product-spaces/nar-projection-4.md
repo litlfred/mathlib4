@@ -1,0 +1,1 @@
+The Riesz [representation](../mathlib-representation-theory/index.html#term-representation) gives every bounded operator an adjoint and underlies the Lax–Milgram theorem. The modules of this thread build adjoints, projections onto subspaces and reproducing-kernel spaces on these two results.

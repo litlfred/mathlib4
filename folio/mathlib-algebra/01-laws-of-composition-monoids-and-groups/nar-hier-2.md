@@ -1,0 +1,1 @@
+Most :refterm[monoids]{#monoid} of interest have more structure. When every element can be undone by another, the monoid is a :refterm[group]{#group}, the structure that [measures](../mathlib-measure-theory/index.html#term-measure) symmetry, from permutations of a [finite set](../mathlib-data/index.html#term-finset) to the rotations of space.

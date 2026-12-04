@@ -1,0 +1,1 @@
+A triangle has many centres, each the common point of three lines defined symmetrically by the vertices, and the first is the centre of the circle through the three vertices. Mathlib constructs it for simplices of any dimension, and characterises it by equal distances.

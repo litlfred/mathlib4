@@ -1,0 +1,1 @@
+With $x = p_1 - p_2$ and $y = p_3 - p_2$ as before, $\|x - y\|^2 = \|x\|^2 + \|y\|^2 - 2\langle x, y \rangle$, and by definition of the angle $\langle x, y\rangle = \|x\|\|y\| \cos \angle(x, y)$. If $x$ or $y$ is zero, both sides agree because the product term vanishes.

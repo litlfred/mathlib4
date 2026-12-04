@@ -1,0 +1,1 @@
+To connect the [ring](../mathlib-algebra/index.html#term-ring) with congruences one needs to know when an integer becomes zero in it. The answer is that the [kernel](../mathlib-probability/index.html#term-kernel) of the reduction map is exactly the set of multiples of $n$.

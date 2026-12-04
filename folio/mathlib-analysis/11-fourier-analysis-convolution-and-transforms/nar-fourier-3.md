@@ -1,0 +1,1 @@
+Parseval's identity turns computations of integrals into sums of Fourier coefficients. The sawtooth function, whose coefficients are $1/n$ up to a constant, is the standard example and leads to a classical evaluation.

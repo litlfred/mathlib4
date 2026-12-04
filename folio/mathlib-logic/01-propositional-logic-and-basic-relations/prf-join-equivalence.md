@@ -1,0 +1,1 @@
+Joinability is reflexive and symmetric for any relation. Transitivity is where confluence is used: if $b, c$ have a common reduct $d$ and $c, e$ have a common reduct $d'$, then $c \to^* d$ and $c \to^* d'$, so by the Church–Rosser theorem $d$ and $d'$ have a common reduct, which is then a common reduct of $b$ and $e$.

@@ -1,0 +1,1 @@
+The continued fraction of $\sqrt 2$ is $[1; 2, 2, 2, \ldots]$, with convergents $1, 3/2, 7/5, 17/12, 41/29, \ldots$. Each satisfies $|\sqrt 2 - p/q| < 1/(2q^2)$, and by Legendre's theorem every fraction this close is one of them. The numerators and denominators solve $p^2 - 2q^2 = \pm 1$, the Pell equation of chapter 1.

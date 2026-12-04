@@ -1,0 +1,1 @@
+"Minus times minus is plus" was stated as a rule by Brahmagupta (628) and debated well into the nineteenth century. The proof above, from the distributive law alone, is the one given in modern :refterm[algebra]{#algebra} texts (e.g. Lang, *Algebra*, chap. II); it explains why the rule must hold in any number system that keeps distributivity.

@@ -1,0 +1,10 @@
+- K. S. Brown, *Cohomology of [Groups](../mathlib-algebra/index.html#term-group)*. Graduate Texts in Mathematics 87, Springer 1982.
+- J. Commelin, *Tannaka duality for finite groups*. Bachelor thesis, Leiden 2012.
+- C. W. Curtis and I. Reiner, *Representation Theory of Finite Groups and Associative [Algebras](../mathlib-algebra/index.html#term-algebra)*. Wiley 1962.
+- W. Fulton and J. Harris, *Representation Theory: A First Course*. Graduate Texts in Mathematics 129, Springer 1991.
+- D. Hilbert, Die Theorie der algebraischen Zahlkörper. *Jahresber. Deutsch. Math.-Verein.* 4 (1897), 175–546.
+- H. Maschke, Beweis des Satzes, dass diejenigen endlichen linearen Substitutionsgruppen, in welchen einige durchgehends verschwindende Coefficienten auftreten, intransitiv sind. *Math. Ann.* 52 (1899), 363–368.
+- J.-P. Serre, *Linear :refterm[Representations]{#representation} of Finite Groups*. Graduate Texts in Mathematics 42, Springer 1977.
+- J.-P. Serre, *Local [Fields](../mathlib-algebra/index.html#term-field)*. Graduate Texts in Mathematics 67, Springer 1979.
+- A. Shapiro, *Group extensions of compact Lie groups*. Ann. of Math. 50 (1949), 581–586.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

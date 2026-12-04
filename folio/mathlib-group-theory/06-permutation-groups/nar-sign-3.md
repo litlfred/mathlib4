@@ -1,0 +1,1 @@
+The sign is an invariant preserved by every rearrangement of an even number of transpositions. The classical fifteen puzzle uses exactly this invariant to show that half of all positions cannot be reached from the solved one.

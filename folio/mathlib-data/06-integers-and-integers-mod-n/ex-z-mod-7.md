@@ -1,0 +1,1 @@
+In $\mathbb Z/7\mathbb Z$, the powers of $3$ are $3, 2, 6, 4, 5, 1$, so $3^6 = 1$ as Fermat's little theorem predicts, and $3$ generates the six nonzero residues. Wilson's theorem says $6! = 720 \equiv -1 \pmod 7$, and indeed $720 = 7 \cdot 103 - 1$.

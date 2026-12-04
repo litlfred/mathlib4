@@ -1,0 +1,1 @@
+An :refterm[adjunction]{#adjunction} composes to an endofunctor with extra structure that remembers much of the adjunction. That structure is a :refterm[monad]{#monad}, the categorical form of a theory of algebraic operations.

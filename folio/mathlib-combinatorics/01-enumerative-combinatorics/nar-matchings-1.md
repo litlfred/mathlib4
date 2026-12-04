@@ -1,0 +1,1 @@
+A system of distinct representatives chooses a different element from each set of a family. Hall found the obvious necessary condition, that any $k$ of the sets together contain at least $k$ elements, and proved that it is also sufficient.

@@ -1,0 +1,1 @@
+With data encoded as numbers, the first class of computable functions is generated from zero, successor and projections by composition and recursion on one argument. These are the functions computed by programs whose loops have a bound fixed before the loop starts.

@@ -1,0 +1,1 @@
+Consider the $n + 2$ numbers $0, 1$ and the fractional parts of $\xi, 2\xi, \dots, n\xi$ in $[0, 1]$, and divide $[0,1]$ into $n + 1$ intervals of length $1/(n+1)$. By the pigeonhole principle two of the numbers lie in the same interval, and their difference has the form $k\xi - j$ with $0 < k \leq n$.

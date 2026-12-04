@@ -1,0 +1,1 @@
+The :refterm[complex numbers]{#complex} make every [polynomial](../mathlib-algebra/index.html#term-polynomial) equation solvable. Mathlib defines them in the most concrete way, as pairs of :refterm[real numbers]{#real} with a twisted multiplication.

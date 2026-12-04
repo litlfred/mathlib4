@@ -1,0 +1,1 @@
+A perfect matching pairs up all the vertices along edges. Hall's theorem of chapter 1 decides the question for bipartite graphs, and Tutte's theorem answers it for every finite graph through the odd components that remain after deleting a set of vertices.

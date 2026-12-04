@@ -1,0 +1,1 @@
+Heine–Borel makes compactness checkable in $\mathbb{R}^n$, and with the extreme value theorem it gives minima of :refterm[continuous]{#continuous} functions on spheres, balls and simplices. It does not hold in every :refterm[metric space]{#metric-space}, as the next example shows.

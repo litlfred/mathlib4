@@ -1,0 +1,1 @@
+The formula is forced by multiplicativity, which gives uniqueness. It is well defined: if $r/s = r'/s'$ then $t(rs' - r's) = 0$ for some $t \in S$, and applying $g$ and cancelling the unit $g(t)$ gives $g(r) g(s)^{-1} = g(r') g(s')^{-1}$. Additivity and multiplicativity are direct computations with fractions.

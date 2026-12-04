@@ -1,0 +1,1 @@
+The state of $M.\mathrm{toDFA}$ after reading a word $w$ is, by induction on $w$, the set of states $M$ can reach on $w$. A word is accepted by the subset automaton when this set meets the accepting states, which is the definition of acceptance by $M$.
