@@ -1,4 +1,4 @@
-*Source:* `Mathlib.InformationTheory.Hamming` (Wrenna Robson), revision `c3e54ab`.
+*Source:* the Mathlib file by Wrenna Robson on [Hamming spaces](https://github.com/leanprover-community/mathlib4/blob/c3e54abe1031ad2c00d9423afce9afacd1d77263/Mathlib/InformationTheory/Hamming.lean).
 
 A code that is decodable in principle can still fail in practice, because a channel changes letters. Hamming introduced in 1950 the measure by which such errors are counted: the number of positions in which two words differ. A code corrects $t$ errors when its codewords are pairwise at distance more than $2t$, so the geometry of this distance is the setting of channel coding (Cover and Thomas, Chapter 7; MacWilliams and Sloane, Chapter 1).
 
