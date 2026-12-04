@@ -1,0 +1,1 @@
+Products of finitely many factors are handled by iterating Fubini's theorem. A process indexed by infinitely many times needs a :refterm[measure]{#measure} on an infinite product, constructed from its finite-dimensional marginals, and Kolmogorov showed that consistency of the marginals is enough.

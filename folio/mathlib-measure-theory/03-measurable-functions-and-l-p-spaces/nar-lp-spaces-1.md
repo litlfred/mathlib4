@@ -1,0 +1,1 @@
+The $L^p$ norm :refterm[measures]{#measure} the size of a function by an integral, and comparing different exponents, or bounding the integral of a product, needs an inequality between them. Hölder's inequality is that inequality, and the triangle inequality for the $L^p$ norm follows from it.

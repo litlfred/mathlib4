@@ -1,0 +1,1 @@
+[Countable](../mathlib-logic/index.html#term-countable) additivity gives continuity of the :refterm[measure]{#measure} along increasing and decreasing sequences of sets, and with it the first probabilistic result of the theory: if the measures of a sequence of sets are summable, almost no point lies in infinitely many of them.

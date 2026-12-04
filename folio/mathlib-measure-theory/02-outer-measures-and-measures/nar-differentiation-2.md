@@ -1,0 +1,1 @@
+Applied to the indicator of a set it gives the Lebesgue density theorem, that almost every point of a measurable set is a point of density one, and on the line it gives the differentiation of indefinite integrals that chapter 4 uses. The modules below supply the covering theorems.

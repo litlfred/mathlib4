@@ -1,0 +1,1 @@
+Sets of :refterm[measure]{#measure} zero like the Cantor set are measured more finely by the [Hausdorff](../mathlib-topology/index.html#term-hausdorff) measures of this thread, which assign them a fractional dimension. The modules below build Lebesgue, Stieltjes, Hausdorff and :refterm[Haar measures]{#haar-measure} and the regularity properties they share.

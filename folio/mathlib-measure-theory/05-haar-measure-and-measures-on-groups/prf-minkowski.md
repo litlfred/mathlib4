@@ -1,0 +1,1 @@
+The set $\tfrac12 S$ has volume greater than $d$, so its translates by the [lattice](../mathlib-order/index.html#term-lattice) cannot be disjoint: two points $\tfrac12 x$ and $\tfrac12 y$ of it differ by a nonzero lattice vector. By symmetry and convexity $\tfrac12 x - \tfrac12 y$ lies in $S$.

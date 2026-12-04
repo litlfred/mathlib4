@@ -1,0 +1,1 @@
+The inequality $\ge$ is monotonicity. For $\le$, take a simple function $s \le \sup_n f_n$ and $c < 1$; the sets $\{f_n \ge c s\}$ increase to the whole space, so by continuity of the :refterm[measure]{#measure} along increasing unions $\int f_n$ eventually exceeds $c \int s$.

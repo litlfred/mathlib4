@@ -1,0 +1,1 @@
+Functions with values of both signs, or in a Banach space, are integrated by extending the integral of simple functions by continuity, as Bochner did. Mathlib's integral `∫ x, f x ∂μ` is this :refterm[Bochner integral]{#bochner-integral}, set to zero for non-integrable functions.

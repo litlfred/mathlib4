@@ -1,0 +1,1 @@
+Subadditivity gives the reverse inequality for free, so only one inequality has to be checked. That these sets form a $\sigma$-algebra on which the outer :refterm[measure]{#measure} is additive is the content of Carathéodory's construction, carried out in `OuterMeasure.caratheodory`.

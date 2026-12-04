@@ -1,0 +1,1 @@
+Uniqueness turns computations of :refterm[Haar measure]{#haar-measure} into checks of invariance, as in the following example, where a substitution identifies the Haar :refterm[measure]{#measure} of the positive [reals](../mathlib-data/index.html#term-real) under multiplication.

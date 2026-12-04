@@ -1,0 +1,1 @@
+Completeness is what makes $L^p$ the setting of functional analysis, from Fourier series to partial differential equations in the [analysis volume](../mathlib-analysis/index.html). The example shows that the spaces for different $p$ are genuinely different on an infinite :refterm[measure]{#measure} space.

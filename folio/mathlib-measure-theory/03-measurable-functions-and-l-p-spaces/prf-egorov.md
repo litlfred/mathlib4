@@ -1,0 +1,1 @@
+For fixed $k$ the sets $\{x : \sup_{n \ge N} |f_n(x) - f(x)| \ge 1/k\}$ decrease in $N$ to a null set, so on a finite :refterm[measure]{#measure} space their measures tend to $0$. Choose $N_k$ with measure below $\varepsilon 2^{-k}$ and remove the union of these sets.

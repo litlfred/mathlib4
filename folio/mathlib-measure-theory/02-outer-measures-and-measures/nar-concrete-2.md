@@ -1,0 +1,1 @@
+From the :refterm[measure]{#measure} of intervals, finite additivity and continuity along decreasing sequences one can compute the measure of sets that are far from intervals. The Cantor set shows that a set can be uncountable and still have length zero, so measure and cardinality are [independent](../mathlib-probability/index.html#term-independent).

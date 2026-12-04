@@ -1,0 +1,1 @@
+The integral of a nonnegative function is built from simple functions, and its main property is that it commutes with increasing [limits](../mathlib-category-theory/index.html#term-limit) without any further hypothesis. This is the theorem that makes the Lebesgue integral better than Riemann's.

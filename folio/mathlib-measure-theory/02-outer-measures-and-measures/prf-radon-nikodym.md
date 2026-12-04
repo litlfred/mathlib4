@@ -1,0 +1,1 @@
+Mathlib proves the Lebesgue decomposition first: $\mu = \mu_{s} + f \cdot \nu$ with $\mu_{s}$ singular to $\nu$, where $f$ is chosen to maximise $\int f \, d\nu$ among functions with $f \cdot \nu \le \mu$. Absolute continuity forces the singular part to vanish, and $f$ is the derivative.
