@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,13 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:07-flat-modules-guide-faithful</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-ring-theory/blocks/prose-07-flat-modules-guide-faithful</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-ring-theory/#prose:07-flat-modules-guide-faithful">en/mathlib-ring-theory/#prose:07-flat-modules-guide-faithful</a>.</p>
+<section class="fa-node-text">
+<p><strong>In Mathlib.</strong></p>
+<p><a class="refterm" href="../../../../../en/mathlib-ring-theory/#term-mod-mathlib-ringtheory-flat-faithfullyflat-basic"><code>Flat.FaithfullyFlat.Basic</code></a> defines faithfully flat <a href="../../../../../en/mathlib-algebra/index.html#term-module">modules</a>, flat modules whose <a href="../../../../../en/mathlib-linear-algebra/index.html#term-tensor-product">tensor product</a> also reflects exactness, and characterises them as the flat modules with <code class="language-math math-inline">\mathfrak{m} M \neq M</code> for every <a class="refterm" href="../../../../../en/mathlib-ring-theory/#term-maximal-ideal">maximal ideal</a>. <a class="refterm" href="../../../../../en/mathlib-ring-theory/#term-mod-mathlib-ringtheory-flat-faithfullyflat-algebra"><code>Flat.FaithfullyFlat.Algebra</code></a> and <a class="refterm" href="../../../../../en/mathlib-ring-theory/#term-mod-mathlib-ringtheory-flat-faithfullyflat-descent"><code>Flat.FaithfullyFlat.Descent</code></a> show that faithfully flat <a href="../../../../../en/mathlib-algebra/index.html#term-ring">ring</a> maps are <a href="../../../../../en/mathlib-logic/index.html#term-injective">injective</a> and that properties of modules descend along them, which is the algebraic foundation of faithfully flat descent in algebraic geometry.</p>
+<p>Judging by what these modules import, this part rests on <a href="../../../../../en/mathlib-ring-theory/#sec:01-subrings-ideals-and-quotients-spectrum">the spectrum and properties of ring maps</a>, <a href="../../../../../en/mathlib-ring-theory/#sec:07-flat-modules-flatness">flat modules</a>, <a href="../../../../../en/mathlib-ring-theory/#sec:01-subrings-ideals-and-quotients-ideals">ideals, primes and decomposition</a>, <a href="../../../../../en/mathlib-ring-theory/#sec:01-subrings-ideals-and-quotients-finiteness">finiteness conditions</a>; it is in turn used by <a href="../../../../../en/mathlib-ring-theory/#sec:03-algebras-adjunction-and-towers-tensor">tensor products of algebras</a>, <a href="../../../../../en/mathlib-ring-theory/#sec:01-subrings-ideals-and-quotients-ideals">ideals, primes and decomposition</a>, <a href="../../../../../en/mathlib-ring-theory/#sec:04-polynomials-and-power-series-polynomials">polynomials in one variable</a>, <a href="../../../../../en/mathlib-ring-theory/#sec:08-localisation-local-rings">local rings</a>; it draws on the <a href="../../../../../en/mathlib-linear-algebra/index.html#chap:front-matter">Linear algebra</a> volume.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-ring-theory/07-flat-modules/guide-faithful.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-ring-theory/07-flat-modules/guide-faithful.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:07-flat-modules-guide-faithful</dd>

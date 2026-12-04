@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,16 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:01-subrings-ideals-and-quotients-overview</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-ring-theory/blocks/prose-01-subrings-ideals-and-quotients-overview</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-ring-theory/#prose:01-subrings-ideals-and-quotients-overview">en/mathlib-ring-theory/#prose:01-subrings-ideals-and-quotients-overview</a>.</p>
+<section class="fa-node-text">
+<p>Ring theory studies a <a href="../../../../../en/mathlib-algebra/index.html#term-ring">ring</a> through its <a class="refterm" href="../../../../../en/mathlib-ring-theory/#term-ideal">ideals</a>. An ideal is exactly the <a href="../../../../../en/mathlib-probability/index.html#term-kernel">kernel</a> of a <a href="../../../../../en/mathlib-algebra/index.html#term-ring-hom">ring homomorphism</a>, so ideals and quotient rings are two views of the same thing, and the properties of a quotient <code class="language-math math-inline">R/I</code> are properties of the ideal <code class="language-math math-inline">I</code>: the quotient is a <a href="../../../../../en/mathlib-algebra/index.html#term-field">field</a> when <code class="language-math math-inline">I</code> is maximal and a domain when <code class="language-math math-inline">I</code> is prime. The first theme of this chapter is the supply of such ideals, guaranteed by Krull's theorem, and the ways of combining them, the sums, products, intersections and radicals that make the ideals of a ring a <a href="../../../../../en/mathlib-order/index.html#term-lattice">lattice</a> with a multiplication. The second theme is finiteness: finitely generated <a href="../../../../../en/mathlib-algebra/index.html#term-module">modules</a> and <a href="../../../../../en/mathlib-algebra/index.html#term-algebra">algebras</a>, Noetherian and Artinian rings, and the Jacobson radical, through which Nakayama's lemma turns statements modulo an ideal into statements about the module itself. The third theme is the <a href="../../../../../en/mathlib-algebraic-geometry/index.html#term-prime-spectrum">prime spectrum</a>, the <a href="../../../../../en/mathlib-topology/index.html#term-topological-space">topological space</a> of <a class="refterm" href="../../../../../en/mathlib-ring-theory/#term-prime-ideal">prime ideals</a>, on which a <a href="../../../../../en/mathlib-algebra/index.html#term-commutative-ring">commutative ring</a> becomes a ring of functions; it is the bridge to algebraic geometry. The chapter also contains the noncommutative structure theory, simple and semisimple rings and the Wedderburn–Artin theorem, and the arithmetic of integers modulo <code class="language-math math-inline">n</code>.</p>
+<p><strong>Key results.</strong> <a href="../../../../../en/mathlib-ring-theory/#thm:krull-maximal">Every proper ideal lies in a maximal ideal</a>; <a href="../../../../../en/mathlib-ring-theory/#thm:chinese-remainder">The Chinese remainder theorem</a>; <a href="../../../../../en/mathlib-ring-theory/#thm:prime-avoidance">Prime avoidance</a>; <a href="../../../../../en/mathlib-ring-theory/#thm:nakayama">Nakayama’s lemma</a>; <a href="../../../../../en/mathlib-ring-theory/#thm:lasker">Noetherian modules have primary decompositions</a>; <a href="../../../../../en/mathlib-ring-theory/#thm:hopkins-levitzki">Artinian rings are the Noetherian rings of dimension zero</a>; <a href="../../../../../en/mathlib-ring-theory/#thm:wedderburn-artin">The Wedderburn–Artin theorem</a>; <a href="../../../../../en/mathlib-ring-theory/#thm:little-wedderburn">Wedderburn’s little theorem</a>.</p>
+<p>An ideal is a submodule of a ring over itself, and the quotient by an ideal is again a ring. Prime and <a class="refterm" href="../../../../../en/mathlib-ring-theory/#term-maximal-ideal">maximal ideals</a> are the ones whose quotients are domains and fields.</p>
+<p>This chapter is part of <em>Rings and ideals</em>. Its order of subjects follows <em>Algèbre</em> <span class="cite" data-keys="bourbaki-alg bourbaki-algebra-en">[<a href="../../../../../en/folio-assistant-core/bibliography/references/bourbaki-alg/">Bourbaki 1970</a>; <a href="../../../../../en/folio-assistant-core/bibliography/references/bourbaki-algebra-en/">Bourbaki 1989</a>, chap. I, §8]</span>.</p>
+<p>It follows 5 threads in turn: <a href="../../../../../en/mathlib-ring-theory/#sec:01-subrings-ideals-and-quotients-ideals">ideals, primes and decomposition</a>, <a href="../../../../../en/mathlib-ring-theory/#sec:01-subrings-ideals-and-quotients-finiteness">finiteness conditions</a>, <a href="../../../../../en/mathlib-ring-theory/#sec:01-subrings-ideals-and-quotients-spectrum">the spectrum and properties of ring maps</a>, <a href="../../../../../en/mathlib-ring-theory/#sec:01-subrings-ideals-and-quotients-noncommutative">simple and semisimple rings</a> and <a href="../../../../../en/mathlib-ring-theory/#sec:01-subrings-ideals-and-quotients-arithmetic">special rings and arithmetic invariants</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 231 modules of <code>Mathlib.RingTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-ring-theory/01-subrings-ideals-and-quotients/01-subrings-ideals-and-quotients-overview.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-ring-theory/01-subrings-ideals-and-quotients/01-subrings-ideals-and-quotients-overview.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:01-subrings-ideals-and-quotients-overview</dd>

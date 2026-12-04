@@ -24,11 +24,65 @@
   "label": "prose:10-valuations-modules",
   "kind": "prose",
   "title": "Modules",
+  "defines": [
+    "mod-mathlib-ringtheory-discretevaluationring-basic",
+    "mod-mathlib-ringtheory-discretevaluationring-tfae",
+    "mod-mathlib-ringtheory-orderofvanishing-basic",
+    "mod-mathlib-ringtheory-orderofvanishing-noetherian",
+    "mod-mathlib-ringtheory-valuation-algebrainstances",
+    "mod-mathlib-ringtheory-valuation-algebraic",
+    "mod-mathlib-ringtheory-valuation-archimedean",
+    "mod-mathlib-ringtheory-valuation-basic",
+    "mod-mathlib-ringtheory-valuation-discrete-basic",
+    "mod-mathlib-ringtheory-valuation-discrete-isdiscretevaluationring",
+    "mod-mathlib-ringtheory-valuation-discrete-rankone",
+    "mod-mathlib-ringtheory-valuation-discretevaluativerel",
+    "mod-mathlib-ringtheory-valuation-extendtolocalization",
+    "mod-mathlib-ringtheory-valuation-extension",
+    "mod-mathlib-ringtheory-valuation-integers",
+    "mod-mathlib-ringtheory-valuation-integral",
+    "mod-mathlib-ringtheory-valuation-istrivialon",
+    "mod-mathlib-ringtheory-valuation-localsubring",
+    "mod-mathlib-ringtheory-valuation-minpoly",
+    "mod-mathlib-ringtheory-valuation-primemultiplicity",
+    "mod-mathlib-ringtheory-valuation-quotient",
+    "mod-mathlib-ringtheory-valuation-ramificationgroup",
+    "mod-mathlib-ringtheory-valuation-rankone",
+    "mod-mathlib-ringtheory-valuation-valuationring",
+    "mod-mathlib-ringtheory-valuation-valuationsubring",
+    "mod-mathlib-ringtheory-valuation-valuativerel-basic",
+    "mod-mathlib-ringtheory-valuation-valuativerel-trivial"
+  ],
   "text": "10-valuations-modules.md",
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,11 +95,163 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:10-valuations-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-ring-theory/blocks/prose-10-valuations-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-ring-theory/#prose:10-valuations-modules">en/mathlib-ring-theory/#prose:10-valuations-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-discretevaluationring-basic"><code>Mathlib.RingTheory.DiscreteValuationRing.Basic</code></dfn></td>
+<td>Discrete valuation rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/DiscreteValuationRing/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-discretevaluationring-tfae"><code>Mathlib.RingTheory.DiscreteValuationRing.TFAE</code></dfn></td>
+<td>Equivalent conditions for DVR</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/DiscreteValuationRing/TFAE.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-orderofvanishing-basic"><code>Mathlib.RingTheory.OrderOfVanishing.Basic</code></dfn></td>
+<td>Order of vanishing</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/OrderOfVanishing/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-orderofvanishing-noetherian"><code>Mathlib.RingTheory.OrderOfVanishing.Noetherian</code></dfn></td>
+<td>Order of vanishing in Noetherian rings.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/OrderOfVanishing/Noetherian.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-algebrainstances"><code>Mathlib.RingTheory.Valuation.AlgebraInstances</code></dfn></td>
+<td>Algebra instances</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/AlgebraInstances.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-algebraic"><code>Mathlib.RingTheory.Valuation.Algebraic</code></dfn></td>
+<td>Valuation of an algebraic element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Algebraic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-archimedean"><code>Mathlib.RingTheory.Valuation.Archimedean</code></dfn></td>
+<td>Ring of integers under a given valuation in a multiplicatively archimedean codomain</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Archimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-basic"><code>Mathlib.RingTheory.Valuation.Basic</code></dfn></td>
+<td>The basics of valuation theory.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-discrete-basic"><code>Mathlib.RingTheory.Valuation.Discrete.Basic</code></dfn></td>
+<td>Discrete Valuations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Discrete/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-discrete-isdiscretevaluationring"><code>Mathlib.RingTheory.Valuation.Discrete.IsDiscreteValuationRing</code></dfn></td>
+<td>Valuations associated to discrete valuation rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Discrete/IsDiscreteValuationRing.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-discrete-rankone"><code>Mathlib.RingTheory.Valuation.Discrete.RankOne</code></dfn></td>
+<td>Discrete valuations have rank one</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Discrete/RankOne.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-discretevaluativerel"><code>Mathlib.RingTheory.Valuation.DiscreteValuativeRel</code></dfn></td>
+<td>Discrete Valuative Relations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/DiscreteValuativeRel.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-extendtolocalization"><code>Mathlib.RingTheory.Valuation.ExtendToLocalization</code></dfn></td>
+<td>Extending valuations to a localization</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/ExtendToLocalization.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-extension"><code>Mathlib.RingTheory.Valuation.Extension</code></dfn></td>
+<td>Extension of Valuations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Extension.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-integers"><code>Mathlib.RingTheory.Valuation.Integers</code></dfn></td>
+<td>Ring of integers under a given valuation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Integers.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-integral"><code>Mathlib.RingTheory.Valuation.Integral</code></dfn></td>
+<td>Integral elements over the ring of integers of a valuation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Integral.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-istrivialon"><code>Mathlib.RingTheory.Valuation.IsTrivialOn</code></dfn></td>
+<td>Basic lemmas on valuations that are trivial over a base ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/IsTrivialOn.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-localsubring"><code>Mathlib.RingTheory.Valuation.LocalSubring</code></dfn></td>
+<td>Valuation subrings are exactly the maximal local subrings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/LocalSubring.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-minpoly"><code>Mathlib.RingTheory.Valuation.Minpoly</code></dfn></td>
+<td>Minimal polynomials.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Minpoly.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-primemultiplicity"><code>Mathlib.RingTheory.Valuation.PrimeMultiplicity</code></dfn></td>
+<td><code>multiplicity</code> of a prime in an integral domain as an additive valuation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/PrimeMultiplicity.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-quotient"><code>Mathlib.RingTheory.Valuation.Quotient</code></dfn></td>
+<td>The valuation on a quotient ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-ramificationgroup"><code>Mathlib.RingTheory.Valuation.RamificationGroup</code></dfn></td>
+<td>Ramification groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/RamificationGroup.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-rankone"><code>Mathlib.RingTheory.Valuation.RankOne</code></dfn></td>
+<td>Rank one valuations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/RankOne.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-valuationring"><code>Mathlib.RingTheory.Valuation.ValuationRing</code></dfn></td>
+<td>Valuation Rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/ValuationRing.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-valuationsubring"><code>Mathlib.RingTheory.Valuation.ValuationSubring</code></dfn></td>
+<td>Valuation subrings of a field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/ValuationSubring.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-valuativerel-basic"><code>Mathlib.RingTheory.Valuation.ValuativeRel.Basic</code></dfn></td>
+<td>Valuative Relations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/ValuativeRel/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-valuation-valuativerel-trivial"><code>Mathlib.RingTheory.Valuation.ValuativeRel.Trivial</code></dfn></td>
+<td>Trivial Valuative Relations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Valuation/ValuativeRel/Trivial.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-ring-theory/10-valuations/10-valuations-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-ring-theory/10-valuations/10-valuations-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:10-valuations-modules</dd>
 <dt>kind</dt><dd>prose</dd>
 <dt>title</dt><dd>Modules</dd>
+<dt>defines</dt><dd><ul><li>mod-mathlib-ringtheory-discretevaluationring-basic</li><li>mod-mathlib-ringtheory-discretevaluationring-tfae</li><li>mod-mathlib-ringtheory-orderofvanishing-basic</li><li>mod-mathlib-ringtheory-orderofvanishing-noetherian</li><li>mod-mathlib-ringtheory-valuation-algebrainstances</li><li>mod-mathlib-ringtheory-valuation-algebraic</li><li>mod-mathlib-ringtheory-valuation-archimedean</li><li>mod-mathlib-ringtheory-valuation-basic</li><li>mod-mathlib-ringtheory-valuation-discrete-basic</li><li>mod-mathlib-ringtheory-valuation-discrete-isdiscretevaluationring</li><li>mod-mathlib-ringtheory-valuation-discrete-rankone</li><li>mod-mathlib-ringtheory-valuation-discretevaluativerel</li><li>mod-mathlib-ringtheory-valuation-extendtolocalization</li><li>mod-mathlib-ringtheory-valuation-extension</li><li>mod-mathlib-ringtheory-valuation-integers</li><li>mod-mathlib-ringtheory-valuation-integral</li><li>mod-mathlib-ringtheory-valuation-istrivialon</li><li>mod-mathlib-ringtheory-valuation-localsubring</li><li>mod-mathlib-ringtheory-valuation-minpoly</li><li>mod-mathlib-ringtheory-valuation-primemultiplicity</li><li>mod-mathlib-ringtheory-valuation-quotient</li><li>mod-mathlib-ringtheory-valuation-ramificationgroup</li><li>mod-mathlib-ringtheory-valuation-rankone</li><li>mod-mathlib-ringtheory-valuation-valuationring</li><li>mod-mathlib-ringtheory-valuation-valuationsubring</li><li>mod-mathlib-ringtheory-valuation-valuativerel-basic</li><li>mod-mathlib-ringtheory-valuation-valuativerel-trivial</li></ul></dd>
 <dt>text</dt><dd>10-valuations-modules.md</dd>
 <dt>provenance</dt><dd>authored</dd>
 </dl>
