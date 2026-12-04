@@ -1,0 +1,1 @@
+Countability relaxes finiteness to injections into the natural numbers, which still allow every element to be named by a number. It is the hypothesis behind countable additivity in measure theory and behind every diagonal argument.

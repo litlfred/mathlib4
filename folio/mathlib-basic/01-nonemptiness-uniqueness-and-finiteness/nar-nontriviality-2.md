@@ -1,0 +1,1 @@
+Nontriviality is the exact negation of being a subsingleton. The following equivalence turns every argument by cases on the size of a type into a split between a subsingleton, where everything is equal, and a nontrivial type, where distinct elements exist.

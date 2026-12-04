@@ -1,0 +1,1 @@
+Denumerable types are the data of the [computability volume](../mathlib-computability/index.html), and cardinal arithmetic beyond the countable is developed in the [set theory volume](../mathlib-set-theory/index.html). The modules of this thread define countable and denumerable types and show that countable types are small.

@@ -1,0 +1,1 @@
+Having the same members means that the underlying sets of $p$ and $q$ are equal, by extensionality for sets. The coercion to sets is injective by the definition of a set-like type, so $p = q$. Every proof that two subgroups or two submodules coincide is reduced to this lemma.

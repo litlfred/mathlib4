@@ -1,0 +1,1 @@
+Together these classes let lemmas about injectivity, surjectivity and composition be stated once for all morphisms. The [algebra volume](../mathlib-algebra/index.html) and the [linear algebra volume](../mathlib-linear-algebra/index.html) instantiate them for monoid, ring and module homomorphisms. The modules of this thread define the three classes.

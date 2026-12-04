@@ -1,0 +1,1 @@
+Nonemptiness says that an element exists. Its opposite is not merely the negation of this statement but a class of its own, so that the absence of elements can also be found by instance search and used to define functions out of a type by vacuous cases.

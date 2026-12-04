@@ -1,0 +1,1 @@
+An embedding-like type is a function-like type with the additional axiom that each coerced function is injective, so the statement is that axiom. For an equivalence-like type the axiom holds because a function with a left inverse is injective: if $f(a) = f(b)$, applying the inverse gives $a = b$.

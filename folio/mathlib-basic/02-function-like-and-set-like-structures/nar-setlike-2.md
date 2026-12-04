@@ -1,0 +1,1 @@
+The coercion to sets is injective, so a substructure is determined by its elements. This gives an extensionality principle parallel to the one for function-like types, and it is how two substructures are shown to be equal.

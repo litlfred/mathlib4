@@ -1,0 +1,1 @@
+The statement is the defining axiom of a partial equivalence, read through the convention that membership in an optional value means equality with that value. It says that the graph of $f^{-1}$ is the transpose of the graph of $f$, so partial equivalences form a groupoid under composition.

@@ -1,0 +1,1 @@
+By function extensionality the coercions of $f$ and $g$ are equal as functions. The coercion is injective by the definition of a function-like type, so $f = g$. This one argument proves the extensionality lemma of every bundled homomorphism type in Mathlib, which then only has to provide the injective coercion.

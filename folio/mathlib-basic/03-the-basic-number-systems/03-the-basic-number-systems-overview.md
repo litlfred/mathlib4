@@ -1,10 +1,9 @@
+Analysis needs a number line without gaps, measure theory needs nonnegative quantities that may be infinite, and algebra needs numbers in which every polynomial has a root. This chapter gathers the number systems that serve these purposes: the real numbers, completed from the rationals by Cauchy sequences; the nonnegative reals and the extended nonnegative reals, in which measures, norms and integrals take their values; and the complex numbers, built as pairs of reals. Its theorems are the properties every later volume relies on: the least upper bound property of the reals, the arithmetic of infinity in the extended nonnegative reals and its compatibility with the real numbers, the conjugate exponents of Hölder's inequality, the extensionality of complex numbers, and Hölder's theorem that every archimedean ordered group embeds in the real line.
+
+**Key results.** [The least upper bound property](#thm:real-lub); [Multiplying by infinity](#thm:top-mul); [Finite sums in the extended reals](#thm:to-real-add); [Two is its own conjugate exponent](#thm:two-two); [Complex numbers are determined by two coordinates](#thm:complex-ext); [Hölder embedding of archimedean groups](#thm:archimedean-embedding).
+
 This chapter is part of *Basic notions*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. IV, VIII.
 
-Its principal modules describe themselves as follows.
-
-- **The complex numbers** (`Mathlib.Basic.Complex.Basic`): The complex numbers are modelled as ℝ^2 in the obvious way and it is shown that they form a field of characteristic zero.
-- **Extended non-negative reals** (`Mathlib.Basic.ENNReal.Basic`): We define `ENNReal = ℝ≥0∞ := WithTop ℝ≥0` to be the type of extended nonnegative real numbers, i.e., the interval `[0, +∞]`.
-- **Results about division in extended non-negative reals** (`Mathlib.Basic.ENNReal.Inv`): This file establishes basic properties related to the inversion and division operations on `ℝ≥0∞`.
-- **Nonnegative real numbers** (`Mathlib.Basic.NNReal.Defs`): In this file we define `NNReal` (notation: `ℝ≥0`) to be the type of non-negative real numbers, a.k.a.
+It follows 4 threads in turn: [the real numbers](#sec:03-the-basic-number-systems-reals), [nonnegative and extended nonnegative reals](#sec:03-the-basic-number-systems-extended), [conjugate exponents](#sec:03-the-basic-number-systems-holder) and [the complex numbers](#sec:03-the-basic-number-systems-complex). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 20 modules of `Mathlib.Basic`, listed with links to their Lean documentation at the end of the chapter.

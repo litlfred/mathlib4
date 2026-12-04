@@ -1,0 +1,1 @@
+A unique structure gives an element, the default, and any two elements are equal because both equal the default. Conversely, if $\alpha$ is nonempty choose an element $a$; if it is moreover a subsingleton, every element equals $a$, so $a$ serves as the default.

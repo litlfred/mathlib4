@@ -1,0 +1,1 @@
+The structure and the two propositions it combines carry the same information up to a choice. The following theorem makes the relationship precise, so that uniqueness can be established by proving that the type is inhabited and that any two elements coincide.

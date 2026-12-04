@@ -1,0 +1,1 @@
+The modules of this thread define nontriviality and transfer it along maps, package the two distinguished points of a nontrivial type, and express inequalities between universes as smallness of every type of the lower universe.

@@ -1,0 +1,1 @@
+The set $\{x \in \mathbb R \mid x^2 < 2\}$ is nonempty and bounded above by $2$, so it has a least upper bound $s$. Comparing $s^2$ with $2$ shows that neither $s^2 < 2$ nor $s^2 > 2$ is possible, so $s^2 = 2$. In the rationals the same set has no least upper bound, which is the gap the reals fill.

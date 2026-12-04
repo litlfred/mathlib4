@@ -1,0 +1,1 @@
+Countability of $\beta$ gives an injection $g \colon \beta \to \mathbb N$. The composite $g \circ f$ is an injection $\alpha \to \mathbb N$, because a composite of injective maps is injective, so $\alpha$ is countable. Every closure property of countable types in Mathlib is reduced to this lemma by exhibiting a suitable injection.

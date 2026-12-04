@@ -1,10 +1,9 @@
+Before a type carries any structure, a few questions about its size already matter: whether it has an element at all, whether it has at most one, exactly one or at least two, and whether its elements can be counted or listed. Mathlib answers each question with a typeclass, so that the answer is found automatically by instance search and passed silently to every theorem that needs it. A nonempty type lets one pick a default value, a type with at most one element makes every two of its elements equal, a type with exactly one element is a terminal object, a nontrivial type separates zero from one in algebra, and finite, countable and denumerable types support counting, enumeration and encoding by natural numbers. This chapter defines these classes, proves the dichotomies and characterisations that relate them, and shows how injective maps transport finiteness and countability.
+
+**Key results.** [Every type is empty or nonempty](#thm:empty-or-nonempty); [Uniqueness is subsingleton and nonempty](#thm:unique-iff); [Uniqueness and unique existence](#thm:unique-exists-unique); [Nontrivial or subsingleton](#thm:nontrivial-iff); [Finiteness passes along injections](#thm:finite-injective); [Countability passes along injections](#thm:countable-injective); [Denumerable types are copies of the natural numbers](#thm:denumerable-eqv).
+
 This chapter is part of *Basic notions*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. II.
 
-Its principal modules describe themselves as follows.
-
-- **Denumerable types** (`Mathlib.Basic.Denumerable`): This file defines denumerable (countably infinite) types as a typeclass extending `Encodable`.
-- **Definition of the `Finite` typeclass** (`Mathlib.Basic.Finite.Defs`): This file defines a typeclass `Finite` saying that `α : Sort*` is finite.
-- **Basic logic properties** (`Mathlib.Basic.Logic.Basic`): This file is one of the earliest imports in mathlib.
-- **Types with a unique term** (`Mathlib.Basic.Unique`): In this file we define a typeclass `Unique`, which expresses that a type has a unique term.
+It follows 4 threads in turn: [emptiness, uniqueness and logic](#sec:01-nonemptiness-uniqueness-and-finiteness-emptiness), [nontrivial types and universes](#sec:01-nonemptiness-uniqueness-and-finiteness-nontriviality), [finite types](#sec:01-nonemptiness-uniqueness-and-finiteness-finiteness) and [countable and denumerable types](#sec:01-nonemptiness-uniqueness-and-finiteness-countability). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 20 modules of `Mathlib.Basic`, listed with links to their Lean documentation at the end of the chapter.

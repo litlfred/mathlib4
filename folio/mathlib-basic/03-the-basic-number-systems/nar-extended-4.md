@@ -1,0 +1,1 @@
+These conventions are designed so that series of nonnegative terms always converge, possibly to infinity. A few divergent series show how infinity enters and how the convention for zero keeps sums of zeros at zero.

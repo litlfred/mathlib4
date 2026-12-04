@@ -1,0 +1,1 @@
+Unique existence of an element of $\alpha$ satisfying the trivial predicate says that some $a$ exists and every other element equals it, which is the content of a unique structure with default $a$. The two directions translate one formulation into the other, using choice to extract the element in the backward direction.

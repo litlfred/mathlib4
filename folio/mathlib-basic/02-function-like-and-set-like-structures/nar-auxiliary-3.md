@@ -1,0 +1,1 @@
+The essential feature of a partial equivalence is that its inverse is again a partial equivalence. The defining axiom says exactly that the graph of the inverse is the transpose of the graph, as the following statement records.

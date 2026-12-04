@@ -1,0 +1,1 @@
+Since the class is a proposition, it is preserved by every construction that can be shown to admit an injection into a finite type. The basic tool is the transfer of finiteness backwards along an injective map, which reduces new instances to known ones.

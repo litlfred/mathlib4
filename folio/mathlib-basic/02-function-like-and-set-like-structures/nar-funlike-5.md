@@ -1,0 +1,1 @@
+Between function-like and equivalence-like types sits the class of embedding-like types, whose maps are injective. Every equivalence-like type belongs to it, so the injectivity of isomorphisms comes for free from the following statement.

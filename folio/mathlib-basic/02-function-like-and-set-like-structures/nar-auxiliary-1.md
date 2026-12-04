@@ -1,0 +1,1 @@
+Several small constructions accompany function-like and set-like types. The first is the opposite of a type, which is needed whenever an operation must be reversed without changing the underlying elements, as for opposite rings and opposite categories.

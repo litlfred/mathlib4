@@ -1,0 +1,1 @@
+The split is used throughout algebra, often as the first line of a proof that handles the zero ring by a separate easy argument. Concrete nontrivial types and their two distinguished points illustrate how the class is used in practice.

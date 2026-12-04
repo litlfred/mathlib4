@@ -1,0 +1,1 @@
+The construction is designed to fill the gaps of the rational line. The property that expresses this, and from which convergence of monotone sequences and the intermediate value theorem follow, is the existence of suprema.

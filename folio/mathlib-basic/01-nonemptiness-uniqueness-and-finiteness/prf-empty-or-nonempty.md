@@ -1,0 +1,1 @@
+By the law of excluded middle, either $\alpha$ is empty or it is not. A type that is not empty has no function to $\mathrm{False}$, and in classical logic this means it has an element, so it is nonempty. The argument is not constructive: it asserts that an element exists without producing one, which is exactly what the class `Nonempty` records.

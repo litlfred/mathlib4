@@ -1,0 +1,1 @@
+Many theorems of algebra fail for the zero ring, in which zero equals one, and for the one-point group. Mathlib excludes such degenerate cases with a single class that asks for two distinct elements, rather than with a separate axiom in each structure.

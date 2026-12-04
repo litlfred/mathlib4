@@ -1,0 +1,3 @@
+[`Real.ConjExponents`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/Real/ConjExponents.html) defines Hölder triples of positive reals, with $1/p + 1/q = 1/r$, conjugate exponents as the case $r = 1$, and the same notions for nonnegative reals, together with the algebraic identities they satisfy. [`ENNReal.Holder`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/ENNReal/Holder.html) extends Hölder triples to the extended nonnegative reals, where the exponent $\infty$ is allowed and conjugate to $1$.
+
+Judging by what these modules import, this part rests on [nonnegative and extended nonnegative reals](#sec:03-the-basic-number-systems-extended).

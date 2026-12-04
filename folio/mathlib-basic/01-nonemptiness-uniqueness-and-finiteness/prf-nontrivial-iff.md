@@ -1,0 +1,1 @@
+A type is nontrivial when two distinct elements exist. Negating this existential statement says that any two elements are equal, which is the definition of a subsingleton. The dichotomy `subsingleton_or_nontrivial` follows by excluded middle.

@@ -1,0 +1,1 @@
+Subtypes, quotients and products of finite types are finite by arguments of this kind. The counting of finite types, with explicit cardinalities, is carried out with the computational class in the [data volume](../mathlib-data/index.html). The modules of this thread define the class and prove it for products, sums and dependent pairs.

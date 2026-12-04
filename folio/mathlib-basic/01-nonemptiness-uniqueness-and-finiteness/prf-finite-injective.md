@@ -1,0 +1,1 @@
+Choose a bijection $e \colon \beta \to \operatorname{Fin} n$. The composite $e \circ f$ is injective, so $\alpha$ is in bijection with its range, a subset of $\operatorname{Fin} n$. A subset of $\operatorname{Fin} n$ is finite, being listed by the increasing enumeration of its elements, and finiteness passes along bijections.

@@ -1,0 +1,1 @@
+The principle is used even when the two substructures are constructed in unrelated ways, for instance by generators and by a defining property. An example with subgroups of the integers shows how a membership argument settles equality.

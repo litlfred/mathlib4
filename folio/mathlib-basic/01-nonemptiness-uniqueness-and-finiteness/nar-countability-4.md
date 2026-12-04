@@ -1,0 +1,1 @@
+Countability is a proposition and does not say how to enumerate a type. When an explicit enumeration is wanted, as in computability theory, Mathlib uses encodings whose decoding is defined at every natural number, which describes countably infinite types with a chosen numbering.

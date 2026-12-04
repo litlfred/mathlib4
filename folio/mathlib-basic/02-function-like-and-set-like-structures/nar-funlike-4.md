@@ -1,0 +1,1 @@
+Some bundled maps are invertible, such as isomorphisms of rings and linear equivalences. The class of equivalence-like types adds an inverse function to the forward one and requires the two to be mutually inverse, which makes these maps bijections.

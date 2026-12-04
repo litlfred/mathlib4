@@ -1,0 +1,1 @@
+Since $a$ and $b$ are finite, they are the images of nonnegative reals $a'$ and $b'$. Addition in $[0, \infty]$ extends addition in $\mathbb R_{\ge 0}$, so $a + b$ is the image of $a' + b'$, and the real part of the image of a nonnegative real is that real. Both sides therefore equal $a' + b'$.

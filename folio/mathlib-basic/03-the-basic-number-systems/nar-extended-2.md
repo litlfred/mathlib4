@@ -1,0 +1,1 @@
+Measures and sums of series may also be infinite, and a theory that excludes infinity has to carry convergence hypotheses everywhere. Adjoining a top element to the nonnegative reals removes these hypotheses, since every series and every supremum then has a value.

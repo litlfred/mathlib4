@@ -1,0 +1,1 @@
+A second construction relaxes bijections to correspondences between subsets. Partial equivalences arise when one type is matched with another only on part of its domain, as for permutation matrices and partial isomorphisms of structures.

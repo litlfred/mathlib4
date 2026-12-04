@@ -1,0 +1,1 @@
+Because the coercion is injective, a bundled map is determined by its values. The following extensionality principle is therefore proved once for all function-like types, and every specific homomorphism type obtains its own extensionality lemma from it.

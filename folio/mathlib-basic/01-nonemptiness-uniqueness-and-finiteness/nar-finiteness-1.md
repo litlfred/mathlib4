@@ -1,0 +1,1 @@
+Finiteness is the next condition on the size of a type. Mathlib has both a computational class, which lists the elements, and a propositional one, which only asserts that a bijection with an initial segment of the natural numbers exists.

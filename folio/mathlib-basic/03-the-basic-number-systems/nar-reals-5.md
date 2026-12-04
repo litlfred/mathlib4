@@ -1,0 +1,1 @@
+The theorem shows that the real line is the largest archimedean ordered group, so archimedean groups are exactly the subgroups of the reals up to isomorphism. The integers give the simplest case, and a lexicographic product shows what fails without the archimedean hypothesis.

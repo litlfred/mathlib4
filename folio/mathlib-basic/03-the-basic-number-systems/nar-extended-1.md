@@ -1,0 +1,1 @@
+Lengths, norms, probabilities and measures are never negative, and theorems about them become simpler when the nonnegativity is part of the type. The nonnegative reals form a semiring in which these quantities naturally live.

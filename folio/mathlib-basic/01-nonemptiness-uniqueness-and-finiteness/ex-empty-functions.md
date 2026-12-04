@@ -1,0 +1,1 @@
+If $\alpha$ is empty, there is exactly one function $\alpha \to \beta$ for every $\beta$, since there are no values to choose, so the function type carries a unique structure. If $\alpha$ is nonempty and $\beta$ is empty, there are no functions at all. Which case applies is decided by the dichotomy between empty and nonempty types.

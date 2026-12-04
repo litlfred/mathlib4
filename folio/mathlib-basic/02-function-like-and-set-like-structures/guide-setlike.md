@@ -1,0 +1,3 @@
+[`SetLike.Basic`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/SetLike/Basic.html) defines the class of types with an injective coercion to sets, the pattern used by every bundled substructure, provides membership, the coercion to a type and the order by inclusion, and proves extensionality. [`SProd`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Basic/SProd.html) defines the notation class for the product of two sets, written with the symbol for a cartesian product, so that sets, finite sets and other set-like objects can share it.
+
+Judging by what these modules import, this part draws on the [Data](../mathlib-data/index.html#chap:front-matter) volume.

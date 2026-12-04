@@ -1,0 +1,1 @@
+Each of $x$ and $y$ is negative, zero or positive, so there are nine cases. If one factor is zero, so is the product, and both sides are $0$. Otherwise the product of two positive or two negative numbers is positive and the product of numbers of opposite signs is negative, which matches the multiplication of the signs $\pm 1$.

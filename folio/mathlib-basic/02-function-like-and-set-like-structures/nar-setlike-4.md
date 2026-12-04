@@ -1,0 +1,1 @@
+Set-like types are also ordered by inclusion, which makes the substructures of a given object into a complete lattice in the [order volume](../mathlib-order/index.html) sense. The modules of this thread define the class and the notation for products of sets shared by all set-like objects.
