@@ -1,0 +1,1 @@
+Membership on `ZFSet` is well founded (`ZFSet.mem_wf`), because a set is built as a well-founded tree whose children are its members. A $\in$-minimal member $y$ of $x$ has no member in $x$, which is the claim.

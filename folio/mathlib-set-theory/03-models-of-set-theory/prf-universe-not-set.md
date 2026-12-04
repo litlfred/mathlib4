@@ -1,0 +1,1 @@
+Every class that is a member of a class is a set. If the universal class were a member of itself, it would be a set $V$ with $V \in V$, contradicting irreflexivity of membership, `ZFSet.mem_irrefl`, which follows from well-foundedness.

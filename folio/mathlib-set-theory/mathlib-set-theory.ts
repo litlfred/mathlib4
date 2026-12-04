@@ -14,5 +14,6 @@ export default paper({
     chapterRef({ dir: "02-ordinal-numbers" }),
     chapterRef({ dir: "03-models-of-set-theory" }),
     chapterRef({ dir: "04-descriptive-set-theory" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

@@ -1,0 +1,1 @@
+These rules are used throughout Mathlib whenever a transfinite induction or a well-founded recursion needs to measure its progress. The modules of this thread define :refterm[ordinals]{#ordinal}, their arithmetic, suprema of families and ranks.

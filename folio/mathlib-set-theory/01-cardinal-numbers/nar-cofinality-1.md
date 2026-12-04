@@ -1,0 +1,1 @@
+Some constraints on :refterm[cardinal]{#cardinal} exponentiation can be proved. They come from comparing sums with products: if each summand is smaller than the corresponding factor, the whole sum is smaller than the whole product, a far-reaching generalisation of Cantor's diagonal argument.

@@ -1,7 +1,7 @@
-This chapter is part of *Cardinals and ordinals*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
+Descriptive set theory classifies definable sets of [reals](../mathlib-data/index.html#term-real) and of other Polish spaces, through the Borel and projective hierarchies, by how complicated it is to describe them. Its basic combinatorial tool is the tree: a set of finite sequences closed under taking initial segments, whose infinite branches form a closed subset of the Baire space $\mathbb{N}^{\mathbb{N}}$. Mathlib's descriptive set theory begins with trees, together with the Polish spaces and Borel sets of the topology and measure theory libraries.
 
-Its principal modules describe themselves as follows.
+This chapter is part of *:refterm[Cardinals]{#cardinal} and :refterm[ordinals]{#ordinal}*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
 
-- **Trees in the sense of descriptive set theory** (`Mathlib.SetTheory.Descriptive.Tree`): This file defines trees of depth `ω` in the sense of descriptive set theory as sets of finite sequences that are stable under taking prefixes.
+It follows one thread, [trees](#sec:04-descriptive-set-theory-trees). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers one module of `Mathlib.SetTheory`, listed with links to their Lean documentation at the end of the chapter.

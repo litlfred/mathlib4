@@ -1,0 +1,1 @@
+Which aleph the continuum is cannot be decided in ZFC, and this is the continuum hypothesis of the closing chapter. The modules of this thread prove the idempotence laws, define the alephs and compute the sizes of many constructions.

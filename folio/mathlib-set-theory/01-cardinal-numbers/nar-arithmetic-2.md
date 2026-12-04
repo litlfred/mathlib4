@@ -1,0 +1,1 @@
+For the smallest infinite :refterm[cardinal]{#cardinal} this is the familiar countability of pairs of natural numbers, which Cantor's pairing function makes explicit; the example below works it out and gives the hotel interpretation.

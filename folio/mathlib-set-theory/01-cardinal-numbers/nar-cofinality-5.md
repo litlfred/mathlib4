@@ -1,0 +1,1 @@
+Regular :refterm[cardinals]{#cardinal} are the sizes at which closure arguments stabilise, and inaccessible cardinals are the large cardinals that begin the consistency hierarchy. The modules of this thread develop cofinality, regularity, club sets and pigeonhole principles.

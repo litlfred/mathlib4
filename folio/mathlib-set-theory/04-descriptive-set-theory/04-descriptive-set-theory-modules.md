@@ -2,4 +2,4 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 
 | Module | Subject | Lean |
 |---|---|---|
-| `Mathlib.SetTheory.Descriptive.Tree` | Trees in the sense of descriptive set theory | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Descriptive/Tree.html) |
+| :defterm[`Mathlib.SetTheory.Descriptive.Tree`]{#mod-mathlib-settheory-descriptive-tree} | Trees in the sense of descriptive set theory | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/SetTheory/Descriptive/Tree.html) |
