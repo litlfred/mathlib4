@@ -201,4 +201,4 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Analysis.Real.Pi.Wallis` | The Wallis formula for Pi | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Real/Pi/Wallis.html) |
 | `Mathlib.Analysis.Real.Spectrum` | Some lemmas on the spectrum and quasispectrum of elements and positivity | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Real/Spectrum.html) |
 | `Mathlib.Analysis.Real.Sqrt` | Square root of a real number | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Real/Sqrt.html) |
-| `Mathlib.Analysis.Seminorm` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Seminorm.html) |
+| `Mathlib.Analysis.Seminorm` | Deprecated since 2026-08-13: superseded by `Analysis.Normed.Module.Seminorm.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/Seminorm.html) |
