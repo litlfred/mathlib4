@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -94,7 +171,8 @@ addEventListener("DOMContentLoaded", () => {
   .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
 </style>
 
-<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-26hvgwg71tk.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-20od1figv3h.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -103,33 +181,37 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-26hvgwg71tk"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-20od1figv3h"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <h1>Algebraic Topology</h1>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>c2966ba950</code>)</span></p>
+</div>
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Pages liminaires</a></summary><ol><li><a href="#sec:algebraic-topology-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introduction</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-the-fundamental-groupoid"><span class="fa-num">2</span> The fundamental groupoid</a></summary><ol><li><a href="#sec:01-the-fundamental-groupoid-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-the-fundamental-groupoid-groupoid"><span class="fa-num">2.2</span> Paths, homotopy classes and the groupoid</a></li><li><a href="#sec:01-the-fundamental-groupoid-functoriality"><span class="fa-num">2.3</span> Functoriality and homotopy invariance</a></li><li><a href="#sec:01-the-fundamental-groupoid-simply-connected"><span class="fa-num">2.4</span> Simply connected spaces</a></li><li><a href="#sec:01-the-fundamental-groupoid-modules"><span class="fa-num">2.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-simplicial-objects"><span class="fa-num">3</span> Simplicial objects</a></summary><ol><li><a href="#sec:02-simplicial-objects-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-simplicial-objects-simplex-category"><span class="fa-num">3.2</span> The simplex category</a></li><li><a href="#sec:02-simplicial-objects-simplicial-objects"><span class="fa-num">3.3</span> Simplicial objects and extra degeneracies</a></li><li><a href="#sec:02-simplicial-objects-simplicial-sets"><span class="fa-num">3.4</span> Simplicial sets and their combinatorics</a></li><li><a href="#sec:02-simplicial-objects-kan-quasicategories"><span class="fa-num">3.5</span> Kan complexes, quasicategories and anodyne maps</a></li><li><a href="#sec:02-simplicial-objects-nerves-realisation"><span class="fa-num">3.6</span> Nerves, the homotopy category and spaces</a></li><li><a href="#sec:02-simplicial-objects-modules"><span class="fa-num">3.7</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-chain-complexes-from-simplicial-objects"><span class="fa-num">4</span> Chain complexes from simplicial objects</a></summary><ol><li><a href="#sec:03-chain-complexes-from-simplicial-objects-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-chain-complexes-from-simplicial-objects-alternating"><span class="fa-num">4.2</span> The alternating face map and Moore complexes</a></li><li><a href="#sec:03-chain-complexes-from-simplicial-objects-dold-kan"><span class="fa-num">4.3</span> The Dold–Kan correspondence</a></li><li><a href="#sec:03-chain-complexes-from-simplicial-objects-singular"><span class="fa-num">4.4</span> Singular homology and the Eilenberg–Steenrod axioms</a></li><li><a href="#sec:03-chain-complexes-from-simplicial-objects-modules"><span class="fa-num">4.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-model-categories"><span class="fa-num">5</span> Model categories</a></summary><ol><li><a href="#sec:04-model-categories-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-model-categories-axioms"><span class="fa-num">5.2</span> The axioms and their consequences</a></li><li><a href="#sec:04-model-categories-homotopy"><span class="fa-num">5.3</span> Homotopies and the homotopy category</a></li><li><a href="#sec:04-model-categories-cells-reedy"><span class="fa-num">5.4</span> Cell complexes and Reedy categories</a></li><li><a href="#sec:04-model-categories-modules"><span class="fa-num">5.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:algebraic-topology-back-matter"><span class="fa-num">6</span> Open problems and references</a></summary><ol><li><a href="#sec:algebraic-topology-open-problems"><span class="fa-num">6.1</span> Open problems</a></li><li><a href="#sec:algebraic-topology-references"><span class="fa-num">6.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
 <nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-algebraic-topology/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-algebraic-topology/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-algebraic-topology/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-algebraic-topology/index.html" hreflang="fr" lang="fr" aria-current="page">français</a></li><li><a href="../../ru/mathlib-algebraic-topology/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-algebraic-topology/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
 <p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 71 of 157 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
-<nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">Pages liminaires</a><ol><li><a href="#sec:algebraic-topology-abstract">Abstract</a></li><li><a href="#sec:introduction">Introduction</a></li></ol></li><li><a href="#chap:01-the-fundamental-groupoid">The fundamental groupoid</a><ol><li><a href="#sec:01-the-fundamental-groupoid-overview">Overview</a></li><li><a href="#sec:01-the-fundamental-groupoid-groupoid">Paths, homotopy classes and the groupoid</a></li><li><a href="#sec:01-the-fundamental-groupoid-functoriality">Functoriality and homotopy invariance</a></li><li><a href="#sec:01-the-fundamental-groupoid-simply-connected">Simply connected spaces</a></li><li><a href="#sec:01-the-fundamental-groupoid-modules">Modules</a></li></ol></li><li><a href="#chap:02-simplicial-objects">Simplicial objects</a><ol><li><a href="#sec:02-simplicial-objects-overview">Overview</a></li><li><a href="#sec:02-simplicial-objects-simplex-category">The simplex category</a></li><li><a href="#sec:02-simplicial-objects-simplicial-objects">Simplicial objects and extra degeneracies</a></li><li><a href="#sec:02-simplicial-objects-simplicial-sets">Simplicial sets and their combinatorics</a></li><li><a href="#sec:02-simplicial-objects-kan-quasicategories">Kan complexes, quasicategories and anodyne maps</a></li><li><a href="#sec:02-simplicial-objects-nerves-realisation">Nerves, the homotopy category and spaces</a></li><li><a href="#sec:02-simplicial-objects-modules">Modules</a></li></ol></li><li><a href="#chap:03-chain-complexes-from-simplicial-objects">Chain complexes from simplicial objects</a><ol><li><a href="#sec:03-chain-complexes-from-simplicial-objects-overview">Overview</a></li><li><a href="#sec:03-chain-complexes-from-simplicial-objects-alternating">The alternating face map and Moore complexes</a></li><li><a href="#sec:03-chain-complexes-from-simplicial-objects-dold-kan">The Dold–Kan correspondence</a></li><li><a href="#sec:03-chain-complexes-from-simplicial-objects-singular">Singular homology and the Eilenberg–Steenrod axioms</a></li><li><a href="#sec:03-chain-complexes-from-simplicial-objects-modules">Modules</a></li></ol></li><li><a href="#chap:04-model-categories">Model categories</a><ol><li><a href="#sec:04-model-categories-overview">Overview</a></li><li><a href="#sec:04-model-categories-axioms">The axioms and their consequences</a></li><li><a href="#sec:04-model-categories-homotopy">Homotopies and the homotopy category</a></li><li><a href="#sec:04-model-categories-cells-reedy">Cell complexes and Reedy categories</a></li><li><a href="#sec:04-model-categories-modules">Modules</a></li></ol></li><li><a href="#chap:algebraic-topology-back-matter">Open problems and references</a><ol><li><a href="#sec:algebraic-topology-open-problems">Open problems</a></li><li><a href="#sec:algebraic-topology-references">References</a></li></ol></li></ol>
-</nav>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>Pages liminaires</h2>
+<h2><span class="fa-num">1</span> Pages liminaires</h2>
 <p><a id="sec:algebraic-topology-abstract"></a></p>
-<h3>Abstract</h3>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
 <p><a id="prose:algebraic-topology-abstract"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Abstract.</strong></p>
 <p>This volume is an expository guide to the <code>AlgebraicTopology</code> library of Mathlib. It treats the fundamental groupoid of a space and its homotopy invariance, simplicial objects and simplicial sets with Kan complexes, quasicategories and nerves, the passage from simplicial objects to chain complexes with the Dold–Kan correspondence and singular homology, and model categories with their homotopy theory. Each chapter states its central theorems with short proofs and worked examples, links every statement to its Lean declaration, and ends with a prose guide to the modules that formalise it.</p>
 </div>
 <p><a id="sec:introduction"></a></p>
-<h3>Introduction</h3>
+<h3><span class="fa-num">1.2</span> Introduction</h3>
 <p><a id="prose:introduction"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Introduction.</strong></p>
 <h2>Motivation</h2>
 <p>Algebraic topology studies spaces through invariants that do not change under continuous deformation. Mathlib builds these invariants in two layers. The first is concrete: paths and their homotopy classes, which form the fundamental groupoid of a space. The second is combinatorial and categorical: simplicial sets model spaces by gluing simplices, simplicial objects in an abelian category become chain complexes whose homology is computable, and model categories axiomatise what it means to invert weak equivalences so that the same homotopy theory applies to spaces, simplicial sets and chain complexes alike. The four chapters of this volume follow this path, from loops in a space to the fundamental lemma of homotopical algebra, and the threads inside each chapter explain how its results depend on one another.</p>
 <h2>Key results</h2>
@@ -149,13 +231,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
 </div>
 <p><a id="chap:01-the-fundamental-groupoid"></a></p>
-<h2>The fundamental groupoid</h2>
+<h2><span class="fa-num">2</span> The fundamental groupoid</h2>
 <p><a id="sec:01-the-fundamental-groupoid-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-the-fundamental-groupoid-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Algebraic topology replaces spaces by algebraic objects that do not change under continuous deformation. The first such object is the fundamental groupoid <code class="language-math math-inline">\pi_1(X)</code>: its objects are the points of <code class="language-math math-inline">X</code>, and its morphisms from <code class="language-math math-inline">x</code> to <code class="language-math math-inline">y</code> are paths from <code class="language-math math-inline">x</code> to <code class="language-math math-inline">y</code> up to homotopy with fixed endpoints. Working with the groupoid rather than with a single fundamental group avoids choosing a base point, and the group <code class="language-math math-inline">\pi_1(X, x)</code> is recovered as the automorphisms of <code class="language-math math-inline">x</code>. This chapter proves that the groupoid is well defined, that it is a functor which sends homotopic maps to isomorphic functors and homotopy equivalences to equivalences of groupoids, that it preserves products, and characterises the simply connected spaces, those whose groupoid is trivial.</p>
 <p><strong>Key results.</strong> <a href="#thm:path-assoc">Composition of path classes is associative</a>; <a href="#thm:change-of-basepoint">Change of base point</a>; <a href="#thm:homotopic-maps">Homotopic maps induce isomorphic functors</a>; <a href="#thm:homotopy-equivalence">Homotopy invariance of the fundamental groupoid</a>; <a href="#thm:product">The fundamental groupoid of a product</a>; <a href="#thm:simply-connected-iff">Characterisations of simple connectivity</a>; <a href="#thm:contractible">Contractible spaces are simply connected</a>.</p>
 <p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows Bourbaki, <em>Topologie algébrique</em>, chap. 1–4 (Springer 2016), chap. 2–3.</p>
@@ -163,7 +244,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 6 modules of <code>Mathlib.AlgebraicTopology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:01-the-fundamental-groupoid-groupoid"></a></p>
-<h3>Paths, homotopy classes and the groupoid</h3>
+<h3><span class="fa-num">2.2</span> Paths, homotopy classes and the groupoid</h3>
 <p><a id="prose:01-the-fundamental-groupoid-nar-groupoid-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -171,7 +252,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:fundamental-groupoid"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition in this document">Définition</a> <strong>fundamental groupoid.</strong> The <dfn class="defterm" id="term-fundamental-groupoid">fundamental groupoid</dfn> of a topological space has its points as objects and homotopy classes of paths as morphisms.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition 2.1 in this document">Définition 2.1</a> <strong>fundamental groupoid.</strong> The <dfn class="defterm" id="term-fundamental-groupoid">fundamental groupoid</dfn> of a topological space has its points as objects and homotopy classes of paths as morphisms.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=FundamentalGroupoid#doc"><code>FundamentalGroupoid</code></a>.</p>
 </div>
 <p><a id="prose:01-the-fundamental-groupoid-nar-groupoid-2"></a></p>
@@ -181,7 +262,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:path-assoc"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Composition of path classes is associative.</strong> For homotopy classes of paths <code class="language-math math-inline">\gamma_0</code> from <code class="language-math math-inline">x_0</code> to <code class="language-math math-inline">x_1</code>, <code class="language-math math-inline">\gamma_1</code> from <code class="language-math math-inline">x_1</code> to <code class="language-math math-inline">x_2</code> and <code class="language-math math-inline">\gamma_2</code> from <code class="language-math math-inline">x_2</code> to <code class="language-math math-inline">x_3</code>, <code class="language-math math-inline">(\gamma_0 \cdot \gamma_1) \cdot \gamma_2 = \gamma_0 \cdot (\gamma_1 \cdot \gamma_2)</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 2.2 in this document">Théorème 2.2</a> <strong>Composition of path classes is associative.</strong> For homotopy classes of paths <code class="language-math math-inline">\gamma_0</code> from <code class="language-math math-inline">x_0</code> to <code class="language-math math-inline">x_1</code>, <code class="language-math math-inline">\gamma_1</code> from <code class="language-math math-inline">x_1</code> to <code class="language-math math-inline">x_2</code> and <code class="language-math math-inline">\gamma_2</code> from <code class="language-math math-inline">x_2</code> to <code class="language-math math-inline">x_3</code>, <code class="language-math math-inline">(\gamma_0 \cdot \gamma_1) \cdot \gamma_2 = \gamma_0 \cdot (\gamma_1 \cdot \gamma_2)</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>Path.Homotopic.Quotient.trans_assoc</code>.</p>
 </div>
@@ -197,7 +278,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:change-of-basepoint"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Change of base point.</strong> A path <code class="language-math math-inline">p</code> from <code class="language-math math-inline">x_0</code> to <code class="language-math math-inline">x_1</code> induces a group isomorphism <code class="language-math math-inline">\pi_1(X, x_0) \cong \pi_1(X, x_1)</code>, namely <code class="language-math math-inline">\gamma \mapsto p^{-1} \cdot \gamma \cdot p</code>. In particular all fundamental groups of a path-connected space are isomorphic.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 2.3 in this document">Théorème 2.3</a> <strong>Change of base point.</strong> A path <code class="language-math math-inline">p</code> from <code class="language-math math-inline">x_0</code> to <code class="language-math math-inline">x_1</code> induces a group isomorphism <code class="language-math math-inline">\pi_1(X, x_0) \cong \pi_1(X, x_1)</code>, namely <code class="language-math math-inline">\gamma \mapsto p^{-1} \cdot \gamma \cdot p</code>. In particular all fundamental groups of a path-connected space are isomorphic.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>FundamentalGroup.fundamentalGroupMulEquivOfPath</code>.</p>
 </div>
@@ -219,7 +300,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part is in turn used by <a href="#sec:01-the-fundamental-groupoid-simply-connected">simply connected spaces</a>, <a href="#sec:01-the-fundamental-groupoid-functoriality">functoriality and homotopy invariance</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volumes.</p>
 </div>
 <p><a id="sec:01-the-fundamental-groupoid-functoriality"></a></p>
-<h3>Functoriality and homotopy invariance</h3>
+<h3><span class="fa-num">2.3</span> Functoriality and homotopy invariance</h3>
 <p><a id="prose:01-the-fundamental-groupoid-nar-functoriality-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -227,7 +308,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:homotopic-maps"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Homotopic maps induce isomorphic functors.</strong> A homotopy <code class="language-math math-inline">H</code> between continuous maps <code class="language-math math-inline">f, g \colon X \to Y</code> gives a natural isomorphism between the induced functors <code class="language-math math-inline">\pi_1(f), \pi_1(g) \colon \pi_1(X) \to \pi_1(Y)</code>, whose component at <code class="language-math math-inline">x</code> is the class of the path <code class="language-math math-inline">t \mapsto H(t, x)</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 2.4 in this document">Théorème 2.4</a> <strong>Homotopic maps induce isomorphic functors.</strong> A homotopy <code class="language-math math-inline">H</code> between continuous maps <code class="language-math math-inline">f, g \colon X \to Y</code> gives a natural isomorphism between the induced functors <code class="language-math math-inline">\pi_1(f), \pi_1(g) \colon \pi_1(X) \to \pi_1(Y)</code>, whose component at <code class="language-math math-inline">x</code> is the class of the path <code class="language-math math-inline">t \mapsto H(t, x)</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>FundamentalGroupoidFunctor.homotopicMapsNatIso</code>.</p>
 </div>
@@ -243,7 +324,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:homotopy-equivalence"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Homotopy invariance of the fundamental groupoid.</strong> A homotopy equivalence <code class="language-math math-inline">X \simeq Y</code> induces an equivalence of categories <code class="language-math math-inline">\pi_1(X) \simeq \pi_1(Y)</code>. In particular homotopy equivalent path-connected spaces have isomorphic fundamental groups.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 2.5 in this document">Théorème 2.5</a> <strong>Homotopy invariance of the fundamental groupoid.</strong> A homotopy equivalence <code class="language-math math-inline">X \simeq Y</code> induces an equivalence of categories <code class="language-math math-inline">\pi_1(X) \simeq \pi_1(Y)</code>. In particular homotopy equivalent path-connected spaces have isomorphic fundamental groups.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>FundamentalGroupoidFunctor.equivOfHomotopyEquiv</code>.</p>
 </div>
@@ -259,7 +340,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:product"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The fundamental groupoid of a product.</strong> For spaces <code class="language-math math-inline">A</code> and <code class="language-math math-inline">B</code>, the fundamental groupoid of <code class="language-math math-inline">A \times B</code> is isomorphic to the product groupoid <code class="language-math math-inline">\pi_1(A) \times \pi_1(B)</code>, by sending a class of paths to the pair of classes of its two coordinates.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 2.6 in this document">Théorème 2.6</a> <strong>The fundamental groupoid of a product.</strong> For spaces <code class="language-math math-inline">A</code> and <code class="language-math math-inline">B</code>, the fundamental groupoid of <code class="language-math math-inline">A \times B</code> is isomorphic to the product groupoid <code class="language-math math-inline">\pi_1(A) \times \pi_1(B)</code>, by sending a class of paths to the pair of classes of its two coordinates.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>FundamentalGroupoidFunctor.prodIso</code>.</p>
 </div>
@@ -275,7 +356,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:torus"></a>
-<span class="fa-block-kind">Exemple</span> The torus <code class="language-math math-inline">T = S^1 \times S^1</code> has fundamental groupoid <code class="language-math math-inline">\pi_1(S^1) \times \pi_1(S^1)</code>, so its fundamental group is <code class="language-math math-inline">\mathbb{Z} \times \mathbb{Z}</code>, generated by the two circles. The group is abelian, as is every fundamental group of a topological group, whereas the figure eight, the union of two circles at a point, has a free non-abelian fundamental group.</p>
+<span class="fa-block-kind">Exemple 2.7</span> The torus <code class="language-math math-inline">T = S^1 \times S^1</code> has fundamental groupoid <code class="language-math math-inline">\pi_1(S^1) \times \pi_1(S^1)</code>, so its fundamental group is <code class="language-math math-inline">\mathbb{Z} \times \mathbb{Z}</code>, generated by the two circles. The group is abelian, as is every fundamental group of a topological group, whereas the figure eight, the union of two circles at a point, has a free non-abelian fundamental group.</p>
 </div>
 <p><a id="prose:01-the-fundamental-groupoid-nar-functoriality-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -290,7 +371,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-the-fundamental-groupoid-groupoid">paths, homotopy classes and the groupoid</a>; it is in turn used by <a href="#sec:01-the-fundamental-groupoid-simply-connected">simply connected spaces</a>; it draws on the <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a> volume.</p>
 </div>
 <p><a id="sec:01-the-fundamental-groupoid-simply-connected"></a></p>
-<h3>Simply connected spaces</h3>
+<h3><span class="fa-num">2.4</span> Simply connected spaces</h3>
 <p><a id="prose:01-the-fundamental-groupoid-nar-simply-connected-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -298,7 +379,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:simply-connected"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition in this document">Définition</a> <strong>Simply connected spaces.</strong> A space <code class="language-math math-inline">X</code> is <dfn class="defterm" id="term-simply-connected-space">simply connected</dfn> if its fundamental groupoid is equivalent to the groupoid with one object and only the identity morphism.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition 2.8 in this document">Définition 2.8</a> <strong>Simply connected spaces.</strong> A space <code class="language-math math-inline">X</code> is <dfn class="defterm" id="term-simply-connected-space">simply connected</dfn> if its fundamental groupoid is equivalent to the groupoid with one object and only the identity morphism.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>SimplyConnectedSpace</code>.</p>
 </div>
@@ -310,7 +391,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:simply-connected-iff"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Characterisations of simple connectivity.</strong> A space <code class="language-math math-inline">X</code> is simply connected if and only if it is path connected and every loop <code class="language-math math-inline">\gamma</code> at every point <code class="language-math math-inline">x</code> is homotopic, with fixed endpoints, to the constant loop at <code class="language-math math-inline">x</code>. Equivalently, it is path connected and any two paths with the same endpoints are homotopic.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 2.9 in this document">Théorème 2.9</a> <strong>Characterisations of simple connectivity.</strong> A space <code class="language-math math-inline">X</code> is simply connected if and only if it is path connected and every loop <code class="language-math math-inline">\gamma</code> at every point <code class="language-math math-inline">x</code> is homotopic, with fixed endpoints, to the constant loop at <code class="language-math math-inline">x</code>. Equivalently, it is path connected and any two paths with the same endpoints are homotopic.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>simply_connected_iff_loops_nullhomotopic</code>.</p>
 </div>
@@ -326,7 +407,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:contractible"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Contractible spaces are simply connected.</strong> Every contractible space is simply connected. More generally simple connectivity is invariant under homotopy equivalence (<code>ContinuousMap.HomotopyEquiv.simplyConnectedSpace_iff</code>).</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 2.10 in this document">Théorème 2.10</a> <strong>Contractible spaces are simply connected.</strong> Every contractible space is simply connected. More generally simple connectivity is invariant under homotopy equivalence (<code>ContinuousMap.HomotopyEquiv.simplyConnectedSpace_iff</code>).</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>SimplyConnectedSpace.ofContractible</code>.</p>
 </div>
@@ -342,7 +423,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:convex"></a>
-<span class="fa-block-kind">Exemple</span> <strong>Convex sets are simply connected.</strong> A convex subset <code class="language-math math-inline">K</code> of a real normed space is contractible by the straight-line homotopy <code class="language-math math-inline">(t, x) \mapsto (1 - t)x + t x_0</code> to any point <code class="language-math math-inline">x_0 \in K</code>, so it is simply connected. Two paths in <code class="language-math math-inline">K</code> with the same endpoints are homotopic by the straight-line homotopy between them, which is the direct version of the same argument.</p>
+<span class="fa-block-kind">Exemple 2.11</span> <strong>Convex sets are simply connected.</strong> A convex subset <code class="language-math math-inline">K</code> of a real normed space is contractible by the straight-line homotopy <code class="language-math math-inline">(t, x) \mapsto (1 - t)x + t x_0</code> to any point <code class="language-math math-inline">x_0 \in K</code>, so it is simply connected. Two paths in <code class="language-math math-inline">K</code> with the same endpoints are homotopic by the straight-line homotopy between them, which is the direct version of the same argument.</p>
 </div>
 <p><a id="prose:01-the-fundamental-groupoid-nar-simply-connected-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -351,7 +432,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:circle"></a>
-<span class="fa-block-kind">Exemple</span> <strong>The fundamental group of the circle.</strong> The circle <code class="language-math math-inline">\mathbb{R}/\mathbb{Z}</code> is not simply connected: its fundamental group at any point is isomorphic to <code class="language-math math-inline">\mathbb{Z}</code>, the isomorphism sending a loop to its winding number, the number of times it goes around. Mathlib proves this in the topology library as <code>AddCircle.windingNumberIso</code>, by lifting loops to the covering <code class="language-math math-inline">\mathbb{R} \to \mathbb{R}/\mathbb{Z}</code>, so that a loop of winding number <code class="language-math math-inline">n</code> lifts to a path from <code class="language-math math-inline">0</code> to <code class="language-math math-inline">n</code>.</p>
+<span class="fa-block-kind">Exemple 2.12</span> <strong>The fundamental group of the circle.</strong> The circle <code class="language-math math-inline">\mathbb{R}/\mathbb{Z}</code> is not simply connected: its fundamental group at any point is isomorphic to <code class="language-math math-inline">\mathbb{Z}</code>, the isomorphism sending a loop to its winding number, the number of times it goes around. Mathlib proves this in the topology library as <code>AddCircle.windingNumberIso</code>, by lifting loops to the covering <code class="language-math math-inline">\mathbb{R} \to \mathbb{R}/\mathbb{Z}</code>, so that a loop of winding number <code class="language-math math-inline">n</code> lifts to a path from <code class="language-math math-inline">0</code> to <code class="language-math math-inline">n</code>.</p>
 </div>
 <p><a id="prose:01-the-fundamental-groupoid-nar-simply-connected-6"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -366,11 +447,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:01-the-fundamental-groupoid-groupoid">paths, homotopy classes and the groupoid</a>, <a href="#sec:01-the-fundamental-groupoid-functoriality">functoriality and homotopy invariance</a>; it draws on the <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a> volumes.</p>
 </div>
 <p><a id="sec:01-the-fundamental-groupoid-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.5</span> Modules</h3>
 <p><a id="prose:01-the-fundamental-groupoid-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -415,13 +495,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:02-simplicial-objects"></a></p>
-<h2>Simplicial objects</h2>
+<h2><span class="fa-num">3</span> Simplicial objects</h2>
 <p><a id="sec:02-simplicial-objects-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-simplicial-objects-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Simplicial objects are the combinatorial model of spaces. A simplicial set has a set of <code class="language-math math-inline">n</code>-simplices for each <code class="language-math math-inline">n</code>, with face maps that take the boundary pieces of a simplex and degeneracy maps that regard a simplex as a flattened simplex of one dimension higher; all of this is packaged as a contravariant functor on the simplex category <code class="language-math math-inline">\Delta</code> of finite ordinals <code class="language-math math-inline">[n] = \{0 &#x3C; \dots &#x3C; n\}</code> and monotone maps. The chapter first studies <code class="language-math math-inline">\Delta</code> itself, its generating faces and degeneracies and the relations between them. It then shows how an extra degeneracy makes an augmented simplicial object contractible, introduces horns and the Kan and inner-horn filling conditions that single out the simplicial sets behaving like spaces and like categories, and ends with the nerve of a category and the singular simplicial set of a space, the two bridges between simplicial sets and the rest of mathematics.</p>
 <p><strong>Key results.</strong> <a href="#thm:epi-mono">Epimorphisms and monomorphisms of the simplex category</a>; <a href="#thm:simplicial-identity">The simplicial identities</a>; <a href="#thm:extra-degeneracy">An extra degeneracy gives a contraction</a>; <a href="#thm:nerve-quasicategory">The nerve of a category is a quasicategory</a>; <a href="#thm:nerve-adjunction">The nerve and the homotopy category</a>; <a href="#thm:kan-fundamental-groupoid">The fundamental groupoid of a Kan complex</a>; <a href="#thm:singular-adjunction">Geometric realisation and the singular simplicial set</a>.</p>
 <p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows P. Goerss, J. Jardine, <em>Simplicial Homotopy Theory</em> (Birkhäuser 1999), table of contents, chap. I.</p>
@@ -429,7 +508,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 111 modules of <code>Mathlib.AlgebraicTopology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:02-simplicial-objects-simplex-category"></a></p>
-<h3>The simplex category</h3>
+<h3><span class="fa-num">3.2</span> The simplex category</h3>
 <p><a id="prose:02-simplicial-objects-nar-simplex-category-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -437,7 +516,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:epi-mono"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Epimorphisms and monomorphisms of the simplex category.</strong> A morphism <code class="language-math math-inline">f \colon [n] \to [m]</code> of the simplex category is an epimorphism if and only if it is surjective, and a monomorphism if and only if it is injective (<code>SimplexCategory.mono_iff_injective</code>). Every morphism factors uniquely as an epimorphism followed by a monomorphism.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 3.1 in this document">Théorème 3.1</a> <strong>Epimorphisms and monomorphisms of the simplex category.</strong> A morphism <code class="language-math math-inline">f \colon [n] \to [m]</code> of the simplex category is an epimorphism if and only if it is surjective, and a monomorphism if and only if it is injective (<code>SimplexCategory.mono_iff_injective</code>). Every morphism factors uniquely as an epimorphism followed by a monomorphism.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>SimplexCategory.epi_iff_surjective</code>.</p>
 </div>
@@ -453,7 +532,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:simplicial-identity"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The simplicial identities.</strong> The face maps <code class="language-math math-inline">\delta_i \colon [n] \to [n+1]</code>, which skip the value <code class="language-math math-inline">i</code>, satisfy <code class="language-math math-inline">\delta_i \circ \delta_j = \delta_{j+1} \circ \delta_i</code> for <code class="language-math math-inline">i \le j</code>, together with similar identities involving the degeneracies <code class="language-math math-inline">\sigma_i \colon [n+1] \to [n]</code>, which repeat the value <code class="language-math math-inline">i</code>. Dually, in a simplicial object the face maps <code class="language-math math-inline">d_i = X(\delta_i)</code> satisfy <code class="language-math math-inline">d_i d_{j+1} = d_j d_i</code> for <code class="language-math math-inline">i \le j</code> (<code>CategoryTheory.SimplicialObject.δ_comp_δ</code>).</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 3.2 in this document">Théorème 3.2</a> <strong>The simplicial identities.</strong> The face maps <code class="language-math math-inline">\delta_i \colon [n] \to [n+1]</code>, which skip the value <code class="language-math math-inline">i</code>, satisfy <code class="language-math math-inline">\delta_i \circ \delta_j = \delta_{j+1} \circ \delta_i</code> for <code class="language-math math-inline">i \le j</code>, together with similar identities involving the degeneracies <code class="language-math math-inline">\sigma_i \colon [n+1] \to [n]</code>, which repeat the value <code class="language-math math-inline">i</code>. Dually, in a simplicial object the face maps <code class="language-math math-inline">d_i = X(\delta_i)</code> satisfy <code class="language-math math-inline">d_i d_{j+1} = d_j d_i</code> for <code class="language-math math-inline">i \le j</code> (<code>CategoryTheory.SimplicialObject.δ_comp_δ</code>).</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>SimplexCategory.δ_comp_δ</code>.</p>
 </div>
@@ -475,7 +554,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-simplicial-objects-simplicial-objects">simplicial objects and extra degeneracies</a>; it is in turn used by <a href="#sec:02-simplicial-objects-simplicial-objects">simplicial objects and extra degeneracies</a>, <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>, <a href="#sec:02-simplicial-objects-nerves-realisation">nerves, the homotopy category and spaces</a>, <a href="#sec:04-model-categories-cells-reedy">cell complexes and Reedy categories</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
 </div>
 <p><a id="sec:02-simplicial-objects-simplicial-objects"></a></p>
-<h3>Simplicial objects and extra degeneracies</h3>
+<h3><span class="fa-num">3.3</span> Simplicial objects and extra degeneracies</h3>
 <p><a id="prose:02-simplicial-objects-nar-simplicial-objects-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -483,7 +562,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:simplicial-object"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition in this document">Définition</a> <strong>simplicial object.</strong> A <dfn class="defterm" id="term-simplicial-object">simplicial object</dfn> in a category <code class="language-math math-inline">\mathcal C</code> is a contravariant functor from the simplex category <code class="language-math math-inline">\Delta</code> to <code class="language-math math-inline">\mathcal C</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition 3.3 in this document">Définition 3.3</a> <strong>simplicial object.</strong> A <dfn class="defterm" id="term-simplicial-object">simplicial object</dfn> in a category <code class="language-math math-inline">\mathcal C</code> is a contravariant functor from the simplex category <code class="language-math math-inline">\Delta</code> to <code class="language-math math-inline">\mathcal C</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=CategoryTheory.SimplicialObject#doc"><code>CategoryTheory.SimplicialObject</code></a>.</p>
 </div>
 <p><a id="prose:02-simplicial-objects-nar-simplicial-objects-2"></a></p>
@@ -493,7 +572,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:extra-degeneracy"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>An extra degeneracy gives a contraction.</strong> Let <code class="language-math math-inline">X</code> be an augmented simplicial object in a preadditive category with a zero object. If <code class="language-math math-inline">X</code> has an extra degeneracy, a family of maps <code class="language-math math-inline">s_{-1} \colon X_{-1} \to X_0</code> and <code class="language-math math-inline">s \colon X_n \to X_{n+1}</code> satisfying the identities of a degeneracy <code class="language-math math-inline">\sigma_{-1}</code>, then the augmentation from the alternating face map complex of <code class="language-math math-inline">X</code> to <code class="language-math math-inline">X_{-1}</code>, placed in degree <code class="language-math math-inline">0</code>, is a chain homotopy equivalence.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 3.4 in this document">Théorème 3.4</a> <strong>An extra degeneracy gives a contraction.</strong> Let <code class="language-math math-inline">X</code> be an augmented simplicial object in a preadditive category with a zero object. If <code class="language-math math-inline">X</code> has an extra degeneracy, a family of maps <code class="language-math math-inline">s_{-1} \colon X_{-1} \to X_0</code> and <code class="language-math math-inline">s \colon X_n \to X_{n+1}</code> satisfying the identities of a degeneracy <code class="language-math math-inline">\sigma_{-1}</code>, then the augmentation from the alternating face map complex of <code class="language-math math-inline">X</code> to <code class="language-math math-inline">X_{-1}</code>, placed in degree <code class="language-math math-inline">0</code>, is a chain homotopy equivalence.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.SimplicialObject.Augmented.ExtraDegeneracy.homotopyEquiv</code>.</p>
 </div>
@@ -509,7 +588,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:standard-simplex"></a>
-<span class="fa-block-kind">Exemple</span> The standard simplex <code class="language-math math-inline">\Delta^n</code>, augmented to a point, has an extra degeneracy given by prepending the vertex <code class="language-math math-inline">0</code> to every sequence of vertices (<code>SSet.Augmented.StandardSimplex.extraDegeneracy</code>). So its alternating face map complex is chain homotopy equivalent to <code class="language-math math-inline">\mathbb{Z}</code> in degree <code class="language-math math-inline">0</code>: the simplex has the homology of a point, as it should, since its realisation is contractible.</p>
+<span class="fa-block-kind">Exemple 3.5</span> The standard simplex <code class="language-math math-inline">\Delta^n</code>, augmented to a point, has an extra degeneracy given by prepending the vertex <code class="language-math math-inline">0</code> to every sequence of vertices (<code>SSet.Augmented.StandardSimplex.extraDegeneracy</code>). So its alternating face map complex is chain homotopy equivalent to <code class="language-math math-inline">\mathbb{Z}</code> in degree <code class="language-math math-inline">0</code>: the simplex has the homology of a point, as it should, since its realisation is contractible.</p>
 </div>
 <p><a id="prose:02-simplicial-objects-nar-simplicial-objects-4"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -518,7 +597,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:cech"></a>
-<span class="fa-block-kind">Exemple</span> <strong>The Čech nerve of a split epimorphism.</strong> For a morphism <code class="language-math math-inline">f \colon X \to Y</code> in a category with fibre products, the Čech nerve has <code class="language-math math-inline">n</code>-simplices <code class="language-math math-inline">X \times_Y \dots \times_Y X</code> with <code class="language-math math-inline">n + 1</code> factors. If <code class="language-math math-inline">f</code> has a section <code class="language-math math-inline">s</code>, inserting <code class="language-math math-inline">s</code> in front gives an extra degeneracy (<code>CategoryTheory.Arrow.AugmentedCechNerve.extraDegeneracy</code>). This is the formal reason why descent is automatic along split epimorphisms.</p>
+<span class="fa-block-kind">Exemple 3.6</span> <strong>The Čech nerve of a split epimorphism.</strong> For a morphism <code class="language-math math-inline">f \colon X \to Y</code> in a category with fibre products, the Čech nerve has <code class="language-math math-inline">n</code>-simplices <code class="language-math math-inline">X \times_Y \dots \times_Y X</code> with <code class="language-math math-inline">n + 1</code> factors. If <code class="language-math math-inline">f</code> has a section <code class="language-math math-inline">s</code>, inserting <code class="language-math math-inline">s</code> in front gives an extra degeneracy (<code>CategoryTheory.Arrow.AugmentedCechNerve.extraDegeneracy</code>). This is the formal reason why descent is automatic along split epimorphisms.</p>
 </div>
 <p><a id="prose:02-simplicial-objects-nar-simplicial-objects-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -533,7 +612,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-simplicial-objects-simplex-category">the simplex category</a>, <a href="#sec:03-chain-complexes-from-simplicial-objects-alternating">the alternating face map and Moore complexes</a>, <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>; it is in turn used by <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>, <a href="#sec:03-chain-complexes-from-simplicial-objects-dold-kan">the Dold–Kan correspondence</a>, <a href="#sec:02-simplicial-objects-kan-quasicategories">Kan complexes, quasicategories and anodyne maps</a>, <a href="#sec:02-simplicial-objects-simplex-category">the simplex category</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
 </div>
 <p><a id="sec:02-simplicial-objects-simplicial-sets"></a></p>
-<h3>Simplicial sets and their combinatorics</h3>
+<h3><span class="fa-num">3.4</span> Simplicial sets and their combinatorics</h3>
 <p><a id="prose:02-simplicial-objects-nar-simplicial-sets-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -541,7 +620,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:simplicial-set"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition in this document">Définition</a> <strong>simplicial set.</strong> A <dfn class="defterm" id="term-simplicial-set">simplicial set</dfn> is a simplicial object in the category of sets.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition 3.7 in this document">Définition 3.7</a> <strong>simplicial set.</strong> A <dfn class="defterm" id="term-simplicial-set">simplicial set</dfn> is a simplicial object in the category of sets.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=SSet#doc"><code>SSet</code></a>.</p>
 </div>
 <p><a id="prose:02-simplicial-objects-nar-simplicial-sets-2"></a></p>
@@ -551,7 +630,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:horn"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition in this document">Définition</a> <strong>Horns.</strong> For <code class="language-math math-inline">0 \le i \le n</code>, the <dfn class="defterm" id="term-horn">horn</dfn> <code class="language-math math-inline">\Lambda^n_i</code> is the simplicial subset of the standard <code class="language-math math-inline">n</code>-simplex <code class="language-math math-inline">\Delta^n</code> generated by all faces except the <code class="language-math math-inline">i</code>-th, the boundary of <code class="language-math math-inline">\Delta^n</code> with the face opposite the vertex <code class="language-math math-inline">i</code> removed. The horn is inner when <code class="language-math math-inline">0 &#x3C; i &#x3C; n</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition 3.8 in this document">Définition 3.8</a> <strong>Horns.</strong> For <code class="language-math math-inline">0 \le i \le n</code>, the <dfn class="defterm" id="term-horn">horn</dfn> <code class="language-math math-inline">\Lambda^n_i</code> is the simplicial subset of the standard <code class="language-math math-inline">n</code>-simplex <code class="language-math math-inline">\Delta^n</code> generated by all faces except the <code class="language-math math-inline">i</code>-th, the boundary of <code class="language-math math-inline">\Delta^n</code> with the face opposite the vertex <code class="language-math math-inline">i</code> removed. The horn is inner when <code class="language-math math-inline">0 &#x3C; i &#x3C; n</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>SSet.horn</code>.</p>
 </div>
@@ -569,7 +648,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-simplicial-objects-simplicial-objects">simplicial objects and extra degeneracies</a>, <a href="#sec:02-simplicial-objects-simplex-category">the simplex category</a>, <a href="#sec:02-simplicial-objects-nerves-realisation">nerves, the homotopy category and spaces</a>, <a href="#sec:02-simplicial-objects-kan-quasicategories">Kan complexes, quasicategories and anodyne maps</a>; it is in turn used by <a href="#sec:02-simplicial-objects-kan-quasicategories">Kan complexes, quasicategories and anodyne maps</a>, <a href="#sec:02-simplicial-objects-nerves-realisation">nerves, the homotopy category and spaces</a>, <a href="#sec:03-chain-complexes-from-simplicial-objects-singular">singular homology and the Eilenberg–Steenrod axioms</a>, <a href="#sec:02-simplicial-objects-simplicial-objects">simplicial objects and extra degeneracies</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volumes.</p>
 </div>
 <p><a id="sec:02-simplicial-objects-kan-quasicategories"></a></p>
-<h3>Kan complexes, quasicategories and anodyne maps</h3>
+<h3><span class="fa-num">3.5</span> Kan complexes, quasicategories and anodyne maps</h3>
 <p><a id="prose:02-simplicial-objects-nar-kan-quasicategories-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -577,7 +656,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:kan-complex"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition in this document">Définition</a> <strong>Kan complexes and quasicategories.</strong> A simplicial set <code class="language-math math-inline">X</code> is a <dfn class="defterm" id="term-kan-complex">Kan complex</dfn> if every map of simplicial sets <code class="language-math math-inline">\Lambda^n_i \to X</code> extends to the whole simplex <code class="language-math math-inline">\Delta^n</code>, and a quasicategory (<code>SSet.Quasicategory</code>) if every map from an inner horn extends. Every Kan complex is a quasicategory.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition 3.9 in this document">Définition 3.9</a> <strong>Kan complexes and quasicategories.</strong> A simplicial set <code class="language-math math-inline">X</code> is a <dfn class="defterm" id="term-kan-complex">Kan complex</dfn> if every map of simplicial sets <code class="language-math math-inline">\Lambda^n_i \to X</code> extends to the whole simplex <code class="language-math math-inline">\Delta^n</code>, and a quasicategory (<code>SSet.Quasicategory</code>) if every map from an inner horn extends. Every Kan complex is a quasicategory.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>SSet.KanComplex</code>.</p>
 </div>
@@ -589,7 +668,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:horn-two"></a>
-<span class="fa-block-kind">Exemple</span> <strong>Composition from a horn.</strong> A map <code class="language-math math-inline">\Lambda^2_1 \to X</code> is a pair of edges <code class="language-math math-inline">f \colon a \to b</code> and <code class="language-math math-inline">g \colon b \to c</code>. In a quasicategory it extends to a <code class="language-math math-inline">2</code>-simplex, whose third edge <code class="language-math math-inline">a \to c</code> is a composite of <code class="language-math math-inline">f</code> and <code class="language-math math-inline">g</code>, well defined up to homotopy. In the nerve of a category the extension is unique and the third edge is <code class="language-math math-inline">g \circ f</code>; in a Kan complex the outer horns <code class="language-math math-inline">\Lambda^2_0</code> and <code class="language-math math-inline">\Lambda^2_2</code> also fill, and they produce inverses.</p>
+<span class="fa-block-kind">Exemple 3.10</span> <strong>Composition from a horn.</strong> A map <code class="language-math math-inline">\Lambda^2_1 \to X</code> is a pair of edges <code class="language-math math-inline">f \colon a \to b</code> and <code class="language-math math-inline">g \colon b \to c</code>. In a quasicategory it extends to a <code class="language-math math-inline">2</code>-simplex, whose third edge <code class="language-math math-inline">a \to c</code> is a composite of <code class="language-math math-inline">f</code> and <code class="language-math math-inline">g</code>, well defined up to homotopy. In the nerve of a category the extension is unique and the third edge is <code class="language-math math-inline">g \circ f</code>; in a Kan complex the outer horns <code class="language-math math-inline">\Lambda^2_0</code> and <code class="language-math math-inline">\Lambda^2_2</code> also fill, and they produce inverses.</p>
 </div>
 <p><a id="prose:02-simplicial-objects-nar-kan-quasicategories-3"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -598,7 +677,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:nerve-quasicategory"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The nerve of a category is a quasicategory.</strong> For every category <code class="language-math math-inline">\mathcal C</code>, the nerve <code class="language-math math-inline">N\mathcal C</code>, whose <code class="language-math math-inline">n</code>-simplices are chains of <code class="language-math math-inline">n</code> composable morphisms, is a quasicategory. It is a Kan complex exactly when <code class="language-math math-inline">\mathcal C</code> is a groupoid.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 3.11 in this document">Théorème 3.11</a> <strong>The nerve of a category is a quasicategory.</strong> For every category <code class="language-math math-inline">\mathcal C</code>, the nerve <code class="language-math math-inline">N\mathcal C</code>, whose <code class="language-math math-inline">n</code>-simplices are chains of <code class="language-math math-inline">n</code> composable morphisms, is a quasicategory. It is a Kan complex exactly when <code class="language-math math-inline">\mathcal C</code> is a groupoid.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.Nerve.quasicategory</code>.</p>
 </div>
@@ -621,7 +700,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>, <a href="#sec:02-simplicial-objects-nerves-realisation">nerves, the homotopy category and spaces</a>, <a href="#sec:04-model-categories-axioms">the axioms and their consequences</a>, <a href="#sec:02-simplicial-objects-simplicial-objects">simplicial objects and extra degeneracies</a>; it is in turn used by <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
 </div>
 <p><a id="sec:02-simplicial-objects-nerves-realisation"></a></p>
-<h3>Nerves, the homotopy category and spaces</h3>
+<h3><span class="fa-num">3.6</span> Nerves, the homotopy category and spaces</h3>
 <p><a id="prose:02-simplicial-objects-nar-nerves-realisation-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -629,7 +708,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:nerve-adjunction"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The nerve and the homotopy category.</strong> The nerve functor from categories to simplicial sets has a left adjoint, the homotopy category functor <code class="language-math math-inline">\mathrm{ho}</code>, and the nerve is fully faithful (<code>CategoryTheory.nerveFunctor.fullyfaithful</code>). For a quasicategory <code class="language-math math-inline">X</code>, <code class="language-math math-inline">\mathrm{ho}(X)</code> has the vertices of <code class="language-math math-inline">X</code> as objects and homotopy classes of edges as morphisms.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 3.12 in this document">Théorème 3.12</a> <strong>The nerve and the homotopy category.</strong> The nerve functor from categories to simplicial sets has a left adjoint, the homotopy category functor <code class="language-math math-inline">\mathrm{ho}</code>, and the nerve is fully faithful (<code>CategoryTheory.nerveFunctor.fullyfaithful</code>). For a quasicategory <code class="language-math math-inline">X</code>, <code class="language-math math-inline">\mathrm{ho}(X)</code> has the vertices of <code class="language-math math-inline">X</code> as objects and homotopy classes of edges as morphisms.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.nerveAdjunction</code>.</p>
 </div>
@@ -645,7 +724,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:kan-fundamental-groupoid"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The fundamental groupoid of a Kan complex.</strong> For a Kan complex <code class="language-math math-inline">X</code>, the homotopy category of <code class="language-math math-inline">X</code> is isomorphic to its fundamental groupoid, the groupoid of vertices and homotopy classes of edges built from the <code class="language-math math-inline">2</code>-truncation of <code class="language-math math-inline">X</code>. In particular, every morphism in the homotopy category of a Kan complex is invertible.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 3.13 in this document">Théorème 3.13</a> <strong>The fundamental groupoid of a Kan complex.</strong> For a Kan complex <code class="language-math math-inline">X</code>, the homotopy category of <code class="language-math math-inline">X</code> is isomorphic to its fundamental groupoid, the groupoid of vertices and homotopy classes of edges built from the <code class="language-math math-inline">2</code>-truncation of <code class="language-math math-inline">X</code>. In particular, every morphism in the homotopy category of a Kan complex is invertible.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>SSet.KanComplex.isoCatFundamentalGroupoid</code>.</p>
 </div>
@@ -661,7 +740,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:singular-adjunction"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Geometric realisation and the singular simplicial set.</strong> Geometric realisation, which glues one topological simplex <code class="language-math math-inline">|\Delta^n|</code> for each <code class="language-math math-inline">n</code>-simplex, is left adjoint to the singular simplicial set functor <code class="language-math math-inline">X \mapsto \mathrm{Sing}(X)</code>, whose <code class="language-math math-inline">n</code>-simplices are the continuous maps <code class="language-math math-inline">|\Delta^n| \to X</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 3.14 in this document">Théorème 3.14</a> <strong>Geometric realisation and the singular simplicial set.</strong> Geometric realisation, which glues one topological simplex <code class="language-math math-inline">|\Delta^n|</code> for each <code class="language-math math-inline">n</code>-simplex, is left adjoint to the singular simplicial set functor <code class="language-math math-inline">X \mapsto \mathrm{Sing}(X)</code>, whose <code class="language-math math-inline">n</code>-simplices are the continuous maps <code class="language-math math-inline">|\Delta^n| \to X</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>sSetTopAdj</code>.</p>
 </div>
@@ -677,7 +756,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:discrete-space"></a>
-<span class="fa-block-kind">Exemple</span> <strong>A totally disconnected space.</strong> If <code class="language-math math-inline">X</code> is totally disconnected, every continuous map from a connected simplex is constant, so <code class="language-math math-inline">\mathrm{Sing}(X)</code> is the constant simplicial set on the underlying set of <code class="language-math math-inline">X</code> (<code>TopCat.toSSetIsoConst</code>). All its homotopy information sits in degree zero, which is how singular homology of such a space is computed in chapter 3.</p>
+<span class="fa-block-kind">Exemple 3.15</span> <strong>A totally disconnected space.</strong> If <code class="language-math math-inline">X</code> is totally disconnected, every continuous map from a connected simplex is constant, so <code class="language-math math-inline">\mathrm{Sing}(X)</code> is the constant simplicial set on the underlying set of <code class="language-math math-inline">X</code> (<code>TopCat.toSSetIsoConst</code>). All its homotopy information sits in degree zero, which is how singular homology of such a space is computed in chapter 3.</p>
 </div>
 <p><a id="prose:02-simplicial-objects-nar-nerves-realisation-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -692,11 +771,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>, <a href="#sec:02-simplicial-objects-simplex-category">the simplex category</a>, <a href="#sec:02-simplicial-objects-simplicial-objects">simplicial objects and extra degeneracies</a>; it is in turn used by <a href="#sec:02-simplicial-objects-kan-quasicategories">Kan complexes, quasicategories and anodyne maps</a>, <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>, <a href="#sec:03-chain-complexes-from-simplicial-objects-singular">singular homology and the Eilenberg–Steenrod axioms</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../en/mathlib-geometry/index.html#chap:front-matter">Geometry</a> volumes.</p>
 </div>
 <p><a id="sec:02-simplicial-objects-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.7</span> Modules</h3>
 <p><a id="prose:02-simplicial-objects-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1266,13 +1344,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:03-chain-complexes-from-simplicial-objects"></a></p>
-<h2>Chain complexes from simplicial objects</h2>
+<h2><span class="fa-num">4</span> Chain complexes from simplicial objects</h2>
 <p><a id="sec:03-chain-complexes-from-simplicial-objects-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-chain-complexes-from-simplicial-objects-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A simplicial object in an additive category becomes a chain complex by taking the alternating sum of the face maps as differential, and the simplicial identities make this differential square to zero. This is the construction behind simplicial and singular homology, and the Dold–Kan correspondence shows that it loses no information: in an abelian category, or more generally an idempotent-complete additive one, simplicial objects are the same as chain complexes in non-negative degrees. The chapter proves this, compares the alternating face map complex with its normalised subcomplex, and then specialises to the singular chain complex of a topological space, whose homology is a homotopy invariant that satisfies the Eilenberg–Steenrod axioms.</p>
 <p><strong>Key results.</strong> <a href="#thm:d-squared">The alternating face map complex</a>; <a href="#thm:normalised">The normalised complex is homotopy equivalent</a>; <a href="#thm:dold-kan">The Dold–Kan correspondence</a>; <a href="#thm:singular-homotopy">Homotopy invariance of singular homology</a>; <a href="#thm:h-zero">Singular homology in degree zero</a>.</p>
 <p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows P. Goerss, J. Jardine, <em>Simplicial Homotopy Theory</em> (Birkhäuser 1999), table of contents, chap. III.</p>
@@ -1280,7 +1357,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 25 modules of <code>Mathlib.AlgebraicTopology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:03-chain-complexes-from-simplicial-objects-alternating"></a></p>
-<h3>The alternating face map and Moore complexes</h3>
+<h3><span class="fa-num">4.2</span> The alternating face map and Moore complexes</h3>
 <p><a id="prose:03-chain-complexes-from-simplicial-objects-nar-alternating-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1288,7 +1365,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:d-squared"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The alternating face map complex.</strong> For a simplicial object <code class="language-math math-inline">X</code> in a preadditive category, the maps <code class="language-math math-inline">d = \sum_{i=0}^{n+1} (-1)^i d_i \colon X_{n+1} \to X_n</code> satisfy <code class="language-math math-inline">d \circ d = 0</code>, so they make <code class="language-math math-inline">X</code> into a chain complex, the alternating face map complex <code class="language-math math-inline">K(X)</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 4.1 in this document">Théorème 4.1</a> <strong>The alternating face map complex.</strong> For a simplicial object <code class="language-math math-inline">X</code> in a preadditive category, the maps <code class="language-math math-inline">d = \sum_{i=0}^{n+1} (-1)^i d_i \colon X_{n+1} \to X_n</code> satisfy <code class="language-math math-inline">d \circ d = 0</code>, so they make <code class="language-math math-inline">X</code> into a chain complex, the alternating face map complex <code class="language-math math-inline">K(X)</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>AlgebraicTopology.AlternatingFaceMapComplex.d_squared</code>.</p>
 </div>
@@ -1310,7 +1387,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-simplicial-objects-simplicial-objects">simplicial objects and extra degeneracies</a>; it is in turn used by <a href="#sec:02-simplicial-objects-simplicial-objects">simplicial objects and extra degeneracies</a>, <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>, <a href="#sec:03-chain-complexes-from-simplicial-objects-dold-kan">the Dold–Kan correspondence</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
 </div>
 <p><a id="sec:03-chain-complexes-from-simplicial-objects-dold-kan"></a></p>
-<h3>The Dold–Kan correspondence</h3>
+<h3><span class="fa-num">4.3</span> The Dold–Kan correspondence</h3>
 <p><a id="prose:03-chain-complexes-from-simplicial-objects-nar-dold-kan-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1318,7 +1395,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:normalised"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The normalised complex is homotopy equivalent.</strong> In an abelian category, the inclusion of the normalised Moore complex <code class="language-math math-inline">N(X)</code>, whose degree-<code class="language-math math-inline">n</code> part is the intersection of the kernels of the faces <code class="language-math math-inline">d_1, \dots, d_n</code>, into the alternating face map complex <code class="language-math math-inline">K(X)</code> is a chain homotopy equivalence.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 4.2 in this document">Théorème 4.2</a> <strong>The normalised complex is homotopy equivalent.</strong> In an abelian category, the inclusion of the normalised Moore complex <code class="language-math math-inline">N(X)</code>, whose degree-<code class="language-math math-inline">n</code> part is the intersection of the kernels of the faces <code class="language-math math-inline">d_1, \dots, d_n</code>, into the alternating face map complex <code class="language-math math-inline">K(X)</code> is a chain homotopy equivalence.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>AlgebraicTopology.DoldKan.homotopyEquivNormalizedMooreComplexAlternatingFaceMapComplex</code>.</p>
 </div>
@@ -1334,7 +1411,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:dold-kan"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The Dold–Kan correspondence.</strong> For an abelian category <code class="language-math math-inline">\mathcal A</code>, the normalised Moore complex is an equivalence of categories <code class="language-math math-inline">N \colon \mathrm{s}\mathcal A \simeq \mathrm{Ch}_{\ge 0}(\mathcal A)</code> between simplicial objects in <code class="language-math math-inline">\mathcal A</code> and chain complexes in non-negative degrees. The version for idempotent-complete additive categories uses the normalised complex <code class="language-math math-inline">N_1</code> (<code>CategoryTheory.Idempotents.DoldKan.equivalence</code>).</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 4.3 in this document">Théorème 4.3</a> <strong>The Dold–Kan correspondence.</strong> For an abelian category <code class="language-math math-inline">\mathcal A</code>, the normalised Moore complex is an equivalence of categories <code class="language-math math-inline">N \colon \mathrm{s}\mathcal A \simeq \mathrm{Ch}_{\ge 0}(\mathcal A)</code> between simplicial objects in <code class="language-math math-inline">\mathcal A</code> and chain complexes in non-negative degrees. The version for idempotent-complete additive categories uses the normalised complex <code class="language-math math-inline">N_1</code> (<code>CategoryTheory.Idempotents.DoldKan.equivalence</code>).</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>CategoryTheory.Abelian.DoldKan.equivalence</code>.</p>
 </div>
@@ -1350,7 +1427,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:dold-kan-single"></a>
-<span class="fa-block-kind">Exemple</span> <strong>A chain complex concentrated in one degree.</strong> Under the Dold–Kan correspondence, the complex with an abelian group <code class="language-math math-inline">A</code> in degree <code class="language-math math-inline">n</code> and zero elsewhere corresponds to a simplicial abelian group <code class="language-math math-inline">K(A, n)</code> whose realisation is an Eilenberg–MacLane space, with <code class="language-math math-inline">\pi_n = A</code> and all other homotopy groups zero. These spaces represent ordinary cohomology.</p>
+<span class="fa-block-kind">Exemple 4.4</span> <strong>A chain complex concentrated in one degree.</strong> Under the Dold–Kan correspondence, the complex with an abelian group <code class="language-math math-inline">A</code> in degree <code class="language-math math-inline">n</code> and zero elsewhere corresponds to a simplicial abelian group <code class="language-math math-inline">K(A, n)</code> whose realisation is an Eilenberg–MacLane space, with <code class="language-math math-inline">\pi_n = A</code> and all other homotopy groups zero. These spaces represent ordinary cohomology.</p>
 </div>
 <p><a id="prose:03-chain-complexes-from-simplicial-objects-nar-dold-kan-4"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -1365,7 +1442,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-simplicial-objects-simplicial-objects">simplicial objects and extra degeneracies</a>, <a href="#sec:03-chain-complexes-from-simplicial-objects-alternating">the alternating face map and Moore complexes</a>; it is in turn used by <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a> volumes.</p>
 </div>
 <p><a id="sec:03-chain-complexes-from-simplicial-objects-singular"></a></p>
-<h3>Singular homology and the Eilenberg–Steenrod axioms</h3>
+<h3><span class="fa-num">4.4</span> Singular homology and the Eilenberg–Steenrod axioms</h3>
 <p><a id="prose:03-chain-complexes-from-simplicial-objects-nar-singular-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1373,7 +1450,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:singular-homotopy"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Homotopy invariance of singular homology.</strong> Homotopic continuous maps <code class="language-math math-inline">f, g \colon X \to Y</code> induce the same map on singular homology <code class="language-math math-inline">H_n(X; R) \to H_n(Y; R)</code>, for every coefficient object <code class="language-math math-inline">R</code> and every <code class="language-math math-inline">n</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 4.5 in this document">Théorème 4.5</a> <strong>Homotopy invariance of singular homology.</strong> Homotopic continuous maps <code class="language-math math-inline">f, g \colon X \to Y</code> induce the same map on singular homology <code class="language-math math-inline">H_n(X; R) \to H_n(Y; R)</code>, for every coefficient object <code class="language-math math-inline">R</code> and every <code class="language-math math-inline">n</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>TopCat.Homotopy.congr_homologyMap_singularChainComplexFunctor</code>.</p>
 </div>
@@ -1389,7 +1466,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:h-zero"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Singular homology in degree zero.</strong> For a topological space <code class="language-math math-inline">X</code>, the zeroth singular homology <code class="language-math math-inline">H_0(X; R)</code> is isomorphic to the direct sum of copies of <code class="language-math math-inline">R</code> indexed by the path components of <code class="language-math math-inline">X</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 4.6 in this document">Théorème 4.6</a> <strong>Singular homology in degree zero.</strong> For a topological space <code class="language-math math-inline">X</code>, the zeroth singular homology <code class="language-math math-inline">H_0(X; R)</code> is isomorphic to the direct sum of copies of <code class="language-math math-inline">R</code> indexed by the path components of <code class="language-math math-inline">X</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>TopCat.singularHomology₀Iso</code>.</p>
 </div>
@@ -1405,7 +1482,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:point-homology"></a>
-<span class="fa-block-kind">Exemple</span> <strong>The homology of a point.</strong> For a point, the singular simplicial set has exactly one simplex in each degree, and the faces are identities, so the alternating face map complex is <code class="language-math math-inline">R \leftarrow R \leftarrow R \leftarrow \cdots</code> with differentials alternately <code class="language-math math-inline">0</code> and <code class="language-math math-inline">\mathrm{id}</code>. Its homology is <code class="language-math math-inline">R</code> in degree <code class="language-math math-inline">0</code> and zero elsewhere. This is the dimension axiom of the Eilenberg–Steenrod axioms.</p>
+<span class="fa-block-kind">Exemple 4.7</span> <strong>The homology of a point.</strong> For a point, the singular simplicial set has exactly one simplex in each degree, and the faces are identities, so the alternating face map complex is <code class="language-math math-inline">R \leftarrow R \leftarrow R \leftarrow \cdots</code> with differentials alternately <code class="language-math math-inline">0</code> and <code class="language-math math-inline">\mathrm{id}</code>. Its homology is <code class="language-math math-inline">R</code> in degree <code class="language-math math-inline">0</code> and zero elsewhere. This is the dimension axiom of the Eilenberg–Steenrod axioms.</p>
 </div>
 <p><a id="prose:03-chain-complexes-from-simplicial-objects-nar-singular-4"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -1414,7 +1491,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:totally-disconnected"></a>
-<span class="fa-block-kind">Exemple</span> <strong>Totally disconnected spaces.</strong> For a totally disconnected space, such as the Cantor set or <code class="language-math math-inline">\mathbb{Q}</code>, the singular simplicial set is constant, so singular homology vanishes in every positive degree (<code>AlgebraicTopology.isZero_singularHomologyFunctor_of_totallyDisconnectedSpace</code>), and in degree zero it is a direct sum of copies of <code class="language-math math-inline">R</code> indexed by the points. By homotopy invariance the same holds for every space homotopy equivalent to such a space.</p>
+<span class="fa-block-kind">Exemple 4.8</span> <strong>Totally disconnected spaces.</strong> For a totally disconnected space, such as the Cantor set or <code class="language-math math-inline">\mathbb{Q}</code>, the singular simplicial set is constant, so singular homology vanishes in every positive degree (<code>AlgebraicTopology.isZero_singularHomologyFunctor_of_totallyDisconnectedSpace</code>), and in degree zero it is a direct sum of copies of <code class="language-math math-inline">R</code> indexed by the points. By homotopy invariance the same holds for every space homotopy equivalent to such a space.</p>
 </div>
 <p><a id="prose:03-chain-complexes-from-simplicial-objects-nar-singular-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -1423,7 +1500,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:homology-theory"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition in this document">Définition</a> <strong>Homology theories.</strong> A <dfn class="defterm" id="term-homology-pretheory">homology pretheory</dfn> on pairs of spaces assigns to each pair <code class="language-math math-inline">(X, A)</code> and each degree <code class="language-math math-inline">n</code> an object <code class="language-math math-inline">H_n(X, A)</code>, functorially, with connecting maps <code class="language-math math-inline">H_{n+1}(X, A) \to H_n(A)</code>. It is an Eilenberg–Steenrod homology theory (<code>TopPair.IsEilenbergSteenrod</code>) if it satisfies homotopy invariance, excision, additivity, the long exact sequence of a pair and the dimension axiom.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition 4.9 in this document">Définition 4.9</a> <strong>Homology theories.</strong> A <dfn class="defterm" id="term-homology-pretheory">homology pretheory</dfn> on pairs of spaces assigns to each pair <code class="language-math math-inline">(X, A)</code> and each degree <code class="language-math math-inline">n</code> an object <code class="language-math math-inline">H_n(X, A)</code>, functorially, with connecting maps <code class="language-math math-inline">H_{n+1}(X, A) \to H_n(A)</code>. It is an Eilenberg–Steenrod homology theory (<code>TopPair.IsEilenbergSteenrod</code>) if it satisfies homotopy invariance, excision, additivity, the long exact sequence of a pair and the dimension axiom.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>TopPair.HomologyPretheory</code>.</p>
 </div>
@@ -1441,11 +1518,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>, <a href="#sec:02-simplicial-objects-nerves-realisation">nerves, the homotopy category and spaces</a>; it draws on the <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-topology/index.html#chap:front-matter">Topology</a>, <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a> volumes.</p>
 </div>
 <p><a id="sec:03-chain-complexes-from-simplicial-objects-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.5</span> Modules</h3>
 <p><a id="prose:03-chain-complexes-from-simplicial-objects-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1585,13 +1661,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:04-model-categories"></a></p>
-<h2>Model categories</h2>
+<h2><span class="fa-num">5</span> Model categories</h2>
 <p><a id="sec:04-model-categories-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">5.1</span> Overview</h3>
 <p><a id="prose:04-model-categories-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A model category is a category with three classes of maps, the weak equivalences, the fibrations and the cofibrations, satisfying axioms abstracted by Quillen from the homotopy theory of spaces and of chain complexes. The weak equivalences are the maps one wants to invert; the other two classes are a tool that makes the inverted category, the homotopy category, computable. The chapter states the axioms, shows that the lifting properties follow from fewer hypotheses, defines left and right homotopies through cylinders and path objects and proves that they agree between cofibrant and fibrant objects, and derives the fundamental lemma, which identifies morphisms in the homotopy category with homotopy classes of maps between bifibrant objects.</p>
 <p><strong>Key results.</strong> <a href="#thm:joyal-trick">The Joyal trick</a>; <a href="#thm:left-right-homotopy">Left and right homotopy agree</a>; <a href="#thm:whitehead">Whitehead’s theorem</a>; <a href="#thm:fundamental-lemma">The fundamental lemma of homotopical algebra</a>; <a href="#thm:ken-brown">Ken Brown’s lemma</a>; <a href="#thm:reedy">The Reedy structure of the simplex category</a>.</p>
 <p>This chapter is part of <em>Algebraic topology</em>. Its order of subjects follows P. Goerss, J. Jardine, <em>Simplicial Homotopy Theory</em> (Birkhäuser 1999), table of contents, chap. II.</p>
@@ -1599,7 +1674,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 25 modules of <code>Mathlib.AlgebraicTopology</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:04-model-categories-axioms"></a></p>
-<h3>The axioms and their consequences</h3>
+<h3><span class="fa-num">5.2</span> The axioms and their consequences</h3>
 <p><a id="prose:04-model-categories-nar-axioms-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1607,7 +1682,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-definition" markdown="1">
 </div>
 <p><a id="def:model-category"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition in this document">Définition</a> <strong>Model categories.</strong> A <dfn class="defterm" id="term-model-category">model category</dfn> is a category with finite limits and colimits and three classes of morphisms, weak equivalences, fibrations and cofibrations, such that weak equivalences satisfy two-out-of-three, all three classes are closed under retracts, cofibrations have the left lifting property against trivial fibrations and trivial cofibrations against fibrations, and every morphism factors as a cofibration followed by a trivial fibration and as a trivial cofibration followed by a fibration.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#definition" title="Every définition 5.1 in this document">Définition 5.1</a> <strong>Model categories.</strong> A <dfn class="defterm" id="term-model-category">model category</dfn> is a category with finite limits and colimits and three classes of morphisms, weak equivalences, fibrations and cofibrations, such that weak equivalences satisfy two-out-of-three, all three classes are closed under retracts, cofibrations have the left lifting property against trivial fibrations and trivial cofibrations against fibrations, and every morphism factors as a cofibration followed by a trivial fibration and as a trivial cofibration followed by a fibration.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>HomotopicalAlgebra.ModelCategory</code>.</p>
 </div>
@@ -1619,7 +1694,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:joyal-trick"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The Joyal trick.</strong> Suppose weak equivalences satisfy two-out-of-three, every morphism factors as a cofibration followed by a trivial fibration and as a trivial cofibration followed by a fibration, and cofibrations lift against trivial fibrations. Then trivial cofibrations lift against fibrations: the second lifting axiom follows from the others.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 5.2 in this document">Théorème 5.2</a> <strong>The Joyal trick.</strong> Suppose weak equivalences satisfy two-out-of-three, every morphism factors as a cofibration followed by a trivial fibration and as a trivial cofibration followed by a fibration, and cofibrations lift against trivial fibrations. Then trivial cofibrations lift against fibrations: the second lifting axiom follows from the others.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>HomotopicalAlgebra.ModelCategory.hasLiftingProperty_of_joyalTrick</code>.</p>
 </div>
@@ -1635,7 +1710,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:opposite"></a>
-<span class="fa-block-kind">Exemple</span> <strong>The opposite model category.</strong> If <code class="language-math math-inline">\mathcal C</code> is a model category, then so is <code class="language-math math-inline">\mathcal C^{\mathrm{op}}</code>, with the same weak equivalences and with fibrations and cofibrations exchanged (the instance in the module <code>ModelCategory.Opposite</code>). Every theorem has a dual for free: the statement about right homotopies and path objects is the opposite of the one about left homotopies and cylinders.</p>
+<span class="fa-block-kind">Exemple 5.3</span> <strong>The opposite model category.</strong> If <code class="language-math math-inline">\mathcal C</code> is a model category, then so is <code class="language-math math-inline">\mathcal C^{\mathrm{op}}</code>, with the same weak equivalences and with fibrations and cofibrations exchanged (the instance in the module <code>ModelCategory.Opposite</code>). Every theorem has a dual for free: the statement about right homotopies and path objects is the opposite of the one about left homotopies and cylinders.</p>
 </div>
 <p><a id="prose:04-model-categories-nar-axioms-4"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -1644,7 +1719,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:over"></a>
-<span class="fa-block-kind">Exemple</span> <strong>Model structures on slices.</strong> For an object <code class="language-math math-inline">S</code> of a model category, the slice category <code class="language-math math-inline">\mathcal C/S</code> inherits a model structure in which a morphism over <code class="language-math math-inline">S</code> is a weak equivalence, fibration or cofibration exactly when its underlying morphism is (the instances in the module <code>ModelCategory.Over</code>). This is the setting of fibrewise homotopy theory over a base space.</p>
+<span class="fa-block-kind">Exemple 5.4</span> <strong>Model structures on slices.</strong> For an object <code class="language-math math-inline">S</code> of a model category, the slice category <code class="language-math math-inline">\mathcal C/S</code> inherits a model structure in which a morphism over <code class="language-math math-inline">S</code> is a weak equivalence, fibration or cofibration exactly when its underlying morphism is (the instances in the module <code>ModelCategory.Over</code>). This is the setting of fibrewise homotopy theory over a base space.</p>
 </div>
 <p><a id="prose:04-model-categories-nar-axioms-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -1653,7 +1728,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:ken-brown"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Ken Brown’s lemma.</strong> Every morphism <code class="language-math math-inline">f \colon X \to Y</code> between cofibrant objects factors as a cofibration <code class="language-math math-inline">X \to Z</code> followed by a morphism <code class="language-math math-inline">Z \to Y</code> that has a section which is a trivial cofibration. Consequently, a functor sending trivial cofibrations between cofibrant objects to weak equivalences sends all weak equivalences between cofibrant objects to weak equivalences.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 5.5 in this document">Théorème 5.5</a> <strong>Ken Brown’s lemma.</strong> Every morphism <code class="language-math math-inline">f \colon X \to Y</code> between cofibrant objects factors as a cofibration <code class="language-math math-inline">X \to Z</code> followed by a morphism <code class="language-math math-inline">Z \to Y</code> that has a section which is a trivial cofibration. Consequently, a functor sending trivial cofibrations between cofibrant objects to weak equivalences sends all weak equivalences between cofibrant objects to weak equivalences.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>HomotopicalAlgebra.CofibrantBrownFactorization</code>.</p>
 </div>
@@ -1675,7 +1750,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part is in turn used by <a href="#sec:04-model-categories-homotopy">homotopies and the homotopy category</a>, <a href="#sec:02-simplicial-objects-kan-quasicategories">Kan complexes, quasicategories and anodyne maps</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a> volume.</p>
 </div>
 <p><a id="sec:04-model-categories-homotopy"></a></p>
-<h3>Homotopies and the homotopy category</h3>
+<h3><span class="fa-num">5.3</span> Homotopies and the homotopy category</h3>
 <p><a id="prose:04-model-categories-nar-homotopy-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1683,7 +1758,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:left-right-homotopy"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Left and right homotopy agree.</strong> Let <code class="language-math math-inline">X</code> be cofibrant and <code class="language-math math-inline">Y</code> fibrant. Two morphisms <code class="language-math math-inline">f, g \colon X \to Y</code> are left homotopic, related through a cylinder object for <code class="language-math math-inline">X</code>, if and only if they are right homotopic, related through a path object for <code class="language-math math-inline">Y</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 5.6 in this document">Théorème 5.6</a> <strong>Left and right homotopy agree.</strong> Let <code class="language-math math-inline">X</code> be cofibrant and <code class="language-math math-inline">Y</code> fibrant. Two morphisms <code class="language-math math-inline">f, g \colon X \to Y</code> are left homotopic, related through a cylinder object for <code class="language-math math-inline">X</code>, if and only if they are right homotopic, related through a path object for <code class="language-math math-inline">Y</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>HomotopicalAlgebra.leftHomotopyRel_iff_rightHomotopyRel</code>.</p>
 </div>
@@ -1699,7 +1774,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:whitehead"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Whitehead’s theorem.</strong> A weak equivalence <code class="language-math math-inline">f \colon X \to Y</code> between objects that are both cofibrant and fibrant has a homotopy inverse: there is <code class="language-math math-inline">g \colon Y \to X</code> with <code class="language-math math-inline">g \circ f</code> and <code class="language-math math-inline">f \circ g</code> homotopic to the identities.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 5.7 in this document">Théorème 5.7</a> <strong>Whitehead’s theorem.</strong> A weak equivalence <code class="language-math math-inline">f \colon X \to Y</code> between objects that are both cofibrant and fibrant has a homotopy inverse: there is <code class="language-math math-inline">g \colon Y \to X</code> with <code class="language-math math-inline">g \circ f</code> and <code class="language-math math-inline">f \circ g</code> homotopic to the identities.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>HomotopicalAlgebra.RightHomotopyClass.whitehead</code>.</p>
 </div>
@@ -1715,7 +1790,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:fundamental-lemma"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The fundamental lemma of homotopical algebra.</strong> Let <code class="language-math math-inline">L \colon \mathcal C \to \mathrm{Ho}(\mathcal C)</code> be the localisation of a model category at its weak equivalences. For <code class="language-math math-inline">X</code> cofibrant and <code class="language-math math-inline">Y</code> fibrant, <code class="language-math math-inline">L</code> induces a bijection from left homotopy classes of maps <code class="language-math math-inline">X \to Y</code> to morphisms <code class="language-math math-inline">L(X) \to L(Y)</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 5.8 in this document">Théorème 5.8</a> <strong>The fundamental lemma of homotopical algebra.</strong> Let <code class="language-math math-inline">L \colon \mathcal C \to \mathrm{Ho}(\mathcal C)</code> be the localisation of a model category at its weak equivalences. For <code class="language-math math-inline">X</code> cofibrant and <code class="language-math math-inline">Y</code> fibrant, <code class="language-math math-inline">L</code> induces a bijection from left homotopy classes of maps <code class="language-math math-inline">X \to Y</code> to morphisms <code class="language-math math-inline">L(X) \to L(Y)</code>.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>HomotopicalAlgebra.bijective_leftHomotopyClassToHom</code>.</p>
 </div>
@@ -1731,7 +1806,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-example" markdown="1">
 </div>
 <p><a id="ex:chain-complexes"></a>
-<span class="fa-block-kind">Exemple</span> <strong>The injective model structure on cochain complexes.</strong> For a Grothendieck abelian category with enough injectives, bounded-below cochain complexes form a model category whose weak equivalences are the quasi-isomorphisms, whose cofibrations are the monomorphisms in positive degrees and whose fibrant objects are the complexes of injectives (Quillen 1967; <code>CochainComplex.Plus.modelCategoryQuillen</code>). The fundamental lemma then identifies maps in the derived category with homotopy classes of maps into an injective resolution, which is how derived functors are computed.</p>
+<span class="fa-block-kind">Exemple 5.9</span> <strong>The injective model structure on cochain complexes.</strong> For a Grothendieck abelian category with enough injectives, bounded-below cochain complexes form a model category whose weak equivalences are the quasi-isomorphisms, whose cofibrations are the monomorphisms in positive degrees and whose fibrant objects are the complexes of injectives (Quillen 1967; <code>CochainComplex.Plus.modelCategoryQuillen</code>). The fundamental lemma then identifies maps in the derived category with homotopy classes of maps into an injective resolution, which is how derived functors are computed.</p>
 </div>
 <p><a id="prose:04-model-categories-nar-homotopy-5"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
@@ -1746,7 +1821,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:04-model-categories-axioms">the axioms and their consequences</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a> volume.</p>
 </div>
 <p><a id="sec:04-model-categories-cells-reedy"></a></p>
-<h3>Cell complexes and Reedy categories</h3>
+<h3><span class="fa-num">5.4</span> Cell complexes and Reedy categories</h3>
 <p><a id="prose:04-model-categories-nar-cells-reedy-1"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
@@ -1754,7 +1829,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-block fa-block-theorem" markdown="1">
 </div>
 <p><a id="thm:reedy"></a>
-<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The Reedy structure of the simplex category.</strong> The simplex category is a Reedy category, with degree <code class="language-math math-inline">[n] \mapsto n</code>, the epimorphisms as degree-lowering maps and the monomorphisms as degree-raising maps: every morphism factors uniquely as an epimorphism followed by a monomorphism, and non-identity epimorphisms strictly lower the degree, while non-identity monomorphisms strictly raise it.</p>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-topology/assets/#theorem" title="Every théorème 5.10 in this document">Théorème 5.10</a> <strong>The Reedy structure of the simplex category.</strong> The simplex category is a Reedy category, with degree <code class="language-math math-inline">[n] \mapsto n</code>, the epimorphisms as degree-lowering maps and the monomorphisms as degree-raising maps: every morphism factors uniquely as an epimorphism followed by a monomorphism, and non-identity epimorphisms strictly lower the degree, while non-identity monomorphisms strictly raise it.</p>
 <div class="fa-block-meta" markdown="1">
 <p><em>Lean:</em> <code>SimplexCategory.reedyStructure</code>.</p>
 </div>
@@ -1776,11 +1851,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Judging by what these modules import, this part rests on <a href="#sec:02-simplicial-objects-simplex-category">the simplex category</a>; it is in turn used by <a href="#sec:02-simplicial-objects-kan-quasicategories">Kan complexes, quasicategories and anodyne maps</a>, <a href="#sec:02-simplicial-objects-simplicial-sets">simplicial sets and their combinatorics</a>; it draws on the <a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
 </div>
 <p><a id="sec:04-model-categories-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">5.5</span> Modules</h3>
 <p><a id="prose:04-model-categories-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1920,23 +1994,21 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:algebraic-topology-back-matter"></a></p>
-<h2>Open problems and references</h2>
+<h2><span class="fa-num">6</span> Open problems and references</h2>
 <p><a id="sec:algebraic-topology-open-problems"></a></p>
-<h3>Open problems</h3>
+<h3><span class="fa-num">6.1</span> Open problems</h3>
 <p><a id="prose:algebraic-topology-open-problems"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Open problems.</strong></p>
 <p><strong>Homotopy groups of spheres.</strong> The groups <code class="language-math math-inline">\pi_{n+k}(S^n)</code> are finite for <code class="language-math math-inline">k > 0</code> except <code class="language-math math-inline">\pi_{4m-1}(S^{2m})</code>, by Serre, but they are not known in general; the stable stems have been computed into the nineties of degrees by Isaksen, Wang and Xu, and the unstable ones far less. Mathlib does not yet define higher homotopy groups as part of this library, and their computation is beyond its reach.</p>
 <p><strong>The Kervaire invariant problem.</strong> Hill, Hopkins and Ravenel showed that manifolds of Kervaire invariant one exist only in dimensions <code class="language-math math-inline">2, 6, 14, 30, 62</code> and possibly <code class="language-math math-inline">126</code>. Lin, Wang and Xu announced in 2024 that dimension <code class="language-math math-inline">126</code> occurs, which would complete the answer.</p>
 <p><strong>Formalised homotopy theory.</strong> The comparison between Kan complexes and topological spaces, that the realisation–singular adjunction is a Quillen equivalence, is a classical theorem of Quillen that the library prepares but does not yet prove. Likewise the Joyal model structure on simplicial sets, whose fibrant objects are the quasicategories, and the theory of <code class="language-math math-inline">\infty</code>-categories built on it, are active formalisation projects.</p>
 </div>
 <p><a id="sec:algebraic-topology-references"></a></p>
-<h3>References</h3>
+<h3><span class="fa-num">6.2</span> References</h3>
 <p><a id="prose:algebraic-topology-references"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>References.</strong></p>
 <ul>
 <li>A. K. Bousfield and D. M. Kan, <em>Homotopy Limits, Completions and Localizations</em>. Lecture Notes in Mathematics 304, Springer 1972.</li>
 <li>P. G. Goerss and J. F. Jardine, <em>Simplicial Homotopy Theory</em>. Progress in Mathematics 174, Birkhäuser 1999.</li>
