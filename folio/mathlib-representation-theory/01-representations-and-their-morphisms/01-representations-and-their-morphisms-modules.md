@@ -7,7 +7,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.RepresentationTheory.Basic` | Monoid representations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Basic.html) |
 | `Mathlib.RepresentationTheory.Continuous.Basic` | Continuous representations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Continuous/Basic.html) |
 | `Mathlib.RepresentationTheory.Continuous.TopRep` | Topological representations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Continuous/TopRep.html) |
-| `Mathlib.RepresentationTheory.Equiv` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Equiv.html) |
+| `Mathlib.RepresentationTheory.Equiv` | Isomorphisms of representations, preliminary to isomorphisms in `Rep` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Equiv.html) |
 | `Mathlib.RepresentationTheory.FDRep` | `FDRep k G` is the category of finite-dimensional `k`-linear representations of `G`. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/FDRep.html) |
 | `Mathlib.RepresentationTheory.Intertwining` | Intertwining maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Intertwining.html) |
 | `Mathlib.RepresentationTheory.Irreducible` | Irreducible representations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/RepresentationTheory/Irreducible.html) |
