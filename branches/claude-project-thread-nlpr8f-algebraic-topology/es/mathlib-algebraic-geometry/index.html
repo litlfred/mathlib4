@@ -1,0 +1,1114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebraic Geometry</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-algebraic-geometry/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-algebraic-geometry/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-algebraic-geometry/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-algebraic-geometry/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-algebraic-geometry/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-algebraic-geometry/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-algebraic-geometry/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1gtz6y9q9r6.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1gtz6y9q9r6"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Algebraic Geometry</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-algebraic-geometry/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-algebraic-geometry/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-algebraic-geometry/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/mathlib-algebraic-geometry/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-algebraic-geometry/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-algebraic-geometry/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 3 of 17 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">Preliminares</a><ol><li><a href="#sec:introduction">Introducción</a></li></ol></li><li><a href="#chap:01-spectra-and-the-structure-sheaf">Spectra and the structure sheaf</a><ol><li><a href="#sec:01-spectra-and-the-structure-sheaf-overview">Overview</a></li><li><a href="#sec:01-spectra-and-the-structure-sheaf-definitions">Definitions</a></li><li><a href="#sec:01-spectra-and-the-structure-sheaf-modules">Modules</a></li></ol></li><li><a href="#chap:02-schemes-and-gluing">Schemes and gluing</a><ol><li><a href="#sec:02-schemes-and-gluing-overview">Overview</a></li><li><a href="#sec:02-schemes-and-gluing-definitions">Definitions</a></li><li><a href="#sec:02-schemes-and-gluing-modules">Modules</a></li></ol></li><li><a href="#chap:03-properties-of-schemes">Properties of schemes</a><ol><li><a href="#sec:03-properties-of-schemes-overview">Overview</a></li><li><a href="#sec:03-properties-of-schemes-modules">Modules</a></li></ol></li><li><a href="#chap:04-morphisms-of-schemes">Morphisms of schemes</a><ol><li><a href="#sec:04-morphisms-of-schemes-overview">Overview</a></li><li><a href="#sec:04-morphisms-of-schemes-modules">Modules</a></li></ol></li><li><a href="#chap:05-modules-cycles-and-orders-of-vanishing">Modules, cycles and orders of vanishing</a><ol><li><a href="#sec:05-modules-cycles-and-orders-of-vanishing-overview">Overview</a></li><li><a href="#sec:05-modules-cycles-and-orders-of-vanishing-modules">Modules</a></li></ol></li><li><a href="#chap:06-sites-and-group-schemes">Sites and group schemes</a><ol><li><a href="#sec:06-sites-and-group-schemes-overview">Overview</a></li><li><a href="#sec:06-sites-and-group-schemes-modules">Modules</a></li></ol></li><li><a href="#chap:07-elliptic-curves">Elliptic curves</a><ol><li><a href="#sec:07-elliptic-curves-overview">Overview</a></li><li><a href="#sec:07-elliptic-curves-modules">Modules</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>Preliminares</h2>
+<p><a id="sec:introduction"></a></p>
+<h3>Introducción</h3>
+<p><a id="prose:introduction"></a>
+<strong>Introducción.</strong></p>
+<p>This volume narrates Mathlib's <code>AlgebraicGeometry</code> library at revision <code>22d79a1</code>: 141 modules arranged in 7 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
+<ul>
+<li>R. Vakil, <em>The Rising Sea: Foundations of Algebraic Geometry</em> (author's free edition)</li>
+<li>The Stacks Project (stacks.math.columbia.edu, GFDL)</li>
+<li>best practice (definitions before use; one subject per chapter)</li>
+</ul>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/AlgebraicGeometry/structure.md"><code>folio/AlgebraicGeometry/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+<p><a id="chap:01-spectra-and-the-structure-sheaf"></a></p>
+<h2>Spectra and the structure sheaf</h2>
+<p><a id="sec:01-spectra-and-the-structure-sheaf-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-spectra-and-the-structure-sheaf-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Schemes</em>. Its order of subjects follows R. Vakil, <em>The Rising Sea: Foundations of Algebraic Geometry</em> (author's free edition), chap. 4.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Affine schemes</strong> (<code>Mathlib.AlgebraicGeometry.AffineScheme</code>): We define the category of <code>AffineScheme</code>s as the essential image of <code>Spec</code>.</li>
+<li><strong>Adjunction between <code>Γ</code> and <code>Spec</code></strong> (<code>Mathlib.AlgebraicGeometry.GammaSpecAdjunction</code>): We define the adjunction <code>ΓSpec.adjunction : Γ ⊣ Spec</code> by defining the unit (<code>toΓSpec</code>, in multiple steps in this file) and counit (done in <code>Spec.lean</code>) and checking that they satisfy the left and right triangle identities.</li>
+<li><strong>Proj as a scheme</strong> (<code>Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme</code>): This file is to prove that <code>Proj</code> is a scheme.</li>
+<li><strong>The structure sheaf on <code>PrimeSpectrum R</code>.</strong> (<code>Mathlib.AlgebraicGeometry.StructureSheaf</code>): We define the structure sheaf on <code>TopCat.of (PrimeSpectrum R)</code>, for an <code>R</code>-module <code>M</code> and prove basic properties about it.</li>
+</ul>
+<p>The chapter gathers 13 modules of <code>Mathlib.AlgebraicGeometry</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-spectra-and-the-structure-sheaf-definitions"></a></p>
+<h3>Definitions</h3>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:prime-spectrum"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-geometry/assets/#definition" title="Every definición in this document">Definición</a> <strong>prime spectrum.</strong> The <dfn class="defterm" id="term-prime-spectrum">prime spectrum</dfn> of a commutative ring <code class="language-math math-inline">R</code> is the set of its prime ideals, with the Zariski topology, whose closed sets are the sets of primes containing a given ideal.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=PrimeSpectrum#doc"><code>PrimeSpectrum</code></a>.</p>
+</div>
+<p><a id="sec:01-spectra-and-the-structure-sheaf-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-spectra-and-the-structure-sheaf-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.AffineScheme</code></td>
+<td>Affine schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/AffineScheme.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.AffineSpace</code></td>
+<td>Affine space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/AffineSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.GammaSpecAdjunction</code></td>
+<td>Adjunction between <code>Γ</code> and <code>Spec</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/GammaSpecAdjunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Basic</code></td>
+<td>Basic properties of the scheme <code>Proj A</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Functor</code></td>
+<td>Functoriality of Proj</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Functor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Proper</code></td>
+<td>Properness of <code>Proj A</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Proper.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Scheme</code></td>
+<td>Proj as a scheme</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Scheme.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.ProjectiveSpectrum.StructureSheaf</code></td>
+<td>The structure sheaf on <code>ProjectiveSpectrum 𝒜</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/StructureSheaf.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.ProjectiveSpectrum.Topology</code></td>
+<td>Projective spectrum of a graded ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ProjectiveSpectrum/Topology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.ResidueField</code></td>
+<td>Residue fields of points</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ResidueField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Spec</code></td>
+<td><code class="language-math math-inline">Spec</code> as a functor to locally ringed spaces.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Spec.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Stalk</code></td>
+<td>Stalks of a Scheme</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Stalk.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.StructureSheaf</code></td>
+<td>The structure sheaf on <code>PrimeSpectrum R</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/StructureSheaf.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-schemes-and-gluing"></a></p>
+<h2>Schemes and gluing</h2>
+<p><a id="sec:02-schemes-and-gluing-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-schemes-and-gluing-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Schemes</em>. Its order of subjects follows R. Vakil, <em>The Rising Sea: Foundations of Algebraic Geometry</em> (author's free edition), chap. 4–6.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Inverse limits of schemes with affine transition maps</strong> (<code>Mathlib.AlgebraicGeometry.AffineTransitionLimit</code>): In this file, we develop API for inverse limits of schemes with affine transition maps, following EGA IV 8 and <a href="https://stacks.math.columbia.edu/tag/01YT">https://stacks.math.columbia.edu/tag/01YT</a>.</li>
+<li><strong>Open immersions of schemes</strong> (<code>Mathlib.AlgebraicGeometry.OpenImmersion</code>).</li>
+<li><strong>Restriction of Schemes and Morphisms</strong> (<code>Mathlib.AlgebraicGeometry.Restrict</code>): - <code>AlgebraicGeometry.Scheme.restrict</code>: The restriction of a scheme along an open embedding.</li>
+<li><strong>The category of schemes</strong> (<code>Mathlib.AlgebraicGeometry.Scheme</code>): A scheme is a locally ringed space such that every point is contained in some open set where there is an isomorphism of presheaves between the restriction to that open set, and the structure sheaf of <code>Spec R</code>, for some commutative ring <code>R</code>.</li>
+</ul>
+<p>The chapter gathers 22 modules of <code>Mathlib.AlgebraicGeometry</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-schemes-and-gluing-definitions"></a></p>
+<h3>Definitions</h3>
+<div class="fa-block fa-block-definition" markdown="1">
+<p><a id="def:scheme"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebraic-geometry/assets/#definition" title="Every definición in this document">Definición</a> <strong>scheme.</strong> A <dfn class="defterm" id="term-scheme">scheme</dfn> is a locally ringed space covered by open sets each isomorphic to the spectrum of a commutative ring.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=AlgebraicGeometry.Scheme#doc"><code>AlgebraicGeometry.Scheme</code></a>.</p>
+</div>
+<p><a id="sec:02-schemes-and-gluing-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-schemes-and-gluing-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.AffineTransitionLimit</code></td>
+<td>Inverse limits of schemes with affine transition maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/AffineTransitionLimit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.ColimitsOver</code></td>
+<td>Colimits in <code>P.Over ⊤ S</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ColimitsOver.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Cover.Directed</code></td>
+<td>Locally directed covers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Cover/Directed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Cover.MorphismProperty</code></td>
+<td>Covers of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Cover/MorphismProperty.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Cover.Open</code></td>
+<td>Open covers of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Cover/Open.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Cover.Over</code></td>
+<td>Covers of schemes over a base</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Cover/Over.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Cover.QuasiCompact</code></td>
+<td>Quasi-compact covers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Cover/QuasiCompact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Cover.Sigma</code></td>
+<td>Collapsing covers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Cover/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EffectiveEpi</code></td>
+<td>Effective epimorphisms in the category of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EffectiveEpi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Fiber</code></td>
+<td>Scheme-theoretic fiber</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Fiber.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Gluing</code></td>
+<td>Gluing Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Gluing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.GluingOneHypercover</code></td>
+<td>The 1-hypercover of a glue data</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/GluingOneHypercover.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Limits</code></td>
+<td>(Co)Limits of Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Limits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.LimitsOver</code></td>
+<td>(Co)limits in over categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/LimitsOver.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.OpenImmersion</code></td>
+<td>Open immersions of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/OpenImmersion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Over</code></td>
+<td>Typeclasses for <code>S</code>-schemes and <code>S</code>-morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Over.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.PointsPi</code></td>
+<td><code>Π Rᵢ</code>-Points of Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/PointsPi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.PullbackCarrier</code></td>
+<td>Underlying topological space of fibre product of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/PullbackCarrier.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Pullbacks</code></td>
+<td>Fibred products of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Pullbacks.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.RelativeGluing</code></td>
+<td>Relative gluing</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/RelativeGluing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Restrict</code></td>
+<td>Restriction of Schemes and Morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Restrict.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Scheme</code></td>
+<td>The category of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Scheme.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-properties-of-schemes"></a></p>
+<h2>Properties of schemes</h2>
+<p><a id="sec:03-properties-of-schemes-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-properties-of-schemes-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Schemes</em>. Its order of subjects follows R. Vakil, <em>The Rising Sea: Foundations of Algebraic Geometry</em> (author's free edition), chap. 5.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Ideal sheaves on schemes</strong> (<code>Mathlib.AlgebraicGeometry.IdealSheaf.Basic</code>): We define ideal sheaves of schemes and provide various constructors for it.</li>
+<li><strong>Subscheme associated to an ideal sheaf</strong> (<code>Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme</code>): We construct the subscheme associated to an ideal sheaf.</li>
+<li><strong>Relative Normalization</strong> (<code>Mathlib.AlgebraicGeometry.Normalization</code>).</li>
+<li><strong>Basic properties of schemes</strong> (<code>Mathlib.AlgebraicGeometry.Properties</code>): We provide some basic properties of schemes * <code>AlgebraicGeometry.IsIntegral</code>: A scheme is integral if it is nontrivial and all nontrivial   components of the structure sheaf are integral domains.</li>
+</ul>
+<p>The chapter gathers 16 modules of <code>Mathlib.AlgebraicGeometry</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-properties-of-schemes-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-properties-of-schemes-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.AlgClosed.Basic</code></td>
+<td>Schemes over algebraically closed fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/AlgClosed/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Artinian</code></td>
+<td>Artinian and Locally Artinian Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Artinian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.FunctionField</code></td>
+<td>Function field of integral schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/FunctionField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Geometrically.Basic</code></td>
+<td>Geometrically-<code>P</code> schemes over a field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Geometrically/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Geometrically.Connected</code></td>
+<td>Geometrically connected schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Geometrically/Connected.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Geometrically.Integral</code></td>
+<td>Geometrically Integral Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Geometrically/Integral.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Geometrically.Irreducible</code></td>
+<td>Geometrically Irreducible Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Geometrically/Irreducible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Geometrically.Reduced</code></td>
+<td>Geometrically Reduced Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Geometrically/Reduced.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.IdealSheaf.Basic</code></td>
+<td>Ideal sheaves on schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/IdealSheaf/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.IdealSheaf.Functorial</code></td>
+<td>Functorial constructions of ideal sheaves</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/IdealSheaf/Functorial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent</code></td>
+<td>Subscheme structure on an irreducible component</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/IdealSheaf/IrreducibleComponent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme</code></td>
+<td>Subscheme associated to an ideal sheaf</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Noetherian</code></td>
+<td>Noetherian and Locally Noetherian Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Noetherian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Normalization</code></td>
+<td>Relative Normalization</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Normalization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Properties</code></td>
+<td>Basic properties of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Properties.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.QuasiAffine</code></td>
+<td>Quasi-affine schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/QuasiAffine.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-morphisms-of-schemes"></a></p>
+<h2>Morphisms of schemes</h2>
+<p><a id="sec:04-morphisms-of-schemes-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:04-morphisms-of-schemes-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Schemes</em>. Its order of subjects follows R. Vakil, <em>The Rising Sea: Foundations of Algebraic Geometry</em> (author's free edition), chap. 7–12.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Rational maps between schemes</strong> (<code>Mathlib.AlgebraicGeometry.Birational.RationalMap</code>): * <code>AlgebraicGeometry.Scheme.PartialMap</code>: A partial map from <code>X</code> to <code>Y</code> (<code>X.PartialMap Y</code>) is   a morphism into <code>Y</code> defined on a dense open subscheme of <code>X</code>.</li>
+<li><strong>Properties of morphisms between Schemes</strong> (<code>Mathlib.AlgebraicGeometry.Morphisms.Basic</code>): We provide the basic framework for talking about properties of morphisms between Schemes.</li>
+<li><strong>Flat morphisms</strong> (<code>Mathlib.AlgebraicGeometry.Morphisms.Flat</code>): A morphism of schemes <code>f : X ⟶ Y</code> is flat if for each affine <code>U ⊆ Y</code> and <code>V ⊆ f ⁻¹' U</code>, the induced map <code>Γ(Y, U) ⟶ Γ(X, V)</code> is flat.</li>
+<li><strong>Properties of morphisms from properties of ring homs.</strong> (<code>Mathlib.AlgebraicGeometry.Morphisms.RingHomProperties</code>): We provide the basic framework for talking about properties of morphisms that come from properties of ring homs.</li>
+</ul>
+<p>The chapter gathers 46 modules of <code>Mathlib.AlgebraicGeometry</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-morphisms-of-schemes-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:04-morphisms-of-schemes-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Birational.Birational</code></td>
+<td>Birationality and Rationality of schemes.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Birational/Birational.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Birational.Composition</code></td>
+<td>Composition of rational maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Birational/Composition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Birational.Dominant</code></td>
+<td>Dominant rational maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Birational/Dominant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Birational.RationalMap</code></td>
+<td>Rational maps between schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Birational/RationalMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Affine</code></td>
+<td>Affine morphisms of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Affine.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.AffineAnd</code></td>
+<td>Affine morphisms with additional ring hom property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/AffineAnd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Basic</code></td>
+<td>Properties of morphisms between Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.ClosedImmersion</code></td>
+<td>Closed immersions of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/ClosedImmersion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Constructors</code></td>
+<td>Constructors for properties of morphisms between schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Constructors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Descent</code></td>
+<td>Descent of morphism properties</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Descent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Etale</code></td>
+<td>Étale morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Etale.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Finite</code></td>
+<td>Finite morphisms of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.FinitePresentation</code></td>
+<td>Morphisms of finite presentation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/FinitePresentation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.FiniteType</code></td>
+<td>Morphisms of finite type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/FiniteType.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Flat</code></td>
+<td>Flat morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Flat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.FlatDescent</code></td>
+<td>Properties of morphisms satisfying fpqc descent</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/FlatDescent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.FlatMono</code></td>
+<td>Flat monomorphisms of finite presentation are open immersions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/FlatMono.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.FlatRank</code></td>
+<td>Rank of a finite flat morphism of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/FlatRank.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.FormallyUnramified</code></td>
+<td>Formally unramified morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/FormallyUnramified.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Immersion</code></td>
+<td>Immersions of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Immersion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Integral</code></td>
+<td>Integral morphisms of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Integral.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.IsIso</code></td>
+<td>Being an isomorphism is local at the target</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/IsIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.LocalClosure</code></td>
+<td>Local closure of morphism properties</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/LocalClosure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.LocalFlatDescent</code></td>
+<td>Local properties satisfying fpqc descent</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/LocalFlatDescent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.LocalIso</code></td>
+<td>Local isomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/LocalIso.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion</code></td>
+<td>Open immersions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/OpenImmersion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Preimmersion</code></td>
+<td>Preimmersions of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Preimmersion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Proper</code></td>
+<td>Proper morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Proper.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.QuasiCompact</code></td>
+<td>Quasi-compact morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/QuasiCompact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.QuasiFinite</code></td>
+<td>Quasi-finite morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/QuasiFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.QuasiSeparated</code></td>
+<td>Quasi-separated morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/QuasiSeparated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.RingHomProperties</code></td>
+<td>Properties of morphisms from properties of ring homs.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/RingHomProperties.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.SchemeTheoreticallyDominant</code></td>
+<td>Scheme-theoretically dominant morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/SchemeTheoreticallyDominant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Separated</code></td>
+<td>Separated morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Separated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.Smooth</code></td>
+<td>Smooth morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/Smooth.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.SmoothFiber</code></td>
+<td>Smooth morphisms and their fibers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/SmoothFiber.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.SurjectiveOnStalks</code></td>
+<td>Morphisms surjective on stalks</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/SurjectiveOnStalks.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.UnderlyingMap</code></td>
+<td>Properties on the underlying functions of morphisms of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/UnderlyingMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.UniversallyClosed</code></td>
+<td>Universally closed morphism</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/UniversallyClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective</code></td>
+<td>Universally injective morphism</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/UniversallyInjective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen</code></td>
+<td>Universally open morphism</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/UniversallyOpen.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale</code></td>
+<td>Weakly étale morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/WeaklyEtale.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.RationalMap</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/RationalMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.SpreadingOut</code></td>
+<td>Spreading out morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/SpreadingOut.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.ValuativeCriterion</code></td>
+<td>Valuative criterion</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ValuativeCriterion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.ZariskisMainTheorem</code></td>
+<td>Zariski's Main Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ZariskisMainTheorem.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:05-modules-cycles-and-orders-of-vanishing"></a></p>
+<h2>Modules, cycles and orders of vanishing</h2>
+<p><a id="sec:05-modules-cycles-and-orders-of-vanishing-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:05-modules-cycles-and-orders-of-vanishing-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Schemes</em>. Its order of subjects follows R. Vakil, <em>The Rising Sea: Foundations of Algebraic Geometry</em> (author's free edition), chap. 13–14.</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Algebraic Cycles</strong> (<code>Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic</code>): In this file we define algebraic cycles on a scheme <code>X</code> with coefficients in a type <code>R</code> and provide some basic API for working with them.</li>
+<li><strong>The category of sheaves of modules over a scheme</strong> (<code>Mathlib.AlgebraicGeometry.Modules.Sheaf</code>): In this file, we define the abelian category of sheaves of modules <code>X.Modules</code> over a scheme <code>X</code>, and study its basic functoriality.</li>
+<li><strong>Construction of M^~</strong> (<code>Mathlib.AlgebraicGeometry.Modules.Tilde</code>): Given any commutative ring <code>R</code> and <code>R</code>-module <code>M</code>, we construct the sheaf <code>M^~</code> of <code>𝒪_SpecR</code>-modules such that <code>M^~(U)</code> is the set of dependent functions that are locally fractions.</li>
+<li><strong>Order of vanishing in a scheme</strong> (<code>Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic</code>): In this file we define the order of vanishing of an element of the function field of a locally Noetherian integral scheme at a point of codimension <code>1</code>, and develop its basic API.</li>
+</ul>
+<p>The chapter gathers 6 modules of <code>Mathlib.AlgebraicGeometry</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:05-modules-cycles-and-orders-of-vanishing-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:05-modules-cycles-and-orders-of-vanishing-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.AlgebraicCycle.Basic</code></td>
+<td>Algebraic Cycles</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/AlgebraicCycle/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Modules.Presheaf</code></td>
+<td>The category of presheaves of modules over a scheme</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Modules/Presheaf.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Modules.Sheaf</code></td>
+<td>The category of sheaves of modules over a scheme</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Modules/Sheaf.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Modules.Tilde</code></td>
+<td>Construction of M^~</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Modules/Tilde.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.OrderOfVanishing.Basic</code></td>
+<td>Order of vanishing in a scheme</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/OrderOfVanishing/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.OrderOfVanishing.DVR</code></td>
+<td>Order of vanishing at a point whose local ring is a discrete valuation ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/OrderOfVanishing/DVR.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:06-sites-and-group-schemes"></a></p>
+<h2>Sites and group schemes</h2>
+<p><a id="sec:06-sites-and-group-schemes-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:06-sites-and-group-schemes-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Schemes</em>. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tag 020K (topologies on schemes).</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>The equivalence between Hopf algebras and affine group schemes</strong> (<code>Mathlib.AlgebraicGeometry.Group.Affine</code>): This file constructs <code>Spec</code> as a functor from <code>R</code>-Hopf algebras to group schemes over <code>Spec R</code>, shows it is full and faithful, and has affine group schemes as essential image.</li>
+<li><strong>Quasi-compact precoverage</strong> (<code>Mathlib.AlgebraicGeometry.Sites.QuasiCompact</code>): In this file we define the quasi-compact precoverage.</li>
+<li><strong>Representability of schemes is a local property</strong> (<code>Mathlib.AlgebraicGeometry.Sites.Representability</code>): In this file we prove that a sheaf of types <code>F</code> on <code>Sch</code> is representable if it is locally representable.</li>
+<li><strong>The small affine Zariski site</strong> (<code>Mathlib.AlgebraicGeometry.Sites.SmallAffineZariski</code>): <code>X.AffineZariskiSite</code> is the small affine Zariski site of <code>X</code>, whose elements are affine open sets of <code>X</code>, and whose arrows are basic open sets <code>D(f) ⟶ U</code> for any <code>f : Γ(X, U)</code>.</li>
+</ul>
+<p>The chapter gathers 19 modules of <code>Mathlib.AlgebraicGeometry</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:06-sites-and-group-schemes-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:06-sites-and-group-schemes-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Group.Abelian</code></td>
+<td>Abelian varieties</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Group/Abelian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Group.Affine</code></td>
+<td>The equivalence between Hopf algebras and affine group schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Group/Affine.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Group.Smooth</code></td>
+<td>Smoothness of group schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Group/Smooth.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.Affine</code></td>
+<td>Small affine site induced by a morphism property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/Affine.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.AffineEtale</code></td>
+<td>Affine étale site</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/AffineEtale.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.BigZariski</code></td>
+<td>The big Zariski site of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/BigZariski.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.ConstantSheaf</code></td>
+<td>Sheaf of continuous maps associated to topological space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/ConstantSheaf.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.ElladicCohomology</code></td>
+<td><code>ℓ</code>-adic cohomology of a scheme</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/ElladicCohomology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.Etale</code></td>
+<td>The étale site</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/Etale.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.EtalePoint</code></td>
+<td>Points of the étale site</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/EtalePoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.Fpqc</code></td>
+<td>Fpqc topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/Fpqc.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.MorphismProperty</code></td>
+<td>Site defined by a morphism property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/MorphismProperty.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.Pretopology</code></td>
+<td>Grothendieck topology defined by a morphism property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/Pretopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.Proetale</code></td>
+<td>The pro-étale site</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/Proetale.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.QuasiCompact</code></td>
+<td>Quasi-compact precoverage</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/QuasiCompact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.Representability</code></td>
+<td>Representability of schemes is a local property</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/Representability.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.SheafQuasiCompact</code></td>
+<td>Sheaves for the quasi-compact topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/SheafQuasiCompact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.Small</code></td>
+<td>Small sites</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/Small.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Sites.SmallAffineZariski</code></td>
+<td>The small affine Zariski site</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Sites/SmallAffineZariski.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:07-elliptic-curves"></a></p>
+<h2>Elliptic curves</h2>
+<p><a id="sec:07-elliptic-curves-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:07-elliptic-curves-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter is part of <em>Schemes</em>. Its order of subjects follows best practice (definitions before use; one subject per chapter).</p>
+<p>Its principal modules describe themselves as follows.</p>
+<ul>
+<li><strong>Nonsingular points and the group law in affine coordinates</strong> (<code>Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point</code>): Let <code>W</code> be a Weierstrass curve over a field <code>F</code> given by a Weierstrass equation <code>W(X, Y) = 0</code> in affine coordinates.</li>
+<li><strong>Negation and addition formulae for nonsingular points in Jacobian coordinates</strong> (<code>Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Formula</code>): Let <code>W</code> be a Weierstrass curve over a field <code>F</code>.</li>
+<li><strong>Some normal forms of elliptic curves</strong> (<code>Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms</code>): This file defines some normal forms of Weierstrass equations of elliptic curves.</li>
+<li><strong>Negation and addition formulae for nonsingular points in projective coordinates</strong> (<code>Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula</code>): Let <code>W</code> be a Weierstrass curve over a field <code>F</code>.</li>
+</ul>
+<p>The chapter gathers 19 modules of <code>Mathlib.AlgebraicGeometry</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:07-elliptic-curves-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:07-elliptic-curves-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Affine.AddSubMap</code></td>
+<td>The addition-and-subtraction map on x-coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/AddSubMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Basic</code></td>
+<td>Weierstrass equations and the nonsingular condition in affine coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Formula</code></td>
+<td>Negation and addition formulae for nonsingular points in affine coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Formula.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Affine.Point</code></td>
+<td>Nonsingular points and the group law in affine coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Affine/Point.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Basic</code></td>
+<td>Division polynomials of Weierstrass curves</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/DivisionPolynomial/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.DivisionPolynomial.Degree</code></td>
+<td>Division polynomials of Weierstrass curves</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/DivisionPolynomial/Degree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.IsomOfJ</code></td>
+<td>Elliptic curves with same j-invariants are isomorphic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/IsomOfJ.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Basic</code></td>
+<td>Weierstrass equations and the nonsingular condition in Jacobian coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Jacobian/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Formula</code></td>
+<td>Negation and addition formulae for nonsingular points in Jacobian coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Jacobian/Formula.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Jacobian.Point</code></td>
+<td>Nonsingular points and the group law in Jacobian coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Jacobian/Point.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.LFunction</code></td>
+<td>The L-function of a Weierstrass curve</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/LFunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.ModelsWithJ</code></td>
+<td>Models of elliptic curves with prescribed j-invariant</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/ModelsWithJ.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.NormalForms</code></td>
+<td>Some normal forms of elliptic curves</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/NormalForms.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Basic</code></td>
+<td>Weierstrass equations and the nonsingular condition in projective coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Projective/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Formula</code></td>
+<td>Negation and addition formulae for nonsingular points in projective coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Projective/Formula.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Projective.Point</code></td>
+<td>Nonsingular points and the group law in projective coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Projective/Point.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Reduction</code></td>
+<td>Reduction of Weierstrass curves over local fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Reduction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.VariableChange</code></td>
+<td>Change of variables of Weierstrass curves</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/VariableChange.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.EllipticCurve.Weierstrass</code></td>
+<td>Weierstrass equations of elliptic curves</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/EllipticCurve/Weierstrass.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>
