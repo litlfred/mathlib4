@@ -2,7 +2,7 @@ The general theorems become powerful when applied to theories of familiar struct
 
 **Key results.** [Countable dense linear orders are isomorphic](#thm:dlo-categorical); [Algebraically closed fields are uncountably categorical](#thm:acf-categorical); [The Lefschetz principle](#thm:lefschetz); [The Ax–Grothendieck theorem](#thm:ax-grothendieck); [Presburger-definable sets are semilinear](#thm:presburger-semilinear); [Multiplication is not definable from addition](#thm:mul-not-definable).
 
-This chapter is part of *Model theory*. Its order of subjects follows D. Marker, *Model Theory: An Introduction* (Springer 2002), table of contents, chap. 3.
+This chapter is part of *Model theory*. Its order of subjects follows *Model Theory: An Introduction* \cite[chap. 3]{marker-model-theory}.
 
 It follows 3 threads in turn: [rings and fields](#sec:04-theories-of-particular-structures-algebra), [presburger arithmetic](#sec:04-theories-of-particular-structures-presburger) and [orders and graphs](#sec:04-theories-of-particular-structures-orders-graphs). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

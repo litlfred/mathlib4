@@ -2,7 +2,7 @@ A substructure of $M$ is a subset closed under the functions of the language, an
 
 **Key results.** [The Tarski–Vaught test](#thm:tarski-vaught); [Łoś's theorem](#thm:los); [Uniqueness of Fraïssé limits](#thm:fraisse-unique).
 
-This chapter is part of *Model theory*. Its order of subjects follows D. Marker, *Model Theory: An Introduction* (Springer 2002), table of contents, chap. 2.
+This chapter is part of *Model theory*. Its order of subjects follows *Model Theory: An Introduction* \cite[chap. 2]{marker-model-theory}.
 
 It follows 4 threads in turn: [substructures and quotients](#sec:03-substructures-and-elementary-maps-substructures), [elementary maps and substructures](#sec:03-substructures-and-elementary-maps-elementary), [ultraproducts](#sec:03-substructures-and-elementary-maps-ultraproducts) and [direct limits and fraïssé limits](#sec:03-substructures-and-elementary-maps-fraisse). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

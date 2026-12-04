@@ -2,7 +2,7 @@ Once formulas are defined, the basic relation of model theory is satisfaction: a
 
 **Key results.** [The compactness theorem](#thm:compactness); [The downward Löwenheim–Skolem theorem](#thm:downward-ls); [The Löwenheim–Skolem theorem](#thm:lowenheim-skolem); [The Łoś–Vaught test](#thm:los-vaught).
 
-This chapter is part of *Model theory*. Its order of subjects follows D. Marker, *Model Theory: An Introduction* (Springer 2002), table of contents, chap. 1–2.
+This chapter is part of *Model theory*. Its order of subjects follows *Model Theory: An Introduction* \cite[chap. 1–2]{marker-model-theory}.
 
 It follows 3 threads in turn: [satisfaction and equivalence](#sec:02-semantics-and-satisfiability-semantics), [compactness and löwenheim–skolem](#sec:02-semantics-and-satisfiability-satisfiability) and [definable sets and types](#sec:02-semantics-and-satisfiability-definability). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
