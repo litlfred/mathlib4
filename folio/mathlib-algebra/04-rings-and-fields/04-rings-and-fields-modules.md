@@ -75,7 +75,7 @@ The modules of this chapter, in import order; the threads of the [overview](#sec
 | `Mathlib.Algebra.QuadraticAlgebra.BaseChange` | Quadratic algebras are stable under base change | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/BaseChange.html) |
 | `Mathlib.Algebra.QuadraticAlgebra.Basic` | Quadratic algebras: involution, norm, trace, change of generator, etc. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Basic.html) |
 | `Mathlib.Algebra.QuadraticAlgebra.Defs` | Quadratic Algebra | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Defs.html) |
-| `Mathlib.Algebra.QuadraticAlgebra.Discr` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Discr.html) |
+| `Mathlib.Algebra.QuadraticAlgebra.Discr` | Deprecated since 2026-08-20: superseded by `Algebra.QuadraticAlgebra.Discriminant` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Discr.html) |
 | `Mathlib.Algebra.QuadraticAlgebra.Discriminant` | Discriminant of a quadratic algebra | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Discriminant.html) |
 | `Mathlib.Algebra.QuadraticAlgebra.Int` | Quadratic algebras over `ℤ` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Int.html) |
 | `Mathlib.Algebra.QuadraticAlgebra.Integral` | Integral elements of quadratic algebras | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/QuadraticAlgebra/Integral.html) |

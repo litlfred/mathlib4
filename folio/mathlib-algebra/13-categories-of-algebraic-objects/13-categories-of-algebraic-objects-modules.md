@@ -56,7 +56,7 @@ The modules of this chapter, in import order; the threads of the [overview](#sec
 | `Mathlib.Algebra.Category.HopfAlgCat.Monoidal` | The monoidal structure on the category of Hopf algebras | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Category/HopfAlgCat/Monoidal.html) |
 | `Mathlib.Algebra.Category.ModuleCat.AB` | AB axioms in module categories | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Category/ModuleCat/AB.html) |
 | `Mathlib.Algebra.Category.ModuleCat.Abelian` | The category of left R-modules is abelian. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Category/ModuleCat/Abelian.html) |
-| `Mathlib.Algebra.Category.ModuleCat.Adjunctions` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Category/ModuleCat/Adjunctions.html) |
+| `Mathlib.Algebra.Category.ModuleCat.Adjunctions` | Free modules: finitely supported functions are left adjoint to the forgetful functor | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Category/ModuleCat/Adjunctions.html) |
 | `Mathlib.Algebra.Category.ModuleCat.Algebra` | Additional typeclass for modules over an algebra | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Category/ModuleCat/Algebra.html) |
 | `Mathlib.Algebra.Category.ModuleCat.Basic` | The category of `R`-modules | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Category/ModuleCat/Basic.html) |
 | `Mathlib.Algebra.Category.ModuleCat.Biproducts` | The category of `R`-modules has finite biproducts | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Category/ModuleCat/Biproducts.html) |

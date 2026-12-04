@@ -17,7 +17,7 @@ The modules of this chapter, in import order; the threads of the [overview](#sec
 | `Mathlib.Algebra.DirectSum.LinearMap` | Linear maps between direct sums | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/LinearMap.html) |
 | `Mathlib.Algebra.DirectSum.Module` | Direct sum of modules | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Module.html) |
 | `Mathlib.Algebra.DirectSum.Ring` | Additively-graded multiplicative structures on `⨁ i, A i` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/DirectSum/Ring.html) |
-| `Mathlib.Algebra.Exact` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Exact.html) |
+| `Mathlib.Algebra.Exact` | Deprecated since 2026-05-29: superseded by `Algebra.Exact.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Exact.html) |
 | `Mathlib.Algebra.Exact.Basic` | Exactness of a pair | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Exact/Basic.html) |
 | `Mathlib.Algebra.Exact.Sequence` | Exactness of sequences | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Exact/Sequence.html) |
 | `Mathlib.Algebra.FiveLemma` | The five lemma in terms of modules | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/FiveLemma.html) |
@@ -38,7 +38,7 @@ The modules of this chapter, in import order; the threads of the [overview](#sec
 | `Mathlib.Algebra.Module.GradedModule` | Graded Module | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/GradedModule.html) |
 | `Mathlib.Algebra.Module.Hom` | Bundled Hom instances for module and multiplicative actions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Hom.html) |
 | `Mathlib.Algebra.Module.Injective` | Injective modules | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Injective.html) |
-| `Mathlib.Algebra.Module.Lattice` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Lattice.html) |
+| `Mathlib.Algebra.Module.Lattice` | Deprecated since 2026-10-27: superseded by `Algebra.Module.Lattice.Basic`, `Algebra.Module.Lattice.Full` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Lattice.html) |
 | `Mathlib.Algebra.Module.Lattice.Basic` | Lattices | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Lattice/Basic.html) |
 | `Mathlib.Algebra.Module.Lattice.Full` | Full lattices | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/Lattice/Full.html) |
 | `Mathlib.Algebra.Module.LinearMap.Basic` | Further results on (semi)linear maps | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Module/LinearMap/Basic.html) |

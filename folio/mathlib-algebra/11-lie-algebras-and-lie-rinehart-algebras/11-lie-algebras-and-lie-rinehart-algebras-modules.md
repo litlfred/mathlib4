@@ -8,7 +8,7 @@ The modules of this chapter, in import order; the threads of the [overview](#sec
 | `Mathlib.Algebra.Lie.AdjointAction.JordanChevalley` | Jordan–Chevalley decomposition and the adjoint action | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/AdjointAction/JordanChevalley.html) |
 | `Mathlib.Algebra.Lie.BaseChange` | Extension and restriction of scalars for Lie algebras and Lie modules | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/BaseChange.html) |
 | `Mathlib.Algebra.Lie.Basic` | Lie algebras | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basic.html) |
-| `Mathlib.Algebra.Lie.Basis` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basis.html) |
+| `Mathlib.Algebra.Lie.Basis` | Deprecated since 2026-07-21: superseded by `Algebra.Lie.Basis.Base` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basis.html) |
 | `Mathlib.Algebra.Lie.Basis.Base` | The root system base associated to a Lie algebra basis | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basis/Base.html) |
 | `Mathlib.Algebra.Lie.Basis.Basic` | Bases of semisimple Lie algebras | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basis/Basic.html) |
 | `Mathlib.Algebra.Lie.Basis.Prod` | Products of bases Lie algebras | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Lie/Basis/Prod.html) |
