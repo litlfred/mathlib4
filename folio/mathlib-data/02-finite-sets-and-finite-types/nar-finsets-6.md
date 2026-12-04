@@ -1,1 +1,1 @@
-These counts are the base of enumerative combinatorics in the [combinatorics volume](../mathlib-combinatorics/index.html). The modules of this thread define finite sets, their operations and lattice structure, and their cardinalities.
+These counts are the base of enumerative combinatorics in the [combinatorics volume](../mathlib-combinatorics/index.html). The modules of this thread define :refterm[finite sets]{#finset}, their operations and [lattice](../mathlib-order/index.html#term-lattice) structure, and their cardinalities.

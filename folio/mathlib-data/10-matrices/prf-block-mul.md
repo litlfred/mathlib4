@@ -1,1 +1,1 @@
-A block matrix is indexed by a disjoint union of index types, and a sum over a disjoint union splits as the sum of the sums over the two parts. Computing each entry of the product and splitting the sum over the middle index gives the four blocks.
+A block :refterm[matrix]{#matrix} is indexed by a disjoint union of index types, and a sum over a disjoint union splits as the sum of the sums over the two parts. Computing each entry of the product and splitting the sum over the middle index gives the four blocks.

@@ -1,1 +1,1 @@
-The general inclusion and exclusion formula for many sets is proved in the combinatorics volume from this case. A second law, equally elementary and surprisingly powerful, says that a map into a smaller set cannot be injective.
+The general inclusion and exclusion formula for many sets is proved in the [combinatorics volume](../mathlib-combinatorics/index.html) from this case. A second law, equally elementary and surprisingly powerful, says that a map into a smaller set cannot be [injective](../mathlib-logic/index.html#term-injective).

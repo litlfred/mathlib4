@@ -1,1 +1,1 @@
-The main use of finitely supported functions is the construction of polynomial rings, where both the coefficients of a polynomial and the exponents of a monomial are finitely supported.
+The main use of :refterm[finitely supported functions]{#finsupp} is the construction of [polynomial rings](../mathlib-algebra/index.html#term-polynomial), where both the coefficients of a polynomial and the exponents of a monomial are finitely supported.

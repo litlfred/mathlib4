@@ -1,1 +1,1 @@
-With the kernel known, the Chinese remainder theorem of chapter 5 can be restated as a splitting of rings. It reduces the study of residues modulo any number to residues modulo prime powers.
+With the [kernel](../mathlib-probability/index.html#term-kernel) known, the Chinese remainder theorem of chapter 5 can be restated as a splitting of [rings](../mathlib-algebra/index.html#term-ring). It reduces the study of residues modulo any number to residues modulo prime powers.

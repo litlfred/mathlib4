@@ -1,1 +1,1 @@
-The topology and analysis of the real line are developed in the [topology volume](../mathlib-topology/index.html) and the [analysis volume](../mathlib-analysis/index.html). The modules of this thread construct the reals and prove their algebraic and order properties.
+The topology and analysis of the :refterm[real]{#real} line are developed in the [topology volume](../mathlib-topology/index.html) and the [analysis volume](../mathlib-analysis/index.html). The modules of this thread construct the reals and prove their algebraic and order properties.

@@ -1,1 +1,1 @@
-Conjugation is a ring homomorphism, so $\overline{zw} = \bar z \bar w$, and then $zw\overline{zw} = (z \bar z)(w \bar w)$ by commutativity. In coordinates the statement is the two-square identity $(x^2 + y^2)(u^2 + v^2) = (xu - yv)^2 + (xv + yu)^2$.
+Conjugation is a [ring homomorphism](../mathlib-algebra/index.html#term-ring-hom), so $\overline{zw} = \bar z \bar w$, and then $zw\overline{zw} = (z \bar z)(w \bar w)$ by commutativity. In coordinates the statement is the two-square identity $(x^2 + y^2)(u^2 + v^2) = (xu - yv)^2 + (xv + yu)^2$.

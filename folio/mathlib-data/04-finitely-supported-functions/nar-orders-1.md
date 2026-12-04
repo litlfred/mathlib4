@@ -1,1 +1,1 @@
-Exponent vectors of monomials are finitely supported functions to the natural numbers, and the multivariate division algorithm needs an order on them in which every decreasing sequence stops. The lexicographic order has this property under mild conditions.
+Exponent vectors of monomials are :refterm[finitely supported functions]{#finsupp} to the natural numbers, and the multivariate division algorithm needs an order on them in which every decreasing sequence stops. The lexicographic order has this property under mild conditions.

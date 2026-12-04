@@ -1,1 +1,1 @@
-A multiset is the right notion whenever multiplicities matter but positions do not, as for the prime factors of a number or the eigenvalues of a matrix. Its most familiar appearance is the set of roots of a polynomial counted with multiplicity.
+A :refterm[multiset]{#multiset} is the right notion whenever multiplicities matter but positions do not, as for the prime factors of a number or the eigenvalues of a :refterm[matrix]{#matrix}. Its most familiar appearance is the set of roots of a [polynomial](../mathlib-algebra/index.html#term-polynomial) counted with multiplicity.

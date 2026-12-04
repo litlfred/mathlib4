@@ -1,1 +1,1 @@
-Lists are the inductive datatype from which multisets and finite sets were built in chapter 2, so their theory underlies everything there. The key relation between lists is the one that forgets the order of the entries.
+Lists are the inductive datatype from which :refterm[multisets]{#multiset} and :refterm[finite sets]{#finset} were built in chapter 2, so their theory underlies everything there. The key relation between lists is the one that forgets the order of the entries.

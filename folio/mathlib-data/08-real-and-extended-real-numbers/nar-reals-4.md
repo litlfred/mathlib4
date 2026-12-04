@@ -1,1 +1,1 @@
-Completeness has a striking algebraic consequence. The field of real numbers has no automorphisms other than the identity, and indeed no ring endomorphisms other than the identity, because the order is determined by the algebra.
+Completeness has a striking algebraic consequence. The field of :refterm[real numbers]{#real} has no automorphisms other than the identity, and indeed no [ring](../mathlib-algebra/index.html#term-ring) endomorphisms other than the identity, because the order is determined by the algebra.

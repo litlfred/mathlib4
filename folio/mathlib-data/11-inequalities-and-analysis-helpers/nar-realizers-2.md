@@ -1,1 +1,1 @@
-A realizer is useful only if it describes the filter it realises. Membership in the filter becomes a statement about the basis sets, which can be checked concretely.
+A :refterm[realizer]{#filter-realizer} is useful only if it describes the [filter](../mathlib-order/index.html#term-filter) it realises. Membership in the filter becomes a statement about the [basis](../mathlib-linear-algebra/index.html#term-basis) sets, which can be checked concretely.

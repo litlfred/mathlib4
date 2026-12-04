@@ -1,1 +1,1 @@
-The abstract theory of filters and topologies is in the [topology volume](../mathlib-topology/index.html). The modules of this thread define realizers and translate convergence and openness into statements about them.
+The abstract theory of [filters](../mathlib-order/index.html#term-filter) and topologies is in the [topology volume](../mathlib-topology/index.html). The modules of this thread define :refterm[realizers]{#filter-realizer} and translate convergence and openness into statements about them.

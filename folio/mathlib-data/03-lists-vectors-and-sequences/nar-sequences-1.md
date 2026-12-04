@@ -1,1 +1,1 @@
-Lists are finite by construction, since they are inductive. Infinite data require coinductive types, defined by how they can be observed rather than how they are built, and the simplest is the type of sequences that may or may not end.
+Lists are :refterm[finite]{#set-finite} by construction, since they are inductive. Infinite data require coinductive types, defined by how they can be observed rather than how they are built, and the simplest is the type of sequences that may or may not end.

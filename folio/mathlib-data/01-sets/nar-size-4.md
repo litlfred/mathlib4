@@ -1,1 +1,1 @@
-Countability would be of little use if it were not stable under the constructions of analysis. The most important stability property is that a countable union of countable sets is again countable, which is the reason measures are required to be countably additive.
+Countability would be of little use if it were not stable under the constructions of analysis. The most important stability property is that a :refterm[countable]{#set-countable} union of countable sets is again countable, which is the reason measures are required to be countably additive.

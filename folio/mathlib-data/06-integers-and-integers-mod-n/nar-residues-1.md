@@ -1,1 +1,1 @@
-Congruence modulo $n$ is an equivalence relation compatible with addition and multiplication, so the residues form a ring. Mathlib defines it directly, as the integers for $n = 0$ and as `Fin n` otherwise, so that its elements can be computed with.
+Congruence modulo $n$ is an equivalence relation compatible with addition and multiplication, so the residues form a [ring](../mathlib-algebra/index.html#term-ring). Mathlib defines it directly, as the integers for $n = 0$ and as `Fin n` otherwise, so that its elements can be computed with.

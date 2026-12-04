@@ -1,1 +1,1 @@
-The [ring theory volume](../mathlib-ring-theory/index.html) builds polynomial and multivariate polynomial rings on this foundation. The modules of this thread develop finitely supported functions and sums over their supports.
+The [ring theory volume](../mathlib-ring-theory/index.html) builds [polynomial](../mathlib-algebra/index.html#term-polynomial) and multivariate polynomial rings on this foundation. The modules of this thread develop :refterm[finitely supported functions]{#finsupp} and sums over their supports.

@@ -1,1 +1,1 @@
-Large matrices are often handled by cutting them into blocks. Because Mathlib indexes rows and columns by arbitrary types, a block matrix is indexed by disjoint unions, and the blocks multiply as if they were entries.
+Large matrices are often handled by cutting them into blocks. Because Mathlib indexes rows and columns by arbitrary types, a block :refterm[matrix]{#matrix} is indexed by disjoint unions, and the blocks multiply as if they were entries.

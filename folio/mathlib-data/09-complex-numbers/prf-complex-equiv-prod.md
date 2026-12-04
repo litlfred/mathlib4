@@ -1,1 +1,1 @@
-The complex numbers are a structure with exactly these two fields, so the map is the projection to the fields and its inverse is the constructor. Linearity is the componentwise definition of addition and of multiplication by real scalars.
+The :refterm[complex numbers]{#complex} are a structure with exactly these two fields, so the map is the projection to the fields and its inverse is the constructor. Linearity is the componentwise definition of addition and of multiplication by :refterm[real]{#real} scalars.

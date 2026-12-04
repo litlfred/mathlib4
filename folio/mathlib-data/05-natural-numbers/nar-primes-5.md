@@ -1,1 +1,1 @@
-The fundamental theorem is more convenient in a form that records only how often each prime occurs. Mathlib packages it as a finitely supported function from primes to exponents, using chapter 4.
+The fundamental theorem is more convenient in a form that records only how often each prime occurs. Mathlib packages it as a :refterm[finitely supported function]{#finsupp} from primes to exponents, using chapter 4.
