@@ -38,7 +38,7 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
@@ -46,6 +46,17 @@
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
+  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
+  .fa-contents li { margin: .1rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -59,6 +70,72 @@
 </style>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
 <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
 <script>
 addEventListener("DOMContentLoaded", () => {
   // Rendered as each equation nears the viewport, not all at once: a paper
@@ -94,7 +171,8 @@ addEventListener("DOMContentLoaded", () => {
   .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
 </style>
 
-<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1xus5nn3x11.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-23z7ocm15h5.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -103,23 +181,30 @@ if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a p
 var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
 s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 (document.head||document.documentElement).appendChild(s);
-})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1xus5nn3x11"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-23z7ocm15h5"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 
 <h1>Group Theory</h1>
-<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-group-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-group-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-group-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-group-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-group-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-group-theory/index.html" hreflang="zh" lang="zh" aria-current="page">中文</a></li></ul></nav>
-<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 6 of 28 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>ff9bcda2ad</code>)</span></p>
+</div>
 <nav class="fa-contents" aria-label="Contents">
-<p class="fa-contents-title"><strong>Contents</strong></p>
-<ol><li><a href="#chap:front-matter">前言部分</a><ol><li><a href="#sec:introduction">引言</a></li></ol></li><li><a href="#chap:01-submonoids-subgroups-and-generators">Submonoids, subgroups and generators</a><ol><li><a href="#sec:01-submonoids-subgroups-and-generators-overview">Overview</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-definitions">Definitions</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-modules">Modules</a></li></ol></li><li><a href="#chap:02-cosets-quotients-and-normal-subgroups">Cosets, quotients and normal subgroups</a><ol><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-overview">Overview</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-definitions">Definitions</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-modules">Modules</a></li></ol></li><li><a href="#chap:03-commutators-solvable-and-nilpotent-groups">Commutators, solvable and nilpotent groups</a><ol><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-overview">Overview</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-definitions">Definitions</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-modules">Modules</a></li></ol></li><li><a href="#chap:04-group-actions">Group actions</a><ol><li><a href="#sec:04-group-actions-overview">Overview</a></li><li><a href="#sec:04-group-actions-modules">Modules</a></li></ol></li><li><a href="#chap:05-sylow-theory-and-p-groups">Sylow theory and p-groups</a><ol><li><a href="#sec:05-sylow-theory-and-p-groups-overview">Overview</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-definitions">Definitions</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-modules">Modules</a></li></ol></li><li><a href="#chap:06-permutation-groups">Permutation groups</a><ol><li><a href="#sec:06-permutation-groups-overview">Overview</a></li><li><a href="#sec:06-permutation-groups-definitions">Definitions</a></li><li><a href="#sec:06-permutation-groups-modules">Modules</a></li></ol></li><li><a href="#chap:07-extensions-products-and-free-constructions">Extensions, products and free constructions</a><ol><li><a href="#sec:07-extensions-products-and-free-constructions-overview">Overview</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-modules">Modules</a></li></ol></li><li><a href="#chap:08-finite-abelian-groups">Finite abelian groups</a><ol><li><a href="#sec:08-finite-abelian-groups-overview">Overview</a></li><li><a href="#sec:08-finite-abelian-groups-modules">Modules</a></li></ol></li><li><a href="#chap:09-coxeter-groups">Coxeter groups</a><ol><li><a href="#sec:09-coxeter-groups-overview">Overview</a></li><li><a href="#sec:09-coxeter-groups-modules">Modules</a></li></ol></li><li><a href="#chap:10-specific-groups">Specific groups</a><ol><li><a href="#sec:10-specific-groups-overview">Overview</a></li><li><a href="#sec:10-specific-groups-modules">Modules</a></li></ol></li><li><a href="#chap:11-localisation-of-monoids">Localisation of monoids</a><ol><li><a href="#sec:11-localisation-of-monoids-overview">Overview</a></li><li><a href="#sec:11-localisation-of-monoids-modules">Modules</a></li></ol></li></ol>
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> 前言部分</a></summary><ol><li><a href="#sec:introduction"><span class="fa-num">1.1</span> 引言</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-submonoids-subgroups-and-generators"><span class="fa-num">2</span> Submonoids, subgroups and generators</a></summary><ol><li><a href="#sec:01-submonoids-subgroups-and-generators-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-definitions"><span class="fa-num">2.2</span> Definitions</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-modules"><span class="fa-num">2.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-cosets-quotients-and-normal-subgroups"><span class="fa-num">3</span> Cosets, quotients and normal subgroups</a></summary><ol><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-definitions"><span class="fa-num">3.2</span> Definitions</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-modules"><span class="fa-num">3.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-commutators-solvable-and-nilpotent-groups"><span class="fa-num">4</span> Commutators, solvable and nilpotent groups</a></summary><ol><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-definitions"><span class="fa-num">4.2</span> Definitions</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-modules"><span class="fa-num">4.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-group-actions"><span class="fa-num">5</span> Group actions</a></summary><ol><li><a href="#sec:04-group-actions-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-group-actions-modules"><span class="fa-num">5.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-sylow-theory-and-p-groups"><span class="fa-num">6</span> Sylow theory and p-groups</a></summary><ol><li><a href="#sec:05-sylow-theory-and-p-groups-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-definitions"><span class="fa-num">6.2</span> Definitions</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-modules"><span class="fa-num">6.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-permutation-groups"><span class="fa-num">7</span> Permutation groups</a></summary><ol><li><a href="#sec:06-permutation-groups-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-permutation-groups-definitions"><span class="fa-num">7.2</span> Definitions</a></li><li><a href="#sec:06-permutation-groups-modules"><span class="fa-num">7.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-extensions-products-and-free-constructions"><span class="fa-num">8</span> Extensions, products and free constructions</a></summary><ol><li><a href="#sec:07-extensions-products-and-free-constructions-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-modules"><span class="fa-num">8.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-finite-abelian-groups"><span class="fa-num">9</span> Finite abelian groups</a></summary><ol><li><a href="#sec:08-finite-abelian-groups-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-finite-abelian-groups-modules"><span class="fa-num">9.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-coxeter-groups"><span class="fa-num">10</span> Coxeter groups</a></summary><ol><li><a href="#sec:09-coxeter-groups-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-coxeter-groups-modules"><span class="fa-num">10.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-specific-groups"><span class="fa-num">11</span> Specific groups</a></summary><ol><li><a href="#sec:10-specific-groups-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-specific-groups-modules"><span class="fa-num">11.2</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-localisation-of-monoids"><span class="fa-num">12</span> Localisation of monoids</a></summary><ol><li><a href="#sec:11-localisation-of-monoids-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-localisation-of-monoids-modules"><span class="fa-num">12.2</span> Modules</a></li></ol></details></li></ol>
+</details>
 </nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-group-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-group-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-group-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-group-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-group-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-group-theory/index.html" hreflang="zh" lang="zh" aria-current="page">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 5 of 28 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
 
 <p><a id="chap:front-matter"></a></p>
-<h2>前言部分</h2>
+<h2><span class="fa-num">1</span> 前言部分</h2>
 <p><a id="sec:introduction"></a></p>
-<h3>引言</h3>
-<p><a id="prose:introduction"></a>
-<strong>引言.</strong></p>
+<h3><span class="fa-num">1.1</span> 引言</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
 <p>This volume narrates Mathlib's <code>GroupTheory</code> library at revision <code>22d79a1</code>: 174 modules arranged in 11 chapters.</p>
 <p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
 <p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are:</p>
@@ -131,14 +216,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </ul>
 <p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/GroupTheory/structure.md"><code>folio/GroupTheory/structure.md</code></a>.</p>
 <p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+</div>
 <p><a id="chap:01-submonoids-subgroups-and-generators"></a></p>
-<h2>Submonoids, subgroups and generators</h2>
+<h2><span class="fa-num">2</span> Submonoids, subgroups and generators</h2>
 <p><a id="sec:01-submonoids-subgroups-and-generators-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">2.1</span> Overview</h3>
 <p><a id="prose:01-submonoids-subgroups-and-generators-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A subgroup is a subset closed under the group operations. The subgroups of a group form a complete lattice, so every subset generates a smallest subgroup containing it.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §4.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -151,18 +236,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 24 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:01-submonoids-subgroups-and-generators-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">2.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:subgroup"></a>
-<a class="fa-block-kind" href="../../en/mathlib-group-theory/assets/#definition" title="Every 定义 in this document">定义</a> <strong>subgroup.</strong> A <dfn class="defterm" id="term-subgroup">subgroup</dfn> of a group <code class="language-math math-inline">G</code> is a subset containing <code class="language-math math-inline">1</code> and closed under multiplication and inverses.</p>
+<a class="fa-block-kind" href="../../en/mathlib-group-theory/assets/#definition" title="Every 定义 2.1 in this document">定义 2.1</a> <strong>subgroup.</strong> A <dfn class="defterm" id="term-subgroup">subgroup</dfn> of a group <code class="language-math math-inline">G</code> is a subset containing <code class="language-math math-inline">1</code> and closed under multiplication and inverses.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Subgroup#doc"><code>Subgroup</code></a>.</p>
 </div>
 <p><a id="sec:01-submonoids-subgroups-and-generators-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">2.3</span> Modules</h3>
 <p><a id="prose:01-submonoids-subgroups-and-generators-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -297,13 +381,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:02-cosets-quotients-and-normal-subgroups"></a></p>
-<h2>Cosets, quotients and normal subgroups</h2>
+<h2><span class="fa-num">3</span> Cosets, quotients and normal subgroups</h2>
 <p><a id="sec:02-cosets-quotients-and-normal-subgroups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">3.1</span> Overview</h3>
 <p><a id="prose:02-cosets-quotients-and-normal-subgroups-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The cosets of a subgroup partition the group, and Lagrange's theorem relates their number, the index, to orders. When the subgroup is normal the cosets themselves form a group, the quotient.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §4, nos. 4–7.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -316,18 +399,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 24 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:02-cosets-quotients-and-normal-subgroups-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">3.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:normal-subgroup"></a>
-<a class="fa-block-kind" href="../../en/mathlib-group-theory/assets/#definition" title="Every 定义 in this document">定义</a> <strong>normal subgroup.</strong> A subgroup <code class="language-math math-inline">N</code> of <code class="language-math math-inline">G</code> is a <dfn class="defterm" id="term-normal-subgroup">normal subgroup</dfn> if <code class="language-math math-inline">gng^{-1}\in N</code> for all <code class="language-math math-inline">g\in G</code> and <code class="language-math math-inline">n\in N</code>. The cosets of a normal subgroup form the quotient group <code class="language-math math-inline">G/N</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-group-theory/assets/#definition" title="Every 定义 3.1 in this document">定义 3.1</a> <strong>normal subgroup.</strong> A subgroup <code class="language-math math-inline">N</code> of <code class="language-math math-inline">G</code> is a <dfn class="defterm" id="term-normal-subgroup">normal subgroup</dfn> if <code class="language-math math-inline">gng^{-1}\in N</code> for all <code class="language-math math-inline">g\in G</code> and <code class="language-math math-inline">n\in N</code>. The cosets of a normal subgroup form the quotient group <code class="language-math math-inline">G/N</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Subgroup.Normal#doc"><code>Subgroup.Normal</code></a>.</p>
 </div>
 <p><a id="sec:02-cosets-quotients-and-normal-subgroups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">3.3</span> Modules</h3>
 <p><a id="prose:02-cosets-quotients-and-normal-subgroups-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -462,13 +544,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:03-commutators-solvable-and-nilpotent-groups"></a></p>
-<h2>Commutators, solvable and nilpotent groups</h2>
+<h2><span class="fa-num">4</span> Commutators, solvable and nilpotent groups</h2>
 <p><a id="sec:03-commutators-solvable-and-nilpotent-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">4.1</span> Overview</h3>
 <p><a id="prose:03-commutators-solvable-and-nilpotent-groups-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The commutator <code class="language-math math-inline">[g,h]=ghg^{-1}h^{-1}</code> measures how far <code class="language-math math-inline">g</code> and <code class="language-math math-inline">h</code> are from commuting. Iterating commutator subgroups gives the derived and central series, and their termination defines solvable and nilpotent groups.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §6.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -481,18 +562,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 12 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:03-commutators-solvable-and-nilpotent-groups-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">4.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:solvable-group"></a>
-<a class="fa-block-kind" href="../../en/mathlib-group-theory/assets/#definition" title="Every 定义 in this document">定义</a> <strong>solvable group.</strong> A group <code class="language-math math-inline">G</code> is a <dfn class="defterm" id="term-solvable-group">solvable group</dfn> if its derived series <code class="language-math math-inline">G\supseteq [G,G]\supseteq [[G,G],[G,G]]\supseteq\cdots</code> reaches the trivial group.</p>
+<a class="fa-block-kind" href="../../en/mathlib-group-theory/assets/#definition" title="Every 定义 4.1 in this document">定义 4.1</a> <strong>solvable group.</strong> A group <code class="language-math math-inline">G</code> is a <dfn class="defterm" id="term-solvable-group">solvable group</dfn> if its derived series <code class="language-math math-inline">G\supseteq [G,G]\supseteq [[G,G],[G,G]]\supseteq\cdots</code> reaches the trivial group.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=IsSolvable#doc"><code>IsSolvable</code></a>.</p>
 </div>
 <p><a id="sec:03-commutators-solvable-and-nilpotent-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">4.3</span> Modules</h3>
 <p><a id="prose:03-commutators-solvable-and-nilpotent-groups-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -567,13 +647,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:04-group-actions"></a></p>
-<h2>Group actions</h2>
+<h2><span class="fa-num">5</span> Group actions</h2>
 <p><a id="sec:04-group-actions-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">5.1</span> Overview</h3>
 <p><a id="prose:04-group-actions-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A group action lets a group move the points of a set. Orbits, stabilisers and the orbit–stabiliser relation are the basic counting tools, and the class equation follows from them.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §5.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -586,11 +665,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 32 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:04-group-actions-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">5.2</span> Modules</h3>
 <p><a id="prose:04-group-actions-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -765,13 +843,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:05-sylow-theory-and-p-groups"></a></p>
-<h2>Sylow theory and p-groups</h2>
+<h2><span class="fa-num">6</span> Sylow theory and p-groups</h2>
 <p><a id="sec:05-sylow-theory-and-p-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">6.1</span> Overview</h3>
 <p><a id="prose:05-sylow-theory-and-p-groups-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>For a prime <code class="language-math math-inline">p</code> dividing the order of a finite group, Sylow's theorems give the existence, conjugacy and number of maximal <code class="language-math math-inline">p</code>-subgroups. The chapter also treats <code class="language-math math-inline">p</code>-groups and the transfer homomorphism.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §6, no. 6.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -784,18 +861,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 5 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:05-sylow-theory-and-p-groups-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">6.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:sylow-subgroup"></a>
-<a class="fa-block-kind" href="../../en/mathlib-group-theory/assets/#definition" title="Every 定义 in this document">定义</a> <strong>Sylow subgroup.</strong> For a prime <code class="language-math math-inline">p</code>, a <dfn class="defterm" id="term-sylow-subgroup">Sylow subgroup</dfn> of <code class="language-math math-inline">G</code> is a maximal <code class="language-math math-inline">p</code>-subgroup of <code class="language-math math-inline">G</code>, that is, a subgroup in which every element has order a power of <code class="language-math math-inline">p</code> and which no larger such subgroup contains.</p>
+<a class="fa-block-kind" href="../../en/mathlib-group-theory/assets/#definition" title="Every 定义 6.1 in this document">定义 6.1</a> <strong>Sylow subgroup.</strong> For a prime <code class="language-math math-inline">p</code>, a <dfn class="defterm" id="term-sylow-subgroup">Sylow subgroup</dfn> of <code class="language-math math-inline">G</code> is a maximal <code class="language-math math-inline">p</code>-subgroup of <code class="language-math math-inline">G</code>, that is, a subgroup in which every element has order a power of <code class="language-math math-inline">p</code> and which no larger such subgroup contains.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Sylow#doc"><code>Sylow</code></a>.</p>
 </div>
 <p><a id="sec:05-sylow-theory-and-p-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">6.3</span> Modules</h3>
 <p><a id="prose:05-sylow-theory-and-p-groups-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -835,13 +911,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:06-permutation-groups"></a></p>
-<h2>Permutation groups</h2>
+<h2><span class="fa-num">7</span> Permutation groups</h2>
 <p><a id="sec:06-permutation-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">7.1</span> Overview</h3>
 <p><a id="prose:06-permutation-groups-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>The permutations of a set form its symmetric group. Each permutation of a finite set factors into disjoint cycles, and the sign is a homomorphism to <code class="language-math math-inline">\{\pm 1\}</code> whose kernel is the alternating group.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §5, no. 7.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -854,18 +929,17 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 20 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:06-permutation-groups-definitions"></a></p>
-<h3>Definitions</h3>
+<h3><span class="fa-num">7.2</span> Definitions</h3>
 <div class="fa-block fa-block-definition" markdown="1">
 <p><a id="def:sign-of-permutation"></a>
-<a class="fa-block-kind" href="../../en/mathlib-group-theory/assets/#definition" title="Every 定义 in this document">定义</a> <strong>sign of a permutation.</strong> The <dfn class="defterm" id="term-sign-of-permutation">sign of a permutation</dfn> of a permutation <code class="language-math math-inline">\sigma</code> of a finite set is <code class="language-math math-inline">\varepsilon(\sigma)=(-1)^k</code> when <code class="language-math math-inline">\sigma</code> is a product of <code class="language-math math-inline">k</code> transpositions. It is the unique homomorphism to <code class="language-math math-inline">\{\pm1\}</code> sending every transposition to <code class="language-math math-inline">-1</code>.</p>
+<a class="fa-block-kind" href="../../en/mathlib-group-theory/assets/#definition" title="Every 定义 7.1 in this document">定义 7.1</a> <strong>sign of a permutation.</strong> The <dfn class="defterm" id="term-sign-of-permutation">sign of a permutation</dfn> of a permutation <code class="language-math math-inline">\sigma</code> of a finite set is <code class="language-math math-inline">\varepsilon(\sigma)=(-1)^k</code> when <code class="language-math math-inline">\sigma</code> is a product of <code class="language-math math-inline">k</code> transpositions. It is the unique homomorphism to <code class="language-math math-inline">\{\pm1\}</code> sending every transposition to <code class="language-math math-inline">-1</code>.</p>
 <p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Equiv.Perm.sign#doc"><code>Equiv.Perm.sign</code></a>.</p>
 </div>
 <p><a id="sec:06-permutation-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">7.3</span> Modules</h3>
 <p><a id="prose:06-permutation-groups-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -980,13 +1054,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:07-extensions-products-and-free-constructions"></a></p>
-<h2>Extensions, products and free constructions</h2>
+<h2><span class="fa-num">8</span> Extensions, products and free constructions</h2>
 <p><a id="sec:07-extensions-products-and-free-constructions-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">8.1</span> Overview</h3>
 <p><a id="prose:07-extensions-products-and-free-constructions-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Groups can be built from smaller ones by direct and semidirect products, extensions, free products and presentations by generators and relations.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §6–§7.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -999,11 +1072,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 23 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:07-extensions-products-and-free-constructions-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">8.2</span> Modules</h3>
 <p><a id="prose:07-extensions-products-and-free-constructions-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1133,13 +1205,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:08-finite-abelian-groups"></a></p>
-<h2>Finite abelian groups</h2>
+<h2><span class="fa-num">9</span> Finite abelian groups</h2>
 <p><a id="sec:08-finite-abelian-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">9.1</span> Overview</h3>
 <p><a id="prose:08-finite-abelian-groups-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Every finite abelian group is a direct product of cyclic groups of prime-power order. The chapter proves this structure theorem and related facts on exponents.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows Bourbaki, <em>Algèbre</em>, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VII, §4.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1150,11 +1221,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 2 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:08-finite-abelian-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">9.2</span> Modules</h3>
 <p><a id="prose:08-finite-abelian-groups-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1179,13 +1249,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:09-coxeter-groups"></a></p>
-<h2>Coxeter groups</h2>
+<h2><span class="fa-num">10</span> Coxeter groups</h2>
 <p><a id="sec:09-coxeter-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">10.1</span> Overview</h3>
 <p><a id="prose:09-coxeter-groups-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>A Coxeter group is presented by involutive generators with relations <code class="language-math math-inline">(s_is_j)^{m_{ij}}=1</code>. Symmetric groups and Weyl groups are examples; length and reduced words are the main tools.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows Bourbaki, <em>Groupes et algèbres de Lie</em>, chap. I–IX (Hermann 1971–75; Masson 1982; Springer 2006–07), chap. IV.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1198,11 +1267,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 4 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:09-coxeter-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">10.2</span> Modules</h3>
 <p><a id="prose:09-coxeter-groups-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1237,13 +1305,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:10-specific-groups"></a></p>
-<h2>Specific groups</h2>
+<h2><span class="fa-num">11</span> Specific groups</h2>
 <p><a id="sec:10-specific-groups-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">11.1</span> Overview</h3>
 <p><a id="prose:10-specific-groups-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Cyclic, dihedral, quaternion and other named groups are defined concretely, with their orders and subgroup structure.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows best practice (definitions before use; one subject per chapter).</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1256,11 +1323,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 13 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:10-specific-groups-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">11.2</span> Modules</h3>
 <p><a id="prose:10-specific-groups-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
@@ -1340,13 +1406,12 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 </table>
 </div>
 <p><a id="chap:11-localisation-of-monoids"></a></p>
-<h2>Localisation of monoids</h2>
+<h2><span class="fa-num">12</span> Localisation of monoids</h2>
 <p><a id="sec:11-localisation-of-monoids-overview"></a></p>
-<h3>Overview</h3>
+<h3><span class="fa-num">12.1</span> Overview</h3>
 <p><a id="prose:11-localisation-of-monoids-overview"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Overview.</strong></p>
 <p>Localising a commutative monoid at a submonoid makes its elements invertible in a universal way. It is the monoid-level form of the localisation of rings.</p>
 <p>This chapter is part of <em>Groups (Bourbaki, Algèbre I)</em>. Its order of subjects follows Bourbaki, <em>Algèbre commutative</em>, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. II, §1.</p>
 <p>Its principal modules describe themselves as follows.</p>
@@ -1359,11 +1424,10 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The chapter gathers 15 modules of <code>Mathlib.GroupTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
 <p><a id="sec:11-localisation-of-monoids-modules"></a></p>
-<h3>Modules</h3>
+<h3><span class="fa-num">12.2</span> Modules</h3>
 <p><a id="prose:11-localisation-of-monoids-modules"></a></p>
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
-<p><strong>Modules.</strong></p>
 <p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
 <table>
 <thead>
