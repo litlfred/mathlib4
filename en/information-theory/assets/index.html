@@ -38,14 +38,46 @@
      2026-11-02); a table wider than the column scrolls inside it. */
   :target, main [id] { scroll-margin-top: 1rem; }
   .katex-display { overflow-x: auto; overflow-y: hidden; }
-  dfn.defterm { font-style: normal; font-weight: 600; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
   .cite { color: var(--muted); }
   .fa-blk:empty { min-height: 3rem; }
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
   /* A figure's drawing centred, its title under it centred at no more than
      67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
   .fa-numbered { margin: .75em 0; }
@@ -58,36 +90,47 @@
   .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
 </style>
 <link rel="stylesheet" href="../../../assets/css/navbar.css"><script src="../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../assets/page-layout.css" data-fa-page-layout><script src="../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../.."></head>
-<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-21yz3qlmwox","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#definition","label":"Definitions 6"},{"href":"#proposition","label":"Propositions 5"},{"href":"#lemma","label":"Lemmas 1"},{"href":"#theorem","label":"Theorems 5"},{"href":"#corollary","label":"Corollaries 1"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../..">{"data":"rail-21yz3qlmwox","documentIndex":{"label":"On this page","icon":"§","items":[{"href":"#definition","label":"Definitions 6"},{"href":"#proposition","label":"Propositions 5"},{"href":"#theorem","label":"Theorems 5"},{"href":"#lemma","label":"Lemmas 1"},{"href":"#corollary","label":"Corollaries 1"}],"collapsible":true}}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
 <main>
 <div class="fa-assets-page">
 <p class="fa-assets-eyebrow"><a href="../">Information Theory</a></p>
 <h1>Structured assets</h1>
 
-<nav class="fa-assets-tiles" aria-label="Kinds"><a class="fa-assets-tile" href="#definition"><span class="fa-assets-n">6</span><span class="fa-block-kind">Definitions</span></a><a class="fa-assets-tile" href="#proposition"><span class="fa-assets-n">5</span><span class="fa-block-kind">Propositions</span></a><a class="fa-assets-tile" href="#lemma"><span class="fa-assets-n">1</span><span class="fa-block-kind">Lemmas</span></a><a class="fa-assets-tile" href="#theorem"><span class="fa-assets-n">5</span><span class="fa-block-kind">Theorems</span></a><a class="fa-assets-tile" href="#corollary"><span class="fa-assets-n">1</span><span class="fa-block-kind">Corollaries</span></a></nav>
+<nav class="fa-assets-tiles" aria-label="Kinds"><a class="fa-assets-tile" href="#definition"><span class="fa-assets-n">6</span><span class="fa-block-kind">Definitions</span></a><a class="fa-assets-tile" href="#proposition"><span class="fa-assets-n">5</span><span class="fa-block-kind">Propositions</span></a><a class="fa-assets-tile" href="#theorem"><span class="fa-assets-n">5</span><span class="fa-block-kind">Theorems</span></a><a class="fa-assets-tile" href="#lemma"><span class="fa-assets-n">1</span><span class="fa-block-kind">Lemmas</span></a><a class="fa-assets-tile" href="#corollary"><span class="fa-assets-n">1</span><span class="fa-block-kind">Corollaries</span></a></nav>
 <p class="fa-assets-filter"><label>Filter <input type="search" placeholder="id, title, persona, section…" aria-controls="fa-assets-tables"></label></p>
 <div id="fa-assets-tables">
 <section class="fa-assets-kind" aria-labelledby="definition">
 <h2 id="definition">Definitions <span class="fa-assets-count">6</span></h2>
 <table class="fa-assets"><thead><tr><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Section</button></th></tr></thead>
 <tbody>
-<tr><td><a href="../#def%3Ahamming-dist">Hamming distance</a></td><td><span class="fa-assets-section">The Hamming distance</span></td></tr>
-<tr><td><a href="../#def%3Ahamming-norm">Hamming weight</a></td><td><span class="fa-assets-section">The Hamming weight</span></td></tr>
-<tr><td><a href="../#def%3Auniquely-decodable">Uniquely decodable code</a></td><td><span class="fa-assets-section">Uniquely decodable codes</span></td></tr>
-<tr><td><a href="../#def%3Aprefix-free">Prefix-free code</a></td><td><span class="fa-assets-section">Prefix-free codes</span></td></tr>
 <tr><td><a href="../#def%3Akl-fun">The function klFun</a></td><td><span class="fa-assets-section">The function $x \log x + 1 - x$</span></td></tr>
 <tr><td><a href="../#def%3Akl-div">Kullback–Leibler divergence</a></td><td><span class="fa-assets-section">The divergence</span></td></tr>
+<tr><td><a href="../#def%3Auniquely-decodable">Uniquely decodable code</a></td><td><span class="fa-assets-section">Uniquely decodable codes</span></td></tr>
+<tr><td><a href="../#def%3Aprefix-free">Prefix-free code</a></td><td><span class="fa-assets-section">Prefix-free codes</span></td></tr>
+<tr><td><a href="../#def%3Ahamming-dist">Hamming distance</a></td><td><span class="fa-assets-section">The Hamming distance</span></td></tr>
+<tr><td><a href="../#def%3Ahamming-norm">Hamming weight</a></td><td><span class="fa-assets-section">The Hamming weight</span></td></tr>
 </tbody></table>
 </section>
 <section class="fa-assets-kind" aria-labelledby="proposition">
 <h2 id="proposition">Propositions <span class="fa-assets-count">5</span></h2>
 <table class="fa-assets"><thead><tr><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Section</button></th></tr></thead>
 <tbody>
+<tr><td><a href="../#prop%3Akl-fun">Properties of klFun</a></td><td><span class="fa-assets-section">The function $x \log x + 1 - x$</span></td></tr>
+<tr><td><a href="../#prop%3Akl-as-f-div">The divergence is an f-divergence</a></td><td><span class="fa-assets-section">The divergence</span></td></tr>
 <tr><td><a href="../#prop%3Ahamming-metric">The Hamming distance is a metric</a></td><td><span class="fa-assets-section">The Hamming distance</span></td></tr>
 <tr><td><a href="../#prop%3Ahamming-maps">Maps applied letter by letter</a></td><td><span class="fa-assets-section">The Hamming distance</span></td></tr>
 <tr><td><a href="../#prop%3Ahamming-norm">The weight is a norm for the Hamming distance</a></td><td><span class="fa-assets-section">The Hamming weight</span></td></tr>
-<tr><td><a href="../#prop%3Akl-fun">Properties of klFun</a></td><td><span class="fa-assets-section">The function $x \log x + 1 - x$</span></td></tr>
-<tr><td><a href="../#prop%3Akl-as-f-div">The divergence is an f-divergence</a></td><td><span class="fa-assets-section">The divergence</span></td></tr>
+</tbody></table>
+</section>
+<section class="fa-assets-kind" aria-labelledby="theorem">
+<h2 id="theorem">Theorems <span class="fa-assets-count">5</span></h2>
+<table class="fa-assets"><thead><tr><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Section</button></th></tr></thead>
+<tbody>
+<tr><td><a href="../#thm%3Agibbs">Gibbs' inequality and its converse</a></td><td><span class="fa-assets-section">The divergence</span></td></tr>
+<tr><td><a href="../#thm%3Achain-rule">Chain rule</a></td><td><span class="fa-assets-section">The chain rule</span></td></tr>
+<tr><td><a href="../#thm%3Adpi">Data processing inequality</a></td><td><span class="fa-assets-section">The data processing inequality</span></td></tr>
+<tr><td><a href="../#thm%3Aprefix-free-ud">Prefix-free codes are uniquely decodable</a></td><td><span class="fa-assets-section">Prefix-free codes</span></td></tr>
+<tr><td><a href="../#thm%3Akraft-mcmillan">Kraft–McMillan inequality</a></td><td><span class="fa-assets-section">The Kraft–McMillan inequality</span></td></tr>
 </tbody></table>
 </section>
 <section class="fa-assets-kind" aria-labelledby="lemma">
@@ -95,17 +138,6 @@
 <table class="fa-assets"><thead><tr><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Section</button></th></tr></thead>
 <tbody>
 <tr><td><a href="../#lem%3Aud-empty">No empty codeword</a></td><td><span class="fa-assets-section">Uniquely decodable codes</span></td></tr>
-</tbody></table>
-</section>
-<section class="fa-assets-kind" aria-labelledby="theorem">
-<h2 id="theorem">Theorems <span class="fa-assets-count">5</span></h2>
-<table class="fa-assets"><thead><tr><th scope="col" aria-sort="none"><button type="button">Title</button></th><th scope="col" aria-sort="none"><button type="button">Section</button></th></tr></thead>
-<tbody>
-<tr><td><a href="../#thm%3Aprefix-free-ud">Prefix-free codes are uniquely decodable</a></td><td><span class="fa-assets-section">Prefix-free codes</span></td></tr>
-<tr><td><a href="../#thm%3Akraft-mcmillan">Kraft–McMillan inequality</a></td><td><span class="fa-assets-section">The Kraft–McMillan inequality</span></td></tr>
-<tr><td><a href="../#thm%3Agibbs">Gibbs' inequality and its converse</a></td><td><span class="fa-assets-section">The divergence</span></td></tr>
-<tr><td><a href="../#thm%3Achain-rule">Chain rule</a></td><td><span class="fa-assets-section">The chain rule</span></td></tr>
-<tr><td><a href="../#thm%3Adpi">Data processing inequality</a></td><td><span class="fa-assets-section">The data processing inequality</span></td></tr>
 </tbody></table>
 </section>
 <section class="fa-assets-kind" aria-labelledby="corollary">

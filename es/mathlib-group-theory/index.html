@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group Theory</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The abstract left, the contents card right; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-abstract { margin-inline: 0; }
+  .fa-front-grid .fa-contents { margin: 1.75rem 0 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-group-theory/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-group-theory/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-group-theory/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-group-theory/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-group-theory/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-group-theory/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-group-theory/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-vg4bvnogrb.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-vg4bvnogrb"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
+<style>
+html[data-fa-open] .fa-blk:not([data-filled]), html[data-fa-open] .fa-blk[data-fold] { min-height: 0; }
+html[data-fa-open] .fa-blk[data-below]:not([data-filled]) { min-height: 3rem; }
+html[data-fa-open] .fa-blk:not([data-below])::before { content: none; }
+html[data-fa-open] p:has(+ .fa-blk:not([data-filled])) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
+.fa-unfold { font: inherit; font-size: .85rem; margin: .2rem 0 .8rem; padding: .35rem .8rem; border-radius: .4rem; cursor: pointer; }
+</style>
+<p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
+<noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
+<h1>Group Theory</h1>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/01a956bbba9bb6d79bc0bcc0b9e56ab62b17db10"><code>01a956bb</code></a>)</span></p>
+</div>
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Preliminares</a></summary><ol><li><a href="#sec:group-theory-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introducción</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-submonoids-subgroups-and-generators"><span class="fa-num">2</span> Submonoids, subgroups and generators</a></summary><ol><li><a href="#sec:01-submonoids-subgroups-and-generators-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-subgroups"><span class="fa-num">2.2</span> Subgroups, centres and centralisers</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-orders"><span class="fa-num">2.3</span> Orders, exponents and generation</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-archimedean"><span class="fa-num">2.4</span> Archimedean groups and the Eckmann–Hilton argument</a></li><li><a href="#sec:01-submonoids-subgroups-and-generators-modules"><span class="fa-num">2.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-cosets-quotients-and-normal-subgroups"><span class="fa-num">3</span> Cosets, quotients and normal subgroups</a></summary><ol><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-cosets"><span class="fa-num">3.2</span> Cosets, index and Lagrange’s theorem</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-quotients"><span class="fa-num">3.3</span> Quotients and the isomorphism theorems</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-congruences"><span class="fa-num">3.4</span> Congruences on monoids</a></li><li><a href="#sec:02-cosets-quotients-and-normal-subgroups-modules"><span class="fa-num">3.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-commutators-solvable-and-nilpotent-groups"><span class="fa-num">4</span> Commutators, solvable and nilpotent groups</a></summary><ol><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-commutators"><span class="fa-num">4.2</span> Commutators and abelianisation</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-solvable"><span class="fa-num">4.3</span> Solvable and nilpotent groups</a></li><li><a href="#sec:03-commutators-solvable-and-nilpotent-groups-modules"><span class="fa-num">4.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-group-actions"><span class="fa-num">5</span> Group actions</a></summary><ol><li><a href="#sec:04-group-actions-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-group-actions-actions"><span class="fa-num">5.2</span> Actions, orbits and stabilisers</a></li><li><a href="#sec:04-group-actions-equivariant"><span class="fa-num">5.3</span> Equivariant maps and sub-actions</a></li><li><a href="#sec:04-group-actions-primitive"><span class="fa-num">5.4</span> Transitivity, primitivity and simplicity criteria</a></li><li><a href="#sec:04-group-actions-modules"><span class="fa-num">5.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-sylow-theory-and-p-groups"><span class="fa-num">6</span> Sylow theory and p-groups</a></summary><ol><li><a href="#sec:05-sylow-theory-and-p-groups-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-sylow"><span class="fa-num">6.2</span> Sylow theorems and p-groups</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-transfer"><span class="fa-num">6.3</span> Transfer, Schreier and Schur–Zassenhaus</a></li><li><a href="#sec:05-sylow-theory-and-p-groups-modules"><span class="fa-num">6.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-permutation-groups"><span class="fa-num">7</span> Permutation groups</a></summary><ol><li><a href="#sec:06-permutation-groups-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-permutation-groups-sign"><span class="fa-num">7.2</span> Permutations, supports and signs</a></li><li><a href="#sec:06-permutation-groups-cycles"><span class="fa-num">7.3</span> Cycles and cycle types</a></li><li><a href="#sec:06-permutation-groups-modules"><span class="fa-num">7.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-extensions-products-and-free-constructions"><span class="fa-num">8</span> Extensions, products and free constructions</a></summary><ol><li><a href="#sec:07-extensions-products-and-free-constructions-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-free"><span class="fa-num">8.2</span> Free groups and presentations</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-products"><span class="fa-num">8.3</span> Products, coproducts and extensions</a></li><li><a href="#sec:07-extensions-products-and-free-constructions-modules"><span class="fa-num">8.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-finite-abelian-groups"><span class="fa-num">9</span> Finite abelian groups</a></summary><ol><li><a href="#sec:08-finite-abelian-groups-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-finite-abelian-groups-finite-abelian"><span class="fa-num">9.2</span> Structure and duality</a></li><li><a href="#sec:08-finite-abelian-groups-modules"><span class="fa-num">9.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-coxeter-groups"><span class="fa-num">10</span> Coxeter groups</a></summary><ol><li><a href="#sec:09-coxeter-groups-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-coxeter-groups-coxeter"><span class="fa-num">10.2</span> Coxeter systems</a></li><li><a href="#sec:09-coxeter-groups-modules"><span class="fa-num">10.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-specific-groups"><span class="fa-num">11</span> Specific groups</a></summary><ol><li><a href="#sec:10-specific-groups-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-specific-groups-cyclic"><span class="fa-num">11.2</span> Cyclic groups</a></li><li><a href="#sec:10-specific-groups-families"><span class="fa-num">11.3</span> Dihedral, quaternion and Klein groups</a></li><li><a href="#sec:10-specific-groups-alternating"><span class="fa-num">11.4</span> Alternating groups</a></li><li><a href="#sec:10-specific-groups-modules"><span class="fa-num">11.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-localisation-of-monoids"><span class="fa-num">12</span> Localisation of monoids</a></summary><ol><li><a href="#sec:11-localisation-of-monoids-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-localisation-of-monoids-localisation"><span class="fa-num">12.2</span> Localisation of commutative monoids</a></li><li><a href="#sec:11-localisation-of-monoids-ore"><span class="fa-num">12.3</span> Ore localisation</a></li><li><a href="#sec:11-localisation-of-monoids-modules"><span class="fa-num">12.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:group-theory-back-matter"><span class="fa-num">13</span> Open problems and references</a></summary><ol><li><a href="#sec:group-theory-open-problems"><span class="fa-num">13.1</span> Open problems</a></li><li><a href="#sec:group-theory-references"><span class="fa-num">13.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-group-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-group-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-group-theory/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/mathlib-group-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-group-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-group-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 63 of 200 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+
+<p><a id="chap:front-matter"></a></p>
+<h2><span class="fa-num">1</span> Preliminares</h2>
+<p><a id="sec:group-theory-abstract"></a></p>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
+<p><a id="prose:group-theory-abstract"></a></p>
+<div class="fa-blk" data-blk="prose:group-theory-abstract"></div>
+<p><a id="sec:introduction"></a></p>
+<h3><span class="fa-num">1.2</span> Introducción</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-blk" data-blk="prose:introduction"></div>
+<p><a id="chap:01-submonoids-subgroups-and-generators"></a></p>
+<h2><span class="fa-num">2</span> Submonoids, subgroups and generators</h2>
+<p><a id="sec:01-submonoids-subgroups-and-generators-overview"></a></p>
+<h3><span class="fa-num">2.1</span> Overview</h3>
+<p><a id="prose:01-submonoids-subgroups-and-generators-overview"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-overview"></div>
+<p><a id="sec:01-submonoids-subgroups-and-generators-subgroups"></a></p>
+<h3><span class="fa-num">2.2</span> Subgroups, centres and centralisers</h3>
+<p><a id="prose:01-submonoids-subgroups-and-generators-nar-subgroups-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-subgroups-1"></div>
+<p><a id="def:subgroup"></a></p>
+<div class="fa-blk" data-blk="def:subgroup"></div>
+<p><a id="prose:01-submonoids-subgroups-and-generators-nar-subgroups-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-subgroups-2"></div>
+<p><a id="prose:01-submonoids-subgroups-and-generators-guide-subgroups"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-guide-subgroups"></div>
+<p><a id="sec:01-submonoids-subgroups-and-generators-orders"></a></p>
+<h3><span class="fa-num">2.3</span> Orders, exponents and generation</h3>
+<p><a id="prose:01-submonoids-subgroups-and-generators-nar-orders-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-orders-1"></div>
+<p><a id="thm:order-dvd-card"></a></p>
+<div class="fa-blk" data-blk="thm:order-dvd-card"></div>
+<p><a id="prose:01-submonoids-subgroups-and-generators-nar-orders-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-orders-2"></div>
+<p><a id="ex:orders-z12"></a></p>
+<div class="fa-blk" data-blk="ex:orders-z12"></div>
+<p><a id="prose:01-submonoids-subgroups-and-generators-nar-orders-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-orders-3"></div>
+<p><a id="prose:01-submonoids-subgroups-and-generators-guide-orders"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-guide-orders"></div>
+<p><a id="sec:01-submonoids-subgroups-and-generators-archimedean"></a></p>
+<h3><span class="fa-num">2.4</span> Archimedean groups and the Eckmann–Hilton argument</h3>
+<p><a id="prose:01-submonoids-subgroups-and-generators-nar-archimedean-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-archimedean-1"></div>
+<p><a id="thm:eckmann-hilton"></a></p>
+<div class="fa-blk" data-blk="thm:eckmann-hilton"></div>
+<p><a id="prose:01-submonoids-subgroups-and-generators-nar-archimedean-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-archimedean-2"></div>
+<p><a id="ex:pi2"></a></p>
+<div class="fa-blk" data-blk="ex:pi2"></div>
+<p><a id="prose:01-submonoids-subgroups-and-generators-nar-archimedean-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-nar-archimedean-3"></div>
+<p><a id="prose:01-submonoids-subgroups-and-generators-guide-archimedean"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-guide-archimedean"></div>
+<p><a id="sec:01-submonoids-subgroups-and-generators-modules"></a></p>
+<h3><span class="fa-num">2.5</span> Modules</h3>
+<p><a id="prose:01-submonoids-subgroups-and-generators-modules"></a></p>
+<div class="fa-blk" data-blk="prose:01-submonoids-subgroups-and-generators-modules"></div>
+<p><a id="chap:02-cosets-quotients-and-normal-subgroups"></a></p>
+<h2><span class="fa-num">3</span> Cosets, quotients and normal subgroups</h2>
+<p><a id="sec:02-cosets-quotients-and-normal-subgroups-overview"></a></p>
+<h3><span class="fa-num">3.1</span> Overview</h3>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-overview"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-overview"></div>
+<p><a id="sec:02-cosets-quotients-and-normal-subgroups-cosets"></a></p>
+<h3><span class="fa-num">3.2</span> Cosets, index and Lagrange’s theorem</h3>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-1"></div>
+<p><a id="thm:lagrange"></a></p>
+<div class="fa-blk" data-blk="thm:lagrange"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-2"></div>
+<p><a id="thm:index-mul"></a></p>
+<div class="fa-blk" data-blk="thm:index-mul"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-3"></div>
+<p><a id="ex:a4-no-six"></a></p>
+<div class="fa-blk" data-blk="ex:a4-no-six"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-4"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-4"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-guide-cosets"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-guide-cosets"></div>
+<p><a id="sec:02-cosets-quotients-and-normal-subgroups-quotients"></a></p>
+<h3><span class="fa-num">3.3</span> Quotients and the isomorphism theorems</h3>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-1"></div>
+<p><a id="def:normal-subgroup"></a></p>
+<div class="fa-blk" data-blk="def:normal-subgroup"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-2"></div>
+<p><a id="thm:first-iso"></a></p>
+<div class="fa-blk" data-blk="thm:first-iso"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-3"></div>
+<p><a id="ex:det"></a></p>
+<div class="fa-blk" data-blk="ex:det"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-4"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-4"></div>
+<p><a id="thm:second-iso"></a></p>
+<div class="fa-blk" data-blk="thm:second-iso"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-5"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-5"></div>
+<p><a id="thm:third-iso"></a></p>
+<div class="fa-blk" data-blk="thm:third-iso"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-6"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-6"></div>
+<p><a id="thm:goursat"></a></p>
+<div class="fa-blk" data-blk="thm:goursat"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-7"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-7"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-guide-quotients"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-guide-quotients"></div>
+<p><a id="sec:02-cosets-quotients-and-normal-subgroups-congruences"></a></p>
+<h3><span class="fa-num">3.4</span> Congruences on monoids</h3>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-nar-congruences-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-nar-congruences-1"></div>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-guide-congruences"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-guide-congruences"></div>
+<p><a id="sec:02-cosets-quotients-and-normal-subgroups-modules"></a></p>
+<h3><span class="fa-num">3.5</span> Modules</h3>
+<p><a id="prose:02-cosets-quotients-and-normal-subgroups-modules"></a></p>
+<div class="fa-blk" data-blk="prose:02-cosets-quotients-and-normal-subgroups-modules"></div>
+<p><a id="chap:03-commutators-solvable-and-nilpotent-groups"></a></p>
+<h2><span class="fa-num">4</span> Commutators, solvable and nilpotent groups</h2>
+<p><a id="sec:03-commutators-solvable-and-nilpotent-groups-overview"></a></p>
+<h3><span class="fa-num">4.1</span> Overview</h3>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-overview"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-overview"></div>
+<p><a id="sec:03-commutators-solvable-and-nilpotent-groups-commutators"></a></p>
+<h3><span class="fa-num">4.2</span> Commutators and abelianisation</h3>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-1"></div>
+<p><a id="def:solvable-group"></a></p>
+<div class="fa-blk" data-blk="def:solvable-group"></div>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-2"></div>
+<p><a id="thm:abelianization"></a></p>
+<div class="fa-blk" data-blk="thm:abelianization"></div>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-3"></div>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-guide-commutators"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-guide-commutators"></div>
+<p><a id="sec:03-commutators-solvable-and-nilpotent-groups-solvable"></a></p>
+<h3><span class="fa-num">4.3</span> Solvable and nilpotent groups</h3>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-1"></div>
+<p><a id="thm:solvable-extension"></a></p>
+<div class="fa-blk" data-blk="thm:solvable-extension"></div>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-2"></div>
+<p><a id="ex:s4-solvable"></a></p>
+<div class="fa-blk" data-blk="ex:s4-solvable"></div>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-3"></div>
+<p><a id="thm:s5-not-solvable"></a></p>
+<div class="fa-blk" data-blk="thm:s5-not-solvable"></div>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-4"></div>
+<p><a id="thm:p-group-nilpotent"></a></p>
+<div class="fa-blk" data-blk="thm:p-group-nilpotent"></div>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-5"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-5"></div>
+<p><a id="ex:q8-nilpotent"></a></p>
+<div class="fa-blk" data-blk="ex:q8-nilpotent"></div>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-6"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-6"></div>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-guide-solvable"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-guide-solvable"></div>
+<p><a id="sec:03-commutators-solvable-and-nilpotent-groups-modules"></a></p>
+<h3><span class="fa-num">4.4</span> Modules</h3>
+<p><a id="prose:03-commutators-solvable-and-nilpotent-groups-modules"></a></p>
+<div class="fa-blk" data-blk="prose:03-commutators-solvable-and-nilpotent-groups-modules"></div>
+<p><a id="chap:04-group-actions"></a></p>
+<h2><span class="fa-num">5</span> Group actions</h2>
+<p><a id="sec:04-group-actions-overview"></a></p>
+<h3><span class="fa-num">5.1</span> Overview</h3>
+<p><a id="prose:04-group-actions-overview"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-overview"></div>
+<p><a id="sec:04-group-actions-actions"></a></p>
+<h3><span class="fa-num">5.2</span> Actions, orbits and stabilisers</h3>
+<p><a id="prose:04-group-actions-nar-actions-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-nar-actions-1"></div>
+<p><a id="thm:orbit-stabilizer"></a></p>
+<div class="fa-blk" data-blk="thm:orbit-stabilizer"></div>
+<p><a id="prose:04-group-actions-nar-actions-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-nar-actions-2"></div>
+<p><a id="ex:cube"></a></p>
+<div class="fa-blk" data-blk="ex:cube"></div>
+<p><a id="prose:04-group-actions-nar-actions-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-nar-actions-3"></div>
+<p><a id="thm:burnside"></a></p>
+<div class="fa-blk" data-blk="thm:burnside"></div>
+<p><a id="prose:04-group-actions-nar-actions-4"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-nar-actions-4"></div>
+<p><a id="ex:necklaces"></a></p>
+<div class="fa-blk" data-blk="ex:necklaces"></div>
+<p><a id="prose:04-group-actions-nar-actions-5"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-nar-actions-5"></div>
+<p><a id="thm:class-equation"></a></p>
+<div class="fa-blk" data-blk="thm:class-equation"></div>
+<p><a id="prose:04-group-actions-nar-actions-6"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-nar-actions-6"></div>
+<p><a id="prose:04-group-actions-guide-actions"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-guide-actions"></div>
+<p><a id="sec:04-group-actions-equivariant"></a></p>
+<h3><span class="fa-num">5.3</span> Equivariant maps and sub-actions</h3>
+<p><a id="prose:04-group-actions-nar-equivariant-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-nar-equivariant-1"></div>
+<p><a id="prose:04-group-actions-guide-equivariant"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-guide-equivariant"></div>
+<p><a id="sec:04-group-actions-primitive"></a></p>
+<h3><span class="fa-num">5.4</span> Transitivity, primitivity and simplicity criteria</h3>
+<p><a id="prose:04-group-actions-nar-primitive-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-nar-primitive-1"></div>
+<p><a id="prose:04-group-actions-guide-primitive"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-guide-primitive"></div>
+<p><a id="sec:04-group-actions-modules"></a></p>
+<h3><span class="fa-num">5.5</span> Modules</h3>
+<p><a id="prose:04-group-actions-modules"></a></p>
+<div class="fa-blk" data-blk="prose:04-group-actions-modules"></div>
+<p><a id="chap:05-sylow-theory-and-p-groups"></a></p>
+<h2><span class="fa-num">6</span> Sylow theory and p-groups</h2>
+<p><a id="sec:05-sylow-theory-and-p-groups-overview"></a></p>
+<h3><span class="fa-num">6.1</span> Overview</h3>
+<p><a id="prose:05-sylow-theory-and-p-groups-overview"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-overview"></div>
+<p><a id="sec:05-sylow-theory-and-p-groups-sylow"></a></p>
+<h3><span class="fa-num">6.2</span> Sylow theorems and p-groups</h3>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-sylow-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-sylow-1"></div>
+<p><a id="def:sylow-subgroup"></a></p>
+<div class="fa-blk" data-blk="def:sylow-subgroup"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-sylow-2"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-sylow-2"></div>
+<p><a id="thm:cauchy"></a></p>
+<div class="fa-blk" data-blk="thm:cauchy"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-sylow-3"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-sylow-3"></div>
+<p><a id="thm:sylow-exists"></a></p>
+<div class="fa-blk" data-blk="thm:sylow-exists"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-sylow-4"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-sylow-4"></div>
+<p><a id="thm:sylow-conjugate"></a></p>
+<div class="fa-blk" data-blk="thm:sylow-conjugate"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-sylow-5"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-sylow-5"></div>
+<p><a id="thm:sylow-count"></a></p>
+<div class="fa-blk" data-blk="thm:sylow-count"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-sylow-6"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-sylow-6"></div>
+<p><a id="ex:order-15"></a></p>
+<div class="fa-blk" data-blk="ex:order-15"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-sylow-7"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-sylow-7"></div>
+<p><a id="thm:p-group-center"></a></p>
+<div class="fa-blk" data-blk="thm:p-group-center"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-sylow-8"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-sylow-8"></div>
+<p><a id="ex:order-p2"></a></p>
+<div class="fa-blk" data-blk="ex:order-p2"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-sylow-9"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-sylow-9"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-guide-sylow"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-guide-sylow"></div>
+<p><a id="sec:05-sylow-theory-and-p-groups-transfer"></a></p>
+<h3><span class="fa-num">6.3</span> Transfer, Schreier and Schur–Zassenhaus</h3>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-transfer-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-transfer-1"></div>
+<p><a id="thm:schur-zassenhaus"></a></p>
+<div class="fa-blk" data-blk="thm:schur-zassenhaus"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-nar-transfer-2"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-nar-transfer-2"></div>
+<p><a id="prose:05-sylow-theory-and-p-groups-guide-transfer"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-guide-transfer"></div>
+<p><a id="sec:05-sylow-theory-and-p-groups-modules"></a></p>
+<h3><span class="fa-num">6.4</span> Modules</h3>
+<p><a id="prose:05-sylow-theory-and-p-groups-modules"></a></p>
+<div class="fa-blk" data-blk="prose:05-sylow-theory-and-p-groups-modules"></div>
+<p><a id="chap:06-permutation-groups"></a></p>
+<h2><span class="fa-num">7</span> Permutation groups</h2>
+<p><a id="sec:06-permutation-groups-overview"></a></p>
+<h3><span class="fa-num">7.1</span> Overview</h3>
+<p><a id="prose:06-permutation-groups-overview"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-overview"></div>
+<p><a id="sec:06-permutation-groups-sign"></a></p>
+<h3><span class="fa-num">7.2</span> Permutations, supports and signs</h3>
+<p><a id="prose:06-permutation-groups-nar-sign-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-nar-sign-1"></div>
+<p><a id="def:sign-of-permutation"></a></p>
+<div class="fa-blk" data-blk="def:sign-of-permutation"></div>
+<p><a id="prose:06-permutation-groups-nar-sign-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-nar-sign-2"></div>
+<p><a id="thm:sign-swap"></a></p>
+<div class="fa-blk" data-blk="thm:sign-swap"></div>
+<p><a id="prose:06-permutation-groups-nar-sign-3"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-nar-sign-3"></div>
+<p><a id="ex:fifteen"></a></p>
+<div class="fa-blk" data-blk="ex:fifteen"></div>
+<p><a id="prose:06-permutation-groups-nar-sign-4"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-nar-sign-4"></div>
+<p><a id="thm:swaps-generate"></a></p>
+<div class="fa-blk" data-blk="thm:swaps-generate"></div>
+<p><a id="prose:06-permutation-groups-nar-sign-5"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-nar-sign-5"></div>
+<p><a id="prose:06-permutation-groups-guide-sign"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-guide-sign"></div>
+<p><a id="sec:06-permutation-groups-cycles"></a></p>
+<h3><span class="fa-num">7.3</span> Cycles and cycle types</h3>
+<p><a id="prose:06-permutation-groups-nar-cycles-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-nar-cycles-1"></div>
+<p><a id="thm:conj-cycle-type"></a></p>
+<div class="fa-blk" data-blk="thm:conj-cycle-type"></div>
+<p><a id="prose:06-permutation-groups-nar-cycles-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-nar-cycles-2"></div>
+<p><a id="ex:s4-classes"></a></p>
+<div class="fa-blk" data-blk="ex:s4-classes"></div>
+<p><a id="prose:06-permutation-groups-nar-cycles-3"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-nar-cycles-3"></div>
+<p><a id="prose:06-permutation-groups-guide-cycles"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-guide-cycles"></div>
+<p><a id="sec:06-permutation-groups-modules"></a></p>
+<h3><span class="fa-num">7.4</span> Modules</h3>
+<p><a id="prose:06-permutation-groups-modules"></a></p>
+<div class="fa-blk" data-blk="prose:06-permutation-groups-modules"></div>
+<p><a id="chap:07-extensions-products-and-free-constructions"></a></p>
+<h2><span class="fa-num">8</span> Extensions, products and free constructions</h2>
+<p><a id="sec:07-extensions-products-and-free-constructions-overview"></a></p>
+<h3><span class="fa-num">8.1</span> Overview</h3>
+<p><a id="prose:07-extensions-products-and-free-constructions-overview"></a></p>
+<div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-overview"></div>
+<p><a id="sec:07-extensions-products-and-free-constructions-free"></a></p>
+<h3><span class="fa-num">8.2</span> Free groups and presentations</h3>
+<p><a id="prose:07-extensions-products-and-free-constructions-nar-free-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-nar-free-1"></div>
+<p><a id="thm:free-lift"></a></p>
+<div class="fa-blk" data-blk="thm:free-lift"></div>
+<p><a id="prose:07-extensions-products-and-free-constructions-nar-free-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-nar-free-2"></div>
+<p><a id="ex:dihedral-semidirect"></a></p>
+<div class="fa-blk" data-blk="ex:dihedral-semidirect"></div>
+<p><a id="prose:07-extensions-products-and-free-constructions-nar-free-3"></a></p>
+<div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-nar-free-3"></div>
+<p><a id="thm:nielsen-schreier"></a></p>
+<div class="fa-blk" data-blk="thm:nielsen-schreier"></div>
+<p><a id="prose:07-extensions-products-and-free-constructions-nar-free-4"></a></p>
+<div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-nar-free-4"></div>
+<p><a id="ex:schreier-rank"></a></p>
+<div class="fa-blk" data-blk="ex:schreier-rank"></div>
+<p><a id="prose:07-extensions-products-and-free-constructions-nar-free-5"></a></p>
+<div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-nar-free-5"></div>
+<p><a id="prose:07-extensions-products-and-free-constructions-guide-free"></a></p>
+<div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-guide-free"></div>
+<p><a id="sec:07-extensions-products-and-free-constructions-products"></a></p>
+<h3><span class="fa-num">8.3</span> Products, coproducts and extensions</h3>
+<p><a id="prose:07-extensions-products-and-free-constructions-nar-products-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-nar-products-1"></div>
+<p><a id="prose:07-extensions-products-and-free-constructions-guide-products"></a></p>
+<div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-guide-products"></div>
+<p><a id="sec:07-extensions-products-and-free-constructions-modules"></a></p>
+<h3><span class="fa-num">8.4</span> Modules</h3>
+<p><a id="prose:07-extensions-products-and-free-constructions-modules"></a></p>
+<div class="fa-blk" data-blk="prose:07-extensions-products-and-free-constructions-modules"></div>
+<p><a id="chap:08-finite-abelian-groups"></a></p>
+<h2><span class="fa-num">9</span> Finite abelian groups</h2>
+<p><a id="sec:08-finite-abelian-groups-overview"></a></p>
+<h3><span class="fa-num">9.1</span> Overview</h3>
+<p><a id="prose:08-finite-abelian-groups-overview"></a></p>
+<div class="fa-blk" data-blk="prose:08-finite-abelian-groups-overview"></div>
+<p><a id="sec:08-finite-abelian-groups-finite-abelian"></a></p>
+<h3><span class="fa-num">9.2</span> Structure and duality</h3>
+<p><a id="prose:08-finite-abelian-groups-nar-finite-abelian-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-finite-abelian-groups-nar-finite-abelian-1"></div>
+<p><a id="thm:structure"></a></p>
+<div class="fa-blk" data-blk="thm:structure"></div>
+<p><a id="prose:08-finite-abelian-groups-nar-finite-abelian-2"></a></p>
+<div class="fa-blk" data-blk="prose:08-finite-abelian-groups-nar-finite-abelian-2"></div>
+<p><a id="ex:order-72"></a></p>
+<div class="fa-blk" data-blk="ex:order-72"></div>
+<p><a id="prose:08-finite-abelian-groups-nar-finite-abelian-3"></a></p>
+<div class="fa-blk" data-blk="prose:08-finite-abelian-groups-nar-finite-abelian-3"></div>
+<p><a id="ex:units-15"></a></p>
+<div class="fa-blk" data-blk="ex:units-15"></div>
+<p><a id="prose:08-finite-abelian-groups-nar-finite-abelian-4"></a></p>
+<div class="fa-blk" data-blk="prose:08-finite-abelian-groups-nar-finite-abelian-4"></div>
+<p><a id="thm:duality"></a></p>
+<div class="fa-blk" data-blk="thm:duality"></div>
+<p><a id="prose:08-finite-abelian-groups-nar-finite-abelian-5"></a></p>
+<div class="fa-blk" data-blk="prose:08-finite-abelian-groups-nar-finite-abelian-5"></div>
+<p><a id="prose:08-finite-abelian-groups-guide-finite-abelian"></a></p>
+<div class="fa-blk" data-blk="prose:08-finite-abelian-groups-guide-finite-abelian"></div>
+<p><a id="sec:08-finite-abelian-groups-modules"></a></p>
+<h3><span class="fa-num">9.3</span> Modules</h3>
+<p><a id="prose:08-finite-abelian-groups-modules"></a></p>
+<div class="fa-blk" data-blk="prose:08-finite-abelian-groups-modules"></div>
+<p><a id="chap:09-coxeter-groups"></a></p>
+<h2><span class="fa-num">10</span> Coxeter groups</h2>
+<p><a id="sec:09-coxeter-groups-overview"></a></p>
+<h3><span class="fa-num">10.1</span> Overview</h3>
+<p><a id="prose:09-coxeter-groups-overview"></a></p>
+<div class="fa-blk" data-blk="prose:09-coxeter-groups-overview"></div>
+<p><a id="sec:09-coxeter-groups-coxeter"></a></p>
+<h3><span class="fa-num">10.2</span> Coxeter systems</h3>
+<p><a id="prose:09-coxeter-groups-nar-coxeter-1"></a></p>
+<div class="fa-blk" data-blk="prose:09-coxeter-groups-nar-coxeter-1"></div>
+<p><a id="thm:length-parity"></a></p>
+<div class="fa-blk" data-blk="thm:length-parity"></div>
+<p><a id="prose:09-coxeter-groups-nar-coxeter-2"></a></p>
+<div class="fa-blk" data-blk="prose:09-coxeter-groups-nar-coxeter-2"></div>
+<p><a id="ex:sn-coxeter"></a></p>
+<div class="fa-blk" data-blk="ex:sn-coxeter"></div>
+<p><a id="prose:09-coxeter-groups-nar-coxeter-3"></a></p>
+<div class="fa-blk" data-blk="prose:09-coxeter-groups-nar-coxeter-3"></div>
+<p><a id="thm:reflection-odd"></a></p>
+<div class="fa-blk" data-blk="thm:reflection-odd"></div>
+<p><a id="prose:09-coxeter-groups-nar-coxeter-4"></a></p>
+<div class="fa-blk" data-blk="prose:09-coxeter-groups-nar-coxeter-4"></div>
+<p><a id="thm:descent-exists"></a></p>
+<div class="fa-blk" data-blk="thm:descent-exists"></div>
+<p><a id="prose:09-coxeter-groups-nar-coxeter-5"></a></p>
+<div class="fa-blk" data-blk="prose:09-coxeter-groups-nar-coxeter-5"></div>
+<p><a id="ex:infinite-dihedral"></a></p>
+<div class="fa-blk" data-blk="ex:infinite-dihedral"></div>
+<p><a id="prose:09-coxeter-groups-nar-coxeter-6"></a></p>
+<div class="fa-blk" data-blk="prose:09-coxeter-groups-nar-coxeter-6"></div>
+<p><a id="prose:09-coxeter-groups-guide-coxeter"></a></p>
+<div class="fa-blk" data-blk="prose:09-coxeter-groups-guide-coxeter"></div>
+<p><a id="sec:09-coxeter-groups-modules"></a></p>
+<h3><span class="fa-num">10.3</span> Modules</h3>
+<p><a id="prose:09-coxeter-groups-modules"></a></p>
+<div class="fa-blk" data-blk="prose:09-coxeter-groups-modules"></div>
+<p><a id="chap:10-specific-groups"></a></p>
+<h2><span class="fa-num">11</span> Specific groups</h2>
+<p><a id="sec:10-specific-groups-overview"></a></p>
+<h3><span class="fa-num">11.1</span> Overview</h3>
+<p><a id="prose:10-specific-groups-overview"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-overview"></div>
+<p><a id="sec:10-specific-groups-cyclic"></a></p>
+<h3><span class="fa-num">11.2</span> Cyclic groups</h3>
+<p><a id="prose:10-specific-groups-nar-cyclic-1"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-nar-cyclic-1"></div>
+<p><a id="thm:prime-simple"></a></p>
+<div class="fa-blk" data-blk="thm:prime-simple"></div>
+<p><a id="prose:10-specific-groups-nar-cyclic-2"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-nar-cyclic-2"></div>
+<p><a id="prose:10-specific-groups-guide-cyclic"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-guide-cyclic"></div>
+<p><a id="sec:10-specific-groups-families"></a></p>
+<h3><span class="fa-num">11.3</span> Dihedral, quaternion and Klein groups</h3>
+<p><a id="prose:10-specific-groups-nar-families-1"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-nar-families-1"></div>
+<p><a id="thm:dihedral-card"></a></p>
+<div class="fa-blk" data-blk="thm:dihedral-card"></div>
+<p><a id="prose:10-specific-groups-nar-families-2"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-nar-families-2"></div>
+<p><a id="ex:quaternion"></a></p>
+<div class="fa-blk" data-blk="ex:quaternion"></div>
+<p><a id="prose:10-specific-groups-nar-families-3"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-nar-families-3"></div>
+<p><a id="prose:10-specific-groups-guide-families"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-guide-families"></div>
+<p><a id="sec:10-specific-groups-alternating"></a></p>
+<h3><span class="fa-num">11.4</span> Alternating groups</h3>
+<p><a id="prose:10-specific-groups-nar-alternating-1"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-nar-alternating-1"></div>
+<p><a id="thm:alternating-simple"></a></p>
+<div class="fa-blk" data-blk="thm:alternating-simple"></div>
+<p><a id="prose:10-specific-groups-nar-alternating-2"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-nar-alternating-2"></div>
+<p><a id="ex:a4-not-simple"></a></p>
+<div class="fa-blk" data-blk="ex:a4-not-simple"></div>
+<p><a id="prose:10-specific-groups-nar-alternating-3"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-nar-alternating-3"></div>
+<p><a id="prose:10-specific-groups-guide-alternating"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-guide-alternating"></div>
+<p><a id="sec:10-specific-groups-modules"></a></p>
+<h3><span class="fa-num">11.5</span> Modules</h3>
+<p><a id="prose:10-specific-groups-modules"></a></p>
+<div class="fa-blk" data-blk="prose:10-specific-groups-modules"></div>
+<p><a id="chap:11-localisation-of-monoids"></a></p>
+<h2><span class="fa-num">12</span> Localisation of monoids</h2>
+<p><a id="sec:11-localisation-of-monoids-overview"></a></p>
+<h3><span class="fa-num">12.1</span> Overview</h3>
+<p><a id="prose:11-localisation-of-monoids-overview"></a></p>
+<div class="fa-blk" data-blk="prose:11-localisation-of-monoids-overview"></div>
+<p><a id="sec:11-localisation-of-monoids-localisation"></a></p>
+<h3><span class="fa-num">12.2</span> Localisation of commutative monoids</h3>
+<p><a id="prose:11-localisation-of-monoids-nar-localisation-1"></a></p>
+<div class="fa-blk" data-blk="prose:11-localisation-of-monoids-nar-localisation-1"></div>
+<p><a id="thm:localization-eq"></a></p>
+<div class="fa-blk" data-blk="thm:localization-eq"></div>
+<p><a id="prose:11-localisation-of-monoids-nar-localisation-2"></a></p>
+<div class="fa-blk" data-blk="prose:11-localisation-of-monoids-nar-localisation-2"></div>
+<p><a id="ex:collapse"></a></p>
+<div class="fa-blk" data-blk="ex:collapse"></div>
+<p><a id="prose:11-localisation-of-monoids-nar-localisation-3"></a></p>
+<div class="fa-blk" data-blk="prose:11-localisation-of-monoids-nar-localisation-3"></div>
+<p><a id="thm:grothendieck-injective"></a></p>
+<div class="fa-blk" data-blk="thm:grothendieck-injective"></div>
+<p><a id="prose:11-localisation-of-monoids-nar-localisation-4"></a></p>
+<div class="fa-blk" data-blk="prose:11-localisation-of-monoids-nar-localisation-4"></div>
+<p><a id="ex:integers"></a></p>
+<div class="fa-blk" data-blk="ex:integers"></div>
+<p><a id="prose:11-localisation-of-monoids-nar-localisation-5"></a></p>
+<div class="fa-blk" data-blk="prose:11-localisation-of-monoids-nar-localisation-5"></div>
+<p><a id="prose:11-localisation-of-monoids-guide-localisation"></a></p>
+<div class="fa-blk" data-blk="prose:11-localisation-of-monoids-guide-localisation"></div>
+<p><a id="sec:11-localisation-of-monoids-ore"></a></p>
+<h3><span class="fa-num">12.3</span> Ore localisation</h3>
+<p><a id="prose:11-localisation-of-monoids-nar-ore-1"></a></p>
+<div class="fa-blk" data-blk="prose:11-localisation-of-monoids-nar-ore-1"></div>
+<p><a id="prose:11-localisation-of-monoids-guide-ore"></a></p>
+<div class="fa-blk" data-blk="prose:11-localisation-of-monoids-guide-ore"></div>
+<p><a id="sec:11-localisation-of-monoids-modules"></a></p>
+<h3><span class="fa-num">12.4</span> Modules</h3>
+<p><a id="prose:11-localisation-of-monoids-modules"></a></p>
+<div class="fa-blk" data-blk="prose:11-localisation-of-monoids-modules"></div>
+<p><a id="chap:group-theory-back-matter"></a></p>
+<h2><span class="fa-num">13</span> Open problems and references</h2>
+<p><a id="sec:group-theory-open-problems"></a></p>
+<h3><span class="fa-num">13.1</span> Open problems</h3>
+<p><a id="prose:group-theory-open-problems"></a></p>
+<div class="fa-blk" data-blk="prose:group-theory-open-problems"></div>
+<p><a id="sec:group-theory-references"></a></p>
+<h3><span class="fa-num">13.2</span> References</h3>
+<p><a id="prose:group-theory-references"></a></p>
+<div class="fa-blk" data-blk="prose:group-theory-references"></div>
+
+</main>
+<script type="application/json" id="fa-blocks">{"chunks":5,"of":{"prose:group-theory-abstract":0,"prose:introduction":0,"prose:01-submonoids-subgroups-and-generators-overview":0,"prose:01-submonoids-subgroups-and-generators-nar-subgroups-1":0,"def:subgroup":0,"prose:01-submonoids-subgroups-and-generators-nar-subgroups-2":0,"prose:01-submonoids-subgroups-and-generators-guide-subgroups":0,"prose:01-submonoids-subgroups-and-generators-nar-orders-1":0,"thm:order-dvd-card":0,"prose:01-submonoids-subgroups-and-generators-nar-orders-2":0,"ex:orders-z12":0,"prose:01-submonoids-subgroups-and-generators-nar-orders-3":0,"prose:01-submonoids-subgroups-and-generators-guide-orders":0,"prose:01-submonoids-subgroups-and-generators-nar-archimedean-1":0,"thm:eckmann-hilton":0,"prose:01-submonoids-subgroups-and-generators-nar-archimedean-2":0,"ex:pi2":0,"prose:01-submonoids-subgroups-and-generators-nar-archimedean-3":0,"prose:01-submonoids-subgroups-and-generators-guide-archimedean":0,"prose:01-submonoids-subgroups-and-generators-modules":0,"prose:02-cosets-quotients-and-normal-subgroups-overview":0,"prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-1":0,"thm:lagrange":0,"prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-2":0,"thm:index-mul":0,"prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-3":0,"ex:a4-no-six":0,"prose:02-cosets-quotients-and-normal-subgroups-nar-cosets-4":0,"prose:02-cosets-quotients-and-normal-subgroups-guide-cosets":0,"prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-1":0,"def:normal-subgroup":0,"prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-2":0,"thm:first-iso":0,"prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-3":0,"ex:det":0,"prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-4":0,"thm:second-iso":0,"prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-5":0,"thm:third-iso":0,"prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-6":0,"thm:goursat":1,"prose:02-cosets-quotients-and-normal-subgroups-nar-quotients-7":1,"prose:02-cosets-quotients-and-normal-subgroups-guide-quotients":1,"prose:02-cosets-quotients-and-normal-subgroups-nar-congruences-1":1,"prose:02-cosets-quotients-and-normal-subgroups-guide-congruences":1,"prose:02-cosets-quotients-and-normal-subgroups-modules":1,"prose:03-commutators-solvable-and-nilpotent-groups-overview":1,"prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-1":1,"def:solvable-group":1,"prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-2":1,"thm:abelianization":1,"prose:03-commutators-solvable-and-nilpotent-groups-nar-commutators-3":1,"prose:03-commutators-solvable-and-nilpotent-groups-guide-commutators":1,"prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-1":1,"thm:solvable-extension":1,"prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-2":1,"ex:s4-solvable":1,"prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-3":1,"thm:s5-not-solvable":1,"prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-4":1,"thm:p-group-nilpotent":1,"prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-5":1,"ex:q8-nilpotent":1,"prose:03-commutators-solvable-and-nilpotent-groups-nar-solvable-6":1,"prose:03-commutators-solvable-and-nilpotent-groups-guide-solvable":1,"prose:03-commutators-solvable-and-nilpotent-groups-modules":1,"prose:04-group-actions-overview":1,"prose:04-group-actions-nar-actions-1":1,"thm:orbit-stabilizer":1,"prose:04-group-actions-nar-actions-2":1,"ex:cube":1,"prose:04-group-actions-nar-actions-3":1,"thm:burnside":1,"prose:04-group-actions-nar-actions-4":1,"ex:necklaces":1,"prose:04-group-actions-nar-actions-5":1,"thm:class-equation":1,"prose:04-group-actions-nar-actions-6":1,"prose:04-group-actions-guide-actions":1,"prose:04-group-actions-nar-equivariant-1":1,"prose:04-group-actions-guide-equivariant":2,"prose:04-group-actions-nar-primitive-1":2,"prose:04-group-actions-guide-primitive":2,"prose:04-group-actions-modules":2,"prose:05-sylow-theory-and-p-groups-overview":2,"prose:05-sylow-theory-and-p-groups-nar-sylow-1":2,"def:sylow-subgroup":2,"prose:05-sylow-theory-and-p-groups-nar-sylow-2":2,"thm:cauchy":2,"prose:05-sylow-theory-and-p-groups-nar-sylow-3":2,"thm:sylow-exists":2,"prose:05-sylow-theory-and-p-groups-nar-sylow-4":2,"thm:sylow-conjugate":2,"prose:05-sylow-theory-and-p-groups-nar-sylow-5":2,"thm:sylow-count":2,"prose:05-sylow-theory-and-p-groups-nar-sylow-6":2,"ex:order-15":2,"prose:05-sylow-theory-and-p-groups-nar-sylow-7":2,"thm:p-group-center":2,"prose:05-sylow-theory-and-p-groups-nar-sylow-8":2,"ex:order-p2":2,"prose:05-sylow-theory-and-p-groups-nar-sylow-9":2,"prose:05-sylow-theory-and-p-groups-guide-sylow":2,"prose:05-sylow-theory-and-p-groups-nar-transfer-1":2,"thm:schur-zassenhaus":2,"prose:05-sylow-theory-and-p-groups-nar-transfer-2":2,"prose:05-sylow-theory-and-p-groups-guide-transfer":2,"prose:05-sylow-theory-and-p-groups-modules":2,"prose:06-permutation-groups-overview":2,"prose:06-permutation-groups-nar-sign-1":2,"def:sign-of-permutation":2,"prose:06-permutation-groups-nar-sign-2":2,"thm:sign-swap":2,"prose:06-permutation-groups-nar-sign-3":2,"ex:fifteen":2,"prose:06-permutation-groups-nar-sign-4":2,"thm:swaps-generate":2,"prose:06-permutation-groups-nar-sign-5":2,"prose:06-permutation-groups-guide-sign":2,"prose:06-permutation-groups-nar-cycles-1":2,"thm:conj-cycle-type":3,"prose:06-permutation-groups-nar-cycles-2":3,"ex:s4-classes":3,"prose:06-permutation-groups-nar-cycles-3":3,"prose:06-permutation-groups-guide-cycles":3,"prose:06-permutation-groups-modules":3,"prose:07-extensions-products-and-free-constructions-overview":3,"prose:07-extensions-products-and-free-constructions-nar-free-1":3,"thm:free-lift":3,"prose:07-extensions-products-and-free-constructions-nar-free-2":3,"ex:dihedral-semidirect":3,"prose:07-extensions-products-and-free-constructions-nar-free-3":3,"thm:nielsen-schreier":3,"prose:07-extensions-products-and-free-constructions-nar-free-4":3,"ex:schreier-rank":3,"prose:07-extensions-products-and-free-constructions-nar-free-5":3,"prose:07-extensions-products-and-free-constructions-guide-free":3,"prose:07-extensions-products-and-free-constructions-nar-products-1":3,"prose:07-extensions-products-and-free-constructions-guide-products":3,"prose:07-extensions-products-and-free-constructions-modules":3,"prose:08-finite-abelian-groups-overview":3,"prose:08-finite-abelian-groups-nar-finite-abelian-1":3,"thm:structure":3,"prose:08-finite-abelian-groups-nar-finite-abelian-2":3,"ex:order-72":3,"prose:08-finite-abelian-groups-nar-finite-abelian-3":3,"ex:units-15":3,"prose:08-finite-abelian-groups-nar-finite-abelian-4":3,"thm:duality":3,"prose:08-finite-abelian-groups-nar-finite-abelian-5":3,"prose:08-finite-abelian-groups-guide-finite-abelian":3,"prose:08-finite-abelian-groups-modules":3,"prose:09-coxeter-groups-overview":3,"prose:09-coxeter-groups-nar-coxeter-1":3,"thm:length-parity":3,"prose:09-coxeter-groups-nar-coxeter-2":3,"ex:sn-coxeter":3,"prose:09-coxeter-groups-nar-coxeter-3":3,"thm:reflection-odd":3,"prose:09-coxeter-groups-nar-coxeter-4":3,"thm:descent-exists":4,"prose:09-coxeter-groups-nar-coxeter-5":4,"ex:infinite-dihedral":4,"prose:09-coxeter-groups-nar-coxeter-6":4,"prose:09-coxeter-groups-guide-coxeter":4,"prose:09-coxeter-groups-modules":4,"prose:10-specific-groups-overview":4,"prose:10-specific-groups-nar-cyclic-1":4,"thm:prime-simple":4,"prose:10-specific-groups-nar-cyclic-2":4,"prose:10-specific-groups-guide-cyclic":4,"prose:10-specific-groups-nar-families-1":4,"thm:dihedral-card":4,"prose:10-specific-groups-nar-families-2":4,"ex:quaternion":4,"prose:10-specific-groups-nar-families-3":4,"prose:10-specific-groups-guide-families":4,"prose:10-specific-groups-nar-alternating-1":4,"thm:alternating-simple":4,"prose:10-specific-groups-nar-alternating-2":4,"ex:a4-not-simple":4,"prose:10-specific-groups-nar-alternating-3":4,"prose:10-specific-groups-guide-alternating":4,"prose:10-specific-groups-modules":4,"prose:11-localisation-of-monoids-overview":4,"prose:11-localisation-of-monoids-nar-localisation-1":4,"thm:localization-eq":4,"prose:11-localisation-of-monoids-nar-localisation-2":4,"ex:collapse":4,"prose:11-localisation-of-monoids-nar-localisation-3":4,"thm:grothendieck-injective":4,"prose:11-localisation-of-monoids-nar-localisation-4":4,"ex:integers":4,"prose:11-localisation-of-monoids-nar-localisation-5":4,"prose:11-localisation-of-monoids-guide-localisation":4,"prose:11-localisation-of-monoids-nar-ore-1":4,"prose:11-localisation-of-monoids-guide-ore":4,"prose:11-localisation-of-monoids-modules":4,"prose:group-theory-open-problems":4,"prose:group-theory-references":4},"ids":{"term-subgroup":0,"term-mod-mathlib-grouptheory-archimedean":0,"term-mod-mathlib-grouptheory-archimedeandensely":0,"term-mod-mathlib-grouptheory-commensurable":0,"term-mod-mathlib-grouptheory-dedekindfinite":0,"term-mod-mathlib-grouptheory-divisible":0,"term-mod-mathlib-grouptheory-divisiblehull":0,"term-mod-mathlib-grouptheory-eckmannhilton":0,"term-mod-mathlib-grouptheory-exponent":0,"term-mod-mathlib-grouptheory-finiteness":0,"term-mod-mathlib-grouptheory-generators":0,"term-mod-mathlib-grouptheory-order-min":0,"term-mod-mathlib-grouptheory-orderofelement":0,"term-mod-mathlib-grouptheory-rank":0,"term-mod-mathlib-grouptheory-subgroup-center":0,"term-mod-mathlib-grouptheory-subgroup-centralizer":0,"term-mod-mathlib-grouptheory-subgroup-saturated":0,"term-mod-mathlib-grouptheory-subgroup-simple":0,"term-mod-mathlib-grouptheory-submonoid-center":0,"term-mod-mathlib-grouptheory-submonoid-centralizer":0,"term-mod-mathlib-grouptheory-submonoid-inverses":0,"term-mod-mathlib-grouptheory-subsemigroup-center":0,"term-mod-mathlib-grouptheory-subsemigroup-centralizer":0,"term-mod-mathlib-grouptheory-subsemigroup-lemmas":0,"term-mod-mathlib-grouptheory-torsion":0,"term-normal-subgroup":0,"term-mod-mathlib-grouptheory-complement":1,"term-mod-mathlib-grouptheory-congruence-basic":1,"term-mod-mathlib-grouptheory-congruence-bigoperators":1,"term-mod-mathlib-grouptheory-congruence-defs":1,"term-mod-mathlib-grouptheory-congruence-hom":1,"term-mod-mathlib-grouptheory-congruence-opposite":1,"term-mod-mathlib-grouptheory-congruence-star":1,"term-mod-mathlib-grouptheory-coset-basic":1,"term-mod-mathlib-grouptheory-coset-card":1,"term-mod-mathlib-grouptheory-coset-defs":1,"term-mod-mathlib-grouptheory-cosetcover":1,"term-mod-mathlib-grouptheory-descent":1,"term-mod-mathlib-grouptheory-doublecoset":1,"term-mod-mathlib-grouptheory-finiteindexnormalsubgroup":1,"term-mod-mathlib-grouptheory-goursat":1,"term-mod-mathlib-grouptheory-index":1,"term-mod-mathlib-grouptheory-indexnsmul":1,"term-mod-mathlib-grouptheory-indexnormal":1,"term-mod-mathlib-grouptheory-quotientgroup-basic":1,"term-mod-mathlib-grouptheory-quotientgroup-defs":1,"term-mod-mathlib-grouptheory-quotientgroup-finite":1,"term-mod-mathlib-grouptheory-quotientgroup-modeq":1,"term-mod-mathlib-grouptheory-quotientgroup-simple":1,"term-mod-mathlib-grouptheory-quotientgroup-unitsmodpow":1,"term-solvable-group":1,"term-mod-mathlib-grouptheory-abelianization-defs":1,"term-mod-mathlib-grouptheory-abelianization-finite":1,"term-mod-mathlib-grouptheory-commutator-basic":1,"term-mod-mathlib-grouptheory-commutator-finite":1,"term-mod-mathlib-grouptheory-commutingprobability":1,"term-mod-mathlib-grouptheory-focal":1,"term-mod-mathlib-grouptheory-frattini":1,"term-mod-mathlib-grouptheory-isperfect":1,"term-mod-mathlib-grouptheory-issubnormal":1,"term-mod-mathlib-grouptheory-nilpotent":1,"term-mod-mathlib-grouptheory-nilpotent-lowercentralseries":1,"term-mod-mathlib-grouptheory-solvable":1,"term-mod-mathlib-grouptheory-classequation":2,"term-mod-mathlib-grouptheory-fixedpointfree":2,"term-mod-mathlib-grouptheory-groupaction-basic":2,"term-mod-mathlib-grouptheory-groupaction-blocks":2,"term-mod-mathlib-grouptheory-groupaction-cardcommute":2,"term-mod-mathlib-grouptheory-groupaction-conjact":2,"term-mod-mathlib-grouptheory-groupaction-defs":2,"term-mod-mathlib-grouptheory-groupaction-domact-actionhom":2,"term-mod-mathlib-grouptheory-groupaction-domact-basic":2,"term-mod-mathlib-grouptheory-groupaction-embedding":2,"term-mod-mathlib-grouptheory-groupaction-fixedpoints":2,"term-mod-mathlib-grouptheory-groupaction-fixingsubgroup":2,"term-mod-mathlib-grouptheory-groupaction-hom":2,"term-mod-mathlib-grouptheory-groupaction-iterateact":2,"term-mod-mathlib-grouptheory-groupaction-iwasawa":2,"term-mod-mathlib-grouptheory-groupaction-jordan":2,"term-mod-mathlib-grouptheory-groupaction-multipleprimitivity":2,"term-mod-mathlib-grouptheory-groupaction-multipletransitivity":2,"term-mod-mathlib-grouptheory-groupaction-ofquotient":2,"term-mod-mathlib-grouptheory-groupaction-period":2,"term-mod-mathlib-grouptheory-groupaction-pointwise":2,"term-mod-mathlib-grouptheory-groupaction-primitive":2,"term-mod-mathlib-grouptheory-groupaction-quotient":2,"term-mod-mathlib-grouptheory-groupaction-ring":2,"term-mod-mathlib-grouptheory-groupaction-submulaction":2,"term-mod-mathlib-grouptheory-groupaction-submulaction-closure":2,"term-mod-mathlib-grouptheory-groupaction-submulaction-combination":2,"term-mod-mathlib-grouptheory-groupaction-submulaction-offixingsubgroup":2,"term-mod-mathlib-grouptheory-groupaction-submulaction-ofstabilizer":2,"term-mod-mathlib-grouptheory-groupaction-submulaction-pointwise":2,"term-mod-mathlib-grouptheory-groupaction-support":2,"term-mod-mathlib-grouptheory-groupaction-transitive":2,"term-sylow-subgroup":2,"term-mod-mathlib-grouptheory-pgroup":2,"term-mod-mathlib-grouptheory-schreier":2,"term-mod-mathlib-grouptheory-schurzassenhaus":2,"term-mod-mathlib-grouptheory-sylow":2,"term-mod-mathlib-grouptheory-transfer":2,"term-sign-of-permutation":2,"term-mod-mathlib-grouptheory-perm-basic":3,"term-mod-mathlib-grouptheory-perm-centralizer":3,"term-mod-mathlib-grouptheory-perm-closure":3,"term-mod-mathlib-grouptheory-perm-closureswap":3,"term-mod-mathlib-grouptheory-perm-conjact":3,"term-mod-mathlib-grouptheory-perm-cycle-basic":3,"term-mod-mathlib-grouptheory-perm-cycle-concrete":3,"term-mod-mathlib-grouptheory-perm-cycle-factors":3,"term-mod-mathlib-grouptheory-perm-cycle-possibletypes":3,"term-mod-mathlib-grouptheory-perm-cycle-type":3,"term-mod-mathlib-grouptheory-perm-dommulact":3,"term-mod-mathlib-grouptheory-perm-fin":3,"term-mod-mathlib-grouptheory-perm-finite":3,"term-mod-mathlib-grouptheory-perm-list":3,"term-mod-mathlib-grouptheory-perm-maximalsubgroups":3,"term-mod-mathlib-grouptheory-perm-option":3,"term-mod-mathlib-grouptheory-perm-sign":3,"term-mod-mathlib-grouptheory-perm-subgroup":3,"term-mod-mathlib-grouptheory-perm-support":3,"term-mod-mathlib-grouptheory-perm-viaembedding":3,"term-mod-mathlib-grouptheory-coprod-basic":3,"term-mod-mathlib-grouptheory-coprodi":3,"term-mod-mathlib-grouptheory-finitelypresentedgroup":3,"term-mod-mathlib-grouptheory-freeabeliangroup":3,"term-mod-mathlib-grouptheory-freegroup-basic":3,"term-mod-mathlib-grouptheory-freegroup-center":3,"term-mod-mathlib-grouptheory-freegroup-cyclicallyreduced":3,"term-mod-mathlib-grouptheory-freegroup-generatorequiv":3,"term-mod-mathlib-grouptheory-freegroup-isfreegroup":3,"term-mod-mathlib-grouptheory-freegroup-nielsenschreier":3,"term-mod-mathlib-grouptheory-freegroup-orbit":3,"term-mod-mathlib-grouptheory-freegroup-reduce":3,"term-mod-mathlib-grouptheory-groupextension-basic":3,"term-mod-mathlib-grouptheory-groupextension-defs":3,"term-mod-mathlib-grouptheory-hnnextension":3,"term-mod-mathlib-grouptheory-noncommcoprod":3,"term-mod-mathlib-grouptheory-noncommpicoprod":3,"term-mod-mathlib-grouptheory-presentation":3,"term-mod-mathlib-grouptheory-presentedgroup":3,"term-mod-mathlib-grouptheory-pushouti":3,"term-mod-mathlib-grouptheory-regularwreathproduct":3,"term-mod-mathlib-grouptheory-residuallyfinite":3,"term-mod-mathlib-grouptheory-semidirectproduct":3,"term-mod-mathlib-grouptheory-finiteabelian-basic":3,"term-mod-mathlib-grouptheory-finiteabelian-duality":3,"term-mod-mathlib-grouptheory-coxeter-basic":4,"term-mod-mathlib-grouptheory-coxeter-inversion":4,"term-mod-mathlib-grouptheory-coxeter-length":4,"term-mod-mathlib-grouptheory-coxeter-matrix":4,"term-mod-mathlib-grouptheory-specificgroups-alternating":4,"term-mod-mathlib-grouptheory-specificgroups-alternating-centralizer":4,"term-mod-mathlib-grouptheory-specificgroups-alternating-kleinfour":4,"term-mod-mathlib-grouptheory-specificgroups-alternating-maximalsubgroups":4,"term-mod-mathlib-grouptheory-specificgroups-alternating-simple":4,"term-mod-mathlib-grouptheory-specificgroups-cyclic":4,"term-mod-mathlib-grouptheory-specificgroups-cyclic-basic":4,"term-mod-mathlib-grouptheory-specificgroups-cyclic-subgroup":4,"term-mod-mathlib-grouptheory-specificgroups-dihedral":4,"term-mod-mathlib-grouptheory-specificgroups-kleinfour":4,"term-mod-mathlib-grouptheory-specificgroups-quaternion":4,"term-mod-mathlib-grouptheory-specificgroups-virtuallycyclic":4,"term-mod-mathlib-grouptheory-specificgroups-zgroup":4,"term-mod-mathlib-grouptheory-monoidlocalization-away":4,"term-mod-mathlib-grouptheory-monoidlocalization-basic":4,"term-mod-mathlib-grouptheory-monoidlocalization-cardinality":4,"term-mod-mathlib-grouptheory-monoidlocalization-divpairs":4,"term-mod-mathlib-grouptheory-monoidlocalization-divisibility":4,"term-mod-mathlib-grouptheory-monoidlocalization-finite":4,"term-mod-mathlib-grouptheory-monoidlocalization-grothendieckgroup":4,"term-mod-mathlib-grouptheory-monoidlocalization-lemmas":4,"term-mod-mathlib-grouptheory-monoidlocalization-maps":4,"term-mod-mathlib-grouptheory-monoidlocalization-monoidwithzero":4,"term-mod-mathlib-grouptheory-monoidlocalization-order":4,"term-mod-mathlib-grouptheory-monoidlocalization-uniquefactorization":4,"term-mod-mathlib-grouptheory-orelocalization-basic":4,"term-mod-mathlib-grouptheory-orelocalization-cardinality":4,"term-mod-mathlib-grouptheory-orelocalization-oreset":4},"iri":{"at":"../../v0/papers/mathlib-group-theory/blocks/","x":{}}}</script>
+<script>
+(() => {
+  const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
+  const pending = new Map();
+  let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
+  const fill = (data) => window.faKeepPlace(() => {
+    for (const [label, html] of Object.entries(data)) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
+      if (!ph || ph.dataset.filled) continue;
+      ph.innerHTML = html;
+      ph.dataset.filled = "1";
+      delete ph.dataset.lost;
+      if (window.faMathObserve) window.faMathObserve(ph);
+    }
+  });
+  // Fetch fails when the page is opened from disk: the whole document is one
+  // page away, so go there rather than show empty blocks.
+  const load = (n) => {
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-group-theory/i18n/es/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
+  };
+  // Blocks above the target fill in after it is reached (and figures and
+  // math render), pushing it down the page. So jump (not the theme's smooth
+  // scroll, which a growing page outruns) and hold the target where it
+  // landed, each frame, until the reader scrolls, clicks or types, or the
+  // page has kept still for a few seconds.
+  let unpin = () => {};
+  let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
+  const pin = (el) => {
+    unpin();
+    pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
+    el.scrollIntoView({ behavior: "instant" });
+    const top = el.getBoundingClientRect().top;
+    let still = performance.now(), frame, lastY = scrollY;
+    const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
+      const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
+      // A scroll that carried the target the other way is someone's own (a
+      // scrollbar drag fires none of the events below, and page-layout lands
+      // a link under the stuck bar): let it stand. Text growing above moves
+      // the target down, and the browser's anchoring then scrolls down too.
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
+      if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
+      lastY = scrollY;
+      if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
+    };
+    const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    unpin = off;
+    for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
+    frame = requestAnimationFrame(hold);
+  };
+  // Whatever a later script adds above the pinned target (a comment count, a
+  // bar), it is put back in the same frame, so it is never seen to move. The
+  // hold above corrects a frame later; this is for additions we can wrap.
+  const keep = (f) => {
+    const t = pinned;
+    const y = t ? t.getBoundingClientRect().top : 0;
+    f();
+    if (!t || y >= innerHeight) return;
+    const d = t.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
+  };
+  window.faKeepPlace = keep;
+  const blks = [...document.querySelectorAll(".fa-blk")];
+  const loadAll = (list) => Promise.all([...new Set(list.map((b) => ix.of[b.dataset.blk]))].map(load));
+  // OPENED AT A LINK (#chap:, #prose:, a term), the page opens there and stays
+  // still (owner, 2026-10-31: "when this loads, it scrolls"). The text before
+  // the link loads in the background too, but stays folded under its chapter
+  // heading, so nothing above the reader grows: one tap opens a chapter, and
+  // the browser's find opens a block (`hidden="until-found"`). Below the
+  // link an empty block keeps its room, so the link can reach the top of the
+  // window before its text arrives. `LAZY_OPEN` drew all this at no height
+  // from the first paint.
+  const folded = new Set();
+  const unfold = (list) => keep(() => { for (const ph of list) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } });
+  let foldAt = null;
+  // In chapter mode nothing above a link is loaded, so nothing needs folding.
+  if (!ix.chap && document.documentElement.hasAttribute("data-fa-open")) {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    foldAt = document.getElementById(id) || (ix.ids[id] !== undefined ? blks.find((b) => ix.of[b.dataset.blk] === ix.ids[id]) : null) || null;
+  }
+  if (!foldAt) document.documentElement.removeAttribute("data-fa-open");
+  else {
+    const before = (a, b) => !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    const heads = [...(blks[0].closest(".fa-doc, main") || document).querySelectorAll("h2")];
+    const groups = new Map();
+    for (const ph of blks) {
+      if (!before(ph, foldAt)) { ph.dataset.below = ""; continue; }
+      ph.dataset.fold = "";
+      ph.setAttribute("hidden", "until-found");
+      folded.add(ph);
+      const h = heads.filter((x) => before(x, ph)).pop() || null;
+      if (!groups.has(h)) groups.set(h, []);
+      groups.get(h).push(ph);
+    }
+    for (const [h, list] of groups) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fa-unfold";
+      b.textContent = "Show this chapter's text";
+      b.addEventListener("click", () => { b.disabled = true; b.textContent = "Opening…"; loadAll(list).then(() => { unfold(list); b.remove(); }); });
+      if (h) h.after(b); else list[0].before(b);
+    }
+    addEventListener("beforematch", (e) => { if (e.target.dataset && "fold" in e.target.dataset) unfold([e.target]); });
+    // Land now, before the first paint: the styles are in (a script waits for
+    // them), and nothing above the link will grow from here on.
+    if (foldAt.id) pin(foldAt);
+  }
+  // CHAPTER MODE: a chapter's structure (sections, block placeholders, their
+  // [edit]/[feedback] rows) is data too, loaded when the reader comes near it,
+  // opens it, or follows a link into it. Its blocks then load as above.
+  const chapters = new Map();
+  const loadChap = (c) => {
+    if (!chapters.has(c)) {
+      const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
+      const btn = ph && ph.querySelector(".fa-chap-open");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-group-theory/i18n/es/chapters/" + String(c).padStart(3, "0") + ".json")
+        .then((d) => {
+          keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
+          for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
+          if (window.faMathObserve) window.faMathObserve(ph);
+          ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
+        })
+        .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+    }
+    return chapters.get(c);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".fa-chap-open");
+    if (b) loadChap(Number(b.closest(".fa-chap").dataset.chap));
+  });
+  // A link to a block, or to a term inside one, loads its chunk and lands on it.
+  // A link back into the folded text opens all of it first.
+  const go = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    if (!id) return Promise.resolve();
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
+    let n = ix.of[id] ?? ix.ids[id];
+    const el = document.getElementById(id);
+    const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
+    const land = () => {
+      if (open.length) { for (const ph of open) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } for (const b of document.querySelectorAll(".fa-unfold")) b.remove(); }
+      const t = document.getElementById(id);
+      if (t) pin(t);
+    };
+    return Promise.all([n === undefined ? null : load(n), loadAll(open)]).then(land);
+  };
+  addEventListener("hashchange", go);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
+  }, { rootMargin: "2000px 0px" });
+  for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
+  const went = go();
+  if (ix.chap) {
+    // The first unloaded chapter near the window loads; when it has, the rest
+    // are measured again, so a long chapter pushes the next out of reach and
+    // only what the reader comes to is fetched.
+    const chs = [...document.querySelectorAll(".fa-chap")];
+    let busy = false;
+    const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
+    const pump = () => {
+      if (busy) return;
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
+      if (!el) return;
+      busy = true;
+      loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pump(); }); } }, { passive: true });
+    Promise.resolve(went).then(() => requestAnimationFrame(pump));
+  }
+  // Then the rest, one chunk at a time while the browser is idle, so the whole
+  // text is there for reading on and for the browser's own find.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  let next = 0;
+  const more = () => { while (next < ix.chunks && pending.has(next)) next++; if (next < ix.chunks) load(next).then(() => idle(more)); };
+  if (!ix.chap) addEventListener("load", () => idle(more));
+})();
+</script>
+</body>
+</html>

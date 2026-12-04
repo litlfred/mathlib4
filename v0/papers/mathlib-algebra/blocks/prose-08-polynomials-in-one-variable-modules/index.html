@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:08-polynomials-in-one-variable-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/mathlib4/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/mathlib4/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "papers/mathlib-algebra/blocks/prose-08-polynomials-in-one-variable-modules",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:08-polynomials-in-one-variable-modules",
+  "kind": "prose",
+  "title": "Modules",
+  "defines": [
+    "mod-mathlib-algebra-polynomial-algebramap",
+    "mod-mathlib-algebra-polynomial-basic",
+    "mod-mathlib-algebra-polynomial-basis",
+    "mod-mathlib-algebra-polynomial-bigoperators",
+    "mod-mathlib-algebra-polynomial-bivariate",
+    "mod-mathlib-algebra-polynomial-cancelleads",
+    "mod-mathlib-algebra-polynomial-cardinal",
+    "mod-mathlib-algebra-polynomial-coeff",
+    "mod-mathlib-algebra-polynomial-coefflist",
+    "mod-mathlib-algebra-polynomial-coeffmem",
+    "mod-mathlib-algebra-polynomial-degree-cardpowdegree",
+    "mod-mathlib-algebra-polynomial-degree-defs",
+    "mod-mathlib-algebra-polynomial-degree-domain",
+    "mod-mathlib-algebra-polynomial-degree-ismonicofdegree",
+    "mod-mathlib-algebra-polynomial-degree-lemmas",
+    "mod-mathlib-algebra-polynomial-degree-monomial",
+    "mod-mathlib-algebra-polynomial-degree-operations",
+    "mod-mathlib-algebra-polynomial-degree-smalldegree",
+    "mod-mathlib-algebra-polynomial-degree-support",
+    "mod-mathlib-algebra-polynomial-degree-trailingdegree",
+    "mod-mathlib-algebra-polynomial-degree-units",
+    "mod-mathlib-algebra-polynomial-denomsclearable",
+    "mod-mathlib-algebra-polynomial-derivation",
+    "mod-mathlib-algebra-polynomial-derivative",
+    "mod-mathlib-algebra-polynomial-div",
+    "mod-mathlib-algebra-polynomial-eraselead",
+    "mod-mathlib-algebra-polynomial-eval-algebra",
+    "mod-mathlib-algebra-polynomial-eval-coeff",
+    "mod-mathlib-algebra-polynomial-eval-defs",
+    "mod-mathlib-algebra-polynomial-eval-degree",
+    "mod-mathlib-algebra-polynomial-eval-irreducible",
+    "mod-mathlib-algebra-polynomial-eval-smul",
+    "mod-mathlib-algebra-polynomial-eval-subring",
+    "mod-mathlib-algebra-polynomial-expand",
+    "mod-mathlib-algebra-polynomial-fielddivision",
+    "mod-mathlib-algebra-polynomial-groupringaction",
+    "mod-mathlib-algebra-polynomial-hassederiv",
+    "mod-mathlib-algebra-polynomial-homogenize",
+    "mod-mathlib-algebra-polynomial-identities",
+    "mod-mathlib-algebra-polynomial-inductions",
+    "mod-mathlib-algebra-polynomial-laurent",
+    "mod-mathlib-algebra-polynomial-laurent-roots",
+    "mod-mathlib-algebra-polynomial-lifts",
+    "mod-mathlib-algebra-polynomial-mirror",
+    "mod-mathlib-algebra-polynomial-module-aeval",
+    "mod-mathlib-algebra-polynomial-module-basic",
+    "mod-mathlib-algebra-polynomial-module-finitedimensional",
+    "mod-mathlib-algebra-polynomial-module-tensorproduct",
+    "mod-mathlib-algebra-polynomial-monic",
+    "mod-mathlib-algebra-polynomial-monomial",
+    "mod-mathlib-algebra-polynomial-offn",
+    "mod-mathlib-algebra-polynomial-partialfractions",
+    "mod-mathlib-algebra-polynomial-reverse",
+    "mod-mathlib-algebra-polynomial-ringdivision",
+    "mod-mathlib-algebra-polynomial-roots",
+    "mod-mathlib-algebra-polynomial-ruleofsigns",
+    "mod-mathlib-algebra-polynomial-sequence",
+    "mod-mathlib-algebra-polynomial-smeval",
+    "mod-mathlib-algebra-polynomial-specificdegree",
+    "mod-mathlib-algebra-polynomial-splits",
+    "mod-mathlib-algebra-polynomial-sturm-sequence",
+    "mod-mathlib-algebra-polynomial-sumiteratedderivative",
+    "mod-mathlib-algebra-polynomial-taylor",
+    "mod-mathlib-algebra-polynomial-unittrinomial",
+    "mod-mathlib-algebra-skewpolynomial-basic"
+  ],
+  "text": "08-polynomials-in-one-variable-modules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-21yz3qlmwox"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:08-polynomials-in-one-variable-modules</h1>
+<p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebra/blocks/prose-08-polynomials-in-one-variable-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/mathlib-algebra/#prose:08-polynomials-in-one-variable-modules">en/mathlib-algebra/#prose:08-polynomials-in-one-variable-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order; the threads of the <a href="../../../../../en/mathlib-algebra/#sec:08-polynomials-in-one-variable-overview">overview</a> explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-algebramap"><code>Mathlib.Algebra.Polynomial.AlgebraMap</code></dfn></td>
+<td>Theory of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/AlgebraMap.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-basic"><code>Mathlib.Algebra.Polynomial.Basic</code></dfn></td>
+<td>Theory of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-basis"><code>Mathlib.Algebra.Polynomial.Basis</code></dfn></td>
+<td>Basis of a polynomial ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Basis.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-bigoperators"><code>Mathlib.Algebra.Polynomial.BigOperators</code></dfn></td>
+<td>Lemmas for the interaction between polynomials and <code>∑</code> and <code>∏</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-bivariate"><code>Mathlib.Algebra.Polynomial.Bivariate</code></dfn></td>
+<td>Bivariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Bivariate.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-cancelleads"><code>Mathlib.Algebra.Polynomial.CancelLeads</code></dfn></td>
+<td>Cancel the leading terms of two polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/CancelLeads.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-cardinal"><code>Mathlib.Algebra.Polynomial.Cardinal</code></dfn></td>
+<td>Cardinality of Polynomial Ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Cardinal.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-coeff"><code>Mathlib.Algebra.Polynomial.Coeff</code></dfn></td>
+<td>Theory of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Coeff.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-coefflist"><code>Mathlib.Algebra.Polynomial.CoeffList</code></dfn></td>
+<td>A list of coefficients of a polynomial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/CoeffList.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-coeffmem"><code>Mathlib.Algebra.Polynomial.CoeffMem</code></dfn></td>
+<td>Bounding the coefficients of the quotient and remainder of polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/CoeffMem.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-cardpowdegree"><code>Mathlib.Algebra.Polynomial.Degree.CardPowDegree</code></dfn></td>
+<td>Absolute value on polynomials over a finite field.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/CardPowDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-defs"><code>Mathlib.Algebra.Polynomial.Degree.Defs</code></dfn></td>
+<td>Degree of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-domain"><code>Mathlib.Algebra.Polynomial.Degree.Domain</code></dfn></td>
+<td>Univariate polynomials form a domain</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/Domain.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-ismonicofdegree"><code>Mathlib.Algebra.Polynomial.Degree.IsMonicOfDegree</code></dfn></td>
+<td>Monic polynomials of given degree</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/IsMonicOfDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-lemmas"><code>Mathlib.Algebra.Polynomial.Degree.Lemmas</code></dfn></td>
+<td>Theory of degrees of polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-monomial"><code>Mathlib.Algebra.Polynomial.Degree.Monomial</code></dfn></td>
+<td>Degree of univariate monomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/Monomial.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-operations"><code>Mathlib.Algebra.Polynomial.Degree.Operations</code></dfn></td>
+<td>Lemmas for calculating the degree of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/Operations.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-smalldegree"><code>Mathlib.Algebra.Polynomial.Degree.SmallDegree</code></dfn></td>
+<td>Results on polynomials of specific small degrees</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/SmallDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-support"><code>Mathlib.Algebra.Polynomial.Degree.Support</code></dfn></td>
+<td>Degree and support of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-trailingdegree"><code>Mathlib.Algebra.Polynomial.Degree.TrailingDegree</code></dfn></td>
+<td>Trailing degree of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/TrailingDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-degree-units"><code>Mathlib.Algebra.Polynomial.Degree.Units</code></dfn></td>
+<td>Degree of polynomials that are units</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Degree/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-denomsclearable"><code>Mathlib.Algebra.Polynomial.DenomsClearable</code></dfn></td>
+<td>Denominators of evaluation of polynomials at ratios</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/DenomsClearable.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-derivation"><code>Mathlib.Algebra.Polynomial.Derivation</code></dfn></td>
+<td>Derivations of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Derivation.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-derivative"><code>Mathlib.Algebra.Polynomial.Derivative</code></dfn></td>
+<td>The derivative map on polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Derivative.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-div"><code>Mathlib.Algebra.Polynomial.Div</code></dfn></td>
+<td>Division of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Div.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-eraselead"><code>Mathlib.Algebra.Polynomial.EraseLead</code></dfn></td>
+<td>Erase the leading term of a univariate polynomial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/EraseLead.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-eval-algebra"><code>Mathlib.Algebra.Polynomial.Eval.Algebra</code></dfn></td>
+<td>Evaluation of polynomials in an algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Eval/Algebra.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-eval-coeff"><code>Mathlib.Algebra.Polynomial.Eval.Coeff</code></dfn></td>
+<td>Evaluation of polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Eval/Coeff.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-eval-defs"><code>Mathlib.Algebra.Polynomial.Eval.Defs</code></dfn></td>
+<td>Evaluating a polynomial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Eval/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-eval-degree"><code>Mathlib.Algebra.Polynomial.Eval.Degree</code></dfn></td>
+<td>Evaluation of polynomials and degrees</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Eval/Degree.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-eval-irreducible"><code>Mathlib.Algebra.Polynomial.Eval.Irreducible</code></dfn></td>
+<td>Mapping irreducible polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Eval/Irreducible.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-eval-smul"><code>Mathlib.Algebra.Polynomial.Eval.SMul</code></dfn></td>
+<td>Evaluating polynomials and scalar multiplication</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Eval/SMul.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-eval-subring"><code>Mathlib.Algebra.Polynomial.Eval.Subring</code></dfn></td>
+<td>Evaluation of polynomials in subrings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Eval/Subring.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-expand"><code>Mathlib.Algebra.Polynomial.Expand</code></dfn></td>
+<td>Expand a polynomial by a factor of p, so <code>∑ aₙ xⁿ</code> becomes <code>∑ aₙ xⁿᵖ</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Expand.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-fielddivision"><code>Mathlib.Algebra.Polynomial.FieldDivision</code></dfn></td>
+<td>Theory of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/FieldDivision.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-groupringaction"><code>Mathlib.Algebra.Polynomial.GroupRingAction</code></dfn></td>
+<td>Group action on rings applied to polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/GroupRingAction.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-hassederiv"><code>Mathlib.Algebra.Polynomial.HasseDeriv</code></dfn></td>
+<td>Hasse derivative of polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/HasseDeriv.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-homogenize"><code>Mathlib.Algebra.Polynomial.Homogenize</code></dfn></td>
+<td>Homogenize a univariate polynomial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Homogenize.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-identities"><code>Mathlib.Algebra.Polynomial.Identities</code></dfn></td>
+<td>Theory of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Identities.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-inductions"><code>Mathlib.Algebra.Polynomial.Inductions</code></dfn></td>
+<td>Induction on polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Inductions.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-laurent"><code>Mathlib.Algebra.Polynomial.Laurent</code></dfn></td>
+<td>Laurent polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Laurent.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-laurent-roots"><code>Mathlib.Algebra.Polynomial.Laurent.Roots</code></dfn></td>
+<td>Roots of Laurent polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Laurent/Roots.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-lifts"><code>Mathlib.Algebra.Polynomial.Lifts</code></dfn></td>
+<td>Polynomials that lift</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Lifts.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-mirror"><code>Mathlib.Algebra.Polynomial.Mirror</code></dfn></td>
+<td>"Mirror" of a univariate polynomial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Mirror.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-module-aeval"><code>Mathlib.Algebra.Polynomial.Module.AEval</code></dfn></td>
+<td>Action of the polynomial ring on module induced by an algebra element.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Module/AEval.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-module-basic"><code>Mathlib.Algebra.Polynomial.Module.Basic</code></dfn></td>
+<td>Polynomial module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Module/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-module-finitedimensional"><code>Mathlib.Algebra.Polynomial.Module.FiniteDimensional</code></dfn></td>
+<td>Polynomial modules in finite dimensions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Module/FiniteDimensional.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-module-tensorproduct"><code>Mathlib.Algebra.Polynomial.Module.TensorProduct</code></dfn></td>
+<td>PolynomialModule is isomorphic to a tensor product</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Module/TensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-monic"><code>Mathlib.Algebra.Polynomial.Monic</code></dfn></td>
+<td>Theory of monic polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Monic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-monomial"><code>Mathlib.Algebra.Polynomial.Monomial</code></dfn></td>
+<td>Univariate monomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Monomial.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-offn"><code>Mathlib.Algebra.Polynomial.OfFn</code></dfn></td>
+<td><code>Polynomial.ofFn</code> and <code>Polynomial.toFn</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/OfFn.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-partialfractions"><code>Mathlib.Algebra.Polynomial.PartialFractions</code></dfn></td>
+<td>Partial fractions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/PartialFractions.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-reverse"><code>Mathlib.Algebra.Polynomial.Reverse</code></dfn></td>
+<td>Reverse of a univariate polynomial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Reverse.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-ringdivision"><code>Mathlib.Algebra.Polynomial.RingDivision</code></dfn></td>
+<td>Theory of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/RingDivision.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-roots"><code>Mathlib.Algebra.Polynomial.Roots</code></dfn></td>
+<td>Theory of univariate polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Roots.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-ruleofsigns"><code>Mathlib.Algebra.Polynomial.RuleOfSigns</code></dfn></td>
+<td>Descartes' Rule of Signs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/RuleOfSigns.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-sequence"><code>Mathlib.Algebra.Polynomial.Sequence</code></dfn></td>
+<td>Polynomial sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Sequence.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-smeval"><code>Mathlib.Algebra.Polynomial.Smeval</code></dfn></td>
+<td>Scalar-multiple polynomial evaluation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Smeval.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-specificdegree"><code>Mathlib.Algebra.Polynomial.SpecificDegree</code></dfn></td>
+<td>Polynomials of specific degree</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/SpecificDegree.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-splits"><code>Mathlib.Algebra.Polynomial.Splits</code></dfn></td>
+<td>Split polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Splits.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-sturm-sequence"><code>Mathlib.Algebra.Polynomial.Sturm.Sequence</code></dfn></td>
+<td>Sturm sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Sturm/Sequence.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-sumiteratedderivative"><code>Mathlib.Algebra.Polynomial.SumIteratedDerivative</code></dfn></td>
+<td>Sum of iterated derivatives</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/SumIteratedDerivative.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-taylor"><code>Mathlib.Algebra.Polynomial.Taylor</code></dfn></td>
+<td>Taylor expansions of polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/Taylor.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-polynomial-unittrinomial"><code>Mathlib.Algebra.Polynomial.UnitTrinomial</code></dfn></td>
+<td>Unit Trinomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Polynomial/UnitTrinomial.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-algebra-skewpolynomial-basic"><code>Mathlib.Algebra.SkewPolynomial.Basic</code></dfn></td>
+<td>Univariate skew polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/SkewPolynomial/Basic.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/08-polynomials-in-one-variable/08-polynomials-in-one-variable-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebra/08-polynomials-in-one-variable/08-polynomials-in-one-variable-modules.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:08-polynomials-in-one-variable-modules</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Modules</dd>
+<dt>defines</dt><dd><ul><li>mod-mathlib-algebra-polynomial-algebramap</li><li>mod-mathlib-algebra-polynomial-basic</li><li>mod-mathlib-algebra-polynomial-basis</li><li>mod-mathlib-algebra-polynomial-bigoperators</li><li>mod-mathlib-algebra-polynomial-bivariate</li><li>mod-mathlib-algebra-polynomial-cancelleads</li><li>mod-mathlib-algebra-polynomial-cardinal</li><li>mod-mathlib-algebra-polynomial-coeff</li><li>mod-mathlib-algebra-polynomial-coefflist</li><li>mod-mathlib-algebra-polynomial-coeffmem</li><li>mod-mathlib-algebra-polynomial-degree-cardpowdegree</li><li>mod-mathlib-algebra-polynomial-degree-defs</li><li>mod-mathlib-algebra-polynomial-degree-domain</li><li>mod-mathlib-algebra-polynomial-degree-ismonicofdegree</li><li>mod-mathlib-algebra-polynomial-degree-lemmas</li><li>mod-mathlib-algebra-polynomial-degree-monomial</li><li>mod-mathlib-algebra-polynomial-degree-operations</li><li>mod-mathlib-algebra-polynomial-degree-smalldegree</li><li>mod-mathlib-algebra-polynomial-degree-support</li><li>mod-mathlib-algebra-polynomial-degree-trailingdegree</li><li>mod-mathlib-algebra-polynomial-degree-units</li><li>mod-mathlib-algebra-polynomial-denomsclearable</li><li>mod-mathlib-algebra-polynomial-derivation</li><li>mod-mathlib-algebra-polynomial-derivative</li><li>mod-mathlib-algebra-polynomial-div</li><li>mod-mathlib-algebra-polynomial-eraselead</li><li>mod-mathlib-algebra-polynomial-eval-algebra</li><li>mod-mathlib-algebra-polynomial-eval-coeff</li><li>mod-mathlib-algebra-polynomial-eval-defs</li><li>mod-mathlib-algebra-polynomial-eval-degree</li><li>mod-mathlib-algebra-polynomial-eval-irreducible</li><li>mod-mathlib-algebra-polynomial-eval-smul</li><li>mod-mathlib-algebra-polynomial-eval-subring</li><li>mod-mathlib-algebra-polynomial-expand</li><li>mod-mathlib-algebra-polynomial-fielddivision</li><li>mod-mathlib-algebra-polynomial-groupringaction</li><li>mod-mathlib-algebra-polynomial-hassederiv</li><li>mod-mathlib-algebra-polynomial-homogenize</li><li>mod-mathlib-algebra-polynomial-identities</li><li>mod-mathlib-algebra-polynomial-inductions</li><li>mod-mathlib-algebra-polynomial-laurent</li><li>mod-mathlib-algebra-polynomial-laurent-roots</li><li>mod-mathlib-algebra-polynomial-lifts</li><li>mod-mathlib-algebra-polynomial-mirror</li><li>mod-mathlib-algebra-polynomial-module-aeval</li><li>mod-mathlib-algebra-polynomial-module-basic</li><li>mod-mathlib-algebra-polynomial-module-finitedimensional</li><li>mod-mathlib-algebra-polynomial-module-tensorproduct</li><li>mod-mathlib-algebra-polynomial-monic</li><li>mod-mathlib-algebra-polynomial-monomial</li><li>mod-mathlib-algebra-polynomial-offn</li><li>mod-mathlib-algebra-polynomial-partialfractions</li><li>mod-mathlib-algebra-polynomial-reverse</li><li>mod-mathlib-algebra-polynomial-ringdivision</li><li>mod-mathlib-algebra-polynomial-roots</li><li>mod-mathlib-algebra-polynomial-ruleofsigns</li><li>mod-mathlib-algebra-polynomial-sequence</li><li>mod-mathlib-algebra-polynomial-smeval</li><li>mod-mathlib-algebra-polynomial-specificdegree</li><li>mod-mathlib-algebra-polynomial-splits</li><li>mod-mathlib-algebra-polynomial-sturm-sequence</li><li>mod-mathlib-algebra-polynomial-sumiteratedderivative</li><li>mod-mathlib-algebra-polynomial-taylor</li><li>mod-mathlib-algebra-polynomial-unittrinomial</li><li>mod-mathlib-algebra-skewpolynomial-basic</li></ul></dd>
+<dt>text</dt><dd>08-polynomials-in-one-variable-modules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>
