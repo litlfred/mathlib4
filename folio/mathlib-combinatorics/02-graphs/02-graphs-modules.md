@@ -16,7 +16,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Combinatorics.Quiver.Arborescence` | Arborescences | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Arborescence.html) |
 | `Mathlib.Combinatorics.Quiver.Basic` | Quivers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Basic.html) |
 | `Mathlib.Combinatorics.Quiver.Cast` | Rewriting arrows and paths along vertex equalities | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Cast.html) |
-| `Mathlib.Combinatorics.Quiver.ConnectedComponent` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/ConnectedComponent.html) |
+| `Mathlib.Combinatorics.Quiver.ConnectedComponent` | Weakly and strongly connected components | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/ConnectedComponent.html) |
 | `Mathlib.Combinatorics.Quiver.Covering` | Covering | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Covering.html) |
 | `Mathlib.Combinatorics.Quiver.Path` | Paths in quivers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Path.html) |
 | `Mathlib.Combinatorics.Quiver.Path.Decomposition` | Path Decomposition and Boundary Crossing | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Path/Decomposition.html) |
@@ -27,21 +27,21 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Combinatorics.Quiver.ReflQuiver` | Reflexive Quivers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/ReflQuiver.html) |
 | `Mathlib.Combinatorics.Quiver.Schreier` | Schreier Graphs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Schreier.html) |
 | `Mathlib.Combinatorics.Quiver.SingleObj` | Single-object quiver | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/SingleObj.html) |
-| `Mathlib.Combinatorics.Quiver.Subquiver` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Subquiver.html) |
-| `Mathlib.Combinatorics.Quiver.Symmetric` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Symmetric.html) |
+| `Mathlib.Combinatorics.Quiver.Subquiver` | Wide subquivers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Subquiver.html) |
+| `Mathlib.Combinatorics.Quiver.Symmetric` | Symmetric quivers and arrow reversal | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Quiver/Symmetric.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Acyclic` | Acyclic graphs and trees | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Acyclic.html) |
 | `Mathlib.Combinatorics.SimpleGraph.AdjMatrix` | Adjacency Matrices | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/AdjMatrix.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Basic` | Simple graphs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Basic.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Bipartite` | Bipartite graphs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Bipartite.html) |
-| `Mathlib.Combinatorics.SimpleGraph.Cayley` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Cayley.html) |
+| `Mathlib.Combinatorics.SimpleGraph.Cayley` | Definition of Cayley graphs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Cayley.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Circulant` | Definition of circulant graphs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Circulant.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Clique` | Graph cliques | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Clique.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Coloring.Constructions` | Concrete colorings of common graphs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Coloring/Constructions.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Coloring.EdgeLabeling` | Edge labelings | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Coloring/EdgeLabeling.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Coloring.Vertex` | Graph Coloring | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Coloring/Vertex.html) |
-| `Mathlib.Combinatorics.SimpleGraph.Coloring.VertexColoring` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Coloring/VertexColoring.html) |
+| `Mathlib.Combinatorics.SimpleGraph.Coloring.VertexColoring` | Deprecated since 2026-06-07: superseded by `Combinatorics.SimpleGraph.Coloring.Vertex` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Coloring/VertexColoring.html) |
 | `Mathlib.Combinatorics.SimpleGraph.CompleteMultipartite` | Complete Multipartite Graphs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/CompleteMultipartite.html) |
-| `Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.html) |
+| `Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected` | Reachability and connectedness of simple graphs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Connectivity/Connected.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Connectivity.EdgeConnectivity` | Edge Connectivity | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Connectivity/EdgeConnectivity.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Connectivity.Finite` | Counting walks of a given length | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Connectivity/Finite.html) |
 | `Mathlib.Combinatorics.SimpleGraph.Connectivity.Represents` | Representation of components by a set of vertices | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/SimpleGraph/Connectivity/Represents.html) |

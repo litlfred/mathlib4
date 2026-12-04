@@ -10,7 +10,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Combinatorics.Design.Defs` | Combinatorial Designs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Design/Defs.html) |
 | `Mathlib.Combinatorics.Enumerative.Bell` | Bell numbers for multisets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Bell.html) |
 | `Mathlib.Combinatorics.Enumerative.Catalan.Basic` | Catalan numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Catalan/Basic.html) |
-| `Mathlib.Combinatorics.Enumerative.Catalan.Tree` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Catalan/Tree.html) |
+| `Mathlib.Combinatorics.Enumerative.Catalan.Tree` | Binary trees with $n$ internal nodes are counted by the Catalan number | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Catalan/Tree.html) |
 | `Mathlib.Combinatorics.Enumerative.Composition` | Compositions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Composition.html) |
 | `Mathlib.Combinatorics.Enumerative.DoubleCounting` | Double counting | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/DoubleCounting.html) |
 | `Mathlib.Combinatorics.Enumerative.DyckWord` | Dyck words | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/DyckWord.html) |
@@ -20,7 +20,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Combinatorics.Enumerative.Partition.GenFun` | Generating functions for partitions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Partition/GenFun.html) |
 | `Mathlib.Combinatorics.Enumerative.Partition.Glaisher` | Glaisher's theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Partition/Glaisher.html) |
 | `Mathlib.Combinatorics.Enumerative.Partition.YoungDiagram` | Young diagram of a partition | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Partition/YoungDiagram.html) |
-| `Mathlib.Combinatorics.Enumerative.Pentagonal` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Pentagonal.html) |
+| `Mathlib.Combinatorics.Enumerative.Pentagonal` | Deprecated since 2026-07-15: superseded by `Combinatorics.Enumerative.Pentagonal.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Pentagonal.html) |
 | `Mathlib.Combinatorics.Enumerative.Pentagonal.Basic` | Pentagonal numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Pentagonal/Basic.html) |
 | `Mathlib.Combinatorics.Enumerative.Pentagonal.EulerFunction` | Euler function and pentagonal number theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Pentagonal/EulerFunction.html) |
 | `Mathlib.Combinatorics.Enumerative.Pentagonal.PowerSeries` | Pentagonal number theorem for power series | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Enumerative/Pentagonal/PowerSeries.html) |
