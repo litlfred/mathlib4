@@ -2,7 +2,7 @@ Before a type carries any structure, a few questions about its size already matt
 
 **Key results.** [Every type is empty or nonempty](#thm:empty-or-nonempty); [Uniqueness is subsingleton and nonempty](#thm:unique-iff); [Uniqueness and unique existence](#thm:unique-exists-unique); [Nontrivial or subsingleton](#thm:nontrivial-iff); [Finiteness passes along injections](#thm:finite-injective); [Countability passes along injections](#thm:countable-injective); [Denumerable types are copies of the natural numbers](#thm:denumerable-eqv).
 
-This chapter is part of *Basic notions*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. II.
+This chapter is part of *Basic notions*. Its order of subjects follows *Théorie des ensembles* \cite[chap. II]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows 4 threads in turn: [emptiness, uniqueness and logic](#sec:01-nonemptiness-uniqueness-and-finiteness-emptiness), [nontrivial types and universes](#sec:01-nonemptiness-uniqueness-and-finiteness-nontriviality), [finite types](#sec:01-nonemptiness-uniqueness-and-finiteness-finiteness) and [countable and denumerable types](#sec:01-nonemptiness-uniqueness-and-finiteness-countability). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

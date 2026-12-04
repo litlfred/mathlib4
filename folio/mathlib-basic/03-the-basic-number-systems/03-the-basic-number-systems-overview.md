@@ -2,7 +2,7 @@ Analysis needs a number line without gaps, measure theory needs nonnegative quan
 
 **Key results.** [The least upper bound property](#thm:real-lub); [Multiplying by infinity](#thm:top-mul); [Finite sums in the extended reals](#thm:to-real-add); [Two is its own conjugate exponent](#thm:two-two); [Complex numbers are determined by two coordinates](#thm:complex-ext); [Hölder embedding of archimedean groups](#thm:archimedean-embedding).
 
-This chapter is part of *Basic notions*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. IV, VIII.
+This chapter is part of *Basic notions*. Its order of subjects follows *Topologie générale* \cite[chap. IV, VIII]{bourbaki-tg,bourbaki-topology-en}.
 
 It follows 4 threads in turn: [the real numbers](#sec:03-the-basic-number-systems-reals), [nonnegative and extended nonnegative reals](#sec:03-the-basic-number-systems-extended), [conjugate exponents](#sec:03-the-basic-number-systems-holder) and [the complex numbers](#sec:03-the-basic-number-systems-complex). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
