@@ -1,0 +1,1 @@
+A discrete subgroup acting on a group splits it into translates of a fundamental domain, and invariance forces each translate to have the same measure. Minkowski turned this volume count into an existence theorem for lattice points in convex bodies.

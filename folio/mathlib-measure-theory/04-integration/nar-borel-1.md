@@ -1,0 +1,1 @@
+Most measure spaces met in analysis are topological spaces with their Borel $\sigma$-algebra, and the topology determines which functions are measurable. The modules of this thread make this precise and prove that the standard Borel spaces, those coming from Polish spaces, are all alike: each is countable or isomorphic to the reals.

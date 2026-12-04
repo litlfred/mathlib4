@@ -16,5 +16,6 @@ export default paper({
     chapterRef({ dir: "04-integration" }),
     chapterRef({ dir: "05-haar-measure-and-measures-on-groups" }),
     chapterRef({ dir: "06-vector-measures" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

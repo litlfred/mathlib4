@@ -1,0 +1,1 @@
+Sets of measure zero like the Cantor set are measured more finely by the Hausdorff measures of this thread, which assign them a fractional dimension. The modules below build Lebesgue, Stieltjes, Hausdorff and Haar measures and the regularity properties they share.

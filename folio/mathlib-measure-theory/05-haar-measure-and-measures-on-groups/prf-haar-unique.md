@@ -1,0 +1,1 @@
+Compare the two measures through convolution against a fixed continuous compactly supported function: left invariance and Fubini's theorem show that the ratio of the two integrals of any such function is the same constant, and regularity extends equality from functions to sets.

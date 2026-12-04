@@ -1,0 +1,1 @@
+With the triangle inequality, $L^p$ becomes a normed space of classes of functions. The decisive property, which the Riemann integral lacks, is that Cauchy sequences converge, so that $L^p$ is a Banach space and $L^2$ a Hilbert space.

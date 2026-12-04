@@ -1,0 +1,1 @@
+Let $N$ maximise the negativity: Mathlib builds a sequence of negative sets whose measures tend to the infimum of $s$ over negative sets and takes their union. Any measurable subset of the complement with negative measure would contain a negative subset of negative measure, contradicting the choice of $N$.

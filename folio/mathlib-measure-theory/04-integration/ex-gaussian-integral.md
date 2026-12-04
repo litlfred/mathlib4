@@ -1,0 +1,1 @@
+Let $I = \int_{\mathbb{R}} e^{-x^2} dx$. By Tonelli's theorem $I^2 = \int_{\mathbb{R}^2} e^{-(x^2 + y^2)} \, d(x, y)$, and changing to polar coordinates, whose Jacobian determinant is $r$, gives $I^2 = \int_0^{2\pi} \int_0^\infty e^{-r^2} r \, dr \, d\theta = 2\pi \cdot \tfrac12 = \pi$. So $I = \sqrt{\pi}$. Mathlib proves this as `integral_gaussian`.

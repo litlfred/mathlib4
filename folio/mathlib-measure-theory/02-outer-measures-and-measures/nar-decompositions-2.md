@@ -1,0 +1,1 @@
+The Radon–Nikodym derivative is the abstract form of a probability density and of a likelihood ratio, and it is how conditional expectation is constructed in chapter 3 and in the [probability volume](../mathlib-probability/index.html). The example shows what happens when absolute continuity fails.

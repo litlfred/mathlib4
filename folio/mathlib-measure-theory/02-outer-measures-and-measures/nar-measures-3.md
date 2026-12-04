@@ -1,0 +1,1 @@
+Carathéodory's construction is how Lebesgue measure, Hausdorff measures and the measures of the next thread are obtained from covering numbers. On the measurable sets the result is countably additive, which is the property everything else in the theory is built on.

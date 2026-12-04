@@ -1,0 +1,16 @@
+- S. Bochner, Integration von Funktionen, deren Werte die Elemente eines Vektorraumes sind. *Fund. Math.* 20 (1933), 262–276.
+- É. Borel, *Leçons sur la théorie des fonctions*. Gauthier-Villars 1898.
+- N. Bourbaki, *Intégration*, chap. I–IX. Hermann 1965–69; Springer 2007.
+- C. Carathéodory, Über das lineare Maß von Punktmengen, eine Verallgemeinerung des Längenbegriffs. *Nachr. Ges. Wiss. Göttingen* (1914), 404–426.
+- E. B. Dynkin, *Foundations of the Theory of Markov Processes*. Pergamon 1960.
+- G. Fubini, Sugli integrali multipli. *Rend. Accad. Lincei* 16 (1907), 608–614.
+- A. Haar, Der Massbegriff in der Theorie der kontinuierlichen Gruppen. *Ann. of Math.* 34 (1933), 147–169.
+- H. Hahn, *Theorie der reellen Funktionen*. Springer 1921.
+- A. N. Kolmogorov, *Grundbegriffe der Wahrscheinlichkeitsrechnung*. Springer 1933.
+- H. Lebesgue, Intégrale, longueur, aire. *Ann. Mat. Pura Appl.* 7 (1902), 231–359.
+- H. Minkowski, *Geometrie der Zahlen*. Teubner 1896.
+- O. Nikodym, Sur une généralisation des intégrales de M. J. Radon. *Fund. Math.* 15 (1930), 131–179.
+- F. Riesz, Untersuchungen über Systeme integrierbarer Funktionen. *Math. Ann.* 69 (1910), 449–497.
+- T. Tao, *An Introduction to Measure Theory*. AMS 2011.
+- H. Wang and J. Zahl, Volume estimates for unions of convex sets, and the Kakeya set conjecture in three dimensions. arXiv:2502.17655 (2025).
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

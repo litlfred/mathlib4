@@ -1,0 +1,1 @@
+Haar's existence proof constructs such a measure by comparing how many translates of a small open set are needed to cover a compact set. The defining property is invariance, which Mathlib states on preimages so that it applies to every measurable set.

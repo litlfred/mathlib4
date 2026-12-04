@@ -1,0 +1,1 @@
+Lebesgue measure is characterised by its invariance under translation, and the same idea applies to any locally compact group: one asks for a nonzero measure, finite on compact sets and positive on open sets, invariant under left translation.

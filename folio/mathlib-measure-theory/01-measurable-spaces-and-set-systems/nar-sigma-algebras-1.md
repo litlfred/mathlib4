@@ -1,0 +1,1 @@
+To measure sets one must first decide which sets are to be measured, because Vitali's construction shows that no translation-invariant length extends to all subsets of the line. The answer is a family of sets closed under the operations that countable additivity will need.

@@ -1,0 +1,1 @@
+Restricting the signed measure to the two pieces of a Hahn decomposition gives two ordinary measures. Their difference is the original signed measure, and they are concentrated on disjoint sets, which is the Jordan decomposition.

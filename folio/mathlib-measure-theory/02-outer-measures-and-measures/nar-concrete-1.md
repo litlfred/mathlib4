@@ -1,0 +1,1 @@
+The abstract theory needs concrete measures, and the first is the one Lebesgue built, which gives each interval its length and extends to every Borel set by Carathéodory's construction. Its value on intervals is the formula one expects.

@@ -1,0 +1,1 @@
+For each $N$ the set $\limsup_n s_n$ lies inside $\bigcup_{n \ge N} s_n$, whose measure is at most the tail $\sum_{n \ge N} \mu(s_n)$ by countable subadditivity. The tails of a convergent series tend to $0$.

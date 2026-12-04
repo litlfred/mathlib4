@@ -1,0 +1,1 @@
+The Riesz–Markov–Kakutani theorem identifies measures with functionals and so lets duality arguments of the [analysis volume](../mathlib-analysis/index.html) produce measures. The modules of this thread construct the Bochner integral and prove its properties on sets, sums and averages.

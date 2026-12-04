@@ -1,12 +1,11 @@
+Measures are made to integrate functions, and the functions one can integrate are the measurable ones, those under which preimages of measurable sets are measurable. Two functions that agree outside a null set have the same integrals, so analysis takes place on classes of functions up to almost-everywhere equality. The spaces $L^p$ of such classes, introduced by Riesz (1910), are complete normed spaces, and their completeness is what made the Lebesgue integral indispensable: it gives the Riesz–Fischer theorem and Hilbert space $L^2$. Mathlib uses strongly measurable functions, limits of simple functions, so that values may lie in any Banach space.
+
+**Key results.** [Hölder's inequality](#thm:holder); [Completeness of $L^p$ (Riesz–Fischer)](#thm:lp-complete).
+
 Measurable functions are those whose preimages of measurable sets are measurable. The $L^p$ spaces are the quotients by almost-everywhere equality of functions with $\int|f|^p<\infty$.
 
 This chapter is part of *Measure and integration (Bourbaki, Intégration)*. Its order of subjects follows Bourbaki, *Intégration*, chap. I–IX (Hermann 1965–69; Springer 2007), chap. IV, §3–§6.
 
-Its principal modules describe themselves as follows.
-
-- **Change of variables in higher-dimensional integrals** (`Mathlib.MeasureTheory.Function.Jacobian`): Let `μ` be a Lebesgue measure on a finite-dimensional real vector space `E`.
-- **Integrable functions** (`Mathlib.MeasureTheory.Function.L1Space.Integrable`): In this file, the predicate `Integrable` is defined and basic properties of integrable functions are proved.
-- **Simple functions** (`Mathlib.MeasureTheory.Function.SimpleFunc`): A function `f` from a measurable space to any type is called *simple*, if every preimage `f ⁻¹' {x}` is measurable, and the range is finite.
-- **Strongly measurable and finitely strongly measurable functions** (`Mathlib.MeasureTheory.Function.StronglyMeasurable.Basic`): A function `f` is said to be strongly measurable if `f` is the sequential limit of simple functions.
+It follows 3 threads in turn: [measurable functions and modes of convergence](#sec:03-measurable-functions-and-l-p-spaces-measurable-functions), [the $L^p$ spaces](#sec:03-measurable-functions-and-l-p-spaces-lp-spaces) and [conditional expectation](#sec:03-measurable-functions-and-l-p-spaces-conditional-expectation). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 80 modules of `Mathlib.MeasureTheory`, listed with links to their Lean documentation at the end of the chapter.

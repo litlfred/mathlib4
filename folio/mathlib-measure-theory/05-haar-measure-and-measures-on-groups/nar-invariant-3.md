@@ -1,0 +1,1 @@
+Invariance alone determines the measure up to a constant, which is why one may speak of the Haar measure of a group. The uniqueness theorem below is what makes Haar measure canonical enough to define Fourier analysis on locally compact abelian groups.

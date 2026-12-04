@@ -1,0 +1,1 @@
+Integrals also represent functionals. On a locally compact space, every positive linear functional on compactly supported continuous functions comes from a unique regular measure, which is how measures are defined in Bourbaki's approach to integration.

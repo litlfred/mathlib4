@@ -1,0 +1,1 @@
+One measure can be obtained from another by a density, $\mu(A) = \int_A f \, d\nu$, and every such $\mu$ vanishes on the $\nu$-null sets. The question is whether the converse holds, so that absolute continuity is the same as having a density.

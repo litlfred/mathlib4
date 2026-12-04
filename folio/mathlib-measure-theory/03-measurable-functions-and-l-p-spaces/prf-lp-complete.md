@@ -1,0 +1,1 @@
+Given a Cauchy sequence, pass to a subsequence with $\|f_{n_{k+1}} - f_{n_k}\|_p < 2^{-k}$. The function $\sum_k |f_{n_{k+1}} - f_{n_k}|$ is in $L^p$ by Minkowski's inequality and monotone convergence, so the subsequence converges almost everywhere; Fatou's lemma shows its limit is the $L^p$ limit of the whole sequence.

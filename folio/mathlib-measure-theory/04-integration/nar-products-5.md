@@ -1,0 +1,1 @@
+Kolmogorov's theorem is how the [probability volume](../mathlib-probability/index.html) constructs infinite sequences of independent random variables and stochastic processes. The modules of this thread define products, cylinder sets and projective families of measures.

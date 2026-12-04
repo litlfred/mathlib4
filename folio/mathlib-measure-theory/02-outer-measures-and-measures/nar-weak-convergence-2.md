@@ -1,0 +1,1 @@
+The portmanteau theorem turns weak convergence into inequalities on sets, which is how limit theorems are checked in practice. With Prokhorov's theorem and Lévy's continuity theorem from the modules below it carries the central limit theorem of the [probability volume](../mathlib-probability/index.html).

@@ -1,0 +1,1 @@
+The Jordan decomposition reduces signed measures to pairs of measures, so the Lebesgue decomposition and the Radon–Nikodym theorem of chapter 2 carry over to them. The example computes both decompositions for a measure with a density of changing sign.

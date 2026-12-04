@@ -1,0 +1,1 @@
+With the sets to be measured fixed, a measure assigns each of them a size in $[0, \infty]$, additively over countable disjoint unions. Mathlib's definition goes through outer measures, which are defined on all subsets, so that measures can be built by covering arguments.

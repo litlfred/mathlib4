@@ -1,0 +1,1 @@
+The route through outer measures needs a way back from an outer measure, which is defined on every subset, to a measure, which is additive only on measurable sets. Carathéodory found the right condition: a set is measurable when it splits every other set additively.
