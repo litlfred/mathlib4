@@ -2,7 +2,7 @@ The rational numbers are the field of fractions of the integers, and Lean repres
 
 **Key results.** [A rational number is its numerator over its denominator](#thm:num-div-den); [The rationals are countably infinite](#thm:rat-denumerable); [Embedding the rationals into fields of characteristic zero](#thm:cast-injective); [Rational squares](#thm:rat-square).
 
-This chapter is part of *Numbers*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §9.
+This chapter is part of *Numbers*. Its order of subjects follows *Algèbre* \cite[chap. I, §9]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [the rational numbers](#sec:07-rational-numbers-rationals) and [nonnegative and dyadic rationals](#sec:07-rational-numbers-nonnegative). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

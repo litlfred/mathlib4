@@ -2,7 +2,7 @@ The integers extend the natural numbers by additive inverses and form the initia
 
 **Key results.** [Bézout identity](#thm:bezout); [The size of the integers modulo n](#thm:zmod-card); [Vanishing in the integers modulo n](#thm:zmod-zero-iff); [The Chinese remainder theorem for rings](#thm:chinese-remainder-zmod); [Fermat little theorem](#thm:fermat-little); [Wilson theorem](#thm:wilson).
 
-This chapter is part of *Numbers*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §2 and §9.
+This chapter is part of *Numbers*. Its order of subjects follows *Algèbre* \cite[chap. I, §2 and §9]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [the integers](#sec:06-integers-and-integers-mod-n-integers) and [the integers modulo n](#sec:06-integers-and-integers-mod-n-residues). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

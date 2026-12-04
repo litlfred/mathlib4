@@ -2,7 +2,7 @@ Analysis needs a complete ordered field, and Mathlib constructs it as the quotie
 
 **Key results.** [Completeness of the real numbers](#thm:real-complete); [The real numbers have no nontrivial ring endomorphisms](#thm:real-ring-hom); [The cardinality of the continuum](#thm:card-real); [Multiplication by infinity](#thm:ennreal-mul-top).
 
-This chapter is part of *Numbers*. Its order of subjects follows Bourbaki, *Topologie générale*, chap. I–X (Hermann 1971–74; Springer 2007), chap. IV.
+This chapter is part of *Numbers*. Its order of subjects follows *Topologie générale* \cite[chap. IV]{bourbaki-tg,bourbaki-topology-en}.
 
 It follows 2 threads in turn: [the real numbers](#sec:08-real-and-extended-real-numbers-reals) and [nonnegative and extended reals](#sec:08-real-and-extended-real-numbers-extended). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

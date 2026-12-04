@@ -2,7 +2,7 @@ Counting is the oldest part of mathematics, and to count in a proof assistant on
 
 **Key results.** [Inclusion and exclusion for finite sets](#thm:finset-card-union); [The pigeonhole principle](#thm:pigeonhole); [The number of subsets](#thm:card-powerset); [The number of functions](#thm:card-fun); [The number of permutations](#thm:card-perm).
 
-This chapter is part of *Sets and functions*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. III, §5.
+This chapter is part of *Sets and functions*. Its order of subjects follows *Théorie des ensembles* \cite[chap. III, §5]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows 5 threads in turn: [multisets](#sec:02-finite-sets-and-finite-types-multisets), [finite sets and counting](#sec:02-finite-sets-and-finite-types-finsets), [finite types](#sec:02-finite-sets-and-finite-types-fintypes), [the standard finite types](#sec:02-finite-sets-and-finite-types-fin) and [symmetric powers](#sec:02-finite-sets-and-finite-types-sym). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

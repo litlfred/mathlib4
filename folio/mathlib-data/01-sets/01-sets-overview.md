@@ -2,7 +2,7 @@ Every other library of Mathlib speaks the language of this chapter. A set of ele
 
 **Key results.** [Cantor theorem](#thm:cantor); [Induction on finite sets](#thm:finite-induction); [Countable unions of countable sets](#thm:countable-union); [Inclusion and exclusion for two sets](#thm:encard-union); [The first isomorphism theorem for sets](#thm:first-isomorphism).
 
-This chapter is part of *Sets and functions*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. II, §1–§4.
+This chapter is part of *Sets and functions*. Its order of subjects follows *Théorie des ensembles* \cite[chap. II, §1–§4]{bourbaki-ens,bourbaki-sets-en}.
 
 It follows 5 threads in turn: [sets and their algebra](#sec:01-sets-sets), [finite and countable sets](#sec:01-sets-size), [relations and quotients](#sec:01-sets-quotients), [type constructors](#sec:01-sets-types) and [function-like and set-like structures](#sec:01-sets-funlike). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

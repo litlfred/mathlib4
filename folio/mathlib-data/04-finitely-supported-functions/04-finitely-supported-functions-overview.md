@@ -2,7 +2,7 @@ Many objects of algebra are functions that vanish at all but finitely many point
 
 **Key results.** [Induction on finitely supported functions](#thm:finsupp-induction); [Sums over the support are additive](#thm:sum-add-index); [On a finite type every function is finitely supported](#thm:equiv-fun-on-finite); [The lexicographic order is well founded](#thm:lex-well-founded).
 
-This chapter is part of *Sets and functions*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §1, no. 11 (direct sums).
+This chapter is part of *Sets and functions*. Its order of subjects follows *Algèbre* \cite[chap. II, §1, no. 11 (direct sums)]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 3 threads in turn: [finitely supported functions](#sec:04-finitely-supported-functions-finsupp), [dependent finitely supported functions](#sec:04-finitely-supported-functions-dfinsupp) and [orders on finitely supported functions](#sec:04-finitely-supported-functions-orders). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
