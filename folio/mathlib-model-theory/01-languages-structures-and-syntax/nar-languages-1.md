@@ -1,1 +1,1 @@
-Groups, rings, orders and graphs differ in their operations and relations but not in the way statements about them are built. A first-order language records only which symbols are available and how many arguments each takes.
+[Groups](../mathlib-algebra/index.html#term-group), [rings](../mathlib-algebra/index.html#term-ring), orders and graphs differ in their operations and relations but not in the way statements about them are built. A :refterm[first-order language]{#first-order-language} records only which symbols are available and how many arguments each takes.

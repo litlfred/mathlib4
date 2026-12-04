@@ -1,1 +1,1 @@
-A sentence is true or false in a structure, and a formula with free variables is true or false once its variables are assigned elements. A set of sentences singles out the structures in which all of them are true.
+A sentence is true or false in a :refterm[structure]{#structure}, and a formula with free variables is true or false once its variables are assigned elements. A set of sentences singles out the structures in which all of them are true.

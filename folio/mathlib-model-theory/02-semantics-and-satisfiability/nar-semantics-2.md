@@ -1,1 +1,1 @@
-A structure is a model of a theory when it satisfies all its sentences, and two structures are elementarily equivalent when they satisfy the same sentences. The modules of this thread define satisfaction, models, complete theories and equivalence of formulas modulo a theory.
+A :refterm[structure]{#structure} is a model of a theory when it satisfies all its sentences, and two structures are elementarily equivalent when they satisfy the same sentences. The modules of this thread define satisfaction, models, complete theories and equivalence of formulas modulo a theory.

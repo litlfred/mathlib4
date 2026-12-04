@@ -1,6 +1,6 @@
 ## Motivation
 
-Model theory studies the relation between sentences and the structures that satisfy them. Its basic theorems are about first-order logic in general, but its strength is in applications: once a theory is shown to be complete, a statement can be proved in whichever of its models is most convenient. Mathlib's `ModelTheory` library builds first-order syntax and semantics for arbitrary languages, proves the compactness and Löwenheim–Skolem theorems, and applies them to dense linear orders, algebraically closed fields and Presburger arithmetic.
+Model theory studies the relation between sentences and the :refterm[structures]{#structure} that satisfy them. Its basic theorems are about first-order logic in general, but its strength is in applications: once a theory is shown to be complete, a statement can be proved in whichever of its models is most convenient. Mathlib's `ModelTheory` library builds first-order syntax and semantics for arbitrary languages, proves the compactness and Löwenheim–Skolem theorems, and applies them to dense linear orders, algebraically closed fields and Presburger arithmetic.
 
 ## Key results
 
@@ -18,8 +18,8 @@ Each chapter opens with an overview, then follows its threads one at a time. A t
 - [Set theory](../mathlib-set-theory/index.html#chap:front-matter): the Löwenheim–Skolem theorems and categoricity are stated with the [cardinals](../mathlib-set-theory/index.html#chap:01-cardinal-numbers) of that volume, and the model of ZFC built there is a structure in the sense of chapter 1.
 - [Field theory](../mathlib-field-theory/index.html#chap:front-matter): algebraic closures and transcendence degree decide the categoricity of $\mathrm{ACF}_p$ in chapter 4.
 - [Topology](../mathlib-topology/index.html#chap:front-matter): ultrafilters, used for ultraproducts in chapter 3, and the Stone-space view of complete types.
-- [Order](../mathlib-order/index.html#chap:front-matter): dense linear orders and the back-and-forth method, and the Boolean algebras of definable sets.
-- [Combinatorics](../mathlib-combinatorics/index.html#chap:front-matter): the simple graphs that the language of graphs describes, whose Fraïssé limit is the random graph.
+- [Order](../mathlib-order/index.html#chap:front-matter): dense linear orders and the back-and-forth method, and the [Boolean algebras](../mathlib-order/index.html#term-boolean-algebra) of definable sets.
+- [Combinatorics](../mathlib-combinatorics/index.html#chap:front-matter): the [simple graphs](../mathlib-combinatorics/index.html#term-simple-graph) that the language of graphs describes, whose Fraïssé [limit](../mathlib-category-theory/index.html#term-limit) is the random graph.
 
 ## How this volume is made
 

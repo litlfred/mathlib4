@@ -1,1 +1,1 @@
-Other Fraïssé limits are the random graph, the countable atomless Boolean algebra and the rational Urysohn space. The modules of this thread construct direct limits, partial isomorphisms and Fraïssé limits.
+Other Fraïssé [limits](../mathlib-category-theory/index.html#term-limit) are the random graph, the [countable](../mathlib-logic/index.html#term-countable) atomless [Boolean algebra](../mathlib-order/index.html#term-boolean-algebra) and the rational Urysohn space. The modules of this thread construct direct limits, partial isomorphisms and Fraïssé limits.

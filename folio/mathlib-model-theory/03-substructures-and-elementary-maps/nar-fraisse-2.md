@@ -1,1 +1,1 @@
-The back-and-forth argument in the proof is Cantor's, and its first application is to the rationals. The next example presents $\mathbb{Q}$ as the limit of the finite linear orders, which chapter 4 turns into a completeness theorem.
+The back-and-forth argument in the proof is Cantor's, and its first application is to the rationals. The next example presents $\mathbb{Q}$ as the [limit](../mathlib-category-theory/index.html#term-limit) of the finite linear orders, which chapter 4 turns into a completeness theorem.
