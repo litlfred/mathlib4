@@ -38,14 +38,15 @@ bun run .github/folio-tools/md-pages-to-html.ts "$BIB/en"
 EDIT_BRANCH="${GITHUB_HEAD_REF:-${GITHUB_REF_NAME:-main}}"
 bun run folio-assistant-core/scripts/build-document-site.ts --out "$OUT" --bibliography-url ../bibliography/references/ --edit-branch "$EDIT_BRANCH" "${LEAN[@]}"
 # One copy per locale directory, so the relative link holds on every version of a page.
-# The copy is named bibliography/, not folio-assistant-core/bibliography/: the
-# staging deploy shares the folio's git exclude file, which lists the mounted
-# layer folio-assistant-core/ by name, so a directory of that name was built and
-# then silently left out of the published preview (every \cite link 404ed).
+# bibliography-page.ts writes a .gitignore of "*" into its output (the route is
+# built at publish and never committed in the source tree). Copied into the site
+# as is, it made the deploy's `git add` skip the whole bibliography, so every
+# \cite link 404ed on the published pages. The copy drops it.
 for loc in "$OUT"/*/; do
   [ -d "$loc" ] && ls "$loc" | grep -q -E '^(mathlib-|information-theory)' || continue
   rm -rf "$loc/bibliography"
   cp -r "$BIB/en/folio-assistant-core/bibliography" "$loc/bibliography"
+  rm -f "$loc/bibliography/.gitignore"
 done
 [ -d "$BIB/v0" ] && { mkdir -p "$OUT/v0"; cp -r "$BIB/v0/." "$OUT/v0/"; }
 if [ -d "$STAGE/site/en/lean" ]; then
