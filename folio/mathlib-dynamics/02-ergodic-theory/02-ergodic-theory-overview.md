@@ -2,7 +2,7 @@ Ergodic theory studies dynamical systems that preserve a measure. It began with 
 
 **Key results.** [The Poincaré recurrence theorem](#thm:poincare-recurrence); [The maximal ergodic theorem](#thm:maximal-ergodic); [Von Neumann's mean ergodic theorem](#thm:mean-ergodic); [Invariant functions of ergodic maps are constant](#thm:ergodic-const); [Ergodicity of circle rotations](#thm:rotation-ergodic); [The Krylov–Bogolyubov theorem](#thm:krylov-bogolyubov).
 
-This chapter is part of *Dynamics*. Its order of subjects follows P. Walters, *An Introduction to Ergodic Theory* (Springer 1982), table of contents, chap. 1–4.
+This chapter is part of *Dynamics*. Its order of subjects follows *An Introduction to Ergodic Theory* \cite[chap. 1–4]{walters-ergodic}.
 
 It follows 4 threads in turn: [measure-preserving and conservative maps](#sec:02-ergodic-theory-measure-preserving), [ergodic maps and actions](#sec:02-ergodic-theory-ergodic), [birkhoff averages and the ergodic theorems](#sec:02-ergodic-theory-birkhoff) and [invariant measures](#sec:02-ergodic-theory-invariant-measures). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

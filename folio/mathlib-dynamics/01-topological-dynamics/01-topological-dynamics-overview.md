@@ -2,7 +2,7 @@ A dynamical system is a space together with a rule of motion: a self-map $f$ ite
 
 **Key results.** [Limits of orbits are fixed points](#thm:fixed-limit); [Periods are multiples of the minimal period](#thm:minimal-period-dvd); [$\omega$-limit sets in compact spaces are nonempty](#thm:omega-nonempty); [The translation number](#thm:translation-number); [Newton's method lifts roots along nilpotents](#thm:newton-nilpotent).
 
-This chapter is part of *Dynamics*. Its order of subjects follows P. Walters, *An Introduction to Ergodic Theory* (Springer 1982), table of contents, chap. 5–7.
+This chapter is part of *Dynamics*. Its order of subjects follows *An Introduction to Ergodic Theory* \cite[chap. 5–7]{walters-ergodic}.
 
 It follows 4 threads in turn: [fixed points, periodic points and newton's method](#sec:01-topological-dynamics-fixed-periodic), [orbits, flows and limit sets](#sec:01-topological-dynamics-orbits), [circle maps and symbolic dynamics](#sec:01-topological-dynamics-circle) and [topological entropy](#sec:01-topological-dynamics-entropy). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
