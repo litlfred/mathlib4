@@ -1,0 +1,1 @@
+Injections and surjections also measure size, and the most important fact about size is a negative one: some types are too large to be listed by others. All such results go back to a single diagonal argument, which Lawvere stated for any category with function types.

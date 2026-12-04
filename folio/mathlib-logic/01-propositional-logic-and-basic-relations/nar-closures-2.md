@@ -1,0 +1,1 @@
+The hypothesis only asks how two single steps from the same object can be reconciled, which is usually a finite check of overlapping rules. The free group is the standard example: two cancellations from one word can always be brought together again.

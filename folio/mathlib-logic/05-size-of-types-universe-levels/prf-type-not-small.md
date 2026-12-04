@@ -1,0 +1,1 @@
+Suppose $e$ is an equivalence of the universe with a small type $S$. The disjoint union $T = \Sigma_{s \in S}\, e^{-1}(s)$ of all types in the universe is again in the universe, and every subset of $T$ is a type, so it appears as a summand of $T$. This gives an injection $\mathcal{P}(T) \to T$, contradicting Cantor's theorem.

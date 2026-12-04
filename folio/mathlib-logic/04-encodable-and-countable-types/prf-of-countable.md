@@ -1,0 +1,1 @@
+Choose an injection $f : \alpha \to \mathbb{N}$. Decoding $n$ means deciding whether $n$ is in the range of $f$ and returning the unique preimage if so; both steps use classical choice, which is why the result is noncomputable.

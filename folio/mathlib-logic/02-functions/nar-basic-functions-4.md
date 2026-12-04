@@ -1,0 +1,1 @@
+For an injective function alone, only half of the inverse survives, and constructing it requires choosing a preimage for each point in the range. Mathlib makes the choice once, in the function `invFun`, and proves it is a left inverse.

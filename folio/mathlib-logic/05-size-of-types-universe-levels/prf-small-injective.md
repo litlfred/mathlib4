@@ -1,0 +1,1 @@
+An injective $f$ is an equivalence of $\alpha$ onto its range, a subtype of $\beta$. A subtype of a small type is small, because it is equivalent to the corresponding subtype of $\mathrm{Shrink}\,\beta$.

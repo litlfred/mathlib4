@@ -1,0 +1,1 @@
+These equivalences are the identities behind cardinal arithmetic in the [set theory volume](../mathlib-set-theory/index.html) and behind the encodings of chapter 4. The modules of this thread provide them for every standard type constructor.

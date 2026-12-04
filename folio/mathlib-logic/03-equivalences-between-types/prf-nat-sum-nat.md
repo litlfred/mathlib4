@@ -1,0 +1,1 @@
+Every natural number is even or odd and not both, and the halving map inverts doubling on each class. So $n \mapsto (n \bmod 2, \lfloor n/2 \rfloor)$ inverts the map, after identifying $\mathbb{N} \oplus \mathbb{N}$ with $\mathrm{Bool} \times \mathbb{N}$.

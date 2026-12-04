@@ -1,0 +1,1 @@
+A rewriting system is a set of objects together with a one-step relation $r$, such as cancelling a pair of letters in a word or applying a rule to a term. One wants to apply steps in any order and still reach the same result, which is a statement about the reflexive transitive closure $r^*$.

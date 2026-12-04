@@ -1,0 +1,1 @@
+Factor maps of this kind organise the [dynamics volume](../mathlib-dynamics/index.html), where they compare flows, shifts and their invariant measures. The modules of this thread define iterates and conjugacies and prove their algebra.

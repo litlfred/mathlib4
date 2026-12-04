@@ -1,0 +1,1 @@
+Sums, products and function types behave like addition, multiplication and exponentiation, and equivalences make this precise. The exponent laws are the least obvious of these identities and the most useful.

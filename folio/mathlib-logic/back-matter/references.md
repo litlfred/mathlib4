@@ -1,0 +1,10 @@
+- A. Church and J. B. Rosser, Some properties of conversion. *Trans. Amer. Math. Soc.* 39 (1936), 472–482.
+- J. H. Conway, Unpredictable iterations. *Proc. 1972 Number Theory Conference*, Boulder 1972, 49–52.
+- J.-Y. Girard, *Interprétation fonctionnelle et élimination des coupures de l'arithmétique d'ordre supérieur*. Thèse, Paris VII 1972.
+- K. Gödel, Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. *Monatsh. Math. Phys.* 38 (1931), 173–198.
+- R. Kaye, *Models of Peano Arithmetic*. Oxford University Press 1991.
+- L. Kirby and J. Paris, Accessible independence results for Peano arithmetic. *Bull. London Math. Soc.* 14 (1982), 285–293.
+- F. W. Lawvere, Diagonal arguments and cartesian closed categories. *Category Theory, Homology Theory and their Applications II*, Lecture Notes in Math. 92, Springer 1969, 134–145.
+- M. H. A. Newman, On theories with a combinatorial definition of “equivalence”. *Ann. of Math.* 43 (1942), 223–243.
+- The Open Logic Project, *Sets, Logic, Computation*. Open textbook, CC BY.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

@@ -1,0 +1,1 @@
+Two further pieces of vocabulary about relations recur throughout the library: a property holding between any two distinct members of a family, and a binary operation whose arguments can be exchanged. The modules of this thread define them.

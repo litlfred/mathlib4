@@ -1,0 +1,1 @@
+Small and essentially small categories, and limits indexed by small categories, are the main users of this chapter in the [category theory volume](../mathlib-category-theory/index.html). The modules of this thread define smallness and prove its closure properties.

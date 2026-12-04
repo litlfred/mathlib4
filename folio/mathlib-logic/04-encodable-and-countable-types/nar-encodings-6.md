@@ -1,0 +1,1 @@
+In analysis the main use of encodability is to turn a family indexed by a countable type into a sequence. Decoding each natural number gives at most one index, so unions and sums over the family become unions and sums over $\mathbb{N}$.

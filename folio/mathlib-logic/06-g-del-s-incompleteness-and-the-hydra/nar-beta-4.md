@@ -1,0 +1,1 @@
+The beta function makes every primitive recursive function definable in arithmetic, the main step in proving the first incompleteness theorem. Mathlib does not yet contain that theorem; arithmetical definability in the sense of the [model theory volume](../mathlib-model-theory/index.html) is the missing piece. The module of this thread proves the lemma.

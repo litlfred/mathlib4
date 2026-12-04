@@ -1,0 +1,1 @@
+Smallness is preserved by the usual type constructors, and lists are the case that shows why: a list is a finite tuple of unbounded length, so it combines a sum over $\mathbb{N}$ with finite products.

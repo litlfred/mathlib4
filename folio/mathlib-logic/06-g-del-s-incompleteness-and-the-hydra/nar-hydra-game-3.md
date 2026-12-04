@@ -1,0 +1,1 @@
+Kirby and Paris used the hydra with ordinal labels to give a natural statement that Peano arithmetic cannot prove, a concrete form of incompleteness. The module of this thread proves termination for well-founded labels.

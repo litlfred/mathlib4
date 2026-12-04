@@ -1,0 +1,1 @@
+The equivalence $\mathbb{Z} \simeq \mathbb{N}$ lists the integers as $0, -1, 1, -2, 2, \dots$: a nonnegative integer $n$ goes to $2n$ and a negative integer $-(n+1)$ goes to $2n + 1$. So $3 \mapsto 6$ and $-3 \mapsto 5$. This explicit listing is what makes $\mathbb{Z}$ encodable in chapter 4 without any choice.

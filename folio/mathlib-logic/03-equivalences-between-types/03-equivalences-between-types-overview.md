@@ -1,10 +1,9 @@
+In type theory two types are interchangeable when there is an equivalence between them, a function bundled with a two-sided inverse, and this replaces both equality of sets and bijection of sets in ordinary mathematics. Equivalences carry the arithmetic of types: the sum $\alpha \oplus \beta$, the product $\alpha \times \beta$ and the function type $\alpha \to \beta$ satisfy the laws of addition, multiplication and exponentiation up to equivalence, which is how cardinal arithmetic is proved in the set theory volume. The modules of this chapter define equivalences and permutations, build them for sums, products, sigma and pi types, options, sets, lists, finite types and natural numbers, and define partial equivalences, which become the charts of manifolds in the geometry volume.
+
+**Key results.** [The exponent laws for types](#thm:exponent-laws); [Two copies of the natural numbers](#thm:nat-sum-nat); [The rotation of $\mathrm{Fin}\, n$](#thm:fin-rotate).
+
 This chapter is part of *Formal language and logic*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. II, §3 (bijections).
 
-Its principal modules describe themselves as follows.
-
-- **Equivalence between types** (`Mathlib.Logic.Equiv.Basic`): In this file we continue the work on equivalences begun in `Mathlib/Logic/Equiv/Defs.lean`, defining a lot of equivalences between various types and operations on these equivalences.
-- **Equivalence between types** (`Mathlib.Logic.Equiv.Defs`): In this file we define two types: * `Equiv α β` a.k.a.
-- **Partial equivalences** (`Mathlib.Logic.Equiv.PartialEquiv`): This file defines equivalences between subsets of given types.
-- **Equivalences and sets** (`Mathlib.Logic.Equiv.Set`): In this file we provide lemmas linking equivalences to sets.
+It follows 3 threads in turn: [equivalences and permutations](#sec:03-equivalences-between-types-equiv-core), [the arithmetic of types](#sec:03-equivalences-between-types-type-arithmetic) and [partial equivalences](#sec:03-equivalences-between-types-partial-equiv). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 20 modules of `Mathlib.Logic`, listed with links to their Lean documentation at the end of the chapter.
