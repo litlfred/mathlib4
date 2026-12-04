@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,127 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:03-additive-combinatorics-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-combinatorics/blocks/prose-03-additive-combinatorics-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-combinatorics/#prose:03-additive-combinatorics-modules">en/mathlib-combinatorics/#prose:03-additive-combinatorics-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.AP.Three.Behrend</code></td>
+<td>Behrend's bound on Roth numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/AP/Three/Behrend.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.AP.Three.Defs</code></td>
+<td>Sets without arithmetic progressions of length three and Roth numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/AP/Three/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.ApproximateSubgroup</code></td>
+<td>Approximate subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/ApproximateSubgroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.CauchyDavenport</code></td>
+<td>The Cauchy-Davenport theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/CauchyDavenport.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.Convolution</code></td>
+<td>Convolution</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/Convolution.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.Corner.Defs</code></td>
+<td>Corners</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/Corner/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.Corner.Roth</code></td>
+<td>The corners theorem and Roth's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/Corner/Roth.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.CovBySMul</code></td>
+<td>Relation of covering by cosets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/CovBySMul.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.Dissociation</code></td>
+<td>Dissociation and span</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/Dissociation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.DoublingConst</code></td>
+<td>Doubling and difference constants</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/DoublingConst.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.ETransform</code></td>
+<td>e-transforms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/ETransform.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.Energy</code></td>
+<td>Additive energy</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/Energy.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.ErdosGinzburgZiv</code></td>
+<td>The Erdős–Ginzburg–Ziv theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/ErdosGinzburgZiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.FreimanHom</code></td>
+<td>Freiman homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/FreimanHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.PluenneckeRuzsa</code></td>
+<td>The Plünnecke-Ruzsa inequality</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/PluenneckeRuzsa.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.Randomisation</code></td>
+<td>Randomising by a function of dissociated support</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/Randomisation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.RuzsaCovering</code></td>
+<td>Ruzsa's covering lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/RuzsaCovering.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.SmallTripling</code></td>
+<td>Small tripling implies small powers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/SmallTripling.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.SubsetSum</code></td>
+<td>Subset sums</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/SubsetSum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Additive.VerySmallDoubling</code></td>
+<td>Sets with very small doubling</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Additive/VerySmallDoubling.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Combinatorics.Schnirelmann</code></td>
+<td>Schnirelmann density</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Schnirelmann.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-combinatorics/03-additive-combinatorics/03-additive-combinatorics-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-combinatorics/03-additive-combinatorics/03-additive-combinatorics-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:03-additive-combinatorics-modules</dd>

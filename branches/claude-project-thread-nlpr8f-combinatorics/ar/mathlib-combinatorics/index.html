@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -198,7 +219,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <h1>Combinatorics</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>d98328172e</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/3e2995ff76f87c5fb1f52c09700d3301e5210cb1"><code>3e2995ff76</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -719,7 +740,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <div class="fa-blk" data-blk="prose:combinatorics-references"></div>
 
 </main>
-<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:combinatorics-abstract":0,"prose:introduction":0,"prose:01-enumerative-combinatorics-overview":0,"prose:01-enumerative-combinatorics-nar-counting-1":0,"thm:pigeonhole":0,"prf:pigeonhole":0,"prose:01-enumerative-combinatorics-nar-counting-2":0,"thm:double-counting":0,"prf:double-counting":0,"prose:01-enumerative-combinatorics-nar-counting-3":0,"thm:inclusion-exclusion":0,"prf:inclusion-exclusion":0,"prose:01-enumerative-combinatorics-nar-counting-4":0,"thm:derangements":0,"prf:derangements":0,"prose:01-enumerative-combinatorics-nar-counting-5":0,"ex:hat-check":0,"prose:01-enumerative-combinatorics-nar-counting-6":0,"def:catalan-number":0,"prose:01-enumerative-combinatorics-nar-counting-7":0,"thm:catalan":0,"prf:catalan":0,"prose:01-enumerative-combinatorics-nar-counting-8":0,"ex:dyck":0,"prose:01-enumerative-combinatorics-nar-counting-9":0,"prose:01-enumerative-combinatorics-guide-counting":0,"prose:01-enumerative-combinatorics-nar-partitions-1":0,"thm:glaisher":0,"prf:glaisher":0,"prose:01-enumerative-combinatorics-nar-partitions-2":0,"ex:partitions-of-five":0,"prose:01-enumerative-combinatorics-nar-partitions-3":0,"prose:01-enumerative-combinatorics-guide-partitions":0,"prose:01-enumerative-combinatorics-nar-set-families-1":0,"thm:lym":0,"prf:lym":0,"prose:01-enumerative-combinatorics-nar-set-families-2":0,"ex:sperner-four":0,"prose:01-enumerative-combinatorics-nar-set-families-3":0,"thm:erdos-ko-rado":0,"prf:erdos-ko-rado":1,"prose:01-enumerative-combinatorics-nar-set-families-4":1,"ex:ekr-star":1,"prose:01-enumerative-combinatorics-nar-set-families-5":1,"thm:harris-kleitman":1,"prf:harris-kleitman":1,"prose:01-enumerative-combinatorics-nar-set-families-6":1,"prose:01-enumerative-combinatorics-guide-set-families":1,"prose:01-enumerative-combinatorics-nar-matchings-1":1,"thm:hall":1,"prf:hall":1,"prose:01-enumerative-combinatorics-nar-matchings-2":1,"prose:01-enumerative-combinatorics-guide-matchings":1,"prose:01-enumerative-combinatorics-modules":1,"prose:02-graphs-overview":1,"prose:02-graphs-nar-simple-graphs-1":1,"def:simple-graph":1,"prose:02-graphs-nar-simple-graphs-2":1,"thm:handshake":1,"prf:handshake":1,"prose:02-graphs-nar-simple-graphs-3":1,"prose:02-graphs-guide-simple-graphs":1,"prose:02-graphs-nar-walks-connectivity-1":1,"thm:eulerian-degrees":1,"prf:eulerian-degrees":1,"prose:02-graphs-nar-walks-connectivity-2":1,"ex:konigsberg":1,"prose:02-graphs-nar-walks-connectivity-3":1,"thm:tree-edges":1,"prf:tree-edges":1,"prose:02-graphs-nar-walks-connectivity-4":1,"prose:02-graphs-guide-walks-connectivity":1,"prose:02-graphs-nar-colouring-matching-1":1,"thm:bipartite-odd-cycle":1,"prf:bipartite-odd-cycle":1,"prose:02-graphs-nar-colouring-matching-2":1,"ex:odd-cycle":1,"prose:02-graphs-nar-colouring-matching-3":1,"thm:tutte":1,"prf:tutte":1,"prose:02-graphs-nar-colouring-matching-4":2,"ex:petersen":2,"prose:02-graphs-nar-colouring-matching-5":2,"prose:02-graphs-guide-colouring-matching":2,"prose:02-graphs-nar-extremal-1":2,"thm:turan":2,"prf:turan":2,"prose:02-graphs-nar-extremal-2":2,"ex:mantel":2,"prose:02-graphs-nar-extremal-3":2,"thm:regularity":2,"prf:regularity":2,"prose:02-graphs-nar-extremal-4":2,"thm:triangle-removal":2,"prf:triangle-removal":2,"prose:02-graphs-nar-extremal-5":2,"prose:02-graphs-guide-extremal":2,"prose:02-graphs-nar-spectral-1":2,"thm:walk-count":2,"prf:walk-count":2,"prose:02-graphs-nar-spectral-2":2,"ex:complete-graph-walks":2,"prose:02-graphs-nar-spectral-3":2,"thm:laplacian-components":2,"prf:laplacian-components":2,"prose:02-graphs-nar-spectral-4":2,"prose:02-graphs-guide-spectral":2,"prose:02-graphs-nar-quivers-1":2,"prose:02-graphs-guide-quivers":2,"prose:02-graphs-modules":2,"prose:03-additive-combinatorics-overview":2,"prose:03-additive-combinatorics-nar-sumsets-1":2,"thm:ruzsa-triangle":2,"prf:ruzsa-triangle":2,"prose:03-additive-combinatorics-nar-sumsets-2":2,"thm:pluennecke":2,"prf:pluennecke":2,"prose:03-additive-combinatorics-nar-sumsets-3":2,"ex:small-doubling":2,"prose:03-additive-combinatorics-nar-sumsets-4":2,"prose:03-additive-combinatorics-guide-sumsets":3,"prose:03-additive-combinatorics-nar-zero-sums-1":3,"thm:cauchy-davenport":3,"prf:cauchy-davenport":3,"prose:03-additive-combinatorics-nar-zero-sums-2":3,"ex:cauchy-davenport-sharp":3,"prose:03-additive-combinatorics-nar-zero-sums-3":3,"thm:egz":3,"prf:egz":3,"prose:03-additive-combinatorics-nar-zero-sums-4":3,"ex:egz-sharp":3,"prose:03-additive-combinatorics-nar-zero-sums-5":3,"prose:03-additive-combinatorics-guide-zero-sums":3,"prose:03-additive-combinatorics-nar-progressions-1":3,"def:three-ap-free":3,"prose:03-additive-combinatorics-nar-progressions-2":3,"thm:roth":3,"prf:roth":3,"prose:03-additive-combinatorics-nar-progressions-3":3,"ex:3ap-free-small":3,"prose:03-additive-combinatorics-nar-progressions-4":3,"thm:behrend":3,"prf:behrend":3,"prose:03-additive-combinatorics-nar-progressions-5":3,"prose:03-additive-combinatorics-guide-progressions":3,"prose:03-additive-combinatorics-modules":3,"prose:04-ramsey-theory-overview":3,"prose:04-ramsey-theory-nar-colourings-1":3,"thm:hales-jewett":3,"prf:hales-jewett":3,"prose:04-ramsey-theory-nar-colourings-2":3,"ex:tic-tac-toe":3,"prose:04-ramsey-theory-nar-colourings-3":3,"thm:van-der-waerden":3,"prf:van-der-waerden":3,"prose:04-ramsey-theory-nar-colourings-4":3,"ex:vdw-nine":3,"prose:04-ramsey-theory-nar-colourings-5":3,"thm:rado-selection":3,"prf:rado-selection":3,"prose:04-ramsey-theory-nar-colourings-6":4,"ex:colouring-compactness":4,"prose:04-ramsey-theory-nar-colourings-7":4,"prose:04-ramsey-theory-guide-colourings":4,"prose:04-ramsey-theory-nar-ultrafilters-1":4,"thm:hindman":4,"prf:hindman":4,"prose:04-ramsey-theory-nar-ultrafilters-2":4,"prose:04-ramsey-theory-guide-ultrafilters":4,"prose:04-ramsey-theory-modules":4,"prose:05-matroids-overview":4,"prose:05-matroids-nar-axioms-1":4,"def:matroid":4,"prose:05-matroids-nar-axioms-2":4,"ex:vector-matroid":4,"prose:05-matroids-nar-axioms-3":4,"thm:bases-equicardinal":4,"prf:bases-equicardinal":4,"prose:05-matroids-nar-axioms-4":4,"thm:dual-matroid":4,"prf:dual-matroid":4,"prose:05-matroids-nar-axioms-5":4,"ex:uniform-matroid":4,"prose:05-matroids-nar-axioms-6":4,"ex:planar-duality":4,"prose:05-matroids-nar-axioms-7":4,"thm:circuit-elimination":4,"prf:circuit-elimination":4,"prose:05-matroids-nar-axioms-8":4,"prose:05-matroids-guide-axioms":4,"prose:05-matroids-nar-minors-rank-1":4,"thm:rank-submodular":4,"prf:rank-submodular":4,"prose:05-matroids-nar-minors-rank-2":4,"prose:05-matroids-guide-minors-rank":4,"prose:05-matroids-modules":4,"prose:06-the-combinatorial-nullstellensatz-overview":4,"prose:06-the-combinatorial-nullstellensatz-nar-nullstellensatz-1":4,"thm:grid-vanishing":4,"prf:grid-vanishing":4,"prose:06-the-combinatorial-nullstellensatz-nar-nullstellensatz-2":5,"thm:combinatorial-nullstellensatz":5,"prf:combinatorial-nullstellensatz":5,"prose:06-the-combinatorial-nullstellensatz-nar-nullstellensatz-3":5,"ex:cauchy-davenport-poly":5,"prose:06-the-combinatorial-nullstellensatz-nar-nullstellensatz-4":5,"ex:cube-covering":5,"prose:06-the-combinatorial-nullstellensatz-nar-nullstellensatz-5":5,"prose:06-the-combinatorial-nullstellensatz-guide-nullstellensatz":5,"prose:06-the-combinatorial-nullstellensatz-modules":5,"prose:combinatorics-open-problems":5,"prose:combinatorics-references":5},"ids":{"term-catalan-number":0,"term-simple-graph":1,"term-three-ap-free":3,"term-matroid":4}}</script>
+<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:combinatorics-abstract":0,"prose:introduction":0,"prose:01-enumerative-combinatorics-overview":0,"prose:01-enumerative-combinatorics-nar-counting-1":0,"thm:pigeonhole":0,"prf:pigeonhole":0,"prose:01-enumerative-combinatorics-nar-counting-2":0,"thm:double-counting":0,"prf:double-counting":0,"prose:01-enumerative-combinatorics-nar-counting-3":0,"thm:inclusion-exclusion":0,"prf:inclusion-exclusion":0,"prose:01-enumerative-combinatorics-nar-counting-4":0,"thm:derangements":0,"prf:derangements":0,"prose:01-enumerative-combinatorics-nar-counting-5":0,"ex:hat-check":0,"prose:01-enumerative-combinatorics-nar-counting-6":0,"def:catalan-number":0,"prose:01-enumerative-combinatorics-nar-counting-7":0,"thm:catalan":0,"prf:catalan":0,"prose:01-enumerative-combinatorics-nar-counting-8":0,"ex:dyck":0,"prose:01-enumerative-combinatorics-nar-counting-9":0,"prose:01-enumerative-combinatorics-guide-counting":0,"prose:01-enumerative-combinatorics-nar-partitions-1":0,"thm:glaisher":0,"prf:glaisher":0,"prose:01-enumerative-combinatorics-nar-partitions-2":0,"ex:partitions-of-five":0,"prose:01-enumerative-combinatorics-nar-partitions-3":0,"prose:01-enumerative-combinatorics-guide-partitions":0,"prose:01-enumerative-combinatorics-nar-set-families-1":0,"thm:lym":0,"prf:lym":0,"prose:01-enumerative-combinatorics-nar-set-families-2":0,"ex:sperner-four":0,"prose:01-enumerative-combinatorics-nar-set-families-3":0,"thm:erdos-ko-rado":0,"prf:erdos-ko-rado":1,"prose:01-enumerative-combinatorics-nar-set-families-4":1,"ex:ekr-star":1,"prose:01-enumerative-combinatorics-nar-set-families-5":1,"thm:harris-kleitman":1,"prf:harris-kleitman":1,"prose:01-enumerative-combinatorics-nar-set-families-6":1,"prose:01-enumerative-combinatorics-guide-set-families":1,"prose:01-enumerative-combinatorics-nar-matchings-1":1,"thm:hall":1,"prf:hall":1,"prose:01-enumerative-combinatorics-nar-matchings-2":1,"prose:01-enumerative-combinatorics-guide-matchings":1,"prose:01-enumerative-combinatorics-modules":1,"prose:02-graphs-overview":1,"prose:02-graphs-nar-simple-graphs-1":1,"def:simple-graph":1,"prose:02-graphs-nar-simple-graphs-2":1,"thm:handshake":1,"prf:handshake":1,"prose:02-graphs-nar-simple-graphs-3":1,"prose:02-graphs-guide-simple-graphs":1,"prose:02-graphs-nar-walks-connectivity-1":1,"thm:eulerian-degrees":1,"prf:eulerian-degrees":1,"prose:02-graphs-nar-walks-connectivity-2":1,"ex:konigsberg":1,"prose:02-graphs-nar-walks-connectivity-3":1,"thm:tree-edges":1,"prf:tree-edges":1,"prose:02-graphs-nar-walks-connectivity-4":1,"prose:02-graphs-guide-walks-connectivity":1,"prose:02-graphs-nar-colouring-matching-1":1,"thm:bipartite-odd-cycle":1,"prf:bipartite-odd-cycle":1,"prose:02-graphs-nar-colouring-matching-2":1,"ex:odd-cycle":1,"prose:02-graphs-nar-colouring-matching-3":1,"thm:tutte":1,"prf:tutte":1,"prose:02-graphs-nar-colouring-matching-4":2,"ex:petersen":2,"prose:02-graphs-nar-colouring-matching-5":2,"prose:02-graphs-guide-colouring-matching":2,"prose:02-graphs-nar-extremal-1":2,"thm:turan":2,"prf:turan":2,"prose:02-graphs-nar-extremal-2":2,"ex:mantel":2,"prose:02-graphs-nar-extremal-3":2,"thm:regularity":2,"prf:regularity":2,"prose:02-graphs-nar-extremal-4":2,"thm:triangle-removal":2,"prf:triangle-removal":2,"prose:02-graphs-nar-extremal-5":2,"prose:02-graphs-guide-extremal":2,"prose:02-graphs-nar-spectral-1":2,"thm:walk-count":2,"prf:walk-count":2,"prose:02-graphs-nar-spectral-2":2,"ex:complete-graph-walks":2,"prose:02-graphs-nar-spectral-3":2,"thm:laplacian-components":2,"prf:laplacian-components":2,"prose:02-graphs-nar-spectral-4":2,"prose:02-graphs-guide-spectral":2,"prose:02-graphs-nar-quivers-1":2,"prose:02-graphs-guide-quivers":2,"prose:02-graphs-modules":2,"prose:03-additive-combinatorics-overview":2,"prose:03-additive-combinatorics-nar-sumsets-1":2,"thm:ruzsa-triangle":2,"prf:ruzsa-triangle":2,"prose:03-additive-combinatorics-nar-sumsets-2":2,"thm:pluennecke":2,"prf:pluennecke":2,"prose:03-additive-combinatorics-nar-sumsets-3":2,"ex:small-doubling":2,"prose:03-additive-combinatorics-nar-sumsets-4":2,"prose:03-additive-combinatorics-guide-sumsets":3,"prose:03-additive-combinatorics-nar-zero-sums-1":3,"thm:cauchy-davenport":3,"prf:cauchy-davenport":3,"prose:03-additive-combinatorics-nar-zero-sums-2":3,"ex:cauchy-davenport-sharp":3,"prose:03-additive-combinatorics-nar-zero-sums-3":3,"thm:egz":3,"prf:egz":3,"prose:03-additive-combinatorics-nar-zero-sums-4":3,"ex:egz-sharp":3,"prose:03-additive-combinatorics-nar-zero-sums-5":3,"prose:03-additive-combinatorics-guide-zero-sums":3,"prose:03-additive-combinatorics-nar-progressions-1":3,"def:three-ap-free":3,"prose:03-additive-combinatorics-nar-progressions-2":3,"thm:roth":3,"prf:roth":3,"prose:03-additive-combinatorics-nar-progressions-3":3,"ex:3ap-free-small":3,"prose:03-additive-combinatorics-nar-progressions-4":3,"thm:behrend":3,"prf:behrend":3,"prose:03-additive-combinatorics-nar-progressions-5":3,"prose:03-additive-combinatorics-guide-progressions":3,"prose:03-additive-combinatorics-modules":3,"prose:04-ramsey-theory-overview":3,"prose:04-ramsey-theory-nar-colourings-1":3,"thm:hales-jewett":3,"prf:hales-jewett":3,"prose:04-ramsey-theory-nar-colourings-2":3,"ex:tic-tac-toe":3,"prose:04-ramsey-theory-nar-colourings-3":3,"thm:van-der-waerden":3,"prf:van-der-waerden":3,"prose:04-ramsey-theory-nar-colourings-4":3,"ex:vdw-nine":3,"prose:04-ramsey-theory-nar-colourings-5":3,"thm:rado-selection":3,"prf:rado-selection":3,"prose:04-ramsey-theory-nar-colourings-6":4,"ex:colouring-compactness":4,"prose:04-ramsey-theory-nar-colourings-7":4,"prose:04-ramsey-theory-guide-colourings":4,"prose:04-ramsey-theory-nar-ultrafilters-1":4,"thm:hindman":4,"prf:hindman":4,"prose:04-ramsey-theory-nar-ultrafilters-2":4,"prose:04-ramsey-theory-guide-ultrafilters":4,"prose:04-ramsey-theory-modules":4,"prose:05-matroids-overview":4,"prose:05-matroids-nar-axioms-1":4,"def:matroid":4,"prose:05-matroids-nar-axioms-2":4,"ex:vector-matroid":4,"prose:05-matroids-nar-axioms-3":4,"thm:bases-equicardinal":4,"prf:bases-equicardinal":4,"prose:05-matroids-nar-axioms-4":4,"thm:dual-matroid":4,"prf:dual-matroid":4,"prose:05-matroids-nar-axioms-5":4,"ex:uniform-matroid":4,"prose:05-matroids-nar-axioms-6":4,"ex:planar-duality":4,"prose:05-matroids-nar-axioms-7":4,"thm:circuit-elimination":4,"prf:circuit-elimination":4,"prose:05-matroids-nar-axioms-8":4,"prose:05-matroids-guide-axioms":4,"prose:05-matroids-nar-minors-rank-1":4,"thm:rank-submodular":4,"prf:rank-submodular":4,"prose:05-matroids-nar-minors-rank-2":4,"prose:05-matroids-guide-minors-rank":4,"prose:05-matroids-modules":4,"prose:06-the-combinatorial-nullstellensatz-overview":4,"prose:06-the-combinatorial-nullstellensatz-nar-nullstellensatz-1":4,"thm:grid-vanishing":4,"prf:grid-vanishing":4,"prose:06-the-combinatorial-nullstellensatz-nar-nullstellensatz-2":5,"thm:combinatorial-nullstellensatz":5,"prf:combinatorial-nullstellensatz":5,"prose:06-the-combinatorial-nullstellensatz-nar-nullstellensatz-3":5,"ex:cauchy-davenport-poly":5,"prose:06-the-combinatorial-nullstellensatz-nar-nullstellensatz-4":5,"ex:cube-covering":5,"prose:06-the-combinatorial-nullstellensatz-nar-nullstellensatz-5":5,"prose:06-the-combinatorial-nullstellensatz-guide-nullstellensatz":5,"prose:06-the-combinatorial-nullstellensatz-modules":5,"prose:combinatorics-open-problems":5,"prose:combinatorics-references":5},"ids":{"term-catalan-number":0,"term-simple-graph":1,"term-three-ap-free":3,"term-matroid":4},"iri":{"at":"../../v0/papers/mathlib-combinatorics/blocks/","x":{}}}</script>
 <script>
 (() => {
   const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
@@ -750,8 +771,32 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     q.delete("fa-fresh");
     try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
   }
-  // A fetch that fails is tried once more before the whole document is
-  // opened instead: a dropped connection is not a reason to load 20 MB.
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
   const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
   const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
   const fill = (data) => window.faKeepPlace(() => {
@@ -760,6 +805,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       if (!ph || ph.dataset.filled) continue;
       ph.innerHTML = html;
       ph.dataset.filled = "1";
+      delete ph.dataset.lost;
       if (window.faMathObserve) window.faMathObserve(ph);
     }
   });
@@ -768,8 +814,15 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   const load = (n) => {
     if (n === undefined) { stale(); return Promise.resolve(); }
     if (!pending.has(n)) pending.set(n, get("../../mathlib-combinatorics/i18n/ar/blocks/" + String(n).padStart(3, "0") + ".json")
-      .then((d) => { for (const l in ix.of) if (ix.of[l] === n && !(l in d)) { stale(); break; } return d; })
-      .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
     // Fill on EVERY call, not once per fetch. One chunk can span two
     // chapters, and a chapter's placeholders are inserted only when it is
     // loaded: a chunk fetched for the first chapter must still fill the
@@ -887,7 +940,9 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-combinatorics/i18n/ar/chapters/" + String(c).padStart(3, "0") + ".json")
         .then((d) => {
           keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
-          for (const b of ph.querySelectorAll(".fa-blk")) if (ix.of[b.dataset.blk] === undefined) { stale(); break; }
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
           for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
           if (window.faMathObserve) window.faMathObserve(ph);
           ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
@@ -935,7 +990,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   };
   addEventListener("hashchange", go);
   const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); load(ix.of[e.target.dataset.blk]); }
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
   }, { rootMargin: "2000px 0px" });
   for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
   const went = go();
