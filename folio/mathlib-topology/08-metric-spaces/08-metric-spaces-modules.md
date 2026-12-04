@@ -81,4 +81,4 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.Topology.Metrizable.Real` | `ENNReal` is metrizable | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Metrizable/Real.html) |
 | `Mathlib.Topology.Metrizable.Uniformity` | Metrizable uniform spaces | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Metrizable/Uniformity.html) |
 | `Mathlib.Topology.Metrizable.Urysohn` | Urysohn's Metrization Theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Metrizable/Urysohn.html) |
-| `Mathlib.Topology.SmallInductiveDimension` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/SmallInductiveDimension.html) |
+| `Mathlib.Topology.SmallInductiveDimension` | Deprecated since 2026-10-07: superseded by `Topology.InductiveDimension.Functions` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/SmallInductiveDimension.html) |
