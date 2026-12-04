@@ -1,1 +1,1 @@
-The contrast between rational and irrational rotations is the simplest instance of the dichotomy between periodic and ergodic behaviour, and the example below exhibits the invariant set and the invariant function of a rational rotation.
+The contrast between rational and irrational rotations is the simplest instance of the dichotomy between periodic and :refterm[ergodic]{#ergodic} behaviour, and the example below exhibits the invariant set and the invariant function of a rational rotation.

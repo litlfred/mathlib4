@@ -1,1 +1,1 @@
-The ergodic decomposition writes an arbitrary invariant measure as an integral of ergodic ones, and this characterisation is its first step. The modules of this thread define empirical measures and prove both theorems.
+The :refterm[ergodic]{#ergodic} decomposition writes an arbitrary invariant measure as an integral of ergodic ones, and this characterisation is its first step. The modules of this thread define empirical measures and prove both theorems.

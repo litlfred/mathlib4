@@ -1,1 +1,1 @@
-Mathlib also proves that the multiplication maps $x \mapsto nx$ are ergodic for $|n| \ge 2$, and that a translation of a compact group is ergodic exactly when it is minimal. The modules of this thread develop ergodic maps and ergodic group actions.
+Mathlib also proves that the multiplication maps $x \mapsto nx$ are :refterm[ergodic]{#ergodic} for $|n| \ge 2$, and that a translation of a compact [group](../mathlib-algebra/index.html#term-group) is ergodic exactly when it is minimal. The modules of this thread develop ergodic maps and ergodic group actions.

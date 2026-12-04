@@ -1,4 +1,4 @@
-- G. D. Birkhoff, Proof of the ergodic theorem. *Proc. Natl. Acad. Sci. USA* 17 (1931), 656–660.
+- G. D. Birkhoff, Proof of the :refterm[ergodic]{#ergodic} theorem. *Proc. Natl. Acad. Sci. USA* 17 (1931), 656–660.
 - H. Furstenberg, Disjointness in ergodic theory, minimal sets, and a problem in Diophantine approximation. *Math. Systems Theory* 1 (1967), 1–49.
 - A. M. Garsia, A simple proof of E. Hopf's maximal ergodic theorem. *J. Math. Mech.* 14 (1965), 381–382.
 - A. Katok and B. Hasselblatt, *Introduction to the Modern Theory of Dynamical Systems*. Cambridge University Press 1995.
