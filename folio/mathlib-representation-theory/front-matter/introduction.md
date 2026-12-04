@@ -1,6 +1,6 @@
 ## Motivation
 
-Representation theory studies [groups](../mathlib-algebra/index.html#term-group) through their linear actions. For finite groups over the complex numbers the theory is complete: every representation decomposes into irreducible ones, and these are classified by their characters, a finite table of numbers that encodes much of the structure of the group. Over other fields, or for actions on modules that do not decompose, the obstructions are measured by group cohomology, which in the case of Galois groups becomes one of the main tools of number theory. The library contains both sides, the semisimple theory of characters and the homological theory of cohomology, linked by induction from [subgroups](../mathlib-group-theory/index.html#term-subgroup).
+Representation theory studies [groups](../mathlib-algebra/index.html#term-group) through their linear actions. For finite groups over the complex numbers the theory is complete: every representation decomposes into irreducible ones, and these are classified by their characters, a finite table of numbers that encodes much of the structure of the group. Over other [fields](../mathlib-algebra/index.html#term-field), or for actions on modules that do not decompose, the obstructions are measured by group cohomology, which in the case of Galois groups becomes one of the main tools of number theory. The library contains both sides, the semisimple theory of characters and the homological theory of cohomology, linked by induction from [subgroups](../mathlib-group-theory/index.html#term-subgroup).
 
 ## Key results
 
@@ -14,8 +14,8 @@ Chapter 1 sets up representations and Schur's lemma, and chapter 2 builds charac
 
 ## Connections to other volumes
 
-- [Linear algebra](../mathlib-linear-algebra/index.html#chap:front-matter): a representation is a module over the group algebra, and characters are traces of the linear maps of chapter 1.
-- [Category theory](../mathlib-category-theory/index.html#chap:front-matter): the category of representations is monoidal and abelian, induction and coinduction are adjoints, and Tannaka duality reconstructs the group from its fibre [functor](../mathlib-category-theory/index.html#term-functor).
+- [Linear algebra](../mathlib-linear-algebra/index.html#chap:front-matter): a representation is a [module](../mathlib-algebra/index.html#term-module) over the group [algebra](../mathlib-algebra/index.html#term-algebra), and characters are traces of the linear maps of chapter 1.
+- [Category theory](../mathlib-category-theory/index.html#chap:front-matter): the [category](../mathlib-category-theory/index.html#term-category) of representations is monoidal and abelian, induction and coinduction are adjoints, and Tannaka duality reconstructs the group from its fibre [functor](../mathlib-category-theory/index.html#term-functor).
 - [Group theory](../mathlib-group-theory/index.html#chap:front-matter): subgroups, cosets and finite cyclic groups supply induction, Shapiro's lemma and periodic cohomology.
 - [Field theory](../mathlib-field-theory/index.html#chap:front-matter): Galois groups act on fields, and Hilbert's Theorem 90 is the vanishing of the first cohomology of that action.
 - [Number theory](../mathlib-number-theory/index.html#chap:front-matter): Galois cohomology and the norm map of chapter 4 are the starting point of class field theory.

@@ -1,1 +1,1 @@
-Over an algebraically closed field the restriction becomes sharper: a map from an irreducible :refterm[representation]{#representation} to itself has an eigenvalue, and subtracting it leaves a map that cannot be invertible. So the endomorphisms are only the scalars.
+Over an algebraically closed [field](../mathlib-algebra/index.html#term-field) the restriction becomes sharper: a map from an irreducible :refterm[representation]{#representation} to itself has an eigenvalue, and subtracting it leaves a map that cannot be invertible. So the endomorphisms are only the scalars.

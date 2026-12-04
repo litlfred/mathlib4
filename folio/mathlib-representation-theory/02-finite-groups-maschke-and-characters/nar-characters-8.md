@@ -1,1 +1,1 @@
-The modules of this thread prove these properties of characters over a general field, under the hypothesis that the order of the [group](../mathlib-algebra/index.html#term-group) is invertible where it is needed, and the criteria for irreducibility.
+The modules of this thread prove these properties of characters over a general [field](../mathlib-algebra/index.html#term-field), under the hypothesis that the order of the [group](../mathlib-algebra/index.html#term-group) is invertible where it is needed, and the criteria for irreducibility.
