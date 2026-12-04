@@ -21,11 +21,11 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.NumberTheory.Fermat` | Fermat numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Fermat.html) |
 | `Mathlib.NumberTheory.FermatPsp` | Fermat Pseudoprimes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FermatPsp.html) |
 | `Mathlib.NumberTheory.FrobeniusNumber` | Frobenius Number | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/FrobeniusNumber.html) |
-| `Mathlib.NumberTheory.Harmonic.Bounds` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Harmonic/Bounds.html) |
-| `Mathlib.NumberTheory.Harmonic.Defs` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Harmonic/Defs.html) |
+| `Mathlib.NumberTheory.Harmonic.Bounds` | $\log(n + 1) \le H_n \le 1 + \log(n)$ for all natural numbers $n$ | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Harmonic/Bounds.html) |
+| `Mathlib.NumberTheory.Harmonic.Defs` | The harmonic numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Harmonic/Defs.html) |
 | `Mathlib.NumberTheory.Harmonic.EulerMascheroni` | The Euler-Mascheroni constant `γ` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Harmonic/EulerMascheroni.html) |
 | `Mathlib.NumberTheory.Harmonic.GammaDeriv` | Derivative of Γ at positive integers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Harmonic/GammaDeriv.html) |
-| `Mathlib.NumberTheory.Harmonic.Int` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Harmonic/Int.html) |
+| `Mathlib.NumberTheory.Harmonic.Int` | The nth Harmonic number is not an integer | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Harmonic/Int.html) |
 | `Mathlib.NumberTheory.Harmonic.ZetaAsymp` | Asymptotics of `ζ s` as `s → 1` or `s → 0` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/Harmonic/ZetaAsymp.html) |
 | `Mathlib.NumberTheory.LucasLehmer` | The Lucas-Lehmer test for Mersenne primes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LucasLehmer.html) |
 | `Mathlib.NumberTheory.LucasPrimality` | The Lucas test for primes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/LucasPrimality.html) |

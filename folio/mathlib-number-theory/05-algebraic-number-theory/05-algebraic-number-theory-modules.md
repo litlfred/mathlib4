@@ -66,5 +66,5 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.NumberTheory.RamificationInertia.Inertia` | Ramification index and inertia degree | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Inertia.html) |
 | `Mathlib.NumberTheory.RamificationInertia.Ramification` | Ramification index | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Ramification.html) |
 | `Mathlib.NumberTheory.RamificationInertia.Unramified` | Unramified and ramification index | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Unramified.html) |
-| `Mathlib.NumberTheory.RamificationInertia.Valuation` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Valuation.html) |
+| `Mathlib.NumberTheory.RamificationInertia.Valuation` | Deprecated since 2026-10-09: superseded by `RingTheory.DedekindDomain.AdicValuation.Ramification` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RamificationInertia/Valuation.html) |
 | `Mathlib.NumberTheory.RatFunc.Ostrowski` | Ostrowski's theorem for `K(X)` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/NumberTheory/RatFunc/Ostrowski.html) |
