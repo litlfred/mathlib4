@@ -2,128 +2,128 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 
 | Module | Subject | Lean |
 |---|---|---|
-| `Mathlib.Data.Bool.AllAny` | Boolean quantifiers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/AllAny.html) |
-| `Mathlib.Data.Bool.Basic` | Booleans | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/Basic.html) |
-| `Mathlib.Data.Bool.Count` | List of Booleans | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/Count.html) |
-| `Mathlib.Data.Bool.Set` | Booleans and set operations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/Set.html) |
-| `Mathlib.Data.Bracket` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bracket.html) |
-| `Mathlib.Data.Bundle` | Bundle | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bundle.html) |
-| `Mathlib.Data.Countable.Basic` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Countable/Basic.html) |
-| `Mathlib.Data.Countable.Defs` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Countable/Defs.html) |
-| `Mathlib.Data.Countable.Small` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Countable/Small.html) |
-| `Mathlib.Data.Erased` | A type for VM-erased data | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Erased.html) |
-| `Mathlib.Data.Finite.Card` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Card.html) |
-| `Mathlib.Data.Finite.Defs` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Defs.html) |
-| `Mathlib.Data.Finite.Perm` | Properties of `Equiv.Perm` on `Finite` types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Perm.html) |
-| `Mathlib.Data.Finite.Prod` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Prod.html) |
-| `Mathlib.Data.Finite.Set` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Set.html) |
-| `Mathlib.Data.Finite.Sigma` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Sigma.html) |
-| `Mathlib.Data.Finite.Sum` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Sum.html) |
-| `Mathlib.Data.Finite.Vector` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Vector.html) |
-| `Mathlib.Data.FunLike.Basic` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Basic.html) |
-| `Mathlib.Data.FunLike.Embedding` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Embedding.html) |
-| `Mathlib.Data.FunLike.Equiv` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Equiv.html) |
-| `Mathlib.Data.FunLike.Fintype` | Finiteness of `DFunLike` types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Fintype.html) |
-| `Mathlib.Data.FunLike.Graded` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Graded.html) |
-| `Mathlib.Data.FunLike.Group` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Group.html) |
-| `Mathlib.Data.FunLike.IsApply` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/IsApply.html) |
-| `Mathlib.Data.FunLike.Module` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Module.html) |
-| `Mathlib.Data.FunLike.Ring` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Ring.html) |
-| `Mathlib.Data.Opposite` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Opposite.html) |
-| `Mathlib.Data.Option.Basic` | Option of a type | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Option/Basic.html) |
-| `Mathlib.Data.Option.Defs` | Extra definitions on `Option` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Option/Defs.html) |
-| `Mathlib.Data.Option.NAry` | Binary map of options | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Option/NAry.html) |
-| `Mathlib.Data.Ordering.Basic` | Helper definitions and instances for `Ordering` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Ordering/Basic.html) |
-| `Mathlib.Data.Ordering.Lemmas` | Some `Ordering` lemmas | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Ordering/Lemmas.html) |
-| `Mathlib.Data.PEquiv` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PEquiv.html) |
-| `Mathlib.Data.PFun` | Partial functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PFun.html) |
-| `Mathlib.Data.PSigma.Order` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PSigma/Order.html) |
-| `Mathlib.Data.Part` | Partial values of a type | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Part.html) |
-| `Mathlib.Data.Pi.Interval` | Intervals in a pi type | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Pi/Interval.html) |
-| `Mathlib.Data.Prod.Basic` | Extra facts about `Prod` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/Basic.html) |
-| `Mathlib.Data.Prod.Lex` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/Lex.html) |
-| `Mathlib.Data.Prod.PProd` | Extra facts about `PProd` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/PProd.html) |
-| `Mathlib.Data.Prod.TProd` | Finite products of types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/TProd.html) |
-| `Mathlib.Data.Quot` | Quotient types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Quot.html) |
-| `Mathlib.Data.Rel` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Rel.html) |
-| `Mathlib.Data.Rel.Cover` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Rel/Cover.html) |
-| `Mathlib.Data.Rel.Separated` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Rel/Separated.html) |
-| `Mathlib.Data.SProd` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SProd.html) |
-| `Mathlib.Data.Set.Accumulate` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Accumulate.html) |
-| `Mathlib.Data.Set.Basic` | Basic properties of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Basic.html) |
-| `Mathlib.Data.Set.BoolIndicator` | Indicator function valued in bool | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/BoolIndicator.html) |
-| `Mathlib.Data.Set.BooleanAlgebra` | Sets are a complete atomic Boolean algebra. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/BooleanAlgebra.html) |
-| `Mathlib.Data.Set.Card` | Noncomputable Set Cardinality | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Card.html) |
-| `Mathlib.Data.Set.Card.Arithmetic` | Results using cardinal arithmetic | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Card/Arithmetic.html) |
-| `Mathlib.Data.Set.CoeSort` | Coercing sets to types. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/CoeSort.html) |
-| `Mathlib.Data.Set.Constructions` | Constructions involving sets of sets. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Constructions.html) |
-| `Mathlib.Data.Set.Countable` | Countable sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Countable.html) |
-| `Mathlib.Data.Set.Defs` | Sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Defs.html) |
-| `Mathlib.Data.Set.Disjoint` | Theorems about the `Disjoint` relation on `Set`. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Disjoint.html) |
-| `Mathlib.Data.Set.Dissipate` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Dissipate.html) |
-| `Mathlib.Data.Set.Enumerate` | Set enumeration | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Enumerate.html) |
-| `Mathlib.Data.Set.Equitable` | Equitable functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Equitable.html) |
-| `Mathlib.Data.Set.Finite.Basic` | Finite sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Basic.html) |
-| `Mathlib.Data.Set.Finite.Lattice` | Finiteness of unions and intersections | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Lattice.html) |
-| `Mathlib.Data.Set.Finite.Lemmas` | Lemmas on finiteness of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Lemmas.html) |
-| `Mathlib.Data.Set.Finite.List` | Finiteness of sets of lists | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/List.html) |
-| `Mathlib.Data.Set.Finite.Monad` | Finiteness of the Set monad operations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Monad.html) |
-| `Mathlib.Data.Set.Finite.Powerset` | Finiteness of the powerset of a finite set | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Powerset.html) |
-| `Mathlib.Data.Set.Finite.Range` | Finiteness of `Set.range` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Range.html) |
-| `Mathlib.Data.Set.FiniteExhaustion` | Finite Exhaustions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/FiniteExhaustion.html) |
-| `Mathlib.Data.Set.Function` | Functions over sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Function.html) |
-| `Mathlib.Data.Set.Functor` | Functoriality of `Set` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Functor.html) |
-| `Mathlib.Data.Set.Image` | Images and preimages of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Image.html) |
-| `Mathlib.Data.Set.Inclusion` | Lemmas about `inclusion`, the injection of subtypes induced by `⊆` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Inclusion.html) |
-| `Mathlib.Data.Set.Insert` | Lemmas about insertion, singleton, and pairs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Insert.html) |
-| `Mathlib.Data.Set.Lattice` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice.html) |
-| `Mathlib.Data.Set.Lattice.Bounded` | Bounded and set-indexed unions and intersections | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Bounded.html) |
-| `Mathlib.Data.Set.Lattice.Disjoint` | Disjoint indexed families of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Disjoint.html) |
-| `Mathlib.Data.Set.Lattice.Image` | The set lattice and (pre)images of functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Image.html) |
-| `Mathlib.Data.Set.Lattice.Indexed` | Indexed unions and intersections of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Indexed.html) |
-| `Mathlib.Data.Set.Lattice.Order` | Set unions, intersections, and order | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Order.html) |
-| `Mathlib.Data.Set.List` | Lemmas about `List`s and `Set.range` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/List.html) |
-| `Mathlib.Data.Set.MemPartition` | Partitions based on membership of a sequence of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/MemPartition.html) |
-| `Mathlib.Data.Set.Monotone` | Monotone functions over sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Monotone.html) |
-| `Mathlib.Data.Set.MulAntidiagonal` | Multiplication antidiagonal | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/MulAntidiagonal.html) |
-| `Mathlib.Data.Set.NAry` | N-ary images of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/NAry.html) |
-| `Mathlib.Data.Set.Notation` | Set Notation | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Notation.html) |
-| `Mathlib.Data.Set.Operations` | Basic definitions about sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Operations.html) |
-| `Mathlib.Data.Set.Opposite` | The opposite of a set | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Opposite.html) |
-| `Mathlib.Data.Set.Order` | Order structures and monotonicity lemmas for `Set` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Order.html) |
-| `Mathlib.Data.Set.Pairwise.Basic` | Relations holding pairwise | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/Basic.html) |
-| `Mathlib.Data.Set.Pairwise.Chain` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/Chain.html) |
-| `Mathlib.Data.Set.Pairwise.Lattice` | Relations holding pairwise | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/Lattice.html) |
-| `Mathlib.Data.Set.Pairwise.List` | Translating pairwise relations on sets to lists | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/List.html) |
-| `Mathlib.Data.Set.Piecewise` | Piecewise functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Piecewise.html) |
-| `Mathlib.Data.Set.Pointwise.Support` | Support of a function composed with a scalar action | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pointwise/Support.html) |
-| `Mathlib.Data.Set.PowersetCard` | Combinations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/PowersetCard.html) |
-| `Mathlib.Data.Set.Prod` | Sets in product and pi types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Prod.html) |
-| `Mathlib.Data.Set.Restrict` | Restrict the domain of a function to a set | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Restrict.html) |
-| `Mathlib.Data.Set.SMulAntidiagonal` | Antidiagonal for scalar multiplication | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/SMulAntidiagonal.html) |
-| `Mathlib.Data.Set.Semiring` | Sets as a semiring under union | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Semiring.html) |
-| `Mathlib.Data.Set.Sigma` | Sets in sigma types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Sigma.html) |
-| `Mathlib.Data.Set.Subset` | Sets in subtypes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Subset.html) |
-| `Mathlib.Data.Set.Subsingleton` | Subsingleton | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Subsingleton.html) |
-| `Mathlib.Data.Set.Sups` | Set family operations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Sups.html) |
-| `Mathlib.Data.Set.SymmDiff` | Symmetric differences of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/SymmDiff.html) |
-| `Mathlib.Data.Set.UnionLift` | Union lift | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/UnionLift.html) |
-| `Mathlib.Data.SetLike.Basic` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SetLike/Basic.html) |
-| `Mathlib.Data.SetLike.Fintype` | Set-like fintype | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SetLike/Fintype.html) |
-| `Mathlib.Data.Setoid.Basic` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Setoid/Basic.html) |
-| `Mathlib.Data.Setoid.Partition` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Setoid/Partition.html) |
-| `Mathlib.Data.Setoid.Partition.Card` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Setoid/Partition/Card.html) |
-| `Mathlib.Data.Sigma.Basic` | Sigma types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Basic.html) |
-| `Mathlib.Data.Sigma.Interval` | Finite intervals in a sigma type | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Interval.html) |
-| `Mathlib.Data.Sigma.Lex` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Lex.html) |
-| `Mathlib.Data.Sigma.Order` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Order.html) |
-| `Mathlib.Data.Sign.Basic` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sign/Basic.html) |
-| `Mathlib.Data.Sign.Defs` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sign/Defs.html) |
-| `Mathlib.Data.Subtype` | Subtypes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Subtype.html) |
-| `Mathlib.Data.SubtypeNeLift` | Extending a function from the complement of a singleton | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SubtypeNeLift.html) |
-| `Mathlib.Data.Sum.Basic` | Additional lemmas about sum types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Basic.html) |
-| `Mathlib.Data.Sum.Interval` | Finite intervals in a disjoint union | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Interval.html) |
-| `Mathlib.Data.Sum.Lattice` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Lattice.html) |
-| `Mathlib.Data.Sum.Order` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Order.html) |
-| `Mathlib.Data.TwoPointing` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/TwoPointing.html) |
-| `Mathlib.Data.ULift` | Extra lemmas about `ULift` and `PLift` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ULift.html) |
+| :defterm[`Mathlib.Data.Bool.AllAny`]{#mod-mathlib-data-bool-allany} | Boolean quantifiers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/AllAny.html) |
+| :defterm[`Mathlib.Data.Bool.Basic`]{#mod-mathlib-data-bool-basic} | Booleans | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/Basic.html) |
+| :defterm[`Mathlib.Data.Bool.Count`]{#mod-mathlib-data-bool-count} | List of Booleans | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/Count.html) |
+| :defterm[`Mathlib.Data.Bool.Set`]{#mod-mathlib-data-bool-set} | Booleans and set operations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/Set.html) |
+| :defterm[`Mathlib.Data.Bracket`]{#mod-mathlib-data-bracket} | Deprecated since 2026-09-30: superseded by `Algebra.Notation.Bracket` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bracket.html) |
+| :defterm[`Mathlib.Data.Bundle`]{#mod-mathlib-data-bundle} | Bundle | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bundle.html) |
+| :defterm[`Mathlib.Data.Countable.Basic`]{#mod-mathlib-data-countable-basic} | Deprecated since 2026-08-27: superseded by `Basic.Countable.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Countable/Basic.html) |
+| :defterm[`Mathlib.Data.Countable.Defs`]{#mod-mathlib-data-countable-defs} | Deprecated since 2026-08-27: superseded by `Basic.Countable.Defs` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Countable/Defs.html) |
+| :defterm[`Mathlib.Data.Countable.Small`]{#mod-mathlib-data-countable-small} | Deprecated since 2026-08-27: superseded by `Basic.Countable.Small` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Countable/Small.html) |
+| :defterm[`Mathlib.Data.Erased`]{#mod-mathlib-data-erased} | A type for VM-erased data | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Erased.html) |
+| :defterm[`Mathlib.Data.Finite.Card`]{#mod-mathlib-data-finite-card} | Deprecated since 2026-06-05: superseded by `SetTheory.Cardinal.NatCard` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Card.html) |
+| :defterm[`Mathlib.Data.Finite.Defs`]{#mod-mathlib-data-finite-defs} | Deprecated since 2026-08-27: superseded by `Basic.Finite.Defs` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Defs.html) |
+| :defterm[`Mathlib.Data.Finite.Perm`]{#mod-mathlib-data-finite-perm} | Properties of `Equiv.Perm` on `Finite` types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Perm.html) |
+| :defterm[`Mathlib.Data.Finite.Prod`]{#mod-mathlib-data-finite-prod} | Deprecated since 2026-08-27: superseded by `Basic.Finite.Prod` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Prod.html) |
+| :defterm[`Mathlib.Data.Finite.Set`]{#mod-mathlib-data-finite-set} | Deprecated since 2026-08-27: superseded by `Basic.Finite.Set` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Set.html) |
+| :defterm[`Mathlib.Data.Finite.Sigma`]{#mod-mathlib-data-finite-sigma} | Deprecated since 2026-08-27: superseded by `Basic.Finite.Sigma` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Sigma.html) |
+| :defterm[`Mathlib.Data.Finite.Sum`]{#mod-mathlib-data-finite-sum} | Deprecated since 2026-08-27: superseded by `Basic.Finite.Sum` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Sum.html) |
+| :defterm[`Mathlib.Data.Finite.Vector`]{#mod-mathlib-data-finite-vector} | Deprecated since 2026-08-21: superseded by `Data.Fintype.Vector` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Vector.html) |
+| :defterm[`Mathlib.Data.FunLike.Basic`]{#mod-mathlib-data-funlike-basic} | Deprecated since 2026-09-30: superseded by `Basic.FunLike.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Basic.html) |
+| :defterm[`Mathlib.Data.FunLike.Embedding`]{#mod-mathlib-data-funlike-embedding} | Deprecated since 2026-09-30: superseded by `Basic.FunLike.Embedding` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Embedding.html) |
+| :defterm[`Mathlib.Data.FunLike.Equiv`]{#mod-mathlib-data-funlike-equiv} | Deprecated since 2026-09-30: superseded by `Basic.FunLike.Equiv` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Equiv.html) |
+| :defterm[`Mathlib.Data.FunLike.Fintype`]{#mod-mathlib-data-funlike-fintype} | Finiteness of `DFunLike` types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Fintype.html) |
+| :defterm[`Mathlib.Data.FunLike.Graded`]{#mod-mathlib-data-funlike-graded} | Deprecated since 2026-09-30: superseded by `Algebra.GradedFunLike` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Graded.html) |
+| :defterm[`Mathlib.Data.FunLike.Group`]{#mod-mathlib-data-funlike-group} | Deprecated since 2026-09-30: superseded by `Algebra.Group.FunLike` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Group.html) |
+| :defterm[`Mathlib.Data.FunLike.IsApply`]{#mod-mathlib-data-funlike-isapply} | Deprecated since 2026-09-30: superseded by `Algebra.Group.IsApply` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/IsApply.html) |
+| :defterm[`Mathlib.Data.FunLike.Module`]{#mod-mathlib-data-funlike-module} | Deprecated since 2026-09-30: superseded by `Algebra.Module.FunLike` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Module.html) |
+| :defterm[`Mathlib.Data.FunLike.Ring`]{#mod-mathlib-data-funlike-ring} | Deprecated since 2026-09-30: superseded by `Algebra.Ring.FunLike` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Ring.html) |
+| :defterm[`Mathlib.Data.Opposite`]{#mod-mathlib-data-opposite} | Deprecated since 2026-09-30: superseded by `Basic.Opposite` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Opposite.html) |
+| :defterm[`Mathlib.Data.Option.Basic`]{#mod-mathlib-data-option-basic} | Option of a type | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Option/Basic.html) |
+| :defterm[`Mathlib.Data.Option.Defs`]{#mod-mathlib-data-option-defs} | Extra definitions on `Option` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Option/Defs.html) |
+| :defterm[`Mathlib.Data.Option.NAry`]{#mod-mathlib-data-option-nary} | Binary map of options | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Option/NAry.html) |
+| :defterm[`Mathlib.Data.Ordering.Basic`]{#mod-mathlib-data-ordering-basic} | Helper definitions and instances for `Ordering` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Ordering/Basic.html) |
+| :defterm[`Mathlib.Data.Ordering.Lemmas`]{#mod-mathlib-data-ordering-lemmas} | Some `Ordering` lemmas | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Ordering/Lemmas.html) |
+| :defterm[`Mathlib.Data.PEquiv`]{#mod-mathlib-data-pequiv} | Deprecated since 2026-09-30: superseded by `Basic.PEquiv` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PEquiv.html) |
+| :defterm[`Mathlib.Data.PFun`]{#mod-mathlib-data-pfun} | Partial functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PFun.html) |
+| :defterm[`Mathlib.Data.PSigma.Order`]{#mod-mathlib-data-psigma-order} | Deprecated since 2026-09-30: superseded by `Order.PSigma` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PSigma/Order.html) |
+| :defterm[`Mathlib.Data.Part`]{#mod-mathlib-data-part} | Partial values of a type | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Part.html) |
+| :defterm[`Mathlib.Data.Pi.Interval`]{#mod-mathlib-data-pi-interval} | Intervals in a pi type | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Pi/Interval.html) |
+| :defterm[`Mathlib.Data.Prod.Basic`]{#mod-mathlib-data-prod-basic} | Extra facts about `Prod` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/Basic.html) |
+| :defterm[`Mathlib.Data.Prod.Lex`]{#mod-mathlib-data-prod-lex} | Deprecated since 2026-09-30: superseded by `Order.Prod.Lex.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/Lex.html) |
+| :defterm[`Mathlib.Data.Prod.PProd`]{#mod-mathlib-data-prod-pprod} | Extra facts about `PProd` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/PProd.html) |
+| :defterm[`Mathlib.Data.Prod.TProd`]{#mod-mathlib-data-prod-tprod} | Finite products of types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/TProd.html) |
+| :defterm[`Mathlib.Data.Quot`]{#mod-mathlib-data-quot} | Quotient types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Quot.html) |
+| :defterm[`Mathlib.Data.Rel`]{#mod-mathlib-data-rel} | Deprecated since 2026-08-27: superseded by `Basic.Rel` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Rel.html) |
+| :defterm[`Mathlib.Data.Rel.Cover`]{#mod-mathlib-data-rel-cover} | Deprecated since 2026-08-27: superseded by `Basic.Rel.Cover` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Rel/Cover.html) |
+| :defterm[`Mathlib.Data.Rel.Separated`]{#mod-mathlib-data-rel-separated} | Deprecated since 2026-08-27: superseded by `Basic.Rel.Separated` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Rel/Separated.html) |
+| :defterm[`Mathlib.Data.SProd`]{#mod-mathlib-data-sprod} | Deprecated since 2026-09-30: superseded by `Basic.SProd` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SProd.html) |
+| :defterm[`Mathlib.Data.Set.Accumulate`]{#mod-mathlib-data-set-accumulate} | Deprecated since 2026-06-10: superseded by `Order.SetAccumulate` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Accumulate.html) |
+| :defterm[`Mathlib.Data.Set.Basic`]{#mod-mathlib-data-set-basic} | Basic properties of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Basic.html) |
+| :defterm[`Mathlib.Data.Set.BoolIndicator`]{#mod-mathlib-data-set-boolindicator} | Indicator function valued in bool | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/BoolIndicator.html) |
+| :defterm[`Mathlib.Data.Set.BooleanAlgebra`]{#mod-mathlib-data-set-booleanalgebra} | Sets are a complete atomic Boolean algebra. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/BooleanAlgebra.html) |
+| :defterm[`Mathlib.Data.Set.Card`]{#mod-mathlib-data-set-card} | Noncomputable Set Cardinality | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Card.html) |
+| :defterm[`Mathlib.Data.Set.Card.Arithmetic`]{#mod-mathlib-data-set-card-arithmetic} | Results using cardinal arithmetic | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Card/Arithmetic.html) |
+| :defterm[`Mathlib.Data.Set.CoeSort`]{#mod-mathlib-data-set-coesort} | Coercing sets to types. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/CoeSort.html) |
+| :defterm[`Mathlib.Data.Set.Constructions`]{#mod-mathlib-data-set-constructions} | Constructions involving sets of sets. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Constructions.html) |
+| :defterm[`Mathlib.Data.Set.Countable`]{#mod-mathlib-data-set-countable} | Countable sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Countable.html) |
+| :defterm[`Mathlib.Data.Set.Defs`]{#mod-mathlib-data-set-defs} | Sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Defs.html) |
+| :defterm[`Mathlib.Data.Set.Disjoint`]{#mod-mathlib-data-set-disjoint} | Theorems about the `Disjoint` relation on `Set`. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Disjoint.html) |
+| :defterm[`Mathlib.Data.Set.Dissipate`]{#mod-mathlib-data-set-dissipate} | Deprecated since 2026-06-10: superseded by `Order.SetDissipate` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Dissipate.html) |
+| :defterm[`Mathlib.Data.Set.Enumerate`]{#mod-mathlib-data-set-enumerate} | Set enumeration | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Enumerate.html) |
+| :defterm[`Mathlib.Data.Set.Equitable`]{#mod-mathlib-data-set-equitable} | Equitable functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Equitable.html) |
+| :defterm[`Mathlib.Data.Set.Finite.Basic`]{#mod-mathlib-data-set-finite-basic} | Finite sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Basic.html) |
+| :defterm[`Mathlib.Data.Set.Finite.Lattice`]{#mod-mathlib-data-set-finite-lattice} | Finiteness of unions and intersections | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Lattice.html) |
+| :defterm[`Mathlib.Data.Set.Finite.Lemmas`]{#mod-mathlib-data-set-finite-lemmas} | Lemmas on finiteness of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Lemmas.html) |
+| :defterm[`Mathlib.Data.Set.Finite.List`]{#mod-mathlib-data-set-finite-list} | Finiteness of sets of lists | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/List.html) |
+| :defterm[`Mathlib.Data.Set.Finite.Monad`]{#mod-mathlib-data-set-finite-monad} | Finiteness of the Set monad operations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Monad.html) |
+| :defterm[`Mathlib.Data.Set.Finite.Powerset`]{#mod-mathlib-data-set-finite-powerset} | Finiteness of the powerset of a finite set | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Powerset.html) |
+| :defterm[`Mathlib.Data.Set.Finite.Range`]{#mod-mathlib-data-set-finite-range} | Finiteness of `Set.range` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Range.html) |
+| :defterm[`Mathlib.Data.Set.FiniteExhaustion`]{#mod-mathlib-data-set-finiteexhaustion} | Finite Exhaustions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/FiniteExhaustion.html) |
+| :defterm[`Mathlib.Data.Set.Function`]{#mod-mathlib-data-set-function} | Functions over sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Function.html) |
+| :defterm[`Mathlib.Data.Set.Functor`]{#mod-mathlib-data-set-functor} | Functoriality of `Set` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Functor.html) |
+| :defterm[`Mathlib.Data.Set.Image`]{#mod-mathlib-data-set-image} | Images and preimages of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Image.html) |
+| :defterm[`Mathlib.Data.Set.Inclusion`]{#mod-mathlib-data-set-inclusion} | Lemmas about `inclusion`, the injection of subtypes induced by `⊆` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Inclusion.html) |
+| :defterm[`Mathlib.Data.Set.Insert`]{#mod-mathlib-data-set-insert} | Lemmas about insertion, singleton, and pairs | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Insert.html) |
+| :defterm[`Mathlib.Data.Set.Lattice`]{#mod-mathlib-data-set-lattice} | Deprecated since 2026-08-22: superseded by `Data.Set.Lattice.Bounded`, `Data.Set.Lattice.Disjoint`, `Data.Set.Lattice.Image`, `Data.Set.Lattice.Indexed`, `Data.Set.Lattice.Order` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice.html) |
+| :defterm[`Mathlib.Data.Set.Lattice.Bounded`]{#mod-mathlib-data-set-lattice-bounded} | Bounded and set-indexed unions and intersections | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Bounded.html) |
+| :defterm[`Mathlib.Data.Set.Lattice.Disjoint`]{#mod-mathlib-data-set-lattice-disjoint} | Disjoint indexed families of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Disjoint.html) |
+| :defterm[`Mathlib.Data.Set.Lattice.Image`]{#mod-mathlib-data-set-lattice-image} | The set lattice and (pre)images of functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Image.html) |
+| :defterm[`Mathlib.Data.Set.Lattice.Indexed`]{#mod-mathlib-data-set-lattice-indexed} | Indexed unions and intersections of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Indexed.html) |
+| :defterm[`Mathlib.Data.Set.Lattice.Order`]{#mod-mathlib-data-set-lattice-order} | Set unions, intersections, and order | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Order.html) |
+| :defterm[`Mathlib.Data.Set.List`]{#mod-mathlib-data-set-list} | Lemmas about `List`s and `Set.range` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/List.html) |
+| :defterm[`Mathlib.Data.Set.MemPartition`]{#mod-mathlib-data-set-mempartition} | Partitions based on membership of a sequence of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/MemPartition.html) |
+| :defterm[`Mathlib.Data.Set.Monotone`]{#mod-mathlib-data-set-monotone} | Monotone functions over sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Monotone.html) |
+| :defterm[`Mathlib.Data.Set.MulAntidiagonal`]{#mod-mathlib-data-set-mulantidiagonal} | Multiplication antidiagonal | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/MulAntidiagonal.html) |
+| :defterm[`Mathlib.Data.Set.NAry`]{#mod-mathlib-data-set-nary} | N-ary images of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/NAry.html) |
+| :defterm[`Mathlib.Data.Set.Notation`]{#mod-mathlib-data-set-notation} | Set Notation | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Notation.html) |
+| :defterm[`Mathlib.Data.Set.Operations`]{#mod-mathlib-data-set-operations} | Basic definitions about sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Operations.html) |
+| :defterm[`Mathlib.Data.Set.Opposite`]{#mod-mathlib-data-set-opposite} | The opposite of a set | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Opposite.html) |
+| :defterm[`Mathlib.Data.Set.Order`]{#mod-mathlib-data-set-order} | Order structures and monotonicity lemmas for `Set` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Order.html) |
+| :defterm[`Mathlib.Data.Set.Pairwise.Basic`]{#mod-mathlib-data-set-pairwise-basic} | Relations holding pairwise | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/Basic.html) |
+| :defterm[`Mathlib.Data.Set.Pairwise.Chain`]{#mod-mathlib-data-set-pairwise-chain} | Deprecated since 2026-09-30: superseded by `Order.Preorder.PairwiseChain` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/Chain.html) |
+| :defterm[`Mathlib.Data.Set.Pairwise.Lattice`]{#mod-mathlib-data-set-pairwise-lattice} | Relations holding pairwise | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/Lattice.html) |
+| :defterm[`Mathlib.Data.Set.Pairwise.List`]{#mod-mathlib-data-set-pairwise-list} | Translating pairwise relations on sets to lists | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/List.html) |
+| :defterm[`Mathlib.Data.Set.Piecewise`]{#mod-mathlib-data-set-piecewise} | Piecewise functions | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Piecewise.html) |
+| :defterm[`Mathlib.Data.Set.Pointwise.Support`]{#mod-mathlib-data-set-pointwise-support} | Support of a function composed with a scalar action | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pointwise/Support.html) |
+| :defterm[`Mathlib.Data.Set.PowersetCard`]{#mod-mathlib-data-set-powersetcard} | Combinations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/PowersetCard.html) |
+| :defterm[`Mathlib.Data.Set.Prod`]{#mod-mathlib-data-set-prod} | Sets in product and pi types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Prod.html) |
+| :defterm[`Mathlib.Data.Set.Restrict`]{#mod-mathlib-data-set-restrict} | Restrict the domain of a function to a set | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Restrict.html) |
+| :defterm[`Mathlib.Data.Set.SMulAntidiagonal`]{#mod-mathlib-data-set-smulantidiagonal} | Antidiagonal for scalar multiplication | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/SMulAntidiagonal.html) |
+| :defterm[`Mathlib.Data.Set.Semiring`]{#mod-mathlib-data-set-semiring} | Sets as a semiring under union | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Semiring.html) |
+| :defterm[`Mathlib.Data.Set.Sigma`]{#mod-mathlib-data-set-sigma} | Sets in sigma types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Sigma.html) |
+| :defterm[`Mathlib.Data.Set.Subset`]{#mod-mathlib-data-set-subset} | Sets in subtypes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Subset.html) |
+| :defterm[`Mathlib.Data.Set.Subsingleton`]{#mod-mathlib-data-set-subsingleton} | Subsingleton | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Subsingleton.html) |
+| :defterm[`Mathlib.Data.Set.Sups`]{#mod-mathlib-data-set-sups} | Set family operations | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Sups.html) |
+| :defterm[`Mathlib.Data.Set.SymmDiff`]{#mod-mathlib-data-set-symmdiff} | Symmetric differences of sets | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/SymmDiff.html) |
+| :defterm[`Mathlib.Data.Set.UnionLift`]{#mod-mathlib-data-set-unionlift} | Union lift | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/UnionLift.html) |
+| :defterm[`Mathlib.Data.SetLike.Basic`]{#mod-mathlib-data-setlike-basic} | Deprecated since 2026-09-30: superseded by `Basic.SetLike.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SetLike/Basic.html) |
+| :defterm[`Mathlib.Data.SetLike.Fintype`]{#mod-mathlib-data-setlike-fintype} | Set-like fintype | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SetLike/Fintype.html) |
+| :defterm[`Mathlib.Data.Setoid.Basic`]{#mod-mathlib-data-setoid-basic} | Deprecated since 2026-09-30: superseded by `Order.Setoid.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Setoid/Basic.html) |
+| :defterm[`Mathlib.Data.Setoid.Partition`]{#mod-mathlib-data-setoid-partition} | Deprecated since 2026-09-30: superseded by `Order.Setoid.Partition` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Setoid/Partition.html) |
+| :defterm[`Mathlib.Data.Setoid.Partition.Card`]{#mod-mathlib-data-setoid-partition-card} | Deprecated since 2026-09-30: superseded by `Order.Setoid.Partition.Card` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Setoid/Partition/Card.html) |
+| :defterm[`Mathlib.Data.Sigma.Basic`]{#mod-mathlib-data-sigma-basic} | Sigma types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Basic.html) |
+| :defterm[`Mathlib.Data.Sigma.Interval`]{#mod-mathlib-data-sigma-interval} | Finite intervals in a sigma type | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Interval.html) |
+| :defterm[`Mathlib.Data.Sigma.Lex`]{#mod-mathlib-data-sigma-lex} | Deprecated since 2026-09-30: superseded by `Order.Sigma.Lex` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Lex.html) |
+| :defterm[`Mathlib.Data.Sigma.Order`]{#mod-mathlib-data-sigma-order} | Deprecated since 2026-09-30: superseded by `Order.Sigma` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Order.html) |
+| :defterm[`Mathlib.Data.Sign.Basic`]{#mod-mathlib-data-sign-basic} | Deprecated since 2026-08-27: superseded by `Basic.Sign.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sign/Basic.html) |
+| :defterm[`Mathlib.Data.Sign.Defs`]{#mod-mathlib-data-sign-defs} | Deprecated since 2026-08-27: superseded by `Basic.Sign.Defs` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sign/Defs.html) |
+| :defterm[`Mathlib.Data.Subtype`]{#mod-mathlib-data-subtype} | Subtypes | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Subtype.html) |
+| :defterm[`Mathlib.Data.SubtypeNeLift`]{#mod-mathlib-data-subtypenelift} | Extending a function from the complement of a singleton | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SubtypeNeLift.html) |
+| :defterm[`Mathlib.Data.Sum.Basic`]{#mod-mathlib-data-sum-basic} | Additional lemmas about sum types | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Basic.html) |
+| :defterm[`Mathlib.Data.Sum.Interval`]{#mod-mathlib-data-sum-interval} | Finite intervals in a disjoint union | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Interval.html) |
+| :defterm[`Mathlib.Data.Sum.Lattice`]{#mod-mathlib-data-sum-lattice} | Deprecated since 2026-09-30: superseded by `Order.Sum.Lattice` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Lattice.html) |
+| :defterm[`Mathlib.Data.Sum.Order`]{#mod-mathlib-data-sum-order} | Deprecated since 2026-09-30: superseded by `Order.Sum.Order` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Order.html) |
+| :defterm[`Mathlib.Data.TwoPointing`]{#mod-mathlib-data-twopointing} | Deprecated since 2026-08-27: superseded by `Basic.TwoPointing` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/TwoPointing.html) |
+| :defterm[`Mathlib.Data.ULift`]{#mod-mathlib-data-ulift} | Extra lemmas about `ULift` and `PLift` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ULift.html) |

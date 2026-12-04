@@ -1,0 +1,1 @@
+The deeper distribution of primes, from Dirichlet's theorem to the :refterm[prime number]{#nat-prime} theorem, is the subject of the [number theory volume](../mathlib-number-theory/index.html). The modules of this thread treat primes, factorisations, [valuations](../mathlib-ring-theory/index.html#term-valuation) and Euler's totient function.

@@ -1,0 +1,1 @@
+The symmetric [group](../mathlib-algebra/index.html#term-group) is the starting point of the [group theory volume](../mathlib-group-theory/index.html), and the factorial is studied with the natural numbers in chapter 5. The modules of this thread construct :refterm[finite types]{#fintype} and count them.

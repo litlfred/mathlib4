@@ -1,0 +1,1 @@
+Induction on $n$. Multiplying the expansion of $(x + y)^n$ by $x + y$ and collecting the terms with $x^k y^{n + 1 - k}$ gives the coefficient $\binom{n}{k - 1} + \binom{n}{k}$, which is $\binom{n + 1}{k}$ by Pascal's rule. Commutativity of $x$ and $y$ is used to move factors of $x$ past factors of $y$.

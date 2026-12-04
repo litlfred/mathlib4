@@ -1,0 +1,1 @@
+The identity says that a nonzero number times its conjugate is a positive :refterm[real]{#real}, so dividing the conjugate by that real gives the inverse. Inversion by the conjugate is the method every student learns, and it explains why squared lengths of :refterm[complex numbers]{#complex} need no square roots.

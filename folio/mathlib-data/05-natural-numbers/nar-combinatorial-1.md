@@ -1,0 +1,1 @@
+Factorials and binomial coefficients connect the natural numbers with counting. The binomial coefficient $\binom{n}{k}$ counts the subsets of size $k$ of an $n$-element set, and it appears in the expansion of powers of a sum.

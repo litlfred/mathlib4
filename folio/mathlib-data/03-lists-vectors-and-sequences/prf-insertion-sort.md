@@ -1,0 +1,1 @@
+Insertion sort inserts the entries of $l$ one at a time into a sorted list, each at the first position where it is below the next entry. Inserting into a sorted list keeps it sorted, by totality and transitivity, and inserting $a$ into $l'$ gives a permutation of $a :: l'$. Induction on $l$ gives both claims.

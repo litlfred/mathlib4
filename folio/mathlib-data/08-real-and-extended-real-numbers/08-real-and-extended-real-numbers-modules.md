@@ -2,31 +2,31 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 
 | Module | Subject | Lean |
 |---|---|---|
-| `Mathlib.Data.ENNReal.Action` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Action.html) |
-| `Mathlib.Data.ENNReal.Basic` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Basic.html) |
-| `Mathlib.Data.ENNReal.BigOperators` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/BigOperators.html) |
-| `Mathlib.Data.ENNReal.Holder` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Holder.html) |
-| `Mathlib.Data.ENNReal.Inv` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Inv.html) |
-| `Mathlib.Data.ENNReal.Lemmas` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Lemmas.html) |
-| `Mathlib.Data.ENNReal.Operations` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Operations.html) |
-| `Mathlib.Data.ENNReal.Real` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Real.html) |
-| `Mathlib.Data.EReal.Basic` | The extended real numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/EReal/Basic.html) |
-| `Mathlib.Data.EReal.BigOperators` | Big operators on extended real numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/EReal/BigOperators.html) |
-| `Mathlib.Data.EReal.DedekindCut` | The Dedekind completion of the rationals | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/EReal/DedekindCut.html) |
-| `Mathlib.Data.EReal.Inv` | Absolute value, sign, inversion and division on extended real numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/EReal/Inv.html) |
-| `Mathlib.Data.EReal.Operations` | Addition, negation, subtraction and multiplication on extended real numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/EReal/Operations.html) |
-| `Mathlib.Data.FP.Basic` | Implementation of floating-point numbers (experimental). | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FP/Basic.html) |
-| `Mathlib.Data.NNReal.Basic` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/NNReal/Basic.html) |
-| `Mathlib.Data.NNReal.Defs` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/NNReal/Defs.html) |
-| `Mathlib.Data.NNReal.Star` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/NNReal/Star.html) |
-| `Mathlib.Data.Real.Archimedean` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Archimedean.html) |
-| `Mathlib.Data.Real.Basic` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Basic.html) |
-| `Mathlib.Data.Real.ConjExponents` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/ConjExponents.html) |
-| `Mathlib.Data.Real.ENatENNReal` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/ENatENNReal.html) |
-| `Mathlib.Data.Real.Embedding` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Embedding.html) |
-| `Mathlib.Data.Real.Hom` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Hom.html) |
-| `Mathlib.Data.Real.Pointwise` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Pointwise.html) |
-| `Mathlib.Data.Real.Sign` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Sign.html) |
-| `Mathlib.Data.Real.Sqrt` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Sqrt.html) |
-| `Mathlib.Data.Real.Star` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Star.html) |
-| `Mathlib.Data.Real.StarOrdered` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/StarOrdered.html) |
+| :defterm[`Mathlib.Data.ENNReal.Action`]{#mod-mathlib-data-ennreal-action} | Deprecated since 2026-08-27: superseded by `Basic.ENNReal.Action` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Action.html) |
+| :defterm[`Mathlib.Data.ENNReal.Basic`]{#mod-mathlib-data-ennreal-basic} | Deprecated since 2026-08-27: superseded by `Basic.ENNReal.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Basic.html) |
+| :defterm[`Mathlib.Data.ENNReal.BigOperators`]{#mod-mathlib-data-ennreal-bigoperators} | Deprecated since 2026-08-27: superseded by `Basic.ENNReal.BigOperators` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/BigOperators.html) |
+| :defterm[`Mathlib.Data.ENNReal.Holder`]{#mod-mathlib-data-ennreal-holder} | Deprecated since 2026-08-27: superseded by `Basic.ENNReal.Holder` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Holder.html) |
+| :defterm[`Mathlib.Data.ENNReal.Inv`]{#mod-mathlib-data-ennreal-inv} | Deprecated since 2026-08-27: superseded by `Basic.ENNReal.Inv` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Inv.html) |
+| :defterm[`Mathlib.Data.ENNReal.Lemmas`]{#mod-mathlib-data-ennreal-lemmas} | Deprecated since 2026-08-27: superseded by `Basic.ENNReal.Lemmas` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Lemmas.html) |
+| :defterm[`Mathlib.Data.ENNReal.Operations`]{#mod-mathlib-data-ennreal-operations} | Deprecated since 2026-08-27: superseded by `Basic.ENNReal.Operations` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Operations.html) |
+| :defterm[`Mathlib.Data.ENNReal.Real`]{#mod-mathlib-data-ennreal-real} | Deprecated since 2026-08-27: superseded by `Basic.ENNReal.Real` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENNReal/Real.html) |
+| :defterm[`Mathlib.Data.EReal.Basic`]{#mod-mathlib-data-ereal-basic} | The extended real numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/EReal/Basic.html) |
+| :defterm[`Mathlib.Data.EReal.BigOperators`]{#mod-mathlib-data-ereal-bigoperators} | Big operators on extended real numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/EReal/BigOperators.html) |
+| :defterm[`Mathlib.Data.EReal.DedekindCut`]{#mod-mathlib-data-ereal-dedekindcut} | The Dedekind completion of the rationals | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/EReal/DedekindCut.html) |
+| :defterm[`Mathlib.Data.EReal.Inv`]{#mod-mathlib-data-ereal-inv} | Absolute value, sign, inversion and division on extended real numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/EReal/Inv.html) |
+| :defterm[`Mathlib.Data.EReal.Operations`]{#mod-mathlib-data-ereal-operations} | Addition, negation, subtraction and multiplication on extended real numbers | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/EReal/Operations.html) |
+| :defterm[`Mathlib.Data.FP.Basic`]{#mod-mathlib-data-fp-basic} | Implementation of floating-point numbers (experimental). | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FP/Basic.html) |
+| :defterm[`Mathlib.Data.NNReal.Basic`]{#mod-mathlib-data-nnreal-basic} | Deprecated since 2026-08-27: superseded by `Basic.NNReal.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/NNReal/Basic.html) |
+| :defterm[`Mathlib.Data.NNReal.Defs`]{#mod-mathlib-data-nnreal-defs} | Deprecated since 2026-08-27: superseded by `Basic.NNReal.Defs` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/NNReal/Defs.html) |
+| :defterm[`Mathlib.Data.NNReal.Star`]{#mod-mathlib-data-nnreal-star} | Deprecated since 2026-08-27: superseded by `Basic.NNReal.Star` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/NNReal/Star.html) |
+| :defterm[`Mathlib.Data.Real.Archimedean`]{#mod-mathlib-data-real-archimedean} | Deprecated since 2026-05-29: superseded by `Algebra.Order.Archimedean.Real.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Archimedean.html) |
+| :defterm[`Mathlib.Data.Real.Basic`]{#mod-mathlib-data-real-basic} | Deprecated since 2026-08-27: superseded by `Basic.Real.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Basic.html) |
+| :defterm[`Mathlib.Data.Real.ConjExponents`]{#mod-mathlib-data-real-conjexponents} | Deprecated since 2026-08-27: superseded by `Basic.Real.ConjExponents` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/ConjExponents.html) |
+| :defterm[`Mathlib.Data.Real.ENatENNReal`]{#mod-mathlib-data-real-enatennreal} | Deprecated since 2026-08-27: superseded by `Basic.Real.ENatENNReal` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/ENatENNReal.html) |
+| :defterm[`Mathlib.Data.Real.Embedding`]{#mod-mathlib-data-real-embedding} | Deprecated since 2026-08-27: superseded by `Basic.Real.Embedding` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Embedding.html) |
+| :defterm[`Mathlib.Data.Real.Hom`]{#mod-mathlib-data-real-hom} | Deprecated since 2026-05-29: superseded by `Algebra.Order.Archimedean.Real.Hom` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Hom.html) |
+| :defterm[`Mathlib.Data.Real.Pointwise`]{#mod-mathlib-data-real-pointwise} | Deprecated since 2026-08-27: superseded by `Basic.Real.Pointwise` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Pointwise.html) |
+| :defterm[`Mathlib.Data.Real.Sign`]{#mod-mathlib-data-real-sign} | Deprecated since 2026-08-27: superseded by `Basic.Real.Sign` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Sign.html) |
+| :defterm[`Mathlib.Data.Real.Sqrt`]{#mod-mathlib-data-real-sqrt} | Deprecated since 2026-05-28 | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Sqrt.html) |
+| :defterm[`Mathlib.Data.Real.Star`]{#mod-mathlib-data-real-star} | Deprecated since 2026-08-27: superseded by `Basic.Real.Star` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/Star.html) |
+| :defterm[`Mathlib.Data.Real.StarOrdered`]{#mod-mathlib-data-real-starordered} | Deprecated since 2026-05-29: superseded by `Algebra.Order.Star.Real` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Real/StarOrdered.html) |

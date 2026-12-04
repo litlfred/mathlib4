@@ -1,10 +1,9 @@
-This chapter is part of *Sets and functions*. Its order of subjects follows Bourbaki, *Théorie des ensembles* (Hermann 1970; Springer 2006), chap. II, §1–§4.
+Every other library of Mathlib speaks the language of this chapter. A set of elements of a type $\alpha$ is a predicate on $\alpha$, so sets of the same type form a complete [Boolean algebra](../mathlib-order/index.html#term-boolean-algebra) under union, intersection and complement, and a function $f \colon \alpha \to \beta$ acts on sets by images and preimages. Beyond this algebra, two size conditions organise much of mathematics: finiteness, which supports induction by adding one element at a time, and countability, which is preserved by :refterm[countable]{#set-countable} unions and is the hypothesis of measure theory and of many diagonal arguments. This chapter states Cantor's theorem, which shows that sets of a type are strictly more numerous than its elements, the induction principle for :refterm[finite sets]{#finset}, the stability of countability under [countable](../mathlib-logic/index.html#term-countable) unions, inclusion and exclusion for the cardinality of sets, and the first isomorphism theorem for quotients of a type by the [kernel](../mathlib-probability/index.html#term-kernel) of a function.
 
-Its principal modules describe themselves as follows.
+**Key results.** [Cantor theorem](#thm:cantor); [Induction on finite sets](#thm:finite-induction); [Countable unions of countable sets](#thm:countable-union); [Inclusion and exclusion for two sets](#thm:encard-union); [The first isomorphism theorem for sets](#thm:first-isomorphism).
 
-- **Basic properties of sets** (`Mathlib.Data.Set.Basic`): Sets in Lean are homogeneous; all their elements have the same type.
-- **Noncomputable Set Cardinality** (`Mathlib.Data.Set.Card`): We define the cardinality of set `s` as a term `Set.encard s : ℕ∞` and a term `Set.ncard s : ℕ`.
-- **Functions over sets** (`Mathlib.Data.Set.Function`).
-- **Images and preimages of sets** (`Mathlib.Data.Set.Image`): * `preimage f t : Set α` : the preimage f⁻¹(t) (written `f ⁻¹' t` in Lean) of a subset of β.
+This chapter is part of *Sets and functions*. Its order of subjects follows *Théorie des ensembles* \cite[chap. II, §1–§4]{bourbaki-ens,bourbaki-sets-en}.
+
+It follows 5 threads in turn: [sets and their algebra](#sec:01-sets-sets), [finite and countable sets](#sec:01-sets-size), [relations and quotients](#sec:01-sets-quotients), [type constructors](#sec:01-sets-types) and [function-like and set-like structures](#sec:01-sets-funlike). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 125 modules of `Mathlib.Data`, listed with links to their Lean documentation at the end of the chapter.

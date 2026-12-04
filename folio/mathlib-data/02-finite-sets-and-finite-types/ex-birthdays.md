@@ -1,0 +1,1 @@
+Among any $367$ people two share a birthday, by the pigeonhole principle applied to the map from people to the $366$ possible dates. A less obvious instance: among any $n + 1$ integers chosen from $\{1, \dots, 2n\}$ two are consecutive, since the $n$ pairs $\{2k - 1, 2k\}$ serve as pigeonholes.

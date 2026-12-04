@@ -1,0 +1,1 @@
+Bézout's identity gives integers $u, v$ with $un + vm = 1$. Then $k = a v m + b u n$ is congruent to $a$ modulo $n$ and to $b$ modulo $m$, and reducing modulo $mn$ gives a natural number. If $k$ and $k'$ both work, then $m$ and $n$ divide $k - k'$, hence so does $mn$ because they are coprime. Mathlib constructs $k$ by the extended Euclidean algorithm, so it is computable.

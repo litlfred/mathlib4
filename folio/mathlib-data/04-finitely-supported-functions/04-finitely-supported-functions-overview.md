@@ -1,10 +1,9 @@
-This chapter is part of *Sets and functions*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. II, §1, no. 11 (direct sums).
+Many objects of algebra are functions that vanish at all but finitely many points: a [polynomial](../mathlib-algebra/index.html#term-polynomial) is a function from exponents to coefficients, a monomial in several variables is a function from variables to exponents, and an element of a free [module](../mathlib-algebra/index.html#term-module) is a function from a [basis](../mathlib-linear-algebra/index.html#term-basis) to scalars. Mathlib represents them uniformly as :refterm[finitely supported functions]{#finsupp} $\alpha \to_0 M$, which store their :refterm[finite]{#set-finite} support so that sums over the support make sense. This chapter introduces them and their dependent version, proves the induction principle that builds every such function from single nonzero values, shows that sums over the support are additive when the summand is, identifies finitely supported functions on a :refterm[finite type]{#fintype} with all functions, and records that the lexicographic order on them is well founded, the fact behind the termination of the division algorithm for monomial orders.
 
-Its principal modules describe themselves as follows.
+**Key results.** [Induction on finitely supported functions](#thm:finsupp-induction); [Sums over the support are additive](#thm:sum-add-index); [On a finite type every function is finitely supported](#thm:equiv-fun-on-finite); [The lexicographic order is well founded](#thm:lex-well-founded).
 
-- **Dependent functions with finite support** (`Mathlib.Data.DFinsupp.BigOperators`): For a non-dependent version see `Mathlib/Data/Finsupp/Defs.lean`.
-- **Dependent functions with finite support** (`Mathlib.Data.DFinsupp.Defs`): For a non-dependent version see `Mathlib/Data/Finsupp/Defs.lean`.
-- **Miscellaneous definitions, lemmas, and constructions using finsupp** (`Mathlib.Data.Finsupp.Basic`): * `Finsupp.graph`: the finset of input and output pairs with non-zero outputs.
-- **Type of functions with finite support** (`Mathlib.Data.Finsupp.Defs`): For any type `α` and any type `M` with zero, we define the type `Finsupp α M` (notation: `α →₀ M`) of finitely supported functions from `α` to `M`, i.e.
+This chapter is part of *Sets and functions*. Its order of subjects follows *Algèbre* \cite[chap. II, §1, no. 11 (direct sums)]{bourbaki-alg,bourbaki-algebra-en}.
+
+It follows 3 threads in turn: [finitely supported functions](#sec:04-finitely-supported-functions-finsupp), [dependent finitely supported functions](#sec:04-finitely-supported-functions-dfinsupp) and [orders on finitely supported functions](#sec:04-finitely-supported-functions-orders). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 45 modules of `Mathlib.Data`, listed with links to their Lean documentation at the end of the chapter.

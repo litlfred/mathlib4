@@ -1,0 +1,1 @@
+If $x = q^2$, write $q = c/d$ in lowest terms. Then $c^2$ and $d^2$ are coprime, so $x$ in lowest terms is $c^2/d^2$, and the integer square roots of numerator and denominator are $|c|$ and $d$; hence $\operatorname{sqrt}(x) = |q|$ and its square is $x$. The converse holds with $q = \operatorname{sqrt}(x)$.

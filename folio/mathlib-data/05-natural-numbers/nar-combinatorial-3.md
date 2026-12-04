@@ -1,0 +1,1 @@
+The modules of this thread treat factorials, binomial and multinomial coefficients, Fibonacci numbers and [representations](../mathlib-representation-theory/index.html#term-representation) of numbers in a base.

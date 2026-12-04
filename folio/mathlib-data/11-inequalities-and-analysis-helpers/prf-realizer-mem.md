@@ -1,0 +1,1 @@
+The :refterm[realizer]{#filter-realizer} is a [filter](../mathlib-order/index.html#term-filter) [basis](../mathlib-linear-algebra/index.html#term-basis) whose generated filter is $f$, and the sets of the generated filter are exactly the supersets of basis sets. Mathlib proves the statement by substituting the definition of $f$, after which the two sides are equal by definition.

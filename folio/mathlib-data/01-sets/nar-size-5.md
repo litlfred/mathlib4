@@ -1,0 +1,1 @@
+The proof reduces the union to the image of a dependent pair type and encodes pairs of natural numbers by one natural number. A first application shows that the rational numbers are :refterm[countable]{#set-countable}, as are the algebraic numbers.

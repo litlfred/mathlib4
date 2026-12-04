@@ -1,0 +1,1 @@
+Matrices encode linear maps between free [modules](../mathlib-algebra/index.html#term-module) in coordinates. Mathlib defines a :refterm[matrix]{#matrix} as a function of a row and a column index, with arbitrary :refterm[finite]{#set-finite} index types, so that block decompositions and reindexings are as natural as the usual numbering.

@@ -1,0 +1,1 @@
+Fermat's theorem describes every nonzero residue as a root of $X^{p - 1} - 1$. Multiplying all these roots together gives a closed formula for $(p - 1)!$ modulo $p$, discovered by Wilson and proved by Lagrange.

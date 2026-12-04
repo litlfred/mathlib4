@@ -1,0 +1,1 @@
+For $x = 2 = 2/1$, the integer square roots are $\lfloor \sqrt 2 \rfloor = 1$ and $1$, so $\operatorname{sqrt}(2) = 1$ and $1 \cdot 1 \neq 2$. By the criterion, $2$ is not the square of a rational number. The argument is a :refterm[finite]{#set-finite} computation, so `decide` can check the same statement in Lean.

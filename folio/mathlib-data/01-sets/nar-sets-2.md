@@ -1,0 +1,1 @@
+Because sets of elements of $\alpha$ are functions from $\alpha$ to propositions, unions and intersections are computed pointwise, and every law of [Boolean algebra](../mathlib-order/index.html#term-boolean-algebra) is inherited from logic. The first theorem that is not a law of Boolean algebra compares the size of a type with the size of its sets.

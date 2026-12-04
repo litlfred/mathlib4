@@ -1,0 +1,1 @@
+Beyond inversion, the squared length has a second key property that links the geometry of the plane with arithmetic. The squared length is multiplicative, a fact equivalent to an identity among sums of two squares known to Diophantus and Brahmagupta.

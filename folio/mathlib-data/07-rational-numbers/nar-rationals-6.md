@@ -1,0 +1,1 @@
+Some questions about rationals can be settled by computation. Whether a rational number is a square is one of them, and Mathlib gives a test using integer square roots of the numerator and denominator.

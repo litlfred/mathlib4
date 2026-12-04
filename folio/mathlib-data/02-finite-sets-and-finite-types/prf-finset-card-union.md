@@ -1,0 +1,1 @@
+Induction on $s$ by inserting one element at a time. For $s = \varnothing$ both sides equal $|t|$. Inserting an element $a \notin s$ adds one to $|s|$; if $a \in t$ it adds one to $|s \cap t|$ and nothing to $|s \cup t|$, and otherwise it adds one to $|s \cup t|$ and nothing to $|s \cap t|$. In both cases the two sides increase by one.

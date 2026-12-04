@@ -1,0 +1,1 @@
+The identification of :refterm[multisets]{#multiset} with lists up to permutation is proved in chapter 3. The modules of this thread develop multisets, from insertion and multiplicities to folds, products and orders on them.

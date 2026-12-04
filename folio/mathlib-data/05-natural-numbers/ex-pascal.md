@@ -1,0 +1,1 @@
+Setting $x = y = 1$ in the binomial theorem gives $\sum_k \binom{n}{k} = 2^n$, the count of subsets of an $n$-element set from chapter 2, split by size. For $n = 4$ the coefficients are $1, 4, 6, 4, 1$, and they sum to $16$.

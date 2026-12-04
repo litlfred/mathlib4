@@ -1,0 +1,1 @@
+Insertion sort applied to $[3, 1, 2]$ with the usual order on $\mathbb N$ first sorts $[1, 2]$ to $[1, 2]$, then inserts $3$ after both entries, giving $[1, 2, 3]$. The result is sorted and has the same counts as the input, so by the counting criterion it is a permutation of $[3, 1, 2]$.

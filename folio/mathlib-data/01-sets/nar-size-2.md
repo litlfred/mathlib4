@@ -1,0 +1,1 @@
+The usefulness of finiteness lies in an induction principle. Every :refterm[finite set]{#finset} is built from the empty set by inserting new elements one at a time, so a property preserved by insertion holds for all of them.

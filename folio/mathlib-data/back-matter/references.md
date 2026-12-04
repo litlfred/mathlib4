@@ -1,0 +1,7 @@
+- N. Bourbaki, *Théorie des ensembles*. Hermann 1970; Springer 2006.
+- N. Bourbaki, *Algèbre*, chapitres I à III. Hermann 1970; Springer 2007.
+- G. H. Hardy and E. M. Wright, *An Introduction to the Theory of Numbers*, sixth edition. Oxford University Press 2008.
+- D. E. Knuth, *The Art of Computer Programming*, volume 3: *Sorting and Searching*, second edition. Addison-Wesley 1998.
+- C. Okasaki, *Purely Functional Data Structures*. Cambridge University Press 1998.
+- W. Rudin, *Principles of Mathematical Analysis*, third edition. McGraw-Hill 1976.
+- The mathlib Community, The Lean mathematical library. *CPP 2020*, 367–381.

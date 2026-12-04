@@ -1,0 +1,1 @@
+Lists have no fixed length, and many constructions need one. Vectors carry their length in their type, trees organise data hierarchically, and strings and machine integers connect the library with programming. Several of these structures are studied for their complexity in the [computability volume](../mathlib-computability/index.html). The modules of this thread develop them.

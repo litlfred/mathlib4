@@ -1,0 +1,1 @@
+:refterm[Dependent finitely supported functions]{#dfinsupp} are the direct sums of the [algebra volume](../mathlib-algebra/index.html) and of the theory of graded [rings](../mathlib-algebra/index.html#term-ring). The modules of this thread develop them in parallel with the non-dependent case.

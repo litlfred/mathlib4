@@ -1,0 +1,1 @@
+In the sum $\sum_j \operatorname{diag}(d)_{ij} \operatorname{diag}(e)_{jk}$ only the term $j = i$ can be nonzero, and it is nonzero only if also $j = k$. So the product is diagonal with entry $d_i e_i$ at $(i, i)$.

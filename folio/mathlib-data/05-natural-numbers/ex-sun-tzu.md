@@ -1,0 +1,1 @@
+Find a number that leaves remainder $2$ on division by $3$, remainder $3$ on division by $5$ and remainder $2$ on division by $7$. Applying the Chinese remainder theorem twice gives the answer $23$, unique modulo $105$. The problem appears in the *Sunzi Suanjing*, written between the third and fifth centuries.

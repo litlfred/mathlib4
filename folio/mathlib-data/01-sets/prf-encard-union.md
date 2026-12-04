@@ -1,0 +1,1 @@
+If $s$ or $t$ is infinite, both sides are $\infty$. Otherwise $s \cup t$ is the disjoint union of $s$ and $t \setminus s$, and $t$ is the disjoint union of $s \cap t$ and $t \setminus s$, so $|s \cup t| = |s| + |t \setminus s|$ and $|t| = |s \cap t| + |t \setminus s|$. Adding $|s \cap t|$ to the first equation and substituting the second gives the formula.

@@ -1,0 +1,1 @@
+The $(i, k)$ entry of either side is the double sum $\sum_{j} \sum_{j'} A_{ij} B_{jj'} C_{j'k}$, taken in one order or the other. Distributivity moves the outer factor inside each sum, associativity of multiplication in $\alpha$ regroups the products, and :refterm[finite]{#set-finite} sums can be exchanged.

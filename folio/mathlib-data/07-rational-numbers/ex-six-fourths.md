@@ -1,0 +1,1 @@
+The fraction $6/4$ is stored as the rational number with numerator $3$ and denominator $2$, and $-6/4$ as numerator $-3$, denominator $2$. The fractions $6/4$ and $9/6$ therefore produce literally the same structure, which is why equality of rational numbers can be decided by comparing two pairs of integers.

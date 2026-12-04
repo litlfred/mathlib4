@@ -1,0 +1,1 @@
+Since $5 = |2 + i|^2$ and $13 = |3 + 2i|^2$, multiplicativity gives $65 = |(2 + i)(3 + 2i)|^2 = |4 + 7i|^2 = 16 + 49$. The same identity shows that the integers that are sums of two squares are closed under multiplication, a fact used for Fermat's two-squares theorem in the [number theory volume](../mathlib-number-theory/index.html).

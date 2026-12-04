@@ -1,0 +1,3 @@
+:refterm[`Analysis.Filter`]{#mod-mathlib-data-analysis-filter} defines :refterm[realizers]{#filter-realizer} of [filters](../mathlib-order/index.html#term-filter), explicit filter bases indexed by a type, with constructors for principal filters, maps, products and the filter `atTop`, and the transfer of convergence statements to them. :refterm[`Analysis.Topology`]{#mod-mathlib-data-analysis-topology} defines realizers of topologies by bases of open sets and expresses openness, closedness, neighbourhoods and continuity in terms of them.
+
+Judging by what these modules import, this part draws on the [Topology](../mathlib-topology/index.html#chap:front-matter), [Order](../mathlib-order/index.html#chap:front-matter) volumes.

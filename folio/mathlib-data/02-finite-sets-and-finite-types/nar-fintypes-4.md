@@ -1,0 +1,1 @@
+The bijections of a :refterm[finite type]{#fintype} to itself form its symmetric [group](../mathlib-algebra/index.html#term-group), whose order is the next count. It is proved by enumerating :refterm[permutations]{#list-perm} of a list, a construction of chapter 3.
