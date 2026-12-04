@@ -1,1 +1,1 @@
-The rational numbers are the field of fractions of the integers. Lean represents each rational by a single canonical fraction, so that equality is decided by comparing integers and arithmetic is computable.
+The rational numbers are the [field](../mathlib-algebra/index.html#term-field) of fractions of the integers. Lean represents each rational by a single canonical fraction, so that equality is decided by comparing integers and arithmetic is computable.

@@ -1,1 +1,1 @@
-Contrast this with the :refterm[complex numbers]{#complex}, which have uncountably many field automorphisms. The :refterm[real numbers]{#real} are also large in the sense of cardinality, being as numerous as the subsets of the natural numbers.
+Contrast this with the :refterm[complex numbers]{#complex}, which have uncountably many [field](../mathlib-algebra/index.html#term-field) automorphisms. The :refterm[real numbers]{#real} are also large in the sense of cardinality, being as numerous as the subsets of the natural numbers.

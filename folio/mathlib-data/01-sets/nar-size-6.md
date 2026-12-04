@@ -1,1 +1,1 @@
-For :refterm[finite sets]{#finset} one wants more than finiteness: one wants to count. Mathlib measures every set by an extended natural number, equal to infinity for infinite sets, so that counting formulas can be stated without finiteness hypotheses.
+For :refterm[finite sets]{#finset} one wants more than finiteness: one wants to count. Mathlib [measures](../mathlib-measure-theory/index.html#term-measure) every set by an extended natural number, equal to infinity for infinite sets, so that counting formulas can be stated without finiteness hypotheses.
