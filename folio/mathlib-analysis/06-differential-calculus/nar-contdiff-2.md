@@ -1,0 +1,1 @@
+The remainder bound shows how fast Taylor [polynomials](../mathlib-algebra/index.html#term-polynomial) converge when the derivatives are under control, as for the exponential function in the example, where every derivative is bounded on an interval and the error term therefore shrinks like /(n+1)!$.

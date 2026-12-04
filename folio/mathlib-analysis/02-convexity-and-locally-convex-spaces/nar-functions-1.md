@@ -1,0 +1,1 @@
+Convex functions are the functions lying below their chords. The defining inequality involves only two points, but iterating it gives the version for any finite weighted average, which is Jensen's inequality.

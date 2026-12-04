@@ -1,0 +1,1 @@
+Agreement with the Lebesgue integral makes box integrals a compatible extension of measure theory. Their advantage is the divergence theorem, which holds with weaker hypotheses than in the Lebesgue setting.

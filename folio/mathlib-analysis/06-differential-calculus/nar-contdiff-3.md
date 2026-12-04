@@ -1,0 +1,1 @@
+Smoothness classes $C^n$ organise these higher derivatives, and :refterm[analytic functions]{#analytic-at} in chapter 7 are the case where Taylor series converge. The modules below define iterated derivatives, Faà di Bruno's formula and bump functions.

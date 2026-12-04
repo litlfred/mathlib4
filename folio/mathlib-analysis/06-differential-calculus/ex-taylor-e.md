@@ -1,0 +1,1 @@
+For $f = \exp$, $x_0 = 0$, $x = 1$, $n = 4$: $P_4(1) = 1 + 1 + \frac12 + \frac16 + \frac1{24} = 2.708\overline{3}$, and the remainder $\frac{e^\xi}{120}$ with $0 < \xi < 1$ lies between $1/120 \approx 0.0083$ and $e/120 < 0.0227$. Indeed $e \approx 2.71828$, about $0.0099$ above $P_4(1)$.

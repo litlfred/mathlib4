@@ -1,0 +1,1 @@
+A norm on a [group](../mathlib-algebra/index.html#term-group) is not yet enough for linear analysis: one also wants scalars, and the norm should scale with them. Asking for that compatibility gives the central object of the volume, the :refterm[normed space]{#normed-space}.

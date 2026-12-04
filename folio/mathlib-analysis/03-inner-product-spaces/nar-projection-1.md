@@ -1,0 +1,1 @@
+The decisive property of complete inner-product spaces is geometric: from any point there is a closest point in a closed convex set. The proof uses the parallelogram law to show that a minimising sequence is Cauchy.

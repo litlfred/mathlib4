@@ -1,0 +1,6 @@
+import { prose } from "../../schema/builders";
+
+export default prose({
+  "label": "prose:09-elementary-and-special-functions-nar-trig-2",
+  "uses": []
+});

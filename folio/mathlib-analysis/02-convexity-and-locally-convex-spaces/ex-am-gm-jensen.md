@@ -1,0 +1,1 @@
+Apply Jensen to the convex function $-\log$ on $(0,\infty)$ with equal weights $1/n$: $-\log\frac{x_1 + \cdots + x_n}{n} \leq -\frac1n \sum \log x_i$, that is $\sqrt[n]{x_1 \cdots x_n} \leq \frac{x_1 + \cdots + x_n}{n}$. Mathlib states the weighted form as `Real.geom_mean_le_arith_mean_weighted`. For $x = (1, 4)$: $\sqrt{4} = 2 \leq 5/2$.

@@ -1,0 +1,1 @@
+Take $f = 1$, $c = 0$, $R = 1$, $w = 0$: the formula reads $1 = \frac{1}{2\pi i}\oint_{|z|=1} \frac{dz}{z}$, so $\oint dz/z = 2\pi i$. Directly, with $z = e^{i\theta}$, $dz/z = i\,d\theta$ and $\int_0^{2\pi} i\,d\theta = 2\pi i$.
