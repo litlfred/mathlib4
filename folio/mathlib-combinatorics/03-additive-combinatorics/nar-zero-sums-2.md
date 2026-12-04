@@ -1,1 +1,1 @@
-Arithmetic progressions with a common difference attain the bound, and subgroups show why the prime order is needed, as the example explains. Chapter 6 gives a second proof of the theorem with polynomials.
+Arithmetic progressions with a common difference attain the bound, and [subgroups](../mathlib-group-theory/index.html#term-subgroup) show why the prime order is needed, as the example explains. Chapter 6 gives a second proof of the theorem with [polynomials](../mathlib-algebra/index.html#term-polynomial).

@@ -4,4 +4,4 @@
 
 **The sunflower conjecture.** Erdős and Rado conjectured that every family of more than $C^k$ sets of size $k$ contains three sets with pairwise equal intersections. The 2019 bound of Alweiss, Lovett, Wu and Zhang, about $(\log k)^{k}$, is still superexponential.
 
-**Rota's basis conjecture.** For $n$ bases of an $n$-dimensional vector space, Rota conjectured that the $n^2$ vectors can be arranged in an $n \times n$ grid whose rows are the given bases and whose columns are also bases. It is open for general matroids and for vector spaces in general.
+**Rota's [basis](../mathlib-linear-algebra/index.html#term-basis) conjecture.** For $n$ bases of an $n$-dimensional vector space, Rota conjectured that the $n^2$ vectors can be arranged in an $n \times n$ grid whose rows are the given bases and whose columns are also bases. It is open for general :refterm[matroids]{#matroid} and for vector spaces in general.

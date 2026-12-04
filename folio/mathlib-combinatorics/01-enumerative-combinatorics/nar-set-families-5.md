@@ -1,1 +1,1 @@
-Families closed under subsets, such as the independent sets of a graph, are positively correlated: knowing that a random set belongs to one such family makes it more likely to belong to another. The Harris–Kleitman inequality makes this precise.
+Families closed under subsets, such as the [independent](../mathlib-probability/index.html#term-independent) sets of a graph, are positively correlated: knowing that a random set belongs to one such family makes it more likely to belong to another. The Harris–Kleitman inequality makes this precise.

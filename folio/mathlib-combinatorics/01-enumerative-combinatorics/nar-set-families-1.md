@@ -1,1 +1,1 @@
-Extremal set theory asks how large a family of subsets of an $n$-element set can be when it avoids a forbidden configuration. The simplest restriction is that no member contains another, and the answer is the largest layer of the Boolean lattice.
+Extremal set theory asks how large a family of subsets of an $n$-element set can be when it avoids a forbidden configuration. The simplest restriction is that no member contains another, and the answer is the largest layer of the Boolean [lattice](../mathlib-order/index.html#term-lattice).

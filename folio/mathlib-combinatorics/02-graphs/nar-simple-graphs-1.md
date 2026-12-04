@@ -1,1 +1,1 @@
-A simple graph is the most basic combinatorial structure that records relations between objects, without loops and without multiple edges. Mathlib defines it as a relation, which makes the set of graphs on a fixed vertex type into a complete lattice.
+A :refterm[simple graph]{#simple-graph} is the most basic combinatorial structure that records relations between objects, without loops and without multiple edges. Mathlib defines it as a relation, which makes the set of graphs on a fixed vertex type into a [complete lattice](../mathlib-order/index.html#term-complete-lattice).
