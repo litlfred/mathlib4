@@ -15,7 +15,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.LinearAlgebra.Matrix.Bilinear` | Bundled versions of multiplication for matrices | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Bilinear.html) |
 | `Mathlib.LinearAlgebra.Matrix.BilinearForm` | Bilinear form | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/BilinearForm.html) |
 | `Mathlib.LinearAlgebra.Matrix.Block` | Block matrices and their determinant | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Block.html) |
-| `Mathlib.LinearAlgebra.Matrix.Cartan` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Cartan.html) |
+| `Mathlib.LinearAlgebra.Matrix.Cartan` | Deprecated since 2026-09-08: superseded by `LinearAlgebra.Matrix.Cartan.Basic` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Cartan.html) |
 | `Mathlib.LinearAlgebra.Matrix.Cartan.Basic` | Cartan matrices | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Cartan/Basic.html) |
 | `Mathlib.LinearAlgebra.Matrix.Cartan.Realisation` | Realisations of Cartan Matrices | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/Cartan/Realisation.html) |
 | `Mathlib.LinearAlgebra.Matrix.CharP` | Matrices in prime characteristic | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/LinearAlgebra/Matrix/CharP.html) |
