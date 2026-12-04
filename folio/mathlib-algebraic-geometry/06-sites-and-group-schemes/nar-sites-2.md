@@ -1,1 +1,1 @@
-Since :refterm[schemes]{#scheme} are fpqc sheaves, morphisms can be constructed locally in the fpqc topology and glued. Equivalently, a faithfully flat quasi-compact morphism is a quotient map in the category of schemes.
+Since :refterm[schemes]{#scheme} are fpqc sheaves, morphisms can be constructed locally in the fpqc topology and glued. Equivalently, a faithfully flat quasi-compact morphism is a quotient map in the [category](../mathlib-category-theory/index.html#term-category) of schemes.
