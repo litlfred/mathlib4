@@ -1,0 +1,1 @@
+Every structure in group theory is studied through its substructures, and the basic one is a subgroup: a subset containing the identity and closed under multiplication and inverses. Mathlib defines it as a bundled structure over a group, so that the lattice of subgroups comes with intersections, joins and closures.

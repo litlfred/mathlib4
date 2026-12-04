@@ -1,0 +1,1 @@
+For noncommutative monoids fractions written on the left and on the right differ, and a localisation exists when every right fraction can be rewritten as a left fraction. The modules of this thread define such Ore sets and construct the localisation at them, which in the ring setting gives division rings of fractions of noncommutative domains.

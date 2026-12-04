@@ -1,0 +1,1 @@
+The kernel is normal because $\varphi(gkg^{-1}) = \varphi(g)\varphi(g)^{-1} = 1$ for $k \in \ker\varphi$. The map $g \ker\varphi \mapsto \varphi(g)$ is well defined and injective since $\varphi(g) = \varphi(g')$ exactly when $g^{-1}g' \in \ker\varphi$, it is a homomorphism because $\varphi$ is, and it is surjective onto the image by construction.

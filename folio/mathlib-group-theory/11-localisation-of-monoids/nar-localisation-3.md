@@ -1,0 +1,1 @@
+Localising at the whole monoid gives the Grothendieck group, the universal group receiving the monoid. For cancellative monoids nothing is lost in the passage, and the monoid embeds in its Grothendieck group.

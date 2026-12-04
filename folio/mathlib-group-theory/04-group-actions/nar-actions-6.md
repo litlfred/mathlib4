@@ -1,0 +1,1 @@
+The class equation is the starting point for the theory of $p$-groups in chapter 5, where it shows that a $p$-group has a nontrivial centre. The modules of this thread define actions, orbits and stabilisers, prove these counting results and treat fixed-point-free automorphisms.

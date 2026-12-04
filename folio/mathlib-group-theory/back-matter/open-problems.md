@@ -1,0 +1,5 @@
+**The classification of finite simple groups.** Every finite simple group is cyclic of prime order, alternating, of Lie type, or one of $26$ sporadic groups. The proof occupies tens of thousands of pages and its formalisation is far beyond the library; the Feit–Thompson odd order theorem, one of its first steps, has been formalised in Coq, and chapters 3, 5 and 10 contain the beginnings of the theory it uses.
+
+**The inverse Galois problem.** It is unknown whether every finite group is the Galois group of an extension of $\mathbb{Q}$. It is known for solvable groups by Shafarevich, for symmetric and alternating groups and for many simple groups, but not in general.
+
+**Burnside problems.** A finitely generated group in which every element satisfies $x^n = 1$ can be infinite, as Novikov and Adian showed for large odd $n$. Whether there are only finitely many finite such groups for given $n$ and number of generators is the restricted Burnside problem, solved by Zelmanov; whether the free Burnside group of exponent $5$ on two generators is finite is still open.

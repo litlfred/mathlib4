@@ -1,0 +1,1 @@
+Appending or removing one letter changes the length by at most one. It cannot leave it unchanged, because the map $s_i \mapsto -1$ extends to a homomorphism $W \to \{\pm 1\}$, the defining relations having even length, and it sends $w$ to $(-1)^{\ell(w)}$; so $\ell(w)$ and $\ell(ws_i)$ have different parities.

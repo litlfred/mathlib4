@@ -1,0 +1,1 @@
+Goursat's lemma is used for instance to show that a subgroup of a product of simple groups surjecting onto both factors is a product or a graph. The modules of this thread define quotients and prove these theorems and finiteness criteria.

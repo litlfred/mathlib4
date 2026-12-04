@@ -1,0 +1,1 @@
+Groups of prime order are the composition factors of solvable groups, so a finite group is solvable exactly when all its simple pieces are of this kind. The modules of this thread develop cyclic groups and their subgroups, virtually cyclic groups and Z-groups.

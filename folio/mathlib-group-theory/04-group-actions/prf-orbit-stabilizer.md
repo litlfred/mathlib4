@@ -1,0 +1,1 @@
+The map $g \mapsto g \cdot x$ is constant on left cosets of $G_x$ and distinguishes different cosets, since $g \cdot x = h \cdot x$ exactly when $h^{-1}g \in G_x$. So it induces a bijection $G/G_x \to G \cdot x$, and Lagrange's theorem gives $|G| = [G : G_x] \cdot |G_x|$.

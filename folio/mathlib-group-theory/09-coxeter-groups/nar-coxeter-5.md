@@ -1,0 +1,1 @@
+Descents organise induction on length in Coxeter groups, as in the proof of the exchange condition and the definition of the Bruhat order. In the infinite dihedral group each element has a single descent, as the example shows.

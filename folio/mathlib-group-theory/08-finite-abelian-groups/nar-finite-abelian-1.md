@@ -1,0 +1,1 @@
+Finite commutative groups admit a complete classification, which is a special case of the structure theorem for finitely generated modules over a principal ideal domain in the [linear algebra volume](../mathlib-linear-algebra/index.html). Every such group is a product of cyclic groups of prime-power order.

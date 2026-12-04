@@ -1,0 +1,1 @@
+Take $G'$ and $H'$ to be the projections of $I$, and $M$ and $N$ the sets of $g$ with $(g, 1) \in I$ and of $h$ with $(1, h) \in I$. These are normal in the projections because conjugating $(g, 1)$ by an element of $I$ stays in $I$. Sending $g$ to the class of any $h$ with $(g, h) \in I$ is then a well defined isomorphism $G'/M \to H'/N$, and $I$ is its graph.

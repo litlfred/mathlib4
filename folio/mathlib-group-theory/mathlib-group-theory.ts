@@ -21,5 +21,6 @@ export default paper({
     chapterRef({ dir: "09-coxeter-groups" }),
     chapterRef({ dir: "10-specific-groups" }),
     chapterRef({ dir: "11-localisation-of-monoids" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

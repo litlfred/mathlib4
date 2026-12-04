@@ -1,0 +1,1 @@
+Monoids have no inverses, so a quotient of a monoid is not determined by a submonoid. It is determined instead by a congruence, an equivalence relation compatible with multiplication, and the modules of this thread develop congruences and their isomorphism theorems in parallel with the theory for groups.

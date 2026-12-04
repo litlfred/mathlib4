@@ -1,0 +1,1 @@
+The commutator $[g, h] = ghg^{-1}h^{-1}$ measures whether two elements commute, and the commutator subgroup $[G,G]$ measures the failure of commutativity of the whole group. Dividing by it gives the largest commutative quotient.

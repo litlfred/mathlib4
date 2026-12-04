@@ -1,0 +1,1 @@
+The parity homomorphism $W \to \{\pm 1\}$ of the previous proof sends each generator to $-1$ and is constant on conjugacy classes, because $\{\pm 1\}$ is commutative. So every reflection is sent to $-1$, and its length is odd.

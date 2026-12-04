@@ -1,0 +1,1 @@
+This is how the integers are built from the natural numbers, as the example shows, and the same construction applied to rings in the [ring theory volume](../mathlib-ring-theory/index.html) builds fields of fractions. The modules of this thread construct localisations, Grothendieck groups and localisations away from an element.

@@ -1,0 +1,1 @@
+Maps between sets with an action of the same group are compared through equivariant maps, which commute with the action, and invariant subsets are sub-actions. The modules of this thread develop these notions and the standard ways of building new actions, by precomposition, on embeddings, by iterating a map and on quotients.

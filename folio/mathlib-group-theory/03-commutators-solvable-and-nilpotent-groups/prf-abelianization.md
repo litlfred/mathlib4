@@ -1,0 +1,1 @@
+The abelianisation is defined as the quotient by the commutator subgroup, so its kernel is that subgroup. A homomorphism $f$ to a commutative group sends $[g,h]$ to $[f(g), f(h)] = 1$, so it kills $[G,G]$ and factors through the quotient.

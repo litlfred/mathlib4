@@ -1,0 +1,1 @@
+The determinant gives the standard illustration, identifying the quotient of the general linear group by the special linear group with the multiplicative group of the field, and computing the order of the special linear group over a finite field.

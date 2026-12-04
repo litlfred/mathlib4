@@ -1,0 +1,1 @@
+The theorem reduces the classification of commutative groups of a given order to the partitions of the exponents in its prime factorisation. The first example counts the commutative groups of order seventy-two in this way.

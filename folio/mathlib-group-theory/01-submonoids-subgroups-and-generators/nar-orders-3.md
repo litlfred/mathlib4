@@ -1,0 +1,1 @@
+Orders of elements lead to the exponent, torsion and finite generation, which measure how far a group is from being finite and cyclic. The modules of this thread define these invariants and the rank, the least number of generators.

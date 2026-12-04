@@ -1,0 +1,1 @@
+The Schur–Zassenhaus theorem splits many extensions of finite groups. The modules of this thread prove it, together with the transfer homomorphism and Burnside's normal complement theorem, and Schreier's lemma on generators of subgroups of finite index.

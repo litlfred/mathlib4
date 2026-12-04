@@ -1,0 +1,1 @@
+A nontrivial centre is the starting point of every induction on $p$-groups, including the proof in chapter 3 that they are nilpotent. For groups of order $p^2$ it already gives a complete classification, as the example below shows.

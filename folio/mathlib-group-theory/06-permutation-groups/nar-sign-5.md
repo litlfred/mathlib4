@@ -1,0 +1,1 @@
+The modules of this thread develop permutations, their supports and signs, and show which sets of transpositions and cycles generate the symmetric group and which subgroups stabilising a subset are maximal.

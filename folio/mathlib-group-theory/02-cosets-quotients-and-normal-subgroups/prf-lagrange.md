@@ -1,0 +1,1 @@
+The left cosets $gH$ partition $G$, because $g \in gH$ and two cosets that meet are equal. Each coset is in bijection with $H$ by $h \mapsto gh$. So $G$ is in bijection with the product of the set of cosets and $H$, and the cardinalities multiply. For infinite groups Mathlib uses `Nat.card`, which is zero for infinite sets, so the statement holds uniformly.

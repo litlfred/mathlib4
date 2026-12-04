@@ -1,0 +1,1 @@
+The third isomorphism theorem says that quotients can be taken in stages, so that a chain of normal subgroups of $G$ corresponds to a chain of normal subgroups of a quotient. Together they make the lattice of normal subgroups the organising structure of a group.

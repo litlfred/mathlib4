@@ -1,0 +1,1 @@
+The proof finds a $3$-cycle in every term of the derived series, which needs five letters to write a $3$-cycle as a commutator of two others. Nilpotency is the stronger condition obtained from the lower central series, and the most important nilpotent groups are the $p$-groups.

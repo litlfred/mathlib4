@@ -1,0 +1,1 @@
+When a subgroup is invariant under conjugation the cosets themselves form a group, the quotient. Normal subgroups are exactly the kernels of homomorphisms, which is the content of the first isomorphism theorem below.

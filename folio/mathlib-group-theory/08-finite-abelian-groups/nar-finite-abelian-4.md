@@ -1,0 +1,1 @@
+Characters of a finite commutative group, its homomorphisms to the roots of unity, form a group of the same order. With enough roots of unity this dual group is isomorphic to the original one, which is the basis of Fourier analysis on finite groups.

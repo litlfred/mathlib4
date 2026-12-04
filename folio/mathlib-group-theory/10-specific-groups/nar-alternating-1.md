@@ -1,0 +1,1 @@
+The alternating groups, the kernels of the sign, are the first infinite family of nonabelian simple groups. Their simplicity for at least five letters is what makes the general quintic unsolvable by radicals, completing the argument of chapter 3.

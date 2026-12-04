@@ -1,0 +1,1 @@
+Nilpotency forces every Sylow subgroup to be normal, so that a finite nilpotent group is the product of its Sylow subgroups. The quaternion group of order eight is the first nilpotent group that is not commutative, and the example below computes its central series.

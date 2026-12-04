@@ -1,0 +1,1 @@
+An action of a group on a set splits the set into orbits, and each point has a stabiliser, the subgroup fixing it. The cosets of the stabiliser are in bijection with the orbit, which turns Lagrange's theorem into a counting principle for actions.

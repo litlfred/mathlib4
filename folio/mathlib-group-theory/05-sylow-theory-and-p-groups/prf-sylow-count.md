@@ -1,0 +1,1 @@
+Let a Sylow subgroup $P$ act by conjugation on the set of all Sylow subgroups. A fixed point $Q$ is normalised by $P$, so $PQ$ is a $p$-group containing both and $Q = P$ by maximality; thus $P$ is the only fixed point. Every other orbit has size a positive power of $p$, so the total number is $1$ modulo $p$.

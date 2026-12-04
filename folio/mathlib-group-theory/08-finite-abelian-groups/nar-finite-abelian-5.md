@@ -1,0 +1,1 @@
+Duality underlies Dirichlet's characters in number theory and the representation theory of commutative groups in the [representation theory volume](../mathlib-representation-theory/index.html), where characters are the one-dimensional representations. The modules of this thread prove the structure theorem and the duality.

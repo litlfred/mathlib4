@@ -1,0 +1,1 @@
+Every permutation of a finite set is a product of transpositions, and although the product is not unique, its parity is. The sign of a permutation records that parity and is a homomorphism to $\{\pm 1\}$.

@@ -1,0 +1,1 @@
+The abelianisation of $S_n$ is $\{\pm 1\}$ through the sign, and that of a free group is a free commutative group. The modules of this thread define commutators of subgroups, perfect groups, the commuting probability and the focal subgroup theorem.

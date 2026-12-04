@@ -1,0 +1,1 @@
+A subgroup $H$ cuts the group into left cosets $gH$, which partition the group into pieces of equal size. Counting the cosets gives the first theorem of finite group theory, which relates the order of every subgroup to the order of the group.

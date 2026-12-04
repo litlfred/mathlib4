@@ -1,0 +1,1 @@
+Count the pairs $(g, x)$ with $g \cdot x = x$ in two ways. Summing over $g$ gives the left side. Summing over $x$ gives $\sum_x |G_x| = \sum_x |G|/|G \cdot x|$ by the orbit–stabiliser theorem, and each orbit contributes $|G|$ to this sum, which gives the right side.

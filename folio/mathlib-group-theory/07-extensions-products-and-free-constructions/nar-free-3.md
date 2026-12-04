@@ -1,0 +1,1 @@
+Free groups behave like free modules in one respect and very differently in another. Like free modules over a principal ideal domain their subgroups are again free, which is the Nielsen–Schreier theorem.

@@ -1,0 +1,1 @@
+Without cancellation the auxiliary factor matters, and localisation can identify elements that were distinct, or even collapse everything. The example below shows the extreme case of a monoid whose localisation at itself is trivial.

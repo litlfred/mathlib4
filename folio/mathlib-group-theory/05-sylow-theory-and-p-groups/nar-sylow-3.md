@@ -1,0 +1,1 @@
+Cauchy's theorem is the first partial converse of Lagrange's theorem. Sylow's first theorem extends it from elements of prime order to subgroups of every prime-power order dividing the order of the group.

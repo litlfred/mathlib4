@@ -1,0 +1,1 @@
+The argument is short but it explains a basic fact of topology, where two compositions of maps from a square interchange. The example below derives from it the commutativity of the second homotopy group of every space.

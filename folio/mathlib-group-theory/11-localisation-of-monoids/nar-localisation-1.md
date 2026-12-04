@@ -1,0 +1,1 @@
+Localisation adjoins inverses to a submonoid of a commutative monoid, with fractions $a/s$ compared by cross-multiplication. In a cancellative monoid the comparison is the familiar one, with no auxiliary factor needed.

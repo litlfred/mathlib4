@@ -1,0 +1,1 @@
+Since the Sylow subgroups form a single conjugacy class, their number is the index of a normaliser and divides the order of the group. The third theorem adds a congruence, and together these numerical constraints often force a Sylow subgroup to be normal.

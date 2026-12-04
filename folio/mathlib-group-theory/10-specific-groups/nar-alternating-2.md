@@ -1,0 +1,1 @@
+The hypothesis of five letters is necessary. The alternating group on four letters has the Klein four-group as a normal subgroup, and the example below shows exactly where the proof breaks down for it.

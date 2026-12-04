@@ -1,0 +1,1 @@
+A group is solvable when repeated commutator subgroups eventually become trivial. The class of solvable groups is closed under the basic constructions, and closure under extensions is the property that lets one prove solvability one layer at a time.

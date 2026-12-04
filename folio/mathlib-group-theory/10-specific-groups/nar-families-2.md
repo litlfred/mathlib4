@@ -1,0 +1,1 @@
+Dihedral and quaternion groups of the same order show that the order does not determine a group even for small orders. The example compares the quaternion group with the dihedral group of order eight by counting their elements of order two.

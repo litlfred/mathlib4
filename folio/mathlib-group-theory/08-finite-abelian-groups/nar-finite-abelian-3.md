@@ -1,0 +1,1 @@
+Unit groups of rings of integers modulo $n$ are commutative, and the structure theorem identifies them as products of cyclic groups. The second example finds the structure of the units modulo fifteen by comparing element orders with the possible decompositions.

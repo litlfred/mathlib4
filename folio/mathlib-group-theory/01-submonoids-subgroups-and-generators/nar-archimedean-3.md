@@ -1,0 +1,1 @@
+The modules of this thread also treat archimedean ordered groups, whose subgroups are either discrete or dense, and so contain the group-theoretic part of the classification of subgroups of the real line.

@@ -1,0 +1,1 @@
+A finite commutative group is a finitely generated torsion module over $\mathbb{Z}$, a principal ideal domain. The structure theorem for finitely generated modules over a principal ideal domain, proved in the linear algebra volume, writes it as a sum of cyclic modules $\mathbb{Z}/p^e$, and finiteness excludes free summands.

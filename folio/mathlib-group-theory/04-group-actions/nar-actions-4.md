@@ -1,0 +1,1 @@
+Burnside's lemma replaces the difficult task of listing equivalence classes by the easy task of counting fixed points of each symmetry. Counting necklaces up to rotation is the standard example, and Pólya's enumeration theorem extends the same idea.

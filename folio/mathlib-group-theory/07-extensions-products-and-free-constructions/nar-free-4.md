@@ -1,0 +1,1 @@
+Unlike free modules, subgroups of free groups can need more generators than the group, which Schreier's formula makes precise. The proof is a combinatorial version of covering space theory from the [algebraic topology volume](../mathlib-algebraic-topology/index.html), as the example below explains.

@@ -1,0 +1,1 @@
+In the class equation $|G| = |Z(G)| + \sum_C |C|$, each nontrivial class has size the index of a proper subgroup, a positive power of $p$. Since $p$ divides $|G|$, it divides $|Z(G)|$, which is at least $1$, so $|Z(G)| \ge p$.
