@@ -2,15 +2,15 @@ The modules of this chapter, in import order; the threads of the [overview](#sec
 
 | Module | Subject | Lean |
 |---|---|---|
-| `Mathlib.CategoryTheory.Monad.Adjunction` | Adjunctions and (co)monads | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Adjunction.html) |
-| `Mathlib.CategoryTheory.Monad.Algebra` | Eilenberg-Moore (co)algebras for a (co)monad | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Algebra.html) |
-| `Mathlib.CategoryTheory.Monad.Basic` | Monads | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Basic.html) |
-| `Mathlib.CategoryTheory.Monad.Coequalizer` | Special coequalizers associated to a monad | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Coequalizer.html) |
-| `Mathlib.CategoryTheory.Monad.Comonadicity` | Comonadicity theorems | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Comonadicity.html) |
-| `Mathlib.CategoryTheory.Monad.Equalizer` | Special equalizers associated to a comonad | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Equalizer.html) |
-| `Mathlib.CategoryTheory.Monad.EquivMon` | The equivalence between `Monad C` and `Mon (C ⥤ C)`. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/EquivMon.html) |
-| `Mathlib.CategoryTheory.Monad.Kleisli` | Kleisli category on a (co)monad | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Kleisli.html) |
-| `Mathlib.CategoryTheory.Monad.Limits` | Limits and colimits in the category of (co)algebras | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Limits.html) |
-| `Mathlib.CategoryTheory.Monad.Monadicity` | Monadicity theorems | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Monadicity.html) |
-| `Mathlib.CategoryTheory.Monad.Products` | Algebras for the coproduct monad | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Products.html) |
-| `Mathlib.CategoryTheory.Monad.Types` | Convert from `Monad` (i.e. Lean's `Type`-based monads) to `CategoryTheory.Monad` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Types.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Adjunction`]{#mod-mathlib-categorytheory-monad-adjunction} | Adjunctions and (co)monads | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Adjunction.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Algebra`]{#mod-mathlib-categorytheory-monad-algebra} | Eilenberg-Moore (co)algebras for a (co)monad | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Algebra.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Basic`]{#mod-mathlib-categorytheory-monad-basic} | Monads | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Basic.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Coequalizer`]{#mod-mathlib-categorytheory-monad-coequalizer} | Special coequalizers associated to a monad | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Coequalizer.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Comonadicity`]{#mod-mathlib-categorytheory-monad-comonadicity} | Comonadicity theorems | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Comonadicity.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Equalizer`]{#mod-mathlib-categorytheory-monad-equalizer} | Special equalizers associated to a comonad | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Equalizer.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.EquivMon`]{#mod-mathlib-categorytheory-monad-equivmon} | The equivalence between `Monad C` and `Mon (C ⥤ C)`. | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/EquivMon.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Kleisli`]{#mod-mathlib-categorytheory-monad-kleisli} | Kleisli category on a (co)monad | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Kleisli.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Limits`]{#mod-mathlib-categorytheory-monad-limits} | Limits and colimits in the category of (co)algebras | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Limits.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Monadicity`]{#mod-mathlib-categorytheory-monad-monadicity} | Monadicity theorems | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Monadicity.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Products`]{#mod-mathlib-categorytheory-monad-products} | Algebras for the coproduct monad | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Products.html) |
+| :defterm[`Mathlib.CategoryTheory.Monad.Types`]{#mod-mathlib-categorytheory-monad-types} | Convert from `Monad` (i.e. Lean's `Type`-based monads) to `CategoryTheory.Monad` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/CategoryTheory/Monad/Types.html) |
