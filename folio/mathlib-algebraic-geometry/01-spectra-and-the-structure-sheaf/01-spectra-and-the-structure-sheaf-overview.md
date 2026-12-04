@@ -2,7 +2,7 @@ Algebraic geometry studies the solutions of polynomial equations, and Grothendie
 
 **Key results.** [Global sections of the structure sheaf](#thm:global-sections); [The stalks of the structure sheaf](#thm:stalk); [The global sections and spectrum adjunction](#thm:gamma-spec); [The spectrum functor is fully faithful](#thm:spec-fully-faithful); [Affine schemes are opposite to rings](#thm:affine-equivalence); [Projective spectra are proper](#thm:proj-proper).
 
-This chapter is part of *Schemes*. Its order of subjects follows R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry* (author's free edition), chap. 4.
+This chapter is part of *Schemes*. Its order of subjects follows *The Rising Sea* \cite[chap. 4]{vakil-rising-sea}. The classical treatment is \cite[chap. II, §2]{hartshorne-ag} and \cite[chap. I, §1]{ega1}.
 
 It follows 2 threads in turn: [the spectrum of a ring and its structure sheaf](#sec:01-spectra-and-the-structure-sheaf-spectra) and [projective spectra](#sec:01-spectra-and-the-structure-sheaf-projective). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

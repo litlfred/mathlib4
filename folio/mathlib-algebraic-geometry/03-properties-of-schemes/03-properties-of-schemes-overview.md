@@ -2,7 +2,7 @@ Schemes include very singular objects, such as spectra of rings with nilpotents 
 
 **Key results.** [Integral means reduced and irreducible](#thm:integral-iff); [Rational points are closed points](#thm:closed-points); [Noetherian schemes have Noetherian spaces](#thm:noetherian-space).
 
-This chapter is part of *Schemes*. Its order of subjects follows R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry* (author's free edition), chap. 5.
+This chapter is part of *Schemes*. Its order of subjects follows *The Rising Sea* \cite[chap. 5]{vakil-rising-sea}. The classical treatment is \cite[chap. II, §3]{hartshorne-ag} and \cite[chap. I, §5–§6]{ega1}.
 
 It follows 3 threads in turn: [reduced, integral and noetherian schemes](#sec:03-properties-of-schemes-properties), [ideal sheaves and closed subschemes](#sec:03-properties-of-schemes-subschemes) and [geometric properties](#sec:03-properties-of-schemes-geometric). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

@@ -2,7 +2,7 @@ Geometry over a scheme is linear algebra over its structure sheaf: vector bundle
 
 **Key results.** [The tilde construction is left adjoint to global sections](#thm:tilde-adjunction); [The tilde construction is fully faithful](#thm:tilde-fully-faithful); [The order of vanishing is a valuation](#thm:ord-mul).
 
-This chapter is part of *Schemes*. Its order of subjects follows R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry* (author's free edition), chap. 13–14.
+This chapter is part of *Schemes*. Its order of subjects follows *The Rising Sea* \cite[chap. 13–14]{vakil-rising-sea}. The classical treatment is \cite[chap. II, §5–§6]{hartshorne-ag} and \cite[chap. I, 1.3]{ega1}.
 
 It follows 2 threads in turn: [sheaves of modules](#sec:05-modules-cycles-and-orders-of-vanishing-modules) and [cycles and orders of vanishing](#sec:05-modules-cycles-and-orders-of-vanishing-divisors). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

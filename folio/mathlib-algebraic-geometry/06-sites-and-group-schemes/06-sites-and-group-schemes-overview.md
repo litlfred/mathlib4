@@ -2,7 +2,7 @@ Two developments extend schemes beyond spaces glued from rings. The first replac
 
 **Key results.** [The fpqc topology is subcanonical](#thm:fpqc-subcanonical); [Faithfully flat morphisms are effective epimorphisms](#thm:flat-effective-epi); [Affine group schemes are Hopf algebras](#thm:hopf-spec); [Proper group schemes are commutative](#thm:group-commutative); [Reduced group schemes are smooth](#thm:group-smooth).
 
-This chapter is part of *Schemes*. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Tag 020K (topologies on schemes).
+This chapter is part of *Schemes*. Its order of subjects follows the Stacks Project \cite[Tag 020K (topologies on schemes)]{stacks}.
 
 It follows 2 threads in turn: [grothendieck topologies on schemes](#sec:06-sites-and-group-schemes-sites) and [group schemes](#sec:06-sites-and-group-schemes-groups). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

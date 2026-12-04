@@ -2,7 +2,7 @@ Elliptic curves are the most studied algebraic varieties beyond the line and the
 
 **Key results.** [The $j$-invariant is invariant](#thm:j-invariant-change); [The $j$-invariant classifies elliptic curves](#thm:j-classifies); [Every $j$-invariant occurs](#thm:j-surjective); [The points of an elliptic curve form a group](#thm:group-law).
 
-This chapter is part of *Schemes*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
+This chapter is part of *Schemes*. Its order of subjects follows *The Arithmetic of Elliptic Curves* \cite[chap. III, §1–§2]{silverman-aec}.
 
 It follows 2 threads in turn: [weierstrass equations and the $j$-invariant](#sec:07-elliptic-curves-weierstrass) and [points and the group law](#sec:07-elliptic-curves-points). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

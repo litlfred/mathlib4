@@ -2,7 +2,7 @@ Much of algebraic geometry is about properties of morphisms rather than of schem
 
 **Key results.** [The valuative criterion for universal closedness](#thm:valuative-closed); [The valuative criterion for separatedness](#thm:valuative-separated); [The valuative criterion for properness](#thm:valuative-proper); [Étale is smooth of relative dimension zero](#thm:etale-smooth); [Flat monomorphisms are open immersions](#thm:flat-mono); [Zariski main theorem](#thm:zariski-main); [Finite means proper and quasi-finite](#thm:finite-proper).
 
-This chapter is part of *Schemes*. Its order of subjects follows R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry* (author's free edition), chap. 7–12.
+This chapter is part of *Schemes*. Its order of subjects follows *The Rising Sea* \cite[chap. 7–12]{vakil-rising-sea}. The classical treatment is \cite[chap. II, §3–§4]{hartshorne-ag}, \cite[chap. I, §4–§6]{ega1} and \cite{ega2}.
 
 It follows 6 threads in turn: [properties of morphisms](#sec:04-morphisms-of-schemes-framework), [finiteness conditions](#sec:04-morphisms-of-schemes-finiteness), [separated and proper morphisms](#sec:04-morphisms-of-schemes-proper), [flat, smooth and étale morphisms](#sec:04-morphisms-of-schemes-smooth), [immersions and isomorphisms](#sec:04-morphisms-of-schemes-immersions) and [rational maps and birationality](#sec:04-morphisms-of-schemes-birational). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

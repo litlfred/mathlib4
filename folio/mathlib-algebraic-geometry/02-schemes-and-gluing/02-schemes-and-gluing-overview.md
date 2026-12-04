@@ -2,7 +2,7 @@ A scheme is obtained by gluing spectra along open sets, as a manifold is obtaine
 
 **Key results.** [The spectrum of the integers is terminal](#thm:spec-z-terminal); [Fibre products of schemes](#thm:pullbacks); [The fibre of a morphism](#thm:fiber); [Affine opens form a basis](#thm:affine-basis).
 
-This chapter is part of *Schemes*. Its order of subjects follows R. Vakil, *The Rising Sea: Foundations of Algebraic Geometry* (author's free edition), chap. 4–6.
+This chapter is part of *Schemes*. Its order of subjects follows *The Rising Sea* \cite[chap. 4–6]{vakil-rising-sea}. The classical treatment is \cite[chap. II, §2]{hartshorne-ag} and \cite[chap. I, §2]{ega1}.
 
 It follows 2 threads in turn: [schemes, open immersions and gluing](#sec:02-schemes-and-gluing-gluing) and [fibre products, fibres and limits](#sec:02-schemes-and-gluing-limits). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
