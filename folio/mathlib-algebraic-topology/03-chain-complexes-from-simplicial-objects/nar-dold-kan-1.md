@@ -1,0 +1,1 @@
+The redundancy in the alternating face map complex is homologically invisible: discarding it does not change the complex up to homotopy, and this is the first step towards the Dold–Kan correspondence.

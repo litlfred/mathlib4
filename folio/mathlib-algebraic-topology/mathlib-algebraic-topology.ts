@@ -14,5 +14,6 @@ export default paper({
     chapterRef({ dir: "02-simplicial-objects" }),
     chapterRef({ dir: "03-chain-complexes-from-simplicial-objects" }),
     chapterRef({ dir: "04-model-categories" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

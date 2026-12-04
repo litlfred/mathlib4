@@ -1,0 +1,1 @@
+The same vanishing in positive degrees holds for totally disconnected spaces, because their singular :refterm[simplicial sets]{#simplicial-set} are constant. Homotopy invariance then extends the computation to everything homotopy equivalent to such a space.

@@ -1,0 +1,1 @@
+A cylinder object for $X$ plays the role of $X \times [0, 1]$ and a path object for $Y$ plays the role of the space of paths in $Y$. They give two notions of homotopy between maps $X \to Y$, which coincide in the good cases.

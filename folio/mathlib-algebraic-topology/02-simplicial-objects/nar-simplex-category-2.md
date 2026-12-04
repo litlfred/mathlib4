@@ -1,0 +1,1 @@
+The factorisation reduces every map to surjections and injections, and these are in turn composites of the elementary ones, the degeneracies that repeat one value and the faces that skip one value. The relations between faces and degeneracies are the simplicial identities.

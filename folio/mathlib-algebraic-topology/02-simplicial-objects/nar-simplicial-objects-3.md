@@ -1,0 +1,1 @@
+Extra degeneracies are easy to write down in the two most important examples. The first is the standard simplex, where the extra degeneracy adds a new initial vertex, and the result is that the simplex has the homology of a point.

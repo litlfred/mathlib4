@@ -1,0 +1,1 @@
+The axioms determine homology on finite cell complexes, so any two theories satisfying them agree there. The modules of this thread define singular homology, compute it in degree zero, prove homotopy invariance and state the axioms.

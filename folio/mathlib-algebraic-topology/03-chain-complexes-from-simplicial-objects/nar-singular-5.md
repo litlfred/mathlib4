@@ -1,0 +1,1 @@
+Homotopy invariance, the computation for a point and the exact sequences of pairs are the properties that Eilenberg and Steenrod singled out as the axioms of a homology theory, which Mathlib states in the following form.

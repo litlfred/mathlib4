@@ -1,0 +1,1 @@
+Spaces, :refterm[simplicial sets]{#simplicial-set} and chain complexes each have a notion of weak equivalence that one would like to invert. Quillen's :refterm[model categories]{#model-category} provide a common framework in which this can be done while keeping control of the resulting morphisms.

@@ -1,0 +1,1 @@
+Two paths with the same endpoints should count as the same when one can be deformed into the other with the endpoints held fixed. Collecting the resulting classes of paths between all pairs of points gives the basic invariant of this chapter.

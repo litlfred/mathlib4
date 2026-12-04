@@ -1,0 +1,1 @@
+Homotopy invariance lets one compute the groupoid of a space from any space homotopy equivalent to it. The other basic computational tool is that the construction commutes with products, which reduces product spaces to their factors.

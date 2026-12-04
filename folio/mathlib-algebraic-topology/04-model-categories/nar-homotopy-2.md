@@ -1,0 +1,1 @@
+Between bifibrant objects, those that are both cofibrant and fibrant, homotopy is therefore a single well-behaved equivalence relation. With respect to it, weak equivalences become genuine homotopy equivalences, which is Whitehead's theorem in this abstract setting.

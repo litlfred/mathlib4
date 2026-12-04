@@ -1,0 +1,1 @@
+The modules of this thread define :refterm[Kan complexes]{#kan-complex} and quasicategories, study strictly Segal :refterm[simplicial sets]{#simplicial-set} and $2$-truncated quasicategories, develop anodyne extensions through Moss's pairings, and construct the :refterm[fundamental groupoid]{#fundamental-groupoid} of a simplicial set.

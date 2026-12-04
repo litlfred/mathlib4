@@ -1,0 +1,1 @@
+For this to be a [category](../mathlib-category-theory/index.html#term-category), concatenation of path classes has to be associative. On the nose it is not, since concatenation changes the speed of travel, and the point of the first theorem is that the discrepancy disappears up to homotopy.

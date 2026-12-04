@@ -1,0 +1,1 @@
+The definition through an equivalence of groupoids is compact but not the form one usually checks. Unwinding what it means for a groupoid to be equivalent to the trivial one gives the familiar descriptions in terms of paths and loops.

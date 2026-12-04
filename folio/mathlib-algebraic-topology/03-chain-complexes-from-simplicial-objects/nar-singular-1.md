@@ -1,0 +1,1 @@
+Applying the alternating face map complex to the singular :refterm[simplicial set]{#simplicial-set} of a space gives its singular chain complex, and the homology of that complex is singular homology. Its basic property is invariance under homotopy.

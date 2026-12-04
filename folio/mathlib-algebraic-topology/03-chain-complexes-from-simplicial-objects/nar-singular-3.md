@@ -1,0 +1,1 @@
+For a point there is only one simplex in each degree, and singular homology is the coefficient object in degree zero and vanishes otherwise. This normalisation is one of the axioms that characterise homology theories.
