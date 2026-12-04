@@ -1,6 +1,6 @@
 ## Motivation
 
-Dynamics asks what happens to a system in the long run. Mathlib treats a dynamical system as a self-map, iterated, or as a flow or [monoid](../mathlib-algebra/index.html#term-monoid) action, and studies it in two settings. Topological dynamics uses only continuity and asks about fixed points, periods and [limit](../mathlib-category-theory/index.html#term-limit) sets. Ergodic theory adds an invariant measure and asks about averages along orbits, which is where Boltzmann's question, whether time averages equal space averages, becomes a theorem.
+Dynamics asks what happens to a system in the long run. Mathlib treats a dynamical system as a self-map, iterated, or as a flow or [monoid](../mathlib-algebra/index.html#term-monoid) action, and studies it in two settings. Topological dynamics uses only continuity and asks about fixed points, periods and [limit](../mathlib-category-theory/index.html#term-limit) sets. Ergodic theory adds an invariant [measure](../mathlib-measure-theory/index.html#term-measure) and asks about averages along orbits, which is where Boltzmann's question, whether time averages equal space averages, becomes a theorem.
 
 ## Key results
 
