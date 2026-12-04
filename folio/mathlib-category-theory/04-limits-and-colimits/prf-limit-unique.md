@@ -1,0 +1,1 @@
+Each limit cone factors uniquely through the other, giving maps both ways. The composite in either order is a map of the limit cone to itself, and so is the identity; by uniqueness of factorisation they agree.

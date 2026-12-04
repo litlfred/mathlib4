@@ -1,0 +1,1 @@
+Sets and functions; groups and homomorphisms; topological spaces and continuous maps; vector spaces over a field and linear maps. Each is a category, and Mathlib has each one (`Type`, `GrpCat`, `TopCat`, `ModuleCat`).

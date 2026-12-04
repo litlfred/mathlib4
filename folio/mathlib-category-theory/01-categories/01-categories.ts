@@ -7,6 +7,7 @@ export default chapter({
   sections: [
     section({"title": "Overview", "label": "sec:01-categories-overview", "blocks": ["01-categories-overview"]}),
     section({"title": "Definitions", "label": "sec:01-categories-definitions", "blocks": ["def-category"]}),
+    section({"title": "Examples", "label": "sec:01-categories-examples", "blocks": ["ex-standard-categories", "ex-small-categories"]}),
     section({"title": "Modules", "label": "sec:01-categories-modules", "blocks": ["01-categories-modules"]}),
   ],
 });

@@ -1,0 +1,1 @@
+Sending a group to its underlying set and a homomorphism to its underlying function is a functor $\mathbf{Grp} \to \mathbf{Set}$, called forgetful. Sending a set $S$ to the free group $F(S)$ is a functor in the other direction. They are related by an adjunction (chapter 5).

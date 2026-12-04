@@ -1,0 +1,1 @@
+Given $\alpha$, naturality forces $\alpha_Y(f) = \alpha_Y(\mathrm{id}_X \circ f) = F(f)(\alpha_X(\mathrm{id}_X))$ for every $f : Y \to X$. So $\alpha$ is determined by the single element $\alpha_X(\mathrm{id}_X)$, and conversely every $x \in F(X)$ defines a natural transformation by $f \mapsto F(f)(x)$.

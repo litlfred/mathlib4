@@ -6,6 +6,8 @@ export default chapter({
   tabLabel: "9",
   sections: [
     section({"title": "Overview", "label": "sec:09-sites-sheaves-and-topoi-overview", "blocks": ["09-sites-sheaves-and-topoi-overview"]}),
+    section({"title": "Key results", "label": "sec:09-sites-sheaves-and-topoi-key-results", "blocks": ["thm-sheafification"]}),
+    section({"title": "Examples", "label": "sec:09-sites-sheaves-and-topoi-examples", "blocks": ["ex-constant-presheaf"]}),
     section({"title": "Modules", "label": "sec:09-sites-sheaves-and-topoi-modules", "blocks": ["09-sites-sheaves-and-topoi-modules"]}),
   ],
 });

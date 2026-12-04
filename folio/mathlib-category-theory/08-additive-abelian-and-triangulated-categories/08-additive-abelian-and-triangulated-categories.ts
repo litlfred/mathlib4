@@ -7,6 +7,8 @@ export default chapter({
   sections: [
     section({"title": "Overview", "label": "sec:08-additive-abelian-and-triangulated-categories-overview", "blocks": ["08-additive-abelian-and-triangulated-categories-overview"]}),
     section({"title": "Definitions", "label": "sec:08-additive-abelian-and-triangulated-categories-definitions", "blocks": ["def-abelian-category"]}),
+    section({"title": "Key results", "label": "sec:08-additive-abelian-and-triangulated-categories-key-results", "blocks": ["thm-freyd-mitchell"]}),
+    section({"title": "Examples", "label": "sec:08-additive-abelian-and-triangulated-categories-examples", "blocks": ["ex-free-ab-not-abelian"]}),
     section({"title": "Modules", "label": "sec:08-additive-abelian-and-triangulated-categories-modules", "blocks": ["08-additive-abelian-and-triangulated-categories-modules"]}),
   ],
 });

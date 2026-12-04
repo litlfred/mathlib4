@@ -7,6 +7,7 @@ export default chapter({
   sections: [
     section({"title": "Overview", "label": "sec:02-functors-and-natural-transformations-overview", "blocks": ["02-functors-and-natural-transformations-overview"]}),
     section({"title": "Definitions", "label": "sec:02-functors-and-natural-transformations-definitions", "blocks": ["def-functor", "def-nat-trans"]}),
+    section({"title": "Examples", "label": "sec:02-functors-and-natural-transformations-examples", "blocks": ["ex-forgetful", "ex-double-dual"]}),
     section({"title": "Modules", "label": "sec:02-functors-and-natural-transformations-modules", "blocks": ["02-functors-and-natural-transformations-modules"]}),
   ],
 });

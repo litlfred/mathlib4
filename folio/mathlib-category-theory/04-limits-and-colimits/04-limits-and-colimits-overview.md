@@ -1,3 +1,7 @@
+Products, intersections, kernels, pullbacks and inverse limits are all limits: universal cones over a diagram. Colimits dually include coproducts, unions, cokernels and quotients. Defining them once lets one prove their properties once.
+
+**Key results.** [Limits are unique up to unique isomorphism](#thm:limit-unique); [Limits from products and equalizers](#thm:limits-from-products).
+
 Limits and colimits are universal cones over a diagram. Products, equalisers, pullbacks and their duals are the basic cases.
 
 This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 3.

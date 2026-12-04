@@ -1,0 +1,1 @@
+In a poset viewed as a category, a product of a family of elements is its greatest lower bound and a coproduct is its least upper bound. So a poset has all small limits exactly when it is a complete lattice, e.g. the subsets of a set ordered by inclusion, where the limit is the intersection.

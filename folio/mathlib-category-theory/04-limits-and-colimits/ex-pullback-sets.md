@@ -1,0 +1,1 @@
+For maps $f : A \to C$ and $g : B \to C$ of sets, the pullback is $\{(a, b) \in A \times B : f(a) = g(b)\}$, the equalizer of $f \circ \pi_1$ and $g \circ \pi_2$ on the product, exactly as the construction from products and equalizers prescribes. With $A, B \subseteq C$ and $f, g$ the inclusions, it is the intersection $A \cap B$.

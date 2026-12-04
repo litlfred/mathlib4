@@ -1,0 +1,1 @@
+Apply the Yoneda embedding to a group $G$ viewed as a one-object category. The single representable functor is $G$ acting on itself by multiplication, and full faithfulness says $G$ embeds in the permutations of its own underlying set. This is Cayley's theorem (1854), recovered as the one-object case of the Yoneda lemma (Riehl, *Category Theory in Context*, §2.2).

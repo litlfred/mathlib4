@@ -1,0 +1,1 @@
+The limit of $F : J \to \mathbf{C}$ is the equalizer of two maps $\prod_{j} F(j) \rightrightarrows \prod_{u : i \to j} F(j)$, one using the projections and the other applying $F(u)$ first (Mac Lane, *Categories for the Working Mathematician*, V.2).

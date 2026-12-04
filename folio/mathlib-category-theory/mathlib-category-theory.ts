@@ -19,5 +19,6 @@ export default paper({
     chapterRef({ dir: "07-monoidal-and-enriched-categories" }),
     chapterRef({ dir: "08-additive-abelian-and-triangulated-categories" }),
     chapterRef({ dir: "09-sites-sheaves-and-topoi" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

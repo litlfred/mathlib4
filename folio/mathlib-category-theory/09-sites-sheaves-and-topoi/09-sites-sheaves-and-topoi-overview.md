@@ -1,3 +1,7 @@
+A sheaf assigns data to the open sets of a space so that compatible local data glue uniquely. Grothendieck replaced open covers by covering families in any category, a *site*, which made sheaf cohomology available in algebraic geometry. Categories of sheaves on a site are the Grothendieck topoi.
+
+**Key results.** [Sheafification is left adjoint to inclusion](#thm:sheafification).
+
 A Grothendieck topology on a category says which families of maps are covers. Sheaves on a site generalise sheaves on a space and form a topos.
 
 This chapter is part of *Additional structure*. Its order of subjects follows The Stacks Project (stacks.math.columbia.edu, GFDL), Chapter "Sites and Sheaves" (Tag 00UZ).

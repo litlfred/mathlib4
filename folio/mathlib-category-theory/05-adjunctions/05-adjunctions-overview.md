@@ -1,3 +1,7 @@
+Kan (1958) introduced adjoint functors, and Mac Lane later wrote that adjoint functors arise everywhere. An adjunction $F \dashv G$ is a bijection between arrows $F(X) \to Y$ and arrows $X \to G(Y)$, natural in both. Free constructions, tensor–hom, quantifiers and sheafification are all adjunctions.
+
+**Key results.** [Right adjoints preserve limits](#thm:rapl); [Adjoints are unique](#thm:adjoint-unique).
+
 An adjunction is a pair of functors with a natural bijection of hom-sets. Left adjoints preserve colimits and right adjoints preserve limits.
 
 This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 4.

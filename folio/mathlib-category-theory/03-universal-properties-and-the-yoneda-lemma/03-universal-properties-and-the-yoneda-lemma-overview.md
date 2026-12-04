@@ -1,3 +1,7 @@
+The Yoneda lemma is the central fact of category theory. It says that an object is determined, up to unique isomorphism, by the maps into it, and that natural transformations out of a representable functor are computed by evaluating at the identity. Every universal property is an instance.
+
+**Key results.** [The Yoneda lemma](#thm:yoneda-lemma); [The Yoneda embedding is fully faithful](#cor:yoneda-embedding).
+
 The Yoneda lemma says an object is determined by the functor it represents. Every universal property is a statement about a representable functor.
 
 This chapter is part of *Categories, functors and natural transformations*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), chap. 2.
