@@ -1,1 +1,1 @@
-Solving an equation by radicals means building a tower of such extensions, each with a cyclic or abelian Galois group. Translating the tower into groups through the fundamental theorem gives Galois's criterion in one direction.
+Solving an equation by radicals means building a tower of such extensions, each with a cyclic or abelian Galois [group](../mathlib-algebra/index.html#term-group). Translating the tower into groups through the fundamental theorem gives Galois's criterion in one direction.

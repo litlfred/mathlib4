@@ -1,1 +1,1 @@
-The multiplicative group of a finite field with $q$ elements has $q - 1$ elements, and Lagrange's theorem from the [group theory volume](../mathlib-group-theory/index.html) gives an identity satisfied by every element, the analogue of Fermat's little theorem.
+The multiplicative [group](../mathlib-algebra/index.html#term-group) of a finite field with $q$ elements has $q - 1$ elements, and Lagrange's theorem from the [group theory volume](../mathlib-group-theory/index.html) gives an identity satisfied by every element, the analogue of Fermat's little theorem.

@@ -1,1 +1,1 @@
-Galois's original question was which equations can be solved by radicals. The simplest radical extensions adjoin one $n$-th root to a field that already contains the $n$-th roots of unity, and their Galois groups are cyclic.
+Galois's original question was which equations can be solved by radicals. The simplest radical extensions adjoin one $n$-th root to a field that already contains the $n$-th roots of unity, and their Galois [groups](../mathlib-algebra/index.html#term-group) are cyclic.

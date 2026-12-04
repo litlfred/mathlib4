@@ -1,1 +1,1 @@
-An element of an extension is algebraic when it satisfies some nonzero polynomial over the base field. Among all such polynomials there is a best one, monic and of least degree, and it governs the arithmetic of the element.
+An element of an extension is algebraic when it satisfies some nonzero [polynomial](../mathlib-algebra/index.html#term-polynomial) over the base field. Among all such polynomials there is a best one, monic and of least degree, and it governs the arithmetic of the element.

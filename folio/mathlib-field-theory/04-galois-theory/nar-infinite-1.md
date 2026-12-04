@@ -1,1 +1,1 @@
-Infinite algebraic extensions, such as the algebraic closure of the rationals, have Galois groups that are too large for the correspondence to hold with all subgroups. Krull showed that it holds with the closed ones for a natural topology.
+Infinite algebraic extensions, such as the algebraic closure of the rationals, have Galois [groups](../mathlib-algebra/index.html#term-group) that are too large for the correspondence to hold with all [subgroups](../mathlib-group-theory/index.html#term-subgroup). Krull showed that it holds with the closed ones for a natural topology.

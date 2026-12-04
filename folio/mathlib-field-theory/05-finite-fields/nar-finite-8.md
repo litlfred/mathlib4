@@ -1,1 +1,1 @@
-Chevalley–Warning is the first of many results counting points of varieties over finite fields, which culminate in the Weil conjectures. Its simplest consequence is that quadratic forms in three variables over finite fields always have nontrivial zeros.
+Chevalley–Warning is the first of many results counting points of varieties over finite fields, which culminate in the Weil conjectures. Its simplest consequence is that [quadratic forms](../mathlib-linear-algebra/index.html#term-quadratic-form) in three variables over finite fields always have nontrivial zeros.

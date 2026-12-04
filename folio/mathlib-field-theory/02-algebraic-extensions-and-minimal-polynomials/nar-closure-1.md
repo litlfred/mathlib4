@@ -1,1 +1,1 @@
-A splitting field contains the roots of one polynomial; an algebraically closed field contains the roots of all of them. Every field embeds in an algebraically closed field that is algebraic over it, its algebraic closure.
+A splitting field contains the roots of one [polynomial](../mathlib-algebra/index.html#term-polynomial); an algebraically closed field contains the roots of all of them. Every field embeds in an algebraically closed field that is algebraic over it, its algebraic closure.

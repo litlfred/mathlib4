@@ -1,1 +1,1 @@
-The modules of this thread define intermediate fields and adjunction, relate adjoined fields to adjoined algebras, prove the finiteness results along towers, and define relative degrees, linear disjointness and the prime subfield.
+The modules of this thread define :refterm[intermediate fields]{#intermediate-field} and [adjunction](../mathlib-category-theory/index.html#term-adjunction), relate adjoined fields to adjoined algebras, prove the finiteness results along towers, and define relative degrees, linear disjointness and the prime subfield.

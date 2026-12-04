@@ -1,1 +1,1 @@
-To use the tower law one needs the degree of the smallest field containing a given element. For an algebraic element this field is obtained by adjoining it, and its degree is the degree of the minimal polynomial studied in chapter 2.
+To use the tower law one needs the degree of the smallest field containing a given element. For an algebraic element this field is obtained by adjoining it, and its degree is the degree of the :refterm[minimal polynomial]{#minimal-polynomial} studied in chapter 2.

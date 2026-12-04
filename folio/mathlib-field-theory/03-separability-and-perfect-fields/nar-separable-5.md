@@ -1,1 +1,1 @@
-The separable degree never exceeds the degree, and comparing the two gives a numerical criterion for separability that is used to prove that finite Galois extensions have as many automorphisms as their degree.
+The separable degree never exceeds the degree, and comparing the two gives a numerical criterion for separability that is used to prove that finite :refterm[Galois extensions]{#galois-extension} have as many automorphisms as their degree.

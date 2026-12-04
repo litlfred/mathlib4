@@ -1,1 +1,1 @@
-The basis $1, \alpha, \dots, \alpha^{d-1}$ makes $K(\alpha)$ computable, and the degree formula combines with the tower law to settle the classical construction problems of Greek geometry, which turn out to be questions about degrees.
+The [basis](../mathlib-linear-algebra/index.html#term-basis) $1, \alpha, \dots, \alpha^{d-1}$ makes $K(\alpha)$ computable, and the degree formula combines with the tower law to settle the classical construction problems of Greek geometry, which turn out to be questions about degrees.

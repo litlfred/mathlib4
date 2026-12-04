@@ -1,1 +1,1 @@
-The modules of this thread define separable polynomials, separable degrees, separable closures and separably closed fields, and extend separability to transcendental extensions through separably generated extensions.
+The modules of this thread define :refterm[separable polynomials]{#separable-polynomial}, separable degrees, separable closures and separably closed fields, and extend separability to transcendental extensions through separably generated extensions.

@@ -1,1 +1,1 @@
-In characteristic zero the derivative of a nonconstant polynomial never vanishes, so irreducible polynomials are separable. In characteristic $p$ the derivative of $X^p$ is zero, and the first example shows that inseparability really occurs.
+In characteristic zero the derivative of a nonconstant [polynomial](../mathlib-algebra/index.html#term-polynomial) never vanishes, so irreducible polynomials are separable. In characteristic $p$ the derivative of $X^p$ is zero, and the first example shows that inseparability really occurs.
