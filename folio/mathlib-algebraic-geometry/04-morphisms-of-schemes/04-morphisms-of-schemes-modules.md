@@ -44,7 +44,7 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 | `Mathlib.AlgebraicGeometry.Morphisms.UniversallyInjective` | Universally injective morphism | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/UniversallyInjective.html) |
 | `Mathlib.AlgebraicGeometry.Morphisms.UniversallyOpen` | Universally open morphism | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/UniversallyOpen.html) |
 | `Mathlib.AlgebraicGeometry.Morphisms.WeaklyEtale` | Weakly étale morphisms | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Morphisms/WeaklyEtale.html) |
-| `Mathlib.AlgebraicGeometry.RationalMap` |  | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/RationalMap.html) |
+| `Mathlib.AlgebraicGeometry.RationalMap` | Deprecated since 2026-05-13: superseded by `AlgebraicGeometry.Birational.RationalMap` | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/RationalMap.html) |
 | `Mathlib.AlgebraicGeometry.SpreadingOut` | Spreading out morphisms | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/SpreadingOut.html) |
 | `Mathlib.AlgebraicGeometry.ValuativeCriterion` | Valuative criterion | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ValuativeCriterion.html) |
 | `Mathlib.AlgebraicGeometry.ZariskisMainTheorem` | Zariski's Main Theorem | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/ZariskisMainTheorem.html) |
