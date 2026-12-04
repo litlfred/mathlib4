@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:01-topological-spaces-open-and-closed-sets-guide-spectral</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-topology/blocks/prose-01-topological-spaces-open-and-closed-sets-guide-spectral</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-topology/#prose:01-topological-spaces-open-and-closed-sets-guide-spectral">en/mathlib-topology/#prose:01-topological-spaces-open-and-closed-sets-guide-spectral</a>.</p>
+<section class="fa-node-text">
+<p><strong>In Mathlib.</strong></p>
+<p>Topologies that are not Hausdorff arise naturally in algebra: the prime spectrum of a ring has a point in the closure of another exactly when one prime contains the other. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Inseparable.html"><code>Inseparable</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Specialization.html"><code>Specialization</code></a> study this specialisation order, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Irreducible.html"><code>Irreducible</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sober.html"><code>Sober</code></a> the spaces in which every irreducible closed set has a unique generic point, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/NoetherianSpace.html"><code>NoetherianSpace</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/JacobsonSpace.html"><code>JacobsonSpace</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/QuasiSeparated.html"><code>QuasiSeparated</code></a> and <code>Spectral</code> single out the properties of spectra. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Constructible.html"><code>Constructible</code></a> describes the constructible sets of Chevalley's theorem. These modules are the topological input of the <a href="../../../../../en/mathlib-algebraic-geometry/index.html">algebraic geometry volume</a>.</p>
+<p>Among the other modules of this part, the ones most imported elsewhere treat prespectral spaces in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Spectral/Prespectral.html"><code>Spectral.Prespectral</code></a>; spectral maps in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Spectral/Hom.html"><code>Spectral.Hom</code></a>; spectral spaces in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Spectral/Basic.html"><code>Spectral.Basic</code></a>; constructible topology in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Spectral/ConstructibleTopology.html"><code>Spectral.ConstructibleTopology</code></a>.</p>
+<p>Judging by what these modules import, this part rests on <a href="../../../../../en/mathlib-topology/#sec:01-topological-spaces-open-and-closed-sets-open-sets">open sets, closed sets and bases</a>, <a href="../../../../../en/mathlib-topology/#sec:02-continuous-maps-and-homeomorphisms-embeddings">embeddings, quotient maps and proper maps</a>, <a href="../../../../../en/mathlib-topology/#sec:02-continuous-maps-and-homeomorphisms-continuity">continuous maps</a>, <a href="../../../../../en/mathlib-topology/#sec:02-continuous-maps-and-homeomorphisms-homeomorphisms">homeomorphisms and partial homeomorphisms</a>; it is in turn used by <a href="../../../../../en/mathlib-topology/#sec:01-topological-spaces-open-and-closed-sets-nhds">neighbourhoods, filters and convergence</a>, <a href="../../../../../en/mathlib-topology/#sec:01-topological-spaces-open-and-closed-sets-open-sets">open sets, closed sets and bases</a>, <a href="../../../../../en/mathlib-topology/#sec:04-separation-axioms-axioms">the separation axioms</a>, <a href="../../../../../en/mathlib-topology/#sec:15-the-category-of-topological-spaces-topcat">the category Top</a>; it draws on the <a href="../../../../../en/mathlib-order/index.html#chap:front-matter">Order</a> volume.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/guide-spectral.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/guide-spectral.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:01-topological-spaces-open-and-closed-sets-guide-spectral</dd>

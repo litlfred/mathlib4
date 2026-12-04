@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,567 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:01-topological-spaces-open-and-closed-sets-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-topology/blocks/prose-01-topological-spaces-open-and-closed-sets-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-topology/#prose:01-topological-spaces-open-and-closed-sets-modules">en/mathlib-topology/#prose:01-topological-spaces-open-and-closed-sets-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Topology.AlexandrovDiscrete</code></td>
+<td>Alexandrov-discrete topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/AlexandrovDiscrete.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Bases</code></td>
+<td>Bases of topologies. Countability axioms.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Bases.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Basic</code></td>
+<td>Openness and closedness of a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.CantorBendixson</code></td>
+<td>Cantor-Bendixson derivatives and perfect kernel</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/CantorBendixson.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Clopen</code></td>
+<td>Clopen sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Clopen.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.ClopenBox</code></td>
+<td>Clopen subsets in Cartesian products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/ClopenBox.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Closure</code></td>
+<td>Interior, closure and frontier of a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Closure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.ClusterPt</code></td>
+<td>Lemmas on cluster and accumulation points</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/ClusterPt.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Coherent</code></td>
+<td>Topology generated by its restrictions to subsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Coherent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Constructible</code></td>
+<td>Constructible sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Constructible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Defs.Basic</code></td>
+<td>Basic definitions about topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Defs/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Defs.Filter</code></td>
+<td>Definitions about filters in topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Defs/Filter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Defs.Induced</code></td>
+<td>Induced and coinduced topologies</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Defs/Induced.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Defs.Sequences</code></td>
+<td>Sequences in topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Defs/Sequences.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Defs.Ultrafilter</code></td>
+<td>Limit of an ultrafilter.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Defs/Ultrafilter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.DerivedSet</code></td>
+<td>Derived set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/DerivedSet.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.DiscreteSubset</code></td>
+<td>Discrete subsets of topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/DiscreteSubset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.ExtendFrom</code></td>
+<td>Extending a function from a subset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/ExtendFrom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Filter</code></td>
+<td>Topology on the set of filters on a type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Filter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.GDelta.Basic</code></td>
+<td><code>Gδ</code> sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/GDelta/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.GDelta.MetrizableSpace</code></td>
+<td><code>Gδ</code> sets and metrizable spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/GDelta/MetrizableSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Germ</code></td>
+<td>Germs of functions between topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Germ.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.IndicatorConstPointwise</code></td>
+<td>Pointwise convergence of indicator functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/IndicatorConstPointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Inseparable</code></td>
+<td>Inseparable points in a topological space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Inseparable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Irreducible</code></td>
+<td>Irreducibility in topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Irreducible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.IsClosedRestrict</code></td>
+<td>Restriction of a closed compact set in a product space to a set of coordinates</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/IsClosedRestrict.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.JacobsonSpace</code></td>
+<td>Jacobson spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/JacobsonSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.LocallyClosed</code></td>
+<td>Locally closed sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/LocallyClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.LocallyConstant.Algebra</code></td>
+<td>Algebraic structure on locally constant functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/LocallyConstant/Algebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.LocallyConstant.Basic</code></td>
+<td>Locally constant functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/LocallyConstant/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.LocallyFinite</code></td>
+<td>Locally finite families of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/LocallyFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.LocallyFinsupp</code></td>
+<td>Type of functions with locally finite support</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/LocallyFinsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.LocallyFinsupp.Pushforward</code></td>
+<td>Pushforward of functions with locally finite support</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/LocallyFinsupp/Pushforward.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Neighborhoods</code></td>
+<td>Neighborhoods in topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Neighborhoods.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.NhdsKer</code></td>
+<td>Neighborhoods kernel of a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/NhdsKer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.NhdsSet</code></td>
+<td>Neighborhoods of a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/NhdsSet.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.NhdsWithin</code></td>
+<td>Neighborhoods relative to a subset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/NhdsWithin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.NoetherianSpace</code></td>
+<td>Noetherian space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/NoetherianSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order</code></td>
+<td>Ordering on topologies and (co)induced topologies</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.AtTopBotIxx</code></td>
+<td><code>Filter.atTop</code> and <code>Filter.atBot</code> for intervals in a linear order topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/AtTopBotIxx.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Basic</code></td>
+<td>Theory of topology on ordered spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Bornology</code></td>
+<td>Bornology of order-bounded sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Bornology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Cadlag</code></td>
+<td>Càdlàg functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Cadlag.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Category.AlexDisc</code></td>
+<td>Category of Alexandrov-discrete topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Category/AlexDisc.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Category.FrameAdjunction</code></td>
+<td>Adjunction between Locales and Topological Spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Category/FrameAdjunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Compact</code></td>
+<td>Compactness of a closed interval</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Compact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Completion</code></td>
+<td>Dense and continuous completion of a linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Completion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.CountableSeparating</code></td>
+<td>Countably many infinite intervals separate points</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/CountableSeparating.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.DenselyOrdered</code></td>
+<td>Order topology on a densely ordered set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/DenselyOrdered.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.ExtendFrom</code></td>
+<td>Lemmas about <code>extendFrom</code> in an order topology.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/ExtendFrom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.ExtrClosure</code></td>
+<td>Maximum/minimum on the closure of a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/ExtrClosure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Filter</code></td>
+<td>Topology on filters of a space with order topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Filter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Hom.Basic</code></td>
+<td>Continuous order homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Hom/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Hom.Esakia</code></td>
+<td>Esakia morphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Hom/Esakia.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.HullKernel</code></td>
+<td>Hull-Kernel Topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/HullKernel.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.IntermediateValue</code></td>
+<td>Intermediate Value Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/IntermediateValue.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.IsLUB</code></td>
+<td>Properties of LUB and GLB in an order topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/IsLUB.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.IsLocallyClosed</code></td>
+<td>Intervals are locally closed</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/IsLocallyClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.IsNormal</code></td>
+<td>A normal function is strictly monotone and continuous</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/IsNormal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Lattice</code></td>
+<td>Topological lattices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.LawsonTopology</code></td>
+<td>Lawson topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/LawsonTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.LeftRight</code></td>
+<td>Left and right continuity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/LeftRight.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.LeftRightLim</code></td>
+<td>Left and right limits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/LeftRightLim.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.LeftRightNhds</code></td>
+<td>Neighborhoods to the left and to the right on an <code>OrderTopology</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/LeftRightNhds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.LiminfLimsup</code></td>
+<td>Lemmas about liminf and limsup in an order topology.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/LiminfLimsup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.LocalExtr</code></td>
+<td>Local extrema of functions on topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/LocalExtr.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.LowerUpperTopology</code></td>
+<td>Lower and Upper topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/LowerUpperTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Monotone</code></td>
+<td>Monotone functions on an order topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Monotone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.MonotoneContinuity</code></td>
+<td>Continuity of monotone functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/MonotoneContinuity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.MonotoneConvergence</code></td>
+<td>Bounded monotone sequences converge</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/MonotoneConvergence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.NhdsSet</code></td>
+<td>Set neighborhoods of intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/NhdsSet.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.OrderClosed</code></td>
+<td>Order-closed topologies</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/OrderClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.OrderClosedExtr</code></td>
+<td>Local maxima from monotonicity and antitonicity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/OrderClosedExtr.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.PartialSups</code></td>
+<td>Continuity of <code>partialSups</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/PartialSups.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Priestley</code></td>
+<td>Priestley spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Priestley.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.ProjIcc</code></td>
+<td>Projection onto a closed interval</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/ProjIcc.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Real</code></td>
+<td>The reals are equipped with their order topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Rolle</code></td>
+<td>Rolle's Theorem (topological part)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Rolle.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.ScottTopology</code></td>
+<td>Scott topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/ScottTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.Separable</code></td>
+<td>Hereditary separability of linear orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/Separable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.SuccPred</code></td>
+<td>Order topologies of successor or predecessor orders</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.T5</code></td>
+<td>Linear order is a completely normal Hausdorff topological space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/T5.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.UpperLowerSetTopology</code></td>
+<td>Upper and lower sets topologies</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/UpperLowerSetTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Order.WithTop</code></td>
+<td>Order topology on <code>WithTop ι</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Order/WithTop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Perfect</code></td>
+<td>Perfect Sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Perfect.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.PreorderRestrict</code></td>
+<td>Continuity of the restriction function for functions indexed by a preorder</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/PreorderRestrict.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.QuasiSeparated</code></td>
+<td>Quasi-separated spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/QuasiSeparated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Semicontinuity.Basic</code></td>
+<td>Lower and Upper Semicontinuity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Semicontinuity/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Semicontinuity.Defs</code></td>
+<td>Semicontinuous maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Semicontinuity/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Semicontinuity.Hemicontinuity</code></td>
+<td>Hemicontinuity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Semicontinuity/Hemicontinuity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Semicontinuity.Lindelof</code></td>
+<td>Envelopes of Semicontinuous functions on Hereditarily Lindelöf spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Semicontinuity/Lindelof.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Semicontinuity.Michael</code></td>
+<td>Michael's selection theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Semicontinuity/Michael.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Sequences</code></td>
+<td>Sequences in topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sequences.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Sets.BaseChangeNhds</code></td>
+<td>Base changes among different families of neighbourhoods</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sets/BaseChangeNhds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Sets.Closeds</code></td>
+<td>Closed sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sets/Closeds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Sets.CompactOpenCovered</code></td>
+<td>Compact open covered sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sets/CompactOpenCovered.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Sets.Compacts</code></td>
+<td>Compact sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sets/Compacts.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Sets.OpenCover</code></td>
+<td>Open covers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sets/OpenCover.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Sets.Opens</code></td>
+<td>Open sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sets/Opens.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Sets.Order</code></td>
+<td>Clopen upper sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sets/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Sets.VietorisTopology</code></td>
+<td>Vietoris topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sets/VietorisTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Sober</code></td>
+<td>Sober spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Sober.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Specialization</code></td>
+<td>Specialization order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Specialization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Spectral.Basic</code></td>
+<td>Spectral spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Spectral/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Spectral.ConstructibleTopology</code></td>
+<td>Constructible topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Spectral/ConstructibleTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Spectral.Hom</code></td>
+<td>Spectral maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Spectral/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Spectral.Prespectral</code></td>
+<td>Prespectral spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Spectral/Prespectral.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Ultrafilter</code></td>
+<td>Characterization of basic topological properties in terms of ultrafilters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Ultrafilter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.WithTopology</code></td>
+<td>Basic lemmas and instances about the <code>WithTopology</code> type synonym</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/WithTopology.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/01-topological-spaces-open-and-closed-sets-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/01-topological-spaces-open-and-closed-sets/01-topological-spaces-open-and-closed-sets-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:01-topological-spaces-open-and-closed-sets-modules</dd>

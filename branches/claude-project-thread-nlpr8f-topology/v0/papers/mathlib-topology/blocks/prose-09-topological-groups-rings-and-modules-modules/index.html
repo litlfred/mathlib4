@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,1107 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:09-topological-groups-rings-and-modules-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-topology/blocks/prose-09-topological-groups-rings-and-modules-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-topology/#prose:09-topological-groups-rings-and-modules-modules">en/mathlib-topology/#prose:09-topological-groups-rings-and-modules-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Affine</code></td>
+<td>Topological properties of affine spaces and maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Affine.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.AffineSubspace</code></td>
+<td>Topology of affine subspaces.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/AffineSubspace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Algebra</code></td>
+<td>Topological (sub)algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Algebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Algebra.Equiv</code></td>
+<td>Isomorphisms of topological algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Algebra/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Algebra.Rat</code></td>
+<td>Topological (sub)algebras over <code>Rat</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Algebra/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.AsymptoticCone</code></td>
+<td>Asymptotic cone of a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/AsymptoticCone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Category.ProfiniteGrp.Basic</code></td>
+<td>Category of Profinite Groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Category/ProfiniteGrp/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Category.ProfiniteGrp.Completion</code></td>
+<td>Profinite completion of groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Category/ProfiniteGrp/Completion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Category.ProfiniteGrp.Limits</code></td>
+<td>A profinite group is the projective limit of finite groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Category/ProfiniteGrp/Limits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ClopenNhdofOne</code></td>
+<td>Existence of an open normal subgroup in any clopen neighborhood of the neutral element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ClopenNhdofOne.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ConstMulAction</code></td>
+<td>Monoid actions continuous in the second variable</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ConstMulAction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Constructions</code></td>
+<td>Topological space structure on the opposite monoid and on the units group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Constructions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Constructions.DomMulAct</code></td>
+<td>Topological space structure on <code>Mᵈᵐᵃ</code> and <code>Mᵈᵃᵃ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Constructions/DomMulAct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ContinuousAffineEquiv</code></td>
+<td>Continuous affine equivalences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ContinuousAffineEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ContinuousAffineMap</code></td>
+<td>Continuous affine maps.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ContinuousAffineMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ContinuousAffineMap.Topology</code></td>
+<td>Topology on the space of continuous affine maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ContinuousAffineMap/Topology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ContinuousMonoidHom</code></td>
+<td>Continuous Monoid Homs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ContinuousMonoidHom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Equicontinuity</code></td>
+<td>Algebra-related equicontinuity criteria</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Equicontinuity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Field</code></td>
+<td>Topological fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.FilterBasis</code></td>
+<td>Group and ring filter bases</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/FilterBasis.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.AddTorsor</code></td>
+<td>Deprecated since 2026-06-12: superseded by <code>Topology.Algebra.Group.Torsor</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/AddTorsor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Basic</code></td>
+<td>Basic results on topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.ClosedSubgroup</code></td>
+<td>Closed subgroups of a topological group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/ClosedSubgroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Compact</code></td>
+<td>Additional results on topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Compact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.CompactOpen</code></td>
+<td>The compact-open topology on continuous monoid morphisms.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/CompactOpen.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.ContinuousDiv</code></td>
+<td>Continuous division in topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/ContinuousDiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.ContinuousInv</code></td>
+<td>Continuous inversion</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/ContinuousInv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Defs</code></td>
+<td>Definitions about topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.DiscontinuousSubgroup</code></td>
+<td>Properly discontinuous actions of subgroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/DiscontinuousSubgroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Extension</code></td>
+<td>Short exact sequences of topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Extension.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.GroupTopology</code></td>
+<td>Lattice of group topologies</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/GroupTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Matrix</code></td>
+<td>Topology on matrix groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Matrix.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Neighborhood</code></td>
+<td>Neighborhoods in topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Neighborhood.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.OpenMapping</code></td>
+<td>Open mapping theorem for morphisms of topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/OpenMapping.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Order</code></td>
+<td>Ordered topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Pointwise</code></td>
+<td>Pointwise operations on sets in topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Quotient</code></td>
+<td>Topology on the quotient group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Subgroup</code></td>
+<td>Subgroups of topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Subgroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.SubmonoidClosure</code></td>
+<td>Topological closure of the submonoid closure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/SubmonoidClosure.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.TopologicalAbelianization</code></td>
+<td>The topological abelianization of a group.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/TopologicalAbelianization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Torsor</code></td>
+<td>Topological torsors of groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Torsor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.Units</code></td>
+<td>Topological properties of units</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Group.ZPow</code></td>
+<td>Integer powers in topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Group/ZPow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.GroupCompletion</code></td>
+<td>Completion of topological groups:</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/GroupCompletion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.GroupWithZero</code></td>
+<td>Topological group with zero</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/GroupWithZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Indicator</code></td>
+<td>Continuity of indicator functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Indicator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.Basic</code></td>
+<td>Lemmas on infinite sums and products in topological monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.ConditionalInt</code></td>
+<td>Sums over symmetric integer intervals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/ConditionalInt.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.Constructions</code></td>
+<td>Topological sums and functorial constructions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Constructions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.ContinuousEval</code></td>
+<td>Applying an infinite sum of functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/ContinuousEval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.Defs</code></td>
+<td>Infinite sum and product in a topological monoid</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.DiscreteConvolution</code></td>
+<td>Discrete Convolution</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/DiscreteConvolution.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.ENNReal</code></td>
+<td>Infinite sums in extended nonnegative reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/ENNReal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.Field</code></td>
+<td>Infinite sums and products in topological fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.Group</code></td>
+<td>Infinite sums and products in topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Group.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.GroupCompletion</code></td>
+<td>Infinite sums in the completion of a topological group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/GroupCompletion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.Module</code></td>
+<td>Infinite sums in topological vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.NatInt</code></td>
+<td>Infinite sums and products over <code>ℕ</code> and <code>ℤ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/NatInt.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.Nonarchimedean</code></td>
+<td>Infinite sums and products in nonarchimedean abelian groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Nonarchimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.Order</code></td>
+<td>Infinite sum or product in an order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.Real</code></td>
+<td>Infinite sum in the reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.Ring</code></td>
+<td>Infinite sum in a ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.SummationFilter</code></td>
+<td>Summation filters</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/SummationFilter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.TsumUniformlyOn</code></td>
+<td>Differentiability of sum of functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/TsumUniformlyOn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.InfiniteSum.UniformOn</code></td>
+<td>Infinite sum and products that converge uniformly</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/InfiniteSum/UniformOn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.IntermediateField</code></td>
+<td>Continuous actions related to intermediate fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/IntermediateField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.IsOpenUnits</code></td>
+<td>Topological monoids with open units</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/IsOpenUnits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.IsUniformGroup.Basic</code></td>
+<td>Uniform structure on topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/IsUniformGroup/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.IsUniformGroup.Constructions</code></td>
+<td>Constructions of new uniform groups from old ones</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/IsUniformGroup/Constructions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.IsUniformGroup.Defs</code></td>
+<td>Uniform structure on topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/IsUniformGroup/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.IsUniformGroup.DiscreteSubgroup</code></td>
+<td>Discrete subgroups of topological groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/IsUniformGroup/DiscreteSubgroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.IsUniformGroup.Order</code></td>
+<td>TendstoUniformlyOn on ordered spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/IsUniformGroup/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.LinearMapCompletion</code></td>
+<td>Completion of continuous (semi-)linear maps:</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/LinearMapCompletion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.LinearTopology</code></td>
+<td>Linear topologies on modules and rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/LinearTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Localization</code></td>
+<td>Localization of topological rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Localization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.MetricSpace.Lipschitz</code></td>
+<td>Lipschitz continuous functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/MetricSpace/Lipschitz.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Alternating.Basic</code></td>
+<td>Continuous alternating multilinear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Alternating/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Alternating.Topology</code></td>
+<td>Topology on continuous alternating maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Alternating/Topology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Basic</code></td>
+<td>Theory of topological modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Cardinality</code></td>
+<td>Cardinality of open subsets of vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Cardinality.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ClosedSubmodule</code></td>
+<td>Closed submodules of a topological module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ClosedSubmodule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Compact</code></td>
+<td>Compact submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Compact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Complement</code></td>
+<td>Topological complements of submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Complement.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Basic</code></td>
+<td>Continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Extend</code></td>
+<td>Extension of continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Extend.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Idempotent</code></td>
+<td>Idempotent continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Idempotent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Invertible</code></td>
+<td>Invertibility of continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Invertible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ContinuousLinearMap.PiProd</code></td>
+<td>Continuous linear maps on products and Pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/PiProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Positive</code></td>
+<td>Positive continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Positive.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Quotient</code></td>
+<td>Continuous linear maps and quotient topological modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ContinuousLinearMap.Restrict</code></td>
+<td>Restrictions of continuous linear maps to submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/Restrict.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars</code></td>
+<td>Restriction of scalars for continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ContinuousLinearMap/RestrictScalars.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Determinant</code></td>
+<td>The determinant of a continuous linear map.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Determinant.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.EmbeddingOfLocal</code></td>
+<td>A linear map which is locally an embedding is an embedding</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/EmbeddingOfLocal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Equiv</code></td>
+<td>Deprecated since 2026-08-16: superseded by <code>Topology.Algebra.Module.Equiv.Basic</code>, <code>Topology.Algebra.Module.Equiv.Pi</code>, <code>Topology.Algebra.Module.Equiv.Prod</code>, <code>Topology.Algebra.Module.Equiv.Submodule</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Equiv.Basic</code></td>
+<td>Continuous linear equivalences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Equiv/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Equiv.Pi</code></td>
+<td>Continuous linear equivalences on (dependent) product types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Equiv/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Equiv.Prod</code></td>
+<td>Continuous linear equivalences on products of topological modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Equiv/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Equiv.Submodule</code></td>
+<td>Continuous linear equivalences involving submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Equiv/Submodule.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.FiniteDimension</code></td>
+<td>Finite-dimensional topological vector spaces over complete fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/FiniteDimension.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.FiniteDimensionBilinear</code></td>
+<td>Building continuous bilinear maps in finite dimensions over complete fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/FiniteDimensionBilinear.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.IsWeak</code></td>
+<td>Weak topologies on modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/IsWeak.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.LinearMap</code></td>
+<td>Deprecated since 2026-05-21: superseded by <code>Topology.Algebra.Module.ContinuousLinearMap.Basic</code>, <code>Topology.Algebra.Module.ContinuousLinearMap.Idempotent</code>, <code>Topology.Algebra.Module.ContinuousLinearMap.Quotient</code>, <code>Topology.Algebra.Module.ContinuousLinearMap.Restrict</code>, <code>Topology.Algebra.Module.ContinuousLinearMap.RestrictScalars</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.LinearMapPiProd</code></td>
+<td>Deprecated since 2026-05-21: superseded by <code>Topology.Algebra.Module.ContinuousLinearMap.PiProd</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LinearMapPiProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.LinearPMap</code></td>
+<td>Partially defined linear operators over topological vector spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LinearPMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.LocallyConvex</code></td>
+<td>Locally convex topological modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/LocallyConvex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.ModuleTopology</code></td>
+<td>A "module topology" for modules over a topological ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/ModuleTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Multilinear.Basic</code></td>
+<td>Continuous multilinear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Multilinear/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Multilinear.Bounded</code></td>
+<td>Images of (von Neumann) bounded sets under continuous multilinear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Multilinear/Bounded.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Multilinear.Topology</code></td>
+<td>Topology on continuous multilinear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Multilinear/Topology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.PerfectPairing</code></td>
+<td>Continuous perfect pairings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/PerfectPairing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.PerfectSpace</code></td>
+<td>Vector spaces over nontrivially normed fields are perfect spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/PerfectSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Simple</code></td>
+<td>The kernel of a linear function is closed or dense</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Simple.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Spaces.CharacterSpace</code></td>
+<td>Character space of a topological algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Spaces/CharacterSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Spaces.CompactConvergenceCLM</code></td>
+<td>Topology of compact convergence on the space of continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Spaces/CompactConvergenceCLM.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Spaces.ContinuousLinearMap</code></td>
+<td>Topology of bounded convergence on the space of continuous linear map</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Spaces/ContinuousLinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Spaces.PointwiseConvergenceCLM</code></td>
+<td>Topology of pointwise convergence on continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Spaces/PointwiseConvergenceCLM.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Spaces.UniformConvergenceCLM</code></td>
+<td>Topologies of uniform convergence on the space of continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Spaces/UniformConvergenceCLM.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Spaces.WeakBilin</code></td>
+<td>Weak dual topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Spaces/WeakBilin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Spaces.WeakDual</code></td>
+<td>Weak dual topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Spaces/WeakDual.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.Star</code></td>
+<td>The star operation, bundled as a continuous star-linear equiv</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/Star.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.TopDualPairing</code></td>
+<td>Continuous Perfect Pairing for <code>topDualPairing</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/TopDualPairing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.TransferInstance</code></td>
+<td>Transfer topological algebraic structures across <code>AddEquiv</code>s or <code>ContinuousLinearEquiv</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Module.UniformConvergence</code></td>
+<td>Algebraic facts about the topology of uniform convergence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Module/UniformConvergence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Monoid</code></td>
+<td>Theory of topological monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Monoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Monoid.AddChar</code></td>
+<td>Additive characters of topological monoids</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Monoid/AddChar.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Monoid.Defs</code></td>
+<td>Topological monoids - definitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Monoid/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Monoid.FunOnFinite</code></td>
+<td>Continuity of the functoriality of <code>X → M</code> when <code>X</code> is finite</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Monoid/FunOnFinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.MulAction</code></td>
+<td>Continuous monoid action</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/MulAction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.MvPolynomial</code></td>
+<td>Multivariate polynomials and continuity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/MvPolynomial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.NonUnitalAlgebra</code></td>
+<td>Non-unital topological (sub)algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/NonUnitalAlgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.NonUnitalStarAlgebra</code></td>
+<td>Non-unital topological star (sub)algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/NonUnitalStarAlgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology</code></td>
+<td>Adic topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Nonarchimedean/AdicTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Nonarchimedean.Bases</code></td>
+<td>Neighborhood bases for non-archimedean rings and modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Nonarchimedean/Bases.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Nonarchimedean.Basic</code></td>
+<td>Nonarchimedean Topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Nonarchimedean/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Nonarchimedean.Completion</code></td>
+<td>The completion of a nonarchimedean additive group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Nonarchimedean/Completion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Nonarchimedean.TotallyDisconnected</code></td>
+<td>Total separatedness of nonarchimedean groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Nonarchimedean/TotallyDisconnected.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.OpenSubgroup</code></td>
+<td>Open subgroups of a topological group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/OpenSubgroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Order.Archimedean</code></td>
+<td>Topology on archimedean groups and fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/Archimedean.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Order.ArchimedeanDiscrete</code></td>
+<td>Discreteness of subgroups in archimedean ordered groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/ArchimedeanDiscrete.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Order.Field</code></td>
+<td>Topologies on linear ordered fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Order.Floor</code></td>
+<td>Topological facts about <code>Int.floor</code>, <code>Int.ceil</code> and <code>Int.fract</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/Floor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Order.Group</code></td>
+<td>Topology on a linear ordered commutative group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/Group.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Order.LiminfLimsup</code></td>
+<td>Lemmas about liminf and limsup in an order topology.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/LiminfLimsup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Order.Module</code></td>
+<td>Continuous nonnegative scalar multiplication</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Order.Polynomial</code></td>
+<td>Behaviour at infinity of polynomial and rational functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/Polynomial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Order.Support</code></td>
+<td>The topological support of sup and inf of functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Order.UpperLower</code></td>
+<td>Topological facts about upper/lower/order-connected sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Order/UpperLower.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Polynomial</code></td>
+<td>Polynomials and limits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Polynomial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.PontryaginDual</code></td>
+<td>Pontryagin dual</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/PontryaginDual.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Projectivization</code></td>
+<td>The quotient topology on projective space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Projectivization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ProperAction.AddTorsor</code></td>
+<td>Deprecated since 2026-06-12: superseded by <code>Topology.Algebra.ProperAction.Torsor</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ProperAction/AddTorsor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ProperAction.Basic</code></td>
+<td>Proper group action</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ProperAction/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ProperAction.CompactlyGenerated</code></td>
+<td>When a proper action is properly discontinuous</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ProperAction/CompactlyGenerated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ProperAction.Torsor</code></td>
+<td>The action underlying a topological torsor is proper.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ProperAction/Torsor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ProperConstSMul</code></td>
+<td>Actions by proper maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ProperConstSMul.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.RestrictedProduct.Basic</code></td>
+<td>Restricted products of sets, groups and rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/RestrictedProduct/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.RestrictedProduct.TopologicalSpace</code></td>
+<td>Restricted products of topological spaces, topological groups and rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/RestrictedProduct/TopologicalSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.RestrictedProduct.Units</code></td>
+<td>Units of restricted products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/RestrictedProduct/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Ring.Basic</code></td>
+<td>Topological (semi)rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Ring/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Ring.Compact</code></td>
+<td>Compact Hausdorff Rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Ring/Compact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Ring.Ideal</code></td>
+<td>Ideals and quotients of topological rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Ring/Ideal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Ring.Real</code></td>
+<td>Topological algebra properties of ℝ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Ring/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Semigroup</code></td>
+<td>Idempotents in topological semigroups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Semigroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.SeparationQuotient.Basic</code></td>
+<td>Algebraic operations on <code>SeparationQuotient</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/SeparationQuotient/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.SeparationQuotient.FiniteDimensional</code></td>
+<td>Separation quotient is a finite module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/SeparationQuotient/FiniteDimensional.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.SeparationQuotient.Hom</code></td>
+<td>Lift of <code>MonoidHom M N</code> to <code>MonoidHom (SeparationQuotient M) N</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/SeparationQuotient/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.SeparationQuotient.Section</code></td>
+<td>Algebraic operations on <code>SeparationQuotient</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/SeparationQuotient/Section.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Star</code></td>
+<td>Continuity of <code>star</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Star.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Star.LinearMap</code></td>
+<td>Intrinsic star operation on continuous linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Star/LinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Star.Real</code></td>
+<td>Topological properties of conjugation on ℝ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Star/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Star.Unitary</code></td>
+<td>Topological properties of the unitary (sub)group</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Star/Unitary.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.StarSubalgebra</code></td>
+<td>Topological star (sub)algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/StarSubalgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Support</code></td>
+<td>The topological support of a function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.TopologicallyNilpotent</code></td>
+<td>Topologically nilpotent elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/TopologicallyNilpotent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.UniformConvergence</code></td>
+<td>Algebraic facts about the topology of uniform convergence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/UniformConvergence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.UniformFaithfulSMul</code></td>
+<td>Faithfulness of Scalar Multiplication on Completions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/UniformFaithfulSMul.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.UniformField</code></td>
+<td>Completion of topological fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/UniformField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.UniformFilterBasis</code></td>
+<td>Uniform properties of neighborhood bases in topological algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/UniformFilterBasis.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.UniformMulAction</code></td>
+<td>Multiplicative action on the completion of a uniform space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/UniformMulAction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.UniformRing</code></td>
+<td>Completion of topological rings:</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/UniformRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ValuativeRel.Completion</code></td>
+<td>Completion of valuations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ValuativeRel/Completion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.ValuativeRel.ValuativeTopology</code></td>
+<td>The topology on a ring induced by a valuation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/ValuativeRel/ValuativeTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Valued.LocallyCompact</code></td>
+<td>Necessary and sufficient conditions for a locally compact valued field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Valued/LocallyCompact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Valued.NormedValued</code></td>
+<td>Correspondence between nontrivial nonarchimedean norms and rank one valuations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Valued/NormedValued.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Valued.ValuationTopology</code></td>
+<td>The topology on a valued ring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Valued/ValuationTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Valued.ValuativeRel</code></td>
+<td>Valuative Relations as Valued</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Valued/ValuativeRel.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Valued.ValuedField</code></td>
+<td>Valued fields and their completions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Valued/ValuedField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Valued.WithVal</code></td>
+<td>Ring topologised by a valuation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Valued/WithVal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.Valued.WithZeroMulInt</code></td>
+<td>Topological results for integer-valued rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/Valued/WithZeroMulInt.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Algebra.WithZeroTopology</code></td>
+<td>The topology on linearly ordered commutative groups with zero</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Algebra/WithZeroTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.ApproximateUnit</code></td>
+<td>Approximate units</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/ApproximateUnit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.AddCircle.Defs</code></td>
+<td>The additive circle</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/AddCircle/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.AddCircle.DenseSubgroup</code></td>
+<td>Irrational rotation is minimal</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/AddCircle/DenseSubgroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.AddCircle.Real</code></td>
+<td>The additive circle over <code>ℝ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/AddCircle/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.CantorSet</code></td>
+<td>Ternary Cantor Set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/CantorSet.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.Complex</code></td>
+<td>Some results about the topology of ℂ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/Complex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.Discrete</code></td>
+<td>Instances related to the discrete topology</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/Discrete.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.ENNReal.ENatENNReal</code></td>
+<td>Topology lemma for <code>ENat.toENNReal</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/ENNReal/ENatENNReal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.ENNReal.Lemmas</code></td>
+<td>Topology on extended non-negative reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/ENNReal/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.ENat</code></td>
+<td>Topology on extended natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/ENat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.EReal.Lemmas</code></td>
+<td>Topological structure on <code>EReal</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/EReal/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.Int</code></td>
+<td>Topology on the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.Irrational</code></td>
+<td>Topology of irrational numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/Irrational.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.Matrix</code></td>
+<td>Topological properties of matrices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/Matrix.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.NNReal.Lemmas</code></td>
+<td>Topology on <code>ℝ≥0</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/NNReal/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.Nat</code></td>
+<td>Topology on the natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.PNat</code></td>
+<td>Topology on the positive natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/PNat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.Rat</code></td>
+<td>Topology on the rational numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/Rat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.RatLemmas</code></td>
+<td>Additional lemmas about the topology on rational numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/RatLemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.Real.Lemmas</code></td>
+<td>Topological properties of ℝ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/Real/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.RealVectorSpace</code></td>
+<td>Continuous additive maps are <code>ℝ</code>-linear</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/RealVectorSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.Shrink</code></td>
+<td>Topological space structure on <code>Shrink X</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/Shrink.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.Sign</code></td>
+<td>Topology on <code>SignType</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/Sign.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.TrivSqZeroExt</code></td>
+<td>Topology on <code>TrivSqZeroExt R M</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/TrivSqZeroExt.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.ZMod</code></td>
+<td>Topology on <code>ZMod N</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/ZMod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Instances.ZMultiples</code></td>
+<td>Multiples of a real number form a discrete subgroup of <code>ℝ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Instances/ZMultiples.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/09-topological-groups-rings-and-modules/09-topological-groups-rings-and-modules-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/09-topological-groups-rings-and-modules/09-topological-groups-rings-and-modules-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:09-topological-groups-rings-and-modules-modules</dd>

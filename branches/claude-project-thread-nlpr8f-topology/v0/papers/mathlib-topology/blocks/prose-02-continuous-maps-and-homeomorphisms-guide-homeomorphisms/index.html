@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,14 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:02-continuous-maps-and-homeomorphisms-guide-homeomorphisms</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-topology/blocks/prose-02-continuous-maps-and-homeomorphisms-guide-homeomorphisms</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-topology/#prose:02-continuous-maps-and-homeomorphisms-guide-homeomorphisms">en/mathlib-topology/#prose:02-continuous-maps-and-homeomorphisms-guide-homeomorphisms</a>.</p>
+<section class="fa-node-text">
+<p><strong>In Mathlib.</strong></p>
+<p>A homeomorphism is an isomorphism of topological spaces. <code>Homeomorph</code> bundles a bijection with continuity of both directions and provides the standard ones, such as the homeomorphisms of products and sums. <code>PartialHomeomorph</code> and <code>OpenPartialHomeomorph</code> describe homeomorphisms between open subsets; these are the charts of manifolds in the <a href="../../../../../en/mathlib-geometry/index.html">geometry volume</a>, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/IsLocalHomeomorph.html"><code>IsLocalHomeomorph</code></a> is the property that covering maps of chapter 11 have.</p>
+<p>Among the other modules of this part, the ones most imported elsewhere treat further properties of homeomorphisms in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homeomorph/Lemmas.html"><code>Homeomorph.Lemmas</code></a>; homeomorphisms in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homeomorph/Defs.html"><code>Homeomorph.Defs</code></a>; partial homeomorphisms: composition in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/OpenPartialHomeomorph/Composition.html"><code>OpenPartialHomeomorph.Composition</code></a>; partial homeomorphisms: definitions in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/OpenPartialHomeomorph/Defs.html"><code>OpenPartialHomeomorph.Defs</code></a>; partial homeomorphisms: definitions in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/PartialHomeomorph/Defs.html"><code>PartialHomeomorph.Defs</code></a>; homeomorphisms between quotient spaces in <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homeomorph/Quotient.html"><code>Homeomorph.Quotient</code></a>. The remaining 6 are listed in the module table at the end of the chapter.</p>
+<p>Judging by what these modules import, this part rests on <a href="../../../../../en/mathlib-topology/#sec:02-continuous-maps-and-homeomorphisms-embeddings">embeddings, quotient maps and proper maps</a>, <a href="../../../../../en/mathlib-topology/#sec:06-connectedness-connected">connected sets and components</a>, <a href="../../../../../en/mathlib-topology/#sec:10-spaces-of-continuous-maps-cmaps">continuous maps and the compact-open topology</a>, <a href="../../../../../en/mathlib-topology/#sec:05-compactness-baire">the Baire category theorem</a>; it is in turn used by <a href="../../../../../en/mathlib-topology/#sec:02-continuous-maps-and-homeomorphisms-embeddings">embeddings, quotient maps and proper maps</a>, <a href="../../../../../en/mathlib-topology/#sec:09-topological-groups-rings-and-modules-groups">topological groups</a>, <a href="../../../../../en/mathlib-topology/#sec:09-topological-groups-rings-and-modules-instances">the standard spaces</a>, <a href="../../../../../en/mathlib-topology/#sec:15-the-category-of-topological-spaces-topcat">the category Top</a>; it draws on the <a href="../../../../../en/mathlib-logic/index.html#chap:front-matter">Logic</a> volume.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/guide-homeomorphisms.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/guide-homeomorphisms.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:02-continuous-maps-and-homeomorphisms-guide-homeomorphisms</dd>

@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,337 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:15-the-category-of-topological-spaces-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-topology/blocks/prose-15-the-category-of-topological-spaces-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-topology/#prose:15-the-category-of-topological-spaces-modules">en/mathlib-topology/#prose:15-the-category-of-topological-spaces-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Topology.Category.Born</code></td>
+<td>The category of bornologies</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Born.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompHaus.Basic</code></td>
+<td>The category of Compact Hausdorff Spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompHaus/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompHaus.EffectiveEpi</code></td>
+<td>Effective epimorphisms in <code>CompHaus</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompHaus/EffectiveEpi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompHaus.Frm</code></td>
+<td>The forgetful functor from <code>TopCatᵒᵖ</code> to <code>Frm</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompHaus/Frm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompHaus.Limits</code></td>
+<td>Explicit limits and colimits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompHaus/Limits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompHaus.Projective</code></td>
+<td>CompHaus has enough projectives</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompHaus/Projective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompHausLike.Basic</code></td>
+<td>Categories of Compact Hausdorff Spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompHausLike/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompHausLike.Cartesian</code></td>
+<td>Cartesian monoidal structure on <code>CompHausLike</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompHausLike/Cartesian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompHausLike.EffectiveEpi</code></td>
+<td>Effective epimorphisms in <code>CompHausLike</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompHausLike/EffectiveEpi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompHausLike.Limits</code></td>
+<td>Explicit limits and colimits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompHausLike/Limits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompHausLike.SigmaComparison</code></td>
+<td>The sigma-comparison map</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompHausLike/SigmaComparison.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.CompactlyGenerated</code></td>
+<td>Compactly generated topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/CompactlyGenerated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Compactum</code></td>
+<td>Compacta and Compact Hausdorff Spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Compactum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.DeltaGenerated</code></td>
+<td>Delta-generated topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/DeltaGenerated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.FinTopCat</code></td>
+<td>Category of finite topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/FinTopCat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.LightProfinite.AsLimit</code></td>
+<td>Light profinite sets as limits of finite sets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/LightProfinite/AsLimit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.LightProfinite.Basic</code></td>
+<td>Light profinite spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/LightProfinite/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.LightProfinite.Cartesian</code></td>
+<td>Cartesian monoidal structure on <code>LightProfinite</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/LightProfinite/Cartesian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.LightProfinite.EffectiveEpi</code></td>
+<td>Effective epimorphisms in <code>LightProfinite</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/LightProfinite/EffectiveEpi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.LightProfinite.Extend</code></td>
+<td>Extending cones in <code>LightProfinite</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/LightProfinite/Extend.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.LightProfinite.Injective</code></td>
+<td>Injectivity of light profinite spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/LightProfinite/Injective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.LightProfinite.Limits</code></td>
+<td>Explicit limits and colimits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/LightProfinite/Limits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.LightProfinite.Sequence</code></td>
+<td>The light profinite set classifying convergent sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/LightProfinite/Sequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Locale</code></td>
+<td>The category of locales</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Locale.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.AsLimit</code></td>
+<td>Profinite sets as limits of finite sets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/AsLimit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.Basic</code></td>
+<td>The category of Profinite Types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.CofilteredLimit</code></td>
+<td>Cofiltered limits of profinite sets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/CofilteredLimit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.EffectiveEpi</code></td>
+<td>Effective epimorphisms in <code>Profinite</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/EffectiveEpi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.Extend</code></td>
+<td>Extending cones in <code>Profinite</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Extend.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.Limits</code></td>
+<td>Explicit limits and colimits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Limits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.Nobeling.Basic</code></td>
+<td>Preliminaries for Nöbeling's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Nobeling/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.Nobeling.Induction</code></td>
+<td>Nöbeling's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Nobeling/Induction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.Nobeling.Span</code></td>
+<td>The good products span</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Nobeling/Span.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.Nobeling.Successor</code></td>
+<td>The successor case in the induction for Nöbeling's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Nobeling/Successor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.Nobeling.ZeroLimit</code></td>
+<td>The zero and limit cases in the induction for Nöbeling's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Nobeling/ZeroLimit.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.Product</code></td>
+<td>Compact subsets of products as limits in <code>Profinite</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Product.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Profinite.Projective</code></td>
+<td>Profinite sets have enough projectives</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Profinite/Projective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Sequential</code></td>
+<td>The category of sequential topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Sequential.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Stonean.Adjunctions</code></td>
+<td>Adjunctions involving the category of Stonean spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Stonean/Adjunctions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Stonean.Basic</code></td>
+<td>Extremally disconnected sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Stonean/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Stonean.EffectiveEpi</code></td>
+<td>Effective epimorphisms in <code>Stonean</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Stonean/EffectiveEpi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.Stonean.Limits</code></td>
+<td>Explicit limits and colimits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/Stonean/Limits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Adjunctions</code></td>
+<td>Adjunctions regarding the category of topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Adjunctions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Basic</code></td>
+<td>Category instance for topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.EffectiveEpi</code></td>
+<td>Effective epimorphisms in <code>TopCat</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/EffectiveEpi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.EpiMono</code></td>
+<td>Epi- and monomorphisms in <code>Top</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/EpiMono.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.GrothendieckTopology</code></td>
+<td>The Grothendieck topology on <code>TopCat</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/GrothendieckTopology.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Limits.Basic</code></td>
+<td>The category of topological spaces has all limits and colimits</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Limits/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Limits.Cofiltered</code></td>
+<td>Cofiltered limits in the category of topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Limits/Cofiltered.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Limits.Konig</code></td>
+<td>Topological Kőnig's lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Limits/Konig.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Limits.Products</code></td>
+<td>Products and coproducts in the category of topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Limits/Products.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Limits.Pullbacks</code></td>
+<td>Pullbacks and pushouts in the category of topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Limits/Pullbacks.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Monoidal</code></td>
+<td>The cartesian monoidal structure on <code>TopCat</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Monoidal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.OpenNhds</code></td>
+<td>The category of open neighborhoods of a point</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/OpenNhds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Opens</code></td>
+<td>The category of open sets in a topological space.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Opens.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Sphere</code></td>
+<td>Euclidean spheres</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Sphere.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.ULift</code></td>
+<td>Lifting topological spaces to a higher universe</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/ULift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCat.Yoneda</code></td>
+<td>Yoneda presheaves on topologically concrete categories</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCat/Yoneda.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopCommRingCat</code></td>
+<td>Category of topological commutative rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopCommRingCat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.TopPair</code></td>
+<td>Topological Pairs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/TopPair.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Category.UniformSpace</code></td>
+<td>The category of uniform spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Category/UniformSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.KrullDimension</code></td>
+<td>The Krull dimension of a topological space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/KrullDimension.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.List</code></td>
+<td>Topology on lists and vectors</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/List.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/15-the-category-of-topological-spaces/15-the-category-of-topological-spaces-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/15-the-category-of-topological-spaces/15-the-category-of-topological-spaces-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:15-the-category-of-topological-spaces-modules</dd>

@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -198,7 +219,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <h1>Topology</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>5ea133825b</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/a8eac387bd64e7e14a288ed2fa473f69d2769ec4"><code>a8eac387bd</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -807,7 +828,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <div class="fa-blk" data-blk="prose:topology-references"></div>
 
 </main>
-<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:topology-abstract":0,"prose:introduction":0,"prose:01-topological-spaces-open-and-closed-sets-overview":0,"prose:01-topological-spaces-open-and-closed-sets-nar-open-sets-1":0,"def:topological-space":0,"prose:01-topological-spaces-open-and-closed-sets-nar-open-sets-2":0,"ex:sierpinski":0,"prose:01-topological-spaces-open-and-closed-sets-nar-open-sets-3":0,"prose:01-topological-spaces-open-and-closed-sets-guide-open-sets":0,"prose:01-topological-spaces-open-and-closed-sets-nar-nhds-1":0,"thm:open-iff-nhds":0,"prf:open-iff-nhds":0,"prose:01-topological-spaces-open-and-closed-sets-nar-nhds-2":0,"prose:01-topological-spaces-open-and-closed-sets-guide-nhds":0,"prose:01-topological-spaces-open-and-closed-sets-guide-spectral":0,"prose:01-topological-spaces-open-and-closed-sets-guide-order":0,"prose:01-topological-spaces-open-and-closed-sets-modules":0,"prose:02-continuous-maps-and-homeomorphisms-overview":0,"prose:02-continuous-maps-and-homeomorphisms-nar-continuity-1":0,"def:continuous":0,"prose:02-continuous-maps-and-homeomorphisms-nar-continuity-2":0,"thm:continuous-iff-at":0,"prose:02-continuous-maps-and-homeomorphisms-nar-continuity-3":0,"prose:02-continuous-maps-and-homeomorphisms-guide-continuity":0,"prose:02-continuous-maps-and-homeomorphisms-guide-embeddings":0,"prose:02-continuous-maps-and-homeomorphisms-nar-homeomorphisms-1":0,"ex:continuous-bijection":0,"prose:02-continuous-maps-and-homeomorphisms-nar-homeomorphisms-2":0,"prose:02-continuous-maps-and-homeomorphisms-guide-homeomorphisms":0,"prose:02-continuous-maps-and-homeomorphisms-modules":0,"prose:03-subspaces-quotients-and-products-overview":0,"prose:03-subspaces-quotients-and-products-nar-constructions-1":0,"ex:circle-quotient":0,"prose:03-subspaces-quotients-and-products-nar-constructions-2":0,"prose:03-subspaces-quotients-and-products-guide-constructions":0,"prose:03-subspaces-quotients-and-products-modules":0,"prose:04-separation-axioms-overview":0,"prose:04-separation-axioms-nar-axioms-1":0,"def:hausdorff":0,"prose:04-separation-axioms-nar-axioms-2":0,"thm:limits-unique":1,"prf:limits-unique":1,"prose:04-separation-axioms-nar-axioms-3":1,"ex:line-two-origins":1,"prose:04-separation-axioms-nar-axioms-4":1,"prose:04-separation-axioms-guide-axioms":1,"prose:04-separation-axioms-nar-functions-1":1,"thm:urysohn":1,"prf:urysohn":1,"prose:04-separation-axioms-nar-functions-2":1,"thm:tietze":1,"prose:04-separation-axioms-nar-functions-3":1,"prose:04-separation-axioms-guide-functions":1,"prose:04-separation-axioms-modules":1,"prose:05-compactness-overview":1,"prose:05-compactness-nar-compact-1":1,"def:compact-set":1,"prose:05-compactness-nar-compact-2":1,"ex:open-interval":1,"prose:05-compactness-nar-compact-3":1,"thm:compact-image":1,"prf:compact-image":1,"prose:05-compactness-nar-compact-4":1,"thm:extreme-value":1,"prose:05-compactness-nar-compact-5":1,"thm:compact-closed":1,"prf:compact-closed":1,"prose:05-compactness-nar-compact-6":1,"thm:compact-to-t2":1,"prf:compact-to-t2":1,"prose:05-compactness-nar-compact-7":1,"thm:tychonoff":1,"prf:tychonoff":1,"prose:05-compactness-nar-compact-8":1,"prose:05-compactness-guide-compact":1,"prose:05-compactness-guide-local":1,"prose:05-compactness-guide-compactifications":1,"prose:05-compactness-nar-baire-1":1,"thm:baire":1,"prose:05-compactness-nar-baire-2":1,"ex:baire-irrationals":2,"prose:05-compactness-nar-baire-3":2,"prose:05-compactness-guide-baire":2,"prose:05-compactness-modules":2,"prose:06-connectedness-overview":2,"prose:06-connectedness-nar-connected-1":2,"def:connected-space":2,"prose:06-connectedness-nar-connected-2":2,"thm:connected-image":2,"prose:06-connectedness-nar-connected-3":2,"thm:interval-connected":2,"prf:interval-connected":2,"prose:06-connectedness-nar-connected-4":2,"thm:ivt":2,"prf:ivt":2,"prose:06-connectedness-nar-connected-5":2,"ex:quintic":2,"prose:06-connectedness-nar-connected-6":2,"prose:06-connectedness-guide-connected":2,"prose:06-connectedness-nar-paths-1":2,"ex:topologist-sine":2,"prose:06-connectedness-nar-paths-2":2,"prose:06-connectedness-guide-paths":2,"prose:06-connectedness-modules":2,"prose:07-uniform-spaces-overview":2,"prose:07-uniform-spaces-nar-uniform-1":2,"def:uniform-space":2,"prose:07-uniform-spaces-nar-uniform-2":2,"prose:07-uniform-spaces-guide-uniform":2,"prose:07-uniform-spaces-nar-complete-1":2,"thm:compact-iff-complete":2,"prose:07-uniform-spaces-nar-complete-2":2,"prose:07-uniform-spaces-guide-complete":2,"prose:07-uniform-spaces-nar-convergence-1":2,"thm:heine-cantor":2,"prose:07-uniform-spaces-nar-convergence-2":2,"ex:one-over-x":2,"prose:07-uniform-spaces-nar-convergence-3":2,"prose:07-uniform-spaces-guide-convergence":2,"prose:07-uniform-spaces-guide-bornology":2,"prose:07-uniform-spaces-modules":3,"prose:08-metric-spaces-overview":3,"prose:08-metric-spaces-nar-metric-1":3,"def:metric-space":3,"prose:08-metric-spaces-nar-metric-2":3,"thm:heine-borel":3,"prose:08-metric-spaces-nar-metric-3":3,"ex:closed-bounded-not-compact":3,"prose:08-metric-spaces-nar-metric-4":3,"prose:08-metric-spaces-guide-metric":3,"prose:08-metric-spaces-nar-maps-1":3,"thm:banach-fixed-point":3,"prf:banach-fixed-point":3,"prose:08-metric-spaces-nar-maps-2":3,"ex:dottie":3,"prose:08-metric-spaces-nar-maps-3":3,"prose:08-metric-spaces-guide-maps":3,"prose:08-metric-spaces-guide-polish":3,"prose:08-metric-spaces-guide-geometry":3,"prose:08-metric-spaces-nar-metrizable-1":3,"thm:urysohn-metrization":3,"prose:08-metric-spaces-nar-metrizable-2":3,"prose:08-metric-spaces-guide-metrizable":3,"prose:08-metric-spaces-modules":3,"prose:09-topological-groups-rings-and-modules-overview":3,"prose:09-topological-groups-rings-and-modules-nar-groups-1":3,"def:topological-group":3,"prose:09-topological-groups-rings-and-modules-nar-groups-2":3,"thm:open-subgroup-closed":3,"prf:open-subgroup-closed":3,"prose:09-topological-groups-rings-and-modules-nar-groups-3":3,"ex:padic-integers":3,"prose:09-topological-groups-rings-and-modules-nar-groups-4":3,"prose:09-topological-groups-rings-and-modules-guide-groups":3,"prose:09-topological-groups-rings-and-modules-guide-sums":3,"prose:09-topological-groups-rings-and-modules-guide-rings":3,"prose:09-topological-groups-rings-and-modules-guide-modules":3,"prose:09-topological-groups-rings-and-modules-guide-instances":3,"prose:09-topological-groups-rings-and-modules-modules":3,"prose:10-spaces-of-continuous-maps-overview":3,"prose:10-spaces-of-continuous-maps-guide-cmaps":4,"prose:10-spaces-of-continuous-maps-nar-approximation-1":4,"thm:weierstrass":4,"prf:weierstrass":4,"prose:10-spaces-of-continuous-maps-nar-approximation-2":4,"ex:bernstein":4,"prose:10-spaces-of-continuous-maps-nar-approximation-3":4,"thm:stone-weierstrass":4,"prose:10-spaces-of-continuous-maps-nar-approximation-4":4,"ex:trig-stone":4,"prose:10-spaces-of-continuous-maps-nar-approximation-5":4,"thm:arzela-ascoli":4,"prose:10-spaces-of-continuous-maps-nar-approximation-6":4,"prose:10-spaces-of-continuous-maps-guide-approximation":4,"prose:10-spaces-of-continuous-maps-guide-convenient":4,"prose:10-spaces-of-continuous-maps-modules":4,"prose:11-paths-and-homotopy-overview":4,"prose:11-paths-and-homotopy-guide-homotopy":4,"prose:11-paths-and-homotopy-nar-covering-1":4,"thm:path-lifting":4,"prf:path-lifting":4,"prose:11-paths-and-homotopy-nar-covering-2":4,"ex:winding":4,"prose:11-paths-and-homotopy-nar-covering-3":4,"thm:map-lifting":4,"prose:11-paths-and-homotopy-nar-covering-4":4,"prose:11-paths-and-homotopy-guide-covering":4,"prose:11-paths-and-homotopy-modules":4,"prose:12-fibre-and-vector-bundles-overview":4,"prose:12-fibre-and-vector-bundles-guide-fibre":4,"prose:12-fibre-and-vector-bundles-guide-vector":4,"prose:12-fibre-and-vector-bundles-modules":4,"prose:13-cw-complexes-overview":4,"prose:13-cw-complexes-guide-cw":4,"prose:13-cw-complexes-modules":4,"prose:14-sheaves-on-spaces-overview":4,"prose:14-sheaves-on-spaces-guide-presheaves":4,"prose:14-sheaves-on-spaces-guide-sheaf-condition":4,"prose:14-sheaves-on-spaces-modules":4,"prose:15-the-category-of-topological-spaces-overview":4,"prose:15-the-category-of-topological-spaces-guide-topcat":5,"prose:15-the-category-of-topological-spaces-guide-compact-hausdorff":5,"prose:15-the-category-of-topological-spaces-modules":5,"prose:topology-open-problems":5,"prose:topology-references":5},"ids":{"term-topological-space":0,"term-continuous":0,"term-hausdorff":0,"term-compact-set":1,"term-connected-space":2,"term-uniform-space":2,"term-metric-space":3,"term-topological-group":3}}</script>
+<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:topology-abstract":0,"prose:introduction":0,"prose:01-topological-spaces-open-and-closed-sets-overview":0,"prose:01-topological-spaces-open-and-closed-sets-nar-open-sets-1":0,"def:topological-space":0,"prose:01-topological-spaces-open-and-closed-sets-nar-open-sets-2":0,"ex:sierpinski":0,"prose:01-topological-spaces-open-and-closed-sets-nar-open-sets-3":0,"prose:01-topological-spaces-open-and-closed-sets-guide-open-sets":0,"prose:01-topological-spaces-open-and-closed-sets-nar-nhds-1":0,"thm:open-iff-nhds":0,"prf:open-iff-nhds":0,"prose:01-topological-spaces-open-and-closed-sets-nar-nhds-2":0,"prose:01-topological-spaces-open-and-closed-sets-guide-nhds":0,"prose:01-topological-spaces-open-and-closed-sets-guide-spectral":0,"prose:01-topological-spaces-open-and-closed-sets-guide-order":0,"prose:01-topological-spaces-open-and-closed-sets-modules":0,"prose:02-continuous-maps-and-homeomorphisms-overview":0,"prose:02-continuous-maps-and-homeomorphisms-nar-continuity-1":0,"def:continuous":0,"prose:02-continuous-maps-and-homeomorphisms-nar-continuity-2":0,"thm:continuous-iff-at":0,"prose:02-continuous-maps-and-homeomorphisms-nar-continuity-3":0,"prose:02-continuous-maps-and-homeomorphisms-guide-continuity":0,"prose:02-continuous-maps-and-homeomorphisms-guide-embeddings":0,"prose:02-continuous-maps-and-homeomorphisms-nar-homeomorphisms-1":0,"ex:continuous-bijection":0,"prose:02-continuous-maps-and-homeomorphisms-nar-homeomorphisms-2":0,"prose:02-continuous-maps-and-homeomorphisms-guide-homeomorphisms":0,"prose:02-continuous-maps-and-homeomorphisms-modules":0,"prose:03-subspaces-quotients-and-products-overview":0,"prose:03-subspaces-quotients-and-products-nar-constructions-1":0,"ex:circle-quotient":0,"prose:03-subspaces-quotients-and-products-nar-constructions-2":0,"prose:03-subspaces-quotients-and-products-guide-constructions":0,"prose:03-subspaces-quotients-and-products-modules":0,"prose:04-separation-axioms-overview":0,"prose:04-separation-axioms-nar-axioms-1":0,"def:hausdorff":0,"prose:04-separation-axioms-nar-axioms-2":0,"thm:limits-unique":1,"prf:limits-unique":1,"prose:04-separation-axioms-nar-axioms-3":1,"ex:line-two-origins":1,"prose:04-separation-axioms-nar-axioms-4":1,"prose:04-separation-axioms-guide-axioms":1,"prose:04-separation-axioms-nar-functions-1":1,"thm:urysohn":1,"prf:urysohn":1,"prose:04-separation-axioms-nar-functions-2":1,"thm:tietze":1,"prose:04-separation-axioms-nar-functions-3":1,"prose:04-separation-axioms-guide-functions":1,"prose:04-separation-axioms-modules":1,"prose:05-compactness-overview":1,"prose:05-compactness-nar-compact-1":1,"def:compact-set":1,"prose:05-compactness-nar-compact-2":1,"ex:open-interval":1,"prose:05-compactness-nar-compact-3":1,"thm:compact-image":1,"prf:compact-image":1,"prose:05-compactness-nar-compact-4":1,"thm:extreme-value":1,"prose:05-compactness-nar-compact-5":1,"thm:compact-closed":1,"prf:compact-closed":1,"prose:05-compactness-nar-compact-6":1,"thm:compact-to-t2":1,"prf:compact-to-t2":1,"prose:05-compactness-nar-compact-7":1,"thm:tychonoff":1,"prf:tychonoff":1,"prose:05-compactness-nar-compact-8":1,"prose:05-compactness-guide-compact":1,"prose:05-compactness-guide-local":1,"prose:05-compactness-guide-compactifications":1,"prose:05-compactness-nar-baire-1":1,"thm:baire":1,"prose:05-compactness-nar-baire-2":1,"ex:baire-irrationals":2,"prose:05-compactness-nar-baire-3":2,"prose:05-compactness-guide-baire":2,"prose:05-compactness-modules":2,"prose:06-connectedness-overview":2,"prose:06-connectedness-nar-connected-1":2,"def:connected-space":2,"prose:06-connectedness-nar-connected-2":2,"thm:connected-image":2,"prose:06-connectedness-nar-connected-3":2,"thm:interval-connected":2,"prf:interval-connected":2,"prose:06-connectedness-nar-connected-4":2,"thm:ivt":2,"prf:ivt":2,"prose:06-connectedness-nar-connected-5":2,"ex:quintic":2,"prose:06-connectedness-nar-connected-6":2,"prose:06-connectedness-guide-connected":2,"prose:06-connectedness-nar-paths-1":2,"ex:topologist-sine":2,"prose:06-connectedness-nar-paths-2":2,"prose:06-connectedness-guide-paths":2,"prose:06-connectedness-modules":2,"prose:07-uniform-spaces-overview":2,"prose:07-uniform-spaces-nar-uniform-1":2,"def:uniform-space":2,"prose:07-uniform-spaces-nar-uniform-2":2,"prose:07-uniform-spaces-guide-uniform":2,"prose:07-uniform-spaces-nar-complete-1":2,"thm:compact-iff-complete":2,"prose:07-uniform-spaces-nar-complete-2":2,"prose:07-uniform-spaces-guide-complete":2,"prose:07-uniform-spaces-nar-convergence-1":2,"thm:heine-cantor":2,"prose:07-uniform-spaces-nar-convergence-2":2,"ex:one-over-x":2,"prose:07-uniform-spaces-nar-convergence-3":2,"prose:07-uniform-spaces-guide-convergence":2,"prose:07-uniform-spaces-guide-bornology":2,"prose:07-uniform-spaces-modules":3,"prose:08-metric-spaces-overview":3,"prose:08-metric-spaces-nar-metric-1":3,"def:metric-space":3,"prose:08-metric-spaces-nar-metric-2":3,"thm:heine-borel":3,"prose:08-metric-spaces-nar-metric-3":3,"ex:closed-bounded-not-compact":3,"prose:08-metric-spaces-nar-metric-4":3,"prose:08-metric-spaces-guide-metric":3,"prose:08-metric-spaces-nar-maps-1":3,"thm:banach-fixed-point":3,"prf:banach-fixed-point":3,"prose:08-metric-spaces-nar-maps-2":3,"ex:dottie":3,"prose:08-metric-spaces-nar-maps-3":3,"prose:08-metric-spaces-guide-maps":3,"prose:08-metric-spaces-guide-polish":3,"prose:08-metric-spaces-guide-geometry":3,"prose:08-metric-spaces-nar-metrizable-1":3,"thm:urysohn-metrization":3,"prose:08-metric-spaces-nar-metrizable-2":3,"prose:08-metric-spaces-guide-metrizable":3,"prose:08-metric-spaces-modules":3,"prose:09-topological-groups-rings-and-modules-overview":3,"prose:09-topological-groups-rings-and-modules-nar-groups-1":3,"def:topological-group":3,"prose:09-topological-groups-rings-and-modules-nar-groups-2":3,"thm:open-subgroup-closed":3,"prf:open-subgroup-closed":3,"prose:09-topological-groups-rings-and-modules-nar-groups-3":3,"ex:padic-integers":3,"prose:09-topological-groups-rings-and-modules-nar-groups-4":3,"prose:09-topological-groups-rings-and-modules-guide-groups":3,"prose:09-topological-groups-rings-and-modules-guide-sums":3,"prose:09-topological-groups-rings-and-modules-guide-rings":3,"prose:09-topological-groups-rings-and-modules-guide-modules":3,"prose:09-topological-groups-rings-and-modules-guide-instances":3,"prose:09-topological-groups-rings-and-modules-modules":3,"prose:10-spaces-of-continuous-maps-overview":3,"prose:10-spaces-of-continuous-maps-guide-cmaps":4,"prose:10-spaces-of-continuous-maps-nar-approximation-1":4,"thm:weierstrass":4,"prf:weierstrass":4,"prose:10-spaces-of-continuous-maps-nar-approximation-2":4,"ex:bernstein":4,"prose:10-spaces-of-continuous-maps-nar-approximation-3":4,"thm:stone-weierstrass":4,"prose:10-spaces-of-continuous-maps-nar-approximation-4":4,"ex:trig-stone":4,"prose:10-spaces-of-continuous-maps-nar-approximation-5":4,"thm:arzela-ascoli":4,"prose:10-spaces-of-continuous-maps-nar-approximation-6":4,"prose:10-spaces-of-continuous-maps-guide-approximation":4,"prose:10-spaces-of-continuous-maps-guide-convenient":4,"prose:10-spaces-of-continuous-maps-modules":4,"prose:11-paths-and-homotopy-overview":4,"prose:11-paths-and-homotopy-guide-homotopy":4,"prose:11-paths-and-homotopy-nar-covering-1":4,"thm:path-lifting":4,"prf:path-lifting":4,"prose:11-paths-and-homotopy-nar-covering-2":4,"ex:winding":4,"prose:11-paths-and-homotopy-nar-covering-3":4,"thm:map-lifting":4,"prose:11-paths-and-homotopy-nar-covering-4":4,"prose:11-paths-and-homotopy-guide-covering":4,"prose:11-paths-and-homotopy-modules":4,"prose:12-fibre-and-vector-bundles-overview":4,"prose:12-fibre-and-vector-bundles-guide-fibre":4,"prose:12-fibre-and-vector-bundles-guide-vector":4,"prose:12-fibre-and-vector-bundles-modules":4,"prose:13-cw-complexes-overview":4,"prose:13-cw-complexes-guide-cw":4,"prose:13-cw-complexes-modules":4,"prose:14-sheaves-on-spaces-overview":4,"prose:14-sheaves-on-spaces-guide-presheaves":4,"prose:14-sheaves-on-spaces-guide-sheaf-condition":4,"prose:14-sheaves-on-spaces-modules":4,"prose:15-the-category-of-topological-spaces-overview":4,"prose:15-the-category-of-topological-spaces-guide-topcat":5,"prose:15-the-category-of-topological-spaces-guide-compact-hausdorff":5,"prose:15-the-category-of-topological-spaces-modules":5,"prose:topology-open-problems":5,"prose:topology-references":5},"ids":{"term-topological-space":0,"term-continuous":0,"term-hausdorff":0,"term-compact-set":1,"term-connected-space":2,"term-uniform-space":2,"term-metric-space":3,"term-topological-group":3},"iri":{"at":"../../v0/papers/mathlib-topology/blocks/","x":{}}}</script>
 <script>
 (() => {
   const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
@@ -838,8 +859,32 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     q.delete("fa-fresh");
     try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
   }
-  // A fetch that fails is tried once more before the whole document is
-  // opened instead: a dropped connection is not a reason to load 20 MB.
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
   const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
   const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
   const fill = (data) => window.faKeepPlace(() => {
@@ -848,6 +893,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       if (!ph || ph.dataset.filled) continue;
       ph.innerHTML = html;
       ph.dataset.filled = "1";
+      delete ph.dataset.lost;
       if (window.faMathObserve) window.faMathObserve(ph);
     }
   });
@@ -856,8 +902,15 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   const load = (n) => {
     if (n === undefined) { stale(); return Promise.resolve(); }
     if (!pending.has(n)) pending.set(n, get("../../mathlib-topology/i18n/ru/blocks/" + String(n).padStart(3, "0") + ".json")
-      .then((d) => { for (const l in ix.of) if (ix.of[l] === n && !(l in d)) { stale(); break; } return d; })
-      .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
     // Fill on EVERY call, not once per fetch. One chunk can span two
     // chapters, and a chapter's placeholders are inserted only when it is
     // loaded: a chunk fetched for the first chapter must still fill the
@@ -975,7 +1028,9 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-topology/i18n/ru/chapters/" + String(c).padStart(3, "0") + ".json")
         .then((d) => {
           keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
-          for (const b of ph.querySelectorAll(".fa-blk")) if (ix.of[b.dataset.blk] === undefined) { stale(); break; }
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
           for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
           if (window.faMathObserve) window.faMathObserve(ph);
           ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
@@ -1023,7 +1078,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   };
   addEventListener("hashchange", go);
   const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); load(ix.of[e.target.dataset.blk]); }
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
   }, { rootMargin: "2000px 0px" });
   for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
   const went = go();

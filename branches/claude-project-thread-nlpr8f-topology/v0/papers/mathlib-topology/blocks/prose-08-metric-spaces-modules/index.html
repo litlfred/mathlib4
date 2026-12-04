@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,422 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:08-metric-spaces-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-topology/blocks/prose-08-metric-spaces-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-topology/#prose:08-metric-spaces-modules">en/mathlib-topology/#prose:08-metric-spaces-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.Basic</code></td>
+<td>Extended metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.BoundedVariation</code></td>
+<td>Functions of bounded variation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/BoundedVariation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.Defs</code></td>
+<td>Extended metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.Diam</code></td>
+<td>Diameters of sets in extended metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/Diam.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.Lipschitz</code></td>
+<td>Lipschitz continuous functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/Lipschitz.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.MulOpposite</code></td>
+<td>Extended metric spaces on multiplicative opposites</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/MulOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.PairReduction</code></td>
+<td>Pair Reduction</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/PairReduction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.Paracompact</code></td>
+<td>(Extended) metric spaces are paracompact</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/Paracompact.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.Pi</code></td>
+<td>Indexed product of extended metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.VariationOnFromTo</code></td>
+<td>Signed variation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/VariationOnFromTo.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.EMetricSpace.Weak</code></td>
+<td>Lemmas around weak (pseudo) extended metric spaces.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/EMetricSpace/Weak.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.InductiveDimension.Classes</code></td>
+<td>Small inductive dimension</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/InductiveDimension/Classes.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.InductiveDimension.Functions</code></td>
+<td>Small inductive dimension</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/InductiveDimension/Functions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Algebra</code></td>
+<td>Compatibility of algebraic operations with metric space structures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Algebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Antilipschitz</code></td>
+<td>Antilipschitz functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Antilipschitz.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Basic</code></td>
+<td>Basic properties of metric spaces, and instances.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Bilipschitz</code></td>
+<td>Bilipschitz equivalence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Bilipschitz.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Bounded</code></td>
+<td>Boundedness in (pseudo)-metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Bounded.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.BundledFun</code></td>
+<td>Pseudometrics as bundled functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/BundledFun.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.CantorScheme</code></td>
+<td>(Topological) Schemes and their induced maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/CantorScheme.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.CauSeqFilter</code></td>
+<td>Completeness in terms of <code>Cauchy</code> filters vs <code>isCauSeq</code> sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/CauSeqFilter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Cauchy</code></td>
+<td>Cauchy sequences in (pseudo-)metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Cauchy.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Closeds</code></td>
+<td>Closed subsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Closeds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Completion</code></td>
+<td>The completion of a metric space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Completion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Congruence</code></td>
+<td>Congruences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Congruence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Contracting</code></td>
+<td>Contracting maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Contracting.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Cover</code></td>
+<td>Covers in a metric space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Cover.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.CoveringExponent</code></td>
+<td>Sets with bounded covering exponent</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/CoveringExponent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.CoveringNumbers</code></td>
+<td>Covering numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/CoveringNumbers.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Defs</code></td>
+<td>Metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Dilation</code></td>
+<td>Dilations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Dilation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.DilationEquiv</code></td>
+<td>Dilation equivalence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/DilationEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Equicontinuity</code></td>
+<td>Equicontinuity in metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Equicontinuity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Gluing</code></td>
+<td>Metric space gluing</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Gluing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.GromovHausdorff</code></td>
+<td>Gromov-Hausdorff distance</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/GromovHausdorff.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.GromovHausdorffRealized</code></td>
+<td>The Gromov-Hausdorff distance is realized</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/GromovHausdorffRealized.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.GromovProduct</code></td>
+<td>The Gromov product</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/GromovProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.HausdorffAlexandroff</code></td>
+<td>Hausdorff–Alexandroff Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/HausdorffAlexandroff.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.HausdorffDimension</code></td>
+<td>Hausdorff dimension</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/HausdorffDimension.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.HausdorffDistance</code></td>
+<td>Hausdorff distance</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/HausdorffDistance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Holder</code></td>
+<td>Hölder continuous functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Holder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.HolderNorm</code></td>
+<td>Hölder norm</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/HolderNorm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Infsep</code></td>
+<td>Infimum separation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Infsep.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.IsometricSMul</code></td>
+<td>Group actions by isometries</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/IsometricSMul.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Isometry</code></td>
+<td>Isometries</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Isometry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Kuratowski</code></td>
+<td>The Kuratowski embedding</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Kuratowski.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Lipschitz</code></td>
+<td>Lipschitz continuous functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Lipschitz.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.MetricSeparated</code></td>
+<td>Metric separation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/MetricSeparated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.PartitionOfUnity</code></td>
+<td>Lemmas about (e)metric spaces that need partition of unity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/PartitionOfUnity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Perfect</code></td>
+<td>Perfect Sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Perfect.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.PiNat</code></td>
+<td>Topological study of spaces <code>Π (n : ℕ), E n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/PiNat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Polish</code></td>
+<td>Polish spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Polish.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.ProperSpace</code></td>
+<td>Proper spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/ProperSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.ProperSpace.Lemmas</code></td>
+<td>Proper spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/ProperSpace/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.ProperSpace.Real</code></td>
+<td>Second countability of the reals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/ProperSpace/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Pseudo.Basic</code></td>
+<td>Pseudo-metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Pseudo/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Pseudo.Constructions</code></td>
+<td>Products of pseudometric spaces and other constructions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Pseudo/Constructions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Pseudo.Defs</code></td>
+<td>Pseudo-metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Pseudo/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Pseudo.Lemmas</code></td>
+<td>Extra lemmas about pseudo-metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Pseudo/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Pseudo.Pi</code></td>
+<td>Product of pseudometric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Pseudo/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Pseudo.Real</code></td>
+<td>Lemmas about distances between points in intervals in <code>ℝ</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Pseudo/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Sequences</code></td>
+<td>Sequential compacts in metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Sequences.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.ShrinkingLemma</code></td>
+<td>Shrinking lemma in a proper metric space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/ShrinkingLemma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Similarity</code></td>
+<td>Similarities</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Similarity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Snowflaking</code></td>
+<td>Snowflaking of a metric space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Snowflaking.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.ThickenedIndicator</code></td>
+<td>Thickened indicators</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/ThickenedIndicator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Thickening</code></td>
+<td>Thickenings in pseudo-metric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Thickening.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.TransferInstance</code></td>
+<td>Transfer metric space structures across <code>Equiv</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Ultra.Basic</code></td>
+<td>Ultrametric spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Ultra/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Ultra.ContinuousMaps</code></td>
+<td>Ultrametric structure on continuous maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Ultra/ContinuousMaps.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Ultra.Pi</code></td>
+<td>Ultrametric distances on pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Ultra/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.Ultra.TotallySeparated</code></td>
+<td>Ultrametric spaces are totally separated</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/Ultra/TotallySeparated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.MetricSpace.UniformConvergence</code></td>
+<td>Metric structure on <code>α →ᵤ β</code> and <code>α →ᵤ[𝔖] β</code> for finite <code>𝔖</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/MetricSpace/UniformConvergence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Metrizable.Basic</code></td>
+<td>Metrizable Spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Metrizable/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Metrizable.CompletelyMetrizable</code></td>
+<td>Completely (pseudo)metrizable spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Metrizable/CompletelyMetrizable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Metrizable.ContinuousMap</code></td>
+<td>Metrizability of <code>C(X, Y)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Metrizable/ContinuousMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Metrizable.Real</code></td>
+<td><code>ENNReal</code> is metrizable</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Metrizable/Real.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Metrizable.Uniformity</code></td>
+<td>Metrizable uniform spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Metrizable/Uniformity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.Metrizable.Urysohn</code></td>
+<td>Urysohn's Metrization Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Metrizable/Urysohn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Topology.SmallInductiveDimension</code></td>
+<td>Deprecated since 2026-10-07: superseded by <code>Topology.InductiveDimension.Functions</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/SmallInductiveDimension.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/08-metric-spaces/08-metric-spaces-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-topology/08-metric-spaces/08-metric-spaces-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:08-metric-spaces-modules</dd>
