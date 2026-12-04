@@ -1,1 +1,1 @@
-Bilinear maps, such as the multiplication of an algebra or a scalar product, are not linear maps on the product $M \times N$, and the tensor product is constructed to make them linear. It is the module through which every bilinear map factors.
+Bilinear maps, such as the multiplication of an algebra or a scalar product, are not linear maps on the product $M \times N$, and the :refterm[tensor product]{#tensor-product} is constructed to make them linear. It is the module through which every bilinear map factors.

@@ -1,1 +1,1 @@
-The pair of numbers of positive and negative squares, the signature, therefore classifies nondegenerate real quadratic forms completely. Its most famous instance is the form of special relativity.
+The pair of numbers of positive and negative squares, the signature, therefore classifies nondegenerate [real](../mathlib-data/index.html#term-real) :refterm[quadratic forms]{#quadratic-form} completely. Its most famous instance is the form of special relativity.

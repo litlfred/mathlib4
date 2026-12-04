@@ -1,1 +1,1 @@
-The modules of this thread define the determinant of matrices and of linear maps, adjugates and inverses, block determinants and the Schur complement, Vandermonde determinants and Lagrange interpolation, and special classes of determinants.
+The modules of this thread define the :refterm[determinant]{#determinant} of matrices and of linear maps, adjugates and inverses, block determinants and the Schur complement, Vandermonde determinants and Lagrange interpolation, and special classes of determinants.

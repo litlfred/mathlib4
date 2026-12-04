@@ -1,1 +1,1 @@
-Tensor products of more than two modules, and tensor powers $M^{\otimes n}$, are universal for multilinear maps, which are linear in each of several arguments. Determinants, volume forms and the products of algebras are all multilinear.
+:refterm[Tensor products]{#tensor-product} of more than two modules, and tensor powers $M^{\otimes n}$, are universal for multilinear maps, which are linear in each of several arguments. :refterm[Determinants]{#determinant}, volume forms and the products of algebras are all multilinear.

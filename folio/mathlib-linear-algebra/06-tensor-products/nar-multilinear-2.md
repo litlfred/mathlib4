@@ -1,1 +1,1 @@
-The modules of this thread develop bilinear and multilinear maps, their currying into iterated linear maps, the tensor product of an arbitrary family of modules with its bases and duals, and the tensor powers from which the algebras of chapter 7 are built.
+The modules of this thread develop bilinear and multilinear maps, their currying into iterated linear maps, the :refterm[tensor product]{#tensor-product} of an arbitrary family of modules with its bases and duals, and the tensor powers from which the algebras of chapter 7 are built.

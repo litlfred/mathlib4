@@ -1,1 +1,1 @@
-The dimension formula identifies $V^* \otimes W$ with the space of linear maps $V \to W$, and so identifies matrices with tensors. Under this identification the rank of a matrix becomes the least number of pure tensors needed to write it, as the example explains.
+The dimension formula identifies $V^* \otimes W$ with the space of linear maps $V \to W$, and so identifies matrices with tensors. Under this identification the rank of a [matrix](../mathlib-data/index.html#term-matrix) becomes the least number of pure tensors needed to write it, as the example explains.

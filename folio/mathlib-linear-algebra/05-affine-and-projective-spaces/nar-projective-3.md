@@ -1,1 +1,1 @@
-The modules of this thread define projective spaces, their subspaces and the action of the linear groups on them, count points over finite fields, and treat orientations of real vector spaces, rays, and the plane structure of the complex numbers.
+The modules of this thread define projective spaces, their subspaces and the action of the linear [groups](../mathlib-algebra/index.html#term-group) on them, count points over finite fields, and treat orientations of [real](../mathlib-data/index.html#term-real) vector spaces, rays, and the plane structure of the complex numbers.

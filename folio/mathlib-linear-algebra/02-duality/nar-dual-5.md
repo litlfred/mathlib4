@@ -1,1 +1,1 @@
-The dimension count says that a subspace of dimension $k$ in a space of dimension $n$ is cut out by exactly $n - k$ independent linear equations. Applied to the image of a matrix it gives the equality of the two ranks of a matrix.
+The dimension count says that a subspace of dimension $k$ in a space of dimension $n$ is cut out by exactly $n - k$ [independent](../mathlib-probability/index.html#term-independent) linear equations. Applied to the image of a [matrix](../mathlib-data/index.html#term-matrix) it gives the equality of the two ranks of a matrix.

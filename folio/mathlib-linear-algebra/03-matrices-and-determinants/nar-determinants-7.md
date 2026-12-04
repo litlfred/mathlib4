@@ -1,1 +1,1 @@
-Vandermonde matrices are the matrices of evaluation of polynomials at given points. The nonvanishing of their determinant is therefore the statement that a polynomial is determined by its values, as the following example makes precise.
+Vandermonde matrices are the matrices of evaluation of [polynomials](../mathlib-algebra/index.html#term-polynomial) at given points. The nonvanishing of their :refterm[determinant]{#determinant} is therefore the statement that a polynomial is determined by its values, as the following example makes precise.

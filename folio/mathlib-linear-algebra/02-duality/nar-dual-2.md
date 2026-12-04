@@ -1,1 +1,1 @@
-The isomorphism with the double dual is natural, unlike any isomorphism $V \cong V^*$, which depends on a basis or a bilinear form. The example computes a dual basis and shows that each dual vector depends on all the vectors of the basis.
+The isomorphism with the double dual is natural, unlike any isomorphism $V \cong V^*$, which depends on a :refterm[basis]{#basis} or a bilinear form. The example computes a dual basis and shows that each dual vector depends on all the vectors of the basis.

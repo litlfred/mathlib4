@@ -1,1 +1,1 @@
-The proof gives no way of exhibiting the basis, and in infinite dimension it uses the axiom of choice essentially. The example below shows how far from explicit a basis can be, even for a space as familiar as the real line over the rationals.
+The proof gives no way of exhibiting the :refterm[basis]{#basis}, and in infinite dimension it uses the axiom of choice essentially. The example below shows how far from explicit a basis can be, even for a space as familiar as the [real](../mathlib-data/index.html#term-real) line over the rationals.

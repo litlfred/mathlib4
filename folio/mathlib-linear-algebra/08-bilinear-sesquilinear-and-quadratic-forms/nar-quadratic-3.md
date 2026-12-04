@@ -1,1 +1,1 @@
-In an orthogonal basis a symmetric form has a diagonal matrix, and the associated quadratic form is a weighted sum of squares. This is the theorem that classifies conic sections, quadric surfaces and the critical points of smooth functions.
+In an orthogonal :refterm[basis]{#basis} a symmetric form has a diagonal [matrix](../mathlib-data/index.html#term-matrix), and the associated :refterm[quadratic form]{#quadratic-form} is a weighted sum of squares. This is the theorem that classifies conic sections, quadric surfaces and the critical points of smooth functions.

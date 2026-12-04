@@ -1,1 +1,1 @@
-Some determinants can be evaluated in closed form, and the most useful is Vandermonde's, the determinant of the matrix of powers of given numbers. It vanishes exactly when two of the numbers coincide, which is the content of the formula.
+Some :refterm[determinants]{#determinant} can be evaluated in closed form, and the most useful is Vandermonde's, the determinant of the [matrix](../mathlib-data/index.html#term-matrix) of powers of given numbers. It vanishes exactly when two of the numbers coincide, which is the content of the formula.

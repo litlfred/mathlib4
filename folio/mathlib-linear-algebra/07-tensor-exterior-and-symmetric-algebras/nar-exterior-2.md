@@ -1,1 +1,1 @@
-When $n$ equals the dimension of the space, the exterior power is a line, and the determinant of chapter 3 reappears as the scalar by which an endomorphism acts on it. The example explains this and the cross product in dimension three.
+When $n$ equals the dimension of the space, the exterior power is a line, and the :refterm[determinant]{#determinant} of chapter 3 reappears as the scalar by which an endomorphism acts on it. The example explains this and the cross product in dimension three.
