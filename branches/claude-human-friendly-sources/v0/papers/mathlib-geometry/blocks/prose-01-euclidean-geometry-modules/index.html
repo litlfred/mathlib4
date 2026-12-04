@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:01-euclidean-geometry-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/mathlib4/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/mathlib4/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "papers/mathlib-geometry/blocks/prose-01-euclidean-geometry-modules",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:01-euclidean-geometry-modules",
+  "kind": "prose",
+  "title": "Modules",
+  "defines": [
+    "mod-mathlib-geometry-euclidean-altitude",
+    "mod-mathlib-geometry-euclidean-angle-bisector",
+    "mod-mathlib-geometry-euclidean-angle-incenter",
+    "mod-mathlib-geometry-euclidean-angle-oriented-affine",
+    "mod-mathlib-geometry-euclidean-angle-oriented-basic",
+    "mod-mathlib-geometry-euclidean-angle-oriented-projection",
+    "mod-mathlib-geometry-euclidean-angle-oriented-rightangle",
+    "mod-mathlib-geometry-euclidean-angle-oriented-rotation",
+    "mod-mathlib-geometry-euclidean-angle-sphere",
+    "mod-mathlib-geometry-euclidean-angle-unoriented-affine",
+    "mod-mathlib-geometry-euclidean-angle-unoriented-basic",
+    "mod-mathlib-geometry-euclidean-angle-unoriented-conformal",
+    "mod-mathlib-geometry-euclidean-angle-unoriented-crossproduct",
+    "mod-mathlib-geometry-euclidean-angle-unoriented-projection",
+    "mod-mathlib-geometry-euclidean-angle-unoriented-rightangle",
+    "mod-mathlib-geometry-euclidean-angle-unoriented-triangleinequality",
+    "mod-mathlib-geometry-euclidean-basic",
+    "mod-mathlib-geometry-euclidean-britishflag",
+    "mod-mathlib-geometry-euclidean-circumcenter",
+    "mod-mathlib-geometry-euclidean-congruence",
+    "mod-mathlib-geometry-euclidean-eulerquadrilateral",
+    "mod-mathlib-geometry-euclidean-incenter",
+    "mod-mathlib-geometry-euclidean-incenter-basic",
+    "mod-mathlib-geometry-euclidean-incenter-southpole",
+    "mod-mathlib-geometry-euclidean-inversion-basic",
+    "mod-mathlib-geometry-euclidean-inversion-calculus",
+    "mod-mathlib-geometry-euclidean-inversion-imagehyperplane",
+    "mod-mathlib-geometry-euclidean-mongepoint",
+    "mod-mathlib-geometry-euclidean-ninepointcircle",
+    "mod-mathlib-geometry-euclidean-perpbisector",
+    "mod-mathlib-geometry-euclidean-projection",
+    "mod-mathlib-geometry-euclidean-signeddist",
+    "mod-mathlib-geometry-euclidean-similarity",
+    "mod-mathlib-geometry-euclidean-simplex",
+    "mod-mathlib-geometry-euclidean-sphere-basic",
+    "mod-mathlib-geometry-euclidean-sphere-orthradius",
+    "mod-mathlib-geometry-euclidean-sphere-polepolar",
+    "mod-mathlib-geometry-euclidean-sphere-power",
+    "mod-mathlib-geometry-euclidean-sphere-ptolemy",
+    "mod-mathlib-geometry-euclidean-sphere-secondinter",
+    "mod-mathlib-geometry-euclidean-sphere-tangent",
+    "mod-mathlib-geometry-euclidean-triangle",
+    "mod-mathlib-geometry-euclidean-volume-basic",
+    "mod-mathlib-geometry-euclidean-volume-def",
+    "mod-mathlib-geometry-euclidean-volume-incenter",
+    "mod-mathlib-geometry-euclidean-volume-measure",
+    "mod-mathlib-geometry-euclidean-volume-measuresimplex",
+    "mod-mathlib-geometry-euclidean-volume-triangle",
+    "mod-mathlib-geometry-polygon-basic"
+  ],
+  "text": "01-euclidean-geometry-modules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-28bnnsh45bc.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-28bnnsh45bc"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:01-euclidean-geometry-modules</h1>
+<p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-geometry/blocks/prose-01-euclidean-geometry-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/mathlib-geometry/#prose:01-euclidean-geometry-modules">en/mathlib-geometry/#prose:01-euclidean-geometry-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-altitude"><code>Mathlib.Geometry.Euclidean.Altitude</code></dfn></td>
+<td>Altitudes of a simplex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Altitude.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-bisector"><code>Mathlib.Geometry.Euclidean.Angle.Bisector</code></dfn></td>
+<td>Angle bisectors.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Bisector.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-incenter"><code>Mathlib.Geometry.Euclidean.Angle.Incenter</code></dfn></td>
+<td>Angles and incenters and excenters.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Incenter.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-oriented-affine"><code>Mathlib.Geometry.Euclidean.Angle.Oriented.Affine</code></dfn></td>
+<td>Oriented angles.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Oriented/Affine.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-oriented-basic"><code>Mathlib.Geometry.Euclidean.Angle.Oriented.Basic</code></dfn></td>
+<td>Oriented angles.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Oriented/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-oriented-projection"><code>Mathlib.Geometry.Euclidean.Angle.Oriented.Projection</code></dfn></td>
+<td>Oriented angles and orthogonal projection.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Oriented/Projection.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-oriented-rightangle"><code>Mathlib.Geometry.Euclidean.Angle.Oriented.RightAngle</code></dfn></td>
+<td>Oriented angles in right-angled triangles.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Oriented/RightAngle.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-oriented-rotation"><code>Mathlib.Geometry.Euclidean.Angle.Oriented.Rotation</code></dfn></td>
+<td>Rotations by oriented angles.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Oriented/Rotation.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-sphere"><code>Mathlib.Geometry.Euclidean.Angle.Sphere</code></dfn></td>
+<td>Angles in circles and spheres</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Sphere.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-unoriented-affine"><code>Mathlib.Geometry.Euclidean.Angle.Unoriented.Affine</code></dfn></td>
+<td>Angles between points</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Unoriented/Affine.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-unoriented-basic"><code>Mathlib.Geometry.Euclidean.Angle.Unoriented.Basic</code></dfn></td>
+<td>Angles between vectors</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Unoriented/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-unoriented-conformal"><code>Mathlib.Geometry.Euclidean.Angle.Unoriented.Conformal</code></dfn></td>
+<td>Angles and conformal maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Unoriented/Conformal.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-unoriented-crossproduct"><code>Mathlib.Geometry.Euclidean.Angle.Unoriented.CrossProduct</code></dfn></td>
+<td>Norm of cross-products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Unoriented/CrossProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-unoriented-projection"><code>Mathlib.Geometry.Euclidean.Angle.Unoriented.Projection</code></dfn></td>
+<td>Angles and orthogonal projection.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Unoriented/Projection.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-unoriented-rightangle"><code>Mathlib.Geometry.Euclidean.Angle.Unoriented.RightAngle</code></dfn></td>
+<td>Right-angled triangles</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Unoriented/RightAngle.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-angle-unoriented-triangleinequality"><code>Mathlib.Geometry.Euclidean.Angle.Unoriented.TriangleInequality</code></dfn></td>
+<td>The Triangle Inequality for Angles</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Angle/Unoriented/TriangleInequality.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-basic"><code>Mathlib.Geometry.Euclidean.Basic</code></dfn></td>
+<td>Euclidean spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-britishflag"><code>Mathlib.Geometry.Euclidean.BritishFlag</code></dfn></td>
+<td>British flag theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/BritishFlag.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-circumcenter"><code>Mathlib.Geometry.Euclidean.Circumcenter</code></dfn></td>
+<td>Circumcenter and circumradius</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Circumcenter.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-congruence"><code>Mathlib.Geometry.Euclidean.Congruence</code></dfn></td>
+<td>Triangle congruence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Congruence.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-eulerquadrilateral"><code>Mathlib.Geometry.Euclidean.EulerQuadrilateral</code></dfn></td>
+<td>Euler's quadrilateral theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/EulerQuadrilateral.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-incenter"><code>Mathlib.Geometry.Euclidean.Incenter</code></dfn></td>
+<td>Deprecated since 2026-10-11: superseded by <code>Geometry.Euclidean.Incenter.Basic</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Incenter.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-incenter-basic"><code>Mathlib.Geometry.Euclidean.Incenter.Basic</code></dfn></td>
+<td>Incenters and excenters of simplices.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Incenter/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-incenter-southpole"><code>Mathlib.Geometry.Euclidean.Incenter.SouthPole</code></dfn></td>
+<td>South and north poles of simplices.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Incenter/SouthPole.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-inversion-basic"><code>Mathlib.Geometry.Euclidean.Inversion.Basic</code></dfn></td>
+<td>Inversion in an affine space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Inversion/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-inversion-calculus"><code>Mathlib.Geometry.Euclidean.Inversion.Calculus</code></dfn></td>
+<td>Derivative of the inversion</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Inversion/Calculus.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-inversion-imagehyperplane"><code>Mathlib.Geometry.Euclidean.Inversion.ImageHyperplane</code></dfn></td>
+<td>Image of a hyperplane under inversion</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Inversion/ImageHyperplane.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-mongepoint"><code>Mathlib.Geometry.Euclidean.MongePoint</code></dfn></td>
+<td>Monge point and orthocenter</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/MongePoint.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-ninepointcircle"><code>Mathlib.Geometry.Euclidean.NinePointCircle</code></dfn></td>
+<td>Nine-point circle</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/NinePointCircle.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-perpbisector"><code>Mathlib.Geometry.Euclidean.PerpBisector</code></dfn></td>
+<td>Perpendicular bisector of a segment</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/PerpBisector.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-projection"><code>Mathlib.Geometry.Euclidean.Projection</code></dfn></td>
+<td>Orthogonal projection in affine spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Projection.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-signeddist"><code>Mathlib.Geometry.Euclidean.SignedDist</code></dfn></td>
+<td>Signed distance to an affine subspace in a Euclidean space.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/SignedDist.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-similarity"><code>Mathlib.Geometry.Euclidean.Similarity</code></dfn></td>
+<td>Triangle Similarity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Similarity.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-simplex"><code>Mathlib.Geometry.Euclidean.Simplex</code></dfn></td>
+<td>Simplices in Euclidean spaces.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Simplex.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-sphere-basic"><code>Mathlib.Geometry.Euclidean.Sphere.Basic</code></dfn></td>
+<td>Spheres</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Sphere/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-sphere-orthradius"><code>Mathlib.Geometry.Euclidean.Sphere.OrthRadius</code></dfn></td>
+<td>Spaces orthogonal to the radius vector in spheres.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Sphere/OrthRadius.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-sphere-polepolar"><code>Mathlib.Geometry.Euclidean.Sphere.PolePolar</code></dfn></td>
+<td>Poles and polars</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Sphere/PolePolar.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-sphere-power"><code>Mathlib.Geometry.Euclidean.Sphere.Power</code></dfn></td>
+<td>Power of a point (intersecting chords and secants)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Sphere/Power.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-sphere-ptolemy"><code>Mathlib.Geometry.Euclidean.Sphere.Ptolemy</code></dfn></td>
+<td>Ptolemy's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Sphere/Ptolemy.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-sphere-secondinter"><code>Mathlib.Geometry.Euclidean.Sphere.SecondInter</code></dfn></td>
+<td>Second intersection of a sphere and a line</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Sphere/SecondInter.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-sphere-tangent"><code>Mathlib.Geometry.Euclidean.Sphere.Tangent</code></dfn></td>
+<td>Tangency for spheres.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Sphere/Tangent.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-triangle"><code>Mathlib.Geometry.Euclidean.Triangle</code></dfn></td>
+<td>Triangles</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Triangle.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-volume-basic"><code>Mathlib.Geometry.Euclidean.Volume.Basic</code></dfn></td>
+<td>Volume of a simplex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Volume/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-volume-def"><code>Mathlib.Geometry.Euclidean.Volume.Def</code></dfn></td>
+<td>Volume of a simplex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Volume/Def.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-volume-incenter"><code>Mathlib.Geometry.Euclidean.Volume.Incenter</code></dfn></td>
+<td>Incenters, excenters, and volumes of simplices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Volume/Incenter.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-volume-measure"><code>Mathlib.Geometry.Euclidean.Volume.Measure</code></dfn></td>
+<td>Volume measure for Euclidean geometry</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Volume/Measure.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-volume-measuresimplex"><code>Mathlib.Geometry.Euclidean.Volume.MeasureSimplex</code></dfn></td>
+<td>Connect the algebraic definition and measure theory for the volume of a simplex</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Volume/MeasureSimplex.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-euclidean-volume-triangle"><code>Mathlib.Geometry.Euclidean.Volume.Triangle</code></dfn></td>
+<td>Area of a triangle</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Euclidean/Volume/Triangle.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-geometry-polygon-basic"><code>Mathlib.Geometry.Polygon.Basic</code></dfn></td>
+<td>Polygons</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Geometry/Polygon/Basic.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/claude/human-friendly-sources/folio/mathlib-geometry/01-euclidean-geometry/01-euclidean-geometry-modules.md">https://github.com/litlfred/mathlib4/blob/claude/human-friendly-sources/folio/mathlib-geometry/01-euclidean-geometry/01-euclidean-geometry-modules.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:01-euclidean-geometry-modules</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Modules</dd>
+<dt>defines</dt><dd><ul><li>mod-mathlib-geometry-euclidean-altitude</li><li>mod-mathlib-geometry-euclidean-angle-bisector</li><li>mod-mathlib-geometry-euclidean-angle-incenter</li><li>mod-mathlib-geometry-euclidean-angle-oriented-affine</li><li>mod-mathlib-geometry-euclidean-angle-oriented-basic</li><li>mod-mathlib-geometry-euclidean-angle-oriented-projection</li><li>mod-mathlib-geometry-euclidean-angle-oriented-rightangle</li><li>mod-mathlib-geometry-euclidean-angle-oriented-rotation</li><li>mod-mathlib-geometry-euclidean-angle-sphere</li><li>mod-mathlib-geometry-euclidean-angle-unoriented-affine</li><li>mod-mathlib-geometry-euclidean-angle-unoriented-basic</li><li>mod-mathlib-geometry-euclidean-angle-unoriented-conformal</li><li>mod-mathlib-geometry-euclidean-angle-unoriented-crossproduct</li><li>mod-mathlib-geometry-euclidean-angle-unoriented-projection</li><li>mod-mathlib-geometry-euclidean-angle-unoriented-rightangle</li><li>mod-mathlib-geometry-euclidean-angle-unoriented-triangleinequality</li><li>mod-mathlib-geometry-euclidean-basic</li><li>mod-mathlib-geometry-euclidean-britishflag</li><li>mod-mathlib-geometry-euclidean-circumcenter</li><li>mod-mathlib-geometry-euclidean-congruence</li><li>mod-mathlib-geometry-euclidean-eulerquadrilateral</li><li>mod-mathlib-geometry-euclidean-incenter</li><li>mod-mathlib-geometry-euclidean-incenter-basic</li><li>mod-mathlib-geometry-euclidean-incenter-southpole</li><li>mod-mathlib-geometry-euclidean-inversion-basic</li><li>mod-mathlib-geometry-euclidean-inversion-calculus</li><li>mod-mathlib-geometry-euclidean-inversion-imagehyperplane</li><li>mod-mathlib-geometry-euclidean-mongepoint</li><li>mod-mathlib-geometry-euclidean-ninepointcircle</li><li>mod-mathlib-geometry-euclidean-perpbisector</li><li>mod-mathlib-geometry-euclidean-projection</li><li>mod-mathlib-geometry-euclidean-signeddist</li><li>mod-mathlib-geometry-euclidean-similarity</li><li>mod-mathlib-geometry-euclidean-simplex</li><li>mod-mathlib-geometry-euclidean-sphere-basic</li><li>mod-mathlib-geometry-euclidean-sphere-orthradius</li><li>mod-mathlib-geometry-euclidean-sphere-polepolar</li><li>mod-mathlib-geometry-euclidean-sphere-power</li><li>mod-mathlib-geometry-euclidean-sphere-ptolemy</li><li>mod-mathlib-geometry-euclidean-sphere-secondinter</li><li>mod-mathlib-geometry-euclidean-sphere-tangent</li><li>mod-mathlib-geometry-euclidean-triangle</li><li>mod-mathlib-geometry-euclidean-volume-basic</li><li>mod-mathlib-geometry-euclidean-volume-def</li><li>mod-mathlib-geometry-euclidean-volume-incenter</li><li>mod-mathlib-geometry-euclidean-volume-measure</li><li>mod-mathlib-geometry-euclidean-volume-measuresimplex</li><li>mod-mathlib-geometry-euclidean-volume-triangle</li><li>mod-mathlib-geometry-polygon-basic</li></ul></dd>
+<dt>text</dt><dd>01-euclidean-geometry-modules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

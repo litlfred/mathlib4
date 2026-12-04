@@ -1,0 +1,1050 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Linear Algebra</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-linear-algebra/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-linear-algebra/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-linear-algebra/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-linear-algebra/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-linear-algebra/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-linear-algebra/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-linear-algebra/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-iat90aqtp9.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-iat90aqtp9"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Linear Algebra</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
+<style>
+html[data-fa-open] .fa-blk:not([data-filled]), html[data-fa-open] .fa-blk[data-fold] { min-height: 0; }
+html[data-fa-open] .fa-blk[data-below]:not([data-filled]) { min-height: 3rem; }
+html[data-fa-open] .fa-blk:not([data-below])::before { content: none; }
+html[data-fa-open] p:has(+ .fa-blk:not([data-filled])) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
+.fa-unfold { font: inherit; font-size: .85rem; margin: .2rem 0 .8rem; padding: .35rem .8rem; border-radius: .4rem; cursor: pointer; }
+</style>
+<p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
+<noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Linear Algebra</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-linear-algebra/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-linear-algebra/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-linear-algebra/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-linear-algebra/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-linear-algebra/index.html" hreflang="ru" lang="ru" aria-current="page">Русский</a></li><li><a href="../../zh/mathlib-linear-algebra/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 83 of 206 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/e6ee03e264f3d4a3fc6fa32a4483972db2bb68f1"><code>e6ee03e264</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Вводная часть</a></summary><ol><li><a href="#sec:linear-algebra-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Введение</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-spans-bases-and-linear-independence"><span class="fa-num">2</span> Spans, bases and linear independence</a></summary><ol><li><a href="#sec:01-spans-bases-and-linear-independence-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-spans-bases-and-linear-independence-spans"><span class="fa-num">2.2</span> Spans, linear combinations and bases</a></li><li><a href="#sec:01-spans-bases-and-linear-independence-dimension"><span class="fa-num">2.3</span> Rank, dimension and free modules</a></li><li><a href="#sec:01-spans-bases-and-linear-independence-quotients"><span class="fa-num">2.4</span> Quotients, isomorphisms and projections</a></li><li><a href="#sec:01-spans-bases-and-linear-independence-modules"><span class="fa-num">2.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-duality"><span class="fa-num">3</span> Duality</a></summary><ol><li><a href="#sec:02-duality-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-duality-dual"><span class="fa-num">3.2</span> Dual spaces and perfect pairings</a></li><li><a href="#sec:02-duality-modules"><span class="fa-num">3.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-matrices-and-determinants"><span class="fa-num">4</span> Matrices and determinants</a></summary><ol><li><a href="#sec:03-matrices-and-determinants-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-matrices-and-determinants-matrices"><span class="fa-num">4.2</span> Matrices and linear maps</a></li><li><a href="#sec:03-matrices-and-determinants-determinants"><span class="fa-num">4.3</span> Determinants and invertibility</a></li><li><a href="#sec:03-matrices-and-determinants-groups"><span class="fa-num">4.4</span> Matrix groups</a></li><li><a href="#sec:03-matrices-and-determinants-modules"><span class="fa-num">4.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-endomorphisms-trace-characteristic-polynomial-ei"><span class="fa-num">5</span> Endomorphisms: trace, characteristic polynomial, eigenspaces</a></summary><ol><li><a href="#sec:04-endomorphisms-trace-characteristic-polynomial-ei-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-endomorphisms-trace-characteristic-polynomial-ei-eigen"><span class="fa-num">5.2</span> Eigenvalues, eigenspaces and the characteristic polynomial</a></li><li><a href="#sec:04-endomorphisms-trace-characteristic-polynomial-ei-semisimple"><span class="fa-num">5.3</span> Semisimple endomorphisms and the Jordan–Chevalley decomposition</a></li><li><a href="#sec:04-endomorphisms-trace-characteristic-polynomial-ei-modules"><span class="fa-num">5.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-affine-and-projective-spaces"><span class="fa-num">6</span> Affine and projective spaces</a></summary><ol><li><a href="#sec:05-affine-and-projective-spaces-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-affine-and-projective-spaces-affine"><span class="fa-num">6.2</span> Affine spaces</a></li><li><a href="#sec:05-affine-and-projective-spaces-projective"><span class="fa-num">6.3</span> Projective spaces and orientations</a></li><li><a href="#sec:05-affine-and-projective-spaces-modules"><span class="fa-num">6.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-tensor-products"><span class="fa-num">7</span> Tensor products</a></summary><ol><li><a href="#sec:06-tensor-products-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-tensor-products-tensor"><span class="fa-num">7.2</span> Tensor products of modules</a></li><li><a href="#sec:06-tensor-products-multilinear"><span class="fa-num">7.3</span> Multilinear maps and tensor powers</a></li><li><a href="#sec:06-tensor-products-modules"><span class="fa-num">7.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-tensor-exterior-and-symmetric-algebras"><span class="fa-num">8</span> Tensor, exterior and symmetric algebras</a></summary><ol><li><a href="#sec:07-tensor-exterior-and-symmetric-algebras-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-tensor-exterior-and-symmetric-algebras-algebras"><span class="fa-num">8.2</span> Tensor, symmetric and exterior algebras</a></li><li><a href="#sec:07-tensor-exterior-and-symmetric-algebras-exterior"><span class="fa-num">8.3</span> Alternating maps and exterior powers</a></li><li><a href="#sec:07-tensor-exterior-and-symmetric-algebras-modules"><span class="fa-num">8.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-bilinear-sesquilinear-and-quadratic-forms"><span class="fa-num">9</span> Bilinear, sesquilinear and quadratic forms</a></summary><ol><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-bilinear"><span class="fa-num">9.2</span> Bilinear and sesquilinear forms</a></li><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-quadratic"><span class="fa-num">9.3</span> Quadratic forms and their classification</a></li><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-clifford"><span class="fa-num">9.4</span> Clifford algebras and spin groups</a></li><li><a href="#sec:08-bilinear-sesquilinear-and-quadratic-forms-modules"><span class="fa-num">9.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-root-systems"><span class="fa-num">10</span> Root systems</a></summary><ol><li><a href="#sec:09-root-systems-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-root-systems-rootsystems"><span class="fa-num">10.2</span> Root pairings and root systems</a></li><li><a href="#sec:09-root-systems-bases"><span class="fa-num">10.3</span> Bases, Cartan matrices and Lie algebras</a></li><li><a href="#sec:09-root-systems-modules"><span class="fa-num">10.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:linear-algebra-back-matter"><span class="fa-num">11</span> Open problems and references</a></summary><ol><li><a href="#sec:linear-algebra-open-problems"><span class="fa-num">11.1</span> Open problems</a></li><li><a href="#sec:linear-algebra-references"><span class="fa-num">11.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:front-matter"></a></p>
+<h2><span class="fa-num">1</span> Вводная часть</h2>
+<p><a id="sec:linear-algebra-abstract"></a></p>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
+<p><a id="prose:linear-algebra-abstract"></a></p>
+<div class="fa-blk" data-blk="prose:linear-algebra-abstract"></div>
+<p><a id="sec:introduction"></a></p>
+<h3><span class="fa-num">1.2</span> Введение</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-blk" data-blk="prose:introduction"></div>
+<p><a id="chap:01-spans-bases-and-linear-independence"></a></p>
+<h2><span class="fa-num">2</span> Spans, bases and linear independence</h2>
+<p><a id="sec:01-spans-bases-and-linear-independence-overview"></a></p>
+<h3><span class="fa-num">2.1</span> Overview</h3>
+<p><a id="prose:01-spans-bases-and-linear-independence-overview"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-overview"></div>
+<p><a id="sec:01-spans-bases-and-linear-independence-spans"></a></p>
+<h3><span class="fa-num">2.2</span> Spans, linear combinations and bases</h3>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-spans-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-spans-1"></div>
+<p><a id="def:span"></a></p>
+<div class="fa-blk" data-blk="def:span"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-spans-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-spans-2"></div>
+<p><a id="def:linear-independence"></a></p>
+<div class="fa-blk" data-blk="def:linear-independence"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-spans-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-spans-3"></div>
+<p><a id="def:basis"></a></p>
+<div class="fa-blk" data-blk="def:basis"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-spans-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-spans-4"></div>
+<p><a id="thm:free-of-division-ring"></a></p>
+<div class="fa-blk" data-blk="thm:free-of-division-ring"></div>
+<p><a id="prf:free-of-division-ring"></a></p>
+<div class="fa-blk" data-blk="prf:free-of-division-ring"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-spans-5"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-spans-5"></div>
+<p><a id="ex:reals-over-rationals"></a></p>
+<div class="fa-blk" data-blk="ex:reals-over-rationals"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-spans-6"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-spans-6"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-guide-spans"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-guide-spans"></div>
+<p><a id="sec:01-spans-bases-and-linear-independence-dimension"></a></p>
+<h3><span class="fa-num">2.3</span> Rank, dimension and free modules</h3>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-dimension-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-dimension-1"></div>
+<p><a id="thm:independent-le-span"></a></p>
+<div class="fa-blk" data-blk="thm:independent-le-span"></div>
+<p><a id="prf:independent-le-span"></a></p>
+<div class="fa-blk" data-blk="prf:independent-le-span"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-dimension-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-dimension-2"></div>
+<p><a id="thm:invariance-of-dimension"></a></p>
+<div class="fa-blk" data-blk="thm:invariance-of-dimension"></div>
+<p><a id="prf:invariance-of-dimension"></a></p>
+<div class="fa-blk" data-blk="prf:invariance-of-dimension"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-dimension-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-dimension-3"></div>
+<p><a id="ex:commutative-ibn"></a></p>
+<div class="fa-blk" data-blk="ex:commutative-ibn"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-dimension-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-dimension-4"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-guide-dimension"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-guide-dimension"></div>
+<p><a id="sec:01-spans-bases-and-linear-independence-quotients"></a></p>
+<h3><span class="fa-num">2.4</span> Quotients, isomorphisms and projections</h3>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-quotients-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-quotients-1"></div>
+<p><a id="thm:rank-nullity"></a></p>
+<div class="fa-blk" data-blk="thm:rank-nullity"></div>
+<p><a id="prf:rank-nullity"></a></p>
+<div class="fa-blk" data-blk="prf:rank-nullity"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-quotients-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-quotients-2"></div>
+<p><a id="ex:rank-nullity"></a></p>
+<div class="fa-blk" data-blk="ex:rank-nullity"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-nar-quotients-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-nar-quotients-3"></div>
+<p><a id="prose:01-spans-bases-and-linear-independence-guide-quotients"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-guide-quotients"></div>
+<p><a id="sec:01-spans-bases-and-linear-independence-modules"></a></p>
+<h3><span class="fa-num">2.5</span> Modules</h3>
+<p><a id="prose:01-spans-bases-and-linear-independence-modules"></a></p>
+<div class="fa-blk" data-blk="prose:01-spans-bases-and-linear-independence-modules"></div>
+<p><a id="chap:02-duality"></a></p>
+<h2><span class="fa-num">3</span> Duality</h2>
+<p><a id="sec:02-duality-overview"></a></p>
+<h3><span class="fa-num">3.1</span> Overview</h3>
+<p><a id="prose:02-duality-overview"></a></p>
+<div class="fa-blk" data-blk="prose:02-duality-overview"></div>
+<p><a id="sec:02-duality-dual"></a></p>
+<h3><span class="fa-num">3.2</span> Dual spaces and perfect pairings</h3>
+<p><a id="prose:02-duality-nar-dual-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-duality-nar-dual-1"></div>
+<p><a id="thm:double-dual"></a></p>
+<div class="fa-blk" data-blk="thm:double-dual"></div>
+<p><a id="prf:double-dual"></a></p>
+<div class="fa-blk" data-blk="prf:double-dual"></div>
+<p><a id="prose:02-duality-nar-dual-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-duality-nar-dual-2"></div>
+<p><a id="ex:dual-basis"></a></p>
+<div class="fa-blk" data-blk="ex:dual-basis"></div>
+<p><a id="prose:02-duality-nar-dual-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-duality-nar-dual-3"></div>
+<p><a id="ex:infinite-dual"></a></p>
+<div class="fa-blk" data-blk="ex:infinite-dual"></div>
+<p><a id="prose:02-duality-nar-dual-4"></a></p>
+<div class="fa-blk" data-blk="prose:02-duality-nar-dual-4"></div>
+<p><a id="thm:annihilator-dim"></a></p>
+<div class="fa-blk" data-blk="thm:annihilator-dim"></div>
+<p><a id="prf:annihilator-dim"></a></p>
+<div class="fa-blk" data-blk="prf:annihilator-dim"></div>
+<p><a id="prose:02-duality-nar-dual-5"></a></p>
+<div class="fa-blk" data-blk="prose:02-duality-nar-dual-5"></div>
+<p><a id="thm:row-column-rank"></a></p>
+<div class="fa-blk" data-blk="thm:row-column-rank"></div>
+<p><a id="prf:row-column-rank"></a></p>
+<div class="fa-blk" data-blk="prf:row-column-rank"></div>
+<p><a id="prose:02-duality-nar-dual-6"></a></p>
+<div class="fa-blk" data-blk="prose:02-duality-nar-dual-6"></div>
+<p><a id="prose:02-duality-guide-dual"></a></p>
+<div class="fa-blk" data-blk="prose:02-duality-guide-dual"></div>
+<p><a id="sec:02-duality-modules"></a></p>
+<h3><span class="fa-num">3.3</span> Modules</h3>
+<p><a id="prose:02-duality-modules"></a></p>
+<div class="fa-blk" data-blk="prose:02-duality-modules"></div>
+<p><a id="chap:03-matrices-and-determinants"></a></p>
+<h2><span class="fa-num">4</span> Matrices and determinants</h2>
+<p><a id="sec:03-matrices-and-determinants-overview"></a></p>
+<h3><span class="fa-num">4.1</span> Overview</h3>
+<p><a id="prose:03-matrices-and-determinants-overview"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-overview"></div>
+<p><a id="sec:03-matrices-and-determinants-matrices"></a></p>
+<h3><span class="fa-num">4.2</span> Matrices and linear maps</h3>
+<p><a id="prose:03-matrices-and-determinants-nar-matrices-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-matrices-1"></div>
+<p><a id="prose:03-matrices-and-determinants-nar-matrices-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-matrices-2"></div>
+<p><a id="prose:03-matrices-and-determinants-guide-matrices"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-guide-matrices"></div>
+<p><a id="sec:03-matrices-and-determinants-determinants"></a></p>
+<h3><span class="fa-num">4.3</span> Determinants and invertibility</h3>
+<p><a id="prose:03-matrices-and-determinants-nar-determinants-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-determinants-1"></div>
+<p><a id="def:determinant"></a></p>
+<div class="fa-blk" data-blk="def:determinant"></div>
+<p><a id="prose:03-matrices-and-determinants-nar-determinants-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-determinants-2"></div>
+<p><a id="thm:det-mul"></a></p>
+<div class="fa-blk" data-blk="thm:det-mul"></div>
+<p><a id="prf:det-mul"></a></p>
+<div class="fa-blk" data-blk="prf:det-mul"></div>
+<p><a id="prose:03-matrices-and-determinants-nar-determinants-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-determinants-3"></div>
+<p><a id="thm:det-transpose"></a></p>
+<div class="fa-blk" data-blk="thm:det-transpose"></div>
+<p><a id="prf:det-transpose"></a></p>
+<div class="fa-blk" data-blk="prf:det-transpose"></div>
+<p><a id="prose:03-matrices-and-determinants-nar-determinants-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-determinants-4"></div>
+<p><a id="thm:adjugate"></a></p>
+<div class="fa-blk" data-blk="thm:adjugate"></div>
+<p><a id="prf:adjugate"></a></p>
+<div class="fa-blk" data-blk="prf:adjugate"></div>
+<p><a id="prose:03-matrices-and-determinants-nar-determinants-5"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-determinants-5"></div>
+<p><a id="ex:integer-inverse"></a></p>
+<div class="fa-blk" data-blk="ex:integer-inverse"></div>
+<p><a id="prose:03-matrices-and-determinants-nar-determinants-6"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-determinants-6"></div>
+<p><a id="thm:vandermonde"></a></p>
+<div class="fa-blk" data-blk="thm:vandermonde"></div>
+<p><a id="prf:vandermonde"></a></p>
+<div class="fa-blk" data-blk="prf:vandermonde"></div>
+<p><a id="prose:03-matrices-and-determinants-nar-determinants-7"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-determinants-7"></div>
+<p><a id="ex:interpolation"></a></p>
+<div class="fa-blk" data-blk="ex:interpolation"></div>
+<p><a id="prose:03-matrices-and-determinants-nar-determinants-8"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-determinants-8"></div>
+<p><a id="prose:03-matrices-and-determinants-guide-determinants"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-guide-determinants"></div>
+<p><a id="sec:03-matrices-and-determinants-groups"></a></p>
+<h3><span class="fa-num">4.4</span> Matrix groups</h3>
+<p><a id="prose:03-matrices-and-determinants-nar-groups-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-groups-1"></div>
+<p><a id="prose:03-matrices-and-determinants-nar-groups-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-nar-groups-2"></div>
+<p><a id="prose:03-matrices-and-determinants-guide-groups"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-guide-groups"></div>
+<p><a id="sec:03-matrices-and-determinants-modules"></a></p>
+<h3><span class="fa-num">4.5</span> Modules</h3>
+<p><a id="prose:03-matrices-and-determinants-modules"></a></p>
+<div class="fa-blk" data-blk="prose:03-matrices-and-determinants-modules"></div>
+<p><a id="chap:04-endomorphisms-trace-characteristic-polynomial-ei"></a></p>
+<h2><span class="fa-num">5</span> Endomorphisms: trace, characteristic polynomial, eigenspaces</h2>
+<p><a id="sec:04-endomorphisms-trace-characteristic-polynomial-ei-overview"></a></p>
+<h3><span class="fa-num">5.1</span> Overview</h3>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-overview"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-overview"></div>
+<p><a id="sec:04-endomorphisms-trace-characteristic-polynomial-ei-eigen"></a></p>
+<h3><span class="fa-num">5.2</span> Eigenvalues, eigenspaces and the characteristic polynomial</h3>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-1"></div>
+<p><a id="def:char-poly"></a></p>
+<div class="fa-blk" data-blk="def:char-poly"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-2"></div>
+<p><a id="thm:trace-comm"></a></p>
+<div class="fa-blk" data-blk="thm:trace-comm"></div>
+<p><a id="prf:trace-comm"></a></p>
+<div class="fa-blk" data-blk="prf:trace-comm"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-3"></div>
+<p><a id="thm:eigenvalue-root"></a></p>
+<div class="fa-blk" data-blk="thm:eigenvalue-root"></div>
+<p><a id="prf:eigenvalue-root"></a></p>
+<div class="fa-blk" data-blk="prf:eigenvalue-root"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-4"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-4"></div>
+<p><a id="thm:cayley-hamilton"></a></p>
+<div class="fa-blk" data-blk="thm:cayley-hamilton"></div>
+<p><a id="prf:cayley-hamilton"></a></p>
+<div class="fa-blk" data-blk="prf:cayley-hamilton"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-5"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-5"></div>
+<p><a id="ex:cayley-hamilton"></a></p>
+<div class="fa-blk" data-blk="ex:cayley-hamilton"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-6"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-6"></div>
+<p><a id="thm:eigenvalue-exists"></a></p>
+<div class="fa-blk" data-blk="thm:eigenvalue-exists"></div>
+<p><a id="prf:eigenvalue-exists"></a></p>
+<div class="fa-blk" data-blk="prf:eigenvalue-exists"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-7"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-7"></div>
+<p><a id="ex:rotation"></a></p>
+<div class="fa-blk" data-blk="ex:rotation"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-8"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-8"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-guide-eigen"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-guide-eigen"></div>
+<p><a id="sec:04-endomorphisms-trace-characteristic-polynomial-ei-semisimple"></a></p>
+<h3><span class="fa-num">5.3</span> Semisimple endomorphisms and the Jordan–Chevalley decomposition</h3>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-semisimple-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-semisimple-1"></div>
+<p><a id="thm:jordan-chevalley"></a></p>
+<div class="fa-blk" data-blk="thm:jordan-chevalley"></div>
+<p><a id="prf:jordan-chevalley"></a></p>
+<div class="fa-blk" data-blk="prf:jordan-chevalley"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-semisimple-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-semisimple-2"></div>
+<p><a id="ex:jordan"></a></p>
+<div class="fa-blk" data-blk="ex:jordan"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-semisimple-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-semisimple-3"></div>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-guide-semisimple"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-guide-semisimple"></div>
+<p><a id="sec:04-endomorphisms-trace-characteristic-polynomial-ei-modules"></a></p>
+<h3><span class="fa-num">5.4</span> Modules</h3>
+<p><a id="prose:04-endomorphisms-trace-characteristic-polynomial-ei-modules"></a></p>
+<div class="fa-blk" data-blk="prose:04-endomorphisms-trace-characteristic-polynomial-ei-modules"></div>
+<p><a id="chap:05-affine-and-projective-spaces"></a></p>
+<h2><span class="fa-num">6</span> Affine and projective spaces</h2>
+<p><a id="sec:05-affine-and-projective-spaces-overview"></a></p>
+<h3><span class="fa-num">6.1</span> Overview</h3>
+<p><a id="prose:05-affine-and-projective-spaces-overview"></a></p>
+<div class="fa-blk" data-blk="prose:05-affine-and-projective-spaces-overview"></div>
+<p><a id="sec:05-affine-and-projective-spaces-affine"></a></p>
+<h3><span class="fa-num">6.2</span> Affine spaces</h3>
+<p><a id="prose:05-affine-and-projective-spaces-nar-affine-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-affine-and-projective-spaces-nar-affine-1"></div>
+<p><a id="thm:affine-independence"></a></p>
+<div class="fa-blk" data-blk="thm:affine-independence"></div>
+<p><a id="prf:affine-independence"></a></p>
+<div class="fa-blk" data-blk="prf:affine-independence"></div>
+<p><a id="prose:05-affine-and-projective-spaces-nar-affine-2"></a></p>
+<div class="fa-blk" data-blk="prose:05-affine-and-projective-spaces-nar-affine-2"></div>
+<p><a id="ex:triangle"></a></p>
+<div class="fa-blk" data-blk="ex:triangle"></div>
+<p><a id="prose:05-affine-and-projective-spaces-nar-affine-3"></a></p>
+<div class="fa-blk" data-blk="prose:05-affine-and-projective-spaces-nar-affine-3"></div>
+<p><a id="prose:05-affine-and-projective-spaces-guide-affine"></a></p>
+<div class="fa-blk" data-blk="prose:05-affine-and-projective-spaces-guide-affine"></div>
+<p><a id="sec:05-affine-and-projective-spaces-projective"></a></p>
+<h3><span class="fa-num">6.3</span> Projective spaces and orientations</h3>
+<p><a id="prose:05-affine-and-projective-spaces-nar-projective-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-affine-and-projective-spaces-nar-projective-1"></div>
+<p><a id="thm:projective-card"></a></p>
+<div class="fa-blk" data-blk="thm:projective-card"></div>
+<p><a id="prf:projective-card"></a></p>
+<div class="fa-blk" data-blk="prf:projective-card"></div>
+<p><a id="prose:05-affine-and-projective-spaces-nar-projective-2"></a></p>
+<div class="fa-blk" data-blk="prose:05-affine-and-projective-spaces-nar-projective-2"></div>
+<p><a id="ex:fano"></a></p>
+<div class="fa-blk" data-blk="ex:fano"></div>
+<p><a id="prose:05-affine-and-projective-spaces-nar-projective-3"></a></p>
+<div class="fa-blk" data-blk="prose:05-affine-and-projective-spaces-nar-projective-3"></div>
+<p><a id="prose:05-affine-and-projective-spaces-guide-projective"></a></p>
+<div class="fa-blk" data-blk="prose:05-affine-and-projective-spaces-guide-projective"></div>
+<p><a id="sec:05-affine-and-projective-spaces-modules"></a></p>
+<h3><span class="fa-num">6.4</span> Modules</h3>
+<p><a id="prose:05-affine-and-projective-spaces-modules"></a></p>
+<div class="fa-blk" data-blk="prose:05-affine-and-projective-spaces-modules"></div>
+<p><a id="chap:06-tensor-products"></a></p>
+<h2><span class="fa-num">7</span> Tensor products</h2>
+<p><a id="sec:06-tensor-products-overview"></a></p>
+<h3><span class="fa-num">7.1</span> Overview</h3>
+<p><a id="prose:06-tensor-products-overview"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-overview"></div>
+<p><a id="sec:06-tensor-products-tensor"></a></p>
+<h3><span class="fa-num">7.2</span> Tensor products of modules</h3>
+<p><a id="prose:06-tensor-products-nar-tensor-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-nar-tensor-1"></div>
+<p><a id="def:tensor-product"></a></p>
+<div class="fa-blk" data-blk="def:tensor-product"></div>
+<p><a id="prose:06-tensor-products-nar-tensor-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-nar-tensor-2"></div>
+<p><a id="thm:tensor-universal"></a></p>
+<div class="fa-blk" data-blk="thm:tensor-universal"></div>
+<p><a id="prf:tensor-universal"></a></p>
+<div class="fa-blk" data-blk="prf:tensor-universal"></div>
+<p><a id="prose:06-tensor-products-nar-tensor-3"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-nar-tensor-3"></div>
+<p><a id="ex:base-change"></a></p>
+<div class="fa-blk" data-blk="ex:base-change"></div>
+<p><a id="prose:06-tensor-products-nar-tensor-4"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-nar-tensor-4"></div>
+<p><a id="thm:tensor-dimension"></a></p>
+<div class="fa-blk" data-blk="thm:tensor-dimension"></div>
+<p><a id="prf:tensor-dimension"></a></p>
+<div class="fa-blk" data-blk="prf:tensor-dimension"></div>
+<p><a id="prose:06-tensor-products-nar-tensor-5"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-nar-tensor-5"></div>
+<p><a id="ex:matrices"></a></p>
+<div class="fa-blk" data-blk="ex:matrices"></div>
+<p><a id="prose:06-tensor-products-nar-tensor-6"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-nar-tensor-6"></div>
+<p><a id="prose:06-tensor-products-guide-tensor"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-guide-tensor"></div>
+<p><a id="sec:06-tensor-products-multilinear"></a></p>
+<h3><span class="fa-num">7.3</span> Multilinear maps and tensor powers</h3>
+<p><a id="prose:06-tensor-products-nar-multilinear-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-nar-multilinear-1"></div>
+<p><a id="prose:06-tensor-products-nar-multilinear-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-nar-multilinear-2"></div>
+<p><a id="prose:06-tensor-products-guide-multilinear"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-guide-multilinear"></div>
+<p><a id="sec:06-tensor-products-modules"></a></p>
+<h3><span class="fa-num">7.4</span> Modules</h3>
+<p><a id="prose:06-tensor-products-modules"></a></p>
+<div class="fa-blk" data-blk="prose:06-tensor-products-modules"></div>
+<p><a id="chap:07-tensor-exterior-and-symmetric-algebras"></a></p>
+<h2><span class="fa-num">8</span> Tensor, exterior and symmetric algebras</h2>
+<p><a id="sec:07-tensor-exterior-and-symmetric-algebras-overview"></a></p>
+<h3><span class="fa-num">8.1</span> Overview</h3>
+<p><a id="prose:07-tensor-exterior-and-symmetric-algebras-overview"></a></p>
+<div class="fa-blk" data-blk="prose:07-tensor-exterior-and-symmetric-algebras-overview"></div>
+<p><a id="sec:07-tensor-exterior-and-symmetric-algebras-algebras"></a></p>
+<h3><span class="fa-num">8.2</span> Tensor, symmetric and exterior algebras</h3>
+<p><a id="prose:07-tensor-exterior-and-symmetric-algebras-nar-algebras-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-tensor-exterior-and-symmetric-algebras-nar-algebras-1"></div>
+<p><a id="thm:clifford-universal"></a></p>
+<div class="fa-blk" data-blk="thm:clifford-universal"></div>
+<p><a id="prf:clifford-universal"></a></p>
+<div class="fa-blk" data-blk="prf:clifford-universal"></div>
+<p><a id="prose:07-tensor-exterior-and-symmetric-algebras-nar-algebras-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-tensor-exterior-and-symmetric-algebras-nar-algebras-2"></div>
+<p><a id="ex:quaternions"></a></p>
+<div class="fa-blk" data-blk="ex:quaternions"></div>
+<p><a id="prose:07-tensor-exterior-and-symmetric-algebras-nar-algebras-3"></a></p>
+<div class="fa-blk" data-blk="prose:07-tensor-exterior-and-symmetric-algebras-nar-algebras-3"></div>
+<p><a id="prose:07-tensor-exterior-and-symmetric-algebras-guide-algebras"></a></p>
+<div class="fa-blk" data-blk="prose:07-tensor-exterior-and-symmetric-algebras-guide-algebras"></div>
+<p><a id="sec:07-tensor-exterior-and-symmetric-algebras-exterior"></a></p>
+<h3><span class="fa-num">8.3</span> Alternating maps and exterior powers</h3>
+<p><a id="prose:07-tensor-exterior-and-symmetric-algebras-nar-exterior-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-tensor-exterior-and-symmetric-algebras-nar-exterior-1"></div>
+<p><a id="thm:exterior-power-dim"></a></p>
+<div class="fa-blk" data-blk="thm:exterior-power-dim"></div>
+<p><a id="prf:exterior-power-dim"></a></p>
+<div class="fa-blk" data-blk="prf:exterior-power-dim"></div>
+<p><a id="prose:07-tensor-exterior-and-symmetric-algebras-nar-exterior-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-tensor-exterior-and-symmetric-algebras-nar-exterior-2"></div>
+<p><a id="ex:determinant-top"></a></p>
+<div class="fa-blk" data-blk="ex:determinant-top"></div>
+<p><a id="prose:07-tensor-exterior-and-symmetric-algebras-nar-exterior-3"></a></p>
+<div class="fa-blk" data-blk="prose:07-tensor-exterior-and-symmetric-algebras-nar-exterior-3"></div>
+<p><a id="prose:07-tensor-exterior-and-symmetric-algebras-guide-exterior"></a></p>
+<div class="fa-blk" data-blk="prose:07-tensor-exterior-and-symmetric-algebras-guide-exterior"></div>
+<p><a id="sec:07-tensor-exterior-and-symmetric-algebras-modules"></a></p>
+<h3><span class="fa-num">8.4</span> Modules</h3>
+<p><a id="prose:07-tensor-exterior-and-symmetric-algebras-modules"></a></p>
+<div class="fa-blk" data-blk="prose:07-tensor-exterior-and-symmetric-algebras-modules"></div>
+<p><a id="chap:08-bilinear-sesquilinear-and-quadratic-forms"></a></p>
+<h2><span class="fa-num">9</span> Bilinear, sesquilinear and quadratic forms</h2>
+<p><a id="sec:08-bilinear-sesquilinear-and-quadratic-forms-overview"></a></p>
+<h3><span class="fa-num">9.1</span> Overview</h3>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-overview"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-overview"></div>
+<p><a id="sec:08-bilinear-sesquilinear-and-quadratic-forms-bilinear"></a></p>
+<h3><span class="fa-num">9.2</span> Bilinear and sesquilinear forms</h3>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-bilinear-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-bilinear-1"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-bilinear-2"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-bilinear-2"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-guide-bilinear"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-guide-bilinear"></div>
+<p><a id="sec:08-bilinear-sesquilinear-and-quadratic-forms-quadratic"></a></p>
+<h3><span class="fa-num">9.3</span> Quadratic forms and their classification</h3>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-1"></div>
+<p><a id="def:quadratic-form"></a></p>
+<div class="fa-blk" data-blk="def:quadratic-form"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-2"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-2"></div>
+<p><a id="thm:orthogonal-basis"></a></p>
+<div class="fa-blk" data-blk="thm:orthogonal-basis"></div>
+<p><a id="prf:orthogonal-basis"></a></p>
+<div class="fa-blk" data-blk="prf:orthogonal-basis"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-3"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-3"></div>
+<p><a id="thm:weighted-squares"></a></p>
+<div class="fa-blk" data-blk="thm:weighted-squares"></div>
+<p><a id="prf:weighted-squares"></a></p>
+<div class="fa-blk" data-blk="prf:weighted-squares"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-4"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-4"></div>
+<p><a id="ex:conics"></a></p>
+<div class="fa-blk" data-blk="ex:conics"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-5"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-5"></div>
+<p><a id="thm:sylvester"></a></p>
+<div class="fa-blk" data-blk="thm:sylvester"></div>
+<p><a id="prf:sylvester"></a></p>
+<div class="fa-blk" data-blk="prf:sylvester"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-6"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-6"></div>
+<p><a id="thm:inertia"></a></p>
+<div class="fa-blk" data-blk="thm:inertia"></div>
+<p><a id="prf:inertia"></a></p>
+<div class="fa-blk" data-blk="prf:inertia"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-7"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-7"></div>
+<p><a id="ex:minkowski"></a></p>
+<div class="fa-blk" data-blk="ex:minkowski"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-8"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-8"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-guide-quadratic"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-guide-quadratic"></div>
+<p><a id="sec:08-bilinear-sesquilinear-and-quadratic-forms-clifford"></a></p>
+<h3><span class="fa-num">9.4</span> Clifford algebras and spin groups</h3>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-clifford-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-clifford-1"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-clifford-2"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-clifford-2"></div>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-guide-clifford"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-guide-clifford"></div>
+<p><a id="sec:08-bilinear-sesquilinear-and-quadratic-forms-modules"></a></p>
+<h3><span class="fa-num">9.5</span> Modules</h3>
+<p><a id="prose:08-bilinear-sesquilinear-and-quadratic-forms-modules"></a></p>
+<div class="fa-blk" data-blk="prose:08-bilinear-sesquilinear-and-quadratic-forms-modules"></div>
+<p><a id="chap:09-root-systems"></a></p>
+<h2><span class="fa-num">10</span> Root systems</h2>
+<p><a id="sec:09-root-systems-overview"></a></p>
+<h3><span class="fa-num">10.1</span> Overview</h3>
+<p><a id="prose:09-root-systems-overview"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-overview"></div>
+<p><a id="sec:09-root-systems-rootsystems"></a></p>
+<h3><span class="fa-num">10.2</span> Root pairings and root systems</h3>
+<p><a id="prose:09-root-systems-nar-rootsystems-1"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-nar-rootsystems-1"></div>
+<p><a id="thm:coxeter-weight-le-four"></a></p>
+<div class="fa-blk" data-blk="thm:coxeter-weight-le-four"></div>
+<p><a id="prf:coxeter-weight-le-four"></a></p>
+<div class="fa-blk" data-blk="prf:coxeter-weight-le-four"></div>
+<p><a id="prose:09-root-systems-nar-rootsystems-2"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-nar-rootsystems-2"></div>
+<p><a id="ex:rank-two"></a></p>
+<div class="fa-blk" data-blk="ex:rank-two"></div>
+<p><a id="prose:09-root-systems-nar-rootsystems-3"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-nar-rootsystems-3"></div>
+<p><a id="thm:root-sum"></a></p>
+<div class="fa-blk" data-blk="thm:root-sum"></div>
+<p><a id="prf:root-sum"></a></p>
+<div class="fa-blk" data-blk="prf:root-sum"></div>
+<p><a id="prose:09-root-systems-nar-rootsystems-4"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-nar-rootsystems-4"></div>
+<p><a id="ex:a2"></a></p>
+<div class="fa-blk" data-blk="ex:a2"></div>
+<p><a id="prose:09-root-systems-nar-rootsystems-5"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-nar-rootsystems-5"></div>
+<p><a id="prose:09-root-systems-guide-rootsystems"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-guide-rootsystems"></div>
+<p><a id="sec:09-root-systems-bases"></a></p>
+<h3><span class="fa-num">10.3</span> Bases, Cartan matrices and Lie algebras</h3>
+<p><a id="prose:09-root-systems-nar-bases-1"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-nar-bases-1"></div>
+<p><a id="prose:09-root-systems-nar-bases-2"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-nar-bases-2"></div>
+<p><a id="prose:09-root-systems-guide-bases"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-guide-bases"></div>
+<p><a id="sec:09-root-systems-modules"></a></p>
+<h3><span class="fa-num">10.4</span> Modules</h3>
+<p><a id="prose:09-root-systems-modules"></a></p>
+<div class="fa-blk" data-blk="prose:09-root-systems-modules"></div>
+<p><a id="chap:linear-algebra-back-matter"></a></p>
+<h2><span class="fa-num">11</span> Open problems and references</h2>
+<p><a id="sec:linear-algebra-open-problems"></a></p>
+<h3><span class="fa-num">11.1</span> Open problems</h3>
+<p><a id="prose:linear-algebra-open-problems"></a></p>
+<div class="fa-blk" data-blk="prose:linear-algebra-open-problems"></div>
+<p><a id="sec:linear-algebra-references"></a></p>
+<h3><span class="fa-num">11.2</span> References</h3>
+<p><a id="prose:linear-algebra-references"></a></p>
+<div class="fa-blk" data-blk="prose:linear-algebra-references"></div>
+
+</main>
+<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:linear-algebra-abstract":0,"prose:introduction":0,"prose:01-spans-bases-and-linear-independence-overview":0,"prose:01-spans-bases-and-linear-independence-nar-spans-1":0,"def:span":0,"prose:01-spans-bases-and-linear-independence-nar-spans-2":0,"def:linear-independence":0,"prose:01-spans-bases-and-linear-independence-nar-spans-3":0,"def:basis":0,"prose:01-spans-bases-and-linear-independence-nar-spans-4":0,"thm:free-of-division-ring":0,"prf:free-of-division-ring":0,"prose:01-spans-bases-and-linear-independence-nar-spans-5":0,"ex:reals-over-rationals":0,"prose:01-spans-bases-and-linear-independence-nar-spans-6":0,"prose:01-spans-bases-and-linear-independence-guide-spans":0,"prose:01-spans-bases-and-linear-independence-nar-dimension-1":0,"thm:independent-le-span":0,"prf:independent-le-span":0,"prose:01-spans-bases-and-linear-independence-nar-dimension-2":0,"thm:invariance-of-dimension":0,"prf:invariance-of-dimension":0,"prose:01-spans-bases-and-linear-independence-nar-dimension-3":0,"ex:commutative-ibn":0,"prose:01-spans-bases-and-linear-independence-nar-dimension-4":0,"prose:01-spans-bases-and-linear-independence-guide-dimension":0,"prose:01-spans-bases-and-linear-independence-nar-quotients-1":0,"thm:rank-nullity":0,"prf:rank-nullity":0,"prose:01-spans-bases-and-linear-independence-nar-quotients-2":0,"ex:rank-nullity":0,"prose:01-spans-bases-and-linear-independence-nar-quotients-3":0,"prose:01-spans-bases-and-linear-independence-guide-quotients":0,"prose:01-spans-bases-and-linear-independence-modules":0,"prose:02-duality-overview":0,"prose:02-duality-nar-dual-1":0,"thm:double-dual":0,"prf:double-dual":0,"prose:02-duality-nar-dual-2":0,"ex:dual-basis":0,"prose:02-duality-nar-dual-3":1,"ex:infinite-dual":1,"prose:02-duality-nar-dual-4":1,"thm:annihilator-dim":1,"prf:annihilator-dim":1,"prose:02-duality-nar-dual-5":1,"thm:row-column-rank":1,"prf:row-column-rank":1,"prose:02-duality-nar-dual-6":1,"prose:02-duality-guide-dual":1,"prose:02-duality-modules":1,"prose:03-matrices-and-determinants-overview":1,"prose:03-matrices-and-determinants-nar-matrices-1":1,"prose:03-matrices-and-determinants-nar-matrices-2":1,"prose:03-matrices-and-determinants-guide-matrices":1,"prose:03-matrices-and-determinants-nar-determinants-1":1,"def:determinant":1,"prose:03-matrices-and-determinants-nar-determinants-2":1,"thm:det-mul":1,"prf:det-mul":1,"prose:03-matrices-and-determinants-nar-determinants-3":1,"thm:det-transpose":1,"prf:det-transpose":1,"prose:03-matrices-and-determinants-nar-determinants-4":1,"thm:adjugate":1,"prf:adjugate":1,"prose:03-matrices-and-determinants-nar-determinants-5":1,"ex:integer-inverse":1,"prose:03-matrices-and-determinants-nar-determinants-6":1,"thm:vandermonde":1,"prf:vandermonde":1,"prose:03-matrices-and-determinants-nar-determinants-7":1,"ex:interpolation":1,"prose:03-matrices-and-determinants-nar-determinants-8":1,"prose:03-matrices-and-determinants-guide-determinants":1,"prose:03-matrices-and-determinants-nar-groups-1":1,"prose:03-matrices-and-determinants-nar-groups-2":1,"prose:03-matrices-and-determinants-guide-groups":1,"prose:03-matrices-and-determinants-modules":1,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-overview":1,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-1":2,"def:char-poly":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-2":2,"thm:trace-comm":2,"prf:trace-comm":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-3":2,"thm:eigenvalue-root":2,"prf:eigenvalue-root":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-4":2,"thm:cayley-hamilton":2,"prf:cayley-hamilton":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-5":2,"ex:cayley-hamilton":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-6":2,"thm:eigenvalue-exists":2,"prf:eigenvalue-exists":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-7":2,"ex:rotation":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-eigen-8":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-guide-eigen":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-semisimple-1":2,"thm:jordan-chevalley":2,"prf:jordan-chevalley":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-semisimple-2":2,"ex:jordan":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-nar-semisimple-3":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-guide-semisimple":2,"prose:04-endomorphisms-trace-characteristic-polynomial-ei-modules":2,"prose:05-affine-and-projective-spaces-overview":2,"prose:05-affine-and-projective-spaces-nar-affine-1":2,"thm:affine-independence":2,"prf:affine-independence":2,"prose:05-affine-and-projective-spaces-nar-affine-2":2,"ex:triangle":2,"prose:05-affine-and-projective-spaces-nar-affine-3":2,"prose:05-affine-and-projective-spaces-guide-affine":2,"prose:05-affine-and-projective-spaces-nar-projective-1":2,"thm:projective-card":2,"prf:projective-card":2,"prose:05-affine-and-projective-spaces-nar-projective-2":2,"ex:fano":3,"prose:05-affine-and-projective-spaces-nar-projective-3":3,"prose:05-affine-and-projective-spaces-guide-projective":3,"prose:05-affine-and-projective-spaces-modules":3,"prose:06-tensor-products-overview":3,"prose:06-tensor-products-nar-tensor-1":3,"def:tensor-product":3,"prose:06-tensor-products-nar-tensor-2":3,"thm:tensor-universal":3,"prf:tensor-universal":3,"prose:06-tensor-products-nar-tensor-3":3,"ex:base-change":3,"prose:06-tensor-products-nar-tensor-4":3,"thm:tensor-dimension":3,"prf:tensor-dimension":3,"prose:06-tensor-products-nar-tensor-5":3,"ex:matrices":3,"prose:06-tensor-products-nar-tensor-6":3,"prose:06-tensor-products-guide-tensor":3,"prose:06-tensor-products-nar-multilinear-1":3,"prose:06-tensor-products-nar-multilinear-2":3,"prose:06-tensor-products-guide-multilinear":3,"prose:06-tensor-products-modules":3,"prose:07-tensor-exterior-and-symmetric-algebras-overview":3,"prose:07-tensor-exterior-and-symmetric-algebras-nar-algebras-1":3,"thm:clifford-universal":3,"prf:clifford-universal":3,"prose:07-tensor-exterior-and-symmetric-algebras-nar-algebras-2":3,"ex:quaternions":3,"prose:07-tensor-exterior-and-symmetric-algebras-nar-algebras-3":3,"prose:07-tensor-exterior-and-symmetric-algebras-guide-algebras":3,"prose:07-tensor-exterior-and-symmetric-algebras-nar-exterior-1":3,"thm:exterior-power-dim":3,"prf:exterior-power-dim":3,"prose:07-tensor-exterior-and-symmetric-algebras-nar-exterior-2":3,"ex:determinant-top":3,"prose:07-tensor-exterior-and-symmetric-algebras-nar-exterior-3":3,"prose:07-tensor-exterior-and-symmetric-algebras-guide-exterior":3,"prose:07-tensor-exterior-and-symmetric-algebras-modules":3,"prose:08-bilinear-sesquilinear-and-quadratic-forms-overview":3,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-bilinear-1":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-bilinear-2":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-guide-bilinear":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-1":4,"def:quadratic-form":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-2":4,"thm:orthogonal-basis":4,"prf:orthogonal-basis":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-3":4,"thm:weighted-squares":4,"prf:weighted-squares":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-4":4,"ex:conics":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-5":4,"thm:sylvester":4,"prf:sylvester":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-6":4,"thm:inertia":4,"prf:inertia":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-7":4,"ex:minkowski":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-quadratic-8":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-guide-quadratic":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-clifford-1":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-nar-clifford-2":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-guide-clifford":4,"prose:08-bilinear-sesquilinear-and-quadratic-forms-modules":4,"prose:09-root-systems-overview":4,"prose:09-root-systems-nar-rootsystems-1":4,"thm:coxeter-weight-le-four":4,"prf:coxeter-weight-le-four":4,"prose:09-root-systems-nar-rootsystems-2":4,"ex:rank-two":4,"prose:09-root-systems-nar-rootsystems-3":4,"thm:root-sum":4,"prf:root-sum":4,"prose:09-root-systems-nar-rootsystems-4":4,"ex:a2":4,"prose:09-root-systems-nar-rootsystems-5":4,"prose:09-root-systems-guide-rootsystems":4,"prose:09-root-systems-nar-bases-1":5,"prose:09-root-systems-nar-bases-2":5,"prose:09-root-systems-guide-bases":5,"prose:09-root-systems-modules":5,"prose:linear-algebra-open-problems":5,"prose:linear-algebra-references":5},"ids":{"term-span":0,"term-linear-independence":0,"term-basis":0,"term-mod-mathlib-linearalgebra-basis-basic":0,"term-mod-mathlib-linearalgebra-basis-bilinear":0,"term-mod-mathlib-linearalgebra-basis-cardinality":0,"term-mod-mathlib-linearalgebra-basis-defs":0,"term-mod-mathlib-linearalgebra-basis-exact":0,"term-mod-mathlib-linearalgebra-basis-fin":0,"term-mod-mathlib-linearalgebra-basis-flag":0,"term-mod-mathlib-linearalgebra-basis-mulopposite":0,"term-mod-mathlib-linearalgebra-basis-prod":0,"term-mod-mathlib-linearalgebra-basis-smul":0,"term-mod-mathlib-linearalgebra-basis-submodule":0,"term-mod-mathlib-linearalgebra-basis-vectorspace":0,"term-mod-mathlib-linearalgebra-center":0,"term-mod-mathlib-linearalgebra-countable":0,"term-mod-mathlib-linearalgebra-dfinsupp":0,"term-mod-mathlib-linearalgebra-dimension-basic":0,"term-mod-mathlib-linearalgebra-dimension-constructions":0,"term-mod-mathlib-linearalgebra-dimension-divisionring":0,"term-mod-mathlib-linearalgebra-dimension-domain":0,"term-mod-mathlib-linearalgebra-dimension-erdoskaplansky":0,"term-mod-mathlib-linearalgebra-dimension-finite":0,"term-mod-mathlib-linearalgebra-dimension-finrank":0,"term-mod-mathlib-linearalgebra-dimension-free":0,"term-mod-mathlib-linearalgebra-dimension-freeandstrongrankcondition":0,"term-mod-mathlib-linearalgebra-dimension-linearmap":0,"term-mod-mathlib-linearalgebra-dimension-localization":0,"term-mod-mathlib-linearalgebra-dimension-orzechproperty":0,"term-mod-mathlib-linearalgebra-dimension-ranknullity":0,"term-mod-mathlib-linearalgebra-dimension-strongrankcondition":0,"term-mod-mathlib-linearalgebra-dimension-subsingleton":0,"term-mod-mathlib-linearalgebra-dimension-torsion-basic":0,"term-mod-mathlib-linearalgebra-dimension-torsion-finite":0,"term-mod-mathlib-linearalgebra-directsum-basis":0,"term-mod-mathlib-linearalgebra-directsum-finite":0,"term-mod-mathlib-linearalgebra-directsum-finsupp":0,"term-mod-mathlib-linearalgebra-directsum-tensorproduct":0,"term-mod-mathlib-linearalgebra-finitedimensional-basic":0,"term-mod-mathlib-linearalgebra-finitedimensional-defs":0,"term-mod-mathlib-linearalgebra-finitedimensional-lemmas":0,"term-mod-mathlib-linearalgebra-finitespan":0,"term-mod-mathlib-linearalgebra-finsupp-defs":0,"term-mod-mathlib-linearalgebra-finsupp-lsum":0,"term-mod-mathlib-linearalgebra-finsupp-linearcombination":0,"term-mod-mathlib-linearalgebra-finsupp-pi":0,"term-mod-mathlib-linearalgebra-finsupp-span":0,"term-mod-mathlib-linearalgebra-finsupp-sumprod":0,"term-mod-mathlib-linearalgebra-finsupp-supported":0,"term-mod-mathlib-linearalgebra-finsupp-vectorspace":0,"term-mod-mathlib-linearalgebra-fixedsubmodule":0,"term-mod-mathlib-linearalgebra-freemodule-basic":0,"term-mod-mathlib-linearalgebra-freemodule-determinant":0,"term-mod-mathlib-linearalgebra-freemodule-finite-basic":0,"term-mod-mathlib-linearalgebra-freemodule-finite-cardquotient":0,"term-mod-mathlib-linearalgebra-freemodule-finite-matrix":0,"term-mod-mathlib-linearalgebra-freemodule-finite-quotient":0,"term-mod-mathlib-linearalgebra-freemodule-idealquotient":0,"term-mod-mathlib-linearalgebra-freemodule-int":0,"term-mod-mathlib-linearalgebra-freemodule-modn":0,"term-mod-mathlib-linearalgebra-freemodule-norm":0,"term-mod-mathlib-linearalgebra-freemodule-pid":0,"term-mod-mathlib-linearalgebra-freemodule-strongrankcondition":0,"term-mod-mathlib-linearalgebra-goursat":0,"term-mod-mathlib-linearalgebra-invariantbasisnumber":0,"term-mod-mathlib-linearalgebra-isomorphisms":0,"term-mod-mathlib-linearalgebra-leftexact":0,"term-mod-mathlib-linearalgebra-lineardisjoint":0,"term-mod-mathlib-linearalgebra-linearindependent-algebra":0,"term-mod-mathlib-linearalgebra-linearindependent-basechange":0,"term-mod-mathlib-linearalgebra-linearindependent-basic":0,"term-mod-mathlib-linearalgebra-linearindependent-defs":0,"term-mod-mathlib-linearalgebra-linearindependent-lemmas":0,"term-mod-mathlib-linearalgebra-linearpmap":0,"term-mod-mathlib-linearalgebra-pid":0,"term-mod-mathlib-linearalgebra-pi":0,"term-mod-mathlib-linearalgebra-prod":0,"term-mod-mathlib-linearalgebra-projection":0,"term-mod-mathlib-linearalgebra-quotient-basic":0,"term-mod-mathlib-linearalgebra-quotient-bilinear":0,"term-mod-mathlib-linearalgebra-quotient-card":0,"term-mod-mathlib-linearalgebra-quotient-defs":0,"term-mod-mathlib-linearalgebra-quotient-pi":0,"term-mod-mathlib-linearalgebra-smodeq-basic":0,"term-mod-mathlib-linearalgebra-smodeq-pointwise":0,"term-mod-mathlib-linearalgebra-smodeq-pow":0,"term-mod-mathlib-linearalgebra-span-basic":0,"term-mod-mathlib-linearalgebra-span-defs":0,"term-mod-mathlib-linearalgebra-span-tensorproduct":0,"term-mod-mathlib-linearalgebra-stdbasis":0,"term-mod-mathlib-linearalgebra-unimodular":0,"term-mod-mathlib-linearalgebra-coevaluation":1,"term-mod-mathlib-linearalgebra-contraction":1,"term-mod-mathlib-linearalgebra-dual-basechange":1,"term-mod-mathlib-linearalgebra-dual-basis":1,"term-mod-mathlib-linearalgebra-dual-defs":1,"term-mod-mathlib-linearalgebra-dual-lemmas":1,"term-mod-mathlib-linearalgebra-perfectpairing-basic":1,"term-mod-mathlib-linearalgebra-perfectpairing-restrict":1,"term-determinant":1,"term-mod-mathlib-linearalgebra-determinant":1,"term-mod-mathlib-linearalgebra-generallineargroup-algequiv":1,"term-mod-mathlib-linearalgebra-generallineargroup-basic":1,"term-mod-mathlib-linearalgebra-lagrange":1,"term-mod-mathlib-linearalgebra-matrix-absolutevalue":1,"term-mod-mathlib-linearalgebra-matrix-action":1,"term-mod-mathlib-linearalgebra-matrix-adjugate":1,"term-mod-mathlib-linearalgebra-matrix-array":1,"term-mod-mathlib-linearalgebra-matrix-basechange":1,"term-mod-mathlib-linearalgebra-matrix-basis":1,"term-mod-mathlib-linearalgebra-matrix-bilinear":1,"term-mod-mathlib-linearalgebra-matrix-bilinearform":1,"term-mod-mathlib-linearalgebra-matrix-block":1,"term-mod-mathlib-linearalgebra-matrix-cartan":1,"term-mod-mathlib-linearalgebra-matrix-cartan-basic":1,"term-mod-mathlib-linearalgebra-matrix-cartan-realisation":1,"term-mod-mathlib-linearalgebra-matrix-charp":1,"term-mod-mathlib-linearalgebra-matrix-charpoly-basic":1,"term-mod-mathlib-linearalgebra-matrix-charpoly-coeff":1,"term-mod-mathlib-linearalgebra-matrix-charpoly-disc":1,"term-mod-mathlib-linearalgebra-matrix-charpoly-eigs":1,"term-mod-mathlib-linearalgebra-matrix-charpoly-finitefield":1,"term-mod-mathlib-linearalgebra-matrix-charpoly-linearmap":1,"term-mod-mathlib-linearalgebra-matrix-charpoly-minpoly":1,"term-mod-mathlib-linearalgebra-matrix-charpoly-univ":1,"term-mod-mathlib-linearalgebra-matrix-circulant":1,"term-mod-mathlib-linearalgebra-matrix-conjtranspose":1,"term-mod-mathlib-linearalgebra-matrix-defs":1,"term-mod-mathlib-linearalgebra-matrix-determinant-basic":1,"term-mod-mathlib-linearalgebra-matrix-determinant-bird-correctness":1,"term-mod-mathlib-linearalgebra-matrix-determinant-bird-defs":1,"term-mod-mathlib-linearalgebra-matrix-determinant-misc":1,"term-mod-mathlib-linearalgebra-matrix-determinant-totallynonneg":1,"term-mod-mathlib-linearalgebra-matrix-determinant-totallyunimodular":1,"term-mod-mathlib-linearalgebra-matrix-diagonal":1,"term-mod-mathlib-linearalgebra-matrix-dotproduct":1,"term-mod-mathlib-linearalgebra-matrix-dual":1,"term-mod-mathlib-linearalgebra-matrix-dualnumber":1,"term-mod-mathlib-linearalgebra-matrix-echelon-basic":1,"term-mod-mathlib-linearalgebra-matrix-echelon-decomposition":1,"term-mod-mathlib-linearalgebra-matrix-echelon-pivot":1,"term-mod-mathlib-linearalgebra-matrix-elementaryrowoperations":1,"term-mod-mathlib-linearalgebra-matrix-finitedimensional":1,"term-mod-mathlib-linearalgebra-matrix-fixeddetmatrices":1,"term-mod-mathlib-linearalgebra-matrix-generallineargroup-basic":1,"term-mod-mathlib-linearalgebra-matrix-generallineargroup-card":1,"term-mod-mathlib-linearalgebra-matrix-generallineargroup-defs":1,"term-mod-mathlib-linearalgebra-matrix-generallineargroup-fintwo":1,"term-mod-mathlib-linearalgebra-matrix-generallineargroup-mvpolynomial":1,"term-mod-mathlib-linearalgebra-matrix-generallineargroup-projective":1,"term-mod-mathlib-linearalgebra-matrix-gershgorin":1,"term-mod-mathlib-linearalgebra-matrix-hadamard":1,"term-mod-mathlib-linearalgebra-matrix-hadamardmatrix":1,"term-mod-mathlib-linearalgebra-matrix-hermitian":1,"term-mod-mathlib-linearalgebra-matrix-hessenberg-defs":1,"term-mod-mathlib-linearalgebra-matrix-hessenberg-similarity":1,"term-mod-mathlib-linearalgebra-matrix-ideal":1,"term-mod-mathlib-linearalgebra-matrix-integer":1,"term-mod-mathlib-linearalgebra-matrix-invariantbasisnumber":1,"term-mod-mathlib-linearalgebra-matrix-invertible":1,"term-mod-mathlib-linearalgebra-matrix-irreducible-defs":1,"term-mod-mathlib-linearalgebra-matrix-isdiag":1,"term-mod-mathlib-linearalgebra-matrix-kronecker":1,"term-mod-mathlib-linearalgebra-matrix-module":1,"term-mod-mathlib-linearalgebra-matrix-mvpolynomial":1,"term-mod-mathlib-linearalgebra-matrix-nondegenerate":1,"term-mod-mathlib-linearalgebra-matrix-nonsingular":1,"term-mod-mathlib-linearalgebra-matrix-nonsingularinverse":1,"term-mod-mathlib-linearalgebra-matrix-notation":1,"term-mod-mathlib-linearalgebra-matrix-orthogonal":1,"term-mod-mathlib-linearalgebra-matrix-permanent":1,"term-mod-mathlib-linearalgebra-matrix-permutation":1,"term-mod-mathlib-linearalgebra-matrix-polynomial":1,"term-mod-mathlib-linearalgebra-matrix-posdef":1,"term-mod-mathlib-linearalgebra-matrix-projectivespeciallineargroup":1,"term-mod-mathlib-linearalgebra-matrix-rank":1,"term-mod-mathlib-linearalgebra-matrix-reindex":1,"term-mod-mathlib-linearalgebra-matrix-rowcol":1,"term-mod-mathlib-linearalgebra-matrix-schurcomplement":1,"term-mod-mathlib-linearalgebra-matrix-semiringinverse":1,"term-mod-mathlib-linearalgebra-matrix-sesquilinearform":1,"term-mod-mathlib-linearalgebra-matrix-speciallineargroup":1,"term-mod-mathlib-linearalgebra-matrix-stdbasis":1,"term-mod-mathlib-linearalgebra-matrix-stochastic":1,"term-mod-mathlib-linearalgebra-matrix-swap":1,"term-mod-mathlib-linearalgebra-matrix-symmetric":1,"term-mod-mathlib-linearalgebra-matrix-symmetrizable":1,"term-mod-mathlib-linearalgebra-matrix-tolin":1,"term-mod-mathlib-linearalgebra-matrix-tolinearequiv":1,"term-mod-mathlib-linearalgebra-matrix-trace":1,"term-mod-mathlib-linearalgebra-matrix-transvection":1,"term-mod-mathlib-linearalgebra-matrix-unique":1,"term-mod-mathlib-linearalgebra-matrix-vec":1,"term-mod-mathlib-linearalgebra-matrix-withconv":1,"term-mod-mathlib-linearalgebra-matrix-zmatrix":1,"term-mod-mathlib-linearalgebra-matrix-zpow":1,"term-mod-mathlib-linearalgebra-speciallineargroup":1,"term-mod-mathlib-linearalgebra-symplecticgroup":1,"term-mod-mathlib-linearalgebra-transvection-basic":1,"term-mod-mathlib-linearalgebra-transvection-generation":1,"term-mod-mathlib-linearalgebra-unitarygroup":1,"term-mod-mathlib-linearalgebra-vandermonde":1,"term-char-poly":2,"term-mod-mathlib-linearalgebra-annihilatingpolynomial":2,"term-mod-mathlib-linearalgebra-charpoly-basechange":2,"term-mod-mathlib-linearalgebra-charpoly-basic":2,"term-mod-mathlib-linearalgebra-charpoly-tomatrix":2,"term-mod-mathlib-linearalgebra-eigenspace-basic":2,"term-mod-mathlib-linearalgebra-eigenspace-charpoly":2,"term-mod-mathlib-linearalgebra-eigenspace-continuouslinearmap":2,"term-mod-mathlib-linearalgebra-eigenspace-matrix":2,"term-mod-mathlib-linearalgebra-eigenspace-minpoly":2,"term-mod-mathlib-linearalgebra-eigenspace-pi":2,"term-mod-mathlib-linearalgebra-eigenspace-semisimple":2,"term-mod-mathlib-linearalgebra-eigenspace-triangularizable":2,"term-mod-mathlib-linearalgebra-eigenspace-zero":2,"term-mod-mathlib-linearalgebra-jordanchevalley":2,"term-mod-mathlib-linearalgebra-semisimple":2,"term-mod-mathlib-linearalgebra-trace":2,"term-mod-mathlib-linearalgebra-affinespace-affineequiv":3,"term-mod-mathlib-linearalgebra-affinespace-affinemap":3,"term-mod-mathlib-linearalgebra-affinespace-affinesubspace-basic":3,"term-mod-mathlib-linearalgebra-affinespace-affinesubspace-defs":3,"term-mod-mathlib-linearalgebra-affinespace-affinesubspace-range":3,"term-mod-mathlib-linearalgebra-affinespace-affinesubspace-shift":3,"term-mod-mathlib-linearalgebra-affinespace-basis":3,"term-mod-mathlib-linearalgebra-affinespace-centroid":3,"term-mod-mathlib-linearalgebra-affinespace-ceva":3,"term-mod-mathlib-linearalgebra-affinespace-combination":3,"term-mod-mathlib-linearalgebra-affinespace-defs":3,"term-mod-mathlib-linearalgebra-affinespace-dimension":3,"term-mod-mathlib-linearalgebra-affinespace-finitedimensional":3,"term-mod-mathlib-linearalgebra-affinespace-homogenization":3,"term-mod-mathlib-linearalgebra-affinespace-independent":3,"term-mod-mathlib-linearalgebra-affinespace-matrix":3,"term-mod-mathlib-linearalgebra-affinespace-midpoint":3,"term-mod-mathlib-linearalgebra-affinespace-midpointzero":3,"term-mod-mathlib-linearalgebra-affinespace-ordered":3,"term-mod-mathlib-linearalgebra-affinespace-pointwise":3,"term-mod-mathlib-linearalgebra-affinespace-restrict":3,"term-mod-mathlib-linearalgebra-affinespace-simplex-basic":3,"term-mod-mathlib-linearalgebra-affinespace-simplex-centroid":3,"term-mod-mathlib-linearalgebra-affinespace-slope":3,"term-mod-mathlib-linearalgebra-complex-determinant":3,"term-mod-mathlib-linearalgebra-complex-finitedimensional":3,"term-mod-mathlib-linearalgebra-complex-module":3,"term-mod-mathlib-linearalgebra-complex-orientation":3,"term-mod-mathlib-linearalgebra-convexspace":3,"term-mod-mathlib-linearalgebra-convexspace-affinespace":3,"term-mod-mathlib-linearalgebra-crossproduct":3,"term-mod-mathlib-linearalgebra-orientation":3,"term-mod-mathlib-linearalgebra-projectivization-action":3,"term-mod-mathlib-linearalgebra-projectivization-basic":3,"term-mod-mathlib-linearalgebra-projectivization-cardinality":3,"term-mod-mathlib-linearalgebra-projectivization-collinear":3,"term-mod-mathlib-linearalgebra-projectivization-constructions":3,"term-mod-mathlib-linearalgebra-projectivization-independence":3,"term-mod-mathlib-linearalgebra-projectivization-psl-psl2":3,"term-mod-mathlib-linearalgebra-projectivization-psl-stabilizer":3,"term-mod-mathlib-linearalgebra-projectivization-subspace":3,"term-mod-mathlib-linearalgebra-ray":3,"term-mod-mathlib-linearalgebra-reflection":3,"term-tensor-product":3,"term-mod-mathlib-linearalgebra-bilinearmap":3,"term-mod-mathlib-linearalgebra-multilinear-basic":3,"term-mod-mathlib-linearalgebra-multilinear-basis":3,"term-mod-mathlib-linearalgebra-multilinear-curry":3,"term-mod-mathlib-linearalgebra-multilinear-dfinsupp":3,"term-mod-mathlib-linearalgebra-multilinear-directsum":3,"term-mod-mathlib-linearalgebra-multilinear-finitedimensional":3,"term-mod-mathlib-linearalgebra-multilinear-finsupp":3,"term-mod-mathlib-linearalgebra-multilinear-pi":3,"term-mod-mathlib-linearalgebra-multilinear-tensorproduct":3,"term-mod-mathlib-linearalgebra-pitensorproduct":3,"term-mod-mathlib-linearalgebra-pitensorproduct-basic":3,"term-mod-mathlib-linearalgebra-pitensorproduct-basis":3,"term-mod-mathlib-linearalgebra-pitensorproduct-dfinsupp":3,"term-mod-mathlib-linearalgebra-pitensorproduct-directsum":3,"term-mod-mathlib-linearalgebra-pitensorproduct-dual":3,"term-mod-mathlib-linearalgebra-pitensorproduct-finite":3,"term-mod-mathlib-linearalgebra-pitensorproduct-finsupp":3,"term-mod-mathlib-linearalgebra-pitensorproduct-generators":3,"term-mod-mathlib-linearalgebra-tensorpower-basic":3,"term-mod-mathlib-linearalgebra-tensorpower-pairing":3,"term-mod-mathlib-linearalgebra-tensorpower-symmetric":3,"term-mod-mathlib-linearalgebra-tensorproduct-associator":3,"term-mod-mathlib-linearalgebra-tensorproduct-basic":3,"term-mod-mathlib-linearalgebra-tensorproduct-basis":3,"term-mod-mathlib-linearalgebra-tensorproduct-decomposition":3,"term-mod-mathlib-linearalgebra-tensorproduct-defs":3,"term-mod-mathlib-linearalgebra-tensorproduct-directlimit":3,"term-mod-mathlib-linearalgebra-tensorproduct-finiteness":3,"term-mod-mathlib-linearalgebra-tensorproduct-free":3,"term-mod-mathlib-linearalgebra-tensorproduct-graded-external":3,"term-mod-mathlib-linearalgebra-tensorproduct-graded-internal":3,"term-mod-mathlib-linearalgebra-tensorproduct-lift":3,"term-mod-mathlib-linearalgebra-tensorproduct-map":3,"term-mod-mathlib-linearalgebra-tensorproduct-matrix":3,"term-mod-mathlib-linearalgebra-tensorproduct-opposite":3,"term-mod-mathlib-linearalgebra-tensorproduct-pi":3,"term-mod-mathlib-linearalgebra-tensorproduct-prod":3,"term-mod-mathlib-linearalgebra-tensorproduct-projective":3,"term-mod-mathlib-linearalgebra-tensorproduct-quotient":3,"term-mod-mathlib-linearalgebra-tensorproduct-rightexactness":3,"term-mod-mathlib-linearalgebra-tensorproduct-subalgebra":3,"term-mod-mathlib-linearalgebra-tensorproduct-submodule":3,"term-mod-mathlib-linearalgebra-tensorproduct-tower":3,"term-mod-mathlib-linearalgebra-tensorproduct-vanishing":3,"term-mod-mathlib-linearalgebra-alternating-basic":3,"term-mod-mathlib-linearalgebra-alternating-curry":3,"term-mod-mathlib-linearalgebra-alternating-domcoprod":3,"term-mod-mathlib-linearalgebra-alternating-uncurry-fin":3,"term-mod-mathlib-linearalgebra-exterioralgebra-basechange":3,"term-mod-mathlib-linearalgebra-exterioralgebra-basic":3,"term-mod-mathlib-linearalgebra-exterioralgebra-basis":3,"term-mod-mathlib-linearalgebra-exterioralgebra-grading":3,"term-mod-mathlib-linearalgebra-exterioralgebra-ofalternating":3,"term-mod-mathlib-linearalgebra-exterioralgebra-product":3,"term-mod-mathlib-linearalgebra-exteriorpower-basechange":3,"term-mod-mathlib-linearalgebra-exteriorpower-basic":3,"term-mod-mathlib-linearalgebra-exteriorpower-basis":3,"term-mod-mathlib-linearalgebra-exteriorpower-bilinform":3,"term-mod-mathlib-linearalgebra-exteriorpower-hodgestar":3,"term-mod-mathlib-linearalgebra-exteriorpower-orientation":3,"term-mod-mathlib-linearalgebra-exteriorpower-pairing":3,"term-mod-mathlib-linearalgebra-exteriorpower-wedgepairing":3,"term-mod-mathlib-linearalgebra-freealgebra":3,"term-mod-mathlib-linearalgebra-freeproduct-basic":3,"term-mod-mathlib-linearalgebra-symmetricalgebra-basic":3,"term-mod-mathlib-linearalgebra-symmetricalgebra-basis":3,"term-mod-mathlib-linearalgebra-tensoralgebra-basic":3,"term-mod-mathlib-linearalgebra-tensoralgebra-basis":3,"term-mod-mathlib-linearalgebra-tensoralgebra-grading":3,"term-mod-mathlib-linearalgebra-tensoralgebra-totensorpower":3,"term-quadratic-form":4,"term-mod-mathlib-linearalgebra-bilinearform-basic":4,"term-mod-mathlib-linearalgebra-bilinearform-duallattice":4,"term-mod-mathlib-linearalgebra-bilinearform-hom":4,"term-mod-mathlib-linearalgebra-bilinearform-isometry":4,"term-mod-mathlib-linearalgebra-bilinearform-isometryequiv":4,"term-mod-mathlib-linearalgebra-bilinearform-orthogonal":4,"term-mod-mathlib-linearalgebra-bilinearform-properties":4,"term-mod-mathlib-linearalgebra-bilinearform-tensorproduct":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-basechange":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-basic":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-categorytheory":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-conjugation":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-contraction":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-equivs":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-even":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-evenequiv":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-fold":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-grading":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-inversion":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-prod":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-spingroup":4,"term-mod-mathlib-linearalgebra-cliffordalgebra-star":4,"term-mod-mathlib-linearalgebra-quadraticform-algclosed":4,"term-mod-mathlib-linearalgebra-quadraticform-basic":4,"term-mod-mathlib-linearalgebra-quadraticform-basis":4,"term-mod-mathlib-linearalgebra-quadraticform-dual":4,"term-mod-mathlib-linearalgebra-quadraticform-isometry":4,"term-mod-mathlib-linearalgebra-quadraticform-isometryequiv":4,"term-mod-mathlib-linearalgebra-quadraticform-prod":4,"term-mod-mathlib-linearalgebra-quadraticform-quadraticmodulecat":4,"term-mod-mathlib-linearalgebra-quadraticform-quadraticmodulecat-monoidal":4,"term-mod-mathlib-linearalgebra-quadraticform-quadraticmodulecat-symmetric":4,"term-mod-mathlib-linearalgebra-quadraticform-radical":4,"term-mod-mathlib-linearalgebra-quadraticform-real":4,"term-mod-mathlib-linearalgebra-quadraticform-signature":4,"term-mod-mathlib-linearalgebra-quadraticform-tensorproduct":4,"term-mod-mathlib-linearalgebra-quadraticform-tensorproduct-isometries":4,"term-mod-mathlib-linearalgebra-sesquilinearform-basic":4,"term-mod-mathlib-linearalgebra-sesquilinearform-orthogonal":4,"term-mod-mathlib-linearalgebra-sesquilinearform-star":4,"term-mod-mathlib-linearalgebra-rootsystem-base":5,"term-mod-mathlib-linearalgebra-rootsystem-basechange":5,"term-mod-mathlib-linearalgebra-rootsystem-baseexists":5,"term-mod-mathlib-linearalgebra-rootsystem-basic":5,"term-mod-mathlib-linearalgebra-rootsystem-cartanmatrix":5,"term-mod-mathlib-linearalgebra-rootsystem-chain":5,"term-mod-mathlib-linearalgebra-rootsystem-defs":5,"term-mod-mathlib-linearalgebra-rootsystem-finite-canonicalbilinear":5,"term-mod-mathlib-linearalgebra-rootsystem-finite-g2":5,"term-mod-mathlib-linearalgebra-rootsystem-finite-lemmas":5,"term-mod-mathlib-linearalgebra-rootsystem-finite-nondegenerate":5,"term-mod-mathlib-linearalgebra-rootsystem-geckconstruction-basic":5,"term-mod-mathlib-linearalgebra-rootsystem-geckconstruction-basis":5,"term-mod-mathlib-linearalgebra-rootsystem-geckconstruction-lemmas":5,"term-mod-mathlib-linearalgebra-rootsystem-geckconstruction-relations":5,"term-mod-mathlib-linearalgebra-rootsystem-geckconstruction-semisimple":5,"term-mod-mathlib-linearalgebra-rootsystem-hom":5,"term-mod-mathlib-linearalgebra-rootsystem-irreducible":5,"term-mod-mathlib-linearalgebra-rootsystem-isvaluedin":5,"term-mod-mathlib-linearalgebra-rootsystem-ofbilinear":5,"term-mod-mathlib-linearalgebra-rootsystem-reduced":5,"term-mod-mathlib-linearalgebra-rootsystem-rootpairingcat":5,"term-mod-mathlib-linearalgebra-rootsystem-rootpositive":5,"term-mod-mathlib-linearalgebra-rootsystem-weylgroup":5},"iri":{"at":"../../v0/papers/mathlib-linear-algebra/blocks/","x":{}}}</script>
+<script>
+(() => {
+  const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
+  const pending = new Map();
+  let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
+  const fill = (data) => window.faKeepPlace(() => {
+    for (const [label, html] of Object.entries(data)) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
+      if (!ph || ph.dataset.filled) continue;
+      ph.innerHTML = html;
+      ph.dataset.filled = "1";
+      delete ph.dataset.lost;
+      if (window.faMathObserve) window.faMathObserve(ph);
+    }
+  });
+  // Fetch fails when the page is opened from disk: the whole document is one
+  // page away, so go there rather than show empty blocks.
+  const load = (n) => {
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-linear-algebra/i18n/ru/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
+  };
+  // Blocks above the target fill in after it is reached (and figures and
+  // math render), pushing it down the page. So jump (not the theme's smooth
+  // scroll, which a growing page outruns) and hold the target where it
+  // landed, each frame, until the reader scrolls, clicks or types, or the
+  // page has kept still for a few seconds.
+  let unpin = () => {};
+  let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
+  const pin = (el) => {
+    unpin();
+    pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
+    el.scrollIntoView({ behavior: "instant" });
+    const top = el.getBoundingClientRect().top;
+    let still = performance.now(), frame, lastY = scrollY;
+    const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
+      const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
+      // A scroll that carried the target the other way is someone's own (a
+      // scrollbar drag fires none of the events below, and page-layout lands
+      // a link under the stuck bar): let it stand. Text growing above moves
+      // the target down, and the browser's anchoring then scrolls down too.
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
+      if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
+      lastY = scrollY;
+      if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
+    };
+    const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    unpin = off;
+    for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
+    frame = requestAnimationFrame(hold);
+  };
+  // Whatever a later script adds above the pinned target (a comment count, a
+  // bar), it is put back in the same frame, so it is never seen to move. The
+  // hold above corrects a frame later; this is for additions we can wrap.
+  const keep = (f) => {
+    const t = pinned;
+    const y = t ? t.getBoundingClientRect().top : 0;
+    f();
+    if (!t || y >= innerHeight) return;
+    const d = t.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
+  };
+  window.faKeepPlace = keep;
+  const blks = [...document.querySelectorAll(".fa-blk")];
+  const loadAll = (list) => Promise.all([...new Set(list.map((b) => ix.of[b.dataset.blk]))].map(load));
+  // OPENED AT A LINK (#chap:, #prose:, a term), the page opens there and stays
+  // still (owner, 2026-10-31: "when this loads, it scrolls"). The text before
+  // the link loads in the background too, but stays folded under its chapter
+  // heading, so nothing above the reader grows: one tap opens a chapter, and
+  // the browser's find opens a block (`hidden="until-found"`). Below the
+  // link an empty block keeps its room, so the link can reach the top of the
+  // window before its text arrives. `LAZY_OPEN` drew all this at no height
+  // from the first paint.
+  const folded = new Set();
+  const unfold = (list) => keep(() => { for (const ph of list) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } });
+  let foldAt = null;
+  // In chapter mode nothing above a link is loaded, so nothing needs folding.
+  if (!ix.chap && document.documentElement.hasAttribute("data-fa-open")) {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    foldAt = document.getElementById(id) || (ix.ids[id] !== undefined ? blks.find((b) => ix.of[b.dataset.blk] === ix.ids[id]) : null) || null;
+  }
+  if (!foldAt) document.documentElement.removeAttribute("data-fa-open");
+  else {
+    const before = (a, b) => !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    const heads = [...(blks[0].closest(".fa-doc, main") || document).querySelectorAll("h2")];
+    const groups = new Map();
+    for (const ph of blks) {
+      if (!before(ph, foldAt)) { ph.dataset.below = ""; continue; }
+      ph.dataset.fold = "";
+      ph.setAttribute("hidden", "until-found");
+      folded.add(ph);
+      const h = heads.filter((x) => before(x, ph)).pop() || null;
+      if (!groups.has(h)) groups.set(h, []);
+      groups.get(h).push(ph);
+    }
+    for (const [h, list] of groups) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fa-unfold";
+      b.textContent = "Show this chapter's text";
+      b.addEventListener("click", () => { b.disabled = true; b.textContent = "Opening…"; loadAll(list).then(() => { unfold(list); b.remove(); }); });
+      if (h) h.after(b); else list[0].before(b);
+    }
+    addEventListener("beforematch", (e) => { if (e.target.dataset && "fold" in e.target.dataset) unfold([e.target]); });
+    // Land now, before the first paint: the styles are in (a script waits for
+    // them), and nothing above the link will grow from here on.
+    if (foldAt.id) pin(foldAt);
+  }
+  // CHAPTER MODE: a chapter's structure (sections, block placeholders, their
+  // [edit]/[feedback] rows) is data too, loaded when the reader comes near it,
+  // opens it, or follows a link into it. Its blocks then load as above.
+  const chapters = new Map();
+  const loadChap = (c) => {
+    if (!chapters.has(c)) {
+      const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
+      const btn = ph && ph.querySelector(".fa-chap-open");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-linear-algebra/i18n/ru/chapters/" + String(c).padStart(3, "0") + ".json")
+        .then((d) => {
+          keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
+          for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
+          if (window.faMathObserve) window.faMathObserve(ph);
+          ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
+        })
+        .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+    }
+    return chapters.get(c);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".fa-chap-open");
+    if (b) loadChap(Number(b.closest(".fa-chap").dataset.chap));
+  });
+  // A link to a block, or to a term inside one, loads its chunk and lands on it.
+  // A link back into the folded text opens all of it first.
+  const go = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    if (!id) return Promise.resolve();
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
+    let n = ix.of[id] ?? ix.ids[id];
+    const el = document.getElementById(id);
+    const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
+    const land = () => {
+      if (open.length) { for (const ph of open) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } for (const b of document.querySelectorAll(".fa-unfold")) b.remove(); }
+      const t = document.getElementById(id);
+      if (t) pin(t);
+    };
+    return Promise.all([n === undefined ? null : load(n), loadAll(open)]).then(land);
+  };
+  addEventListener("hashchange", go);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
+  }, { rootMargin: "2000px 0px" });
+  for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
+  const went = go();
+  if (ix.chap) {
+    // The first unloaded chapter near the window loads; when it has, the rest
+    // are measured again, so a long chapter pushes the next out of reach and
+    // only what the reader comes to is fetched.
+    const chs = [...document.querySelectorAll(".fa-chap")];
+    let busy = false;
+    const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
+    const pump = () => {
+      if (busy) return;
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
+      if (!el) return;
+      busy = true;
+      loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pump(); }); } }, { passive: true });
+    Promise.resolve(went).then(() => requestAnimationFrame(pump));
+  }
+  // Then the rest, one chunk at a time while the browser is idle, so the whole
+  // text is there for reading on and for the browser's own find.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  let next = 0;
+  const more = () => { while (next < ix.chunks && pending.has(next)) next++; if (next < ix.chunks) load(next).then(() => idle(more)); };
+  if (!ix.chap) addEventListener("load", () => idle(more));
+})();
+</script>
+</body>
+</html>

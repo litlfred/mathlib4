@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:02-continuous-maps-and-homeomorphisms-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/mathlib4/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/mathlib4/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "papers/mathlib-topology/blocks/prose-02-continuous-maps-and-homeomorphisms-modules",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:02-continuous-maps-and-homeomorphisms-modules",
+  "kind": "prose",
+  "title": "Modules",
+  "defines": [
+    "mod-mathlib-topology-continuous",
+    "mod-mathlib-topology-continuouson",
+    "mod-mathlib-topology-denseembedding",
+    "mod-mathlib-topology-fiberpartition",
+    "mod-mathlib-topology-hom-continuouseval",
+    "mod-mathlib-topology-hom-continuousevalconst",
+    "mod-mathlib-topology-hom-open",
+    "mod-mathlib-topology-homeomorph-defs",
+    "mod-mathlib-topology-homeomorph-lemmas",
+    "mod-mathlib-topology-homeomorph-quotient",
+    "mod-mathlib-topology-homeomorph-transferinstance",
+    "mod-mathlib-topology-islocalhomeomorph",
+    "mod-mathlib-topology-localattarget",
+    "mod-mathlib-topology-maps-basic",
+    "mod-mathlib-topology-maps-openquotient",
+    "mod-mathlib-topology-maps-proper-basic",
+    "mod-mathlib-topology-maps-proper-compactlygenerated",
+    "mod-mathlib-topology-maps-proper-universallyclosed",
+    "mod-mathlib-topology-maps-strict-basic",
+    "mod-mathlib-topology-maps-strict-group",
+    "mod-mathlib-topology-maps-strict-module",
+    "mod-mathlib-topology-natembedding",
+    "mod-mathlib-topology-openpartialhomeomorph-basic",
+    "mod-mathlib-topology-openpartialhomeomorph-composition",
+    "mod-mathlib-topology-openpartialhomeomorph-constructions",
+    "mod-mathlib-topology-openpartialhomeomorph-continuity",
+    "mod-mathlib-topology-openpartialhomeomorph-defs",
+    "mod-mathlib-topology-openpartialhomeomorph-isimage",
+    "mod-mathlib-topology-partialhomeomorph-basic",
+    "mod-mathlib-topology-partialhomeomorph-defs",
+    "mod-mathlib-topology-piecewise",
+    "mod-mathlib-topology-separatedmap"
+  ],
+  "text": "02-continuous-maps-and-homeomorphisms-modules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-28bnnsh45bc.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-28bnnsh45bc"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:02-continuous-maps-and-homeomorphisms-modules</h1>
+<p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-topology/blocks/prose-02-continuous-maps-and-homeomorphisms-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/mathlib-topology/#prose:02-continuous-maps-and-homeomorphisms-modules">en/mathlib-topology/#prose:02-continuous-maps-and-homeomorphisms-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-continuous"><code>Mathlib.Topology.Continuous</code></dfn></td>
+<td>Continuity in topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Continuous.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-continuouson"><code>Mathlib.Topology.ContinuousOn</code></dfn></td>
+<td>Neighborhoods and continuity relative to a subset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/ContinuousOn.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-denseembedding"><code>Mathlib.Topology.DenseEmbedding</code></dfn></td>
+<td>Dense embeddings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/DenseEmbedding.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-fiberpartition"><code>Mathlib.Topology.FiberPartition</code></dfn></td>
+<td>Fibers of a map from a topological space</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/FiberPartition.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-hom-continuouseval"><code>Mathlib.Topology.Hom.ContinuousEval</code></dfn></td>
+<td>Bundled maps with evaluation continuous in both variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Hom/ContinuousEval.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-hom-continuousevalconst"><code>Mathlib.Topology.Hom.ContinuousEvalConst</code></dfn></td>
+<td>Bundled morphisms with continuous evaluation at a point</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Hom/ContinuousEvalConst.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-hom-open"><code>Mathlib.Topology.Hom.Open</code></dfn></td>
+<td>Continuous open maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Hom/Open.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-homeomorph-defs"><code>Mathlib.Topology.Homeomorph.Defs</code></dfn></td>
+<td>Homeomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homeomorph/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-homeomorph-lemmas"><code>Mathlib.Topology.Homeomorph.Lemmas</code></dfn></td>
+<td>Further properties of homeomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homeomorph/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-homeomorph-quotient"><code>Mathlib.Topology.Homeomorph.Quotient</code></dfn></td>
+<td>Homeomorphisms between quotient spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homeomorph/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-homeomorph-transferinstance"><code>Mathlib.Topology.Homeomorph.TransferInstance</code></dfn></td>
+<td>Transfer topological structure across <code>Equiv</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Homeomorph/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-islocalhomeomorph"><code>Mathlib.Topology.IsLocalHomeomorph</code></dfn></td>
+<td>Local homeomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/IsLocalHomeomorph.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-localattarget"><code>Mathlib.Topology.LocalAtTarget</code></dfn></td>
+<td>Properties of maps that are local at the target or at the source.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/LocalAtTarget.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-maps-basic"><code>Mathlib.Topology.Maps.Basic</code></dfn></td>
+<td>Specific classes of maps between topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Maps/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-maps-openquotient"><code>Mathlib.Topology.Maps.OpenQuotient</code></dfn></td>
+<td>Open quotient maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Maps/OpenQuotient.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-maps-proper-basic"><code>Mathlib.Topology.Maps.Proper.Basic</code></dfn></td>
+<td>Proper maps between topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Maps/Proper/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-maps-proper-compactlygenerated"><code>Mathlib.Topology.Maps.Proper.CompactlyGenerated</code></dfn></td>
+<td>A map is proper iff preimage of compact sets are compact</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Maps/Proper/CompactlyGenerated.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-maps-proper-universallyclosed"><code>Mathlib.Topology.Maps.Proper.UniversallyClosed</code></dfn></td>
+<td>A map is proper iff it is continuous and universally closed</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Maps/Proper/UniversallyClosed.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-maps-strict-basic"><code>Mathlib.Topology.Maps.Strict.Basic</code></dfn></td>
+<td>Bourbaki Strict Maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Maps/Strict/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-maps-strict-group"><code>Mathlib.Topology.Maps.Strict.Group</code></dfn></td>
+<td>Strict Group Homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Maps/Strict/Group.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-maps-strict-module"><code>Mathlib.Topology.Maps.Strict.Module</code></dfn></td>
+<td>Strict linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Maps/Strict/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-natembedding"><code>Mathlib.Topology.NatEmbedding</code></dfn></td>
+<td>Infinite Hausdorff topological spaces</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/NatEmbedding.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-openpartialhomeomorph-basic"><code>Mathlib.Topology.OpenPartialHomeomorph.Basic</code></dfn></td>
+<td>Partial homeomorphisms: basic theory</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/OpenPartialHomeomorph/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-openpartialhomeomorph-composition"><code>Mathlib.Topology.OpenPartialHomeomorph.Composition</code></dfn></td>
+<td>Partial homeomorphisms: composition</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/OpenPartialHomeomorph/Composition.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-openpartialhomeomorph-constructions"><code>Mathlib.Topology.OpenPartialHomeomorph.Constructions</code></dfn></td>
+<td>Constructions of new partial homeomorphisms from old</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/OpenPartialHomeomorph/Constructions.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-openpartialhomeomorph-continuity"><code>Mathlib.Topology.OpenPartialHomeomorph.Continuity</code></dfn></td>
+<td>Partial homeomorphisms and continuity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/OpenPartialHomeomorph/Continuity.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-openpartialhomeomorph-defs"><code>Mathlib.Topology.OpenPartialHomeomorph.Defs</code></dfn></td>
+<td>Partial homeomorphisms: definitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/OpenPartialHomeomorph/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-openpartialhomeomorph-isimage"><code>Mathlib.Topology.OpenPartialHomeomorph.IsImage</code></dfn></td>
+<td>Partial homeomorphisms: Images of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/OpenPartialHomeomorph/IsImage.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-partialhomeomorph-basic"><code>Mathlib.Topology.PartialHomeomorph.Basic</code></dfn></td>
+<td>Partial homeomorphisms: basic theory</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/PartialHomeomorph/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-partialhomeomorph-defs"><code>Mathlib.Topology.PartialHomeomorph.Defs</code></dfn></td>
+<td>Partial homeomorphisms: definitions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/PartialHomeomorph/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-piecewise"><code>Mathlib.Topology.Piecewise</code></dfn></td>
+<td>Continuity of piecewise defined functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/Piecewise.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-topology-separatedmap"><code>Mathlib.Topology.SeparatedMap</code></dfn></td>
+<td>Separated maps and locally injective maps out of a topological space.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Topology/SeparatedMap.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/claude/human-friendly-sources/folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/02-continuous-maps-and-homeomorphisms-modules.md">https://github.com/litlfred/mathlib4/blob/claude/human-friendly-sources/folio/mathlib-topology/02-continuous-maps-and-homeomorphisms/02-continuous-maps-and-homeomorphisms-modules.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:02-continuous-maps-and-homeomorphisms-modules</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Modules</dd>
+<dt>defines</dt><dd><ul><li>mod-mathlib-topology-continuous</li><li>mod-mathlib-topology-continuouson</li><li>mod-mathlib-topology-denseembedding</li><li>mod-mathlib-topology-fiberpartition</li><li>mod-mathlib-topology-hom-continuouseval</li><li>mod-mathlib-topology-hom-continuousevalconst</li><li>mod-mathlib-topology-hom-open</li><li>mod-mathlib-topology-homeomorph-defs</li><li>mod-mathlib-topology-homeomorph-lemmas</li><li>mod-mathlib-topology-homeomorph-quotient</li><li>mod-mathlib-topology-homeomorph-transferinstance</li><li>mod-mathlib-topology-islocalhomeomorph</li><li>mod-mathlib-topology-localattarget</li><li>mod-mathlib-topology-maps-basic</li><li>mod-mathlib-topology-maps-openquotient</li><li>mod-mathlib-topology-maps-proper-basic</li><li>mod-mathlib-topology-maps-proper-compactlygenerated</li><li>mod-mathlib-topology-maps-proper-universallyclosed</li><li>mod-mathlib-topology-maps-strict-basic</li><li>mod-mathlib-topology-maps-strict-group</li><li>mod-mathlib-topology-maps-strict-module</li><li>mod-mathlib-topology-natembedding</li><li>mod-mathlib-topology-openpartialhomeomorph-basic</li><li>mod-mathlib-topology-openpartialhomeomorph-composition</li><li>mod-mathlib-topology-openpartialhomeomorph-constructions</li><li>mod-mathlib-topology-openpartialhomeomorph-continuity</li><li>mod-mathlib-topology-openpartialhomeomorph-defs</li><li>mod-mathlib-topology-openpartialhomeomorph-isimage</li><li>mod-mathlib-topology-partialhomeomorph-basic</li><li>mod-mathlib-topology-partialhomeomorph-defs</li><li>mod-mathlib-topology-piecewise</li><li>mod-mathlib-topology-separatedmap</li></ul></dd>
+<dt>text</dt><dd>02-continuous-maps-and-homeomorphisms-modules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

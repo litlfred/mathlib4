@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:03-algebras-adjunction-and-towers-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/mathlib4/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/mathlib4/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "papers/mathlib-ring-theory/blocks/prose-03-algebras-adjunction-and-towers-modules",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:03-algebras-adjunction-and-towers-modules",
+  "kind": "prose",
+  "title": "Modules",
+  "defines": [
+    "mod-mathlib-ringtheory-adjoin-basic",
+    "mod-mathlib-ringtheory-adjoin-dimension",
+    "mod-mathlib-ringtheory-adjoin-fg",
+    "mod-mathlib-ringtheory-adjoin-fgbasechange",
+    "mod-mathlib-ringtheory-adjoin-field",
+    "mod-mathlib-ringtheory-adjoin-polynomial-basic",
+    "mod-mathlib-ringtheory-adjoin-polynomial-bivariate",
+    "mod-mathlib-ringtheory-adjoin-polynomial-transcendental",
+    "mod-mathlib-ringtheory-adjoin-powerbasis",
+    "mod-mathlib-ringtheory-adjoin-singleton",
+    "mod-mathlib-ringtheory-adjoin-tower",
+    "mod-mathlib-ringtheory-adjoinroot",
+    "mod-mathlib-ringtheory-algebratower",
+    "mod-mathlib-ringtheory-algebraic-basic",
+    "mod-mathlib-ringtheory-algebraic-cardinality",
+    "mod-mathlib-ringtheory-algebraic-defs",
+    "mod-mathlib-ringtheory-algebraic-denominator",
+    "mod-mathlib-ringtheory-algebraic-integral",
+    "mod-mathlib-ringtheory-algebraic-linearindependent",
+    "mod-mathlib-ringtheory-algebraic-mvpolynomial",
+    "mod-mathlib-ringtheory-algebraic-pi",
+    "mod-mathlib-ringtheory-algebraic-stronglytranscendental",
+    "mod-mathlib-ringtheory-algebraicindependent-adjoin",
+    "mod-mathlib-ringtheory-algebraicindependent-algebraicclosure",
+    "mod-mathlib-ringtheory-algebraicindependent-basic",
+    "mod-mathlib-ringtheory-algebraicindependent-defs",
+    "mod-mathlib-ringtheory-algebraicindependent-rankandcardinality",
+    "mod-mathlib-ringtheory-algebraicindependent-transcendencebasis",
+    "mod-mathlib-ringtheory-algebraicindependent-transcendental",
+    "mod-mathlib-ringtheory-dualnumber",
+    "mod-mathlib-ringtheory-isadjoinroot",
+    "mod-mathlib-ringtheory-isgaloisgroup-basic",
+    "mod-mathlib-ringtheory-isgaloisgroup-defs",
+    "mod-mathlib-ringtheory-istensorproduct",
+    "mod-mathlib-ringtheory-lineardisjoint",
+    "mod-mathlib-ringtheory-normalclosure",
+    "mod-mathlib-ringtheory-pitensorproduct",
+    "mod-mathlib-ringtheory-powerbasis",
+    "mod-mathlib-ringtheory-quadraticalgebra",
+    "mod-mathlib-ringtheory-tensorproduct-basic",
+    "mod-mathlib-ringtheory-tensorproduct-directlimitfg",
+    "mod-mathlib-ringtheory-tensorproduct-finite",
+    "mod-mathlib-ringtheory-tensorproduct-free",
+    "mod-mathlib-ringtheory-tensorproduct-includeleftsubright",
+    "mod-mathlib-ringtheory-tensorproduct-isbasechangefree",
+    "mod-mathlib-ringtheory-tensorproduct-isbasechangehom",
+    "mod-mathlib-ringtheory-tensorproduct-isbasechangepi",
+    "mod-mathlib-ringtheory-tensorproduct-isbasechangerightexact",
+    "mod-mathlib-ringtheory-tensorproduct-maps",
+    "mod-mathlib-ringtheory-tensorproduct-monoidalgebra",
+    "mod-mathlib-ringtheory-tensorproduct-mvpolynomial",
+    "mod-mathlib-ringtheory-tensorproduct-nontrivial",
+    "mod-mathlib-ringtheory-tensorproduct-pi",
+    "mod-mathlib-ringtheory-tensorproduct-quotient",
+    "mod-mathlib-ringtheory-totallysplit"
+  ],
+  "text": "03-algebras-adjunction-and-towers-modules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-28bnnsh45bc.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-28bnnsh45bc"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:03-algebras-adjunction-and-towers-modules</h1>
+<p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-ring-theory/blocks/prose-03-algebras-adjunction-and-towers-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/mathlib-ring-theory/#prose:03-algebras-adjunction-and-towers-modules">en/mathlib-ring-theory/#prose:03-algebras-adjunction-and-towers-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-basic"><code>Mathlib.RingTheory.Adjoin.Basic</code></dfn></td>
+<td>Adjoining elements to form subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-dimension"><code>Mathlib.RingTheory.Adjoin.Dimension</code></dfn></td>
+<td>Some results on dimensions of algebra adjoin</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/Dimension.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-fg"><code>Mathlib.RingTheory.Adjoin.FG</code></dfn></td>
+<td>Adjoining elements to form subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/FG.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-fgbasechange"><code>Mathlib.RingTheory.Adjoin.FGBaseChange</code></dfn></td>
+<td>Finitely generated subalgebras of a base change obtained from an element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/FGBaseChange.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-field"><code>Mathlib.RingTheory.Adjoin.Field</code></dfn></td>
+<td>Adjoining elements to a field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-polynomial-basic"><code>Mathlib.RingTheory.Adjoin.Polynomial.Basic</code></dfn></td>
+<td>Polynomials and adjoining roots</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/Polynomial/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-polynomial-bivariate"><code>Mathlib.RingTheory.Adjoin.Polynomial.Bivariate</code></dfn></td>
+<td>Bivariate polynomials and adjoining transcendental elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/Polynomial/Bivariate.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-polynomial-transcendental"><code>Mathlib.RingTheory.Adjoin.Polynomial.Transcendental</code></dfn></td>
+<td>Polynomials and adjoining transcendental elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/Polynomial/Transcendental.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-powerbasis"><code>Mathlib.RingTheory.Adjoin.PowerBasis</code></dfn></td>
+<td>Power basis for <code>R[x]</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/PowerBasis.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-singleton"><code>Mathlib.RingTheory.Adjoin.Singleton</code></dfn></td>
+<td>Adjoin one single element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/Singleton.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoin-tower"><code>Mathlib.RingTheory.Adjoin.Tower</code></dfn></td>
+<td>Adjoining elements and being finitely generated in an algebra tower</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Adjoin/Tower.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-adjoinroot"><code>Mathlib.RingTheory.AdjoinRoot</code></dfn></td>
+<td>Adjoining roots of polynomials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/AdjoinRoot.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebratower"><code>Mathlib.RingTheory.AlgebraTower</code></dfn></td>
+<td>Towers of algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/AlgebraTower.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraic-basic"><code>Mathlib.RingTheory.Algebraic.Basic</code></dfn></td>
+<td>Algebraic elements and algebraic extensions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Algebraic/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraic-cardinality"><code>Mathlib.RingTheory.Algebraic.Cardinality</code></dfn></td>
+<td>Cardinality of algebraic extensions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Algebraic/Cardinality.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraic-defs"><code>Mathlib.RingTheory.Algebraic.Defs</code></dfn></td>
+<td>Algebraic elements and algebraic extensions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Algebraic/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraic-denominator"><code>Mathlib.RingTheory.Algebraic.Denominator</code></dfn></td>
+<td>Denominators of elements of an algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Algebraic/Denominator.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraic-integral"><code>Mathlib.RingTheory.Algebraic.Integral</code></dfn></td>
+<td>Algebraic elements and integral elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Algebraic/Integral.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraic-linearindependent"><code>Mathlib.RingTheory.Algebraic.LinearIndependent</code></dfn></td>
+<td>Linear independence of transcendental elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Algebraic/LinearIndependent.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraic-mvpolynomial"><code>Mathlib.RingTheory.Algebraic.MvPolynomial</code></dfn></td>
+<td>Transcendental elements in <code>MvPolynomial</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Algebraic/MvPolynomial.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraic-pi"><code>Mathlib.RingTheory.Algebraic.Pi</code></dfn></td>
+<td>Algebraic functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Algebraic/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraic-stronglytranscendental"><code>Mathlib.RingTheory.Algebraic.StronglyTranscendental</code></dfn></td>
+<td>Strongly transcendental elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/Algebraic/StronglyTranscendental.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraicindependent-adjoin"><code>Mathlib.RingTheory.AlgebraicIndependent.Adjoin</code></dfn></td>
+<td>Algebraic Independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/AlgebraicIndependent/Adjoin.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraicindependent-algebraicclosure"><code>Mathlib.RingTheory.AlgebraicIndependent.AlgebraicClosure</code></dfn></td>
+<td>Algebraic independence persists to the algebraic closure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/AlgebraicIndependent/AlgebraicClosure.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraicindependent-basic"><code>Mathlib.RingTheory.AlgebraicIndependent.Basic</code></dfn></td>
+<td>Algebraic Independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/AlgebraicIndependent/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraicindependent-defs"><code>Mathlib.RingTheory.AlgebraicIndependent.Defs</code></dfn></td>
+<td>Algebraic Independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/AlgebraicIndependent/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraicindependent-rankandcardinality"><code>Mathlib.RingTheory.AlgebraicIndependent.RankAndCardinality</code></dfn></td>
+<td>Cardinality of a transcendence basis</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/AlgebraicIndependent/RankAndCardinality.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraicindependent-transcendencebasis"><code>Mathlib.RingTheory.AlgebraicIndependent.TranscendenceBasis</code></dfn></td>
+<td>Transcendence basis</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/AlgebraicIndependent/TranscendenceBasis.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-algebraicindependent-transcendental"><code>Mathlib.RingTheory.AlgebraicIndependent.Transcendental</code></dfn></td>
+<td>Algebraic Independence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/AlgebraicIndependent/Transcendental.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-dualnumber"><code>Mathlib.RingTheory.DualNumber</code></dfn></td>
+<td>Algebraic properties of dual numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/DualNumber.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-isadjoinroot"><code>Mathlib.RingTheory.IsAdjoinRoot</code></dfn></td>
+<td>A predicate on adjoining roots of polynomial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/IsAdjoinRoot.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-isgaloisgroup-basic"><code>Mathlib.RingTheory.IsGaloisGroup.Basic</code></dfn></td>
+<td>Galois Groups of Rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/IsGaloisGroup/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-isgaloisgroup-defs"><code>Mathlib.RingTheory.IsGaloisGroup.Defs</code></dfn></td>
+<td>Predicate for Galois Groups</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/IsGaloisGroup/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-istensorproduct"><code>Mathlib.RingTheory.IsTensorProduct</code></dfn></td>
+<td>The characteristic predicate of tensor product</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/IsTensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-lineardisjoint"><code>Mathlib.RingTheory.LinearDisjoint</code></dfn></td>
+<td>Linearly disjoint subalgebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/LinearDisjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-normalclosure"><code>Mathlib.RingTheory.NormalClosure</code></dfn></td>
+<td>Normal closure of an extension of domains</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/NormalClosure.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-pitensorproduct"><code>Mathlib.RingTheory.PiTensorProduct</code></dfn></td>
+<td>Tensor product of <code>R</code>-algebras and rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/PiTensorProduct.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-powerbasis"><code>Mathlib.RingTheory.PowerBasis</code></dfn></td>
+<td>Power basis</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/PowerBasis.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-quadraticalgebra"><code>Mathlib.RingTheory.QuadraticAlgebra</code></dfn></td>
+<td>Ring-theoretic properties of quadratic algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/QuadraticAlgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-basic"><code>Mathlib.RingTheory.TensorProduct.Basic</code></dfn></td>
+<td>The tensor product of R-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-directlimitfg"><code>Mathlib.RingTheory.TensorProduct.DirectLimitFG</code></dfn></td>
+<td>Tensor products and finitely generated submodules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/DirectLimitFG.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-finite"><code>Mathlib.RingTheory.TensorProduct.Finite</code></dfn></td>
+<td>Finiteness of the tensor product of (sub)modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-free"><code>Mathlib.RingTheory.TensorProduct.Free</code></dfn></td>
+<td>Results on bases of tensor products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/Free.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-includeleftsubright"><code>Mathlib.RingTheory.TensorProduct.IncludeLeftSubRight</code></dfn></td>
+<td>Exactness properties of the difference map on tensor products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/IncludeLeftSubRight.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-isbasechangefree"><code>Mathlib.RingTheory.TensorProduct.IsBaseChangeFree</code></dfn></td>
+<td>Base change of a free module</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/IsBaseChangeFree.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-isbasechangehom"><code>Mathlib.RingTheory.TensorProduct.IsBaseChangeHom</code></dfn></td>
+<td>Base change properties for modules of linear maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/IsBaseChangeHom.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-isbasechangepi"><code>Mathlib.RingTheory.TensorProduct.IsBaseChangePi</code></dfn></td>
+<td>Base change properties</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/IsBaseChangePi.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-isbasechangerightexact"><code>Mathlib.RingTheory.TensorProduct.IsBaseChangeRightExact</code></dfn></td>
+<td>Lemmas about <code>IsBaseChange</code> under exact sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/IsBaseChangeRightExact.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-maps"><code>Mathlib.RingTheory.TensorProduct.Maps</code></dfn></td>
+<td>Maps between tensor products of R-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/Maps.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-monoidalgebra"><code>Mathlib.RingTheory.TensorProduct.MonoidAlgebra</code></dfn></td>
+<td>Monoid algebras commute with base change</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/MonoidAlgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-mvpolynomial"><code>Mathlib.RingTheory.TensorProduct.MvPolynomial</code></dfn></td>
+<td>Tensor Product of (multivariate) polynomial rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/MvPolynomial.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-nontrivial"><code>Mathlib.RingTheory.TensorProduct.Nontrivial</code></dfn></td>
+<td>Nontriviality of tensor product of algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/Nontrivial.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-pi"><code>Mathlib.RingTheory.TensorProduct.Pi</code></dfn></td>
+<td>Tensor product and products of algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-tensorproduct-quotient"><code>Mathlib.RingTheory.TensorProduct.Quotient</code></dfn></td>
+<td>Interaction between quotients and tensor products for algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TensorProduct/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-ringtheory-totallysplit"><code>Mathlib.RingTheory.TotallySplit</code></dfn></td>
+<td>Totally split algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/RingTheory/TotallySplit.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/claude/human-friendly-sources/folio/mathlib-ring-theory/03-algebras-adjunction-and-towers/03-algebras-adjunction-and-towers-modules.md">https://github.com/litlfred/mathlib4/blob/claude/human-friendly-sources/folio/mathlib-ring-theory/03-algebras-adjunction-and-towers/03-algebras-adjunction-and-towers-modules.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:03-algebras-adjunction-and-towers-modules</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Modules</dd>
+<dt>defines</dt><dd><ul><li>mod-mathlib-ringtheory-adjoin-basic</li><li>mod-mathlib-ringtheory-adjoin-dimension</li><li>mod-mathlib-ringtheory-adjoin-fg</li><li>mod-mathlib-ringtheory-adjoin-fgbasechange</li><li>mod-mathlib-ringtheory-adjoin-field</li><li>mod-mathlib-ringtheory-adjoin-polynomial-basic</li><li>mod-mathlib-ringtheory-adjoin-polynomial-bivariate</li><li>mod-mathlib-ringtheory-adjoin-polynomial-transcendental</li><li>mod-mathlib-ringtheory-adjoin-powerbasis</li><li>mod-mathlib-ringtheory-adjoin-singleton</li><li>mod-mathlib-ringtheory-adjoin-tower</li><li>mod-mathlib-ringtheory-adjoinroot</li><li>mod-mathlib-ringtheory-algebratower</li><li>mod-mathlib-ringtheory-algebraic-basic</li><li>mod-mathlib-ringtheory-algebraic-cardinality</li><li>mod-mathlib-ringtheory-algebraic-defs</li><li>mod-mathlib-ringtheory-algebraic-denominator</li><li>mod-mathlib-ringtheory-algebraic-integral</li><li>mod-mathlib-ringtheory-algebraic-linearindependent</li><li>mod-mathlib-ringtheory-algebraic-mvpolynomial</li><li>mod-mathlib-ringtheory-algebraic-pi</li><li>mod-mathlib-ringtheory-algebraic-stronglytranscendental</li><li>mod-mathlib-ringtheory-algebraicindependent-adjoin</li><li>mod-mathlib-ringtheory-algebraicindependent-algebraicclosure</li><li>mod-mathlib-ringtheory-algebraicindependent-basic</li><li>mod-mathlib-ringtheory-algebraicindependent-defs</li><li>mod-mathlib-ringtheory-algebraicindependent-rankandcardinality</li><li>mod-mathlib-ringtheory-algebraicindependent-transcendencebasis</li><li>mod-mathlib-ringtheory-algebraicindependent-transcendental</li><li>mod-mathlib-ringtheory-dualnumber</li><li>mod-mathlib-ringtheory-isadjoinroot</li><li>mod-mathlib-ringtheory-isgaloisgroup-basic</li><li>mod-mathlib-ringtheory-isgaloisgroup-defs</li><li>mod-mathlib-ringtheory-istensorproduct</li><li>mod-mathlib-ringtheory-lineardisjoint</li><li>mod-mathlib-ringtheory-normalclosure</li><li>mod-mathlib-ringtheory-pitensorproduct</li><li>mod-mathlib-ringtheory-powerbasis</li><li>mod-mathlib-ringtheory-quadraticalgebra</li><li>mod-mathlib-ringtheory-tensorproduct-basic</li><li>mod-mathlib-ringtheory-tensorproduct-directlimitfg</li><li>mod-mathlib-ringtheory-tensorproduct-finite</li><li>mod-mathlib-ringtheory-tensorproduct-free</li><li>mod-mathlib-ringtheory-tensorproduct-includeleftsubright</li><li>mod-mathlib-ringtheory-tensorproduct-isbasechangefree</li><li>mod-mathlib-ringtheory-tensorproduct-isbasechangehom</li><li>mod-mathlib-ringtheory-tensorproduct-isbasechangepi</li><li>mod-mathlib-ringtheory-tensorproduct-isbasechangerightexact</li><li>mod-mathlib-ringtheory-tensorproduct-maps</li><li>mod-mathlib-ringtheory-tensorproduct-monoidalgebra</li><li>mod-mathlib-ringtheory-tensorproduct-mvpolynomial</li><li>mod-mathlib-ringtheory-tensorproduct-nontrivial</li><li>mod-mathlib-ringtheory-tensorproduct-pi</li><li>mod-mathlib-ringtheory-tensorproduct-quotient</li><li>mod-mathlib-ringtheory-totallysplit</li></ul></dd>
+<dt>text</dt><dd>03-algebras-adjunction-and-towers-modules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

@@ -1,0 +1,687 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teoría de la información</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/information-theory/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/information-theory/index.html">
+<link rel="alternate" hreflang="es" href="../../es/information-theory/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/information-theory/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/information-theory/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/information-theory/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/information-theory/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1jf5vda7qd1.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1jf5vda7qd1"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Teoría de la información</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Teoría de la información</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/information-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/information-theory/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/information-theory/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/information-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/information-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/information-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 39 of 64 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/e6ee03e264f3d4a3fc6fa32a4483972db2bb68f1"><code>e6ee03e264</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Preliminares</a></summary><ol><li><a href="#sec:abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:prologue"><span class="fa-num">1.2</span> Prólogo</a></li><li><a href="#sec:introduction"><span class="fa-num">1.3</span> Introducción</a></li><li><a href="#sec:authors-note"><span class="fa-num">1.4</span> Nota de los autores</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:kullback-leibler"><span class="fa-num">2</span> The Kullback–Leibler divergence</a></summary><ol><li><a href="#sec:kl-fun"><span class="fa-num">2.1</span> The function <code class="language-math math-inline">x \log x + 1 - x</code></a></li><li><a href="#sec:kl-div"><span class="fa-num">2.2</span> The divergence</a></li><li><a href="#sec:chain-rule"><span class="fa-num">2.3</span> The chain rule</a></li><li><a href="#sec:data-processing"><span class="fa-num">2.4</span> The data processing inequality</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:coding"><span class="fa-num">3</span> Source coding</a></summary><ol><li><a href="#sec:uniquely-decodable"><span class="fa-num">3.1</span> Uniquely decodable codes</a></li><li><a href="#sec:prefix-free"><span class="fa-num">3.2</span> Prefix-free codes</a></li><li><a href="#sec:kraft-mcmillan"><span class="fa-num">3.3</span> The Kraft–McMillan inequality</a></li><li><a href="#sec:kraft"><span class="fa-num">3.4</span> Kraft's inequality</a></li><li><a href="#sec:code-length-entropy"><span class="fa-num">3.5</span> Code length and entropy</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:hamming"><span class="fa-num">4</span> Hamming spaces</a></summary><ol><li><a href="#sec:hamming-distance"><span class="fa-num">4.1</span> The Hamming distance</a></li><li><a href="#sec:hamming-weight"><span class="fa-num">4.2</span> The Hamming weight</a></li><li><a href="#sec:error-correction"><span class="fa-num">4.3</span> Error correction</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:back-matter"><span class="fa-num">5</span> Beyond the library, and references</a></summary><ol><li><a href="#sec:open-problems"><span class="fa-num">5.1</span> What the library does not yet contain</a></li><li><a href="#sec:references"><span class="fa-num">5.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:front-matter"></a></p>
+<h2><span class="fa-num">1</span> Preliminares</h2>
+<p><a id="sec:abstract"></a></p>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
+<p><a id="prose:abstract"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Three inequalities sit at the base of information theory. Gibbs' inequality says that the relative entropy of one measure with respect to another is nonnegative, and zero only when the two agree. The Kraft–McMillan inequality says that the words of a uniquely decodable code cannot all be short: their lengths satisfy <code class="language-math math-inline">\sum_w D^{-|w|} \le 1</code>. The triangle inequality for the Hamming distance makes the set of words of a fixed length into a metric space, the geometry in which error correction takes place. This paper states and proves these three results, together with the chain rule and the data processing inequality for the Kullback–Leibler divergence, in the order of a first course in the subject. Every definition and theorem is linked to the declaration of the Lean 4 library mathlib that proves it, so each statement can be checked by machine. A closing chapter shows how the first two inequalities combine into Shannon's lower bound on the length of a code, and lists what the library does not yet contain.</p>
+</div>
+<p><a id="sec:prologue"></a></p>
+<h3><span class="fa-num">1.2</span> Prólogo</h3>
+<p><a id="prose:prologue"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>In 1948 Shannon asked how short a message can be made, and how reliably it can be sent over a noisy line <a href="#prose:references">Shannon 1948</a>. His answers rest on a handful of inequalities, and those inequalities are what a reader first meets in any course on the subject <a href="#prose:references">Cover–Thomas 2006</a>. This paper is about them, in a form a machine has checked.</p>
+<p>The source is the <code>InformationTheory</code> library of mathlib, nine Lean 4 modules written by Wrenna Robson, Elazar Gershuni, Rémy Degenne and Lorenzo Luccioli. A formal library proves its results but does not explain them: it orders them by what imports what, and it says little about why a definition is made the way it is. The paper supplies what is missing. It puts the results in the order of a textbook, says what each object is for, gives each proof in the form a mathematician would write, works examples, and connects the results to the classical literature they come from. Nothing is re-formalised. Each statement names the mathlib declaration that proves it.</p>
+</div>
+<p><a id="sec:introduction"></a></p>
+<h3><span class="fa-num">1.3</span> Introducción</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Motivation.</strong> Information theory measures two things: how different two sources are, and how much room a description needs. The first is measured by the Kullback–Leibler divergence <code class="language-math math-inline">\mathrm{KL}(\mu\,\|\,\nu)</code>, introduced by Kullback and Leibler as the mean information for discriminating <code class="language-math math-inline">\mu</code> from <code class="language-math math-inline">\nu</code> <a href="#prose:references">Kullback–Leibler 1951</a>. The second is measured by the lengths of codewords. A code that can always be decoded cannot use short words everywhere, and the precise form of that constraint is the Kraft–McMillan inequality <a href="#prose:references">Kraft 1949; McMillan 1956</a>. Once a message is encoded and sent over a noisy channel, errors are counted by the Hamming distance, the number of positions in which two words differ <a href="#prose:references">Hamming 1950</a>.</p>
+<p><strong>Key results.</strong> The paper proves five results, each in the generality of the formal library. The first is <a href="#thm:gibbs">Gibbs' inequality</a>: for finite measures, <code class="language-math math-inline">\mathrm{KL}(\mu\,\|\,\nu) \ge 0</code>, with equality exactly when <code class="language-math math-inline">\mu = \nu</code>. Next, <a href="#thm:chain-rule">the chain rule</a> says that the divergence of joint measures built from Markov kernels splits as the divergence of the marginals plus that of the kernels. By <a href="#thm:dpi">the data processing inequality</a>, neither a measurable map nor a Markov kernel can increase the divergence. On the coding side, <a href="#thm:kraft-mcmillan">the Kraft–McMillan inequality</a> says that a finite uniquely decodable code <code class="language-math math-inline">S</code> over <code class="language-math math-inline">D</code> letters satisfies <code class="language-math math-inline">\sum_{w \in S} D^{-|w|} \le 1</code>; <a href="#cor:kraft">Kraft's inequality</a> extends this to every prefix-free code, finite or not, since <a href="#thm:prefix-free-ud">prefix-free codes are uniquely decodable</a>. Finally, <a href="#prop:hamming-metric">the Hamming distance is a metric</a>, and on words over an abelian group it is <a href="#prop:hamming-norm">the distance of a norm</a>, the Hamming weight.</p>
+<p>The first and fourth combine. <a href="#rem:source-coding-bound">Shannon's lower bound</a> on the expected length of a prefix code is Gibbs' inequality applied to the distribution that Kraft's inequality attaches to the code. That one-line argument is the reason the paper treats the divergence before codes.</p>
+<p><strong>Order of the chapters.</strong> The chapters follow Cover and Thomas, <em>Elements of Information Theory</em>: relative entropy (their Chapter 2), then source coding (Chapter 5), then the Hamming metric of channel coding (Chapter 7). Chapter 1 defines the divergence through the convex function <code class="language-math math-inline">\phi(x) = x\log x + 1 - x</code> and proves the three results on it. Chapter 2 defines uniquely decodable and prefix-free codes and proves the Kraft and McMillan inequalities. Chapter 3 studies the Hamming distance and weight. Chapter 4 says what the library does not yet contain, and lists the references.</p>
+<p><strong>How to read the formal links.</strong> Each definition and result carries a <em>Lean</em> line naming the mathlib declarations that prove it. Where the formal statement differs in form from the textbook one, for instance because the divergence takes values in <code class="language-math math-inline">[0, \infty]</code>, a remark says why. Examples are worked by hand and are not formalised. Material that goes beyond the library is labelled as such.</p>
+</div>
+<p><a id="sec:authors-note"></a></p>
+<h3><span class="fa-num">1.4</span> Nota de los autores</h3>
+<p><a id="prose:authors-note"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The mathematics here was formalised by the authors of the modules it narrates. Rémy Degenne and Lorenzo Luccioli wrote the Kullback–Leibler divergence. Elazar Gershuni wrote the codes and the Kraft and McMillan inequalities. Wrenna Robson wrote the Hamming spaces. The prose was written from their module documentation, from the formal statements, which the prose must agree with, and from the published sources listed at the end of the paper.</p>
+<p>Three conventions of the formal library show up in the statements. The divergence takes values in <code class="language-math math-inline">[0, \infty]</code>, so it is nonnegative by definition, and Gibbs' inequality becomes a statement about the real number inside it. The chain rule is proved first in a form that needs no measurability hypothesis. Codes are sets of lists, so a word is a list of letters and its length is <code class="language-math math-inline">|w|</code>.</p>
+</div>
+<p><a id="chap:kullback-leibler"></a></p>
+<h2><span class="fa-num">2</span> The Kullback–Leibler divergence</h2>
+<p><a id="sec:kl-fun"></a></p>
+<h3><span class="fa-num">2.1</span> The function <code class="language-math math-inline">x \log x + 1 - x</code></h3>
+<p><a id="prose:kl-purpose"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><em>Source:</em> the Mathlib files by Rémy Degenne and Lorenzo Luccioli on <a href="https://github.com/leanprover-community/mathlib4/blob/c3e54abe1031ad2c00d9423afce9afacd1d77263/Mathlib/InformationTheory/KullbackLeibler/KLFun.lean">the function behind the divergence</a>, <a href="https://github.com/leanprover-community/mathlib4/blob/c3e54abe1031ad2c00d9423afce9afacd1d77263/Mathlib/InformationTheory/KullbackLeibler/Basic.lean">the divergence itself</a>, <a href="https://github.com/leanprover-community/mathlib4/blob/c3e54abe1031ad2c00d9423afce9afacd1d77263/Mathlib/InformationTheory/KullbackLeibler/ChainRule.lean">its chain rule</a> and <a href="https://github.com/leanprover-community/mathlib4/blob/c3e54abe1031ad2c00d9423afce9afacd1d77263/Mathlib/InformationTheory/KullbackLeibler/DataProcessing.lean">the data processing inequality</a>.</p>
+<p>The Kullback–Leibler divergence measures how far one measure is from another. Kullback and Leibler introduced it in 1951 as the mean information per observation for discriminating between two hypotheses, and it is the relative entropy of Cover and Thomas, Chapter 2. It is an <code class="language-math math-inline">f</code>-divergence in the sense of Csiszár and of Ali and Silvey: an integral against <code class="language-math math-inline">\nu</code> of a convex function of the density <code class="language-math math-inline">d\mu/d\nu</code>. Everything in this chapter flows from that convex function, so we begin with it.</p>
+<p>The chapter has three key results. <a href="#thm:gibbs">Gibbs' inequality</a> says the divergence of finite measures is nonnegative and vanishes only on equal measures. <a href="#thm:chain-rule">The chain rule</a> computes the divergence of joint measures. <a href="#thm:dpi">The data processing inequality</a> says processing cannot increase the divergence. The library works with finite measures, not only probability measures, and this changes the definition by a correction term; <a href="#ex:kl-scaled">the examples</a> show why it is needed.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:kl-fun"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#definition" title="Every definición 2.1 in this document">Definición 2.1</a> <strong>The function klFun.</strong> Let <code class="language-math math-inline">\phi : \mathbb{R} \to \mathbb{R}</code>, <code class="language-math math-inline">\phi(x) = x \log x + 1 - x</code>, with the convention <code class="language-math math-inline">0 \log 0 = 0</code>. The logarithm is the real logarithm of the library, which also sets <code class="language-math math-inline">\log x = \log |x|</code> for <code class="language-math math-inline">x &#x3C; 0</code>; only <code class="language-math math-inline">x \ge 0</code> is used.</p>
+</div>
+<p><a id="prose:nar-phi"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The function <code class="language-math math-inline">\phi</code> is the integrand that turns a density ratio into a divergence. What makes it suitable is its shape: it is convex, vanishes at <code class="language-math math-inline">1</code> and is positive elsewhere, which the next proposition establishes.</p>
+<div class="fa-block fa-block-proposition" markdown="1">
+</div>
+<p><a id="prop:kl-fun"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#proposition" title="Every proposición 2.2 in this document">Proposición 2.2</a> <strong>Properties of klFun.</strong> On <code class="language-math math-inline">[0, \infty)</code> the function <code class="language-math math-inline">\phi</code> is continuous and strictly convex, with <code class="language-math math-inline">\phi(0) = 1</code>, <code class="language-math math-inline">\phi(1) = 0</code> and <code class="language-math math-inline">\phi' = \log</code> away from <code class="language-math math-inline">0</code>. Hence <code class="language-math math-inline">\phi \ge 0</code> on <code class="language-math math-inline">[0, \infty)</code>, and <code class="language-math math-inline">\phi(x) = 0</code> exactly when <code class="language-math math-inline">x = 1</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>strictConvexOn_klFun</code>, <code>continuous_klFun</code>, <code>klFun_zero</code>, <code>klFun_one</code>, <code>deriv_klFun</code>, <code>klFun_nonneg</code>, <code>klFun_eq_zero_iff</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+<p><a id="rem:kl-fun-choice"></a>
+<span class="fa-block-kind">Observación 2.3</span> <strong>Why this function.</strong> For probability measures, adding an affine term <code class="language-math math-inline">a(x - 1)</code> to <code class="language-math math-inline">\phi</code> does not change the integral <code class="language-math math-inline">\int \phi(d\mu/d\nu)\, d\nu</code>. Among these choices, <code class="language-math math-inline">\phi</code> is the one with <code class="language-math math-inline">\phi(1) = 0</code> and <code class="language-math math-inline">\phi'(1) = 0</code>. That choice is what keeps the divergence nonnegative, and zero only at <code class="language-math math-inline">\mu = \nu</code>, for finite measures as well.</p>
+</div>
+<p><a id="sec:kl-div"></a></p>
+<h3><span class="fa-num">2.2</span> The divergence</h3>
+<p><a id="prose:nar-kl"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>With <code class="language-math math-inline">\phi</code> in hand the divergence can be defined. Mathlib allows arbitrary measures, not only probability measures, and corrects for unequal total masses so that the value stays nonnegative.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:kl-div"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#definition" title="Every definición 2.4 in this document">Definición 2.4</a> <strong>Kullback–Leibler divergence.</strong> Let <code class="language-math math-inline">\mu, \nu</code> be measures on <code class="language-math math-inline">X</code>, and let <code class="language-math math-inline">\operatorname{llr}(\mu,\nu) = \log \frac{d\mu}{d\nu}</code> be the log-likelihood ratio. The <strong>Kullback–Leibler divergence</strong> <code class="language-math math-inline">\mathrm{KL}(\mu\,\|\,\nu) \in [0, \infty]</code> is</p>
+<pre><code class="language-math math-display">\mathrm{KL}(\mu\,\|\,\nu) = \int \operatorname{llr}(\mu,\nu)\, d\mu + \nu(X) - \mu(X)</code></pre>
+<p>if <code class="language-math math-inline">\mu \ll \nu</code> and <code class="language-math math-inline">\operatorname{llr}(\mu,\nu)</code> is <code class="language-math math-inline">\mu</code>-integrable, and <code class="language-math math-inline">\infty</code> otherwise. Here the total masses <code class="language-math math-inline">\mu(X), \nu(X)</code> are read as real numbers, an infinite mass counting as <code class="language-math math-inline">0</code>, and a negative value of the right-hand side is replaced by <code class="language-math math-inline">0</code>. For finite measures that replacement never happens: <a href="#thm:gibbs">Gibbs' inequality</a> says the right-hand side is nonnegative.</p>
+</div>
+<div class="fa-block fa-block-example" markdown="1">
+<p><a id="ex:kl-bernoulli"></a>
+<span class="fa-block-kind">Ejemplo 2.5</span> <strong>Two coins.</strong> Let <code class="language-math math-inline">\mu</code> and <code class="language-math math-inline">\nu</code> be the laws of two coins on <code class="language-math math-inline">X = \{0, 1\}</code>, with <code class="language-math math-inline">\mu\{1\} = p</code> and <code class="language-math math-inline">\nu\{1\} = q</code>, where <code class="language-math math-inline">0 &#x3C; q &#x3C; 1</code>. Then <code class="language-math math-inline">\mu \ll \nu</code>, the total masses are both <code class="language-math math-inline">1</code>, and</p>
+<pre><code class="language-math math-display">\mathrm{KL}(\mu\,\|\,\nu) = p \log\frac{p}{q} + (1-p)\log\frac{1-p}{1-q}.</code></pre>
+<p>For <code class="language-math math-inline">p = \tfrac12</code>, <code class="language-math math-inline">q = \tfrac14</code> this is <code class="language-math math-inline">\tfrac12\log 2 + \tfrac12\log\tfrac23 = \tfrac12\log\tfrac43 \approx 0.144</code>. With the roles exchanged it is <code class="language-math math-inline">\tfrac14\log\tfrac12 + \tfrac34\log\tfrac32 = \tfrac34\log 3 - \log 2 \approx 0.131</code>. The divergence is not symmetric, so it is not a metric.</p>
+</div>
+<div class="fa-block fa-block-example" markdown="1">
+<p><a id="ex:kl-singular"></a>
+<span class="fa-block-kind">Ejemplo 2.6</span> <strong>Disjoint supports.</strong> On <code class="language-math math-inline">X = \{0, 1\}</code> let <code class="language-math math-inline">\mu = \delta_0</code> and <code class="language-math math-inline">\nu = \delta_1</code>. Then <code class="language-math math-inline">\nu\{0\} = 0 &#x3C; \mu\{0\}</code>, so <code class="language-math math-inline">\mu</code> is not absolutely continuous with respect to <code class="language-math math-inline">\nu</code>, and <code class="language-math math-inline">\mathrm{KL}(\mu\,\|\,\nu) = \infty</code>. An observation of <code class="language-math math-inline">0</code> rules out <code class="language-math math-inline">\nu</code> with certainty, and the divergence records this as an infinite amount of discriminating information.</p>
+</div>
+<div class="fa-block fa-block-proposition" markdown="1">
+<p><a id="prop:kl-as-f-div"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#proposition" title="Every proposición 2.7 in this document">Proposición 2.7</a> <strong>The divergence is an f-divergence.</strong> For finite measures with <code class="language-math math-inline">\mu \ll \nu</code> and <code class="language-math math-inline">\operatorname{llr}(\mu,\nu)</code> integrable,</p>
+<pre><code class="language-math math-display">\int \operatorname{llr}(\mu,\nu)\, d\mu + \nu(X) - \mu(X) = \int \phi\!\left(\frac{d\mu}{d\nu}\right) d\nu.</code></pre>
+<p>If <code class="language-math math-inline">\mu \ll \nu</code>, the integrability of <code class="language-math math-inline">\operatorname{llr}(\mu,\nu)</code> with respect to <code class="language-math math-inline">\mu</code> is equivalent to that of <code class="language-math math-inline">\phi(d\mu/d\nu)</code> with respect to <code class="language-math math-inline">\nu</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>integral_klFun_rnDeriv</code>, <code>integrable_klFun_rnDeriv_iff</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-example" markdown="1">
+<p><a id="ex:kl-scaled"></a>
+<span class="fa-block-kind">Ejemplo 2.8</span> <strong>A rescaled measure, and why the correction term is there.</strong> Let <code class="language-math math-inline">\nu</code> be a finite measure and <code class="language-math math-inline">\mu = c\,\nu</code> for a constant <code class="language-math math-inline">c > 0</code>. Then <code class="language-math math-inline">d\mu/d\nu = c</code>, and</p>
+<pre><code class="language-math math-display">\mathrm{KL}(\mu\,\|\,\nu) = c\,\nu(X)\log c + \nu(X) - c\,\nu(X) = \nu(X)\,\phi(c),</code></pre>
+<p>in agreement with <a href="#prop:kl-as-f-div">the <code class="language-math math-inline">f</code>-divergence form</a>. Without the correction term <code class="language-math math-inline">\nu(X) - \mu(X)</code> the value would be <code class="language-math math-inline">c\,\nu(X)\log c</code>, which is negative for <code class="language-math math-inline">c &#x3C; 1</code>. So the familiar formula <code class="language-math math-inline">\int \log\frac{d\mu}{d\nu}\,d\mu</code> is not nonnegative on finite measures, and the correction term is what restores Gibbs' inequality there.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+<p><a id="thm:gibbs"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#theorem" title="Every teorema 2.9 in this document">Teorema 2.9</a> <strong>Gibbs' inequality and its converse.</strong> For finite measures <code class="language-math math-inline">\mu, \nu</code> with <code class="language-math math-inline">\mu \ll \nu</code> and integrable log-likelihood ratio,</p>
+<pre><code class="language-math math-display">\int \operatorname{llr}(\mu,\nu)\, d\mu + \nu(X) - \mu(X) \ge 0.</code></pre>
+<p>Moreover <code class="language-math math-inline">\mathrm{KL}(\mu\,\|\,\nu) = 0</code> if and only if <code class="language-math math-inline">\mu = \nu</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>integral_llr_add_sub_measure_univ_nonneg</code>, <code>klDiv_eq_zero_iff</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:gibbs"></a>
+<span class="fa-block-kind">Demostración</span> By the previous proposition the quantity is <code class="language-math math-inline">\int \phi(d\mu/d\nu)\, d\nu</code>, and <code class="language-math math-inline">\phi \ge 0</code> on <code class="language-math math-inline">[0, \infty)</code>. If the divergence is zero, it is finite, so <code class="language-math math-inline">\mu \ll \nu</code>. The integral of the nonnegative function <code class="language-math math-inline">\phi(d\mu/d\nu)</code> then vanishes, so <code class="language-math math-inline">\phi(d\mu/d\nu) = 0</code> <code class="language-math math-inline">\nu</code>-almost everywhere. Since <code class="language-math math-inline">\phi</code> vanishes only at <code class="language-math math-inline">1</code>, we get <code class="language-math math-inline">d\mu/d\nu = 1</code> almost everywhere, that is, <code class="language-math math-inline">\mu = \nu</code>. Conversely <code class="language-math math-inline">\mathrm{KL}(\mu\,\|\,\mu) = 0</code>. <code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+<p><a id="rem:kl-values"></a>
+<span class="fa-block-kind">Observación 2.10</span> <strong>Formalisation note: values in [0, ∞], and the classical inequality.</strong> In mathlib the divergence takes values in the extended nonnegative reals, so it is nonnegative by definition. Gibbs' inequality therefore appears as a statement about the real number inside the definition. The correction term <code class="language-math math-inline">\nu(X) - \mu(X)</code> vanishes for probability measures, where the definition reduces to the familiar <code class="language-math math-inline">\int \log\frac{d\mu}{d\nu}\, d\mu</code>.</p>
+<p>For probability vectors <code class="language-math math-inline">p, q</code> on a finite set with <code class="language-math math-inline">q_i > 0</code>, <a href="#thm:gibbs">Gibbs' inequality</a> is the classical inequality of Gibbs (1902),</p>
+<pre><code class="language-math math-display">-\sum_i p_i \log p_i \le -\sum_i p_i \log q_i,</code></pre>
+<p>with equality exactly when <code class="language-math math-inline">p = q</code>: the entropy of <code class="language-math math-inline">p</code> is at most its cross-entropy with any other distribution.</p>
+</div>
+<p><a id="sec:chain-rule"></a></p>
+<h3><span class="fa-num">2.3</span> The chain rule</h3>
+<p><a id="prose:nar-chain"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Joint distributions are often built in two stages, a marginal and then a conditional law given by a Markov kernel. The chain rule says that the divergence of the joint splits along the same two stages.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:chain-rule"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#theorem" title="Every teorema 2.11 in this document">Teorema 2.11</a> <strong>Chain rule.</strong> Let <code class="language-math math-inline">\mu, \nu</code> be finite measures on <code class="language-math math-inline">X</code>, and let <code class="language-math math-inline">\kappa, \eta</code> be Markov kernels from <code class="language-math math-inline">X</code> to <code class="language-math math-inline">Y</code>. Write <code class="language-math math-inline">\mu \otimes \kappa</code> for the joint measure on <code class="language-math math-inline">X \times Y</code> whose first marginal is <code class="language-math math-inline">\mu</code> and whose conditional law given <code class="language-math math-inline">x</code> is <code class="language-math math-inline">\kappa(x)</code>. Then</p>
+<pre><code class="language-math math-display">\mathrm{KL}(\mu \otimes \kappa\,\|\,\nu \otimes \eta) = \mathrm{KL}(\mu\,\|\,\nu) + \mathrm{KL}(\mu \otimes \kappa\,\|\,\mu \otimes \eta).</code></pre>
+<p>In particular <code class="language-math math-inline">\mathrm{KL}(\mu \otimes \kappa\,\|\,\nu \otimes \kappa) = \mathrm{KL}(\mu\,\|\,\nu)</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>klDiv_compProd_eq_add</code>, <code>klDiv_compProd_left</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:chain-rule"></a>
+<span class="fa-block-kind">Demostración</span> The main ingredient is the chain rule for Radon–Nikodym derivatives:</p>
+<pre><code class="language-math math-display">\frac{d(\mu\otimes\kappa)}{d(\nu\otimes\eta)} = \frac{d\mu}{d\nu} \cdot \frac{d(\mu\otimes\kappa)}{d(\mu\otimes\eta)}.</code></pre>
+<p>Taking logarithms splits the log-likelihood ratio of the joint measures into a sum of two. Integrating, with the correction terms matching because the kernels are Markov, gives the identity. Two degenerate cases remain. First, <code class="language-math math-inline">\mu\otimes\kappa \ll \nu\otimes\eta</code> holds if and only if <code class="language-math math-inline">\mu \ll \nu</code> and <code class="language-math math-inline">\mu\otimes\kappa \ll \mu\otimes\eta</code>, so if either side is infinite for lack of absolute continuity, so is the other. Second, the same equivalence holds for integrability of the log-likelihood ratios. Its proof uses the convexity of <code class="language-math math-inline">x \mapsto x \log x</code>. <code class="language-math math-inline">\blacksquare</code></p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Provenance:</em> this is the proof outline in the module docstring of <code>Mathlib.InformationTheory.KullbackLeibler.ChainRule</code>, section <em>Proof</em>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+<p><a id="rem:chain-rule-form"></a>
+<span class="fa-block-kind">Observación 2.12</span> <strong>Formalisation note: the conditional term.</strong> The chain rule is usually written with the conditional divergence <code class="language-math math-inline">\int \mathrm{KL}(\kappa(x)\,\|\,\eta(x))\, d\mu(x)</code> as its second term. That form needs <code class="language-math math-inline">x \mapsto \mathrm{KL}(\kappa(x)\,\|\,\eta(x))</code> to be measurable, which does not hold in every measurable space. The form above, with <code class="language-math math-inline">\mathrm{KL}(\mu \otimes \kappa\,\|\,\mu \otimes \eta)</code>, holds with no assumption on <code class="language-math math-inline">X</code> and <code class="language-math math-inline">Y</code>, so the library proves it first.</p>
+</div>
+<p><a id="sec:data-processing"></a></p>
+<h3><span class="fa-num">2.4</span> The data processing inequality</h3>
+<p><a id="prose:dpi-purpose"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Processing data, deterministically or at random, cannot make two sources easier to distinguish. For the divergence this becomes an inequality, proved here in three forms: for measurable maps, for passing to a sub-<code class="language-math math-inline">\sigma</code>-algebra, and for Markov kernels.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:dpi"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#theorem" title="Every teorema 2.13 in this document">Teorema 2.13</a> <strong>Data processing inequality.</strong> Let <code class="language-math math-inline">\mu, \nu</code> be finite measures on <code class="language-math math-inline">X</code>.</p>
+<ol>
+<li>For every measurable <code class="language-math math-inline">g : X \to Y</code>, <code class="language-math math-inline">\ \mathrm{KL}(g_*\mu\,\|\,g_*\nu) \le \mathrm{KL}(\mu\,\|\,\nu)</code>.</li>
+<li>For every sub-<code class="language-math math-inline">\sigma</code>-algebra <code class="language-math math-inline">\mathcal{G}</code>, <code class="language-math math-inline">\ \mathrm{KL}(\mu|_{\mathcal{G}}\,\|\,\nu|_{\mathcal{G}}) \le \mathrm{KL}(\mu\,\|\,\nu)</code>.</li>
+<li>For every Markov kernel <code class="language-math math-inline">\kappa</code> from <code class="language-math math-inline">X</code> to <code class="language-math math-inline">Y</code>, <code class="language-math math-inline">\ \mathrm{KL}(\kappa \circ \mu\,\|\,\kappa \circ \nu) \le \mathrm{KL}(\mu\,\|\,\nu)</code>.</li>
+</ol>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>klDiv_map_le</code>, <code>klDiv_trim_le</code>, <code>klDiv_comp_right_le</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:dpi"></a>
+<span class="fa-block-kind">Demostración</span> For (1) we may assume that <code class="language-math math-inline">\mu \ll \nu</code> and that the log-likelihood ratio is integrable, since otherwise the right side is <code class="language-math math-inline">\infty</code>. Then both sides are integrals of <code class="language-math math-inline">\phi</code> applied to a density. The density of <code class="language-math math-inline">g_*\mu</code> with respect to <code class="language-math math-inline">g_*\nu</code>, pulled back along <code class="language-math math-inline">g</code>, is the conditional expectation of <code class="language-math math-inline">d\mu/d\nu</code> given <code class="language-math math-inline">g^{-1}</code> of the <code class="language-math math-inline">\sigma</code>-algebra of <code class="language-math math-inline">Y</code>. By Jensen's inequality for the convex function <code class="language-math math-inline">\phi</code> and conditional expectations, <code class="language-math math-inline">\phi</code> of the conditional expectation is at most the conditional expectation of <code class="language-math math-inline">\phi</code>, almost everywhere. Integrating gives (1), because the integral of a conditional expectation equals the integral of the function.</p>
+<p>(2) is (1) for the identity map from <code class="language-math math-inline">(X, \mathcal{F})</code> to <code class="language-math math-inline">(X, \mathcal{G})</code>.</p>
+<p>For (3), <code class="language-math math-inline">\kappa \circ \mu</code> is the second marginal of <code class="language-math math-inline">\mu \otimes \kappa</code>. So by (1), applied to the projection onto <code class="language-math math-inline">Y</code>, and then the special case of the chain rule,</p>
+<pre><code class="language-math math-display">\mathrm{KL}(\kappa\circ\mu\,\|\,\kappa\circ\nu) \le \mathrm{KL}(\mu\otimes\kappa\,\|\,\nu\otimes\kappa) = \mathrm{KL}(\mu\,\|\,\nu). \qquad \blacksquare</code></pre>
+</div>
+<p><a id="prose:nar-dpi-after"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The data processing inequality is the formal statement that no processing of data can make two sources easier to tell apart. Together with Gibbs' inequality it gives the lower bound on code length discussed in the next chapter.</p>
+</div>
+<p><a id="chap:coding"></a></p>
+<h2><span class="fa-num">3</span> Source coding</h2>
+<p><a id="sec:uniquely-decodable"></a></p>
+<h3><span class="fa-num">3.1</span> Uniquely decodable codes</h3>
+<p><a id="prose:coding-purpose"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><em>Source:</em> the Mathlib files by Elazar Gershuni on <a href="https://github.com/leanprover-community/mathlib4/blob/c3e54abe1031ad2c00d9423afce9afacd1d77263/Mathlib/InformationTheory/Coding/UniquelyDecodable.lean">uniquely decodable codes</a>, <a href="https://github.com/leanprover-community/mathlib4/blob/c3e54abe1031ad2c00d9423afce9afacd1d77263/Mathlib/InformationTheory/Coding/PrefixFree.lean">prefix-free codes</a>, <a href="https://github.com/leanprover-community/mathlib4/blob/c3e54abe1031ad2c00d9423afce9afacd1d77263/Mathlib/InformationTheory/Coding/KraftMcMillan.lean">the Kraft–McMillan inequality</a> and <a href="https://github.com/leanprover-community/mathlib4/blob/c3e54abe1031ad2c00d9423afce9afacd1d77263/Mathlib/InformationTheory/Coding/Kraft.lean">Kraft's inequality</a>.</p>
+<p>A source is encoded by replacing each symbol with a codeword, a finite word over an alphabet <code class="language-math math-inline">\alpha</code> of <code class="language-math math-inline">D</code> letters, and concatenating the results. Decoding is possible only if the concatenation determines the codewords. This chapter shows what that requirement costs: the codewords cannot all be short. Throughout, a <strong>code</strong> is a set <code class="language-math math-inline">S</code> of words over <code class="language-math math-inline">\alpha</code>. For a list of codewords <code class="language-math math-inline">(w_1, \dots, w_r)</code>, the concatenation <code class="language-math math-inline">w_1 w_2 \cdots w_r</code> is called its <em>flattening</em>.</p>
+<p>The chapter has three key results. <a href="#thm:prefix-free-ud">Prefix-free codes are uniquely decodable</a>. <a href="#thm:kraft-mcmillan">The Kraft–McMillan inequality</a> bounds the Kraft sum of every finite uniquely decodable code by <code class="language-math math-inline">1</code>; Kraft proved the bound for prefix codes in 1949 and McMillan extended it to all uniquely decodable codes in 1956. <a href="#cor:kraft">Kraft's inequality</a> carries the bound to infinite prefix-free codes. The chapter ends with <a href="#rem:source-coding-bound">Shannon's lower bound</a> on expected code length, which follows from the Kraft–McMillan inequality and Gibbs' inequality of Chapter 1.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:uniquely-decodable"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#definition" title="Every definición 3.1 in this document">Definición 3.1</a> <strong>Uniquely decodable code.</strong> A code <code class="language-math math-inline">S</code> is <strong>uniquely decodable</strong> if any two finite lists of codewords with the same flattening are equal: <code class="language-math math-inline">w_1 \cdots w_r = v_1 \cdots v_s</code> with all <code class="language-math math-inline">w_i, v_j \in S</code> implies <code class="language-math math-inline">r = s</code> and <code class="language-math math-inline">w_i = v_i</code> for all <code class="language-math math-inline">i</code>.</p>
+</div>
+<p><a id="prose:nar-ud"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Unique decodability is the minimal requirement for a code to be usable: a receiver who sees only the concatenated string can always recover the codewords. The first consequence is a small but necessary observation about the empty word.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:ud-empty"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#lemma" title="Every lema 3.2 in this document">Lema 3.2</a> <strong>No empty codeword.</strong> A uniquely decodable code does not contain the empty word. Consequently, flattening is injective on lists of codewords.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>IsUniquelyDecodable.epsilon_notMem</code>, <code>IsUniquelyDecodable.flatten_injective</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:ud-empty"></a>
+<span class="fa-block-kind">Demostración</span> If the empty word <code class="language-math math-inline">\varepsilon</code> were a codeword, the lists <code class="language-math math-inline">()</code> and <code class="language-math math-inline">(\varepsilon)</code> would both flatten to <code class="language-math math-inline">\varepsilon</code>, yet they are different lists. Injectivity of flattening is the definition restated. <code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<p><a id="prose:nar-ud-empty"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Excluding the empty word means every codeword has positive length, which is what makes counting arguments on lengths possible. It also shows that flattening a list of codewords loses no information, which is the form in which unique decodability is used in the proof of McMillan's inequality below.</p>
+</div>
+<p><a id="sec:prefix-free"></a></p>
+<h3><span class="fa-num">3.2</span> Prefix-free codes</h3>
+<p><a id="prose:nar-pf"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A decoder that reads one letter at a time can emit a codeword as soon as the letters read so far spell one. That is safe exactly when no codeword begins another, which is the prefix-free condition.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:prefix-free"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#definition" title="Every definición 3.3 in this document">Definición 3.3</a> <strong>Prefix-free code.</strong> A code <code class="language-math math-inline">S</code> is <strong>prefix-free</strong> if no codeword is a proper prefix of another: for <code class="language-math math-inline">x, y \in S</code>, if <code class="language-math math-inline">x</code> is a prefix of <code class="language-math math-inline">y</code> then <code class="language-math math-inline">x = y</code>.</p>
+</div>
+<div class="fa-block fa-block-example" markdown="1">
+<p><a id="ex:prefix-code"></a>
+<span class="fa-block-kind">Ejemplo 3.4</span> <strong>A complete prefix code.</strong> Over the binary alphabet (<code class="language-math math-inline">D = 2</code>) the code <code class="language-math math-inline">S = \{0, 10, 110, 111\}</code> is prefix-free: every codeword except <code class="language-math math-inline">111</code> ends at its first <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">111</code> contains no <code class="language-math math-inline">0</code>, so no codeword begins another. A string such as <code class="language-math math-inline">1100111</code> is decoded left to right without lookahead as <code class="language-math math-inline">110 \cdot 0 \cdot 111</code>. Its Kraft sum is</p>
+<pre><code class="language-math math-display">2^{-1} + 2^{-2} + 2^{-3} + 2^{-3} = 1,</code></pre>
+<p>so <a href="#cor:kraft">Kraft's inequality</a> holds with equality: no codeword can be shortened, and no word can be added, without losing prefix-freeness.</p>
+</div>
+<div class="fa-block fa-block-theorem" markdown="1">
+<p><a id="thm:prefix-free-ud"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#theorem" title="Every teorema 3.5 in this document">Teorema 3.5</a> <strong>Prefix-free codes are uniquely decodable.</strong> A prefix-free code that does not contain the empty word is uniquely decodable. In particular, every prefix-free code with at least two codewords is uniquely decodable.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>IsPrefixFree.isUniquelyDecodable</code>, <code>IsPrefixFree.isUniquelyDecodable_of_nontrivial</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:prefix-free-ud"></a>
+<span class="fa-block-kind">Demostración</span> Suppose <code class="language-math math-inline">w_1 \cdots w_r = v_1 \cdots v_s</code> with all words codewords. We argue by induction on <code class="language-math math-inline">r</code>. If either list is empty, the common flattening is empty, and the other list must be empty too, since no codeword is empty. Otherwise one of <code class="language-math math-inline">w_1, v_1</code> is a prefix of the other, because both begin the same word. By prefix-freeness <code class="language-math math-inline">w_1 = v_1</code>. Cancelling it on the left leaves <code class="language-math math-inline">w_2 \cdots w_r = v_2 \cdots v_s</code>, and the induction hypothesis applies.</p>
+<p>For the second statement, a prefix-free code containing <code class="language-math math-inline">\varepsilon</code> is <code class="language-math math-inline">\{\varepsilon\}</code>, because <code class="language-math math-inline">\varepsilon</code> is a prefix of every word. So a code with two codewords does not contain it. <code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<div class="fa-block fa-block-example" markdown="1">
+<p><a id="ex:ud-not-prefix"></a>
+<span class="fa-block-kind">Ejemplo 3.6</span> <strong>Uniquely decodable but not prefix-free.</strong> The binary code <code class="language-math math-inline">S = \{0, 01\}</code> is not prefix-free, since <code class="language-math math-inline">0</code> begins <code class="language-math math-inline">01</code>. It is uniquely decodable. In a concatenation of codewords every <code class="language-math math-inline">1</code> is the end of a codeword <code class="language-math math-inline">01</code>, so it must be read together with the <code class="language-math math-inline">0</code> just before it, and every remaining <code class="language-math math-inline">0</code> is the codeword <code class="language-math math-inline">0</code>. Its Kraft sum is <code class="language-math math-inline">\tfrac12 + \tfrac14 = \tfrac34 \le 1</code>, as <a href="#thm:kraft-mcmillan">the Kraft–McMillan inequality</a> requires. Decoding it may need lookahead: after reading <code class="language-math math-inline">0</code> one cannot tell which codeword it starts until the next letter arrives. This is why McMillan's extension from prefix-free to uniquely decodable codes has content.</p>
+</div>
+<p><a id="sec:kraft-mcmillan"></a></p>
+<h3><span class="fa-num">3.3</span> The Kraft–McMillan inequality</h3>
+<p><a id="prose:nar-km"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Prefix-free and uniquely decodable codes cannot use short words everywhere: a code with many short words runs out of room. McMillan's theorem quantifies the constraint by a single sum over the codeword lengths.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:kraft-mcmillan"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#theorem" title="Every teorema 3.7 in this document">Teorema 3.7</a> <strong>Kraft–McMillan inequality.</strong> Let <code class="language-math math-inline">\alpha</code> be a finite nonempty alphabet of <code class="language-math math-inline">D</code> letters and <code class="language-math math-inline">S</code> a finite uniquely decodable code over <code class="language-math math-inline">\alpha</code>. Then</p>
+<pre><code class="language-math math-display">\sum_{w \in S} D^{-|w|} \le 1.</code></pre>
+<p>The left side is the <strong>Kraft sum</strong> of <code class="language-math math-inline">S</code>. The inequality is due to McMillan (1956).</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:kraft-mcmillan"></a>
+<span class="fa-block-kind">Demostración</span> Let <code class="language-math math-inline">K</code> be the Kraft sum and <code class="language-math math-inline">\ell</code> the length of the longest codeword. The proof counts concatenations. Fix <code class="language-math math-inline">r \ge 1</code> and expand <code class="language-math math-inline">K^r</code> as a sum over <code class="language-math math-inline">r</code>-tuples of codewords, where the tuple <code class="language-math math-inline">(w_1, \dots, w_r)</code> contributes <code class="language-math math-inline">D^{-|w_1 \cdots w_r|}</code>. By unique decodability distinct tuples have distinct concatenations, so <code class="language-math math-inline">K^r</code> is a sum of <code class="language-math math-inline">D^{-|x|}</code> over a set <code class="language-math math-inline">T</code> of distinct words <code class="language-math math-inline">x</code>. No codeword is empty (Lemma <em>No empty codeword</em>), so each <code class="language-math math-inline">x \in T</code> has length between <code class="language-math math-inline">r</code> and <code class="language-math math-inline">r\ell</code>. Group <code class="language-math math-inline">T</code> by length. There are at most <code class="language-math math-inline">D^s</code> words of length <code class="language-math math-inline">s</code>, and each contributes <code class="language-math math-inline">D^{-s}</code>, so each length contributes at most <code class="language-math math-inline">1</code>. With at most <code class="language-math math-inline">r\ell</code> lengths,</p>
+<pre><code class="language-math math-display">K^r \le r\ell \qquad \text{for every } r \ge 1.</code></pre>
+<p>If <code class="language-math math-inline">K > 1</code>, then <code class="language-math math-inline">r\ell / K^r \to 0</code>, since exponential growth beats linear, which contradicts this bound for large <code class="language-math math-inline">r</code>. Hence <code class="language-math math-inline">K \le 1</code>. <code class="language-math math-inline">\blacksquare</code></p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>IsUniquelyDecodable.finsetSum_one_div_card_pow_length_le_one</code>; the concatenation map of <code class="language-math math-inline">r</code> codewords is the private definition <code>concatFn</code>.</p>
+<p><em>Provenance:</em> this counting argument is due to Karush (1961), and is the proof in Cover and Thomas, Theorem 5.5.1. It is also the argument outlined in the module docstring and in the step comments of the private lemma <code>kraft_mcmillan_inequality_aux</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-example" markdown="1">
+<p><a id="ex:kraft-not-sufficient"></a>
+<span class="fa-block-kind">Ejemplo 3.8</span> <strong>A Kraft sum of 1 does not make a code decodable.</strong> The binary code <code class="language-math math-inline">S = \{0, 01, 10\}</code> has Kraft sum <code class="language-math math-inline">\tfrac12 + \tfrac14 + \tfrac14 = 1</code>, but it is not uniquely decodable: the string <code class="language-math math-inline">010</code> is both <code class="language-math math-inline">0 \cdot 10</code> and <code class="language-math math-inline">01 \cdot 0</code>. So the Kraft–McMillan inequality is a necessary condition, not a sufficient one. What is true, and not yet in the library, is that every list of lengths with Kraft sum at most <code class="language-math math-inline">1</code> is the list of lengths of <em>some</em> prefix-free code (Kraft 1949; Cover and Thomas, Theorem 5.2.1).</p>
+</div>
+<p><a id="sec:kraft"></a></p>
+<h3><span class="fa-num">3.4</span> Kraft's inequality</h3>
+<p><a id="prose:nar-kraft"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Kraft stated the inequality first, and only for prefix-free codes. With the theorem that prefix-free codes are uniquely decodable it follows from McMillan's, and in that form it also covers infinite codes.</p>
+<div class="fa-block fa-block-corollary" markdown="1">
+</div>
+<p><a id="cor:kraft"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#corollary" title="Every corolario 3.9 in this document">Corolario 3.9</a> <strong>Kraft's inequality.</strong> The Kraft sum of a finite prefix-free code over a <code class="language-math math-inline">D</code>-letter alphabet is at most <code class="language-math math-inline">1</code>. For an arbitrary, possibly infinite, prefix-free code <code class="language-math math-inline">S</code>, the Kraft sum <code class="language-math math-inline">\sum_{w \in S} D^{-|w|}</code> is summable and at most <code class="language-math math-inline">1</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>IsPrefixFree.finsetSum_one_div_card_pow_length_le_one</code>, <code>IsPrefixFree.summable_one_div_card_pow_length</code>, <code>IsPrefixFree.tsum_one_div_card_pow_length_le_one</code>. <em>Reference:</em> Cover and Thomas, <em>Elements of Information Theory</em>, Chapter 5.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:kraft"></a>
+<span class="fa-block-kind">Demostración</span> If <code class="language-math math-inline">\varepsilon \in S</code>, then <code class="language-math math-inline">S = \{\varepsilon\}</code> and the sum is <code class="language-math math-inline">D^0 = 1</code>. Otherwise <code class="language-math math-inline">S</code> is uniquely decodable by Theorem <em>Prefix-free codes are uniquely decodable</em>, and the Kraft–McMillan inequality applies. For an infinite code, every finite subset is again prefix-free, so every finite partial sum of the nonnegative series is at most <code class="language-math math-inline">1</code>. Hence the series is summable, with sum at most <code class="language-math math-inline">1</code>. <code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<p><a id="prose:nar-kraft-after"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Kraft's inequality says that the numbers <code class="language-math math-inline">D^{-|w|}</code> form a sub-probability distribution indexed by the codewords. That observation is what connects codes with the divergence of the previous chapter, as the next section explains.</p>
+</div>
+<p><a id="sec:code-length-entropy"></a></p>
+<h3><span class="fa-num">3.5</span> Code length and entropy</h3>
+<div class="fa-block fa-block-remark" markdown="1">
+<p><a id="rem:source-coding-bound"></a>
+<span class="fa-block-kind">Observación 3.10</span> <strong>Shannon's lower bound on code length (beyond the library).</strong> <em>This remark combines two results of the library into a classical theorem that the library does not state; it is not formalised.</em></p>
+<p>Let a source emit symbol <code class="language-math math-inline">i</code> with probability <code class="language-math math-inline">p_i > 0</code>, for <code class="language-math math-inline">i = 1, \dots, m</code>, and let a uniquely decodable code over <code class="language-math math-inline">D</code> letters give symbol <code class="language-math math-inline">i</code> a codeword of length <code class="language-math math-inline">\ell_i</code>. Put <code class="language-math math-inline">c = \sum_i D^{-\ell_i}</code>, which is at most <code class="language-math math-inline">1</code> by <a href="#thm:kraft-mcmillan">the Kraft–McMillan inequality</a>, and let <code class="language-math math-inline">r_i = D^{-\ell_i}/c</code>, a probability vector. Since <code class="language-math math-inline">\ell_i = -\log_D r_i - \log_D c</code>,</p>
+<pre><code class="language-math math-display">\sum_i p_i \ell_i = -\sum_i p_i \log_D p_i \;+\; \sum_i p_i \log_D \frac{p_i}{r_i} \;+\; \log_D \frac1c .</code></pre>
+<p>The middle term is <code class="language-math math-inline">\mathrm{KL}(p\,\|\,r)/\log D \ge 0</code> by <a href="#thm:gibbs">Gibbs' inequality</a>, and the last is nonnegative because <code class="language-math math-inline">c \le 1</code>. Hence the expected length is at least the entropy <code class="language-math math-inline">H_D(p) = -\sum_i p_i \log_D p_i</code>, with equality exactly when <code class="language-math math-inline">\ell_i = -\log_D p_i</code> for every <code class="language-math math-inline">i</code>. This is Shannon's lower bound for noiseless coding (Shannon 1948; Cover and Thomas, Theorem 5.3.1). The identity also says how much a code with the wrong lengths costs: the excess over the entropy is the divergence from the source to the distribution the code implicitly assumes.</p>
+</div>
+<p><a id="chap:hamming"></a></p>
+<h2><span class="fa-num">4</span> Hamming spaces</h2>
+<p><a id="sec:hamming-distance"></a></p>
+<h3><span class="fa-num">4.1</span> The Hamming distance</h3>
+<p><a id="prose:hamming-purpose"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><em>Source:</em> the Mathlib file by Wrenna Robson on <a href="https://github.com/leanprover-community/mathlib4/blob/c3e54abe1031ad2c00d9423afce9afacd1d77263/Mathlib/InformationTheory/Hamming.lean">Hamming spaces</a>.</p>
+<p>A code that is decodable in principle can still fail in practice, because a channel changes letters. Hamming introduced in 1950 the measure by which such errors are counted: the number of positions in which two words differ. A code corrects <code class="language-math math-inline">t</code> errors when its codewords are pairwise at distance more than <code class="language-math math-inline">2t</code>, so the geometry of this distance is the setting of channel coding (Cover and Thomas, Chapter 7; MacWilliams and Sloane, Chapter 1).</p>
+<p>Words here are elements of a finite product <code class="language-math math-inline">\prod_{i \in \iota} \beta_i</code>, where the index set <code class="language-math math-inline">\iota</code> is finite and each alphabet <code class="language-math math-inline">\beta_i</code> has decidable equality, so the alphabet may vary from position to position. The chapter has two key results: <a href="#prop:hamming-metric">the Hamming distance is a metric</a>, and on words over an abelian group <a href="#prop:hamming-norm">it is the distance of a norm</a>, the Hamming weight. <a href="#ex:repetition-code">The repetition code</a> shows how the triangle inequality turns into error correction.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:hamming-dist"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#definition" title="Every definición 4.1 in this document">Definición 4.1</a> <strong>Hamming distance.</strong> For <code class="language-math math-inline">x, y \in \prod_{i} \beta_i</code>, the <strong>Hamming distance</strong> is</p>
+<pre><code class="language-math math-display">d_H(x, y) = \#\{\, i \in \iota : x_i \ne y_i \,\},</code></pre>
+<p>a natural number.</p>
+</div>
+<p><a id="prose:nar-hd"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Counting the positions in which two words differ is the natural way to count transmission errors. For this count to support the geometric reasoning of coding theory, with balls around codewords, it should be a genuine metric.</p>
+<div class="fa-block fa-block-proposition" markdown="1">
+</div>
+<p><a id="prop:hamming-metric"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#proposition" title="Every proposición 4.2 in this document">Proposición 4.2</a> <strong>The Hamming distance is a metric.</strong> For all <code class="language-math math-inline">x, y, z</code>:</p>
+<ol>
+<li><code class="language-math math-inline">d_H(x, x) = 0</code>, and <code class="language-math math-inline">d_H(x, y) = 0</code> only if <code class="language-math math-inline">x = y</code>;</li>
+<li><code class="language-math math-inline">d_H(x, y) = d_H(y, x)</code>;</li>
+<li><code class="language-math math-inline">d_H(x, z) \le d_H(x, y) + d_H(y, z)</code>.</li>
+</ol>
+<p>Moreover <code class="language-math math-inline">d_H(x, y) \le |\iota|</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>hammingDist_self</code>, <code>eq_of_hammingDist_eq_zero</code>, <code>hammingDist_comm</code>, <code>hammingDist_triangle</code>, <code>hammingDist_le_card_fintype</code>. The library also proves the left and right forms of the triangle inequality and the usual reformulations (<code>hammingDist_eq_zero</code>, <code>hammingDist_pos</code>, <code>hammingDist_lt_one</code>). Each one corresponds to a general metric-space lemma.</p>
+</div>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:hamming-metric"></a>
+<span class="fa-block-kind">Demostración</span> Items 1 and 2 are immediate from the definition, since <code class="language-math math-inline">x_i \ne x_i</code> never holds and <code class="language-math math-inline">x_i \ne y_i</code> is symmetric. For the triangle inequality, if <code class="language-math math-inline">x_i \ne z_i</code> then <code class="language-math math-inline">x_i \ne y_i</code> or <code class="language-math math-inline">y_i \ne z_i</code>. So the set of positions where <code class="language-math math-inline">x</code> and <code class="language-math math-inline">z</code> differ is contained in the union of the two sets where <code class="language-math math-inline">x, y</code> and <code class="language-math math-inline">y, z</code> differ. The cardinality of a union is at most the sum of the cardinalities. The bound by <code class="language-math math-inline">|\iota|</code> holds because the set is a subset of <code class="language-math math-inline">\iota</code>. <code class="language-math math-inline">\blacksquare</code></p>
+</div>
+<p><a id="prose:nar-hd-metric"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Being a metric, the Hamming distance lets one speak of balls of radius <code class="language-math math-inline">t</code> around codewords, and a code corrects <code class="language-math math-inline">t</code> errors when those balls are disjoint. It is also natural to ask how the distance behaves when each coordinate is transformed.</p>
+<div class="fa-block fa-block-proposition" markdown="1">
+</div>
+<p><a id="prop:hamming-maps"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#proposition" title="Every proposición 4.3 in this document">Proposición 4.3</a> <strong>Maps applied letter by letter.</strong> Let <code class="language-math math-inline">f_i : \gamma_i \to \beta_i</code> be maps and write <code class="language-math math-inline">f(x)_i = f_i(x_i)</code>. Then <code class="language-math math-inline">d_H(f(x), f(y)) \le d_H(x, y)</code>, with equality when every <code class="language-math math-inline">f_i</code> is injective.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>hammingDist_comp_le_hammingDist</code>, <code>hammingDist_comp</code>.</p>
+</div>
+</div>
+<p><a id="prose:nar-hd-maps"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Coordinatewise maps can only merge symbols, never separate them, so they cannot increase the number of differences; injective ones preserve it exactly. This lets one relabel alphabets freely without changing any distance.</p>
+</div>
+<p><a id="sec:hamming-weight"></a></p>
+<h3><span class="fa-num">4.2</span> The Hamming weight</h3>
+<p><a id="prose:nar-hw"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>When the alphabets carry a zero, distance from the zero word deserves its own name. Counting the nonzero entries of a word gives its weight, the quantity linear codes are described by.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:hamming-norm"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#definition" title="Every definición 4.4 in this document">Definición 4.4</a> <strong>Hamming weight.</strong> When each <code class="language-math math-inline">\beta_i</code> has a zero, the <strong>Hamming weight</strong> of <code class="language-math math-inline">x</code> is the number of its nonzero entries:</p>
+<pre><code class="language-math math-display">\|x\|_H = \#\{\, i : x_i \ne 0 \,\} = d_H(x, 0).</code></pre>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>hammingNorm</code>, <code>hammingDist_zero_right</code>.</p>
+</div>
+</div>
+<p><a id="prose:nar-hw-after"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For words over an additive group, weight and distance are two views of one quantity, since the positions where <code class="language-math math-inline">x</code> and <code class="language-math math-inline">y</code> differ are the positions where <code class="language-math math-inline">x - y</code> is nonzero. The next result makes this precise.</p>
+<div class="fa-block fa-block-proposition" markdown="1">
+</div>
+<p><a id="prop:hamming-norm"></a>
+<a class="fa-block-kind" href="../../en/information-theory/assets/#proposition" title="Every proposición 4.5 in this document">Proposición 4.5</a> <strong>The weight is a norm for the Hamming distance.</strong> If each <code class="language-math math-inline">\beta_i</code> is an additive group, then <code class="language-math math-inline">d_H(x, y) = \|x - y\|_H</code>. The weight vanishes only at <code class="language-math math-inline">0</code>, and <code class="language-math math-inline">\|k \cdot x\|_H = \|x\|_H</code> when <code class="language-math math-inline">b \mapsto k \cdot b</code> is injective on each <code class="language-math math-inline">\beta_i</code>. Hence the words, taken as the type synonym <code class="language-math math-inline">\mathrm{Hamming}\,\beta</code>, form a normed group, abelian when the <code class="language-math math-inline">\beta_i</code> are, whose norm is the weight (as a real number) and whose metric is the Hamming distance.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>hammingDist_eq_hammingNorm</code>, <code>hammingNorm_eq_zero</code>, <code>hammingNorm_smul</code>, <code>Hamming.dist_eq_hammingDist</code>, <code>Hamming.norm_eq_hammingNorm</code>, and the normed abelian group instance on the type <code>Hamming β</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-remark" markdown="1">
+<p><a id="rem:hamming-synonym"></a>
+<span class="fa-block-kind">Observación 4.6</span> <strong>Formalisation note: a type synonym.</strong> The product <code class="language-math math-inline">\prod_i \beta_i</code> already carries a metric in mathlib, the supremum metric. To give the same set the Hamming metric without a clash, the library introduces a type synonym <code>Hamming β</code> for <code class="language-math math-inline">\prod_i \beta_i</code>, with conversions <code>toHamming</code> and <code>ofHamming</code>, and puts the Hamming metric and norm on the synonym. A reader of the mathematics can ignore the distinction. It matters only when the Lean statement must say which metric is meant.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Hamming</code>, <code>Hamming.toHamming</code>, <code>Hamming.ofHamming</code>, <code>Hamming.dist_eq_hammingDist</code>.</p>
+</div>
+</div>
+<div class="fa-block fa-block-example" markdown="1">
+<p><a id="ex:hamming-binary"></a>
+<span class="fa-block-kind">Ejemplo 4.7</span> <strong>Two binary words.</strong> In <code class="language-math math-inline">\{0,1\}^5</code> take <code class="language-math math-inline">x = 10110</code> and <code class="language-math math-inline">y = 11100</code>. They differ in the second and fourth positions, so <code class="language-math math-inline">d_H(x, y) = 2</code>. Reading the letters in <code class="language-math math-inline">\mathbb{Z}/2</code>, the difference is <code class="language-math math-inline">x - y = 01010</code>, whose <a href="#def:hamming-norm">Hamming weight</a> is also <code class="language-math math-inline">2</code>, as <a href="#prop:hamming-norm">the norm identity</a> says.</p>
+</div>
+<p><a id="sec:error-correction"></a></p>
+<h3><span class="fa-num">4.3</span> Error correction</h3>
+<div class="fa-block fa-block-example" markdown="1">
+<p><a id="ex:repetition-code"></a>
+<span class="fa-block-kind">Ejemplo 4.8</span> <strong>The repetition code corrects one error.</strong> The binary repetition code of length <code class="language-math math-inline">3</code> has codewords <code class="language-math math-inline">000</code> and <code class="language-math math-inline">111</code>, at Hamming distance <code class="language-math math-inline">3</code>. Send one of them and let the channel flip at most one letter, producing <code class="language-math math-inline">y</code>. Decode <code class="language-math math-inline">y</code> to the codeword nearest to it. This is always the codeword sent. Indeed, if <code class="language-math math-inline">c</code> was sent then <code class="language-math math-inline">d_H(y, c) \le 1</code>, and for the other codeword <code class="language-math math-inline">c'</code> the <a href="#prop:hamming-metric">triangle inequality</a> gives</p>
+<pre><code class="language-math math-display">d_H(y, c') \ge d_H(c, c') - d_H(c, y) \ge 3 - 1 = 2 > d_H(y, c).</code></pre>
+<p>The same argument shows that any code whose codewords are pairwise at distance at least <code class="language-math math-inline">2t+1</code> corrects <code class="language-math math-inline">t</code> errors. The minimum distance of a code and this correction property are not yet defined in the library; the example uses only the metric axioms it proves.</p>
+</div>
+<p><a id="chap:back-matter"></a></p>
+<h2><span class="fa-num">5</span> Beyond the library, and references</h2>
+<p><a id="sec:open-problems"></a></p>
+<h3><span class="fa-num">5.1</span> What the library does not yet contain</h3>
+<p><a id="prose:open-problems"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The results of this paper are the foundations of a first course; most of the course is still to be formalised. This chapter records, against the pinned revision <code>c3e54ab</code>, the standard results that the <code>InformationTheory</code> library does not contain. They are formalisation targets, not open mathematical problems: each is a theorem of the literature cited with it.</p>
+<p>The first gap concerns <strong>entropy and mutual information</strong>: Shannon entropy, conditional entropy and mutual information of discrete random variables, with their chain rules (Cover and Thomas, Chapter 2). The relative entropy of Chapter 1 is in the library; the entropy itself is not. A Lean development of Shannon entropy for finitely valued random variables exists outside mathlib, in the formalisation of the Polynomial Freiman–Ruzsa conjecture (Gowers, Green, Manners and Tao, 2023).</p>
+<p>A second is <strong>the noiseless coding theorem</strong>, comprising <a href="#rem:source-coding-bound">Shannon's lower bound</a> <code class="language-math math-inline">L \ge H_D(p)</code>, the matching upper bound <code class="language-math math-inline">L &#x3C; H_D(p) + 1</code>, and the optimality of Huffman codes (Huffman 1952; Cover and Thomas, §§5.3–5.8).</p>
+<p>Third, <strong>the converse of Kraft's inequality</strong> is missing: every list of lengths with Kraft sum at most <code class="language-math math-inline">1</code> is realised by a prefix-free code (<a href="#ex:kraft-not-sufficient">see the example</a>; Kraft 1949).</p>
+<p>Fourth, the library has no theory of <strong>codes with a minimum distance</strong>: the minimum distance of a code, the correction of <code class="language-math math-inline">t</code> errors by codes of minimum distance <code class="language-math math-inline">2t+1</code> (<a href="#ex:repetition-code">the repetition code</a> is the smallest case), the Hamming and Singleton bounds, and linear codes (MacWilliams and Sloane, Chapters 1–2).</p>
+<p>Fifth, <strong>inequalities between divergences</strong> are absent, among them Pinsker's inequality <code class="language-math math-inline">\|\mu - \nu\|_{\mathrm{TV}} \le \sqrt{\mathrm{KL}(\mu\,\|\,\nu)/2}</code> for probability measures, and the theory of general <code class="language-math math-inline">f</code>-divergences of which the divergence is one case (Csiszár 1967; Polyanskiy and Wu 2025).</p>
+<p>Finally, <strong>channel coding</strong> itself is not yet formalised: channel capacity and Shannon's noisy channel coding theorem (Shannon 1948; Cover and Thomas, Chapter 7).</p>
+<p>Closing the first two gaps would let the remark of Chapter 2 become a theorem with a Lean reference, and would make the link between the first two chapters formal.</p>
+</div>
+<p><a id="sec:references"></a></p>
+<h3><span class="fa-num">5.2</span> References</h3>
+<p><a id="prose:references"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<ul>
+<li>S. M. Ali and S. D. Silvey, A general class of coefficients of divergence of one distribution from another, <em>J. Roy. Statist. Soc. Ser. B</em> <strong>28</strong> (1966), 131–142.</li>
+<li>T. M. Cover and J. A. Thomas, <em>Elements of Information Theory</em>, 2nd ed., Wiley, 2006.</li>
+<li>I. Csiszár, Information-type measures of difference of probability distributions and indirect observations, <em>Studia Sci. Math. Hungar.</em> <strong>2</strong> (1967), 299–318.</li>
+<li>J. W. Gibbs, <em>Elementary Principles in Statistical Mechanics</em>, Yale University Press, 1902.</li>
+<li>W. T. Gowers, B. Green, F. Manners and T. Tao, On a conjecture of Marton, arXiv:2311.05762, 2023; Lean formalisation, the PFR project, 2023.</li>
+<li>R. W. Hamming, Error detecting and error correcting codes, <em>Bell System Tech. J.</em> <strong>29</strong> (1950), 147–160.</li>
+<li>D. A. Huffman, A method for the construction of minimum-redundancy codes, <em>Proc. IRE</em> <strong>40</strong> (1952), 1098–1101.</li>
+<li>J. Karush, A simple proof of an inequality of McMillan, <em>IRE Trans. Inform. Theory</em> <strong>7</strong> (1961), 118.</li>
+<li>L. G. Kraft, <em>A device for quantizing, grouping, and coding amplitude-modulated pulses</em>, M.S. thesis, MIT, 1949.</li>
+<li>S. Kullback and R. A. Leibler, On information and sufficiency, <em>Ann. Math. Statist.</em> <strong>22</strong> (1951), 79–86.</li>
+<li>F. J. MacWilliams and N. J. A. Sloane, <em>The Theory of Error-Correcting Codes</em>, North-Holland, 1977.</li>
+<li>B. McMillan, Two inequalities implied by unique decipherability, <em>IRE Trans. Inform. Theory</em> <strong>2</strong> (1956), 115–116.</li>
+<li>Y. Polyanskiy and Y. Wu, <em>Information Theory: From Coding to Learning</em>, Cambridge University Press, 2025.</li>
+<li>C. E. Shannon, A mathematical theory of communication, <em>Bell System Tech. J.</em> <strong>27</strong> (1948), 379–423 and 623–656.</li>
+<li>The mathlib Community, The Lean mathematical library, <em>Proc. 9th ACM SIGPLAN Int. Conf. on Certified Programs and Proofs</em> (2020), 367–381. Modules <code>Mathlib.InformationTheory.*</code> at revision <code>c3e54ab</code>.</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>
