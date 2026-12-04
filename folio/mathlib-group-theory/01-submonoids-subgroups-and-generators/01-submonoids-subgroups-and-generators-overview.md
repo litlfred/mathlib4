@@ -4,7 +4,7 @@ A group is studied first through the smaller groups inside it. A subgroup is a s
 
 A subgroup is a subset closed under the group operations. The subgroups of a group form a complete lattice, so every subset generates a smallest subgroup containing it.
 
-This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §4.
+This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §4]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 3 threads in turn: [subgroups, centres and centralisers](#sec:01-submonoids-subgroups-and-generators-subgroups), [orders, exponents and generation](#sec:01-submonoids-subgroups-and-generators-orders) and [archimedean groups and the eckmann–hilton argument](#sec:01-submonoids-subgroups-and-generators-archimedean). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

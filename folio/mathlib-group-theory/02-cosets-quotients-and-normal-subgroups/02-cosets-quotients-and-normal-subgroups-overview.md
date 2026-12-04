@@ -4,7 +4,7 @@ A subgroup $H$ of a group $G$ cuts $G$ into cosets $gH$ of equal size, and count
 
 The cosets of a subgroup partition the group, and Lagrange's theorem relates their number, the index, to orders. When the subgroup is normal the cosets themselves form a group, the quotient.
 
-This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §4, nos. 4–7.
+This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §4, nos. 4–7]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 3 threads in turn: [cosets, index and lagrange’s theorem](#sec:02-cosets-quotients-and-normal-subgroups-cosets), [quotients and the isomorphism theorems](#sec:02-cosets-quotients-and-normal-subgroups-quotients) and [congruences on monoids](#sec:02-cosets-quotients-and-normal-subgroups-congruences). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

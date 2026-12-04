@@ -4,7 +4,7 @@ Commutative groups are well understood, so a natural measure of a group's comple
 
 The commutator $[g,h]=ghg^{-1}h^{-1}$ measures how far $g$ and $h$ are from commuting. Iterating commutator subgroups gives the derived and central series, and their termination defines solvable and nilpotent groups.
 
-This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §6.
+This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §6]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [commutators and abelianisation](#sec:03-commutators-solvable-and-nilpotent-groups-commutators) and [solvable and nilpotent groups](#sec:03-commutators-solvable-and-nilpotent-groups-solvable). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

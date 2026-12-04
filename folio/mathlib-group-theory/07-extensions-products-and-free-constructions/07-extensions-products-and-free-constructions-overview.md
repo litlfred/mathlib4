@@ -4,7 +4,7 @@ New groups are built from old ones in a handful of ways. Direct and semidirect p
 
 Groups can be built from smaller ones by direct and semidirect products, extensions, free products and presentations by generators and relations.
 
-This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §6–§7.
+This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §6–§7]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [free groups and presentations](#sec:07-extensions-products-and-free-constructions-free) and [products, coproducts and extensions](#sec:07-extensions-products-and-free-constructions-products). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

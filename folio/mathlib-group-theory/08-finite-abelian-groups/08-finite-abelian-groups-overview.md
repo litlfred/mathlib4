@@ -4,7 +4,7 @@ Finite commutative groups are completely classified: each is a product of cyclic
 
 Every finite abelian group is a direct product of cyclic groups of prime-power order. The chapter proves this structure theorem and related facts on exponents.
 
-This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. VII, §4.
+This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. VII, §4]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows one thread, [structure and duality](#sec:08-finite-abelian-groups-finite-abelian). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

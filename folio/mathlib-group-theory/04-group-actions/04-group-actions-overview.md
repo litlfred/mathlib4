@@ -4,7 +4,7 @@ Groups arise as symmetries, and a group action records how a group moves the poi
 
 A group action lets a group move the points of a set. Orbits, stabilisers and the orbit–stabiliser relation are the basic counting tools, and the class equation follows from them.
 
-This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §5.
+This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §5]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 3 threads in turn: [actions, orbits and stabilisers](#sec:04-group-actions-actions), [equivariant maps and sub-actions](#sec:04-group-actions-equivariant) and [transitivity, primitivity and simplicity criteria](#sec:04-group-actions-primitive). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

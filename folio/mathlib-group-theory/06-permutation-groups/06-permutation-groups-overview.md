@@ -4,7 +4,7 @@ The symmetric group $S_n$ of all permutations of $n$ objects is the universal fi
 
 The permutations of a set form its symmetric group. Each permutation of a finite set factors into disjoint cycles, and the sign is a homomorphism to $\{\pm 1\}$ whose kernel is the alternating group.
 
-This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §5, no. 7.
+This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §5, no. 7]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [permutations, supports and signs](#sec:06-permutation-groups-sign) and [cycles and cycle types](#sec:06-permutation-groups-cycles). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

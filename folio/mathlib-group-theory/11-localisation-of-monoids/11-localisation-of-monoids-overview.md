@@ -4,7 +4,7 @@ The integers are made from the natural numbers by formally adding inverses, and 
 
 Localising a commutative monoid at a submonoid makes its elements invertible in a universal way. It is the monoid-level form of the localisation of rings.
 
-This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre commutative*, chap. I–X (Hermann 1961–65; Masson 1983–98; Springer 2006–07), chap. II, §1.
+This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre commutative* \cite[chap. II, §1]{bourbaki-ac,bourbaki-ca-en}.
 
 It follows 2 threads in turn: [localisation of commutative monoids](#sec:11-localisation-of-monoids-localisation) and [ore localisation](#sec:11-localisation-of-monoids-ore). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

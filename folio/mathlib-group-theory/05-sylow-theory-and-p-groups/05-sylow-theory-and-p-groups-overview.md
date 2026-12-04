@@ -4,7 +4,7 @@ Lagrange's theorem says that the order of a subgroup divides the order of the gr
 
 For a prime $p$ dividing the order of a finite group, Sylow's theorems give the existence, conjugacy and number of maximal $p$-subgroups. The chapter also treats $p$-groups and the transfer homomorphism.
 
-This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §6, no. 6.
+This chapter is part of *Groups (Bourbaki, Algèbre I)*. Its order of subjects follows *Algèbre* \cite[chap. I, §6, no. 6]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [sylow theorems and p-groups](#sec:05-sylow-theory-and-p-groups-sylow) and [transfer, schreier and schur–zassenhaus](#sec:05-sylow-theory-and-p-groups-transfer). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
