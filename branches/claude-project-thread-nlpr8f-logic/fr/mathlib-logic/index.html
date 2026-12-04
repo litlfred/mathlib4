@@ -1,0 +1,1181 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logic</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: normal; font-weight: 600; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-logic/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-logic/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-logic/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-logic/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-logic/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-logic/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-logic/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-26hvgwg71tk.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-26hvgwg71tk"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<h1>Logic</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-logic/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-logic/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-logic/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-logic/index.html" hreflang="fr" lang="fr" aria-current="page">français</a></li><li><a href="../../ru/mathlib-logic/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-logic/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 36 of 112 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<nav class="fa-contents" aria-label="Contents">
+<p class="fa-contents-title"><strong>Contents</strong></p>
+<ol><li><a href="#chap:front-matter">Pages liminaires</a><ol><li><a href="#sec:logic-abstract">Abstract</a></li><li><a href="#sec:introduction">Introduction</a></li></ol></li><li><a href="#chap:01-propositional-logic-and-basic-relations">Relations and rewriting</a><ol><li><a href="#sec:01-propositional-logic-and-basic-relations-overview">Overview</a></li><li><a href="#sec:01-propositional-logic-and-basic-relations-closures">Closures of relations and the Church–Rosser property</a></li><li><a href="#sec:01-propositional-logic-and-basic-relations-pairwise">Pairwise families and symmetric operations</a></li><li><a href="#sec:01-propositional-logic-and-basic-relations-modules">Modules</a></li></ol></li><li><a href="#chap:02-functions">Functions</a><ol><li><a href="#sec:02-functions-overview">Overview</a></li><li><a href="#sec:02-functions-basic-functions">Injections, surjections and inverses</a></li><li><a href="#sec:02-functions-iteration">Iteration and conjugacy</a></li><li><a href="#sec:02-functions-embeddings">Embeddings, coequalizers and fibres</a></li><li><a href="#sec:02-functions-modules">Modules</a></li></ol></li><li><a href="#chap:03-equivalences-between-types">Equivalences between types</a><ol><li><a href="#sec:03-equivalences-between-types-overview">Overview</a></li><li><a href="#sec:03-equivalences-between-types-equiv-core">Equivalences and permutations</a></li><li><a href="#sec:03-equivalences-between-types-type-arithmetic">The arithmetic of types</a></li><li><a href="#sec:03-equivalences-between-types-partial-equiv">Partial equivalences</a></li><li><a href="#sec:03-equivalences-between-types-modules">Modules</a></li></ol></li><li><a href="#chap:04-encodable-and-countable-types">Encodable and countable types</a><ol><li><a href="#sec:04-encodable-and-countable-types-overview">Overview</a></li><li><a href="#sec:04-encodable-and-countable-types-encodings">Encodings and countability</a></li><li><a href="#sec:04-encodable-and-countable-types-modules">Modules</a></li></ol></li><li><a href="#chap:05-size-of-types-universe-levels">Size of types (universe levels)</a><ol><li><a href="#sec:05-size-of-types-universe-levels-overview">Overview</a></li><li><a href="#sec:05-size-of-types-universe-levels-smallness">Small types and their closure properties</a></li><li><a href="#sec:05-size-of-types-universe-levels-modules">Modules</a></li></ol></li><li><a href="#chap:06-g-del-s-incompleteness-and-the-hydra">Gödel’s beta function and the hydra game</a><ol><li><a href="#sec:06-g-del-s-incompleteness-and-the-hydra-overview">Overview</a></li><li><a href="#sec:06-g-del-s-incompleteness-and-the-hydra-beta">Gödel’s beta function</a></li><li><a href="#sec:06-g-del-s-incompleteness-and-the-hydra-hydra-game">The hydra game</a></li><li><a href="#sec:06-g-del-s-incompleteness-and-the-hydra-modules">Modules</a></li></ol></li><li><a href="#chap:logic-back-matter">Open problems and references</a><ol><li><a href="#sec:logic-open-problems">Open problems</a></li><li><a href="#sec:logic-references">References</a></li></ol></li></ol>
+</nav>
+
+<p><a id="chap:front-matter"></a></p>
+<h2>Pages liminaires</h2>
+<p><a id="sec:logic-abstract"></a></p>
+<h3>Abstract</h3>
+<p><a id="prose:logic-abstract"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Abstract.</strong></p>
+<p>This volume is an expository guide to the <code>Logic</code> library of Mathlib, the foundational layer on which the rest of the library rests. It treats relations and the Church–Rosser property, functions and the diagonal argument, equivalences and the arithmetic of types, encodable and countable types, the size of types across universe levels, and two arithmetic results on the way to incompleteness: Gödel's beta function lemma and the termination of hydra games. Each chapter says why its subject matters, states its key results with links to the Lean proofs and works examples by hand. Everything stated as a theorem is proved in Mathlib at revision <code>22d79a1</code>.</p>
+</div>
+<p><a id="sec:introduction"></a></p>
+<h3>Introduction</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Introduction.</strong></p>
+<h2>Motivation</h2>
+<p>Every mathematical library needs a layer below algebra and analysis that says what functions, relations and sizes are. In Mathlib this layer lives in <code>Logic</code>, and it differs from a set-theoretic foundation in instructive ways: two types are compared by equivalences rather than by equality, size is measured relative to universe levels, and the difference between knowing that an encoding exists and having one in hand is visible in the code. The library also contains the diagonal argument in its general form, which explains at once why the power set is larger than the set, why there is no type of all types, and, through Gödel's coding, why arithmetic cannot prove everything true about itself; chapter 6 contains the first steps of that argument.</p>
+<h2>Key results</h2>
+<p>The volume starts with relations and functions and ends at the edge of incompleteness. Chapter 1 proves the <a href="#thm:church-rosser">Church–Rosser theorem</a>, so that <a href="#thm:join-equivalence">joinability is an equivalence</a> for confluent rewriting. Chapter 2 shows that <a href="#thm:bijective-inverse">bijections are exactly the invertible functions</a> and contains the diagonal argument in two forms: <a href="#thm:lawvere">Lawvere's fixed-point theorem</a> and <a href="#thm:cantor">Cantor's theorem</a>. It also shows that <a href="#thm:semiconj-iterate">semiconjugacies pass to iterates</a>.</p>
+<p>Chapter 3 proves the <a href="#thm:exponent-laws">exponent laws for types</a> and gives the explicit equivalence <a href="#thm:nat-sum-nat"><code class="language-math math-inline">\mathbb{N} \oplus \mathbb{N} \simeq \mathbb{N}</code></a>. In chapter 4, <a href="#thm:encode-injective">encodings are injective</a>, <a href="#thm:of-countable">countable types are encodable</a> and <a href="#thm:union-decode">countable unions become unions over <code class="language-math math-inline">\mathbb{N}</code></a>. Chapter 5 shows that <a href="#thm:small-injective">smallness passes along injections</a> and that <a href="#thm:type-not-small">the universe is not small</a>. Chapter 6 proves <a href="#thm:beta-lemma">Gödel's beta function lemma</a> and that <a href="#thm:hydra">every hydra game terminates</a>.</p>
+<h2>How to read this volume</h2>
+<p>Each chapter opens with an overview, then follows its threads one at a time. A thread introduces each definition and result where the story needs it, with a paragraph before saying why it is needed and one after saying what it gives and where it leads, and ends by describing in prose the Mathlib modules that carry it. A table of all the chapter's modules, linked to the Lean documentation, closes the chapter. The <a href="#prose:logic-open-problems">closing chapter</a> lists open problems and references.</p>
+<h2>Connections to other volumes</h2>
+<ul>
+<li><a href="../../en/mathlib-set-theory/index.html#chap:front-matter">Set theory</a>: cardinals compare types by the embeddings and equivalences of chapters 2 and 3, and Cantor's theorem gives <code class="language-math math-inline">\kappa &#x3C; 2^\kappa</code>.</li>
+<li><a href="../../en/mathlib-model-theory/index.html#chap:front-matter">Model theory</a>: first-order languages are counted with the encodings of chapter 4, and arithmetical definability is what the beta function of chapter 6 serves.</li>
+<li><a href="../../en/mathlib-computability/index.html#chap:front-matter">Computability</a>: encodable types carry the computable functions on data, and primitive recursion is the setting of Gödel's coding.</li>
+<li><a href="../../en/mathlib-category-theory/index.html#chap:front-matter">Category theory</a>: smallness of chapter 5 decides which categories have small limits, and Lawvere's fixed-point theorem holds in any cartesian closed category.</li>
+<li><a href="../../en/mathlib-dynamics/index.html#chap:front-matter">Dynamics</a>: iterates and semiconjugacies of chapter 2 are the dynamical systems and factor maps studied there.</li>
+<li><a href="../../en/mathlib-group-theory/index.html#chap:front-matter">Group theory</a>: the Church–Rosser theorem gives normal forms of words in free groups, and permutations of chapter 3 form the symmetric groups.</li>
+<li><a href="../../en/mathlib-measure-theory/index.html#chap:front-matter">Measure theory</a>: countable additivity is extended from sequences to countable families by the reindexing of chapter 4.</li>
+</ul>
+<h2>How this volume is made</h2>
+<p>This volume narrates Mathlib's <code>Logic</code> library at revision <code>22d79a1</code>: 47 modules arranged in 6 chapters.</p>
+<p>The library itself is not changed. The volume is an overlay: each chapter points into the library by module, and each definition names the Mathlib declaration that formalises it, so nothing is re-formalised.</p>
+<p>The chapters follow a structure chosen on purpose rather than the library's directory layout. Bourbaki's <em>Éléments de mathématique</em> is the first source; where it does not cover a subject, an open-access textbook is used, and otherwise best practice. The sources are Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006); The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY); best practice (definitions before use; one subject per chapter).</p>
+<p>The full assignment of modules to chapters, with the source of every heading, is in <a href="https://github.com/litlfred/mathlib4/blob/master/folio/Logic/structure.md"><code>folio/Logic/structure.md</code></a>.</p>
+<p>Mathlib's own curriculum maps (<code>docs/overview.yaml</code>, <code>docs/undergrad.yaml</code>) belong to the Lean documentation and are linked from there; they do not set this volume's structure.</p>
+</div>
+<p><a id="chap:01-propositional-logic-and-basic-relations"></a></p>
+<h2>Relations and rewriting</h2>
+<p><a id="sec:01-propositional-logic-and-basic-relations-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:01-propositional-logic-and-basic-relations-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>A relation on a type is the most general way of comparing its elements, and much of mathematics is about relations built from simpler ones: the reflexive transitive closure of a one-step rewriting rule, the equivalence relation it generates, the lifting of a relation on elements to a relation on functions or lists. The basic question about a rewriting rule is whether its results are independent of the order in which rules are applied. This is the Church–Rosser property, and it is what makes normal forms of words in a free group, of terms in the lambda calculus, or of polynomials modulo a Gröbner basis well defined. The modules of this chapter define closures of relations, joins and the Church–Rosser property, families of pairwise related elements, the transfer of relations along functions, and classes recording that an operation is symmetric or commutative.</p>
+<p><strong>Key results.</strong> <a href="#thm:church-rosser">The Church–Rosser theorem</a>; <a href="#thm:join-equivalence">Joinability is an equivalence</a>.</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. I, §1–§3.</p>
+<p>It follows 2 threads in turn: <a href="#sec:01-propositional-logic-and-basic-relations-closures">closures of relations and the church–rosser property</a> and <a href="#sec:01-propositional-logic-and-basic-relations-pairwise">pairwise families and symmetric operations</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 4 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:01-propositional-logic-and-basic-relations-closures"></a></p>
+<h3>Closures of relations and the Church–Rosser property</h3>
+<p><a id="prose:01-propositional-logic-and-basic-relations-nar-closures-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A rewriting system is a set of objects together with a one-step relation <code class="language-math math-inline">r</code>, such as cancelling a pair of letters in a word or applying a rule to a term. One wants to apply steps in any order and still reach the same result, which is a statement about the reflexive transitive closure <code class="language-math math-inline">r^*</code>.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:church-rosser"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The Church–Rosser theorem.</strong> Let <code class="language-math math-inline">r</code> be a relation on <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">r^*</code> its reflexive transitive closure. Suppose that whenever <code class="language-math math-inline">a \to b</code> and <code class="language-math math-inline">a \to c</code> are single steps of <code class="language-math math-inline">r</code>, there is a <code class="language-math math-inline">d</code> with <code class="language-math math-inline">b \to d</code> in at most one step and <code class="language-math math-inline">c \to^* d</code>. Then <code class="language-math math-inline">r^*</code> is confluent: if <code class="language-math math-inline">a \to^* b</code> and <code class="language-math math-inline">a \to^* c</code>, then <code class="language-math math-inline">b \to^* d</code> and <code class="language-math math-inline">c \to^* d</code> for some <code class="language-math math-inline">d</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Relation.church_rosser</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-propositional-logic-and-basic-relations-nar-closures-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The hypothesis only asks how two single steps from the same object can be reconciled, which is usually a finite check of overlapping rules. The free group is the standard example: two cancellations from one word can always be brought together again.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:free-group-words"></a>
+<span class="fa-block-kind">Exemple</span> <strong>Reducing words in a free group.</strong> Let <code class="language-math math-inline">r</code> be the rewriting rule on words in letters <code class="language-math math-inline">x^{\pm 1}</code> that deletes one adjacent pair <code class="language-math math-inline">x x^{-1}</code> or <code class="language-math math-inline">x^{-1} x</code>. If a word <code class="language-math math-inline">w</code> has two such pairs, deleting either one leaves the other in place when they are disjoint, so one further deletion on each side reaches the same word. When they overlap, as in <code class="language-math math-inline">x x^{-1} x</code>, both deletions give the same word <code class="language-math math-inline">x</code>. So the hypothesis of the Church–Rosser theorem holds, every word has a unique fully reduced form, and two words represent the same element of the free group exactly when their reduced forms agree. Mathlib proves the free group's normal form theorem in this way (<code>FreeGroup.Red.church_rosser</code>).</p>
+</div>
+<p><a id="prose:01-propositional-logic-and-basic-relations-nar-closures-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Some restriction on how the square is closed is necessary. The next example closes every fork, but only by going back through a cycle, and two different normal forms survive; Newman's lemma recovers confluence when the relation terminates.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:local-not-global"></a>
+<span class="fa-block-kind">Exemple</span> <strong>Local confluence is not enough.</strong> The hypothesis of the theorem asks for the square to close with at most one step on one side, and some such restriction is needed. Take four points with <code class="language-math math-inline">a \to b</code>, <code class="language-math math-inline">b \to a</code>, <code class="language-math math-inline">a \to c</code> and <code class="language-math math-inline">b \to d</code>, where <code class="language-math math-inline">c</code> and <code class="language-math math-inline">d</code> have no further steps. Every one-step fork closes after finitely many steps: from <code class="language-math math-inline">a \to b</code> and <code class="language-math math-inline">a \to c</code> one returns <code class="language-math math-inline">b \to a \to c</code>. Yet <code class="language-math math-inline">c</code> and <code class="language-math math-inline">d</code> are distinct normal forms of the same element <code class="language-math math-inline">a</code>. Newman's lemma says that local confluence does imply confluence when the relation terminates, and the cycle between <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> is exactly what this example uses to escape it.</p>
+</div>
+<p><a id="prose:01-propositional-logic-and-basic-relations-nar-closures-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Confluence is what makes the equivalence relation generated by a rewriting system computable: two objects are equivalent exactly when they rewrite to a common object. The following theorem states this in Mathlib's language of joins.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:join-equivalence"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Joinability is an equivalence.</strong> Under the hypothesis of the Church–Rosser theorem, the relation “<code class="language-math math-inline">b</code> and <code class="language-math math-inline">c</code> have a common reduct” is an equivalence relation on <code class="language-math math-inline">\alpha</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Relation.equivalence_join_reflTransGen</code>.</p>
+</div>
+</div>
+<p><a id="prose:01-propositional-logic-and-basic-relations-nar-closures-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>With these two results, deciding equality in a quotient reduces to rewriting both sides and comparing, which is how Mathlib decides equality in free groups. The modules of this thread provide the closures and joins that the statements use.</p>
+</div>
+<p><a id="prose:01-propositional-logic-and-basic-relations-guide-closures"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Relation.html"><code>Relation</code></a> is the module of this chapter that most later work depends on. It defines the reflexive closure <code>ReflGen</code>, the transitive closure <code>TransGen</code> and the reflexive transitive closure <code>ReflTransGen</code> of a relation, as inductive predicates with induction principles from either end, and proves how they compose and how they behave under maps. It defines the join of a relation, the relation of having a common successor, and proves the Church–Rosser theorem and the fact that joinability is then an equivalence; <code>FreeGroup</code> and the word problem for monoids are the main users. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Relator.html"><code>Relator</code></a> lifts relations along functions, <code>LiftFun r s f g</code> meaning that related inputs go to related outputs, the vocabulary of parametricity and of transfer between isomorphic structures.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-functions-basic-functions">injections, surjections and inverses</a>; it draws on the <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volume.</p>
+</div>
+<p><a id="sec:01-propositional-logic-and-basic-relations-pairwise"></a></p>
+<h3>Pairwise families and symmetric operations</h3>
+<p><a id="prose:01-propositional-logic-and-basic-relations-nar-pairwise-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Two further pieces of vocabulary about relations recur throughout the library: a property holding between any two distinct members of a family, and a binary operation whose arguments can be exchanged. The modules of this thread define them.</p>
+</div>
+<p><a id="prose:01-propositional-logic-and-basic-relations-guide-pairwise"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Pairwise.html"><code>Pairwise</code></a> defines the property that a relation holds between any two distinct members of a family, the form in which disjointness of sets and coprimality of integers are usually stated; injectivity is the special case where the relation is inequality of values. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/OpClass.html"><code>OpClass</code></a> introduces three small classes for binary operations: <code>IsSymmOp</code>, for operations whose two arguments can be swapped, and <code>LeftCommutative</code> and <code>RightCommutative</code>, for operations such as an action, where two successive arguments can be swapped. Folds over multisets and finite sets need exactly these properties to be independent of the order of the elements.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-functions-basic-functions">injections, surjections and inverses</a>; it is in turn used by <a href="#sec:03-equivalences-between-types-equiv-core">equivalences and permutations</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volume.</p>
+</div>
+<p><a id="sec:01-propositional-logic-and-basic-relations-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:01-propositional-logic-and-basic-relations-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.OpClass</code></td>
+<td>Typeclasses for commuting heterogeneous operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/OpClass.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Pairwise</code></td>
+<td>Relations holding pairwise</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Pairwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Relation</code></td>
+<td>Relation closures</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Relation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Relator</code></td>
+<td>Relator for functions, pairs, sums, and lists.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Relator.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:02-functions"></a></p>
+<h2>Functions</h2>
+<p><a id="sec:02-functions-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:02-functions-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Functions are the morphisms of the category of types, and the elementary vocabulary of mathematics, injective, surjective, bijective, invertible, iterated, conjugate, is about them. Mathlib's <code>Logic.Function</code> modules prove the facts that every later library uses: that bijections are the functions with two-sided inverses, that an injective function has a left inverse once the axiom of choice is available, that iterates compose as powers do, and that a map intertwining two dynamical systems intertwines their iterates. The same modules contain the diagonal argument, in Lawvere's general form and in Cantor's two special cases, which is the root of the size results of chapters 4 and 5 and of the incompleteness phenomena of chapter 6. Embeddings, coequalizers of pairs of functions and the partition of a set into fibres complete the chapter.</p>
+<p><strong>Key results.</strong> <a href="#thm:bijective-inverse">Bijections are invertible functions</a>; <a href="#thm:left-inverse-invfun">Injective functions have left inverses</a>; <a href="#thm:lawvere">Lawvere’s fixed-point theorem for types</a>; <a href="#thm:cantor">Cantor’s theorem</a>; <a href="#thm:semiconj-iterate">Semiconjugacies pass to iterates</a>.</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. II, §3.</p>
+<p>It follows 3 threads in turn: <a href="#sec:02-functions-basic-functions">injections, surjections and inverses</a>, <a href="#sec:02-functions-iteration">iteration and conjugacy</a> and <a href="#sec:02-functions-embeddings">embeddings, coequalizers and fibres</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 14 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:02-functions-basic-functions"></a></p>
+<h3>Injections, surjections and inverses</h3>
+<p><a id="prose:02-functions-nar-basic-functions-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The most basic properties of a function compare how many inputs it has with how many outputs. A function is injective when it never merges two inputs, and surjective when it reaches every output.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:injective"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#definition" title="Every définition in this document">Définition</a> <strong>injective function.</strong> A map <code class="language-math math-inline">f\colon X\to Y</code> is <dfn class="defterm" id="term-injective">injective function</dfn> if <code class="language-math math-inline">f(x)=f(x')</code> implies <code class="language-math math-inline">x=x'</code>.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Function.Injective#doc"><code>Function.Injective</code></a>.</p>
+</div>
+<p><a id="prose:02-functions-nar-basic-functions-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Injectivity says that a function loses no information, so that its input can be recovered from its output. The dual condition says that no output is missed, so that every output can be traced back to some input.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:surjective"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#definition" title="Every définition in this document">Définition</a> <strong>surjective function.</strong> A map <code class="language-math math-inline">f\colon X\to Y</code> is <dfn class="defterm" id="term-surjective">surjective function</dfn> if every <code class="language-math math-inline">y\in Y</code> is <code class="language-math math-inline">f(x)</code> for some <code class="language-math math-inline">x\in X</code>.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Function.Surjective#doc"><code>Function.Surjective</code></a>.</p>
+</div>
+<p><a id="prose:02-functions-nar-basic-functions-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A function with both properties is a bijection, and in a type theory it is natural to ask for its inverse as a function. The two notions agree: a bijection is exactly a function with a two-sided inverse.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:bijective-inverse"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Bijections are invertible functions.</strong> A function <code class="language-math math-inline">f : \alpha \to \beta</code> is bijective if and only if there is <code class="language-math math-inline">g : \beta \to \alpha</code> with <code class="language-math math-inline">g(f(a)) = a</code> and <code class="language-math math-inline">f(g(b)) = b</code> for all <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Function.bijective_iff_has_inverse</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-functions-nar-basic-functions-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For an injective function alone, only half of the inverse survives, and constructing it requires choosing a preimage for each point in the range. Mathlib makes the choice once, in the function <code>invFun</code>, and proves it is a left inverse.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:left-inverse-invfun"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Injective functions have left inverses.</strong> Let <code class="language-math math-inline">\alpha</code> be nonempty and <code class="language-math math-inline">f : \alpha \to \beta</code> injective. The function <code class="language-math math-inline">\mathrm{invFun}\, f</code>, which sends <code class="language-math math-inline">b</code> to a chosen preimage of <code class="language-math math-inline">b</code> when one exists and to a fixed element of <code class="language-math math-inline">\alpha</code> otherwise, satisfies <code class="language-math math-inline">\mathrm{invFun}\, f\,(f(a)) = a</code> for every <code class="language-math math-inline">a</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Function.leftInverse_invFun</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-functions-nar-basic-functions-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Injections and surjections also measure size, and the most important fact about size is a negative one: some types are too large to be listed by others. All such results go back to a single diagonal argument, which Lawvere stated for any category with function types.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:lawvere"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Lawvere’s fixed-point theorem for types.</strong> If <code class="language-math math-inline">f : \alpha \to (\alpha \to \beta)</code> is surjective, then every function <code class="language-math math-inline">g : \beta \to \beta</code> has a fixed point.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Function.exists_fixed_point_of_surjective</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-functions-nar-basic-functions-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Applied to subsets, which are functions into propositions, Lawvere's theorem gives Cantor's theorem, because negation has no fixed point. It is the reason that the power set of a set is strictly larger than the set.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:cantor"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Cantor’s theorem.</strong> No function <code class="language-math math-inline">f : \alpha \to \mathcal{P}(\alpha)</code> from a type to its power set is surjective. Dually, no function <code class="language-math math-inline">\mathcal{P}(\alpha) \to \alpha</code> is injective (<code>Function.cantor_injective</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Function.cantor_surjective</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-functions-nar-basic-functions-7"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The proof is constructive in the sense that it names, for each function, a set the function misses. The following example computes that set for two simple functions on the natural numbers.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:diagonal"></a>
+<span class="fa-block-kind">Exemple</span> <strong>The diagonal set of natural numbers.</strong> Let <code class="language-math math-inline">f(n) = \{0, 1, \dots, n\}</code>. The diagonal set <code class="language-math math-inline">D = \{n : n \notin f(n)\}</code> is empty, because <code class="language-math math-inline">n \in f(n)</code> for every <code class="language-math math-inline">n</code>, and the empty set is not of the form <code class="language-math math-inline">f(n)</code>. For <code class="language-math math-inline">f(n) = \{k : k &#x3C; n\}</code> instead, every <code class="language-math math-inline">n</code> is missing from <code class="language-math math-inline">f(n)</code>, so <code class="language-math math-inline">D = \mathbb{N}</code>, which is infinite and so again not some <code class="language-math math-inline">f(n)</code>. In both cases the set that the proof constructs is the one the function misses, and the same construction defeats every candidate <code class="language-math math-inline">f</code> at once.</p>
+</div>
+<p><a id="prose:02-functions-nar-basic-functions-8"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Cantor's theorem is the starting point of the comparison of cardinals in the <a href="../../en/mathlib-set-theory/index.html">set theory volume</a>, and in chapter 5 it shows that there is no type of all types. The modules of this thread contain these results.</p>
+</div>
+<p><a id="prose:02-functions-guide-basic-functions"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Defs.html"><code>Function.Defs</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Basic.html"><code>Function.Basic</code></a> define injective, surjective and bijective functions, left and right inverses, and the chosen inverses <code>invFun</code> and <code>surjInv</code>, and prove the elementary facts relating them. They also contain the diagonal argument: Lawvere's fixed-point theorem for types, Cantor's theorem in both forms, and the fact that no type surjects onto a universe above it. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Const.html"><code>Function.Const</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/ULift.html"><code>Function.ULift</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/CompTypeclasses.html"><code>Function.CompTypeclasses</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/OfArity.html"><code>Function.OfArity</code></a> handle constant functions, universe lifting, typeclasses recording that a composite is the identity, and functions of a fixed number of arguments, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/FromTypes.html"><code>Function.FromTypes</code></a> treats functions whose arguments have different types.</p>
+<p>Judging by what these modules import, this part is in turn used by <a href="#sec:01-propositional-logic-and-basic-relations-pairwise">pairwise families and symmetric operations</a>, <a href="#sec:01-propositional-logic-and-basic-relations-closures">closures of relations and the Church–Rosser property</a>, <a href="#sec:02-functions-iteration">iteration and conjugacy</a>; it draws on the <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a>, <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
+</div>
+<p><a id="sec:02-functions-iteration"></a></p>
+<h3>Iteration and conjugacy</h3>
+<p><a id="prose:02-functions-nar-iteration-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A function from a type to itself can be applied repeatedly, and the resulting sequence of iterates is the subject of dynamics. The first question is how iteration interacts with a map relating two such systems.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:semiconj-iterate"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Semiconjugacies pass to iterates.</strong> If <code class="language-math math-inline">f : \alpha \to \beta</code> satisfies <code class="language-math math-inline">f \circ g_a = g_b \circ f</code>, then <code class="language-math math-inline">f \circ g_a^{n} = g_b^{n} \circ f</code> for every <code class="language-math math-inline">n</code>, where <code class="language-math math-inline">g^n</code> is the <code class="language-math math-inline">n</code>-fold iterate.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Function.Semiconj.iterate_right</code>.</p>
+</div>
+</div>
+<p><a id="prose:02-functions-nar-iteration-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A semiconjugacy therefore carries whole orbits of one system to orbits of the other, which lets a complicated system be studied through a simpler one. The doubling map on the circle is the classical example.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:doubling"></a>
+<span class="fa-block-kind">Exemple</span> <strong>Doubling on the circle.</strong> Let <code class="language-math math-inline">p : \mathbb{R} \to \mathbb{R}/\mathbb{Z}</code> be the quotient map, <code class="language-math math-inline">g_a(x) = 2x</code> on <code class="language-math math-inline">\mathbb{R}</code> and <code class="language-math math-inline">g_b(t) = 2t</code> on the circle. Then <code class="language-math math-inline">p \circ g_a = g_b \circ p</code>, so by the theorem <code class="language-math math-inline">p(2^n x) = 2^n p(x)</code> for every <code class="language-math math-inline">n</code>. Taking <code class="language-math math-inline">x = 1/3</code>, the orbit of <code class="language-math math-inline">1/3</code> under doubling on the circle is <code class="language-math math-inline">1/3, 2/3, 1/3, \dots</code>, read off from <code class="language-math math-inline">2^n/3</code> modulo <code class="language-math math-inline">1</code>. This is how the binary expansion of <code class="language-math math-inline">x</code> encodes the orbit of <code class="language-math math-inline">p(x)</code>, the starting point of symbolic dynamics in the dynamics volume.</p>
+</div>
+<p><a id="prose:02-functions-nar-iteration-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Factor maps of this kind organise the <a href="../../en/mathlib-dynamics/index.html">dynamics volume</a>, where they compare flows, shifts and their invariant measures. The modules of this thread define iterates and conjugacies and prove their algebra.</p>
+</div>
+<p><a id="prose:02-functions-guide-iteration"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Iterate.html"><code>Function.Iterate</code></a> defines the <code class="language-math math-inline">n</code>-fold iterate <code class="language-math math-inline">f^{[n]}</code> and proves that iterates add and multiply like powers, that fixed points and invariant functions are preserved, and that injective, surjective and bijective functions have iterates of the same kind. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Conjugate.html"><code>Function.Conjugate</code></a> defines semiconjugacy, <code class="language-math math-inline">f \circ g_a = g_b \circ f</code>, and commuting functions, and the iterate module proves that both pass to iterates. These are the basic objects of the dynamics volume, where a semiconjugacy is a factor map between dynamical systems.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-functions-basic-functions">injections, surjections and inverses</a>; it is in turn used by <a href="#sec:03-equivalences-between-types-equiv-core">equivalences and permutations</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volume.</p>
+</div>
+<p><a id="sec:02-functions-embeddings"></a></p>
+<h3>Embeddings, coequalizers and fibres</h3>
+<p><a id="prose:02-functions-nar-embeddings-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Beyond single functions, the library packages injective functions as embeddings, forms coequalizers of pairs of functions, and splits a domain into fibres. These constructions are used to compare sizes and to build quotients, and the modules of this thread provide them.</p>
+</div>
+<p><a id="prose:02-functions-guide-embeddings"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Embedding/Basic.html"><code>Embedding.Basic</code></a> bundles an injective function as an embedding <code class="language-math math-inline">\alpha \hookrightarrow \beta</code>, the type of morphisms used to compare sizes in the set theory volume, and builds embeddings into sums, products, options and function types; <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Embedding/Set.html"><code>Embedding.Set</code></a> builds embeddings of subsets, unions and images. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Coequalizer.html"><code>Function.Coequalizer</code></a> forms the coequalizer of two functions <code class="language-math math-inline">f, g : \alpha \to \beta</code>, the quotient of <code class="language-math math-inline">\beta</code> by the equivalence relation generated by <code class="language-math math-inline">f(a) \sim g(a)</code>. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/FiberPartition.html"><code>Function.FiberPartition</code></a> partitions the domain of a function into its fibres, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/DependsOn.html"><code>Function.DependsOn</code></a> says that a function of a family depends only on some of its coordinates, the notion behind cylinder sets in measure theory.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-equivalences-between-types-equiv-core">equivalences and permutations</a>; it is in turn used by <a href="#sec:03-equivalences-between-types-equiv-core">equivalences and permutations</a>, <a href="#sec:03-equivalences-between-types-type-arithmetic">the arithmetic of types</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
+</div>
+<p><a id="sec:02-functions-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:02-functions-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.Embedding.Basic</code></td>
+<td>Injective functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Embedding/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Embedding.Set</code></td>
+<td>Interactions between embeddings and sets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Embedding/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Basic</code></td>
+<td>Miscellaneous function constructions and lemmas</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Coequalizer</code></td>
+<td>Coequalizer of a pair of functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Coequalizer.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.CompTypeclasses</code></td>
+<td>Propositional typeclasses on several maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/CompTypeclasses.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Conjugate</code></td>
+<td>Semiconjugate and commuting maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Conjugate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Const</code></td>
+<td>Constant functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Const.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Defs</code></td>
+<td>General operations on functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.DependsOn</code></td>
+<td>Functions depending only on some variables</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/DependsOn.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.FiberPartition</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/FiberPartition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.FromTypes</code></td>
+<td>Function types of a given heterogeneous arity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/FromTypes.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.Iterate</code></td>
+<td>Iterations of a function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/Iterate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.OfArity</code></td>
+<td>Function types of a given arity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/OfArity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Function.ULift</code></td>
+<td><code>ULift</code> and <code>PLift</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Function/ULift.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:03-equivalences-between-types"></a></p>
+<h2>Equivalences between types</h2>
+<p><a id="sec:03-equivalences-between-types-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:03-equivalences-between-types-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>In type theory two types are interchangeable when there is an equivalence between them, a function bundled with a two-sided inverse, and this replaces both equality of sets and bijection of sets in ordinary mathematics. Equivalences carry the arithmetic of types: the sum <code class="language-math math-inline">\alpha \oplus \beta</code>, the product <code class="language-math math-inline">\alpha \times \beta</code> and the function type <code class="language-math math-inline">\alpha \to \beta</code> satisfy the laws of addition, multiplication and exponentiation up to equivalence, which is how cardinal arithmetic is proved in the set theory volume. The modules of this chapter define equivalences and permutations, build them for sums, products, sigma and pi types, options, sets, lists, finite types and natural numbers, and define partial equivalences, which become the charts of manifolds in the geometry volume.</p>
+<p><strong>Key results.</strong> <a href="#thm:exponent-laws">The exponent laws for types</a>; <a href="#thm:nat-sum-nat">Two copies of the natural numbers</a>; <a href="#thm:fin-rotate">The rotation of <code class="language-math math-inline">\mathrm{Fin}\, n</code></a>.</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. II, §3 (bijections).</p>
+<p>It follows 3 threads in turn: <a href="#sec:03-equivalences-between-types-equiv-core">equivalences and permutations</a>, <a href="#sec:03-equivalences-between-types-type-arithmetic">the arithmetic of types</a> and <a href="#sec:03-equivalences-between-types-partial-equiv">partial equivalences</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 20 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:03-equivalences-between-types-equiv-core"></a></p>
+<h3>Equivalences and permutations</h3>
+<p><a id="prose:03-equivalences-between-types-nar-equiv-core-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>In type theory one rarely asks whether two types are equal, because equality of types is too strong to be useful. One asks instead for an equivalence, a function together with an inverse, and treats equivalent types as interchangeable.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:equiv"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#definition" title="Every définition in this document">Définition</a> <strong>equivalence of types.</strong> An <dfn class="defterm" id="term-equiv">equivalence of types</dfn> <code class="language-math math-inline">X\simeq Y</code> is a pair of maps <code class="language-math math-inline">f\colon X\to Y</code> and <code class="language-math math-inline">g\colon Y\to X</code> that are inverse to each other.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Equiv#doc"><code>Equiv</code></a>.</p>
+</div>
+<p><a id="prose:03-equivalences-between-types-nar-equiv-core-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The self-equivalences of a type form its permutation group, and conjugating by an equivalence transports structure from one type to another. The modules of this thread set up equivalences and permutations and their basic operations.</p>
+</div>
+<p><a id="prose:03-equivalences-between-types-guide-equiv-core"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Defs.html"><code>Equiv.Defs</code></a> defines an equivalence as a function bundled with its two-sided inverse, the permutations of a type as its self-equivalences, and the operations of composition, inversion and conjugation, <code>equivCongr</code> and <code>permCongr</code>. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Basic.html"><code>Equiv.Basic</code></a> collects the constructions that are used everywhere: swaps, subtypes, quotients, and equivalences of function types. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Embedding.html"><code>Equiv.Embedding</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Functor.html"><code>Equiv.Functor</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Pairwise.html"><code>Equiv.Pairwise</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Bool.html"><code>Equiv.Bool</code></a> transfer equivalences along embeddings and functors, relate them to pairwise properties and treat the Booleans.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-equivalences-between-types-type-arithmetic">the arithmetic of types</a>, <a href="#sec:02-functions-iteration">iteration and conjugacy</a>, <a href="#sec:02-functions-embeddings">embeddings, coequalizers and fibres</a>, <a href="#sec:01-propositional-logic-and-basic-relations-pairwise">pairwise families and symmetric operations</a>; it is in turn used by <a href="#sec:02-functions-embeddings">embeddings, coequalizers and fibres</a>, <a href="#sec:03-equivalences-between-types-type-arithmetic">the arithmetic of types</a>, <a href="#sec:05-size-of-types-universe-levels-smallness">small types and their closure properties</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
+</div>
+<p><a id="sec:03-equivalences-between-types-type-arithmetic"></a></p>
+<h3>The arithmetic of types</h3>
+<p><a id="prose:03-equivalences-between-types-nar-type-arithmetic-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Sums, products and function types behave like addition, multiplication and exponentiation, and equivalences make this precise. The exponent laws are the least obvious of these identities and the most useful.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:exponent-laws"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The exponent laws for types.</strong> For types <code class="language-math math-inline">\alpha, \beta, \gamma</code> there are equivalences <code class="language-math math-inline">(\alpha \oplus \beta \to \gamma) \simeq (\alpha \to \gamma) \times (\beta \to \gamma)</code> and <code class="language-math math-inline">(\alpha \times \beta \to \gamma) \simeq (\alpha \to \beta \to \gamma)</code> (<code>Equiv.curry</code>), the laws <code class="language-math math-inline">\gamma^{\alpha + \beta} = \gamma^\alpha \gamma^\beta</code> and <code class="language-math math-inline">\gamma^{\alpha\beta} = (\gamma^\beta)^\alpha</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Equiv.sumArrowEquivProdArrow</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-equivalences-between-types-nar-type-arithmetic-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>With <code class="language-math math-inline">\mathrm{Bool}</code> in the role of the number two, the exponent law identifies functions out of <code class="language-math math-inline">\mathrm{Bool}</code> with pairs, as the following example works out.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:bool-arrow"></a>
+<span class="fa-block-kind">Exemple</span> <strong>Functions out of the Booleans.</strong> Since <code class="language-math math-inline">\mathrm{Bool} \simeq 1 \oplus 1</code>, the exponent law gives <code class="language-math math-inline">(\mathrm{Bool} \to \alpha) \simeq (1 \to \alpha) \times (1 \to \alpha) \simeq \alpha \times \alpha</code>, sending <code class="language-math math-inline">f</code> to <code class="language-math math-inline">(f(\mathrm{false}), f(\mathrm{true}))</code>. Mathlib records it as <code>Equiv.boolArrowEquivProd</code>. For <code class="language-math math-inline">\alpha = \mathrm{Bool}</code> it counts the four functions <code class="language-math math-inline">\mathrm{Bool} \to \mathrm{Bool}</code>: the two constants, the identity and negation.</p>
+</div>
+<p><a id="prose:03-equivalences-between-types-nar-type-arithmetic-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>For infinite types the arithmetic differs from that of numbers, because a type can be equivalent to its own double. The natural numbers are the basic instance, and Mathlib gives the equivalence explicitly rather than by choice.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:nat-sum-nat"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Two copies of the natural numbers.</strong> The equivalence <code class="language-math math-inline">\mathbb{N} \oplus \mathbb{N} \simeq \mathbb{N}</code> of Mathlib sends the left copy <code class="language-math math-inline">n</code> to <code class="language-math math-inline">2n</code> and the right copy <code class="language-math math-inline">n</code> to <code class="language-math math-inline">2n + 1</code>. Composing with <code class="language-math math-inline">\mathbb{Z} \simeq \mathbb{N} \oplus \mathbb{N}</code> gives an equivalence <code class="language-math math-inline">\mathbb{Z} \simeq \mathbb{N}</code> (<code>Equiv.intEquivNat</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Equiv.natSumNatEquivNat_apply</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-equivalences-between-types-nar-type-arithmetic-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The same interleaving lists the integers in a single sequence, which is the reason that the integers are countable. The next example computes a few positions in the listing.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:integers"></a>
+<span class="fa-block-kind">Exemple</span> <strong>Listing the integers.</strong> The equivalence <code class="language-math math-inline">\mathbb{Z} \simeq \mathbb{N}</code> lists the integers as <code class="language-math math-inline">0, -1, 1, -2, 2, \dots</code>: a nonnegative integer <code class="language-math math-inline">n</code> goes to <code class="language-math math-inline">2n</code> and a negative integer <code class="language-math math-inline">-(n+1)</code> goes to <code class="language-math math-inline">2n + 1</code>. So <code class="language-math math-inline">3 \mapsto 6</code> and <code class="language-math math-inline">-3 \mapsto 5</code>. This explicit listing is what makes <code class="language-math math-inline">\mathbb{Z}</code> encodable in chapter 4 without any choice.</p>
+</div>
+<p><a id="prose:03-equivalences-between-types-nar-type-arithmetic-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Finite types have their own permutations, of which the most basic is the cyclic rotation of <code class="language-math math-inline">\{0, \dots, n-1\}</code>. It is used to reindex tuples and to relate appending an element at the end with inserting it at the front.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:fin-rotate"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The rotation of <code class="language-math math-inline">\mathrm{Fin}\, n</code>.</strong> The permutation <code class="language-math math-inline">\mathrm{finRotate}\, n</code> of <code class="language-math math-inline">\{0, \dots, n-1\}</code> sends <code class="language-math math-inline">k</code> to <code class="language-math math-inline">k + 1</code> for <code class="language-math math-inline">k + 1 &#x3C; n</code> and sends <code class="language-math math-inline">n - 1</code> to <code class="language-math math-inline">0</code> (<code>finRotate_last</code>); it is an <code class="language-math math-inline">n</code>-cycle.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>finRotate_of_lt</code>.</p>
+</div>
+</div>
+<p><a id="prose:03-equivalences-between-types-nar-type-arithmetic-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>These equivalences are the identities behind cardinal arithmetic in the <a href="../../en/mathlib-set-theory/index.html">set theory volume</a> and behind the encodings of chapter 4. The modules of this thread provide them for every standard type constructor.</p>
+</div>
+<p><a id="prose:03-equivalences-between-types-guide-type-arithmetic"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Sum.html"><code>Equiv.Sum</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Prod.html"><code>Equiv.Prod</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Sigma.html"><code>Equiv.Sigma</code></a> prove the commutative semiring laws of <code class="language-math math-inline">\oplus</code> and <code class="language-math math-inline">\times</code> up to equivalence and the exponent laws for function types, and extend them to dependent sums. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Option.html"><code>Equiv.Option</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Set.html"><code>Equiv.Set</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/List.html"><code>Equiv.List</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Multiset.html"><code>Equiv.Multiset</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Finset.html"><code>Equiv.Finset</code></a>, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Array.html"><code>Equiv.Array</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Fintype.html"><code>Equiv.Fintype</code></a> give equivalences for the standard type constructors and for finite types, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Nat.html"><code>Equiv.Nat</code></a> gives the explicit equivalences <code class="language-math math-inline">\mathbb{N} \oplus \mathbb{N} \simeq \mathbb{N}</code>, <code class="language-math math-inline">\mathrm{Bool} \times \mathbb{N} \simeq \mathbb{N}</code> and <code class="language-math math-inline">\mathbb{Z} \simeq \mathbb{N}</code>. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Fin/Basic.html"><code>Equiv.Fin.Basic</code></a> and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Fin/Rotate.html"><code>Equiv.Fin.Rotate</code></a> decompose and rotate <code class="language-math math-inline">\mathrm{Fin}\,n</code>.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:02-functions-embeddings">embeddings, coequalizers and fibres</a>, <a href="#sec:03-equivalences-between-types-equiv-core">equivalences and permutations</a>; it is in turn used by <a href="#sec:03-equivalences-between-types-equiv-core">equivalences and permutations</a>, <a href="#sec:04-encodable-and-countable-types-encodings">encodings and countability</a>, <a href="#sec:05-size-of-types-universe-levels-smallness">small types and their closure properties</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-algebra/index.html#chap:front-matter">Algebra</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
+</div>
+<p><a id="sec:03-equivalences-between-types-partial-equiv"></a></p>
+<h3>Partial equivalences</h3>
+<p><a id="prose:03-equivalences-between-types-nar-partial-equiv-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>An equivalence between parts of two types, rather than the whole types, is a partial equivalence. It is the set-theoretic skeleton of a chart in geometry, and the module of this thread defines it.</p>
+</div>
+<p><a id="prose:03-equivalences-between-types-guide-partial-equiv"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/PartialEquiv.html"><code>Equiv.PartialEquiv</code></a> defines a partial equivalence between <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">\beta</code>: a pair of functions inverse to each other between a source subset of <code class="language-math math-inline">\alpha</code> and a target subset of <code class="language-math math-inline">\beta</code>. They compose, restrict and form products, and their equivalence classes up to agreement on the source form a groupoid. The topology volume upgrades them to partial homeomorphisms, and the geometry volume uses those as the charts of a manifold.</p>
+<p>Judging by what these modules import, this part draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volume.</p>
+</div>
+<p><a id="sec:03-equivalences-between-types-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:03-equivalences-between-types-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Array</code></td>
+<td>Equivalences involving <code>Array</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Array.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Basic</code></td>
+<td>Equivalence between types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Bool</code></td>
+<td>Equivalences involving <code>Bool</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Bool.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Defs</code></td>
+<td>Equivalence between types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Embedding</code></td>
+<td>Equivalences on embeddings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Embedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Fin.Basic</code></td>
+<td>Equivalences for <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Fin/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Fin.Rotate</code></td>
+<td>Cyclic permutations on <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Fin/Rotate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Finset</code></td>
+<td><code>Encodable</code> and <code>Denumerable</code> instances for <code>Finset</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Fintype</code></td>
+<td>Equivalence between fintypes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Fintype.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Functor</code></td>
+<td>Functor and bifunctors can be applied to <code>Equiv</code>s.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Functor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.List</code></td>
+<td>Equivalences involving <code>List</code>-like types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Multiset</code></td>
+<td><code>Encodable</code> and <code>Denumerable</code> instances for <code>Multiset</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Multiset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Nat</code></td>
+<td>Equivalences involving <code>ℕ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Nat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Option</code></td>
+<td>Equivalences for <code>Option α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Option.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Pairwise</code></td>
+<td>Interaction of equivalences with <code>Pairwise</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Pairwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.PartialEquiv</code></td>
+<td>Partial equivalences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/PartialEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Prod</code></td>
+<td>Equivalence between product types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Set</code></td>
+<td>Equivalences and sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Sigma</code></td>
+<td>Equivalences and sigma types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Equiv.Sum</code></td>
+<td>Equivalence between sum types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Equiv/Sum.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:04-encodable-and-countable-types"></a></p>
+<h2>Encodable and countable types</h2>
+<p><a id="sec:04-encodable-and-countable-types-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:04-encodable-and-countable-types-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>A countable type is one that injects into the natural numbers, and an encodable type is one equipped with a specific injection together with a partial inverse that decodes it. The distinction matters in a constructive setting: an encoding lets one search through a type, decide equality and choose elements computably, while countability only asserts that an encoding exists. Encodable types are used to define computable functions on structured data in the computability volume and to turn countable unions into unions indexed by <code class="language-math math-inline">\mathbb{N}</code> in measure theory. The modules of this chapter define encodings, build them for options, sums, products, lists, vectors and finite function types, and relate them to countability.</p>
+<p><strong>Key results.</strong> <a href="#thm:encode-injective">Encodings are injective</a>; <a href="#thm:of-countable">Countable types are encodable</a>; <a href="#thm:sum-encoding">Encoding a sum</a>; <a href="#thm:union-decode">Countable unions as unions over <code class="language-math math-inline">\mathbb{N}</code></a>.</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §6.</p>
+<p>It follows one thread, <a href="#sec:04-encodable-and-countable-types-encodings">encodings and countability</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 3 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:04-encodable-and-countable-types-encodings"></a></p>
+<h3>Encodings and countability</h3>
+<p><a id="prose:04-encodable-and-countable-types-nar-encodings-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A type is countable when its elements can be listed by natural numbers, possibly with repetitions or gaps. Mathlib states this as the existence of an injection into <code class="language-math math-inline">\mathbb{N}</code>, without specifying one.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:countable"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#definition" title="Every définition in this document">Définition</a> <strong>countable type.</strong> A type is <dfn class="defterm" id="term-countable">countable type</dfn> if it admits an injective map into the natural numbers.</p>
+<p>In Mathlib: <a href="https://leanprover-community.github.io/mathlib4_docs/find/?pattern=Countable#doc"><code>Countable</code></a>.</p>
+</div>
+<p><a id="prose:04-encodable-and-countable-types-nar-encodings-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Many uses need a specific listing that can be computed and inverted, such as enumerating the elements of a type to search for one with a given property. An encodable type carries such a listing, and its encoding is automatically injective.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:encode-injective"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Encodings are injective.</strong> For an encodable type <code class="language-math math-inline">\alpha</code>, the encoding <code class="language-math math-inline">\mathrm{encode} : \alpha \to \mathbb{N}</code> is injective, so in particular <code class="language-math math-inline">\alpha</code> is countable.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Encodable.encode_injective</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-encodable-and-countable-types-nar-encodings-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Encodings are built type by type from those of simpler types. The encoding of optional values shows the pattern on the smallest example, by reserving one code for the missing value.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:option-encoding"></a>
+<span class="fa-block-kind">Exemple</span> <strong>Encoding optional values.</strong> The encoding of <code class="language-math math-inline">\mathrm{Option}\, \alpha</code> sends <code class="language-math math-inline">\mathrm{none}</code> to <code class="language-math math-inline">0</code> and <code class="language-math math-inline">\mathrm{some}\, a</code> to <code class="language-math math-inline">\mathrm{encode}(a) + 1</code>. With <code class="language-math math-inline">\alpha = \mathbb{N}</code> this is the bijection <code class="language-math math-inline">\mathrm{Option}\, \mathbb{N} \simeq \mathbb{N}</code> that shifts everything up by one, Hilbert's hotel in miniature, and decoding <code class="language-math math-inline">0</code> returns <code class="language-math math-inline">\mathrm{none}</code> while decoding <code class="language-math math-inline">5</code> returns <code class="language-math math-inline">\mathrm{some}\, 4</code>.</p>
+</div>
+<p><a id="prose:04-encodable-and-countable-types-nar-encodings-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Every encodable type is countable, and the converse holds as soon as one is willing to choose the encoding. The resulting encoding cannot be computed, which is why Mathlib keeps the two notions apart.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:of-countable"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Countable types are encodable.</strong> Every countable type has an encoding. The encoding is chosen, not computed, so the statement is a definition marked noncomputable.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Encodable.ofCountable</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-encodable-and-countable-types-nar-encodings-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Sums are encoded by the interleaving that chapter 3 used to show <code class="language-math math-inline">\mathbb{N} \oplus \mathbb{N} \simeq \mathbb{N}</code>. The same pattern, with Cantor's pairing function in place of interleaving, encodes products and lists.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:sum-encoding"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Encoding a sum.</strong> The encoding of <code class="language-math math-inline">\alpha \oplus \beta</code> interleaves the encodings of the summands: <code class="language-math math-inline">\mathrm{encode}(\mathrm{inl}\, a) = 2\, \mathrm{encode}(a)</code> and <code class="language-math math-inline">\mathrm{encode}(\mathrm{inr}\, b) = 2\, \mathrm{encode}(b) + 1</code> (<code>Encodable.encode_inr</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Encodable.encode_inl</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-encodable-and-countable-types-nar-encodings-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>In analysis the main use of encodability is to turn a family indexed by a countable type into a sequence. Decoding each natural number gives at most one index, so unions and sums over the family become unions and sums over <code class="language-math math-inline">\mathbb{N}</code>.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:union-decode"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Countable unions as unions over <code class="language-math math-inline">\mathbb{N}</code>.</strong> For an encodable type <code class="language-math math-inline">\beta</code> and sets <code class="language-math math-inline">f(b)</code>, the union <code class="language-math math-inline">\bigcup_{n \in \mathbb{N}} \bigcup_{b \in \mathrm{decode}_2(n)} f(b)</code> equals <code class="language-math math-inline">\bigcup_{b} f(b)</code>, and the reindexed family is pairwise disjoint when the original one is.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Encodable.iUnion_decode₂</code>.</p>
+</div>
+</div>
+<p><a id="prose:04-encodable-and-countable-types-nar-encodings-7"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>This reindexing is invisible in textbooks, which simply enumerate the countable index set, but a formal proof must carry it out. The next example shows where measure theory needs it.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:measure-union"></a>
+<span class="fa-block-kind">Exemple</span> <strong>Countable additivity over an encodable index.</strong> Measure theory states countable additivity for sequences, families indexed by <code class="language-math math-inline">\mathbb{N}</code>. For disjoint measurable sets <code class="language-math math-inline">f(b)</code> indexed by an encodable type such as <code class="language-math math-inline">\mathbb{Q}</code>, the theorem rewrites <code class="language-math math-inline">\bigcup_b f(b)</code> as a disjoint union over <code class="language-math math-inline">n \in \mathbb{N}</code>, where most terms may be empty. Additivity for sequences then gives <code class="language-math math-inline">\mu(\bigcup_b f(b)) = \sum_b \mu(f(b))</code>. Mathlib uses exactly this rewriting when it extends countable additivity from sequences to countable index types in the construction of outer measures (<code>MeasureTheory.extend_iUnion</code>).</p>
+</div>
+<p><a id="prose:04-encodable-and-countable-types-nar-encodings-8"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Encodable types are also the setting of computable functions on data in the computability volume, and countability is the hypothesis of most results in the <a href="../../en/mathlib-measure-theory/index.html">measure theory volume</a>. The modules of this thread build the encodings.</p>
+</div>
+<p><a id="prose:04-encodable-and-countable-types-guide-encodings"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Encodable/Basic.html"><code>Encodable.Basic</code></a> defines an encodable type as one with an injection into <code class="language-math math-inline">\mathbb{N}</code> and a partial inverse <code class="language-math math-inline">\mathbb{N} \to \mathrm{Option}\,\alpha</code>, proves that encodable types are countable and that countable types have noncomputable encodings, and builds encodings for options, sums, products, subtypes, Booleans and quotients. It also derives decidable equality and a computable choice function for decidable predicates on an encodable type. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Encodable/Pi.html"><code>Encodable.Pi</code></a> encodes vectors and functions out of finite types, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Encodable/Lattice.html"><code>Encodable.Lattice</code></a> rewrites unions and suprema over an encodable index as unions over <code class="language-math math-inline">\mathbb{N}</code>, which is how measure theory passes from sequences to countable families.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-equivalences-between-types-type-arithmetic">the arithmetic of types</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-basic/index.html#chap:front-matter">Basic</a> volumes.</p>
+</div>
+<p><a id="sec:04-encodable-and-countable-types-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:04-encodable-and-countable-types-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.Encodable.Basic</code></td>
+<td>Encodable types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Encodable/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Encodable.Lattice</code></td>
+<td>Lattice operations on encodable types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Encodable/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Encodable.Pi</code></td>
+<td>Encodability of Pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Encodable/Pi.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:05-size-of-types-universe-levels"></a></p>
+<h2>Size of types (universe levels)</h2>
+<p><a id="sec:05-size-of-types-universe-levels-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:05-size-of-types-universe-levels-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>Lean arranges types in a hierarchy of universes, <code class="language-math math-inline">\mathrm{Type}\,0 : \mathrm{Type}\,1 : \mathrm{Type}\,2 : \cdots</code>, so that no type contains itself. A type living in a large universe may still be small, meaning equivalent to a type in a lower universe, and smallness is what lets constructions that quantify over a type, such as products indexed by it, land in the universe one wants. In category theory it is the condition for a category to have small limits or for a presheaf category to be well behaved, and in set theory it underlies the construction of models of ZFC. The modules of this chapter define smallness and the chosen small model <code class="language-math math-inline">\mathrm{Shrink}\,\alpha</code>, show that it is preserved by subtypes, images, sums, products, lists and sets, and prove that the universe itself is never small.</p>
+<p><strong>Key results.</strong> <a href="#thm:small-injective">Smallness passes along injections</a>; <a href="#thm:small-list">Lists of small types are small</a>; <a href="#thm:type-not-small">The universe is not small</a>.</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows best practice (definitions before use; one subject per chapter).</p>
+<p>It follows one thread, <a href="#sec:05-size-of-types-universe-levels-smallness">small types and their closure properties</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 4 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:05-size-of-types-universe-levels-smallness"></a></p>
+<h3>Small types and their closure properties</h3>
+<p><a id="prose:05-size-of-types-universe-levels-nar-smallness-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Lean's universes keep every type from containing itself, but they also mean that two types can have the same size while living at different levels. Smallness records that a type is equivalent to one at a lower level, and its basic property is that it passes to subtypes.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:small-injective"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Smallness passes along injections.</strong> If <code class="language-math math-inline">f : \alpha \to \beta</code> is injective and <code class="language-math math-inline">\beta</code> is <code class="language-math math-inline">u</code>-small, then <code class="language-math math-inline">\alpha</code> is <code class="language-math math-inline">u</code>-small. Dually, the image of a <code class="language-math math-inline">u</code>-small type under any function is <code class="language-math math-inline">u</code>-small (<code>small_of_surjective</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>small_of_injective</code>.</p>
+</div>
+</div>
+<p><a id="prose:05-size-of-types-universe-levels-nar-smallness-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>In practice smallness is used to replace a type by an equivalent one in the universe a construction requires. The following example does this for the sets of a lifted copy of the natural numbers.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:shrink-sets"></a>
+<span class="fa-block-kind">Exemple</span> <strong>Sets of a small type.</strong> Let <code class="language-math math-inline">\alpha : \mathrm{Type}\,1</code> be equivalent to <code class="language-math math-inline">\mathbb{N}</code>, for instance <code class="language-math math-inline">\mathrm{ULift}\,\mathbb{N}</code>. Then <code class="language-math math-inline">\alpha</code> is <code class="language-math math-inline">0</code>-small, and so is <code class="language-math math-inline">\mathrm{Set}\,\alpha</code>, since it is equivalent to <code class="language-math math-inline">\mathrm{Set}\,\mathbb{N} = \mathbb{N} \to \mathrm{Prop}</code>. The chosen model <code class="language-math math-inline">\mathrm{Shrink}\,(\mathrm{Set}\,\alpha)</code> is a type in <code class="language-math math-inline">\mathrm{Type}\,0</code> with an equivalence to <code class="language-math math-inline">\mathrm{Set}\,\alpha</code>, and category-theoretic constructions over <code class="language-math math-inline">\alpha</code> can use it in place of <code class="language-math math-inline">\mathrm{Set}\,\alpha</code>.</p>
+</div>
+<p><a id="prose:05-size-of-types-universe-levels-nar-smallness-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Smallness is preserved by the usual type constructors, and lists are the case that shows why: a list is a finite tuple of unbounded length, so it combines a sum over <code class="language-math math-inline">\mathbb{N}</code> with finite products.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:small-list"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Lists of small types are small.</strong> If <code class="language-math math-inline">\alpha</code> is <code class="language-math math-inline">u</code>-small, so is the type <code class="language-math math-inline">\mathrm{List}\,\alpha</code> of finite lists, and so are vectors of each fixed length (<code>smallVector</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>smallList</code>.</p>
+</div>
+</div>
+<p><a id="prose:05-size-of-types-universe-levels-nar-smallness-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Not everything is small. The diagonal argument of chapter 2 shows that a universe is never small in itself, which is the formal reason that Lean needs a hierarchy of universes at all.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:type-not-small"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The universe is not small.</strong> The type <code class="language-math math-inline">\mathrm{Type}\,(\max u\, v)</code> is not <code class="language-math math-inline">u</code>-small. More precisely, no function <code class="language-math math-inline">\alpha \to \mathrm{Type}\,(\max u\, v)</code> from a type in universe <code class="language-math math-inline">u</code> is surjective (<code>Function.not_surjective_Type</code>).</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>not_small_type</code>.</p>
+</div>
+</div>
+<p><a id="prose:05-size-of-types-universe-levels-nar-smallness-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>This theorem is Girard's paradox seen through Cantor's theorem. It also explains a distinction that runs through category theory, between categories whose objects form a small type and those whose objects do not.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:girard"></a>
+<span class="fa-block-kind">Exemple</span> <strong>Why a type of all types is impossible.</strong> If <code class="language-math math-inline">\mathrm{Type}</code> were a type in <code class="language-math math-inline">\mathrm{Type}</code>, the theorem would apply with <code class="language-math math-inline">u = v</code> and give a contradiction, which is Girard's paradox in Cantor's form. Lean avoids it by placing <code class="language-math math-inline">\mathrm{Type}\,u</code> in <code class="language-math math-inline">\mathrm{Type}\,(u+1)</code>. The same argument shows that the category of all <code class="language-math math-inline">u</code>-small sets is not itself <code class="language-math math-inline">u</code>-small, which is why category theory distinguishes small and large categories.</p>
+</div>
+<p><a id="prose:05-size-of-types-universe-levels-nar-smallness-6"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Small and essentially small categories, and limits indexed by small categories, are the main users of this chapter in the <a href="../../en/mathlib-category-theory/index.html">category theory volume</a>. The modules of this thread define smallness and prove its closure properties.</p>
+</div>
+<p><a id="prose:05-size-of-types-universe-levels-guide-smallness"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/Defs.html"><code>Small.Defs</code></a> defines <code>Small.{u} α</code> to mean that <code class="language-math math-inline">\alpha</code> is equivalent to a type in universe <code class="language-math math-inline">u</code>, chooses such a type <code>Shrink α</code> with an equivalence <code>equivShrink</code>, and proves that every type is small in its own and in higher universes and that no universe is small in itself. <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/Basic.html"><code>Small.Basic</code></a> shows that smallness is inherited by injective preimages and surjective images, <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/Set.html"><code>Small.Set</code></a> treats subsets, unions and intersections, and <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/List.html"><code>Small.List</code></a> lists and vectors. The category theory volume uses smallness to state that a category has small limits and to define essentially small categories.</p>
+<p>Judging by what these modules import, this part rests on <a href="#sec:03-equivalences-between-types-type-arithmetic">the arithmetic of types</a>, <a href="#sec:03-equivalences-between-types-equiv-core">equivalences and permutations</a>; it draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a> volume.</p>
+</div>
+<p><a id="sec:05-size-of-types-universe-levels-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:05-size-of-types-universe-levels-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.Small.Basic</code></td>
+<td>Instances and theorems for <code>Small</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Small.Defs</code></td>
+<td>Small types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Small.List</code></td>
+<td>Instances for <code>Small (List α)</code> and <code>Small (Vector α)</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Small.Set</code></td>
+<td>Results about <code>Small</code> on coerced sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Small/Set.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:06-g-del-s-incompleteness-and-the-hydra"></a></p>
+<h2>Gödel’s beta function and the hydra game</h2>
+<p><a id="sec:06-g-del-s-incompleteness-and-the-hydra-overview"></a></p>
+<h3>Overview</h3>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-overview"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Overview.</strong></p>
+<p>This chapter gathers two results about arithmetic that are stepping stones to the limits of formal proof. Gödel's incompleteness theorem needs a way to speak about finite sequences of natural numbers using only addition and multiplication, and Gödel's beta function provides it by the Chinese remainder theorem; Mathlib proves the beta function lemma as a step towards formalising the theorem. The hydra game of Kirby and Paris is a game that always terminates although Peano arithmetic cannot prove that it does; Mathlib proves termination for the version in which cut heads regrow with smaller labels, as the well-foundedness of a relation on multisets. Both modules are short, and both point to larger formalisations not yet in the library.</p>
+<p><strong>Key results.</strong> <a href="#thm:coprime-moduli">The coprime moduli of the beta function</a>; <a href="#thm:beta-lemma">Gödel’s beta function lemma</a>; <a href="#thm:hydra">Every hydra game terminates</a>.</p>
+<p>This chapter is part of <em>Formal language and logic</em>. Its order of subjects follows The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY), Part "Incompleteness".</p>
+<p>It follows 2 threads in turn: <a href="#sec:06-g-del-s-incompleteness-and-the-hydra-beta">gödel’s beta function</a> and <a href="#sec:06-g-del-s-incompleteness-and-the-hydra-hydra-game">the hydra game</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 2 modules of <code>Mathlib.Logic</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+</div>
+<p><a id="sec:06-g-del-s-incompleteness-and-the-hydra-beta"></a></p>
+<h3>Gödel’s beta function</h3>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-nar-beta-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>To speak about computations inside arithmetic, Gödel needed to quantify over finite sequences of numbers using a language with only addition and multiplication. His solution codes a sequence by remainders modulo pairwise coprime numbers, and the first step is choosing those numbers.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:coprime-moduli"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>The coprime moduli of the beta function.</strong> If <code class="language-math math-inline">m - n</code> divides <code class="language-math math-inline">a</code>, then <code class="language-math math-inline">n a + 1</code> and <code class="language-math math-inline">m a + 1</code> are coprime.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Nat.coprime_mul_succ</code>.</p>
+</div>
+</div>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-nar-beta-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>With moduli of the form <code class="language-math math-inline">(i + 1) d + 1</code> for a suitable factorial <code class="language-math math-inline">d</code>, the Chinese remainder theorem produces one number whose remainders are the entries of the sequence. This is the beta function lemma.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:beta-lemma"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Gödel’s beta function lemma.</strong> Let <code class="language-math math-inline">\beta(n, i) = c \bmod ((i + 1) d + 1)</code>, where <code class="language-math math-inline">n</code> codes the pair <code class="language-math math-inline">(c, d)</code>. For every finite list <code class="language-math math-inline">l_0, \dots, l_{k-1}</code> of natural numbers there is <code class="language-math math-inline">n</code> with <code class="language-math math-inline">\beta(n, i) = l_i</code> for all <code class="language-math math-inline">i &#x3C; k</code>.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>Nat.beta_unbeta_coe</code>.</p>
+</div>
+</div>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-nar-beta-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The lemma is an existence statement, but Mathlib's proof also constructs the code. The example below follows the construction on a list of three numbers.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:beta-code"></a>
+<span class="fa-block-kind">Exemple</span> <strong>Coding the list <code class="language-math math-inline">(2, 0, 1)</code>.</strong> For the list <code class="language-math math-inline">(2, 0, 1)</code>, of length <code class="language-math math-inline">3</code> and largest entry <code class="language-math math-inline">2</code>, Mathlib takes <code class="language-math math-inline">s = \max(3, 2) + 1 = 4</code>, so <code class="language-math math-inline">d = 4! = 24</code> and the moduli are <code class="language-math math-inline">25</code>, <code class="language-math math-inline">49</code> and <code class="language-math math-inline">73</code>, pairwise coprime. The Chinese remainder theorem gives <code class="language-math math-inline">c</code> with <code class="language-math math-inline">c \equiv 2 \pmod{25}</code>, <code class="language-math math-inline">c \equiv 0 \pmod{49}</code> and <code class="language-math math-inline">c \equiv 1 \pmod{73}</code>, and the least such <code class="language-math math-inline">c</code> is <code class="language-math math-inline">53802 = 25 \cdot 2152 + 2 = 49 \cdot 1098 = 73 \cdot 737 + 1</code>. Coding the pair <code class="language-math math-inline">(53802, 24)</code> as one number <code class="language-math math-inline">n</code> gives <code class="language-math math-inline">\beta(n, 0) = 2</code>, <code class="language-math math-inline">\beta(n, 1) = 0</code> and <code class="language-math math-inline">\beta(n, 2) = 1</code>. What matters for Gödel is that <code class="language-math math-inline">\beta</code> uses only addition, multiplication and remainders, so a quantifier over finite sequences becomes a quantifier over the single number <code class="language-math math-inline">n</code>.</p>
+</div>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-nar-beta-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The beta function makes every primitive recursive function definable in arithmetic, the main step in proving the first incompleteness theorem. Mathlib does not yet contain that theorem; arithmetical definability in the sense of the <a href="../../en/mathlib-model-theory/index.html">model theory volume</a> is the missing piece. The module of this thread proves the lemma.</p>
+</div>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-guide-beta"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Godel/GodelBetaFunction.html"><code>Godel.GodelBetaFunction</code></a> defines Gödel's beta function <code class="language-math math-inline">\beta(n, i)</code> and its inverse <code>unbeta</code>, which codes a finite list of natural numbers as one number, and proves the beta function lemma using the Chinese remainder theorem. The module notes that <code>Encodable.encodeList</code> already codes lists, but that the beta function is the one whose arithmetical definability is easy to prove, which is what the first incompleteness theorem needs.</p>
+<p>Judging by what these modules import, this part draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
+</div>
+<p><a id="sec:06-g-del-s-incompleteness-and-the-hydra-hydra-game"></a></p>
+<h3>The hydra game</h3>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-nar-hydra-game-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The hydra is a game against a monster whose heads grow back when cut, but only as heads of smaller kinds. Whatever the player does, the monster eventually dies, and this is a statement about well-founded relations on multisets.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:hydra"></a>
+<a class="fa-block-kind" href="../../en/mathlib-logic/assets/#theorem" title="Every théorème in this document">Théorème</a> <strong>Every hydra game terminates.</strong> Let <code class="language-math math-inline">r</code> be a well-founded relation on <code class="language-math math-inline">\alpha</code>. Consider multisets of elements of <code class="language-math math-inline">\alpha</code>, the heads of a hydra, and the move that cuts one head <code class="language-math math-inline">a</code> and adds any finite multiset of heads <code class="language-math math-inline">a'</code> with <code class="language-math math-inline">r(a', a)</code>. Then this move relation is well founded: every game ends after finitely many moves.</p>
+<div class="fa-block-meta" markdown="1">
+<p><em>Lean:</em> <code>WellFounded.cutExpand</code>.</p>
+</div>
+</div>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-nar-hydra-game-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The number of heads can grow enormously before it shrinks, so the theorem is not a count of moves. The example below plays the game with heads labelled by natural numbers.</p>
+<div class="fa-block fa-block-example" markdown="1">
+</div>
+<p><a id="ex:hydra-heads"></a>
+<span class="fa-block-kind">Exemple</span> <strong>A hydra with numbered heads.</strong> Label heads by natural numbers with <code class="language-math math-inline">r = {&#x3C;}</code>, and start with the single head <code class="language-math math-inline">\{2\}</code>. Cutting it may produce any number of heads labelled <code class="language-math math-inline">0</code> or <code class="language-math math-inline">1</code>, say <code class="language-math math-inline">\{1, 1, 1, 0\}</code>. Cutting a <code class="language-math math-inline">1</code> produces heads labelled <code class="language-math math-inline">0</code>, cutting a <code class="language-math math-inline">0</code> produces nothing, and the number of heads may grow without bound for a while. Yet the multiset decreases in the multiset order, which ranks it by its largest label first, so the game ends. With labels from the ordinal <code class="language-math math-inline">\varepsilon_0</code> instead of <code class="language-math math-inline">\mathbb{N}</code> this is the Kirby–Paris hydra, whose termination is not provable in Peano arithmetic.</p>
+</div>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-nar-hydra-game-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>Kirby and Paris used the hydra with ordinal labels to give a natural statement that Peano arithmetic cannot prove, a concrete form of incompleteness. The module of this thread proves termination for well-founded labels.</p>
+</div>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-guide-hydra-game"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>In Mathlib.</strong></p>
+<p><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Hydra.html"><code>Hydra</code></a> defines the relation <code>CutExpand r</code> on multisets, in which one element is removed and replaced by finitely many elements smaller for <code class="language-math math-inline">r</code>, and proves that it is well founded whenever <code class="language-math math-inline">r</code> is. The proof, due to Lumsdaine, goes through the game-addition order on pairs, and the module records the Kirby–Paris and Buchholz hydras as future work.</p>
+<p>Judging by what these modules import, this part draws on the <a href="../../en/mathlib-data/index.html#chap:front-matter">Data</a>, <a href="../../en/mathlib-order/index.html#chap:front-matter">Order</a> volumes.</p>
+</div>
+<p><a id="sec:06-g-del-s-incompleteness-and-the-hydra-modules"></a></p>
+<h3>Modules</h3>
+<p><a id="prose:06-g-del-s-incompleteness-and-the-hydra-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Modules.</strong></p>
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Logic.Godel.GodelBetaFunction</code></td>
+<td>Gödel's Beta Function Lemma</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Godel/GodelBetaFunction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Logic.Hydra</code></td>
+<td>Termination of a hydra game</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Logic/Hydra.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a id="chap:logic-back-matter"></a></p>
+<h2>Open problems and references</h2>
+<p><a id="sec:logic-open-problems"></a></p>
+<h3>Open problems</h3>
+<p><a id="prose:logic-open-problems"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Open problems.</strong></p>
+<p>These are open questions of mathematics and of formalisation. None is used in this volume.</p>
+<p><strong>Gödel's incompleteness theorems in Mathlib.</strong> The beta function lemma of chapter 6 is a step towards the first incompleteness theorem, which has been formalised in Lean outside Mathlib (the <code>lean4-logic</code> project, which Mathlib's module cites) but is not yet in the library. Bringing it in requires a theory of arithmetical definability compatible with the model theory volume.</p>
+<p><strong>Stronger hydras.</strong> Mathlib's hydra relabels regrown heads by a well-founded relation. The Kirby–Paris hydra, where the number of regrown heads grows with the move number, and the Buchholz hydra, whose termination is not provable even in <code class="language-math math-inline">\Pi^1_1</code>-comprehension with bar induction, are listed as future work in <code>Mathlib.Logic.Hydra</code>. Formalising them needs ordinal notations up to <code class="language-math math-inline">\varepsilon_0</code> for the first and up to the Takeuti–Feferman–Buchholz ordinal for the second.</p>
+<p><strong>Termination of the Collatz map.</strong> It is open whether iterating <code class="language-math math-inline">n \mapsto n/2</code> for even <code class="language-math math-inline">n</code> and <code class="language-math math-inline">n \mapsto 3n + 1</code> for odd <code class="language-math math-inline">n</code> reaches <code class="language-math math-inline">1</code> from every positive integer. The question is a statement about iterates in the sense of chapter 2; Conway showed that natural generalisations of it are undecidable.</p>
+</div>
+<p><a id="sec:logic-references"></a></p>
+<h3>References</h3>
+<p><a id="prose:logic-references"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>References.</strong></p>
+<ul>
+<li>A. Church and J. B. Rosser, Some properties of conversion. <em>Trans. Amer. Math. Soc.</em> 39 (1936), 472–482.</li>
+<li>J. H. Conway, Unpredictable iterations. <em>Proc. 1972 Number Theory Conference</em>, Boulder 1972, 49–52.</li>
+<li>J.-Y. Girard, <em>Interprétation fonctionnelle et élimination des coupures de l'arithmétique d'ordre supérieur</em>. Thèse, Paris VII 1972.</li>
+<li>K. Gödel, Über formal unentscheidbare Sätze der Principia Mathematica und verwandter Systeme I. <em>Monatsh. Math. Phys.</em> 38 (1931), 173–198.</li>
+<li>R. Kaye, <em>Models of Peano Arithmetic</em>. Oxford University Press 1991.</li>
+<li>L. Kirby and J. Paris, Accessible independence results for Peano arithmetic. <em>Bull. London Math. Soc.</em> 14 (1982), 285–293.</li>
+<li>F. W. Lawvere, Diagonal arguments and cartesian closed categories. <em>Category Theory, Homology Theory and their Applications II</em>, Lecture Notes in Math. 92, Springer 1969, 134–145.</li>
+<li>M. H. A. Newman, On theories with a combinatorial definition of “equivalence”. <em>Ann. of Math.</em> 43 (1942), 223–243.</li>
+<li>The Open Logic Project, <em>Sets, Logic, Computation</em>. Open textbook, CC BY.</li>
+<li>The mathlib Community, The Lean mathematical library. <em>CPP 2020</em>, 367–381.</li>
+</ul>
+</div>
+
+</main>
+</body>
+</html>
