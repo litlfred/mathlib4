@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -187,7 +208,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>Probability</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>07474380e2</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/35fbdbc1d49213fbb484f94f39e6677a0d68b02e"><code>35fbdbc1d4</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -245,7 +266,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Kolmogorov (1933) placed probability inside measure theory: a probability space is a measure space of total mass one, an event is a measurable set, and a random variable is a measurable function whose law is the image measure on its values. Mathlib follows this axiomatisation, writes <code>ℙ</code> for the ambient measure and <code>𝔼</code> for its integral, and builds the standard distributions as measures on the reals or on finite sets: Bernoulli, binomial, Poisson, geometric, uniform, exponential, Gamma, Beta, Cauchy, Pareto and Gaussian, in one dimension and in several. Discrete distributions also get their own type of probability mass functions, which forms a monad.</p>
 <p><strong>Key results.</strong> <a href="#thm:gaussian-charfun">The characteristic function of a Gaussian</a>; <a href="#thm:poisson-limit">The Poisson limit theorem</a>.</p>
 <p>A probability space is a measure space of total mass one. Random variables are measurable functions, and their distributions are the image measures.</p>
-<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 1.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows <em>Probability: Theory and Examples</em> <span class="cite" data-keys="durrett-pte">[<a href="../../en/folio-assistant-core/bibliography/references/durrett-pte/">Durrett 2019</a>, chap. 1]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:01-probability-spaces-and-distributions-foundations">probability spaces, laws and conditional probability</a> and <a href="#sec:01-probability-spaces-and-distributions-distributions">the standard distributions</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 40 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -575,7 +596,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Independence is what separates probability from general measure theory. Two events are independent when the probability of both is the product of their probabilities, and random variables are independent when the events they define are. With independence, averages of many random variables concentrate around their mean: Bernoulli proved this for coin tosses in 1713, Chebyshev gave the weak law in general with his inequality, and Kolmogorov proved the strong law, almost sure convergence of averages, in 1933. Mathlib defines independence once, for families of <code class="language-math math-inline">\sigma</code>-algebras with respect to a kernel, and derives independence of sets, functions and processes from it.</p>
 <p><strong>Key results.</strong> <a href="#thm:zero-one">Kolmogorov's zero-one law</a>; <a href="#thm:strong-law">The strong law of large numbers</a>.</p>
 <p>Independent events and random variables are defined through product measures. The strong law of large numbers says sample means converge almost surely.</p>
-<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 2.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows <em>Probability: Theory and Examples</em> <span class="cite" data-keys="durrett-pte">[<a href="../../en/folio-assistant-core/bibliography/references/durrett-pte/">Durrett 2019</a>, chap. 2]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:02-independence-and-laws-of-large-numbers-independence">independence</a> and <a href="#sec:02-independence-and-laws-of-large-numbers-moments">moments and concentration</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 26 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -882,7 +903,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>The law of large numbers says that averages concentrate at the mean; the central limit theorem describes the fluctuations around it, which are of order <code class="language-math math-inline">1/\sqrt{n}</code> and Gaussian in the limit whatever the distribution of the summands. De Moivre (1733) found this for coin tosses and Laplace extended it; Lyapunov (1901) and Lindeberg (1922) proved it in modern generality. Mathlib proves it through characteristic functions and Lévy's continuity theorem, and the Cramér–Wold device reduces the multivariate case to the one-dimensional one.</p>
 <p><strong>Key results.</strong> <a href="#thm:clt">The central limit theorem</a>.</p>
 <p>Normalised sums of independent identically distributed variables converge in distribution to a Gaussian.</p>
-<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 3.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows <em>Probability: Theory and Examples</em> <span class="cite" data-keys="durrett-pte">[<a href="../../en/folio-assistant-core/bibliography/references/durrett-pte/">Durrett 2019</a>, chap. 3]</span>.</p>
 <p>It follows one thread, <a href="#sec:03-central-limit-theorems-clt">convergence in distribution and the central limit theorem</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 2 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -979,7 +1000,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>Conditional probability given an event of positive probability is elementary, but one also needs to condition on the value of a continuous random variable, an event of probability zero. Kolmogorov solved this with conditional expectation, defined by the Radon–Nikodym theorem, and its measure-valued version is the conditional distribution. Mathlib organises this through Markov kernels, measurable families of measures <code class="language-math math-inline">\kappa(x)</code>: kernels compose like stochastic matrices, describe conditional distributions and Markov chains, and on standard Borel spaces every joint distribution disintegrates into a marginal and a kernel. The same language serves Bayesian statistics, with posteriors, risk and Bayes estimators.</p>
 <p><strong>Key results.</strong> <a href="#thm:disintegration">Disintegration of measures</a>.</p>
 <p>Conditional expectation is the orthogonal projection onto the square-integrable functions measurable for a sub-<code class="language-math math-inline">\sigma</code>-algebra. Markov kernels describe conditional distributions.</p>
-<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 4.1.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows <em>Probability: Theory and Examples</em> <span class="cite" data-keys="durrett-pte">[<a href="../../en/folio-assistant-core/bibliography/references/durrett-pte/">Durrett 2019</a>, chap. 4.1]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:04-conditional-expectation-and-kernels-conditioning">conditional expectation and conditional distributions</a>, <a href="#sec:04-conditional-expectation-and-kernels-kernels">markov kernels and their composition</a> and <a href="#sec:04-conditional-expectation-and-kernels-disintegration">disintegration</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 53 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1354,7 +1375,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p>A martingale is the mathematical form of a fair game: given everything known at time <code class="language-math math-inline">n</code>, the expected value at time <code class="language-math math-inline">n+1</code> is the value at time <code class="language-math math-inline">n</code>. Lévy introduced the idea and Doob (1953) made it the central tool of probability, with three theorems: martingales bounded in <code class="language-math math-inline">L^1</code> converge, no stopping rule turns a fair game into a favourable one, and the running maximum is controlled by the final value. Mathlib develops martingales, submartingales and supermartingales in discrete time with respect to a filtration, together with stopping times and upcrossing counts.</p>
 <p><strong>Key results.</strong> <a href="#thm:optional-stopping">The optional stopping theorem</a>; <a href="#thm:martingale-convergence">Doob's martingale convergence theorem</a>.</p>
 <p>A martingale is a process whose conditional expectation of the next value is the current one. Doob's convergence and optional stopping theorems hold.</p>
-<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 4.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows <em>Probability: Theory and Examples</em> <span class="cite" data-keys="durrett-pte">[<a href="../../en/folio-assistant-core/bibliography/references/durrett-pte/">Durrett 2019</a>, chap. 4]</span>.</p>
 <p>It follows one thread, <a href="#sec:05-martingales-martingales">martingales, stopping and convergence</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 7 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -1522,7 +1543,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <div class="fa-untranslated" lang="en" dir="ltr">
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>A stochastic process is a family of random variables indexed by time. Brownian motion is the continuous process with independent Gaussian increments.</p>
-<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows R. Durrett, <em>Probability: Theory and Examples</em> (CUP; author's free edition), chap. 7–8.</p>
+<p>This chapter is part of <em>Probability (Durrett)</em>. Its order of subjects follows <em>Probability: Theory and Examples</em> <span class="cite" data-keys="durrett-pte">[<a href="../../en/folio-assistant-core/bibliography/references/durrett-pte/">Durrett 2019</a>, chap. 7–8]</span>.</p>
 <p>It follows 2 threads in turn: <a href="#sec:06-stochastic-processes-and-brownian-motion-processes">filtrations, stopping times and processes</a> and <a href="#sec:06-stochastic-processes-and-brownian-motion-brownian">brownian motion</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 13 modules of <code>Mathlib.Probability</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
