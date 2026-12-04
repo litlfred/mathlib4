@@ -1,0 +1,1 @@
+In $\mathbb{Q}[x, y, z]$ take $f = x^2 y + z$. Sending $x \mapsto 1$, $y \mapsto 2$, $z \mapsto 3$ determines an algebra map $\mathbb{Q}[x,y,z] \to \mathbb{Q}$, and it sends $f$ to $1 \cdot 2 + 3 = 5$. Sending instead $x \mapsto t$, $y \mapsto t$, $z \mapsto -t^3$ into $\mathbb{Q}[t]$ sends $f$ to $0$: the curve $t \mapsto (t, t, -t^3)$ lies on the surface $f = 0$.

@@ -1,0 +1,1 @@
+Write the sum forwards and backwards and add the two copies term by term: the $i$-th column is $i + (n-1-i) = n-1$, and there are $n$ columns, so $2\sum i = n(n-1)$. The Lean proof is an induction using `Finset.sum_range_succ`.

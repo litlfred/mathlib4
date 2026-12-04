@@ -1,0 +1,1 @@
+Let $a = (1\,2)$ and $b = (2\,3)$ in $S_3$, composing right to left. Each is its own inverse, so $a^{-1}b^{-1} = ab = (1\,2\,3)$, a 3-cycle. Its inverse is $(1\,3\,2) = ba = b^{-1}a^{-1}$, which differs from $ab$. So in a non-commutative group the order in $(ab)^{-1} = b^{-1}a^{-1}$ cannot be dropped.

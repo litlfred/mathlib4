@@ -1,0 +1,1 @@
+The summation formula was known long before Gauss: it appears in Pythagorean work on triangular numbers, and Archimedes summed squares and geometric series in *On Spirals* and *Quadrature of the Parabola*. The anecdote of the young Gauss is reported by Sartorius von Waltershausen (1856).

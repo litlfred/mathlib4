@@ -1,3 +1,7 @@
+Homological algebra grew from the homology of topological spaces (Poincaré, Noether) into a general method for measuring the failure of exactness. Its basic tool is the long exact sequence: a short exact sequence of complexes produces a long exact sequence in homology, linked by connecting maps built with the snake lemma.
+
+**Key results.** [The snake lemma](#thm:snake); [Exactness in homology](#thm:homology-exact).
+
 A chain complex is a sequence of maps whose consecutive composites vanish; its homology measures the failure of exactness. Derived functors measure how far a functor is from being exact.
 
 This chapter is part of *Homological algebra (Bourbaki, Algèbre X)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. X.

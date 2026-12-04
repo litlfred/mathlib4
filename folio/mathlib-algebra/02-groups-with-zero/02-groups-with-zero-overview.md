@@ -1,3 +1,7 @@
+A field is a group under multiplication once zero is removed. Mathlib packages this as a *group with zero*: a monoid with an absorbing element $0$ in which every other element is invertible. Keeping $0$ inside the structure, with the convention $0^{-1} = 0$, lets one write $a/b$ for all $b$ and state hypotheses like $b \neq 0$ only where they are needed.
+
+**Key results.** [Inverses of nonzero elements](#lem:mul-inv-cancel0).
+
 A group with zero is a monoid that becomes a group once an absorbing zero is set aside. The nonzero elements of a field under multiplication are the model case. Stating division and cancellation here once lets rings and fields reuse them.
 
 This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §9 (rings and fields).

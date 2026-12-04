@@ -1,3 +1,7 @@
+Lie algebras arose with Sophus Lie in the 1870s as the infinitesimal form of continuous groups of symmetries. The bracket $[x, y]$ measures how far two infinitesimal motions fail to commute, and the Jacobi identity below is the trace, at first order, of associativity in the group.
+
+**Key results.** [The Jacobi identity](#thm:jacobi).
+
 A Lie algebra is a module with an alternating bracket satisfying the Jacobi identity; the commutator $[x,y]=xy-yx$ in an associative algebra is the first example. The chapter covers ideals, solvability, nilpotency, the Killing form and root decompositions.
 
 This chapter is part of *Lie algebras (Bourbaki, Groupes et algèbres de Lie I)*. Its order of subjects follows Bourbaki, *Groupes et algèbres de Lie*, chap. I–IX (Hermann 1971–75; Masson 1982; Springer 2006–07), chap. I.

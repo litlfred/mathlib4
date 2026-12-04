@@ -23,5 +23,6 @@ export default paper({
     chapterRef({ dir: "11-lie-algebras-and-lie-rinehart-algebras" }),
     chapterRef({ dir: "12-complexes-homology-and-derived-functors" }),
     chapterRef({ dir: "13-categories-of-algebraic-objects" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

@@ -1,0 +1,1 @@
+$\mathbb{R}^3$ with $[u, v] = u \times v$ is a Lie algebra. For the standard basis, $e_1 \times (e_2 \times e_3) + e_2 \times (e_3 \times e_1) + e_3 \times (e_1 \times e_2) = e_1 \times e_1 + e_2 \times e_2 + e_3 \times e_3 = 0$. It is the Lie algebra of the rotation group $\mathrm{SO}(3)$.

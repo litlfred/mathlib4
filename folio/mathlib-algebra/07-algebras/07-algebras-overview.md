@@ -1,3 +1,7 @@
+An algebra over a commutative ring $R$ is a ring $A$ that is also an $R$-module, with the two structures compatible. Polynomials over $R$, matrices over $R$ and $\mathbb{C}$ over $\mathbb{R}$ are examples. Mathlib encodes the structure by a ring map $R \to A$ whose image commutes with everything.
+
+**Key results.** [Scalars are central](#thm:algebra-commutes).
+
 An algebra over a commutative ring $R$ is a ring together with a compatible structure of $R$-module. Free algebras and monoid algebras give the universal constructions.
 
 This chapter is part of *Linear algebra over a ring (Bourbaki, Algèbre II–III)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. III, §1–§2.

@@ -1,0 +1,1 @@
+The forgetful functor from groups to sets has a left adjoint, the free group: a group homomorphism $F(S) \to G$ is the same as a function $S \to G$. The same pattern, a free construction left adjoint to forgetting structure, gives polynomial rings (chapter 9), free modules and tensor algebras.

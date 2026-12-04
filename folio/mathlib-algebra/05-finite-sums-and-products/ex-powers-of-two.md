@@ -1,0 +1,1 @@
+With $x = 2$ and $n = 10$, $1 + 2 + 4 + \cdots + 512 = (2^{10} - 1)/(2 - 1) = 1023$. With $x = 1/2$ the formula gives $\sum_{i<n} 2^{-i} = 2 - 2^{1-n}$, which approaches $2$; the limit itself belongs to the Analysis volume.
