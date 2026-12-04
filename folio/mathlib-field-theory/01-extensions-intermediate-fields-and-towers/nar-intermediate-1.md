@@ -1,1 +1,1 @@
-An extension of a field $K$ is a field $L$ together with an embedding of $K$, and the first objects to study inside it are the fields in between. Mathlib makes them a type of their own, so that each one is at once a subfield of $L$ and a $K$-subalgebra.
+An extension of a [field](../mathlib-algebra/index.html#term-field) $K$ is a field $L$ together with an embedding of $K$, and the first objects to study inside it are the fields in between. Mathlib makes them a type of their own, so that each one is at once a subfield of $L$ and a $K$-subalgebra.

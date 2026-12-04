@@ -1,1 +1,1 @@
-The characteristic of a finite field is a prime $p$, since a factorisation $p = ab$ would give zero divisors $a \cdot 1$ and $b \cdot 1$. So $K$ contains $\mathbb{F}_p$ and is a vector space over it of some finite dimension $n$, hence has $p^n$ elements.
+The characteristic of a finite [field](../mathlib-algebra/index.html#term-field) is a prime $p$, since a factorisation $p = ab$ would give zero divisors $a \cdot 1$ and $b \cdot 1$. So $K$ contains $\mathbb{F}_p$ and is a vector space over it of some finite dimension $n$, hence has $p^n$ elements.

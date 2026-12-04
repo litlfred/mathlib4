@@ -1,1 +1,1 @@
-Over an imperfect field the opposite extreme to separability is pure inseparability, where every element has a $p^n$-th power in the base field. The modules of this thread construct perfect closures and develop purely inseparable extensions and their degrees.
+Over an imperfect [field](../mathlib-algebra/index.html#term-field) the opposite extreme to separability is pure inseparability, where every element has a $p^n$-th power in the base field. The modules of this thread construct perfect closures and develop purely inseparable extensions and their degrees.

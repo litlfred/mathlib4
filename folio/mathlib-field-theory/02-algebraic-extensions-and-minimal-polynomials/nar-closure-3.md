@@ -1,1 +1,1 @@
-Uniqueness lets one speak of the algebraic closure of a field. Going further, algebraically closed fields are classified outright: once the characteristic is fixed, an uncountable one is determined by its cardinality.
+Uniqueness lets one speak of the algebraic closure of a [field](../mathlib-algebra/index.html#term-field). Going further, algebraically closed fields are classified outright: once the characteristic is fixed, an uncountable one is determined by its cardinality.

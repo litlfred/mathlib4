@@ -1,1 +1,1 @@
-A field over which inseparability cannot occur is called perfect. In characteristic $p$ this means every element is a $p$-th power, and then every irreducible [polynomial](../mathlib-algebra/index.html#term-polynomial) is separable.
+A [field](../mathlib-algebra/index.html#term-field) over which inseparability cannot occur is called perfect. In characteristic $p$ this means every element is a $p$-th power, and then every irreducible [polynomial](../mathlib-algebra/index.html#term-polynomial) is separable.
