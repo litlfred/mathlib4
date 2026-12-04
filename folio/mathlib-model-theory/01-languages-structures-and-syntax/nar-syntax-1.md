@@ -1,0 +1,1 @@
+Formulas are built from atomic statements by connectives and quantifiers, and a formula can mix the two in any order. For proofs about formulas, and for counting quantifier alternations, it is convenient to move every quantifier to the front.

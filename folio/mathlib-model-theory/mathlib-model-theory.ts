@@ -14,5 +14,6 @@ export default paper({
     chapterRef({ dir: "02-semantics-and-satisfiability" }),
     chapterRef({ dir: "03-substructures-and-elementary-maps" }),
     chapterRef({ dir: "04-theories-of-particular-structures" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

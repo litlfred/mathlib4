@@ -1,0 +1,1 @@
+The same argument with a new constant produces models of arithmetic that contain infinitely large numbers, while satisfying every first-order truth about the natural numbers. This shows that first-order logic cannot characterise $\mathbb{N}$.

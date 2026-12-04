@@ -1,0 +1,1 @@
+The Łoś–Vaught test is the route to completeness for the theories of chapter 4. The modules of this thread prove compactness, the Löwenheim–Skolem theorems and the test, and construct Skolem functions.

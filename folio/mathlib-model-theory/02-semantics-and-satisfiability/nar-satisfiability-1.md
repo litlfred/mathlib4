@@ -1,0 +1,1 @@
+Whether a theory has a model is a question about infinitely many sentences at once. The compactness theorem reduces it to finitely many: if every finite part of a theory can be satisfied, so can the whole.

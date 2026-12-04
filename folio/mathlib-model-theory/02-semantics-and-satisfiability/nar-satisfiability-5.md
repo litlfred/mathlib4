@@ -1,0 +1,1 @@
+Combining both directions, a first-order theory with an infinite model has models of every infinite cardinality at least the size of the language, and they can be chosen to extend or embed the given model elementarily.

@@ -1,0 +1,1 @@
+The modules of this thread define the languages and theories of orders and of graphs, relate their models to Mathlib's orders and [simple graphs](../mathlib-combinatorics/index.html#term-simple-graph), and prove the categoricity and completeness of dense linear orders.
