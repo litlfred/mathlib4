@@ -4,7 +4,7 @@ A polynomial is separable when its roots in a splitting field are distinct, and 
 
 A polynomial is separable when it has no repeated roots. Every algebraic extension of a perfect field, such as a field of characteristic zero or a finite field, is separable.
 
-This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. V, §7–§8.
+This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows *Algèbre* \cite[chap. V, §7–§8]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [separable polynomials and the separable degree](#sec:03-separability-and-perfect-fields-separable) and [perfect fields and purely inseparable extensions](#sec:03-separability-and-perfect-fields-inseparable). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

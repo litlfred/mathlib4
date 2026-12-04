@@ -4,7 +4,7 @@ Galois theory replaces questions about fields by questions about groups. A finit
 
 For a finite Galois extension, intermediate fields correspond bijectively to subgroups of the Galois group. This is the fundamental theorem of Galois theory.
 
-This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. V, §10.
+This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows *Algèbre* \cite[chap. V, §10]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 4 threads in turn: [normal extensions and normal closures](#sec:04-galois-theory-normal), [galois extensions and the fundamental theorem](#sec:04-galois-theory-galois), [infinite galois theory](#sec:04-galois-theory-infinite) and [radicals and kummer theory](#sec:04-galois-theory-radicals). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

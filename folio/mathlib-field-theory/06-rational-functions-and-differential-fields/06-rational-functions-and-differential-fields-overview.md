@@ -4,7 +4,7 @@ The field $K(X)$ of rational functions in one variable is the simplest transcend
 
 The field of rational functions $K(X)$ is the fraction field of $K[X]$. Differential fields carry a derivation, which is the setting for questions of elementary integration.
 
-This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IV, §3.
+This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows *Algèbre* \cite[chap. IV, §3]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [rational function fields](#sec:06-rational-functions-and-differential-fields-ratfunc) and [differential fields](#sec:06-rational-functions-and-differential-fields-differential). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

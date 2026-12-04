@@ -4,7 +4,7 @@ Field theory studies a field $K$ through the larger fields $L$ that contain it. 
 
 A field extension $L/K$ makes $L$ a vector space over $K$, whose dimension is the degree. Degrees multiply in a tower $K\subseteq L\subseteq M$.
 
-This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. V, §1–§2.
+This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows *Algèbre* \cite[chap. V, §1–§2]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 2 threads in turn: [intermediate fields, adjunction and degrees](#sec:01-extensions-intermediate-fields-and-towers-intermediate) and [embeddings, fixed fields and cardinality](#sec:01-extensions-intermediate-fields-and-towers-embeddings). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

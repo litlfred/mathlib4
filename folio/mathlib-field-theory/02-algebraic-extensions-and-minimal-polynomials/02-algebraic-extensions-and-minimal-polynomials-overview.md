@@ -4,7 +4,7 @@ An element $\alpha$ of an extension $L/K$ is algebraic when it satisfies a nonze
 
 An element is algebraic over $K$ when it is a root of a nonzero polynomial over $K$. Its minimal polynomial is the monic generator of the ideal of such polynomials.
 
-This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. V, §3–§4.
+This chapter is part of *Commutative fields (Bourbaki, Algèbre V)*. Its order of subjects follows *Algèbre* \cite[chap. V, §3–§4]{bourbaki-alg,bourbaki-algebra-en}.
 
 It follows 3 threads in turn: [minimal polynomials and conjugates](#sec:02-algebraic-extensions-and-minimal-polynomials-minpoly), [splitting fields](#sec:02-algebraic-extensions-and-minimal-polynomials-splitting) and [algebraic closures and real closed fields](#sec:02-algebraic-extensions-and-minimal-polynomials-closure). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
