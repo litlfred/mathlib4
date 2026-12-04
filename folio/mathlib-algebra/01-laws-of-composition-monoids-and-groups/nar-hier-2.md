@@ -1,0 +1,1 @@
+Most monoids of interest have more structure. When every element can be undone by another, the monoid is a group, the structure that measures symmetry, from permutations of a finite set to the rotations of space.

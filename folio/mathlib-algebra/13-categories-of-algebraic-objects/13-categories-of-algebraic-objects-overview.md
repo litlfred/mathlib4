@@ -4,11 +4,6 @@ Groups, rings, modules and algebras each form a category. Placing them in this s
 
 This chapter is part of *Homological algebra (Bourbaki, Algèbre X)*. Its order of subjects follows E. Riehl, *Category Theory in Context* (Dover 2016; author's free edition), §1.1 (examples).
 
-Its principal modules describe themselves as follows.
-
-- **Category instances for Group, AddGroup, CommGroup, and AddCommGroup.** (`Mathlib.Algebra.Category.Grp.Basic`): We introduce the bundled categories: * `GrpCat` * `AddGrpCat` * `CommGrpCat` * `AddCommGrpCat` along with the relevant forgetful functors between them, and to the bundled monoid categories.
-- **The category of `R`-modules** (`Mathlib.Algebra.Category.ModuleCat.Basic`): `ModuleCat.{v} R` is the category of bundled `R`-modules with carrier in the universe `v`.
-- **Change Of Rings** (`Mathlib.Algebra.Category.ModuleCat.ChangeOfRings`): * `ModuleCat.restrictScalars`: given rings `R, S` and a ring homomorphism `R ⟶ S`,   then `restrictScalars : ModuleCat S ⥤ ModuleCat R` is defined by `M ↦ M` where an `S`-module `M`   is seen as an `R`-module by `r • m := f r • m` and `S`-linear map `l : M ⟶ M'` is `R`-linear as   well.
-- **Category instances for `Semiring`, `Ring`, `CommSemiring`, and `CommRing`.** (`Mathlib.Algebra.Category.Ring.Basic`): We introduce the bundled categories: * `SemiRingCat` * `RingCat` * `CommSemiRingCat` * `CommRingCat` along with the relevant forgetful functors between them.
+It follows 6 threads in turn: [bundled algebraic categories](#sec:13-categories-of-algebraic-objects-basics), [categories of monoids and groups](#sec:13-categories-of-algebraic-objects-grp), [categories of rings and algebras](#sec:13-categories-of-algebraic-objects-ring), [module categories](#sec:13-categories-of-algebraic-objects-modcat), [presheaves and sheaves of modules](#sec:13-categories-of-algebraic-objects-sheafmod) and [coalgebras, bialgebras and hopf algebras as categories](#sec:13-categories-of-algebraic-objects-hopf). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 154 modules of `Mathlib.Algebra`, listed with links to their Lean documentation at the end of the chapter.

@@ -6,11 +6,6 @@ Polynomials in a family of variables form the free commutative algebra on that f
 
 This chapter is part of *Polynomials (Bourbaki, Algèbre IV)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. IV, §1.
 
-Its principal modules describe themselves as follows.
-
-- **Multivariate polynomials** (`Mathlib.Algebra.MvPolynomial.Basic`): This file defines polynomial rings over a base ring (or even semiring), with variables from a general type `σ` (which could be infinite).
-- **Degrees of polynomials** (`Mathlib.Algebra.MvPolynomial.Degrees`): This file establishes many results about the degree of a multivariate polynomial.
-- **Equivalences between polynomial rings** (`Mathlib.Algebra.MvPolynomial.Equiv`): This file establishes a number of equivalences between polynomial rings, based on equivalences between the underlying types.
-- **Multivariate polynomials** (`Mathlib.Algebra.MvPolynomial.Eval`): This file defines functions for evaluating multivariate polynomials.
+It follows one thread, [polynomials in several variables](#sec:09-polynomials-in-several-variables-mv). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 23 modules of `Mathlib.Algebra`, listed with links to their Lean documentation at the end of the chapter.

@@ -6,11 +6,6 @@ A ring carries two laws, addition and multiplication, linked by distributivity. 
 
 This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §8–§9.
 
-Its principal modules describe themselves as follows.
-
-- **Quaternions** (`Mathlib.Algebra.Quaternion`): In this file we define quaternions `ℍ[R]` over a commutative ring `R`, and define some algebraic structures on `ℍ[R]`.
-- **Subrings** (`Mathlib.Algebra.Ring.Subring.Basic`): We prove that subrings are a complete lattice, and that you can `map` (pushforward) and `comap` (pull back) them along ring homomorphisms.
-- **Non-unital Star Subalgebras** (`Mathlib.Algebra.Star.NonUnitalSubalgebra`): In this file we define `NonUnitalStarSubalgebra`s and the usual operations on them (`map`, `comap`).
-- **Trivial Square-Zero Extension** (`Mathlib.Algebra.TrivSqZeroExt.Basic`): Given a ring `R` together with an `(R, R)`-bimodule `M`, the trivial square-zero extension of `M` over `R` is defined to be the `R`-algebra `R ⊕ M` with multiplication given by `(r₁ + m₁) * (r₂ + m₂) = r₁ r₂ + r₁ m₂ + m₁ r₂`.
+It follows 8 threads in turn: [semirings and rings](#sec:04-rings-and-fields-rings), [subrings, subsemirings and quotient rings](#sec:04-rings-and-fields-sub), [fields and euclidean domains](#sec:04-rings-and-fields-fields), [characteristic](#sec:04-rings-and-fields-char), [star rings and the centre](#sec:04-rings-and-fields-star), [specific rings and algebras](#sec:04-rings-and-fields-special), [continued fractions, discriminants and recurrences](#sec:04-rings-and-fields-arith) and [groups acting on rings](#sec:04-rings-and-fields-ringact). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 197 modules of `Mathlib.Algebra`, listed with links to their Lean documentation at the end of the chapter.

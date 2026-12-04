@@ -1,0 +1,1 @@
+By the results of the [Category Theory volume](../mathlib-category-theory/index.html#chap:05-adjunctions), the forgetful functors therefore preserve limits, which is why products and kernels of algebraic objects are computed on underlying sets.

@@ -6,9 +6,7 @@ export default chapter({
   tabLabel: "9",
   sections: [
     section({"title": "Overview", "label": "sec:09-polynomials-in-several-variables-overview", "blocks": ["09-polynomials-in-several-variables-overview"]}),
-    section({"title": "Definitions", "label": "sec:09-polynomials-in-several-variables-definitions", "blocks": ["def-mv-polynomial"]}),
-    section({"title": "Key results", "label": "sec:09-polynomials-in-several-variables-key-results", "blocks": ["thm-mv-universal"]}),
-    section({"title": "Examples", "label": "sec:09-polynomials-in-several-variables-examples", "blocks": ["ex-mv-eval"]}),
+    section({"title": "Polynomials in several variables", "label": "sec:09-polynomials-in-several-variables-mv", "blocks": ["nar-mv-1", "def-mv-polynomial", "nar-mv-2", "thm-mv-universal", "nar-mv-3", "ex-mv-eval", "nar-mv-4", "guide-mv"]}),
     section({"title": "Modules", "label": "sec:09-polynomials-in-several-variables-modules", "blocks": ["09-polynomials-in-several-variables-modules"]}),
   ],
 });

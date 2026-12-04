@@ -6,8 +6,9 @@ export default chapter({
   tabLabel: "5",
   sections: [
     section({"title": "Overview", "label": "sec:05-finite-sums-and-products-overview", "blocks": ["05-finite-sums-and-products-overview"]}),
-    section({"title": "Key results", "label": "sec:05-finite-sums-and-products-key-results", "blocks": ["thm-gauss-sum", "prf-gauss-sum", "thm-geom-sum", "prf-geom-sum", "lem-prod-range-succ"]}),
-    section({"title": "Examples", "label": "sec:05-finite-sums-and-products-examples", "blocks": ["ex-gauss-100", "ex-powers-of-two", "rem-gauss-history"]}),
+    section({"title": "Finite sums and products", "label": "sec:05-finite-sums-and-products-bigops", "blocks": ["nar-bigops-1", "thm-gauss-sum", "prf-gauss-sum", "nar-bigops-2", "ex-gauss-100", "nar-bigops-3", "rem-gauss-history", "nar-bigops-4", "thm-geom-sum", "prf-geom-sum", "nar-bigops-5", "ex-powers-of-two", "nar-bigops-6", "lem-prod-range-succ", "nar-bigops-7", "guide-bigops"]}),
+    section({"title": "Sums and products in rings and fields", "label": "sec:05-finite-sums-and-products-ring", "blocks": ["guide-ring"]}),
+    section({"title": "Finitely supported sums", "label": "sec:05-finite-sums-and-products-finsupp", "blocks": ["guide-finsupp"]}),
     section({"title": "Modules", "label": "sec:05-finite-sums-and-products-modules", "blocks": ["05-finite-sums-and-products-modules"]}),
   ],
 });

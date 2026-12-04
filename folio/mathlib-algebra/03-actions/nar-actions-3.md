@@ -1,0 +1,1 @@
+This compatibility is what makes orbits and stabilisers well behaved: the elements fixing a point form a subgroup, and points in one orbit have conjugate stabilisers. The rotations of a square give a concrete instance.

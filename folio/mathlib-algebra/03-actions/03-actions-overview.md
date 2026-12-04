@@ -6,11 +6,6 @@ A monoid acts on a set when each of its elements moves the points of the set, co
 
 This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §5.
 
-Its principal modules describe themselves as follows.
-
-- **Definitions of group actions** (`Mathlib.Algebra.Group.Action.Defs`).
-- **Pointwise operations of finsets** (`Mathlib.Algebra.Group.Pointwise.Finset.Basic`): This file defines pointwise algebraic operations on finsets.
-- **Pointwise operations of finsets** (`Mathlib.Algebra.Group.Pointwise.Finset.Scalar`): This file defines pointwise algebraic operations on finsets.
-- **Pointwise operations of sets** (`Mathlib.Algebra.Group.Pointwise.Set.Basic`): This file defines pointwise algebraic operations on sets.
+It follows 2 threads in turn: [group and monoid actions](#sec:03-actions-actions) and [pointwise operations on sets](#sec:03-actions-pointwise). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 36 modules of `Mathlib.Algebra`, listed with links to their Lean documentation at the end of the chapter.

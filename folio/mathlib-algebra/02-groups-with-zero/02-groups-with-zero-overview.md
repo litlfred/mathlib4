@@ -6,11 +6,6 @@ A group with zero is a monoid that becomes a group once an absorbing zero is set
 
 This chapter is part of *Algebraic structures (Bourbaki, Algèbre I)*. Its order of subjects follows Bourbaki, *Algèbre*, chap. I–X (Hermann 1970; Masson 1981; Springer 2007), chap. I, §9 (rings and fields).
 
-Its principal modules describe themselves as follows.
-
-- **Associated elements.** (`Mathlib.Algebra.GroupWithZero.Associated`): In this file we define an equivalence relation `Associated` saying that two elements of a monoid differ by a multiplication by a unit.
-- **Groups with an adjoined zero element** (`Mathlib.Algebra.GroupWithZero.Basic`): This file describes structures that are not usually studied on their own right in mathematics, namely a special sort of monoid: apart from a distinguished “zero element” they form a group, or in other words, they are groups with an adjoined zero element.
-- **Lemmas about units in a `MonoidWithZero` or a `GroupWithZero`.** (`Mathlib.Algebra.GroupWithZero.Units.Basic`): We also define `Ring.inverse`, a globally defined function on any ring (in fact any `MonoidWithZero`), which inverts units and sends non-units to zero.
-- **Adjoining a zero to a group** (`Mathlib.Algebra.GroupWithZero.WithZero`): This file proves that one can adjoin a new zero element to a group and get a group with zero.
+It follows 2 threads in turn: [monoids and groups with zero](#sec:02-groups-with-zero-gwz) and [actions of groups with zero](#sec:02-groups-with-zero-action). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 59 modules of `Mathlib.Algebra`, listed with links to their Lean documentation at the end of the chapter.

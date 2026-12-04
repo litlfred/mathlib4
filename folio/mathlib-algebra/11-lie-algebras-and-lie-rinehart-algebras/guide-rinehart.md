@@ -1,0 +1,5 @@
+A Lie–Rinehart algebra pairs a Lie algebra with a commutative algebra on which it acts by derivations, as vector fields act on functions on a manifold.
+
+Among the other modules of this part, the ones most imported elsewhere treat lie-Rinehart algebras in [`LieRinehartAlgebra.Defs`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/LieRinehartAlgebra/Defs.html); lie-Rinehart ideals in [`LieRinehartAlgebra.StrictIdeal`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/LieRinehartAlgebra/StrictIdeal.html); lie-Rinehart subalgebras in [`LieRinehartAlgebra.Subalgebra`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/LieRinehartAlgebra/Subalgebra.html); quotients of Lie-Rinehart algebras by strict Lie-Rinehart ideals in [`LieRinehartAlgebra.Quotient`](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/LieRinehartAlgebra/Quotient.html).
+
+Judging by what these modules import, this part draws on the [Ring theory](../mathlib-ring-theory/index.html#chap:front-matter) volume.

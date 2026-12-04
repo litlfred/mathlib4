@@ -1,4 +1,4 @@
-The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.
+The modules of this chapter, in import order; the threads of the [overview](#sec:01-laws-of-composition-monoids-and-groups-overview) explain what they are for and how they depend on one another. Each links to its page in the Lean documentation of Mathlib.
 
 | Module | Subject | Lean |
 |---|---|---|

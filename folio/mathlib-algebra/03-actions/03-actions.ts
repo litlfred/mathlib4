@@ -6,9 +6,8 @@ export default chapter({
   tabLabel: "3",
   sections: [
     section({"title": "Overview", "label": "sec:03-actions-overview", "blocks": ["03-actions-overview"]}),
-    section({"title": "Definitions", "label": "sec:03-actions-definitions", "blocks": ["def-mul-action"]}),
-    section({"title": "Key results", "label": "sec:03-actions-key-results", "blocks": ["lem-smul-smul"]}),
-    section({"title": "Examples", "label": "sec:03-actions-examples", "blocks": ["ex-square"]}),
+    section({"title": "Group and monoid actions", "label": "sec:03-actions-actions", "blocks": ["nar-actions-1", "def-mul-action", "nar-actions-2", "lem-smul-smul", "nar-actions-3", "ex-square", "nar-actions-4", "guide-actions"]}),
+    section({"title": "Pointwise operations on sets", "label": "sec:03-actions-pointwise", "blocks": ["guide-pointwise"]}),
     section({"title": "Modules", "label": "sec:03-actions-modules", "blocks": ["03-actions-modules"]}),
   ],
 });

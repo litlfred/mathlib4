@@ -1,0 +1,1 @@
+Polynomials are the expressions built from a variable and the elements of a ring by addition and multiplication. Making that precise gives the polynomial ring, the free algebra of chapter 7 on one generator.

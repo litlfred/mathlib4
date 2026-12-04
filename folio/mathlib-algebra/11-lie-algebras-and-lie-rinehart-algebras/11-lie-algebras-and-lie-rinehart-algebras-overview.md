@@ -6,11 +6,6 @@ A Lie algebra is a module with an alternating bracket satisfying the Jacobi iden
 
 This chapter is part of *Lie algebras (Bourbaki, Groupes et algèbres de Lie I)*. Its order of subjects follows Bourbaki, *Groupes et algèbres de Lie*, chap. I–IX (Hermann 1971–75; Masson 1982; Springer 2006–07), chap. I.
 
-Its principal modules describe themselves as follows.
-
-- **Lie algebras** (`Mathlib.Algebra.Lie.Basic`): This file defines Lie rings and Lie algebras over a commutative ring together with their modules, morphisms and equivalences, as well as various lemmas to make these definitions usable.
-- **Nilpotent Lie algebras** (`Mathlib.Algebra.Lie.Nilpotent`): Like groups, Lie algebras admit a natural concept of nilpotency.
-- **Lie subalgebras** (`Mathlib.Algebra.Lie.Subalgebra`): This file defines Lie subalgebras of a Lie algebra and provides basic related definitions and results.
-- **Lie submodules of a Lie algebra** (`Mathlib.Algebra.Lie.Submodule`): In this file we define Lie submodules, we construct the lattice structure on Lie submodules and we use it to define various important operations, notably the Lie span of a subset of a Lie module.
+It follows 4 threads in turn: [lie algebras, ideals and modules](#sec:11-lie-algebras-and-lie-rinehart-algebras-basic), [solvable, nilpotent and semisimple lie algebras](#sec:11-lie-algebras-and-lie-rinehart-algebras-struct), [cartan subalgebras, weights and root systems](#sec:11-lie-algebras-and-lie-rinehart-algebras-weights) and [lie–rinehart algebras](#sec:11-lie-algebras-and-lie-rinehart-algebras-rinehart). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 64 modules of `Mathlib.Algebra`, listed with links to their Lean documentation at the end of the chapter.

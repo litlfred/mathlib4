@@ -1,0 +1,1 @@
+This Leibniz rule is what makes representations of Lie algebras compatible with the bracket. Representations, ideals, solvability and root systems are developed in the threads below, which describe the modules that carry them.

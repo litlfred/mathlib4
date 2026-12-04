@@ -1,0 +1,1 @@
+Multiplying out $(x - 1)(1 + x + \cdots + x^{n-1})$ telescopes to $x^n - 1$, which is the whole proof. With $x = 2$ the formula counts binary numbers, and with $x = 1/2$ it gives partial sums of a convergent series.
