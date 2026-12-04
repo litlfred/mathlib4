@@ -1,0 +1,1 @@
+Relations, generalising :refterm[partial equivalences]{#pequiv} further, are treated in the same chapter as sets of pairs with composition and images. The last construction is the three-element type of signs, the target of every sign function on an ordered [ring](../mathlib-algebra/index.html#term-ring).

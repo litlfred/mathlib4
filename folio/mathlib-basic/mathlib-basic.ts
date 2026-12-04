@@ -13,5 +13,6 @@ export default paper({
     chapterRef({ dir: "01-nonemptiness-uniqueness-and-finiteness" }),
     chapterRef({ dir: "02-function-like-and-set-like-structures" }),
     chapterRef({ dir: "03-the-basic-number-systems" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

@@ -1,0 +1,1 @@
+At the other end of the scale from emptiness lies the condition that a type has at most one element. Such a type has no information beyond whether it is inhabited, and any two of its elements can be identified without proof obligations.

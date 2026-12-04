@@ -1,0 +1,1 @@
+The weakest piece of information about a type is whether it has an element at all. Mathlib records this as a proposition rather than as a chosen element, so that a proof of existence can be passed around without committing to any particular witness.

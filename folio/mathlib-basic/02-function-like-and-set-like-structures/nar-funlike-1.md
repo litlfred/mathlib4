@@ -1,0 +1,1 @@
+Bundled homomorphisms are structures that contain a function, and a mathematician expects to apply them to elements directly. Mathlib achieves this with a class of types whose elements coerce injectively to functions, possibly dependent ones.

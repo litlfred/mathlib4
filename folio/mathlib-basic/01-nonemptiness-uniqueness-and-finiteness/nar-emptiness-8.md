@@ -1,0 +1,1 @@
+The same notion can be expressed in the language of quantifiers, through the :refterm[unique]{#unique} existence quantifier familiar from textbooks. Mathlib proves that the two formulations agree, so that a statement of unique existence can be turned into a structure and back.

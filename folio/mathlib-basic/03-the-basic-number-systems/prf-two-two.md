@@ -1,0 +1,1 @@
+Both exponents are positive, and the reciprocal of $2$ is $1/2$, so the sum of reciprocals is $1$. This is the case in which Hölder's inequality becomes the Cauchy–Schwarz inequality and $L^2$ is its own dual, the Hilbert space case.

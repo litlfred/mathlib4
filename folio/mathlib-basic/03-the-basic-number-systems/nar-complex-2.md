@@ -1,0 +1,1 @@
+Because a :refterm[complex]{#complex} number is a structure with two fields, equality of complex numbers reduces to equality of coordinates. The following extensionality statement is the first step of most identities proved in the complex numbers.

@@ -1,0 +1,1 @@
+Substructures are the second kind of bundled object that mathematicians treat as something simpler. A [subgroup](../mathlib-group-theory/index.html#term-subgroup) is a set closed under the [group](../mathlib-algebra/index.html#term-group) operations, and the class of :refterm[set-like]{#set-like} types lets it be used as a set while keeping its closure properties as data.

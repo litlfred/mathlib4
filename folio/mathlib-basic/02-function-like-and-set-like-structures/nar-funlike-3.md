@@ -1,0 +1,1 @@
+Extensionality is used whenever two homomorphisms are shown to be equal by checking them on elements, often on generators only. A standard example concerns homomorphisms out of the integers, which are determined by a single value.

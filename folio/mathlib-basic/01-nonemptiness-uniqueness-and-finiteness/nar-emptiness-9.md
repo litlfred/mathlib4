@@ -1,0 +1,1 @@
+:refterm[Unique]{#unique} existence is how universal properties are stated: a morphism exists and is unique. The modules of this thread provide these classes, the elementary logic beneath them and the instances that make them available for products, functions and subtypes.

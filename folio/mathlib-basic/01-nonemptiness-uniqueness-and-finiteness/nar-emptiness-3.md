@@ -1,0 +1,1 @@
+With both classes available, classical logic guarantees that one of them always applies. This dichotomy is used whenever a construction must treat the :refterm[empty]{#is-empty} type separately, for instance when a product over an empty index is defined to be a point.

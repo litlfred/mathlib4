@@ -1,0 +1,3 @@
+:refterm[`Complex.Basic`]{#mod-mathlib-basic-complex-basic} constructs the :refterm[complex numbers]{#complex} as pairs of :refterm[reals]{#real}, proves that they form a [field](../mathlib-algebra/index.html#term-field), and develops the real and imaginary parts, conjugation and the squared norm. :refterm[`Complex.BigOperators`]{#mod-mathlib-basic-complex-bigoperators} computes the real and imaginary parts and the conjugates of :refterm[finite]{#finite} sums and products.
+
+Judging by what these modules import, this part rests on [the real numbers](#sec:03-the-basic-number-systems-reals); it draws on the [Algebra](../mathlib-algebra/index.html#chap:front-matter), [Order](../mathlib-order/index.html#chap:front-matter) volumes.
