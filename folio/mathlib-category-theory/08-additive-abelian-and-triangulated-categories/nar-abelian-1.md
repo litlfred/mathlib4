@@ -1,1 +1,1 @@
-Homological algebra needs a setting with kernels, cokernels and exactness that behaves like modules over a ring. An abelian category is that setting, stated through universal properties alone.
+Homological algebra needs a setting with [kernels](../mathlib-probability/index.html#term-kernel), cokernels and exactness that behaves like modules over a [ring](../mathlib-algebra/index.html#term-ring). An :refterm[abelian category]{#abelian-category} is that setting, stated through universal properties alone.

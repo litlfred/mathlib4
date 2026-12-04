@@ -1,1 +1,1 @@
-Uniqueness means a free construction is determined by the forgetful functor it is left adjoint to. The second consequence explains why forgetful functors commute with limits and free functors with colimits.
+Uniqueness means a free construction is determined by the forgetful :refterm[functor]{#functor} it is left adjoint to. The second consequence explains why forgetful functors commute with :refterm[limits]{#limit} and free functors with colimits.

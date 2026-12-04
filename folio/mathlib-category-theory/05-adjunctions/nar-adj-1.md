@@ -1,1 +1,1 @@
-Free constructions, forgetful functors, the floor function and the tensor–hom relation share one pattern: maps out of one construction correspond to maps into another. An adjunction names that pattern and makes it a tool.
+Free constructions, forgetful :refterm[functors]{#functor}, the floor function and the tensor–hom relation share one pattern: maps out of one construction correspond to maps into another. An :refterm[adjunction]{#adjunction} names that pattern and makes it a tool.

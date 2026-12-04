@@ -1,4 +1,4 @@
-A sheaf assigns data to the open sets of a space so that compatible local data glue uniquely. Grothendieck replaced open covers by covering families in any category, a *site*, which made sheaf cohomology available in algebraic geometry. Categories of sheaves on a site are the Grothendieck topoi.
+A sheaf assigns data to the open sets of a space so that compatible local data glue uniquely. Grothendieck replaced open covers by covering families in any :refterm[category]{#category}, a *site*, which made sheaf cohomology available in algebraic geometry. Categories of sheaves on a site are the Grothendieck topoi.
 
 **Key results.** [Sheafification is left adjoint to inclusion](#thm:sheafification).
 

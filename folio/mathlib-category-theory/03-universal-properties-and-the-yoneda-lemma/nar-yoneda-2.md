@@ -1,1 +1,1 @@
-The embedding would be of little use if it lost information. The Yoneda lemma says it loses none: a natural transformation out of a representable functor is determined by a single element, the image of the identity.
+The embedding would be of little use if it lost information. The :refterm[Yoneda]{#yoneda} lemma says it loses none: a :refterm[natural transformation]{#nat-trans} out of a representable :refterm[functor]{#functor} is determined by a single element, the image of the identity.

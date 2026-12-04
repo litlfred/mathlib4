@@ -1,1 +1,1 @@
-The same argument, run on a group seen as a category with one object, gives back a classical theorem of group theory, a sign that the lemma generalises the regular representation.
+The same argument, run on a [group](../mathlib-algebra/index.html#term-group) seen as a :refterm[category]{#category} with one object, gives back a classical theorem of group theory, a sign that the lemma generalises the regular [representation](../mathlib-representation-theory/index.html#term-representation).

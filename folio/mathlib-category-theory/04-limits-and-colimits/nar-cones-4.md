@@ -1,1 +1,1 @@
-In practice this means a category such as sets, groups or modules has all limits once products and equalizers are constructed. The pullback of sets is the construction carried out by hand.
+In practice this means a :refterm[category]{#category} such as sets, [groups](../mathlib-algebra/index.html#term-group) or modules has all :refterm[limits]{#limit} once products and equalizers are constructed. The pullback of sets is the construction carried out by hand.

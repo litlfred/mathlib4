@@ -1,4 +1,4 @@
-A functor maps one category to another, preserving composition and identities. A natural transformation compares two functors, by a family of arrows that commute with every map. Eilenberg and Mac Lane's motivating example was that a finite-dimensional vector space is naturally isomorphic to its double dual but not naturally to its dual.
+A :refterm[functor]{#functor} maps one :refterm[category]{#category} to another, preserving composition and identities. A :refterm[natural transformation]{#nat-trans} compares two functors, by a family of arrows that commute with every map. Eilenberg and Mac Lane's motivating example was that a finite-dimensional vector space is naturally isomorphic to its double dual but not naturally to its dual.
 
 Functors map one category to another; natural transformations compare functors. Equivalences of categories are functors invertible up to natural isomorphism.
 

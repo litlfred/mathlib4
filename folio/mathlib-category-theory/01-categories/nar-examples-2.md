@@ -1,1 +1,1 @@
-These large categories are where the algebra, topology and analysis volumes live. A category can also be small, and then it is often a familiar algebraic or order-theoretic object in disguise, as the next examples show.
+These large :refterm[categories]{#category} are where the algebra, topology and analysis volumes live. A category can also be small, and then it is often a familiar algebraic or order-theoretic object in disguise, as the next examples show.

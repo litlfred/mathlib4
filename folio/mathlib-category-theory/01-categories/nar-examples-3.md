@@ -1,1 +1,1 @@
-Monoids and posets as categories recur throughout the volume: the Yoneda lemma applied to a group gives Cayley's theorem in chapter 3, and adjunctions between posets are Galois connections in chapter 5.
+[Monoids](../mathlib-algebra/index.html#term-monoid) and posets as :refterm[categories]{#category} recur throughout the volume: the :refterm[Yoneda]{#yoneda} lemma applied to a [group](../mathlib-algebra/index.html#term-group) gives Cayley's theorem in chapter 3, and :refterm[adjunctions]{#adjunction} between posets are Galois connections in chapter 5.

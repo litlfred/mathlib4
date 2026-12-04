@@ -1,1 +1,1 @@
-Functors themselves have maps between them. Eilenberg and Mac Lane introduced categories in order to say precisely when a construction is natural, meaning that it commutes with every map rather than depending on a choice; this is a natural transformation.
+:refterm[Functors]{#functor} themselves have maps between them. Eilenberg and Mac Lane introduced :refterm[categories]{#category} in order to say precisely when a construction is natural, meaning that it commutes with every map rather than depending on a choice; this is a :refterm[natural transformation]{#nat-trans}.

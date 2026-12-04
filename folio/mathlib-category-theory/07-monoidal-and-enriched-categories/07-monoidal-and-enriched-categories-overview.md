@@ -1,4 +1,4 @@
-A monoidal category has a tensor product of objects, associative and unital up to coherent isomorphism. Enriched categories have hom-objects in a monoidal category.
+A monoidal :refterm[category]{#category} has a [tensor product](../mathlib-linear-algebra/index.html#term-tensor-product) of objects, associative and unital up to coherent isomorphism. Enriched categories have hom-objects in a monoidal category.
 
 This chapter is part of *Additional structure*. Its order of subjects follows *Basic Category Theory* \cite[Appendix]{leinster-basic} and *Category Theory in Context* \cite[§3.7]{riehl-context}.
 

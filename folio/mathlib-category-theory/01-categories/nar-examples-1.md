@@ -1,1 +1,1 @@
-The definition is only useful if the familiar settings of mathematics are instances of it. The first examples are the large categories of structured sets that the rest of Mathlib works in, followed by small categories that are each a single familiar object.
+The definition is only useful if the familiar settings of mathematics are instances of it. The first examples are the large :refterm[categories]{#category} of structured sets that the rest of Mathlib works in, followed by small categories that are each a single familiar object.
