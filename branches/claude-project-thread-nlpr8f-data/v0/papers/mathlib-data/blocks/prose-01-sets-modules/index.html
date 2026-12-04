@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,647 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:01-sets-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-data/blocks/prose-01-sets-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-data/#prose:01-sets-modules">en/mathlib-data/#prose:01-sets-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Data.Bool.AllAny</code></td>
+<td>Boolean quantifiers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/AllAny.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Bool.Basic</code></td>
+<td>Booleans</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Bool.Count</code></td>
+<td>List of Booleans</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/Count.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Bool.Set</code></td>
+<td>Booleans and set operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bool/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Bracket</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bracket.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Bundle</code></td>
+<td>Bundle</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Bundle.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Countable.Basic</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Countable/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Countable.Defs</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Countable/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Countable.Small</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Countable/Small.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Erased</code></td>
+<td>A type for VM-erased data</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Erased.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finite.Card</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finite.Defs</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finite.Perm</code></td>
+<td>Properties of <code>Equiv.Perm</code> on <code>Finite</code> types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Perm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finite.Prod</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finite.Set</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finite.Sigma</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finite.Sum</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Sum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finite.Vector</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finite/Vector.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FunLike.Basic</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FunLike.Embedding</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Embedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FunLike.Equiv</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FunLike.Fintype</code></td>
+<td>Finiteness of <code>DFunLike</code> types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Fintype.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FunLike.Graded</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Graded.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FunLike.Group</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Group.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FunLike.IsApply</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/IsApply.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FunLike.Module</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Module.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FunLike.Ring</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FunLike/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Opposite</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Option.Basic</code></td>
+<td>Option of a type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Option/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Option.Defs</code></td>
+<td>Extra definitions on <code>Option</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Option/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Option.NAry</code></td>
+<td>Binary map of options</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Option/NAry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Ordering.Basic</code></td>
+<td>Helper definitions and instances for <code>Ordering</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Ordering/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Ordering.Lemmas</code></td>
+<td>Some <code>Ordering</code> lemmas</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Ordering/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PEquiv</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PEquiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PFun</code></td>
+<td>Partial functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PFun.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PSigma.Order</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PSigma/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Part</code></td>
+<td>Partial values of a type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Part.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Pi.Interval</code></td>
+<td>Intervals in a pi type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Pi/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Prod.Basic</code></td>
+<td>Extra facts about <code>Prod</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Prod.Lex</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Prod.PProd</code></td>
+<td>Extra facts about <code>PProd</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/PProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Prod.TProd</code></td>
+<td>Finite products of types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Prod/TProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Quot</code></td>
+<td>Quotient types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Quot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Rel</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Rel.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Rel.Cover</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Rel/Cover.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Rel.Separated</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Rel/Separated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.SProd</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Accumulate</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Accumulate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Basic</code></td>
+<td>Basic properties of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.BoolIndicator</code></td>
+<td>Indicator function valued in bool</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/BoolIndicator.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.BooleanAlgebra</code></td>
+<td>Sets are a complete atomic Boolean algebra.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/BooleanAlgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Card</code></td>
+<td>Noncomputable Set Cardinality</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Card.Arithmetic</code></td>
+<td>Results using cardinal arithmetic</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Card/Arithmetic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.CoeSort</code></td>
+<td>Coercing sets to types.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/CoeSort.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Constructions</code></td>
+<td>Constructions involving sets of sets.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Constructions.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Countable</code></td>
+<td>Countable sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Countable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Defs</code></td>
+<td>Sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Disjoint</code></td>
+<td>Theorems about the <code>Disjoint</code> relation on <code>Set</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Disjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Dissipate</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Dissipate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Enumerate</code></td>
+<td>Set enumeration</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Enumerate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Equitable</code></td>
+<td>Equitable functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Equitable.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Finite.Basic</code></td>
+<td>Finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Finite.Lattice</code></td>
+<td>Finiteness of unions and intersections</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Finite.Lemmas</code></td>
+<td>Lemmas on finiteness of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Finite.List</code></td>
+<td>Finiteness of sets of lists</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Finite.Monad</code></td>
+<td>Finiteness of the Set monad operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Monad.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Finite.Powerset</code></td>
+<td>Finiteness of the powerset of a finite set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Powerset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Finite.Range</code></td>
+<td>Finiteness of <code>Set.range</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Finite/Range.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.FiniteExhaustion</code></td>
+<td>Finite Exhaustions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/FiniteExhaustion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Function</code></td>
+<td>Functions over sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Function.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Functor</code></td>
+<td>Functoriality of <code>Set</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Functor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Image</code></td>
+<td>Images and preimages of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Image.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Inclusion</code></td>
+<td>Lemmas about <code>inclusion</code>, the injection of subtypes induced by <code>⊆</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Inclusion.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Insert</code></td>
+<td>Lemmas about insertion, singleton, and pairs</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Insert.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Lattice</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Lattice.Bounded</code></td>
+<td>Bounded and set-indexed unions and intersections</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Bounded.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Lattice.Disjoint</code></td>
+<td>Disjoint indexed families of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Disjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Lattice.Image</code></td>
+<td>The set lattice and (pre)images of functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Image.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Lattice.Indexed</code></td>
+<td>Indexed unions and intersections of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Indexed.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Lattice.Order</code></td>
+<td>Set unions, intersections, and order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Lattice/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.List</code></td>
+<td>Lemmas about <code>List</code>s and <code>Set.range</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.MemPartition</code></td>
+<td>Partitions based on membership of a sequence of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/MemPartition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Monotone</code></td>
+<td>Monotone functions over sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Monotone.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.MulAntidiagonal</code></td>
+<td>Multiplication antidiagonal</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/MulAntidiagonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.NAry</code></td>
+<td>N-ary images of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/NAry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Notation</code></td>
+<td>Set Notation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Notation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Operations</code></td>
+<td>Basic definitions about sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Operations.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Opposite</code></td>
+<td>The opposite of a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Order</code></td>
+<td>Order structures and monotonicity lemmas for <code>Set</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Pairwise.Basic</code></td>
+<td>Relations holding pairwise</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Pairwise.Chain</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/Chain.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Pairwise.Lattice</code></td>
+<td>Relations holding pairwise</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Pairwise.List</code></td>
+<td>Translating pairwise relations on sets to lists</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pairwise/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Piecewise</code></td>
+<td>Piecewise functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Piecewise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Pointwise.Support</code></td>
+<td>Support of a function composed with a scalar action</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Pointwise/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.PowersetCard</code></td>
+<td>Combinations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/PowersetCard.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Prod</code></td>
+<td>Sets in product and pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Restrict</code></td>
+<td>Restrict the domain of a function to a set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Restrict.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.SMulAntidiagonal</code></td>
+<td>Antidiagonal for scalar multiplication</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/SMulAntidiagonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Semiring</code></td>
+<td>Sets as a semiring under union</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Semiring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Sigma</code></td>
+<td>Sets in sigma types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Subset</code></td>
+<td>Sets in subtypes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Subset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Subsingleton</code></td>
+<td>Subsingleton</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Subsingleton.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.Sups</code></td>
+<td>Set family operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/Sups.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.SymmDiff</code></td>
+<td>Symmetric differences of sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/SymmDiff.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Set.UnionLift</code></td>
+<td>Union lift</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Set/UnionLift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.SetLike.Basic</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SetLike/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.SetLike.Fintype</code></td>
+<td>Set-like fintype</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SetLike/Fintype.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Setoid.Basic</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Setoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Setoid.Partition</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Setoid/Partition.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Setoid.Partition.Card</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Setoid/Partition/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sigma.Basic</code></td>
+<td>Sigma types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sigma.Interval</code></td>
+<td>Finite intervals in a sigma type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sigma.Lex</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Lex.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sigma.Order</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sigma/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sign.Basic</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sign/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sign.Defs</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sign/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Subtype</code></td>
+<td>Subtypes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Subtype.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.SubtypeNeLift</code></td>
+<td>Extending a function from the complement of a singleton</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/SubtypeNeLift.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sum.Basic</code></td>
+<td>Additional lemmas about sum types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sum.Interval</code></td>
+<td>Finite intervals in a disjoint union</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sum.Lattice</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sum.Order</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sum/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.TwoPointing</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/TwoPointing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ULift</code></td>
+<td>Extra lemmas about <code>ULift</code> and <code>PLift</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ULift.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-data/01-sets/01-sets-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-data/01-sets/01-sets-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:01-sets-modules</dd>

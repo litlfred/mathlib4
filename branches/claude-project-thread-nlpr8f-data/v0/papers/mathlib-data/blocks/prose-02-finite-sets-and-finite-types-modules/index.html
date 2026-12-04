@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,752 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:02-finite-sets-and-finite-types-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-data/blocks/prose-02-finite-sets-and-finite-types-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-data/#prose:02-finite-sets-and-finite-types-modules">en/mathlib-data/#prose:02-finite-sets-and-finite-types-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Data.Fin.Basic</code></td>
+<td>The finite type with <code>n</code> elements</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Embedding</code></td>
+<td>Embeddings of <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Embedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.EquivOfInjective</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/EquivOfInjective.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Fin2</code></td>
+<td>Inductive type variant of <code>Fin</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Fin2.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.FlagRange</code></td>
+<td>Range of <code>f : Fin (n + 1) → α</code> as a <code>Flag</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/FlagRange.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Init</code></td>
+<td>Basic operations on bounded natural numbers.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Init.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Parity</code></td>
+<td>Parity in <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Parity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Pigeonhole</code></td>
+<td>Pigeonhole-like results for Fin</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Pigeonhole.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Rev</code></td>
+<td>Reverse on <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Rev.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.SuccPred</code></td>
+<td>Successors and predecessor operations of <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.SuccPredOrder</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/SuccPredOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Tuple.Basic</code></td>
+<td>Operation on tuples</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Tuple.BubbleSortInduction</code></td>
+<td>"Bubble sort" induction</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/BubbleSortInduction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Tuple.Curry</code></td>
+<td>Currying and uncurrying of n-ary functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Curry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Tuple.Embedding</code></td>
+<td>Constructions of embeddings of <code>Fin n</code> into a type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Embedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Tuple.Finset</code></td>
+<td>Fin-indexed tuples of finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Finset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Tuple.NatAntidiagonal</code></td>
+<td>Collections of tuples of naturals with the same sum</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/NatAntidiagonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Tuple.Reflection</code></td>
+<td>Lemmas for tuples <code>Fin m → α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Reflection.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Tuple.Sort</code></td>
+<td>Sorting tuples by their values</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Sort.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.Tuple.Take</code></td>
+<td>Take operations on tuples</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/Tuple/Take.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fin.VecNotation</code></td>
+<td>Matrix and vector notation</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fin/VecNotation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FinEnum</code></td>
+<td>Finitely enumerable types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FinEnum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.FinEnum.Option</code></td>
+<td>FinEnum instance for Option</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/FinEnum/Option.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finmap</code></td>
+<td>Finite maps over <code>Multiset</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finmap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Attach</code></td>
+<td>Attaching a proof of membership to a finite set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Attach.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Attr</code></td>
+<td>Aesop rule set for finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Attr.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Basic</code></td>
+<td>Basic lemmas on finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.BooleanAlgebra</code></td>
+<td><code>Finset</code>s are a Boolean algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/BooleanAlgebra.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Card</code></td>
+<td>Cardinality of a finite set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.CastCard</code></td>
+<td>Cardinality of a finite set and subtraction</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/CastCard.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Dedup</code></td>
+<td>Deduplicating Multisets to make Finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Dedup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Defs</code></td>
+<td>Finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.DenselyOrdered</code></td>
+<td>Dense orders and finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/DenselyOrdered.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Density</code></td>
+<td>Density of a finite set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Density.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Disjoint</code></td>
+<td>Disjoint finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Disjoint.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Empty</code></td>
+<td>Empty and nonempty finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Empty.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Erase</code></td>
+<td>Erasing an element from a finite set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Erase.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Filter</code></td>
+<td>Filtering a finite set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Filter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Fin</code></td>
+<td>Finsets in <code>Fin n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Finsupp</code></td>
+<td>Finitely supported product of finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Fold</code></td>
+<td>The fold operation for a commutative associative operation over a finset.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Fold.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Functor</code></td>
+<td>Functoriality of <code>Finset</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Functor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Grade</code></td>
+<td>Finsets and multisets form a graded order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Grade.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Image</code></td>
+<td>Image and map operations on finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Image.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Insert</code></td>
+<td>Constructing finite sets by adding one element</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Insert.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Interval</code></td>
+<td>Intervals of finsets as finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Lattice.Basic</code></td>
+<td>Lattice structure on finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Lattice/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Lattice.Fold</code></td>
+<td>Lattice operations on finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Lattice/Fold.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Lattice.Lemmas</code></td>
+<td>Lemmas about the lattice structure of finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Lattice/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Lattice.Pi</code></td>
+<td>Lattice operations on finsets of functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Lattice/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Lattice.Prod</code></td>
+<td>Lattice operations on finsets of products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Lattice/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Lattice.Union</code></td>
+<td>Relating <code>Finset.biUnion</code> with lattice operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Lattice/Union.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Max</code></td>
+<td>Maximum and minimum of finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Max.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.MulAntidiagonal</code></td>
+<td>Multiplication antidiagonal as a <code>Finset</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/MulAntidiagonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.NAry</code></td>
+<td>N-ary images of finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/NAry.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.NatAntidiagonal</code></td>
+<td>Antidiagonals in ℕ × ℕ as finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/NatAntidiagonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.NatDivisors</code></td>
+<td><code>Nat.divisors</code> as a multiplicative homomorphism</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/NatDivisors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.NoncommProd</code></td>
+<td>Products (respectively, sums) over a finset or a multiset.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/NoncommProd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Option</code></td>
+<td>Finite sets in <code>Option α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Option.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Order</code></td>
+<td>Finsets of ordered types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.PImage</code></td>
+<td>Image of a <code>Finset α</code> under a partially defined function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/PImage.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Pairwise</code></td>
+<td>Relations holding pairwise on finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Pairwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Pi</code></td>
+<td>The Cartesian product of finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.PiInduction</code></td>
+<td>Induction principles for <code>∀ i, Finset (α i)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/PiInduction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Piecewise</code></td>
+<td>Functions defined piecewise on a finset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Piecewise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Powerset</code></td>
+<td>The powerset of a finset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Powerset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Preimage</code></td>
+<td>Preimage of a <code>Finset</code> under an injective map.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Preimage.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Prod</code></td>
+<td>Finsets in product types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Range</code></td>
+<td>Finite sets made of a range of elements.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Range.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.SDiff</code></td>
+<td>Difference of finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/SDiff.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.SMulAntidiagonal</code></td>
+<td>Antidiagonal for scalar multiplication as a <code>Finset</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/SMulAntidiagonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Sigma</code></td>
+<td>Finite sets in a sigma type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Slice</code></td>
+<td><code>r</code>-sets and slice</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Slice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Sort</code></td>
+<td>Construct a sorted list from a finset.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Sort.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Sum</code></td>
+<td>Disjoint sum of finsets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Sum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Sups</code></td>
+<td>Set family operations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Sups.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Sym</code></td>
+<td>Symmetric powers of a finset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Sym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.SymmDiff</code></td>
+<td>Symmetric difference of finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/SymmDiff.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Union</code></td>
+<td>Unions of finite sets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Union.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Finset.Update</code></td>
+<td>Update a function on a set of values</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Finset/Update.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Basic</code></td>
+<td>Instances for finite types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.BigOperators</code></td>
+<td>Big operators over a fintype</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Card</code></td>
+<td>Cardinalities of finite types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.CardEmbedding</code></td>
+<td>Number of embeddings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/CardEmbedding.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Defs</code></td>
+<td>Finite types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.EquivFin</code></td>
+<td>Equivalences between <code>Fintype</code>, <code>Fin</code> and <code>Finite</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/EquivFin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Fin</code></td>
+<td>The structure of <code>Fintype (Fin n)</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Fin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Inv</code></td>
+<td>Computable inverses for injective/surjective functions on finite types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Inv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Lattice</code></td>
+<td>Lemmas relating fintypes and order/lattice structure.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.List</code></td>
+<td>Fintype instance for nodup lists</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/List.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.OfMap</code></td>
+<td>Constructors for <code>Fintype</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/OfMap.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Option</code></td>
+<td>Fintype instances for <code>Option</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Option.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Order</code></td>
+<td>Order structures on finite types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Parity</code></td>
+<td>The cardinality of <code>Fin 2</code> is even.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Parity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Perm</code></td>
+<td><code>Fintype</code> instances for <code>Equiv</code> and <code>Perm</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Perm.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Pi</code></td>
+<td>Fintype instances for pi types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Pigeonhole</code></td>
+<td>Pigeonhole principles in finite types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Pigeonhole.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Powerset</code></td>
+<td>fintype instance for <code>Set α</code>, when <code>α</code> is a fintype</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Powerset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Prod</code></td>
+<td>fintype instance for the product of two fintypes.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Quotient</code></td>
+<td>Quotients of families indexed by a finite type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Quotient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Sets</code></td>
+<td>Subsets of finite types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Sets.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Shrink</code></td>
+<td>Fintype instance for <code>Shrink</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Shrink.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Sigma</code></td>
+<td>fintype instances for sigma types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Sort</code></td>
+<td>Sorting a finite type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Sort.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Sum</code></td>
+<td>Fintypes and sum types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Sum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Units</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.Vector</code></td>
+<td><code>Vector α n</code> and <code>Sym α n</code> are fintypes when <code>α</code> is.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/Vector.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Fintype.WithTopBot</code></td>
+<td>Fintype instances for <code>WithTop α</code> and <code>WithBot α</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Fintype/WithTopBot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.AddSub</code></td>
+<td>Sum and difference of multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/AddSub.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Antidiagonal</code></td>
+<td>The antidiagonal on a multiset.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Antidiagonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Basic</code></td>
+<td>Basic results on multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Bind</code></td>
+<td>Bind operation for multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Bind.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Count</code></td>
+<td>Counting multiplicity in a multiset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Count.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Dedup</code></td>
+<td>Erasing duplicates in a multiset.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Dedup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Defs</code></td>
+<td>Multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.DershowitzManna</code></td>
+<td>Dershowitz-Manna ordering</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/DershowitzManna.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Filter</code></td>
+<td>Filtering multisets by a predicate</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Filter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Find</code></td>
+<td>Finding subsingleton elements within multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Find.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.FinsetOps</code></td>
+<td>Preparations for defining operations on <code>Finset</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/FinsetOps.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Fintype</code></td>
+<td>Multiset coercion to type</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Fintype.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Fold</code></td>
+<td>The fold operation for a commutative associative operation over a multiset.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Fold.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Functor</code></td>
+<td>Functoriality of <code>Multiset</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Functor.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Interval</code></td>
+<td>Finite intervals of multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Lattice</code></td>
+<td>Lattice operations on multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.MapFold</code></td>
+<td>Mapping and folding multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/MapFold.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.NatAntidiagonal</code></td>
+<td>Antidiagonals in ℕ × ℕ as multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/NatAntidiagonal.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.OrderedMonoid</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/OrderedMonoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Pairwise</code></td>
+<td>Pairwise relations on a multiset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Pairwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Pi</code></td>
+<td>The Cartesian product of multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Powerset</code></td>
+<td>The powerset of a multiset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Powerset.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Range</code></td>
+<td><code>Multiset.range n</code> gives <code>{0, 1, ..., n-1}</code> as a multiset.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Range.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Replicate</code></td>
+<td>Repeating elements in multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Replicate.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Sections</code></td>
+<td>Sections of a multiset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Sections.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Sort</code></td>
+<td>Construct a sorted list from a multiset.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Sort.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Sum</code></td>
+<td>Disjoint sum of multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Sum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.Sym</code></td>
+<td>Unordered tuples of elements of a multiset</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/Sym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.UnionInter</code></td>
+<td>Distributive lattice structure on multisets</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/UnionInter.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Multiset.ZeroCons</code></td>
+<td>Definition of <code>0</code> and <code>::ₘ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Multiset/ZeroCons.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sym.Basic</code></td>
+<td>Symmetric powers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sym.Card</code></td>
+<td>Stars and bars</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sym.NatCard</code></td>
+<td><code>Nat.card</code> versions of <code>Fintype.card</code> lemmas on <code>Sym</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/NatCard.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sym.Sym2</code></td>
+<td>The symmetric square</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Sym2.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sym.Sym2.Card</code></td>
+<td>Cardinality of <code>Sym2</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Sym2/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sym.Sym2.Finsupp</code></td>
+<td>Finitely supported functions from the symmetric square</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Sym2/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sym.Sym2.Init</code></td>
+<td>Sym2 Rule Set</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Sym2/Init.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Sym.Sym2.Order</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Sym/Sym2/Order.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-data/02-finite-sets-and-finite-types/02-finite-sets-and-finite-types-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-data/02-finite-sets-and-finite-types/02-finite-sets-and-finite-types-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:02-finite-sets-and-finite-types-modules</dd>

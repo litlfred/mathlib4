@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,242 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:06-integers-and-integers-mod-n-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-data/blocks/prose-06-integers-and-integers-mod-n-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-data/#prose:06-integers-and-integers-mod-n-modules">en/mathlib-data/#prose:06-integers-and-integers-mod-n-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Data.Int.AbsoluteValue</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/AbsoluteValue.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Associated</code></td>
+<td>Associated elements and the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Associated.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Basic</code></td>
+<td>Basic operations on the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Bitwise</code></td>
+<td>Bitwise operations on integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Bitwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.CardIntervalMod</code></td>
+<td>Counting elements in an interval with given residue</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/CardIntervalMod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Cast.Basic</code></td>
+<td>Cast of integers (additional theorems)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Cast/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Cast.Defs</code></td>
+<td>Cast of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Cast/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Cast.Field</code></td>
+<td>Cast of integers into fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Cast/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Cast.Lemmas</code></td>
+<td>Cast of integers (additional theorems)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Cast/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Cast.Pi</code></td>
+<td>Cast of integers to function types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Cast/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Cast.Prod</code></td>
+<td>The product of two <code>AddGroupWithOne</code>s.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Cast/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.CharZero</code></td>
+<td>Injectivity of <code>Int.Cast</code> into characteristic zero rings and fields.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/CharZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.ConditionallyCompleteOrder</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/ConditionallyCompleteOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.DivMod</code></td>
+<td>Basic lemmas about division and modulo for integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/DivMod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Fib.Basic</code></td>
+<td>Fibonacci numbers extended onto the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Fib/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Fib.Lemmas</code></td>
+<td>Cassini and Catalan identities for the Fibonacci numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Fib/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.GCD</code></td>
+<td>Extended GCD and divisibility over ℤ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/GCD.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Init</code></td>
+<td>Basic operations on the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Init.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Interval</code></td>
+<td>Finite intervals of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.LeastGreatest</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/LeastGreatest.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Lemmas</code></td>
+<td>Miscellaneous lemmas about the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Log</code></td>
+<td>Integer logarithms in a field with respect to a natural base</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Log.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.ModEq</code></td>
+<td>Congruences modulo an integer</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/ModEq.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.NatAbs</code></td>
+<td>Lemmas about <code>Int.natAbs</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/NatAbs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.NatPrime</code></td>
+<td>Lemmas about <code>Nat.Prime</code> using <code>Int</code>s</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/NatPrime.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Notation</code></td>
+<td>Notation <code>ℤ</code> for the integers.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Notation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Order.Basic</code></td>
+<td>The order relation on the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Order/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Order.Lemmas</code></td>
+<td>Further lemmas about the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Order/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Order.Units</code></td>
+<td>Lemmas about units in <code>ℤ</code>, which interact with the order structure.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Order/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Range</code></td>
+<td>Intervals in ℤ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Range.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Sqrt</code></td>
+<td>Square root of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Sqrt.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.Star</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/Star.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.SuccPred</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Int.WithZero</code></td>
+<td>WithZero</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Int/WithZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ZMod.Aut</code></td>
+<td>Automorphism Group of <code>ZMod</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/Aut.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ZMod.Basic</code></td>
+<td>Integers mod <code>n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ZMod.Coprime</code></td>
+<td>Coprimality and vanishing</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/Coprime.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ZMod.Defs</code></td>
+<td>Definition of <code>ZMod n</code> + basic results.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ZMod.Factorial</code></td>
+<td>Facts about factorials in ZMod</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/Factorial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ZMod.IntUnitsPower</code></td>
+<td>The power operator on <code>ℤˣ</code> by <code>ZMod 2</code>, <code>ℕ</code>, and <code>ℤ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/IntUnitsPower.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ZMod.QuotientGroup</code></td>
+<td><code>ZMod n</code> and quotient groups / rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/QuotientGroup.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ZMod.QuotientRing</code></td>
+<td><code>ZMod n</code> and quotient groups / rings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/QuotientRing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ZMod.Units</code></td>
+<td>Lemmas about units in <code>ZMod</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ZMod.ValMinAbs</code></td>
+<td>Absolute value in <code>ZMod n</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ZMod/ValMinAbs.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-data/06-integers-and-integers-mod-n/06-integers-and-integers-mod-n-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-data/06-integers-and-integers-mod-n/06-integers-and-integers-mod-n-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:06-integers-and-integers-mod-n-modules</dd>

@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,577 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:05-natural-numbers-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-data/blocks/prose-05-natural-numbers-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-data/#prose:05-natural-numbers-modules">en/mathlib-data/#prose:05-natural-numbers-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.Data.ENat.Basic</code></td>
+<td>Definition and basic properties of extended natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ENat.BigOperators</code></td>
+<td>Sum of suprema in <code>ENat</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ENat.Defs</code></td>
+<td>Definition and notation for extended natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ENat.Lattice</code></td>
+<td>Extended natural numbers form a complete linear order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ENat.Monoid</code></td>
+<td><code>LinearOrderedAddCommMonoidWithTop</code> structure on <code>ENat</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/Monoid.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ENat.Pow</code></td>
+<td>Powers of extended natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/Pow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.ENat.SuccOrder</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/ENat/SuccOrder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Basic</code></td>
+<td>Basic operations on the natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.BinaryRec</code></td>
+<td>Binary recursion on <code>Nat</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/BinaryRec.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.BitIndices</code></td>
+<td>Bit Indices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/BitIndices.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Bits</code></td>
+<td>Additional properties of binary recursion on <code>Nat</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Bits.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Bitwise</code></td>
+<td>Bitwise operations on natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Bitwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.Basic</code></td>
+<td>Cast of natural numbers (additional theorems)</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.Commute</code></td>
+<td>Cast of natural numbers: lemmas about <code>Commute</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Commute.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.Defs</code></td>
+<td>Cast of natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.Field</code></td>
+<td>Cast of naturals into fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.NeZero</code></td>
+<td>Lemmas about nonzero elements of an <code>AddMonoidWithOne</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/NeZero.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.Order.Basic</code></td>
+<td>Cast of natural numbers: lemmas about order</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Order/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.Order.Field</code></td>
+<td>Cast of naturals into ordered fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Order/Field.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.Order.Ring</code></td>
+<td>Cast of natural numbers: lemmas about bundled ordered semirings</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Order/Ring.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.Pi</code></td>
+<td>Cast of natural numbers to function types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.Prod</code></td>
+<td>The product of two <code>AddMonoidWithOne</code>s.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.SetInterval</code></td>
+<td>Images of intervals under <code>Nat.cast : ℕ → ℤ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/SetInterval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.Synonym</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/Synonym.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Cast.WithTop</code></td>
+<td>Lemma about the coercion <code>ℕ → WithBot ℕ</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Cast/WithTop.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.ChineseRemainder</code></td>
+<td>Chinese Remainder Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ChineseRemainder.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Basic</code></td>
+<td>Binomial coefficients</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Bounds</code></td>
+<td>Inequalities for binomial coefficients</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Bounds.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Cast</code></td>
+<td>Cast of binomial coefficients</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Cast.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Central</code></td>
+<td>Central binomial coefficients</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Central.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Consecutive</code></td>
+<td>Binomial coefficients and consecutive products</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Consecutive.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Dvd</code></td>
+<td>Divisibility properties of binomial coefficients</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Dvd.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Factorization</code></td>
+<td>Factorization of Binomial Coefficients</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Factorization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Lucas</code></td>
+<td>Lucas's theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Lucas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Multinomial</code></td>
+<td>Multinomial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Multinomial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Sum</code></td>
+<td>Sums of binomial coefficients</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Sum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Choose.Vandermonde</code></td>
+<td>Vandermonde's identity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Choose/Vandermonde.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Count</code></td>
+<td>Counting on ℕ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Count.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Digits.Defs</code></td>
+<td>Digits of a natural number</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Digits/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Digits.Div</code></td>
+<td>Divisibility tests for natural numbers in terms of digits.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Digits/Div.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Digits.Lemmas</code></td>
+<td>Digits of a natural number</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Digits/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Dist</code></td>
+<td>Distance function on ℕ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Dist.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.DvdSequence</code></td>
+<td>Divisibility sequences</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/DvdSequence.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.EvenOddRec</code></td>
+<td>A recursion principle based on even and odd numbers.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/EvenOddRec.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorial.Basic</code></td>
+<td>Factorial and variants</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorial.BigOperators</code></td>
+<td>Factorial with big operators</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorial.Cast</code></td>
+<td>Cast of factorials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/Cast.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorial.DoubleFactorial</code></td>
+<td>Double factorials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/DoubleFactorial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorial.NatCast</code></td>
+<td>Invertibility of factorials</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/NatCast.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorial.SuperFactorial</code></td>
+<td>Superfactorial</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorial/SuperFactorial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorization.Basic</code></td>
+<td>Basic lemmas on prime factorizations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorization.Defs</code></td>
+<td>Prime factorizations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorization.Divisors</code></td>
+<td>Results about divisors and factorizations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Divisors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorization.Induction</code></td>
+<td>Induction principles involving factorizations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Induction.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorization.LCM</code></td>
+<td>Lemmas about <code>factorizationLCMLeft</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/LCM.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorization.PrimePow</code></td>
+<td>Prime powers and factorizations</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/PrimePow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factorization.Root</code></td>
+<td>Roots of natural numbers, rounded up and down</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factorization/Root.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Factors</code></td>
+<td>Prime numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Factors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Fib.Basic</code></td>
+<td>Fibonacci numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Fib/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Fib.Zeckendorf</code></td>
+<td>Zeckendorf's Theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Fib/Zeckendorf.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Find</code></td>
+<td><code>Nat.find</code> and <code>Nat.findGreatest</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Find.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.GCD.Basic</code></td>
+<td>Properties of <code>Nat.gcd</code>, <code>Nat.lcm</code>, and <code>Nat.Coprime</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/GCD/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.GCD.BigOperators</code></td>
+<td>Lemmas about coprimality with big products.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/GCD/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.GCD.Prime</code></td>
+<td>Lemmas related to <code>Nat.Prime</code> and <code>lcm</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/GCD/Prime.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Hyperoperation</code></td>
+<td>Hyperoperation sequence</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Hyperoperation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Init</code></td>
+<td>Basic operations on the natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Init.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Lattice</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Log</code></td>
+<td>Natural number logarithms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Log.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.MaxPowDiv</code></td>
+<td>The maximal power of one natural number dividing another</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/MaxPowDiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.MaxPrimeFac</code></td>
+<td>Greatest prime factor of a natural number</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/MaxPrimeFac.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.ModEq</code></td>
+<td>Congruences modulo a natural number</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/ModEq.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Multiplicity</code></td>
+<td>Natural number multiplicity</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Multiplicity.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Notation</code></td>
+<td>Notation <code>ℕ</code> for the natural numbers.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Notation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Nth</code></td>
+<td>The <code>n</code>th Number Satisfying a Predicate</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Nth.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.NthRoot.Defs</code></td>
+<td>Definition of <code>Nat.nthRoot</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/NthRoot/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Order.Lemmas</code></td>
+<td>Further lemmas about the natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Order/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.PSub</code></td>
+<td>Partial predecessor and partial subtraction on the natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/PSub.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.PadicValNat</code></td>
+<td>The p-adic valuation on natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/PadicValNat.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Pairing</code></td>
+<td>Naturals pairing function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Pairing.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Periodic</code></td>
+<td>Periodic Functions on ℕ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Periodic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Prime.Basic</code></td>
+<td>Prime numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Prime.Defs</code></td>
+<td>Prime numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Prime.Factorial</code></td>
+<td>Prime natural numbers and the factorial operator</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Factorial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Prime.Infinite</code></td>
+<td>Infinitude of the primes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Infinite.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Prime.Int</code></td>
+<td>Prime numbers in the naturals and the integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Int.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Prime.Nth</code></td>
+<td>The Nth primes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Nth.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Prime.Pow</code></td>
+<td>Prime numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Prime/Pow.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.PrimeFin</code></td>
+<td>Prime numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/PrimeFin.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Set</code></td>
+<td>Recursion on the natural numbers and <code>Set.range</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Set.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Size</code></td>
+<td>Lemmas about <code>Nat.size</code> and <code>Nat.shiftLeft</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Size.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Sqrt</code></td>
+<td>Properties of the natural number square root function.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Sqrt.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Squarefree</code></td>
+<td>Lemmas about squarefreeness of natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Squarefree.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.SuccPred</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/SuccPred.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Totient</code></td>
+<td>Euler's totient function</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Totient.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.Upto</code></td>
+<td><code>Nat.Upto</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/Upto.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Nat.WithBot</code></td>
+<td><code>WithBot ℕ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Nat/WithBot.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Num.Basic</code></td>
+<td>Binary representation of integers using inductive types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Num/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Num.Bitwise</code></td>
+<td>Bitwise operations using binary representation of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Num/Bitwise.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Num.Lemmas</code></td>
+<td>Properties of the binary representation of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Num/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Num.Prime</code></td>
+<td>Primality for binary natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Num/Prime.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.Num.ZNum</code></td>
+<td>Properties of the <code>ZNum</code> representation of integers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/Num/ZNum.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PNat.Basic</code></td>
+<td>The positive natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PNat.Defs</code></td>
+<td>The positive natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PNat.Equiv</code></td>
+<td>The equivalence between <code>ℕ+</code> and <code>ℕ</code></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Equiv.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PNat.Factors</code></td>
+<td>Prime factors of nonzero naturals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Factors.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PNat.Find</code></td>
+<td>Explicit least witnesses to existentials on positive natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Find.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PNat.Interval</code></td>
+<td>Finite intervals of positive naturals</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PNat.Notation</code></td>
+<td>Definition and notation for positive natural numbers</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Notation.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PNat.Order</code></td>
+<td></td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PNat.Prime</code></td>
+<td>Primality and GCD on pnat</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Prime.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.Data.PNat.Xgcd</code></td>
+<td>Euclidean algorithm for ℕ</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Data/PNat/Xgcd.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-data/05-natural-numbers/05-natural-numbers-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-data/05-natural-numbers/05-natural-numbers-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:05-natural-numbers-modules</dd>
