@@ -2,4 +2,4 @@ The modules of this chapter, in import order. Each links to its page in the Lean
 
 | Module | Subject | Lean |
 |---|---|---|
-| `Mathlib.Combinatorics.Nullstellensatz` | Alon's Combinatorial Nullstellensatz | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Nullstellensatz.html) |
+| :defterm[`Mathlib.Combinatorics.Nullstellensatz`]{#mod-mathlib-combinatorics-nullstellensatz} | Alon's Combinatorial Nullstellensatz | [docs](https://leanprover-community.github.io/mathlib4_docs/Mathlib/Combinatorics/Nullstellensatz.html) |
