@@ -1,1 +1,1 @@
-For the affine line the function field is the field of rational functions in one variable, and the rings of sections of open sets are the subrings with prescribed denominators.
+For the :refterm[affine]{#affine-scheme} line the :refterm[function field]{#function-field} is the field of rational functions in one variable, and the [rings](../mathlib-algebra/index.html#term-ring) of sections of open sets are the subrings with prescribed denominators.

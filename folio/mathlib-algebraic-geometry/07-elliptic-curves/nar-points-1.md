@@ -1,1 +1,1 @@
-The points of an elliptic curve form an abelian group, the source of its arithmetic interest. The chord and tangent construction defines the addition, and Mathlib proves the group axioms by mapping points into a class group.
+The points of an elliptic curve form an abelian [group](../mathlib-algebra/index.html#term-group), the source of its arithmetic interest. The chord and tangent construction defines the addition, and Mathlib proves the group axioms by mapping points into a class group.

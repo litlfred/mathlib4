@@ -1,1 +1,1 @@
-The first example of gluing is the projective line, obtained from two affine lines with the coordinate inverted on the overlap. Its global sections show that a glued scheme can be far from affine even when its pieces are.
+The first example of gluing is the projective line, obtained from two :refterm[affine]{#affine-scheme} lines with the coordinate inverted on the overlap. Its global sections show that a glued :refterm[scheme]{#scheme} can be far from affine even when its pieces are.

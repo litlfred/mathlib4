@@ -1,1 +1,1 @@
-Both conditions are needed, and the dual numbers show how reducedness fails while irreducibility holds. Such non-reduced schemes are not pathologies: they carry the infinitesimal information of tangent vectors and deformations.
+Both conditions are needed, and the dual numbers show how reducedness fails while irreducibility holds. Such non-reduced :refterm[schemes]{#scheme} are not pathologies: they carry the infinitesimal information of tangent vectors and deformations.

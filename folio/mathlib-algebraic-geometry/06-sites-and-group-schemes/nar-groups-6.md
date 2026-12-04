@@ -1,1 +1,1 @@
-The modules of this thread construct affine group schemes from Hopf algebras and prove the commutativity of proper group schemes and the smoothness of reduced ones, the foundation for abelian varieties and elliptic curves.
+The modules of this thread construct :refterm[affine]{#affine-scheme} [group](../mathlib-algebra/index.html#term-group) :refterm[schemes]{#scheme} from Hopf algebras and prove the commutativity of proper group schemes and the smoothness of reduced ones, the foundation for abelian varieties and elliptic curves.

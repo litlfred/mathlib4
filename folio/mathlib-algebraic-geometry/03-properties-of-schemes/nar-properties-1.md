@@ -1,1 +1,1 @@
-The schemes closest to classical varieties have no nilpotent functions and cannot be split into two closed pieces. The combination of both conditions is integrality, the scheme analogue of an irreducible variety.
+The :refterm[schemes]{#scheme} closest to classical varieties have no nilpotent functions and cannot be split into two closed pieces. The combination of both conditions is integrality, the scheme analogue of an irreducible variety.

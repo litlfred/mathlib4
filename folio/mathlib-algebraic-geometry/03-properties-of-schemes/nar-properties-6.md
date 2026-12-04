@@ -1,1 +1,1 @@
-Classical algebraic geometry works with the points over an algebraically closed field, while schemes have many more points. The two are reconciled by the Nullstellensatz, which identifies the classical points with the closed points of a scheme of finite type.
+Classical algebraic geometry works with the points over an algebraically closed field, while :refterm[schemes]{#scheme} have many more points. The two are reconciled by the Nullstellensatz, which identifies the classical points with the closed points of a scheme of [finite type](../mathlib-data/index.html#term-fintype).

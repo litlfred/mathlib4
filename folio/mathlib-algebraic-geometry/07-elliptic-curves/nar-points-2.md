@@ -1,1 +1,1 @@
-The class group argument replaces pages of case analysis in the classical proof of associativity, and it works uniformly in every characteristic. The simplest examples are curves with all their two-torsion points rational.
+The class [group](../mathlib-algebra/index.html#term-group) argument replaces pages of case analysis in the classical proof of associativity, and it works uniformly in every characteristic. The simplest examples are curves with all their two-torsion points rational.

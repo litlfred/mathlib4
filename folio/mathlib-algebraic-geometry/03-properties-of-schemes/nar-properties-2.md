@@ -1,1 +1,1 @@
-Integrality is defined through the rings of sections, but it can be checked on the underlying space and on nilpotents separately, which is how it is used in practice.
+Integrality is defined through the [rings](../mathlib-algebra/index.html#term-ring) of sections, but it can be checked on the underlying space and on nilpotents separately, which is how it is used in practice.

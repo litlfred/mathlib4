@@ -1,1 +1,1 @@
-The two simplest affine schemes show what this dictionary looks like in practice. The spectrum of the integers is the base of arithmetic geometry, and its points are the primes together with one generic point.
+The two simplest :refterm[affine schemes]{#affine-scheme} show what this dictionary looks like in practice. The spectrum of the integers is the base of arithmetic geometry, and its points are the primes together with one generic point.

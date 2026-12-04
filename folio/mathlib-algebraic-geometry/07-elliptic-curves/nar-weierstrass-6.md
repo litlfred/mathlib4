@@ -1,1 +1,1 @@
-The modules of this thread define Weierstrass curves, changes of variables, normal forms, the $j$-invariant, models with prescribed $j$, reduction over discrete valuation rings and the $L$-function.
+The modules of this thread define :refterm[Weierstrass curves]{#weierstrass-curve}, changes of variables, normal forms, the $j$-invariant, models with prescribed $j$, reduction over discrete [valuation](../mathlib-ring-theory/index.html#term-valuation) [rings](../mathlib-algebra/index.html#term-ring) and the $L$-function.

@@ -1,1 +1,1 @@
-In particular a Noetherian scheme has finitely many irreducible components, each with a generic point. The modules of this thread define reduced, integral, Noetherian, Artinian and quasi-affine schemes, the function field and the relative normalisation.
+In particular a Noetherian :refterm[scheme]{#scheme} has finitely many irreducible components, each with a generic point. The modules of this thread define reduced, :refterm[integral]{#integral-scheme}, Noetherian, Artinian and quasi-affine schemes, the :refterm[function field]{#function-field} and the relative normalisation.

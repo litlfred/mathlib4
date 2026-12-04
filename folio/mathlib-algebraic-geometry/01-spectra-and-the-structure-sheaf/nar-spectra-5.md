@@ -1,1 +1,1 @@
-The adjunction says that a morphism into a spectrum is determined by its effect on functions. Applied to a morphism between two spectra it gives the statement that the spectrum loses no information about ring homomorphisms.
+The [adjunction](../mathlib-category-theory/index.html#term-adjunction) says that a morphism into a spectrum is determined by its effect on functions. Applied to a morphism between two spectra it gives the statement that the spectrum loses no information about [ring homomorphisms](../mathlib-algebra/index.html#term-ring-hom).

@@ -1,1 +1,1 @@
-So every scheme is a scheme over the integers, and relative geometry over another base is the study of schemes with a morphism to it. Base change along a morphism of bases requires fibre products, which exist by gluing the affine case.
+So every :refterm[scheme]{#scheme} is a scheme over the integers, and relative geometry over another base is the study of schemes with a morphism to it. Base change along a morphism of bases requires fibre products, which exist by gluing the :refterm[affine]{#affine-scheme} case.

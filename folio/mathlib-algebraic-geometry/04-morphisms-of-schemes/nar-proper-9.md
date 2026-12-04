@@ -1,1 +1,1 @@
-The modules of this thread define separated, universally closed, universally open, universally injective and proper morphisms, prove the valuative criteria and Zariski's main theorem, and spread morphisms of stalks to neighbourhoods.
+The modules of this thread define separated, universally closed, universally open, universally [injective](../mathlib-logic/index.html#term-injective) and proper morphisms, prove the valuative criteria and Zariski's main theorem, and spread morphisms of stalks to neighbourhoods.

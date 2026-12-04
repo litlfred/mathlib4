@@ -1,1 +1,1 @@
-To produce schemes one glues affine pieces along open subsets, exactly as one builds manifolds from charts. The data needed are the pieces, the overlaps and identifications satisfying a cocycle condition, which guarantees that the identifications are compatible.
+To produce :refterm[schemes]{#scheme} one glues :refterm[affine]{#affine-scheme} pieces along open subsets, exactly as one builds manifolds from charts. The data needed are the pieces, the overlaps and identifications satisfying a cocycle condition, which guarantees that the identifications are compatible.
