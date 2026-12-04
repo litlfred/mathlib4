@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,15 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:02-schemes-and-gluing-overview</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebraic-geometry/blocks/prose-02-schemes-and-gluing-overview</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebraic-geometry/#prose:02-schemes-and-gluing-overview">en/mathlib-algebraic-geometry/#prose:02-schemes-and-gluing-overview</a>.</p>
+<section class="fa-node-text">
+<p>A scheme is obtained by gluing spectra along open sets, as a manifold is obtained by gluing open subsets of <code class="language-math math-inline">\mathbb R^n</code>. To work with schemes one needs to know that gluing data produce schemes, that open immersions and restrictions behave as expected, and that the category of schemes has the limits that geometry requires: a terminal object, over which every scheme lives, and fibre products, which give base change, fibres of morphisms and intersections. This chapter states the gluing construction, shows that <code class="language-math math-inline">\operatorname{Spec} \mathbb Z</code> is terminal and that fibre products exist and are computed on affine pieces by tensor products, identifies the scheme-theoretic fibre with the set-theoretic preimage, and records that affine opens form a basis of quasi-compact sets.</p>
+<p><strong>Key results.</strong> <a href="../../../../../en/mathlib-algebraic-geometry/#thm:spec-z-terminal">The spectrum of the integers is terminal</a>; <a href="../../../../../en/mathlib-algebraic-geometry/#thm:pullbacks">Fibre products of schemes</a>; <a href="../../../../../en/mathlib-algebraic-geometry/#thm:fiber">The fibre of a morphism</a>; <a href="../../../../../en/mathlib-algebraic-geometry/#thm:affine-basis">Affine opens form a basis</a>.</p>
+<p>This chapter is part of <em>Schemes</em>. Its order of subjects follows <em>The Rising Sea</em> <span class="cite" data-keys="vakil-rising-sea">[<a href="../../../../../en/folio-assistant-core/bibliography/references/vakil-rising-sea/">Vakil</a>, chap. 4–6]</span>. The classical treatment is <span class="cite" data-keys="hartshorne-ag">[<a href="../../../../../en/folio-assistant-core/bibliography/references/hartshorne-ag/">Hartshorne 1977</a>, chap. II, §2]</span> and <span class="cite" data-keys="ega1">[<a href="../../../../../en/folio-assistant-core/bibliography/references/ega1/">Grothendieck and Dieudonné 1960</a>, chap. I, §2]</span>.</p>
+<p>It follows 2 threads in turn: <a href="../../../../../en/mathlib-algebraic-geometry/#sec:02-schemes-and-gluing-gluing">schemes, open immersions and gluing</a> and <a href="../../../../../en/mathlib-algebraic-geometry/#sec:02-schemes-and-gluing-limits">fibre products, fibres and limits</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
+<p>The chapter gathers 22 modules of <code>Mathlib.AlgebraicGeometry</code>, listed with links to their Lean documentation at the end of the chapter.</p>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebraic-geometry/02-schemes-and-gluing/02-schemes-and-gluing-overview.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebraic-geometry/02-schemes-and-gluing/02-schemes-and-gluing-overview.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:02-schemes-and-gluing-overview</dd>

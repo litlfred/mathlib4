@@ -28,7 +28,32 @@
   "provenance": "authored"
 }
 </script>
-<link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-21yz3qlmwox.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
 <body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
 var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
 if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
@@ -41,6 +66,102 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>prose:03-properties-of-schemes-modules</h1>
 <p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-algebraic-geometry/blocks/prose-03-properties-of-schemes-modules</code></p>
 <p>Read it in context: <a href="../../../../../en/mathlib-algebraic-geometry/#prose:03-properties-of-schemes-modules">en/mathlib-algebraic-geometry/#prose:03-properties-of-schemes-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.AlgClosed.Basic</code></td>
+<td>Schemes over algebraically closed fields</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/AlgClosed/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Artinian</code></td>
+<td>Artinian and Locally Artinian Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Artinian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.FunctionField</code></td>
+<td>Function field of integral schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/FunctionField.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Geometrically.Basic</code></td>
+<td>Geometrically-<code>P</code> schemes over a field</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Geometrically/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Geometrically.Connected</code></td>
+<td>Geometrically connected schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Geometrically/Connected.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Geometrically.Integral</code></td>
+<td>Geometrically Integral Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Geometrically/Integral.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Geometrically.Irreducible</code></td>
+<td>Geometrically Irreducible Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Geometrically/Irreducible.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Geometrically.Reduced</code></td>
+<td>Geometrically Reduced Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Geometrically/Reduced.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.IdealSheaf.Basic</code></td>
+<td>Ideal sheaves on schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/IdealSheaf/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.IdealSheaf.Functorial</code></td>
+<td>Functorial constructions of ideal sheaves</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/IdealSheaf/Functorial.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.IdealSheaf.IrreducibleComponent</code></td>
+<td>Subscheme structure on an irreducible component</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/IdealSheaf/IrreducibleComponent.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.IdealSheaf.Subscheme</code></td>
+<td>Subscheme associated to an ideal sheaf</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/IdealSheaf/Subscheme.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Noetherian</code></td>
+<td>Noetherian and Locally Noetherian Schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Noetherian.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Normalization</code></td>
+<td>Relative Normalization</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Normalization.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.Properties</code></td>
+<td>Basic properties of schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/Properties.html">docs</a></td>
+</tr>
+<tr>
+<td><code>Mathlib.AlgebraicGeometry.QuasiAffine</code></td>
+<td>Quasi-affine schemes</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/AlgebraicGeometry/QuasiAffine.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebraic-geometry/03-properties-of-schemes/03-properties-of-schemes-modules.md">https://github.com/litlfred/mathlib4/blob/main/folio/mathlib-algebraic-geometry/03-properties-of-schemes/03-properties-of-schemes-modules.md</a>.</p>
 <p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
 <dl>
 <dt>label</dt><dd>prose:03-properties-of-schemes-modules</dd>

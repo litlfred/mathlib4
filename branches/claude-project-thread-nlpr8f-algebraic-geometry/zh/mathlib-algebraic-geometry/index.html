@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -198,7 +219,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <h1>Algebraic Geometry</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>d74dcdbb19</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/ca6bc963973d81304ecb5ec5b0215af8e9aa2ba4"><code>ca6bc96397</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -703,7 +724,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
 <div class="fa-blk" data-blk="prose:algebraic-geometry-references"></div>
 
 </main>
-<script type="application/json" id="fa-blocks">{"chunks":5,"of":{"prose:algebraic-geometry-abstract":0,"prose:introduction":0,"prose:01-spectra-and-the-structure-sheaf-overview":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-1":0,"def:prime-spectrum":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-2":0,"thm:global-sections":0,"prf:global-sections":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-3":0,"thm:stalk":0,"prf:stalk":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-4":0,"thm:gamma-spec":0,"prf:gamma-spec":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-5":0,"thm:spec-fully-faithful":0,"prf:spec-fully-faithful":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-6":0,"def:affine-scheme":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-7":0,"thm:affine-equivalence":0,"prf:affine-equivalence":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-8":0,"ex:spec-z":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-9":0,"ex:affine-line":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-10":0,"prose:01-spectra-and-the-structure-sheaf-guide-spectra":0,"prose:01-spectra-and-the-structure-sheaf-nar-projective-1":0,"thm:proj-proper":0,"prf:proj-proper":0,"prose:01-spectra-and-the-structure-sheaf-nar-projective-2":0,"prose:01-spectra-and-the-structure-sheaf-guide-projective":0,"prose:01-spectra-and-the-structure-sheaf-modules":0,"prose:02-schemes-and-gluing-overview":0,"prose:02-schemes-and-gluing-nar-gluing-1":0,"def:scheme":0,"prose:02-schemes-and-gluing-nar-gluing-2":0,"def:glue-data":0,"prose:02-schemes-and-gluing-nar-gluing-3":0,"ex:projective-line":1,"prose:02-schemes-and-gluing-nar-gluing-4":1,"thm:affine-basis":1,"prf:affine-basis":1,"prose:02-schemes-and-gluing-nar-gluing-5":1,"prose:02-schemes-and-gluing-guide-gluing":1,"prose:02-schemes-and-gluing-nar-limits-1":1,"thm:spec-z-terminal":1,"prf:spec-z-terminal":1,"prose:02-schemes-and-gluing-nar-limits-2":1,"thm:pullbacks":1,"prf:pullbacks":1,"prose:02-schemes-and-gluing-nar-limits-3":1,"ex:fibre-product":1,"prose:02-schemes-and-gluing-nar-limits-4":1,"thm:fiber":1,"prf:fiber":1,"prose:02-schemes-and-gluing-nar-limits-5":1,"prose:02-schemes-and-gluing-guide-limits":1,"prose:02-schemes-and-gluing-modules":1,"prose:03-properties-of-schemes-overview":1,"prose:03-properties-of-schemes-nar-properties-1":1,"def:integral-scheme":1,"prose:03-properties-of-schemes-nar-properties-2":1,"thm:integral-iff":1,"prf:integral-iff":1,"prose:03-properties-of-schemes-nar-properties-3":1,"ex:nonreduced":1,"prose:03-properties-of-schemes-nar-properties-4":1,"def:function-field":1,"prose:03-properties-of-schemes-nar-properties-5":1,"ex:function-field-line":1,"prose:03-properties-of-schemes-nar-properties-6":1,"thm:closed-points":1,"prf:closed-points":1,"prose:03-properties-of-schemes-nar-properties-7":1,"thm:noetherian-space":1,"prf:noetherian-space":1,"prose:03-properties-of-schemes-nar-properties-8":1,"prose:03-properties-of-schemes-guide-properties":1,"prose:03-properties-of-schemes-nar-subschemes-1":2,"prose:03-properties-of-schemes-guide-subschemes":2,"prose:03-properties-of-schemes-nar-geometric-1":2,"prose:03-properties-of-schemes-guide-geometric":2,"prose:03-properties-of-schemes-modules":2,"prose:04-morphisms-of-schemes-overview":2,"prose:04-morphisms-of-schemes-nar-framework-1":2,"prose:04-morphisms-of-schemes-guide-framework":2,"prose:04-morphisms-of-schemes-nar-finiteness-1":2,"prose:04-morphisms-of-schemes-guide-finiteness":2,"prose:04-morphisms-of-schemes-nar-proper-1":2,"thm:valuative-closed":2,"prf:valuative-closed":2,"prose:04-morphisms-of-schemes-nar-proper-2":2,"thm:valuative-separated":2,"prf:valuative-separated":2,"prose:04-morphisms-of-schemes-nar-proper-3":2,"ex:line-doubled":2,"prose:04-morphisms-of-schemes-nar-proper-4":2,"thm:valuative-proper":2,"prf:valuative-proper":2,"prose:04-morphisms-of-schemes-nar-proper-5":2,"ex:affine-not-proper":2,"prose:04-morphisms-of-schemes-nar-proper-6":2,"thm:zariski-main":2,"prf:zariski-main":2,"prose:04-morphisms-of-schemes-nar-proper-7":2,"thm:finite-proper":2,"prf:finite-proper":2,"prose:04-morphisms-of-schemes-nar-proper-8":2,"ex:quasi-finite":2,"prose:04-morphisms-of-schemes-nar-proper-9":2,"prose:04-morphisms-of-schemes-guide-proper":2,"prose:04-morphisms-of-schemes-nar-smooth-1":2,"thm:etale-smooth":2,"prf:etale-smooth":2,"prose:04-morphisms-of-schemes-nar-smooth-2":2,"prose:04-morphisms-of-schemes-guide-smooth":2,"prose:04-morphisms-of-schemes-nar-immersions-1":2,"thm:flat-mono":2,"prf:flat-mono":3,"prose:04-morphisms-of-schemes-nar-immersions-2":3,"prose:04-morphisms-of-schemes-guide-immersions":3,"prose:04-morphisms-of-schemes-nar-birational-1":3,"prose:04-morphisms-of-schemes-guide-birational":3,"prose:04-morphisms-of-schemes-modules":3,"prose:05-modules-cycles-and-orders-of-vanishing-overview":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-modules-1":3,"def:tilde":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-modules-2":3,"thm:tilde-adjunction":3,"prf:tilde-adjunction":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-modules-3":3,"thm:tilde-fully-faithful":3,"prf:tilde-fully-faithful":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-modules-4":3,"ex:tilde-ideal":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-modules-5":3,"prose:05-modules-cycles-and-orders-of-vanishing-guide-modules":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-divisors-1":3,"def:order-of-vanishing":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-divisors-2":3,"thm:ord-mul":3,"prf:ord-mul":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-divisors-3":3,"ex:ord-line":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-divisors-4":3,"prose:05-modules-cycles-and-orders-of-vanishing-guide-divisors":3,"prose:05-modules-cycles-and-orders-of-vanishing-modules":3,"prose:06-sites-and-group-schemes-overview":3,"prose:06-sites-and-group-schemes-nar-sites-1":3,"thm:fpqc-subcanonical":3,"prf:fpqc-subcanonical":3,"prose:06-sites-and-group-schemes-nar-sites-2":3,"thm:flat-effective-epi":3,"prf:flat-effective-epi":3,"prose:06-sites-and-group-schemes-nar-sites-3":3,"prose:06-sites-and-group-schemes-guide-sites":3,"prose:06-sites-and-group-schemes-nar-groups-1":3,"thm:hopf-spec":3,"prf:hopf-spec":4,"prose:06-sites-and-group-schemes-nar-groups-2":4,"ex:multiplicative-group":4,"prose:06-sites-and-group-schemes-nar-groups-3":4,"thm:group-commutative":4,"prf:group-commutative":4,"prose:06-sites-and-group-schemes-nar-groups-4":4,"thm:group-smooth":4,"prf:group-smooth":4,"prose:06-sites-and-group-schemes-nar-groups-5":4,"ex:mu-p":4,"prose:06-sites-and-group-schemes-nar-groups-6":4,"prose:06-sites-and-group-schemes-guide-groups":4,"prose:06-sites-and-group-schemes-modules":4,"prose:07-elliptic-curves-overview":4,"prose:07-elliptic-curves-nar-weierstrass-1":4,"def:weierstrass-curve":4,"prose:07-elliptic-curves-nar-weierstrass-2":4,"thm:j-invariant-change":4,"prf:j-invariant-change":4,"prose:07-elliptic-curves-nar-weierstrass-3":4,"thm:j-classifies":4,"prf:j-classifies":4,"prose:07-elliptic-curves-nar-weierstrass-4":4,"ex:twists":4,"prose:07-elliptic-curves-nar-weierstrass-5":4,"thm:j-surjective":4,"prf:j-surjective":4,"prose:07-elliptic-curves-nar-weierstrass-6":4,"prose:07-elliptic-curves-guide-weierstrass":4,"prose:07-elliptic-curves-nar-points-1":4,"thm:group-law":4,"prf:group-law":4,"prose:07-elliptic-curves-nar-points-2":4,"ex:curve-y2":4,"prose:07-elliptic-curves-nar-points-3":4,"prose:07-elliptic-curves-guide-points":4,"prose:07-elliptic-curves-modules":4,"prose:algebraic-geometry-open-problems":4,"prose:algebraic-geometry-references":4},"ids":{"term-prime-spectrum":0,"term-affine-scheme":0,"term-scheme":0,"term-glue-data":0,"term-integral-scheme":1,"term-function-field":1,"term-tilde":3,"term-order-of-vanishing":3,"term-weierstrass-curve":4,"term-j-invariant":4}}</script>
+<script type="application/json" id="fa-blocks">{"chunks":5,"of":{"prose:algebraic-geometry-abstract":0,"prose:introduction":0,"prose:01-spectra-and-the-structure-sheaf-overview":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-1":0,"def:prime-spectrum":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-2":0,"thm:global-sections":0,"prf:global-sections":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-3":0,"thm:stalk":0,"prf:stalk":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-4":0,"thm:gamma-spec":0,"prf:gamma-spec":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-5":0,"thm:spec-fully-faithful":0,"prf:spec-fully-faithful":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-6":0,"def:affine-scheme":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-7":0,"thm:affine-equivalence":0,"prf:affine-equivalence":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-8":0,"ex:spec-z":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-9":0,"ex:affine-line":0,"prose:01-spectra-and-the-structure-sheaf-nar-spectra-10":0,"prose:01-spectra-and-the-structure-sheaf-guide-spectra":0,"prose:01-spectra-and-the-structure-sheaf-nar-projective-1":0,"thm:proj-proper":0,"prf:proj-proper":0,"prose:01-spectra-and-the-structure-sheaf-nar-projective-2":0,"prose:01-spectra-and-the-structure-sheaf-guide-projective":0,"prose:01-spectra-and-the-structure-sheaf-modules":0,"prose:02-schemes-and-gluing-overview":0,"prose:02-schemes-and-gluing-nar-gluing-1":0,"def:scheme":0,"prose:02-schemes-and-gluing-nar-gluing-2":0,"def:glue-data":0,"prose:02-schemes-and-gluing-nar-gluing-3":0,"ex:projective-line":1,"prose:02-schemes-and-gluing-nar-gluing-4":1,"thm:affine-basis":1,"prf:affine-basis":1,"prose:02-schemes-and-gluing-nar-gluing-5":1,"prose:02-schemes-and-gluing-guide-gluing":1,"prose:02-schemes-and-gluing-nar-limits-1":1,"thm:spec-z-terminal":1,"prf:spec-z-terminal":1,"prose:02-schemes-and-gluing-nar-limits-2":1,"thm:pullbacks":1,"prf:pullbacks":1,"prose:02-schemes-and-gluing-nar-limits-3":1,"ex:fibre-product":1,"prose:02-schemes-and-gluing-nar-limits-4":1,"thm:fiber":1,"prf:fiber":1,"prose:02-schemes-and-gluing-nar-limits-5":1,"prose:02-schemes-and-gluing-guide-limits":1,"prose:02-schemes-and-gluing-modules":1,"prose:03-properties-of-schemes-overview":1,"prose:03-properties-of-schemes-nar-properties-1":1,"def:integral-scheme":1,"prose:03-properties-of-schemes-nar-properties-2":1,"thm:integral-iff":1,"prf:integral-iff":1,"prose:03-properties-of-schemes-nar-properties-3":1,"ex:nonreduced":1,"prose:03-properties-of-schemes-nar-properties-4":1,"def:function-field":1,"prose:03-properties-of-schemes-nar-properties-5":1,"ex:function-field-line":1,"prose:03-properties-of-schemes-nar-properties-6":1,"thm:closed-points":1,"prf:closed-points":1,"prose:03-properties-of-schemes-nar-properties-7":1,"thm:noetherian-space":1,"prf:noetherian-space":1,"prose:03-properties-of-schemes-nar-properties-8":1,"prose:03-properties-of-schemes-guide-properties":1,"prose:03-properties-of-schemes-nar-subschemes-1":2,"prose:03-properties-of-schemes-guide-subschemes":2,"prose:03-properties-of-schemes-nar-geometric-1":2,"prose:03-properties-of-schemes-guide-geometric":2,"prose:03-properties-of-schemes-modules":2,"prose:04-morphisms-of-schemes-overview":2,"prose:04-morphisms-of-schemes-nar-framework-1":2,"prose:04-morphisms-of-schemes-guide-framework":2,"prose:04-morphisms-of-schemes-nar-finiteness-1":2,"prose:04-morphisms-of-schemes-guide-finiteness":2,"prose:04-morphisms-of-schemes-nar-proper-1":2,"thm:valuative-closed":2,"prf:valuative-closed":2,"prose:04-morphisms-of-schemes-nar-proper-2":2,"thm:valuative-separated":2,"prf:valuative-separated":2,"prose:04-morphisms-of-schemes-nar-proper-3":2,"ex:line-doubled":2,"prose:04-morphisms-of-schemes-nar-proper-4":2,"thm:valuative-proper":2,"prf:valuative-proper":2,"prose:04-morphisms-of-schemes-nar-proper-5":2,"ex:affine-not-proper":2,"prose:04-morphisms-of-schemes-nar-proper-6":2,"thm:zariski-main":2,"prf:zariski-main":2,"prose:04-morphisms-of-schemes-nar-proper-7":2,"thm:finite-proper":2,"prf:finite-proper":2,"prose:04-morphisms-of-schemes-nar-proper-8":2,"ex:quasi-finite":2,"prose:04-morphisms-of-schemes-nar-proper-9":2,"prose:04-morphisms-of-schemes-guide-proper":2,"prose:04-morphisms-of-schemes-nar-smooth-1":2,"thm:etale-smooth":2,"prf:etale-smooth":2,"prose:04-morphisms-of-schemes-nar-smooth-2":2,"prose:04-morphisms-of-schemes-guide-smooth":2,"prose:04-morphisms-of-schemes-nar-immersions-1":2,"thm:flat-mono":2,"prf:flat-mono":3,"prose:04-morphisms-of-schemes-nar-immersions-2":3,"prose:04-morphisms-of-schemes-guide-immersions":3,"prose:04-morphisms-of-schemes-nar-birational-1":3,"prose:04-morphisms-of-schemes-guide-birational":3,"prose:04-morphisms-of-schemes-modules":3,"prose:05-modules-cycles-and-orders-of-vanishing-overview":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-modules-1":3,"def:tilde":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-modules-2":3,"thm:tilde-adjunction":3,"prf:tilde-adjunction":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-modules-3":3,"thm:tilde-fully-faithful":3,"prf:tilde-fully-faithful":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-modules-4":3,"ex:tilde-ideal":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-modules-5":3,"prose:05-modules-cycles-and-orders-of-vanishing-guide-modules":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-divisors-1":3,"def:order-of-vanishing":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-divisors-2":3,"thm:ord-mul":3,"prf:ord-mul":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-divisors-3":3,"ex:ord-line":3,"prose:05-modules-cycles-and-orders-of-vanishing-nar-divisors-4":3,"prose:05-modules-cycles-and-orders-of-vanishing-guide-divisors":3,"prose:05-modules-cycles-and-orders-of-vanishing-modules":3,"prose:06-sites-and-group-schemes-overview":3,"prose:06-sites-and-group-schemes-nar-sites-1":3,"thm:fpqc-subcanonical":3,"prf:fpqc-subcanonical":3,"prose:06-sites-and-group-schemes-nar-sites-2":3,"thm:flat-effective-epi":3,"prf:flat-effective-epi":3,"prose:06-sites-and-group-schemes-nar-sites-3":3,"prose:06-sites-and-group-schemes-guide-sites":3,"prose:06-sites-and-group-schemes-nar-groups-1":3,"thm:hopf-spec":3,"prf:hopf-spec":4,"prose:06-sites-and-group-schemes-nar-groups-2":4,"ex:multiplicative-group":4,"prose:06-sites-and-group-schemes-nar-groups-3":4,"thm:group-commutative":4,"prf:group-commutative":4,"prose:06-sites-and-group-schemes-nar-groups-4":4,"thm:group-smooth":4,"prf:group-smooth":4,"prose:06-sites-and-group-schemes-nar-groups-5":4,"ex:mu-p":4,"prose:06-sites-and-group-schemes-nar-groups-6":4,"prose:06-sites-and-group-schemes-guide-groups":4,"prose:06-sites-and-group-schemes-modules":4,"prose:07-elliptic-curves-overview":4,"prose:07-elliptic-curves-nar-weierstrass-1":4,"def:weierstrass-curve":4,"prose:07-elliptic-curves-nar-weierstrass-2":4,"thm:j-invariant-change":4,"prf:j-invariant-change":4,"prose:07-elliptic-curves-nar-weierstrass-3":4,"thm:j-classifies":4,"prf:j-classifies":4,"prose:07-elliptic-curves-nar-weierstrass-4":4,"ex:twists":4,"prose:07-elliptic-curves-nar-weierstrass-5":4,"thm:j-surjective":4,"prf:j-surjective":4,"prose:07-elliptic-curves-nar-weierstrass-6":4,"prose:07-elliptic-curves-guide-weierstrass":4,"prose:07-elliptic-curves-nar-points-1":4,"thm:group-law":4,"prf:group-law":4,"prose:07-elliptic-curves-nar-points-2":4,"ex:curve-y2":4,"prose:07-elliptic-curves-nar-points-3":4,"prose:07-elliptic-curves-guide-points":4,"prose:07-elliptic-curves-modules":4,"prose:algebraic-geometry-open-problems":4,"prose:algebraic-geometry-references":4},"ids":{"term-prime-spectrum":0,"term-affine-scheme":0,"term-scheme":0,"term-glue-data":0,"term-integral-scheme":1,"term-function-field":1,"term-tilde":3,"term-order-of-vanishing":3,"term-weierstrass-curve":4,"term-j-invariant":4},"iri":{"at":"../../v0/papers/mathlib-algebraic-geometry/blocks/","x":{}}}</script>
 <script>
 (() => {
   const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
@@ -734,8 +755,32 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
     q.delete("fa-fresh");
     try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
   }
-  // A fetch that fails is tried once more before the whole document is
-  // opened instead: a dropped connection is not a reason to load 20 MB.
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
   const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
   const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
   const fill = (data) => window.faKeepPlace(() => {
@@ -744,6 +789,7 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       if (!ph || ph.dataset.filled) continue;
       ph.innerHTML = html;
       ph.dataset.filled = "1";
+      delete ph.dataset.lost;
       if (window.faMathObserve) window.faMathObserve(ph);
     }
   });
@@ -752,8 +798,15 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   const load = (n) => {
     if (n === undefined) { stale(); return Promise.resolve(); }
     if (!pending.has(n)) pending.set(n, get("../../mathlib-algebraic-geometry/i18n/zh/blocks/" + String(n).padStart(3, "0") + ".json")
-      .then((d) => { for (const l in ix.of) if (ix.of[l] === n && !(l in d)) { stale(); break; } return d; })
-      .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
     // Fill on EVERY call, not once per fetch. One chunk can span two
     // chapters, and a chapter's placeholders are inserted only when it is
     // loaded: a chunk fetched for the first chapter must still fill the
@@ -871,7 +924,9 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
       chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-algebraic-geometry/i18n/zh/chapters/" + String(c).padStart(3, "0") + ".json")
         .then((d) => {
           keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
-          for (const b of ph.querySelectorAll(".fa-blk")) if (ix.of[b.dataset.blk] === undefined) { stale(); break; }
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
           for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
           if (window.faMathObserve) window.faMathObserve(ph);
           ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
@@ -919,7 +974,11 @@ html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
   };
   addEventListener("hashchange", go);
   const io = new IntersectionObserver((entries) => {
-    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); load(ix.of[e.target.dataset.blk]); }
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
   }, { rootMargin: "2000px 0px" });
   for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
   const went = go();
