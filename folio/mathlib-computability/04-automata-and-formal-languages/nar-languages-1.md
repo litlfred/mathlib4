@@ -1,0 +1,1 @@
+Formal language theory studies sets of words over a finite alphabet. Union and concatenation make the languages over an alphabet into a semiring, the Kleene star adds iteration, and these operations are the vocabulary in which the classes of languages of this chapter are described. The module of this thread defines them.

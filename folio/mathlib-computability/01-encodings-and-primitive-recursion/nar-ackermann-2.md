@@ -1,0 +1,1 @@
+The bound is uniform in each :refterm[primitive recursive function]{#primrec} but each function needs its own row. Diagonalising across the rows produces a function that every row eventually fails to bound, and that function cannot be primitive recursive.

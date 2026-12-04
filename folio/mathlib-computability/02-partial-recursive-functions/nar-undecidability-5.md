@@ -1,0 +1,1 @@
+Applied to halting, Post's theorem shows that the set of non-halting pairs cannot be enumerable, since otherwise halting would be decidable. The two sets are therefore of different kinds, one enumerable and the other not.

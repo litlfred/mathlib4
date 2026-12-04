@@ -1,10 +1,9 @@
-This chapter is part of *Computability*. Its order of subjects follows The Open Logic Project, *Sets, Logic, Computation* (CC BY), Part "Computability", Recursive functions.
+Primitive recursion always terminates, and that is its limitation: a model of computation in which every program halts cannot contain an interpreter for itself. Allowing unbounded search, the operator that returns the least $n$ at which a test succeeds and diverges if there is none, gives the :refterm[partial recursive functions]{#partrec}, which by the Church–Turing thesis are exactly the functions computable by any mechanical procedure. With partiality comes the theory that made computability a subject: programs can be coded as numbers, there is a universal program, programs can be specialised and can refer to their own code, and as a consequence no program decides whether an arbitrary program halts. Mathlib develops this theory for codes `Nat.Partrec.Code` and proves the classical results of Kleene, Post and Rice, together with the beginnings of reducibility and degree theory.
 
-Its principal modules describe themselves as follows.
+**Key results.** [Unbounded search is computable](#thm:rfind); [Every partial recursive function has a code](#thm:exists-code); [The universal function](#thm:universal); [The s-m-n theorem](#thm:smn); [Kleene’s recursion theorem](#thm:fixed-point); [The halting problem is undecidable](#thm:halting); [Rice’s theorem](#thm:rice); [Post’s theorem](#thm:post); [Non-halting is not enumerable](#thm:halting-not-re); [Many-one reducibility](#thm:many-one); [Computable means reducible to everything](#thm:turing-reducible).
 
-- **The partial recursive functions** (`Mathlib.Computability.Partrec`).
-- **Gödel Numbering for Partial Recursive Functions.** (`Mathlib.Computability.PartrecCode`): This file defines `Nat.Partrec.Code`, an inductive datatype describing code for partial recursive functions on ℕ.
-- **Oracle computability** (`Mathlib.Computability.RecursiveIn`): This file defines oracle computability using partial recursive functions.
-- **Strong reducibility and degrees.** (`Mathlib.Computability.Reduce`): This file defines the notions of computable many-one reduction and one-one reduction between sets, and shows that the corresponding degrees form a semilattice.
+This chapter is part of *Computability*. Its order of subjects follows *Sets, Logic, Computation* \cite[Part "Computability", Recursive functions]{openlogic-slc}.
+
+It follows 4 threads in turn: [partial recursive and computable functions](#sec:02-partial-recursive-functions-partrec), [codes, the universal function and self-reference](#sec:02-partial-recursive-functions-codes), [decidability, enumerability and the halting problem](#sec:02-partial-recursive-functions-undecidability) and [reducibility and degrees](#sec:02-partial-recursive-functions-degrees). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 8 modules of `Mathlib.Computability`, listed with links to their Lean documentation at the end of the chapter.

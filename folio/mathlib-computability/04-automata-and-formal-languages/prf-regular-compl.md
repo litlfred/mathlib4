@@ -1,0 +1,1 @@
+For the complement, swap accepting and rejecting states of a deterministic automaton for $L$. For intersection and union, run two automata in parallel on the product of their state sets and accept when both, respectively at least one, accept. For reversal, reverse the transitions of an automaton, which gives a nondeterministic one, and apply the subset construction.

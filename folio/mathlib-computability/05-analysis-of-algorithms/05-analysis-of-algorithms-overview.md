@@ -1,9 +1,9 @@
+Divide-and-conquer algorithms split a problem of size $n$ into smaller pieces, solve them recursively and combine the answers, and their running time satisfies a recurrence of the form $T(n) = \sum_i a_i T(b_i n) + g(n)$. Mergesort, Karatsuba multiplication and the fast Fourier transform are all of this kind. The Akra–Bazzi theorem gives the order of growth of the solution directly from the coefficients and the cost $g$ of combining, generalising the master theorem taught in algorithms courses to unequal splits and to sizes rounded to integers. It is the first result of the analysis of algorithms in Mathlib and connects the computability library with asymptotic analysis.
+
+**Key results.** [The Akra–Bazzi theorem](#thm:akra-bazzi).
+
 This chapter is part of *Computability*. Its order of subjects follows best practice (definitions before use; one subject per chapter).
 
-Its principal modules describe themselves as follows.
-
-- **Divide-and-conquer recurrences and the Akra-Bazzi theorem** (`Mathlib.Computability.AkraBazzi.AkraBazzi`).
-- **Akra-Bazzi theorem: the polynomial growth condition** (`Mathlib.Computability.AkraBazzi.GrowsPolynomially`): This file defines and develops an API for the polynomial growth condition that appears in the statement of the Akra-Bazzi theorem: for the theorem to hold, the function `g` must satisfy the condition that `c₁ g(n) ≤ g(u) ≤ c₂ g(n)`, for `u` between `b*n` and `n` for any constant `b ∈ (0,1)`.
-- **Akra-Bazzi theorem: the sum transform** (`Mathlib.Computability.AkraBazzi.SumTransform`): We develop further preliminaries required for the theorem, up to the sum transform.
+It follows one thread, [the Akra–Bazzi theorem](#sec:05-analysis-of-algorithms-akra-bazzi). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 3 modules of `Mathlib.Computability`, listed with links to their Lean documentation at the end of the chapter.

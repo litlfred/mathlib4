@@ -1,0 +1,1 @@
+Halting, although undecidable, is half decidable: running the program confirms halting when it happens. Sets of this kind are the recursively enumerable sets, and Post's theorem says that a set is decidable exactly when it and its complement are both enumerable.

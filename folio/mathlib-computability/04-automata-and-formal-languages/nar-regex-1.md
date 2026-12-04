@@ -1,0 +1,1 @@
+Regular expressions describe languages by formulas built from letters with union, concatenation and star. Brzozowski's derivative of an expression by a letter describes the words that remain after reading that letter, and it gives a matching algorithm that needs no automaton.

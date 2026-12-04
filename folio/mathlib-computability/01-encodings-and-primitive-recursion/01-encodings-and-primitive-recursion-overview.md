@@ -1,10 +1,9 @@
-This chapter is part of *Computability*. Its order of subjects follows The Open Logic Project, *Sets, Logic, Computation* (CC BY), Part "Computability", Recursive functions.
+To say that a function on lists, trees or formulas is computable one first has to turn those objects into natural numbers, and then has to say which functions on natural numbers count as effectively computable. The oldest answer to the second question is primitive recursion: start from zero, successor and projections and close under composition and definition by recursion on one argument. Almost every function met in ordinary mathematics, from addition to the $n$-th prime, is primitive recursive, and Mathlib develops the class on any type with an encoding, so that list operations and arithmetic on codes can be shown primitive recursive without decoding by hand. The chapter also contains the first function known to escape the class, Ackermann's function, which grows faster than every :refterm[primitive recursive function]{#primrec} and so shows that primitive recursion does not exhaust what can be computed.
 
-Its principal modules describe themselves as follows.
+**Key results.** [Two definitions of primitive recursion agree](#thm:prim-iff); [Course-of-values recursion](#thm:strong-rec); [Ackermann’s function dominates primitive recursion](#thm:ack-dominates); [Ackermann’s function is not primitive recursive](#thm:ack-not-primrec); [Ackermann’s function is computable](#thm:ack-computable).
 
-- **Ackermann function** (`Mathlib.Computability.Ackermann`): In this file, we define the two-argument Ackermann function `ack`.
-- **Encodings** (`Mathlib.Computability.Encoding`): This file contains the definition of an encoding, a map from a type to strings in an alphabet, used in defining computability by Turing machines.
-- **The primitive recursive functions** (`Mathlib.Computability.Primrec.Basic`): The primitive recursive functions are the least collection of functions `ℕ → ℕ` which are closed under projections (using the `pair` pairing function), composition, zero, successor, and primitive recursion (i.e.
-- **Primitive recursive functions on Lists** (`Mathlib.Computability.Primrec.List`): The primitive recursive functions are defined in `Mathlib.Computability.Primrec.Basic`.
+This chapter is part of *Computability*. Its order of subjects follows *Sets, Logic, Computation* \cite[Part "Computability", Recursive functions]{openlogic-slc}.
+
+It follows 3 threads in turn: [encodings of data](#sec:01-encodings-and-primitive-recursion-encodings), [primitive recursive functions](#sec:01-encodings-and-primitive-recursion-primrec) and [ackermann’s function](#sec:01-encodings-and-primitive-recursion-ackermann). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
 The chapter gathers 4 modules of `Mathlib.Computability`, listed with links to their Lean documentation at the end of the chapter.

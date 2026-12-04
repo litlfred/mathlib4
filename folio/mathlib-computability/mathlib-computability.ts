@@ -15,5 +15,6 @@ export default paper({
     chapterRef({ dir: "03-turing-machines" }),
     chapterRef({ dir: "04-automata-and-formal-languages" }),
     chapterRef({ dir: "05-analysis-of-algorithms" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

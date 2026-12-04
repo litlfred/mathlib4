@@ -1,0 +1,1 @@
+Suppose it were decided by a computable test. By the recursion theorem there is a code $c$ that runs the test on itself and then diverges if the test says it halts and halts if the test says it diverges. Either answer of the test about $c$ is wrong.

@@ -1,0 +1,1 @@
+A state of the TM0 machine is a TM1 program position together with the TM1 internal state. Each TM1 instruction is executed by finitely many TM0 steps, and the simulation relation between configurations is preserved step by step; the general lemma `Turing.tr_eval` turns a step-preserving simulation into equality of final results.

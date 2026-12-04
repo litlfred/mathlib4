@@ -1,0 +1,1 @@
+In the other direction, regular languages are closed under every Boolean operation and under reversal, by constructions on automata. These closure properties are what make regular languages useful as specifications in verification.

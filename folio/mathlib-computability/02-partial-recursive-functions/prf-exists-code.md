@@ -1,0 +1,1 @@
+Each constructor of the inductive definition of :refterm[partial recursive functions]{#partrec} has a matching constructor of codes, and $\mathrm{eval}$ is defined so that it interprets them; induction in both directions shows that the evaluations of codes are exactly the partial recursive functions.

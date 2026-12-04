@@ -1,0 +1,1 @@
+A computable predicate and its complement are domains of the functions that test and then diverge on the wrong answer. Conversely, run the two semi-decision procedures in parallel, using unbounded search for a step count at which one of them has halted; exactly one ever halts, and which one gives the answer.

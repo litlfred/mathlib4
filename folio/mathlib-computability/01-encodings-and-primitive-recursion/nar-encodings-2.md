@@ -1,0 +1,1 @@
+The length of a string code measures the size of an input, which is how running time is defined in chapter 3. The module of this thread provides the string encodings, while the numeric encodings belong to the encodable types of the [logic volume](../mathlib-logic/index.html) and to the next thread.

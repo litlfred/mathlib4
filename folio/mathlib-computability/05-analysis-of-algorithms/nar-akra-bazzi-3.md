@@ -1,0 +1,1 @@
+When there are more subproblems than the split ratio compensates, the exponent exceeds one and the recursion rather than the combining step dominates. Karatsuba's multiplication algorithm is of this kind.

@@ -1,0 +1,1 @@
+Each basic function and each closure operation of one definition is shown to be definable in the other. The direction from vectors to codes uses that the Cantor pairing function and its inverses are primitive recursive, so that a vector can be packed into one code and unpacked again; the converse direction interprets pairing arithmetic on vectors of length two.

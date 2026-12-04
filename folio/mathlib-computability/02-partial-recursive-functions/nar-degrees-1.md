@@ -1,0 +1,1 @@
+Once one problem is known to be undecidable, others are shown undecidable by reduction: a computable translation of instances of the old problem into instances of the new one. The basic fact about reductions is that they transport decidability backwards.

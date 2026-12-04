@@ -1,0 +1,1 @@
+The derivative computation is mechanical and terminates on every word. The example below follows it on a short expression and shows how the distinct derivatives of an expression become the states of an automaton.
