@@ -2,7 +2,7 @@ Simplicial objects are the combinatorial model of spaces. A simplicial set has a
 
 **Key results.** [Epimorphisms and monomorphisms of the simplex category](#thm:epi-mono); [The simplicial identities](#thm:simplicial-identity); [An extra degeneracy gives a contraction](#thm:extra-degeneracy); [The nerve of a category is a quasicategory](#thm:nerve-quasicategory); [The nerve and the homotopy category](#thm:nerve-adjunction); [The fundamental groupoid of a Kan complex](#thm:kan-fundamental-groupoid); [Geometric realisation and the singular simplicial set](#thm:singular-adjunction).
 
-This chapter is part of *Algebraic topology*. Its order of subjects follows P. Goerss, J. Jardine, *Simplicial Homotopy Theory* (Birkhäuser 1999), table of contents, chap. I.
+This chapter is part of *Algebraic topology*. Its order of subjects follows *Simplicial Homotopy Theory* \cite[chap. I]{goerss-jardine}.
 
 It follows 5 threads in turn: [the simplex category](#sec:02-simplicial-objects-simplex-category), [simplicial objects and extra degeneracies](#sec:02-simplicial-objects-simplicial-objects), [simplicial sets and their combinatorics](#sec:02-simplicial-objects-simplicial-sets), [kan complexes, quasicategories and anodyne maps](#sec:02-simplicial-objects-kan-quasicategories) and [nerves, the homotopy category and spaces](#sec:02-simplicial-objects-nerves-realisation). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

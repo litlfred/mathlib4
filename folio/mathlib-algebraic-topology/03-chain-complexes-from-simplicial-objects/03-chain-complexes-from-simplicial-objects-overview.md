@@ -2,7 +2,7 @@ A simplicial object in an additive category becomes a chain complex by taking th
 
 **Key results.** [The alternating face map complex](#thm:d-squared); [The normalised complex is homotopy equivalent](#thm:normalised); [The Dold–Kan correspondence](#thm:dold-kan); [Homotopy invariance of singular homology](#thm:singular-homotopy); [Singular homology in degree zero](#thm:h-zero).
 
-This chapter is part of *Algebraic topology*. Its order of subjects follows P. Goerss, J. Jardine, *Simplicial Homotopy Theory* (Birkhäuser 1999), table of contents, chap. III.
+This chapter is part of *Algebraic topology*. Its order of subjects follows *Simplicial Homotopy Theory* \cite[chap. III]{goerss-jardine}.
 
 It follows 3 threads in turn: [the alternating face map and Moore complexes](#sec:03-chain-complexes-from-simplicial-objects-alternating), [the Dold–Kan correspondence](#sec:03-chain-complexes-from-simplicial-objects-dold-kan) and [singular homology and the eilenberg–steenrod axioms](#sec:03-chain-complexes-from-simplicial-objects-singular). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 

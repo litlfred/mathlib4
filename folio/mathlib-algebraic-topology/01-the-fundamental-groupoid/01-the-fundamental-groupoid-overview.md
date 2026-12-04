@@ -2,7 +2,7 @@ Algebraic topology replaces spaces by algebraic objects that do not change under
 
 **Key results.** [Composition of path classes is associative](#thm:path-assoc); [Change of base point](#thm:change-of-basepoint); [Homotopic maps induce isomorphic functors](#thm:homotopic-maps); [Homotopy invariance of the fundamental groupoid](#thm:homotopy-equivalence); [The fundamental groupoid of a product](#thm:product); [Characterisations of simple connectivity](#thm:simply-connected-iff); [Contractible spaces are simply connected](#thm:contractible).
 
-This chapter is part of *Algebraic topology*. Its order of subjects follows Bourbaki, *Topologie algébrique*, chap. 1–4 (Springer 2016), chap. 2–3.
+This chapter is part of *Algebraic topology*. Its order of subjects follows *Topologie algébrique* \cite[chap. 1–4 (Springer 2016), chap. 2–3]{bourbaki-ta}.
 
 It follows 3 threads in turn: [paths, homotopy classes and the groupoid](#sec:01-the-fundamental-groupoid-groupoid), [functoriality and homotopy invariance](#sec:01-the-fundamental-groupoid-functoriality) and [simply connected spaces](#sec:01-the-fundamental-groupoid-simply-connected). Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.
 
