@@ -44,14 +44,35 @@
   .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
   .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
   .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
   .fa-one-page { font-size: .85rem; color: var(--muted); }
   .fa-downloads { font-size: .9rem; color: var(--muted); }
 
   .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
   .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
-  .fa-contents ol { margin: 0 0 .5rem; padding-inline-start: 1.5rem; }
-  .fa-contents ol ol { margin: .15rem 0; font-size: .92em; }
-  .fa-contents li { margin: .1rem 0; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
   .fa-contents summary { cursor: pointer; }
   .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
   .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
@@ -187,7 +208,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <h1>Set Theory</h1>
 <div class="fa-front">
 <p class="fa-authors">The mathlib Community</p>
-<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <code>f28298e838</code>)</span></p>
+<p class="fa-date">2026-12-04 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/e4b4ad947d4d77bfd822826b4831597b5bb22511"><code>e4b4ad947d</code></a>)</span></p>
 </div>
 <nav class="fa-contents" aria-label="Contents">
 <details class="fa-contents-card" open>
@@ -231,7 +252,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Cantor (1874, 1891) discovered that infinite sets come in different sizes: the real numbers cannot be listed in a sequence, and no set can be mapped onto its own power set. A cardinal number is the size of a set, two sets having the same size when they are in bijection, and cardinal arithmetic extends addition, multiplication and exponentiation from finite numbers to infinite ones. Mathlib defines cardinals as types up to bijection, proves the Schröder–Bernstein theorem that makes them totally ordered, computes infinite sums and products, defines the alephs, the continuum and cofinality, and proves König's theorem and the regularity of successor cardinals.</p>
 <p><strong>Key results.</strong> <a href="#thm:schroeder-bernstein">The Schröder–Bernstein theorem</a>; <a href="#thm:cantor">Cantor's theorem</a>; <a href="#thm:mul-eq-self">Infinite cardinals are idempotent</a>; <a href="#thm:continuum">The cardinality of the real numbers</a>; <a href="#thm:konig">König's theorem</a>; <a href="#thm:regular-succ">Successor cardinals are regular</a>.</p>
-<p>This chapter is part of <em>Cardinals and ordinals</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §3–§6.</p>
+<p>This chapter is part of <em>Cardinals and ordinals</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. III, §3–§6]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:01-cardinal-numbers-cardinals">cardinals and their order</a>, <a href="#sec:01-cardinal-numbers-arithmetic">infinite arithmetic and the alephs</a> and <a href="#sec:01-cardinal-numbers-cofinality">cofinality, regularity and könig's theorem</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 32 modules of <code>Mathlib.SetTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -600,7 +621,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Ordinals measure the length of well-ordered processes. Cantor introduced them to iterate the derived set of a set of reals transfinitely, and they are now the indices of every transfinite construction and induction: ranks of sets, Borel hierarchies, proof-theoretic strength. An ordinal is a well-ordered set up to order isomorphism; any two are comparable, and the ordinals are themselves well ordered. Mathlib defines ordinals as well-ordered types up to isomorphism, develops their addition, multiplication and exponentiation, which are not commutative, the Cantor normal form, normal functions and their fixed points, the Veblen hierarchy, and a computable notation system for the ordinals below <code class="language-math math-inline">\varepsilon_0</code>.</p>
 <p><strong>Key results.</strong> <a href="#thm:burali-forti">The Burali-Forti paradox</a>; <a href="#thm:ordinal-division">Division with remainder for ordinals</a>; <a href="#thm:cantor-normal-form">The Cantor normal form</a>; <a href="#thm:normal-fixed-point">Normal functions have fixed points</a>.</p>
-<p>This chapter is part of <em>Cardinals and ordinals</em>. Its order of subjects follows Bourbaki, <em>Théorie des ensembles</em> (Hermann 1970; Springer 2006), chap. III, §2 (well-ordered sets), exercises.</p>
+<p>This chapter is part of <em>Cardinals and ordinals</em>. Its order of subjects follows <em>Théorie des ensembles</em> <span class="cite" data-keys="bourbaki-ens bourbaki-sets-en">[<a href="../../en/folio-assistant-core/bibliography/references/bourbaki-ens/">Bourbaki 1970</a>; <a href="../../en/folio-assistant-core/bibliography/references/bourbaki-sets-en/">Bourbaki 2004</a>, chap. III, §2 (well-ordered sets), exercises]</span>.</p>
 <p>It follows 3 threads in turn: <a href="#sec:02-ordinal-numbers-ordinals">ordinals and their arithmetic</a>, <a href="#sec:02-ordinal-numbers-normal-forms">normal forms and ordinal notations</a> and <a href="#sec:02-ordinal-numbers-fixed-points">normal functions, fixed points and the veblen hierarchy</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 16 modules of <code>Mathlib.SetTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
@@ -845,7 +866,7 @@ s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
 <p class="fa-untranslated-mark">(untranslated)</p>
 <p>Zermelo–Fraenkel set theory with choice is the standard foundation of mathematics, in which every object is a set and membership is the only primitive. Lean's foundation is dependent type theory instead, and the two are close: type theory can build a model of ZFC. Mathlib constructs pre-sets as well-founded trees indexed by types, identifies extensionally equal ones to obtain the type <code>ZFSet</code> of ZFC sets, proves the ZFC axioms for it, and adds classes, von Neumann ordinals, ranks and the cumulative hierarchy.</p>
 <p><strong>Key results.</strong> <a href="#thm:regularity">The axiom of regularity</a>; <a href="#thm:universe-not-set">The universe is not a set</a>; <a href="#thm:burali-forti-zfc">The Burali-Forti paradox in ZFC</a>.</p>
-<p>This chapter is part of <em>Cardinals and ordinals</em>. Its order of subjects follows The Open Logic Project, <em>Sets, Logic, Computation</em> (CC BY), Part "Sets".</p>
+<p>This chapter is part of <em>Cardinals and ordinals</em>. Its order of subjects follows <em>Sets, Logic, Computation</em> <span class="cite" data-keys="openlogic-slc">[<a href="../../en/folio-assistant-core/bibliography/references/openlogic-slc/">The Open Logic Project</a>, Part "Sets"]</span>.</p>
 <p>It follows one thread, <a href="#sec:03-models-of-set-theory-zfc">a model of zfc</a>. Each thread states its definitions and results where the story needs them and then says which Mathlib modules carry it and how they build on one another.</p>
 <p>The chapter gathers 8 modules of <code>Mathlib.SetTheory</code>, listed with links to their Lean documentation at the end of the chapter.</p>
 </div>
