@@ -25,5 +25,6 @@ export default paper({
     chapterRef({ dir: "13-depth-and-regularity" }),
     chapterRef({ dir: "14-derivations-and-differentials" }),
     chapterRef({ dir: "15-tale-smooth-and-unramified-algebras" }),
+    chapterRef({ dir: "back-matter" }),
   ],
 });

@@ -1,0 +1,1 @@
+The Noetherian :refterm[valuation]{#valuation} [rings](../mathlib-algebra/index.html#term-ring) that are not [fields](../mathlib-algebra/index.html#term-field) are the discrete valuation rings, with values in the integers. They admit many characterisations among Noetherian local domains of dimension one, and their equivalence is one of the central results of the chapter.

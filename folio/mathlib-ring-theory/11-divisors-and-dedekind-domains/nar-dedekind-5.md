@@ -1,0 +1,1 @@
+The modules of this thread develop fractional :refterm[ideals]{#ideal} and their inverses, :refterm[Dedekind domains]{#dedekind-domain}, the adic :refterm[valuations]{#valuation} at their primes, adeles and the class [group](../mathlib-algebra/index.html#term-group).

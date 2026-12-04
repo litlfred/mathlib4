@@ -1,0 +1,1 @@
+Once enough :refterm[maximal ideals]{#maximal-ideal} are available, the next question is how a [ring](../mathlib-algebra/index.html#term-ring) decomposes with respect to several of them. Pairwise coprime :refterm[ideals]{#ideal} behave like coprime integers, and the quotient by their intersection splits as a product of the separate quotients.

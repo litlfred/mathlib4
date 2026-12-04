@@ -1,0 +1,1 @@
+The criterion makes flatness over a principal :refterm[ideal]{#ideal} domain the same as being torsion-free. Torsion is the typical obstruction, and the example below shows a quotient of the integers that fails to be flat.

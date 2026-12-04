@@ -1,0 +1,1 @@
+A derivation is a linear map satisfying the Leibniz rule, the algebraic form of differentiation. The module of Kähler differentials is the universal target of a derivation, so that derivations into any module correspond to linear maps out of it.

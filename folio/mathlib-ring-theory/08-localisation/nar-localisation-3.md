@@ -1,0 +1,1 @@
+The universal property determines the ideal theory of a :refterm[localisation]{#localization}. Its :refterm[prime ideals]{#prime-ideal} are the extensions of the primes of the original [ring](../mathlib-algebra/index.html#term-ring) that do not meet the multiplicative set, and this correspondence is an order isomorphism.

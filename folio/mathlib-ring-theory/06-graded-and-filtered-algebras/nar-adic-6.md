@@ -1,0 +1,1 @@
+The topological side of these constructions, uniform structures and completions in general, is taken from the [topology volume](../mathlib-topology/index.html). The modules of this thread define $I$-adic completions, prove their exactness and Noetherianity, and develop Henselian [rings](../mathlib-algebra/index.html#term-ring).

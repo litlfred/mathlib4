@@ -1,0 +1,1 @@
+With inverses available, the nonzero :refterm[ideals]{#ideal} form a cancellative [monoid](../mathlib-algebra/index.html#term-monoid), and one can show that every ideal is a product of primes in a unique way. This is the theorem that replaces unique factorisation of elements.

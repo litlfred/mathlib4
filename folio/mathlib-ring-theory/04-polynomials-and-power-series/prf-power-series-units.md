@@ -1,0 +1,1 @@
+If $fg = 1$ then the constant terms multiply to $1$. Conversely, if the constant term $a_0$ of $f$ is a unit, solve $fg = 1$ coefficient by coefficient: $b_0 = a_0^{-1}$, and the coefficient of $X^n$ in $fg$ is $a_0 b_n + \sum_{i \ge 1} a_i b_{n-i}$, which can be made zero by choosing $b_n$, since $a_0$ is invertible.

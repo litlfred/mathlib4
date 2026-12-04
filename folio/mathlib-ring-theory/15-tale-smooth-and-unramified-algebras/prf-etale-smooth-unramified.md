@@ -1,0 +1,1 @@
+Formally étale means that lifts against square-zero extensions exist and are unique. Existence of lifts is formal smoothness and uniqueness is formal unramifiedness, so formally étale is exactly formally smooth and formally unramified, and the finite presentation conditions in étale and smooth are the same.

@@ -1,0 +1,1 @@
+The modules of this thread treat :refterm[ideals]{#ideal}, gradings and monomial orders of multivariate [polynomial rings](../mathlib-algebra/index.html#term-polynomial), symmetric polynomials and Gröbner bases.

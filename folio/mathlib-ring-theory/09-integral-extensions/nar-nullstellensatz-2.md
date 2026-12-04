@@ -1,0 +1,1 @@
+Noether normalisation implies that a finitely generated [algebra](../mathlib-algebra/index.html#term-algebra) over a [field](../mathlib-algebra/index.html#term-field) which is itself a field is a finite extension. Over an algebraically closed field this gives Hilbert's Nullstellensatz, the dictionary between radical :refterm[ideals]{#ideal} and algebraic sets.

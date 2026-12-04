@@ -1,0 +1,1 @@
+A :refterm[valuation]{#valuation} measures the size of elements multiplicatively, the way the $p$-adic absolute value [measures](../mathlib-measure-theory/index.html#term-measure) divisibility by $p$. Mathlib allows values in any linearly ordered commutative [monoid](../mathlib-algebra/index.html#term-monoid) with zero, which covers valuations of every rank.

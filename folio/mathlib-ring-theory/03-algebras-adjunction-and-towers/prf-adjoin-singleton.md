@@ -1,0 +1,1 @@
+The image of evaluation is a subalgebra containing $x = X(x)$, so it contains $R[x]$. Conversely every $p(x) = \sum a_i x^i$ is built from $x$ by algebra operations, so it lies in every subalgebra containing $x$.

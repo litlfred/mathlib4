@@ -1,0 +1,1 @@
+The powers of an :refterm[ideal]{#ideal} $I$ define a topology on a [ring](../mathlib-algebra/index.html#term-ring) and its modules, the $I$-adic topology. For it to behave well on submodules, the topology induced on a submodule must agree with its own $I$-adic topology, which is the content of the Artin–Rees lemma.

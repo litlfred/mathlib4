@@ -1,0 +1,1 @@
+Formal power series allow infinitely many terms, since each coefficient of a product is still a finite sum. The price is a new criterion for invertibility, and it is the one suggested by the geometric series: a series is a unit when its constant term is.
