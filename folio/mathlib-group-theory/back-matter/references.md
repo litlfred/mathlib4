@@ -3,7 +3,7 @@
 - N. Bourbaki, *Algèbre*, chapitre I. Hermann 1970.
 - N. Bourbaki, *Groupes et algèbres de Lie*, chapitres IV–VI. Hermann 1968.
 - D. S. Dummit and R. M. Foote, *Abstract Algebra*, 3rd ed. Wiley 2004.
-- B. Eckmann and P. Hilton, Group-like structures in general categories I. *Math. Ann.* 145 (1962), 227–255.
+- B. Eckmann and P. Hilton, Group-like structures in general [categories](../mathlib-category-theory/index.html#term-category) I. *Math. Ann.* 145 (1962), 227–255.
 - R. C. Lyndon and P. E. Schupp, *Combinatorial Group Theory*. Springer 1977.
 - J. J. Rotman, *An Introduction to the Theory of Groups*, 4th ed. Graduate Texts in Mathematics 148, Springer 1995.
 - J.-P. Serre, *Trees*. Springer 1980.
