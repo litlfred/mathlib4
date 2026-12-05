@@ -1,0 +1,386 @@
+<!doctype html>
+<html lang="en">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>prose:04-c-algebras-and-operator-algebras-modules</title>
+<link rel="alternate" type="application/ld+json" href="index.jsonld">
+<script type="application/ld+json">
+{
+  "@context": [
+    "https://litlfred.github.io/mathlib4/ns/context/v1.jsonld",
+    {
+      "@base": "https://litlfred.github.io/mathlib4/v0/",
+      "folio-assistant-core": "https://litlfred.github.io/folio-assistant-core/v0/ns/"
+    }
+  ],
+  "@id": "papers/mathlib-analysis/blocks/prose-04-c-algebras-and-operator-algebras-modules",
+  "@type": [
+    "folio-assistant-core:Prose",
+    "doco:Section"
+  ],
+  "label": "prose:04-c-algebras-and-operator-algebras-modules",
+  "kind": "prose",
+  "title": "Modules",
+  "defines": [
+    "mod-mathlib-analysis-cstaralgebra-approximateunit",
+    "mod-mathlib-analysis-cstaralgebra-basic",
+    "mod-mathlib-analysis-cstaralgebra-cstarmatrix",
+    "mod-mathlib-analysis-cstaralgebra-classes",
+    "mod-mathlib-analysis-cstaralgebra-commutative-pospart",
+    "mod-mathlib-analysis-cstaralgebra-completelypositivemap",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-basic",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-commute",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-continuity",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-instances",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-integral",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-isometric",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-nonunital",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-note",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-order",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-pi",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-projection",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-range",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-realimaginarypart",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-restrict",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-transfer",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unique",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unital",
+    "mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unitary",
+    "mod-mathlib-analysis-cstaralgebra-continuouslinearmap",
+    "mod-mathlib-analysis-cstaralgebra-continuousmap",
+    "mod-mathlib-analysis-cstaralgebra-exponential",
+    "mod-mathlib-analysis-cstaralgebra-extreme",
+    "mod-mathlib-analysis-cstaralgebra-fuglede",
+    "mod-mathlib-analysis-cstaralgebra-gelfandduality",
+    "mod-mathlib-analysis-cstaralgebra-gelfandnaimarksegal",
+    "mod-mathlib-analysis-cstaralgebra-hom",
+    "mod-mathlib-analysis-cstaralgebra-matrix",
+    "mod-mathlib-analysis-cstaralgebra-module-constructions",
+    "mod-mathlib-analysis-cstaralgebra-module-defs",
+    "mod-mathlib-analysis-cstaralgebra-module-synonym",
+    "mod-mathlib-analysis-cstaralgebra-multiplier",
+    "mod-mathlib-analysis-cstaralgebra-positivelinearfunctional",
+    "mod-mathlib-analysis-cstaralgebra-positivelinearmap",
+    "mod-mathlib-analysis-cstaralgebra-projection",
+    "mod-mathlib-analysis-cstaralgebra-specialfunctions-pospart",
+    "mod-mathlib-analysis-cstaralgebra-spectrum",
+    "mod-mathlib-analysis-cstaralgebra-unitary-connected",
+    "mod-mathlib-analysis-cstaralgebra-unitary-maps",
+    "mod-mathlib-analysis-cstaralgebra-unitary-span",
+    "mod-mathlib-analysis-cstaralgebra-unitization",
+    "mod-mathlib-analysis-cstaralgebra-lpspace",
+    "mod-mathlib-analysis-vonneumannalgebra-basic"
+  ],
+  "text": "04-c-algebras-and-operator-algebras-modules.md",
+  "provenance": "authored"
+}
+</script>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="stylesheet" href="../../../../../assets/css/navbar.css"><script src="../../../../../assets/navbar/rail-28bnnsh45bc.js" defer></script><script src="../../../../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../../../../assets/page-layout.css" data-fa-page-layout><script src="../../../../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../../../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../../../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../../../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../../../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../../../../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../../../../..">{"data":"rail-28bnnsh45bc"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../../../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../../../../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<h1>prose:04-c-algebras-and-operator-algebras-modules</h1>
+<p><code>https://litlfred.github.io/mathlib4/v0/papers/mathlib-analysis/blocks/prose-04-c-algebras-and-operator-algebras-modules</code></p>
+<p>Read it in context: <a href="../../../../../en/mathlib-analysis/#prose:04-c-algebras-and-operator-algebras-modules">en/mathlib-analysis/#prose:04-c-algebras-and-operator-algebras-modules</a>.</p>
+<section class="fa-node-text">
+<p>The modules of this chapter, in import order. Each links to its page in the Lean documentation of Mathlib.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>Subject</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-approximateunit"><code>Mathlib.Analysis.CStarAlgebra.ApproximateUnit</code></dfn></td>
+<td>Nonnegative contractions in a C⋆-algebra form an approximate unit</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ApproximateUnit.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-basic"><code>Mathlib.Analysis.CStarAlgebra.Basic</code></dfn></td>
+<td>Normed star rings and algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-cstarmatrix"><code>Mathlib.Analysis.CStarAlgebra.CStarMatrix</code></dfn></td>
+<td>Matrices with entries in a C⋆-algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/CStarMatrix.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-classes"><code>Mathlib.Analysis.CStarAlgebra.Classes</code></dfn></td>
+<td>Classes of C⋆-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Classes.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-commutative-pospart"><code>Mathlib.Analysis.CStarAlgebra.Commutative.PosPart</code></dfn></td>
+<td>monotonicity of <code>a ↦ a⁺</code> on commuting elements in a C⋆-algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Commutative/PosPart.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-completelypositivemap"><code>Mathlib.Analysis.CStarAlgebra.CompletelyPositiveMap</code></dfn></td>
+<td>Completely positive maps</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/CompletelyPositiveMap.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-basic"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic</code></dfn></td>
+<td>Continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-commute"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Commute</code></dfn></td>
+<td>Commuting with applications of the continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Commute.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-continuity"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Continuity</code></dfn></td>
+<td>Continuity of the continuous functional calculus in each variable</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Continuity.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-instances"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Instances</code></dfn></td>
+<td>Instances of the continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Instances.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-integral"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Integral</code></dfn></td>
+<td>Integrals and the continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Integral.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-isometric"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Isometric</code></dfn></td>
+<td>Isometric continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Isometric.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-nonunital"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.NonUnital</code></dfn></td>
+<td>The continuous functional calculus for non-unital algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/NonUnital.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-note"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Note</code></dfn></td>
+<td>Documentation concerning the continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Note.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-order"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Order</code></dfn></td>
+<td>Facts about star-ordered rings that depend on the continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-pi"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Pi</code></dfn></td>
+<td>The continuous functional calculus on product types</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-projection"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Projection</code></dfn></td>
+<td>Continuous functional calculus and projections</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Projection.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-range"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Range</code></dfn></td>
+<td>Range of the continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Range.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-realimaginarypart"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.RealImaginaryPart</code></dfn></td>
+<td>Interactions of the continuous functional calculus with the real and imaginary part</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/RealImaginaryPart.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-restrict"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Restrict</code></dfn></td>
+<td>Restriction of the continuous functional calculus to a scalar subring</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Restrict.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-transfer"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Transfer</code></dfn></td>
+<td>Transfer instances of the continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Transfer.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unique"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unique</code></dfn></td>
+<td>Uniqueness of the continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unique.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unital"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unital</code></dfn></td>
+<td>The continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unital.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unitary"><code>Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Unitary</code></dfn></td>
+<td>Conditions on unitary elements imposed by the continuous functional calculus</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousFunctionalCalculus/Unitary.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuouslinearmap"><code>Mathlib.Analysis.CStarAlgebra.ContinuousLinearMap</code></dfn></td>
+<td><code>E →L[ℂ] E</code> as a C⋆-algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousLinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-continuousmap"><code>Mathlib.Analysis.CStarAlgebra.ContinuousMap</code></dfn></td>
+<td>C⋆-algebras of continuous functions</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/ContinuousMap.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-exponential"><code>Mathlib.Analysis.CStarAlgebra.Exponential</code></dfn></td>
+<td>The exponential map from selfadjoint to unitary</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Exponential.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-extreme"><code>Mathlib.Analysis.CStarAlgebra.Extreme</code></dfn></td>
+<td>Extreme points of the closed unit ball in C⋆-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Extreme.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-fuglede"><code>Mathlib.Analysis.CStarAlgebra.Fuglede</code></dfn></td>
+<td>The Fuglede–Putnam–Rosenblum theorem</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Fuglede.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-gelfandduality"><code>Mathlib.Analysis.CStarAlgebra.GelfandDuality</code></dfn></td>
+<td>Gelfand Duality</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/GelfandDuality.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-gelfandnaimarksegal"><code>Mathlib.Analysis.CStarAlgebra.GelfandNaimarkSegal</code></dfn></td>
+<td>The GNS (Gelfand-Naimark-Segal) construction</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/GelfandNaimarkSegal.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-hom"><code>Mathlib.Analysis.CStarAlgebra.Hom</code></dfn></td>
+<td>Properties of C⋆-algebra homomorphisms</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-matrix"><code>Mathlib.Analysis.CStarAlgebra.Matrix</code></dfn></td>
+<td>Analytic properties of the <code>star</code> operation on matrices</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Matrix.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-module-constructions"><code>Mathlib.Analysis.CStarAlgebra.Module.Constructions</code></dfn></td>
+<td>Constructions of Hilbert C⋆-modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Module/Constructions.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-module-defs"><code>Mathlib.Analysis.CStarAlgebra.Module.Defs</code></dfn></td>
+<td>Hilbert C⋆-modules</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Module/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-module-synonym"><code>Mathlib.Analysis.CStarAlgebra.Module.Synonym</code></dfn></td>
+<td>Type synonym for types with a <code>CStarModule</code> structure</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Module/Synonym.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-multiplier"><code>Mathlib.Analysis.CStarAlgebra.Multiplier</code></dfn></td>
+<td>Multiplier Algebra of a C⋆-algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Multiplier.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-positivelinearfunctional"><code>Mathlib.Analysis.CStarAlgebra.PositiveLinearFunctional</code></dfn></td>
+<td>Characterization of positive continuous linear functionals on C⋆-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/PositiveLinearFunctional.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-positivelinearmap"><code>Mathlib.Analysis.CStarAlgebra.PositiveLinearMap</code></dfn></td>
+<td>Positive linear maps in C⋆-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/PositiveLinearMap.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-projection"><code>Mathlib.Analysis.CStarAlgebra.Projection</code></dfn></td>
+<td>Projections in C⋆-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Projection.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-specialfunctions-pospart"><code>Mathlib.Analysis.CStarAlgebra.SpecialFunctions.PosPart</code></dfn></td>
+<td>C⋆-algebraic facts about <code>a⁺</code> and <code>a⁻</code>.</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/SpecialFunctions/PosPart.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-spectrum"><code>Mathlib.Analysis.CStarAlgebra.Spectrum</code></dfn></td>
+<td>Spectral properties in C⋆-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Spectrum.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-unitary-connected"><code>Mathlib.Analysis.CStarAlgebra.Unitary.Connected</code></dfn></td>
+<td>The unitary group in a unital C⋆-algebra is locally path connected</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Unitary/Connected.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-unitary-maps"><code>Mathlib.Analysis.CStarAlgebra.Unitary.Maps</code></dfn></td>
+<td>Unitary maps in C⋆-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Unitary/Maps.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-unitary-span"><code>Mathlib.Analysis.CStarAlgebra.Unitary.Span</code></dfn></td>
+<td>Unitary elements span C⋆-algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Unitary/Span.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-unitization"><code>Mathlib.Analysis.CStarAlgebra.Unitization</code></dfn></td>
+<td>The minimal unitization of a C⋆-algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/Unitization.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-cstaralgebra-lpspace"><code>Mathlib.Analysis.CStarAlgebra.lpSpace</code></dfn></td>
+<td><code>lp ∞ A</code> as a C⋆-algebra</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/CStarAlgebra/lpSpace.html">docs</a></td>
+</tr>
+<tr>
+<td><dfn class="defterm" id="term-mod-mathlib-analysis-vonneumannalgebra-basic"><code>Mathlib.Analysis.VonNeumannAlgebra.Basic</code></dfn></td>
+<td>Von Neumann algebras</td>
+<td><a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Analysis/VonNeumannAlgebra/Basic.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+
+</section>
+<p>Source: <a href="https://github.com/litlfred/mathlib4/blob/claude/project-thread-tbdbb8-module-pages/folio/mathlib-analysis/04-c-algebras-and-operator-algebras/04-c-algebras-and-operator-algebras-modules.md">https://github.com/litlfred/mathlib4/blob/claude/project-thread-tbdbb8-module-pages/folio/mathlib-analysis/04-c-algebras-and-operator-algebras/04-c-algebras-and-operator-algebras-modules.md</a>.</p>
+<p class="type"><code>folio-assistant-core:Prose</code> <code>doco:Section</code></p>
+<dl>
+<dt>label</dt><dd>prose:04-c-algebras-and-operator-algebras-modules</dd>
+<dt>kind</dt><dd>prose</dd>
+<dt>title</dt><dd>Modules</dd>
+<dt>defines</dt><dd><ul><li>mod-mathlib-analysis-cstaralgebra-approximateunit</li><li>mod-mathlib-analysis-cstaralgebra-basic</li><li>mod-mathlib-analysis-cstaralgebra-cstarmatrix</li><li>mod-mathlib-analysis-cstaralgebra-classes</li><li>mod-mathlib-analysis-cstaralgebra-commutative-pospart</li><li>mod-mathlib-analysis-cstaralgebra-completelypositivemap</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-basic</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-commute</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-continuity</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-instances</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-integral</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-isometric</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-nonunital</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-note</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-order</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-pi</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-projection</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-range</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-realimaginarypart</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-restrict</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-transfer</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unique</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unital</li><li>mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unitary</li><li>mod-mathlib-analysis-cstaralgebra-continuouslinearmap</li><li>mod-mathlib-analysis-cstaralgebra-continuousmap</li><li>mod-mathlib-analysis-cstaralgebra-exponential</li><li>mod-mathlib-analysis-cstaralgebra-extreme</li><li>mod-mathlib-analysis-cstaralgebra-fuglede</li><li>mod-mathlib-analysis-cstaralgebra-gelfandduality</li><li>mod-mathlib-analysis-cstaralgebra-gelfandnaimarksegal</li><li>mod-mathlib-analysis-cstaralgebra-hom</li><li>mod-mathlib-analysis-cstaralgebra-matrix</li><li>mod-mathlib-analysis-cstaralgebra-module-constructions</li><li>mod-mathlib-analysis-cstaralgebra-module-defs</li><li>mod-mathlib-analysis-cstaralgebra-module-synonym</li><li>mod-mathlib-analysis-cstaralgebra-multiplier</li><li>mod-mathlib-analysis-cstaralgebra-positivelinearfunctional</li><li>mod-mathlib-analysis-cstaralgebra-positivelinearmap</li><li>mod-mathlib-analysis-cstaralgebra-projection</li><li>mod-mathlib-analysis-cstaralgebra-specialfunctions-pospart</li><li>mod-mathlib-analysis-cstaralgebra-spectrum</li><li>mod-mathlib-analysis-cstaralgebra-unitary-connected</li><li>mod-mathlib-analysis-cstaralgebra-unitary-maps</li><li>mod-mathlib-analysis-cstaralgebra-unitary-span</li><li>mod-mathlib-analysis-cstaralgebra-unitization</li><li>mod-mathlib-analysis-cstaralgebra-lpspace</li><li>mod-mathlib-analysis-vonneumannalgebra-basic</li></ul></dd>
+<dt>text</dt><dd>04-c-algebras-and-operator-algebras-modules.md</dd>
+<dt>provenance</dt><dd>authored</dd>
+</dl>
+<p>Machine-readable: <a href="index.jsonld">index.jsonld</a>.</p>
+</body>
+</html>

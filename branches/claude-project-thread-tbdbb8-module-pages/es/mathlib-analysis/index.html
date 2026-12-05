@@ -1,0 +1,1120 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Analysis</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-analysis/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-analysis/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-analysis/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-analysis/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-analysis/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-analysis/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-analysis/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1swb8ys2nzy.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1swb8ys2nzy"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Analysis</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
+<style>
+html[data-fa-open] .fa-blk:not([data-filled]), html[data-fa-open] .fa-blk[data-fold] { min-height: 0; }
+html[data-fa-open] .fa-blk[data-below]:not([data-filled]) { min-height: 3rem; }
+html[data-fa-open] .fa-blk:not([data-below])::before { content: none; }
+html[data-fa-open] p:has(+ .fa-blk:not([data-filled])) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
+.fa-unfold { font: inherit; font-size: .85rem; margin: .2rem 0 .8rem; padding: .35rem .8rem; border-radius: .4rem; cursor: pointer; }
+</style>
+<p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
+<noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Analysis</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-analysis/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-analysis/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-analysis/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/mathlib-analysis/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-analysis/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-analysis/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 59 of 206 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-05 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/cd4418725492b1289572d8daab90bb220db95edf"><code>cd44187254</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Preliminares</a></summary><ol><li><a href="#sec:analysis-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introducción</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-normed-groups-spaces-and-algebras"><span class="fa-num">2</span> Normed groups, spaces and algebras</a></summary><ol><li><a href="#sec:01-normed-groups-spaces-and-algebras-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-groups"><span class="fa-num">2.2</span> Normed groups: distance from an algebraic structure</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-fields"><span class="fa-num">2.3</span> Normed rings and fields, valuations and absolute values</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-spaces"><span class="fa-num">2.4</span> Normed spaces, Banach spaces and duals</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-operators"><span class="fa-num">2.5</span> Bounded linear operators</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-lp"><span class="fa-num">2.6</span> Sequence spaces and <code class="language-math math-inline">L^p</code>-type products</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-algebras"><span class="fa-num">2.7</span> Banach algebras, the spectrum and the exponential</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-affine"><span class="fa-num">2.8</span> Normed affine spaces</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-scalars"><span class="fa-num">2.9</span> The scalar fields: <code class="language-math math-inline">\mathbb R</code>, <code class="language-math math-inline">\mathbb C</code> and RCLike</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-matrices"><span class="fa-num">2.10</span> Matrices as normed and ordered objects</a></li><li><a href="#sec:01-normed-groups-spaces-and-algebras-modules"><span class="fa-num">2.11</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-convexity-and-locally-convex-spaces"><span class="fa-num">3</span> Convexity and locally convex spaces</a></summary><ol><li><a href="#sec:02-convexity-and-locally-convex-spaces-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-sets"><span class="fa-num">3.2</span> Convex sets, hulls and combinations</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-functions"><span class="fa-num">3.3</span> Convex functions and Jensen's inequality</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-topology"><span class="fa-num">3.4</span> Convexity meets topology and the norm</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-lcs"><span class="fa-num">3.5</span> Locally convex spaces and separation</a></li><li><a href="#sec:02-convexity-and-locally-convex-spaces-modules"><span class="fa-num">3.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-inner-product-spaces"><span class="fa-num">4</span> Inner product spaces</a></summary><ol><li><a href="#sec:03-inner-product-spaces-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-inner-product-spaces-basic"><span class="fa-num">4.2</span> Inner products, norms and orthogonality</a></li><li><a href="#sec:03-inner-product-spaces-projection"><span class="fa-num">4.3</span> Projections and the Riesz representation</a></li><li><a href="#sec:03-inner-product-spaces-spectral"><span class="fa-num">4.4</span> Self-adjoint operators and spectral theory</a></li><li><a href="#sec:03-inner-product-spaces-harmonic"><span class="fa-num">4.5</span> Harmonic functions and the Laplacian</a></li><li><a href="#sec:03-inner-product-spaces-modules"><span class="fa-num">4.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-c-algebras-and-operator-algebras"><span class="fa-num">5</span> C*-algebras and operator algebras</a></summary><ol><li><a href="#sec:04-c-algebras-and-operator-algebras-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-cstar"><span class="fa-num">5.2</span> C*-algebras</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-gelfand"><span class="fa-num">5.3</span> Gelfand duality and states</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-cfc"><span class="fa-num">5.4</span> The continuous functional calculus</a></li><li><a href="#sec:04-c-algebras-and-operator-algebras-modules"><span class="fa-num">5.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-asymptotic-comparison"><span class="fa-num">6</span> Asymptotic comparison</a></summary><ol><li><a href="#sec:05-asymptotic-comparison-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-asymptotic-comparison-landau"><span class="fa-num">6.2</span> Landau notation</a></li><li><a href="#sec:05-asymptotic-comparison-limits"><span class="fa-num">6.3</span> Specific limits and series</a></li><li><a href="#sec:05-asymptotic-comparison-modules"><span class="fa-num">6.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-differential-calculus"><span class="fa-num">7</span> Differential calculus</a></summary><ol><li><a href="#sec:06-differential-calculus-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-differential-calculus-fderiv"><span class="fa-num">7.2</span> The Fréchet derivative</a></li><li><a href="#sec:06-differential-calculus-meanvalue"><span class="fa-num">7.3</span> Mean value theorems and their consequences</a></li><li><a href="#sec:06-differential-calculus-contdiff"><span class="fa-num">7.4</span> Higher derivatives and smoothness</a></li><li><a href="#sec:06-differential-calculus-inverse"><span class="fa-num">7.5</span> Inverse and implicit functions</a></li><li><a href="#sec:06-differential-calculus-modules"><span class="fa-num">7.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-analytic-functions-and-power-series"><span class="fa-num">8</span> Analytic functions and power series</a></summary><ol><li><a href="#sec:07-analytic-functions-and-power-series-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-analytic-functions-and-power-series-series"><span class="fa-num">8.2</span> Power series and analytic functions</a></li><li><a href="#sec:07-analytic-functions-and-power-series-meromorphic"><span class="fa-num">8.3</span> Meromorphic functions and divisors</a></li><li><a href="#sec:07-analytic-functions-and-power-series-polynomials"><span class="fa-num">8.4</span> Polynomials as functions</a></li><li><a href="#sec:07-analytic-functions-and-power-series-modules"><span class="fa-num">8.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-differential-equations"><span class="fa-num">9</span> Differential equations</a></summary><ol><li><a href="#sec:08-differential-equations-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-differential-equations-ode"><span class="fa-num">9.2</span> Existence, uniqueness and Gronwall</a></li><li><a href="#sec:08-differential-equations-modules"><span class="fa-num">9.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-elementary-and-special-functions"><span class="fa-num">10</span> Elementary and special functions</a></summary><ol><li><a href="#sec:09-elementary-and-special-functions-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-elementary-and-special-functions-explog"><span class="fa-num">10.2</span> Exponential and logarithm</a></li><li><a href="#sec:09-elementary-and-special-functions-pow"><span class="fa-num">10.3</span> Real and complex powers</a></li><li><a href="#sec:09-elementary-and-special-functions-trig"><span class="fa-num">10.4</span> Trigonometric and hyperbolic functions</a></li><li><a href="#sec:09-elementary-and-special-functions-complex"><span class="fa-num">10.5</span> The complex logarithm, argument and circle</a></li><li><a href="#sec:09-elementary-and-special-functions-gamma"><span class="fa-num">10.6</span> The Gamma function and its relatives</a></li><li><a href="#sec:09-elementary-and-special-functions-integrals"><span class="fa-num">10.7</span> Integrals of elementary functions</a></li><li><a href="#sec:09-elementary-and-special-functions-cfcfun"><span class="fa-num">10.8</span> Special functions of operators</a></li><li><a href="#sec:09-elementary-and-special-functions-modules"><span class="fa-num">10.9</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-complex-analysis"><span class="fa-num">11</span> Complex analysis</a></summary><ol><li><a href="#sec:10-complex-analysis-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-complex-analysis-basics"><span class="fa-num">11.2</span> The complex plane as a normed field</a></li><li><a href="#sec:10-complex-analysis-cauchy"><span class="fa-num">11.3</span> Cauchy's integral formula and its consequences</a></li><li><a href="#sec:10-complex-analysis-uhp"><span class="fa-num">11.4</span> The upper half-plane</a></li><li><a href="#sec:10-complex-analysis-nevanlinna"><span class="fa-num">11.5</span> Value distribution</a></li><li><a href="#sec:10-complex-analysis-modules"><span class="fa-num">11.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-fourier-analysis-convolution-and-transforms"><span class="fa-num">12</span> Fourier analysis, convolution and transforms</a></summary><ol><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-fourier"><span class="fa-num">12.2</span> The Fourier transform</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-convolution"><span class="fa-num">12.3</span> Convolution</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-distributions"><span class="fa-num">12.4</span> Schwartz functions and distributions</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-mellin"><span class="fa-num">12.5</span> The Mellin transform</a></li><li><a href="#sec:11-fourier-analysis-convolution-and-transforms-modules"><span class="fa-num">12.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:12-box-integrals"><span class="fa-num">13</span> Box integrals</a></summary><ol><li><a href="#sec:12-box-integrals-overview"><span class="fa-num">13.1</span> Overview</a></li><li><a href="#sec:12-box-integrals-boxes"><span class="fa-num">13.2</span> Boxes, partitions and the box integral</a></li><li><a href="#sec:12-box-integrals-modules"><span class="fa-num">13.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:analysis-back-matter"><span class="fa-num">14</span> Open problems and references</a></summary><ol><li><a href="#sec:analysis-open-problems"><span class="fa-num">14.1</span> Open problems</a></li><li><a href="#sec:analysis-references"><span class="fa-num">14.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:front-matter"></a></p>
+<h2><span class="fa-num">1</span> Preliminares</h2>
+<p><a id="sec:analysis-abstract"></a></p>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
+<p><a id="prose:analysis-abstract"></a></p>
+<div class="fa-blk" data-blk="prose:analysis-abstract"></div>
+<p><a id="sec:introduction"></a></p>
+<h3><span class="fa-num">1.2</span> Introducción</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-blk" data-blk="prose:introduction"></div>
+<p><a id="chap:01-normed-groups-spaces-and-algebras"></a></p>
+<h2><span class="fa-num">2</span> Normed groups, spaces and algebras</h2>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-overview"></a></p>
+<h3><span class="fa-num">2.1</span> Overview</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-overview"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-overview"></div>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-groups"></a></p>
+<h3><span class="fa-num">2.2</span> Normed groups: distance from an algebraic structure</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-nar-groups-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-groups-1"></div>
+<p><a id="thm:triangle"></a></p>
+<div class="fa-blk" data-blk="thm:triangle"></div>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-nar-groups-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-groups-2"></div>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-guide-groups"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-groups"></div>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-fields"></a></p>
+<h3><span class="fa-num">2.3</span> Normed rings and fields, valuations and absolute values</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-guide-fields"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-fields"></div>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-spaces"></a></p>
+<h3><span class="fa-num">2.4</span> Normed spaces, Banach spaces and duals</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-nar-spaces-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-spaces-1"></div>
+<p><a id="def:normed-space"></a></p>
+<div class="fa-blk" data-blk="def:normed-space"></div>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-nar-spaces-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-spaces-2"></div>
+<p><a id="ex:three-norms"></a></p>
+<div class="fa-blk" data-blk="ex:three-norms"></div>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-nar-spaces-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-spaces-3"></div>
+<p><a id="thm:hahn-banach"></a></p>
+<div class="fa-blk" data-blk="thm:hahn-banach"></div>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-nar-spaces-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-spaces-4"></div>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-guide-spaces"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-spaces"></div>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-operators"></a></p>
+<h3><span class="fa-num">2.5</span> Bounded linear operators</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-nar-operators-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-operators-1"></div>
+<p><a id="thm:open-mapping"></a></p>
+<div class="fa-blk" data-blk="thm:open-mapping"></div>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-nar-operators-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-operators-2"></div>
+<p><a id="thm:banach-steinhaus"></a></p>
+<div class="fa-blk" data-blk="thm:banach-steinhaus"></div>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-nar-operators-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-nar-operators-3"></div>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-guide-operators"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-operators"></div>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-lp"></a></p>
+<h3><span class="fa-num">2.6</span> Sequence spaces and <code class="language-math math-inline">L^p</code>-type products</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-guide-lp"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-lp"></div>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-algebras"></a></p>
+<h3><span class="fa-num">2.7</span> Banach algebras, the spectrum and the exponential</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-guide-algebras"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-algebras"></div>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-affine"></a></p>
+<h3><span class="fa-num">2.8</span> Normed affine spaces</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-guide-affine"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-affine"></div>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-scalars"></a></p>
+<h3><span class="fa-num">2.9</span> The scalar fields: <code class="language-math math-inline">\mathbb R</code>, <code class="language-math math-inline">\mathbb C</code> and RCLike</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-guide-scalars"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-scalars"></div>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-matrices"></a></p>
+<h3><span class="fa-num">2.10</span> Matrices as normed and ordered objects</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-guide-matrices"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-guide-matrices"></div>
+<p><a id="sec:01-normed-groups-spaces-and-algebras-modules"></a></p>
+<h3><span class="fa-num">2.11</span> Modules</h3>
+<p><a id="prose:01-normed-groups-spaces-and-algebras-modules"></a></p>
+<div class="fa-blk" data-blk="prose:01-normed-groups-spaces-and-algebras-modules"></div>
+<p><a id="chap:02-convexity-and-locally-convex-spaces"></a></p>
+<h2><span class="fa-num">3</span> Convexity and locally convex spaces</h2>
+<p><a id="sec:02-convexity-and-locally-convex-spaces-overview"></a></p>
+<h3><span class="fa-num">3.1</span> Overview</h3>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-overview"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-overview"></div>
+<p><a id="sec:02-convexity-and-locally-convex-spaces-sets"></a></p>
+<h3><span class="fa-num">3.2</span> Convex sets, hulls and combinations</h3>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-guide-sets"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-guide-sets"></div>
+<p><a id="sec:02-convexity-and-locally-convex-spaces-functions"></a></p>
+<h3><span class="fa-num">3.3</span> Convex functions and Jensen's inequality</h3>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-nar-functions-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-nar-functions-1"></div>
+<p><a id="thm:jensen"></a></p>
+<div class="fa-blk" data-blk="thm:jensen"></div>
+<p><a id="prf:jensen"></a></p>
+<div class="fa-blk" data-blk="prf:jensen"></div>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-nar-functions-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-nar-functions-2"></div>
+<p><a id="ex:am-gm-jensen"></a></p>
+<div class="fa-blk" data-blk="ex:am-gm-jensen"></div>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-nar-functions-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-nar-functions-3"></div>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-guide-functions"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-guide-functions"></div>
+<p><a id="sec:02-convexity-and-locally-convex-spaces-topology"></a></p>
+<h3><span class="fa-num">3.4</span> Convexity meets topology and the norm</h3>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-guide-topology"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-guide-topology"></div>
+<p><a id="sec:02-convexity-and-locally-convex-spaces-lcs"></a></p>
+<h3><span class="fa-num">3.5</span> Locally convex spaces and separation</h3>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-nar-lcs-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-nar-lcs-1"></div>
+<p><a id="thm:separation"></a></p>
+<div class="fa-blk" data-blk="thm:separation"></div>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-nar-lcs-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-nar-lcs-2"></div>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-guide-lcs"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-guide-lcs"></div>
+<p><a id="sec:02-convexity-and-locally-convex-spaces-modules"></a></p>
+<h3><span class="fa-num">3.6</span> Modules</h3>
+<p><a id="prose:02-convexity-and-locally-convex-spaces-modules"></a></p>
+<div class="fa-blk" data-blk="prose:02-convexity-and-locally-convex-spaces-modules"></div>
+<p><a id="chap:03-inner-product-spaces"></a></p>
+<h2><span class="fa-num">4</span> Inner product spaces</h2>
+<p><a id="sec:03-inner-product-spaces-overview"></a></p>
+<h3><span class="fa-num">4.1</span> Overview</h3>
+<p><a id="prose:03-inner-product-spaces-overview"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-overview"></div>
+<p><a id="sec:03-inner-product-spaces-basic"></a></p>
+<h3><span class="fa-num">4.2</span> Inner products, norms and orthogonality</h3>
+<p><a id="prose:03-inner-product-spaces-nar-basic-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-nar-basic-1"></div>
+<p><a id="def:inner-product-space"></a></p>
+<div class="fa-blk" data-blk="def:inner-product-space"></div>
+<p><a id="prose:03-inner-product-spaces-nar-basic-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-nar-basic-2"></div>
+<p><a id="thm:cauchy-schwarz-inner"></a></p>
+<div class="fa-blk" data-blk="thm:cauchy-schwarz-inner"></div>
+<p><a id="prf:cauchy-schwarz-inner"></a></p>
+<div class="fa-blk" data-blk="prf:cauchy-schwarz-inner"></div>
+<p><a id="prose:03-inner-product-spaces-nar-basic-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-nar-basic-3"></div>
+<p><a id="prose:03-inner-product-spaces-guide-basic"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-guide-basic"></div>
+<p><a id="sec:03-inner-product-spaces-projection"></a></p>
+<h3><span class="fa-num">4.3</span> Projections and the Riesz representation</h3>
+<p><a id="prose:03-inner-product-spaces-nar-projection-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-nar-projection-1"></div>
+<p><a id="thm:projection"></a></p>
+<div class="fa-blk" data-blk="thm:projection"></div>
+<p><a id="prose:03-inner-product-spaces-nar-projection-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-nar-projection-2"></div>
+<p><a id="ex:projection-line"></a></p>
+<div class="fa-blk" data-blk="ex:projection-line"></div>
+<p><a id="prose:03-inner-product-spaces-nar-projection-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-nar-projection-3"></div>
+<p><a id="thm:riesz"></a></p>
+<div class="fa-blk" data-blk="thm:riesz"></div>
+<p><a id="prose:03-inner-product-spaces-nar-projection-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-nar-projection-4"></div>
+<p><a id="prose:03-inner-product-spaces-guide-projection"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-guide-projection"></div>
+<p><a id="sec:03-inner-product-spaces-spectral"></a></p>
+<h3><span class="fa-num">4.4</span> Self-adjoint operators and spectral theory</h3>
+<p><a id="prose:03-inner-product-spaces-guide-spectral"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-guide-spectral"></div>
+<p><a id="sec:03-inner-product-spaces-harmonic"></a></p>
+<h3><span class="fa-num">4.5</span> Harmonic functions and the Laplacian</h3>
+<p><a id="prose:03-inner-product-spaces-guide-harmonic"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-guide-harmonic"></div>
+<p><a id="sec:03-inner-product-spaces-modules"></a></p>
+<h3><span class="fa-num">4.6</span> Modules</h3>
+<p><a id="prose:03-inner-product-spaces-modules"></a></p>
+<div class="fa-blk" data-blk="prose:03-inner-product-spaces-modules"></div>
+<p><a id="chap:04-c-algebras-and-operator-algebras"></a></p>
+<h2><span class="fa-num">5</span> C*-algebras and operator algebras</h2>
+<p><a id="sec:04-c-algebras-and-operator-algebras-overview"></a></p>
+<h3><span class="fa-num">5.1</span> Overview</h3>
+<p><a id="prose:04-c-algebras-and-operator-algebras-overview"></a></p>
+<div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-overview"></div>
+<p><a id="sec:04-c-algebras-and-operator-algebras-cstar"></a></p>
+<h3><span class="fa-num">5.2</span> C*-algebras</h3>
+<p><a id="prose:04-c-algebras-and-operator-algebras-nar-cstar-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-nar-cstar-1"></div>
+<p><a id="thm:cstar-identity"></a></p>
+<div class="fa-blk" data-blk="thm:cstar-identity"></div>
+<p><a id="prose:04-c-algebras-and-operator-algebras-nar-cstar-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-nar-cstar-2"></div>
+<p><a id="ex:matrices-cstar"></a></p>
+<div class="fa-blk" data-blk="ex:matrices-cstar"></div>
+<p><a id="prose:04-c-algebras-and-operator-algebras-nar-cstar-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-nar-cstar-3"></div>
+<p><a id="prose:04-c-algebras-and-operator-algebras-guide-cstar"></a></p>
+<div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-guide-cstar"></div>
+<p><a id="sec:04-c-algebras-and-operator-algebras-gelfand"></a></p>
+<h3><span class="fa-num">5.3</span> Gelfand duality and states</h3>
+<p><a id="prose:04-c-algebras-and-operator-algebras-nar-gelfand-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-nar-gelfand-1"></div>
+<p><a id="thm:gelfand"></a></p>
+<div class="fa-blk" data-blk="thm:gelfand"></div>
+<p><a id="prose:04-c-algebras-and-operator-algebras-nar-gelfand-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-nar-gelfand-2"></div>
+<p><a id="prose:04-c-algebras-and-operator-algebras-guide-gelfand"></a></p>
+<div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-guide-gelfand"></div>
+<p><a id="sec:04-c-algebras-and-operator-algebras-cfc"></a></p>
+<h3><span class="fa-num">5.4</span> The continuous functional calculus</h3>
+<p><a id="prose:04-c-algebras-and-operator-algebras-guide-cfc"></a></p>
+<div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-guide-cfc"></div>
+<p><a id="sec:04-c-algebras-and-operator-algebras-modules"></a></p>
+<h3><span class="fa-num">5.5</span> Modules</h3>
+<p><a id="prose:04-c-algebras-and-operator-algebras-modules"></a></p>
+<div class="fa-blk" data-blk="prose:04-c-algebras-and-operator-algebras-modules"></div>
+<p><a id="chap:05-asymptotic-comparison"></a></p>
+<h2><span class="fa-num">6</span> Asymptotic comparison</h2>
+<p><a id="sec:05-asymptotic-comparison-overview"></a></p>
+<h3><span class="fa-num">6.1</span> Overview</h3>
+<p><a id="prose:05-asymptotic-comparison-overview"></a></p>
+<div class="fa-blk" data-blk="prose:05-asymptotic-comparison-overview"></div>
+<p><a id="sec:05-asymptotic-comparison-landau"></a></p>
+<h3><span class="fa-num">6.2</span> Landau notation</h3>
+<p><a id="prose:05-asymptotic-comparison-nar-landau-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-asymptotic-comparison-nar-landau-1"></div>
+<p><a id="def:is-big-o"></a></p>
+<div class="fa-blk" data-blk="def:is-big-o"></div>
+<p><a id="prose:05-asymptotic-comparison-nar-landau-2"></a></p>
+<div class="fa-blk" data-blk="prose:05-asymptotic-comparison-nar-landau-2"></div>
+<p><a id="thm:big-o-iff"></a></p>
+<div class="fa-blk" data-blk="thm:big-o-iff"></div>
+<p><a id="prose:05-asymptotic-comparison-nar-landau-3"></a></p>
+<div class="fa-blk" data-blk="prose:05-asymptotic-comparison-nar-landau-3"></div>
+<p><a id="ex:polynomial-exponential"></a></p>
+<div class="fa-blk" data-blk="ex:polynomial-exponential"></div>
+<p><a id="prose:05-asymptotic-comparison-nar-landau-4"></a></p>
+<div class="fa-blk" data-blk="prose:05-asymptotic-comparison-nar-landau-4"></div>
+<p><a id="prose:05-asymptotic-comparison-guide-landau"></a></p>
+<div class="fa-blk" data-blk="prose:05-asymptotic-comparison-guide-landau"></div>
+<p><a id="sec:05-asymptotic-comparison-limits"></a></p>
+<h3><span class="fa-num">6.3</span> Specific limits and series</h3>
+<p><a id="prose:05-asymptotic-comparison-guide-limits"></a></p>
+<div class="fa-blk" data-blk="prose:05-asymptotic-comparison-guide-limits"></div>
+<p><a id="sec:05-asymptotic-comparison-modules"></a></p>
+<h3><span class="fa-num">6.4</span> Modules</h3>
+<p><a id="prose:05-asymptotic-comparison-modules"></a></p>
+<div class="fa-blk" data-blk="prose:05-asymptotic-comparison-modules"></div>
+<p><a id="chap:06-differential-calculus"></a></p>
+<h2><span class="fa-num">7</span> Differential calculus</h2>
+<p><a id="sec:06-differential-calculus-overview"></a></p>
+<h3><span class="fa-num">7.1</span> Overview</h3>
+<p><a id="prose:06-differential-calculus-overview"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-overview"></div>
+<p><a id="sec:06-differential-calculus-fderiv"></a></p>
+<h3><span class="fa-num">7.2</span> The Fréchet derivative</h3>
+<p><a id="prose:06-differential-calculus-nar-fderiv-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-fderiv-1"></div>
+<p><a id="def:fderiv"></a></p>
+<div class="fa-blk" data-blk="def:fderiv"></div>
+<p><a id="prose:06-differential-calculus-nar-fderiv-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-fderiv-2"></div>
+<p><a id="thm:chain-rule"></a></p>
+<div class="fa-blk" data-blk="thm:chain-rule"></div>
+<p><a id="prose:06-differential-calculus-nar-fderiv-3"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-fderiv-3"></div>
+<p><a id="prose:06-differential-calculus-guide-fderiv"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-guide-fderiv"></div>
+<p><a id="sec:06-differential-calculus-meanvalue"></a></p>
+<h3><span class="fa-num">7.3</span> Mean value theorems and their consequences</h3>
+<p><a id="prose:06-differential-calculus-nar-meanvalue-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-meanvalue-1"></div>
+<p><a id="thm:mvt"></a></p>
+<div class="fa-blk" data-blk="thm:mvt"></div>
+<p><a id="prf:mvt"></a></p>
+<div class="fa-blk" data-blk="prf:mvt"></div>
+<p><a id="prose:06-differential-calculus-nar-meanvalue-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-meanvalue-2"></div>
+<p><a id="ex:mvt-cube"></a></p>
+<div class="fa-blk" data-blk="ex:mvt-cube"></div>
+<p><a id="prose:06-differential-calculus-nar-meanvalue-3"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-meanvalue-3"></div>
+<p><a id="prose:06-differential-calculus-guide-meanvalue"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-guide-meanvalue"></div>
+<p><a id="sec:06-differential-calculus-contdiff"></a></p>
+<h3><span class="fa-num">7.4</span> Higher derivatives and smoothness</h3>
+<p><a id="prose:06-differential-calculus-nar-contdiff-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-contdiff-1"></div>
+<p><a id="thm:taylor-lagrange"></a></p>
+<div class="fa-blk" data-blk="thm:taylor-lagrange"></div>
+<p><a id="prose:06-differential-calculus-nar-contdiff-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-contdiff-2"></div>
+<p><a id="ex:taylor-e"></a></p>
+<div class="fa-blk" data-blk="ex:taylor-e"></div>
+<p><a id="prose:06-differential-calculus-nar-contdiff-3"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-contdiff-3"></div>
+<p><a id="prose:06-differential-calculus-guide-contdiff"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-guide-contdiff"></div>
+<p><a id="sec:06-differential-calculus-inverse"></a></p>
+<h3><span class="fa-num">7.5</span> Inverse and implicit functions</h3>
+<p><a id="prose:06-differential-calculus-nar-inverse-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-inverse-1"></div>
+<p><a id="thm:inverse-function"></a></p>
+<div class="fa-blk" data-blk="thm:inverse-function"></div>
+<p><a id="prose:06-differential-calculus-nar-inverse-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-nar-inverse-2"></div>
+<p><a id="prose:06-differential-calculus-guide-inverse"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-guide-inverse"></div>
+<p><a id="sec:06-differential-calculus-modules"></a></p>
+<h3><span class="fa-num">7.6</span> Modules</h3>
+<p><a id="prose:06-differential-calculus-modules"></a></p>
+<div class="fa-blk" data-blk="prose:06-differential-calculus-modules"></div>
+<p><a id="chap:07-analytic-functions-and-power-series"></a></p>
+<h2><span class="fa-num">8</span> Analytic functions and power series</h2>
+<p><a id="sec:07-analytic-functions-and-power-series-overview"></a></p>
+<h3><span class="fa-num">8.1</span> Overview</h3>
+<p><a id="prose:07-analytic-functions-and-power-series-overview"></a></p>
+<div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-overview"></div>
+<p><a id="sec:07-analytic-functions-and-power-series-series"></a></p>
+<h3><span class="fa-num">8.2</span> Power series and analytic functions</h3>
+<p><a id="prose:07-analytic-functions-and-power-series-nar-series-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-nar-series-1"></div>
+<p><a id="def:analytic-at"></a></p>
+<div class="fa-blk" data-blk="def:analytic-at"></div>
+<p><a id="prose:07-analytic-functions-and-power-series-nar-series-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-nar-series-2"></div>
+<p><a id="thm:identity"></a></p>
+<div class="fa-blk" data-blk="thm:identity"></div>
+<p><a id="prose:07-analytic-functions-and-power-series-nar-series-3"></a></p>
+<div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-nar-series-3"></div>
+<p><a id="ex:smooth-not-analytic"></a></p>
+<div class="fa-blk" data-blk="ex:smooth-not-analytic"></div>
+<p><a id="prose:07-analytic-functions-and-power-series-nar-series-4"></a></p>
+<div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-nar-series-4"></div>
+<p><a id="prose:07-analytic-functions-and-power-series-guide-series"></a></p>
+<div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-guide-series"></div>
+<p><a id="sec:07-analytic-functions-and-power-series-meromorphic"></a></p>
+<h3><span class="fa-num">8.3</span> Meromorphic functions and divisors</h3>
+<p><a id="prose:07-analytic-functions-and-power-series-guide-meromorphic"></a></p>
+<div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-guide-meromorphic"></div>
+<p><a id="sec:07-analytic-functions-and-power-series-polynomials"></a></p>
+<h3><span class="fa-num">8.4</span> Polynomials as functions</h3>
+<p><a id="prose:07-analytic-functions-and-power-series-guide-polynomials"></a></p>
+<div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-guide-polynomials"></div>
+<p><a id="sec:07-analytic-functions-and-power-series-modules"></a></p>
+<h3><span class="fa-num">8.5</span> Modules</h3>
+<p><a id="prose:07-analytic-functions-and-power-series-modules"></a></p>
+<div class="fa-blk" data-blk="prose:07-analytic-functions-and-power-series-modules"></div>
+<p><a id="chap:08-differential-equations"></a></p>
+<h2><span class="fa-num">9</span> Differential equations</h2>
+<p><a id="sec:08-differential-equations-overview"></a></p>
+<h3><span class="fa-num">9.1</span> Overview</h3>
+<p><a id="prose:08-differential-equations-overview"></a></p>
+<div class="fa-blk" data-blk="prose:08-differential-equations-overview"></div>
+<p><a id="sec:08-differential-equations-ode"></a></p>
+<h3><span class="fa-num">9.2</span> Existence, uniqueness and Gronwall</h3>
+<p><a id="prose:08-differential-equations-nar-ode-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-differential-equations-nar-ode-1"></div>
+<p><a id="thm:picard-lindelof"></a></p>
+<div class="fa-blk" data-blk="thm:picard-lindelof"></div>
+<p><a id="prose:08-differential-equations-nar-ode-2"></a></p>
+<div class="fa-blk" data-blk="prose:08-differential-equations-nar-ode-2"></div>
+<p><a id="thm:ode-unique"></a></p>
+<div class="fa-blk" data-blk="thm:ode-unique"></div>
+<p><a id="prf:ode-unique"></a></p>
+<div class="fa-blk" data-blk="prf:ode-unique"></div>
+<p><a id="prose:08-differential-equations-nar-ode-3"></a></p>
+<div class="fa-blk" data-blk="prose:08-differential-equations-nar-ode-3"></div>
+<p><a id="ex:non-unique"></a></p>
+<div class="fa-blk" data-blk="ex:non-unique"></div>
+<p><a id="prose:08-differential-equations-nar-ode-4"></a></p>
+<div class="fa-blk" data-blk="prose:08-differential-equations-nar-ode-4"></div>
+<p><a id="prose:08-differential-equations-guide-ode"></a></p>
+<div class="fa-blk" data-blk="prose:08-differential-equations-guide-ode"></div>
+<p><a id="sec:08-differential-equations-modules"></a></p>
+<h3><span class="fa-num">9.3</span> Modules</h3>
+<p><a id="prose:08-differential-equations-modules"></a></p>
+<div class="fa-blk" data-blk="prose:08-differential-equations-modules"></div>
+<p><a id="chap:09-elementary-and-special-functions"></a></p>
+<h2><span class="fa-num">10</span> Elementary and special functions</h2>
+<p><a id="sec:09-elementary-and-special-functions-overview"></a></p>
+<h3><span class="fa-num">10.1</span> Overview</h3>
+<p><a id="prose:09-elementary-and-special-functions-overview"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-overview"></div>
+<p><a id="sec:09-elementary-and-special-functions-explog"></a></p>
+<h3><span class="fa-num">10.2</span> Exponential and logarithm</h3>
+<p><a id="prose:09-elementary-and-special-functions-guide-explog"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-explog"></div>
+<p><a id="sec:09-elementary-and-special-functions-pow"></a></p>
+<h3><span class="fa-num">10.3</span> Real and complex powers</h3>
+<p><a id="prose:09-elementary-and-special-functions-guide-pow"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-pow"></div>
+<p><a id="sec:09-elementary-and-special-functions-trig"></a></p>
+<h3><span class="fa-num">10.4</span> Trigonometric and hyperbolic functions</h3>
+<p><a id="prose:09-elementary-and-special-functions-nar-trig-1"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-trig-1"></div>
+<p><a id="thm:pi-gt-three"></a></p>
+<div class="fa-blk" data-blk="thm:pi-gt-three"></div>
+<p><a id="prose:09-elementary-and-special-functions-nar-trig-2"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-trig-2"></div>
+<p><a id="thm:pi-irrational"></a></p>
+<div class="fa-blk" data-blk="thm:pi-irrational"></div>
+<p><a id="prose:09-elementary-and-special-functions-nar-trig-3"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-trig-3"></div>
+<p><a id="thm:wallis"></a></p>
+<div class="fa-blk" data-blk="thm:wallis"></div>
+<p><a id="prose:09-elementary-and-special-functions-nar-trig-4"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-trig-4"></div>
+<p><a id="prose:09-elementary-and-special-functions-guide-trig"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-trig"></div>
+<p><a id="sec:09-elementary-and-special-functions-complex"></a></p>
+<h3><span class="fa-num">10.5</span> The complex logarithm, argument and circle</h3>
+<p><a id="prose:09-elementary-and-special-functions-guide-complex"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-complex"></div>
+<p><a id="sec:09-elementary-and-special-functions-gamma"></a></p>
+<h3><span class="fa-num">10.6</span> The Gamma function and its relatives</h3>
+<p><a id="prose:09-elementary-and-special-functions-nar-gamma-1"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-gamma-1"></div>
+<p><a id="thm:gamma-factorial"></a></p>
+<div class="fa-blk" data-blk="thm:gamma-factorial"></div>
+<p><a id="prose:09-elementary-and-special-functions-nar-gamma-2"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-gamma-2"></div>
+<p><a id="rem:gamma-history"></a></p>
+<div class="fa-blk" data-blk="rem:gamma-history"></div>
+<p><a id="prose:09-elementary-and-special-functions-nar-gamma-3"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-gamma-3"></div>
+<p><a id="thm:stirling"></a></p>
+<div class="fa-blk" data-blk="thm:stirling"></div>
+<p><a id="prf:stirling"></a></p>
+<div class="fa-blk" data-blk="prf:stirling"></div>
+<p><a id="prose:09-elementary-and-special-functions-nar-gamma-4"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-gamma-4"></div>
+<p><a id="ex:stirling-ten"></a></p>
+<div class="fa-blk" data-blk="ex:stirling-ten"></div>
+<p><a id="prose:09-elementary-and-special-functions-nar-gamma-5"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-nar-gamma-5"></div>
+<p><a id="prose:09-elementary-and-special-functions-guide-gamma"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-gamma"></div>
+<p><a id="sec:09-elementary-and-special-functions-integrals"></a></p>
+<h3><span class="fa-num">10.7</span> Integrals of elementary functions</h3>
+<p><a id="prose:09-elementary-and-special-functions-guide-integrals"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-integrals"></div>
+<p><a id="sec:09-elementary-and-special-functions-cfcfun"></a></p>
+<h3><span class="fa-num">10.8</span> Special functions of operators</h3>
+<p><a id="prose:09-elementary-and-special-functions-guide-cfcfun"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-guide-cfcfun"></div>
+<p><a id="sec:09-elementary-and-special-functions-modules"></a></p>
+<h3><span class="fa-num">10.9</span> Modules</h3>
+<p><a id="prose:09-elementary-and-special-functions-modules"></a></p>
+<div class="fa-blk" data-blk="prose:09-elementary-and-special-functions-modules"></div>
+<p><a id="chap:10-complex-analysis"></a></p>
+<h2><span class="fa-num">11</span> Complex analysis</h2>
+<p><a id="sec:10-complex-analysis-overview"></a></p>
+<h3><span class="fa-num">11.1</span> Overview</h3>
+<p><a id="prose:10-complex-analysis-overview"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-overview"></div>
+<p><a id="sec:10-complex-analysis-basics"></a></p>
+<h3><span class="fa-num">11.2</span> The complex plane as a normed field</h3>
+<p><a id="prose:10-complex-analysis-guide-basics"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-guide-basics"></div>
+<p><a id="sec:10-complex-analysis-cauchy"></a></p>
+<h3><span class="fa-num">11.3</span> Cauchy's integral formula and its consequences</h3>
+<p><a id="prose:10-complex-analysis-nar-cauchy-1"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-nar-cauchy-1"></div>
+<p><a id="thm:cauchy-integral"></a></p>
+<div class="fa-blk" data-blk="thm:cauchy-integral"></div>
+<p><a id="prose:10-complex-analysis-nar-cauchy-2"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-nar-cauchy-2"></div>
+<p><a id="ex:circle-integral"></a></p>
+<div class="fa-blk" data-blk="ex:circle-integral"></div>
+<p><a id="prose:10-complex-analysis-nar-cauchy-3"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-nar-cauchy-3"></div>
+<p><a id="thm:liouville"></a></p>
+<div class="fa-blk" data-blk="thm:liouville"></div>
+<p><a id="prf:liouville"></a></p>
+<div class="fa-blk" data-blk="prf:liouville"></div>
+<p><a id="prose:10-complex-analysis-nar-cauchy-4"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-nar-cauchy-4"></div>
+<p><a id="ex:sine-unbounded"></a></p>
+<div class="fa-blk" data-blk="ex:sine-unbounded"></div>
+<p><a id="prose:10-complex-analysis-nar-cauchy-5"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-nar-cauchy-5"></div>
+<p><a id="thm:fta"></a></p>
+<div class="fa-blk" data-blk="thm:fta"></div>
+<p><a id="prf:fta"></a></p>
+<div class="fa-blk" data-blk="prf:fta"></div>
+<p><a id="prose:10-complex-analysis-nar-cauchy-6"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-nar-cauchy-6"></div>
+<p><a id="prose:10-complex-analysis-guide-cauchy"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-guide-cauchy"></div>
+<p><a id="sec:10-complex-analysis-uhp"></a></p>
+<h3><span class="fa-num">11.4</span> The upper half-plane</h3>
+<p><a id="prose:10-complex-analysis-guide-uhp"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-guide-uhp"></div>
+<p><a id="sec:10-complex-analysis-nevanlinna"></a></p>
+<h3><span class="fa-num">11.5</span> Value distribution</h3>
+<p><a id="prose:10-complex-analysis-guide-nevanlinna"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-guide-nevanlinna"></div>
+<p><a id="sec:10-complex-analysis-modules"></a></p>
+<h3><span class="fa-num">11.6</span> Modules</h3>
+<p><a id="prose:10-complex-analysis-modules"></a></p>
+<div class="fa-blk" data-blk="prose:10-complex-analysis-modules"></div>
+<p><a id="chap:11-fourier-analysis-convolution-and-transforms"></a></p>
+<h2><span class="fa-num">12</span> Fourier analysis, convolution and transforms</h2>
+<p><a id="sec:11-fourier-analysis-convolution-and-transforms-overview"></a></p>
+<h3><span class="fa-num">12.1</span> Overview</h3>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-overview"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-overview"></div>
+<p><a id="sec:11-fourier-analysis-convolution-and-transforms-fourier"></a></p>
+<h3><span class="fa-num">12.2</span> The Fourier transform</h3>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-1"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-1"></div>
+<p><a id="thm:riemann-lebesgue"></a></p>
+<div class="fa-blk" data-blk="thm:riemann-lebesgue"></div>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-2"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-2"></div>
+<p><a id="thm:parseval"></a></p>
+<div class="fa-blk" data-blk="thm:parseval"></div>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-3"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-3"></div>
+<p><a id="ex:sawtooth"></a></p>
+<div class="fa-blk" data-blk="ex:sawtooth"></div>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-4"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-4"></div>
+<p><a id="rem:basel"></a></p>
+<div class="fa-blk" data-blk="rem:basel"></div>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-5"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-5"></div>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-guide-fourier"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-guide-fourier"></div>
+<p><a id="sec:11-fourier-analysis-convolution-and-transforms-convolution"></a></p>
+<h3><span class="fa-num">12.3</span> Convolution</h3>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-guide-convolution"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-guide-convolution"></div>
+<p><a id="sec:11-fourier-analysis-convolution-and-transforms-distributions"></a></p>
+<h3><span class="fa-num">12.4</span> Schwartz functions and distributions</h3>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-guide-distributions"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-guide-distributions"></div>
+<p><a id="sec:11-fourier-analysis-convolution-and-transforms-mellin"></a></p>
+<h3><span class="fa-num">12.5</span> The Mellin transform</h3>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-guide-mellin"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-guide-mellin"></div>
+<p><a id="sec:11-fourier-analysis-convolution-and-transforms-modules"></a></p>
+<h3><span class="fa-num">12.6</span> Modules</h3>
+<p><a id="prose:11-fourier-analysis-convolution-and-transforms-modules"></a></p>
+<div class="fa-blk" data-blk="prose:11-fourier-analysis-convolution-and-transforms-modules"></div>
+<p><a id="chap:12-box-integrals"></a></p>
+<h2><span class="fa-num">13</span> Box integrals</h2>
+<p><a id="sec:12-box-integrals-overview"></a></p>
+<h3><span class="fa-num">13.1</span> Overview</h3>
+<p><a id="prose:12-box-integrals-overview"></a></p>
+<div class="fa-blk" data-blk="prose:12-box-integrals-overview"></div>
+<p><a id="sec:12-box-integrals-boxes"></a></p>
+<h3><span class="fa-num">13.2</span> Boxes, partitions and the box integral</h3>
+<p><a id="prose:12-box-integrals-nar-boxes-1"></a></p>
+<div class="fa-blk" data-blk="prose:12-box-integrals-nar-boxes-1"></div>
+<p><a id="thm:box-integrable"></a></p>
+<div class="fa-blk" data-blk="thm:box-integrable"></div>
+<p><a id="prose:12-box-integrals-nar-boxes-2"></a></p>
+<div class="fa-blk" data-blk="prose:12-box-integrals-nar-boxes-2"></div>
+<p><a id="thm:divergence"></a></p>
+<div class="fa-blk" data-blk="thm:divergence"></div>
+<p><a id="prose:12-box-integrals-nar-boxes-3"></a></p>
+<div class="fa-blk" data-blk="prose:12-box-integrals-nar-boxes-3"></div>
+<p><a id="ex:divergence-square"></a></p>
+<div class="fa-blk" data-blk="ex:divergence-square"></div>
+<p><a id="prose:12-box-integrals-nar-boxes-4"></a></p>
+<div class="fa-blk" data-blk="prose:12-box-integrals-nar-boxes-4"></div>
+<p><a id="prose:12-box-integrals-guide-boxes"></a></p>
+<div class="fa-blk" data-blk="prose:12-box-integrals-guide-boxes"></div>
+<p><a id="sec:12-box-integrals-modules"></a></p>
+<h3><span class="fa-num">13.3</span> Modules</h3>
+<p><a id="prose:12-box-integrals-modules"></a></p>
+<div class="fa-blk" data-blk="prose:12-box-integrals-modules"></div>
+<p><a id="chap:analysis-back-matter"></a></p>
+<h2><span class="fa-num">14</span> Open problems and references</h2>
+<p><a id="sec:analysis-open-problems"></a></p>
+<h3><span class="fa-num">14.1</span> Open problems</h3>
+<p><a id="prose:analysis-open-problems"></a></p>
+<div class="fa-blk" data-blk="prose:analysis-open-problems"></div>
+<p><a id="sec:analysis-references"></a></p>
+<h3><span class="fa-num">14.2</span> References</h3>
+<p><a id="prose:analysis-references"></a></p>
+<div class="fa-blk" data-blk="prose:analysis-references"></div>
+
+</main>
+<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:analysis-abstract":0,"prose:introduction":0,"prose:01-normed-groups-spaces-and-algebras-overview":0,"prose:01-normed-groups-spaces-and-algebras-nar-groups-1":0,"thm:triangle":0,"prose:01-normed-groups-spaces-and-algebras-nar-groups-2":0,"prose:01-normed-groups-spaces-and-algebras-guide-groups":0,"prose:01-normed-groups-spaces-and-algebras-guide-fields":0,"prose:01-normed-groups-spaces-and-algebras-nar-spaces-1":0,"def:normed-space":0,"prose:01-normed-groups-spaces-and-algebras-nar-spaces-2":0,"ex:three-norms":0,"prose:01-normed-groups-spaces-and-algebras-nar-spaces-3":0,"thm:hahn-banach":0,"prose:01-normed-groups-spaces-and-algebras-nar-spaces-4":0,"prose:01-normed-groups-spaces-and-algebras-guide-spaces":0,"prose:01-normed-groups-spaces-and-algebras-nar-operators-1":0,"thm:open-mapping":0,"prose:01-normed-groups-spaces-and-algebras-nar-operators-2":0,"thm:banach-steinhaus":0,"prose:01-normed-groups-spaces-and-algebras-nar-operators-3":0,"prose:01-normed-groups-spaces-and-algebras-guide-operators":0,"prose:01-normed-groups-spaces-and-algebras-guide-lp":0,"prose:01-normed-groups-spaces-and-algebras-guide-algebras":0,"prose:01-normed-groups-spaces-and-algebras-guide-affine":0,"prose:01-normed-groups-spaces-and-algebras-guide-scalars":0,"prose:01-normed-groups-spaces-and-algebras-guide-matrices":0,"prose:01-normed-groups-spaces-and-algebras-modules":0,"prose:02-convexity-and-locally-convex-spaces-overview":0,"prose:02-convexity-and-locally-convex-spaces-guide-sets":0,"prose:02-convexity-and-locally-convex-spaces-nar-functions-1":0,"thm:jensen":0,"prf:jensen":0,"prose:02-convexity-and-locally-convex-spaces-nar-functions-2":0,"ex:am-gm-jensen":0,"prose:02-convexity-and-locally-convex-spaces-nar-functions-3":0,"prose:02-convexity-and-locally-convex-spaces-guide-functions":0,"prose:02-convexity-and-locally-convex-spaces-guide-topology":0,"prose:02-convexity-and-locally-convex-spaces-nar-lcs-1":0,"thm:separation":0,"prose:02-convexity-and-locally-convex-spaces-nar-lcs-2":1,"prose:02-convexity-and-locally-convex-spaces-guide-lcs":1,"prose:02-convexity-and-locally-convex-spaces-modules":1,"prose:03-inner-product-spaces-overview":1,"prose:03-inner-product-spaces-nar-basic-1":1,"def:inner-product-space":1,"prose:03-inner-product-spaces-nar-basic-2":1,"thm:cauchy-schwarz-inner":1,"prf:cauchy-schwarz-inner":1,"prose:03-inner-product-spaces-nar-basic-3":1,"prose:03-inner-product-spaces-guide-basic":1,"prose:03-inner-product-spaces-nar-projection-1":1,"thm:projection":1,"prose:03-inner-product-spaces-nar-projection-2":1,"ex:projection-line":1,"prose:03-inner-product-spaces-nar-projection-3":1,"thm:riesz":1,"prose:03-inner-product-spaces-nar-projection-4":1,"prose:03-inner-product-spaces-guide-projection":1,"prose:03-inner-product-spaces-guide-spectral":1,"prose:03-inner-product-spaces-guide-harmonic":1,"prose:03-inner-product-spaces-modules":1,"prose:04-c-algebras-and-operator-algebras-overview":1,"prose:04-c-algebras-and-operator-algebras-nar-cstar-1":1,"thm:cstar-identity":1,"prose:04-c-algebras-and-operator-algebras-nar-cstar-2":1,"ex:matrices-cstar":1,"prose:04-c-algebras-and-operator-algebras-nar-cstar-3":1,"prose:04-c-algebras-and-operator-algebras-guide-cstar":1,"prose:04-c-algebras-and-operator-algebras-nar-gelfand-1":1,"thm:gelfand":1,"prose:04-c-algebras-and-operator-algebras-nar-gelfand-2":1,"prose:04-c-algebras-and-operator-algebras-guide-gelfand":1,"prose:04-c-algebras-and-operator-algebras-guide-cfc":1,"prose:04-c-algebras-and-operator-algebras-modules":1,"prose:05-asymptotic-comparison-overview":1,"prose:05-asymptotic-comparison-nar-landau-1":1,"def:is-big-o":1,"prose:05-asymptotic-comparison-nar-landau-2":1,"thm:big-o-iff":1,"prose:05-asymptotic-comparison-nar-landau-3":2,"ex:polynomial-exponential":2,"prose:05-asymptotic-comparison-nar-landau-4":2,"prose:05-asymptotic-comparison-guide-landau":2,"prose:05-asymptotic-comparison-guide-limits":2,"prose:05-asymptotic-comparison-modules":2,"prose:06-differential-calculus-overview":2,"prose:06-differential-calculus-nar-fderiv-1":2,"def:fderiv":2,"prose:06-differential-calculus-nar-fderiv-2":2,"thm:chain-rule":2,"prose:06-differential-calculus-nar-fderiv-3":2,"prose:06-differential-calculus-guide-fderiv":2,"prose:06-differential-calculus-nar-meanvalue-1":2,"thm:mvt":2,"prf:mvt":2,"prose:06-differential-calculus-nar-meanvalue-2":2,"ex:mvt-cube":2,"prose:06-differential-calculus-nar-meanvalue-3":2,"prose:06-differential-calculus-guide-meanvalue":2,"prose:06-differential-calculus-nar-contdiff-1":2,"thm:taylor-lagrange":2,"prose:06-differential-calculus-nar-contdiff-2":2,"ex:taylor-e":2,"prose:06-differential-calculus-nar-contdiff-3":2,"prose:06-differential-calculus-guide-contdiff":2,"prose:06-differential-calculus-nar-inverse-1":2,"thm:inverse-function":2,"prose:06-differential-calculus-nar-inverse-2":2,"prose:06-differential-calculus-guide-inverse":2,"prose:06-differential-calculus-modules":2,"prose:07-analytic-functions-and-power-series-overview":2,"prose:07-analytic-functions-and-power-series-nar-series-1":2,"def:analytic-at":2,"prose:07-analytic-functions-and-power-series-nar-series-2":2,"thm:identity":2,"prose:07-analytic-functions-and-power-series-nar-series-3":2,"ex:smooth-not-analytic":2,"prose:07-analytic-functions-and-power-series-nar-series-4":2,"prose:07-analytic-functions-and-power-series-guide-series":2,"prose:07-analytic-functions-and-power-series-guide-meromorphic":3,"prose:07-analytic-functions-and-power-series-guide-polynomials":3,"prose:07-analytic-functions-and-power-series-modules":3,"prose:08-differential-equations-overview":3,"prose:08-differential-equations-nar-ode-1":3,"thm:picard-lindelof":3,"prose:08-differential-equations-nar-ode-2":3,"thm:ode-unique":3,"prf:ode-unique":3,"prose:08-differential-equations-nar-ode-3":3,"ex:non-unique":3,"prose:08-differential-equations-nar-ode-4":3,"prose:08-differential-equations-guide-ode":3,"prose:08-differential-equations-modules":3,"prose:09-elementary-and-special-functions-overview":3,"prose:09-elementary-and-special-functions-guide-explog":3,"prose:09-elementary-and-special-functions-guide-pow":3,"prose:09-elementary-and-special-functions-nar-trig-1":3,"thm:pi-gt-three":3,"prose:09-elementary-and-special-functions-nar-trig-2":3,"thm:pi-irrational":3,"prose:09-elementary-and-special-functions-nar-trig-3":3,"thm:wallis":3,"prose:09-elementary-and-special-functions-nar-trig-4":3,"prose:09-elementary-and-special-functions-guide-trig":3,"prose:09-elementary-and-special-functions-guide-complex":3,"prose:09-elementary-and-special-functions-nar-gamma-1":3,"thm:gamma-factorial":3,"prose:09-elementary-and-special-functions-nar-gamma-2":3,"rem:gamma-history":3,"prose:09-elementary-and-special-functions-nar-gamma-3":3,"thm:stirling":3,"prf:stirling":3,"prose:09-elementary-and-special-functions-nar-gamma-4":3,"ex:stirling-ten":3,"prose:09-elementary-and-special-functions-nar-gamma-5":3,"prose:09-elementary-and-special-functions-guide-gamma":3,"prose:09-elementary-and-special-functions-guide-integrals":3,"prose:09-elementary-and-special-functions-guide-cfcfun":3,"prose:09-elementary-and-special-functions-modules":3,"prose:10-complex-analysis-overview":4,"prose:10-complex-analysis-guide-basics":4,"prose:10-complex-analysis-nar-cauchy-1":4,"thm:cauchy-integral":4,"prose:10-complex-analysis-nar-cauchy-2":4,"ex:circle-integral":4,"prose:10-complex-analysis-nar-cauchy-3":4,"thm:liouville":4,"prf:liouville":4,"prose:10-complex-analysis-nar-cauchy-4":4,"ex:sine-unbounded":4,"prose:10-complex-analysis-nar-cauchy-5":4,"thm:fta":4,"prf:fta":4,"prose:10-complex-analysis-nar-cauchy-6":4,"prose:10-complex-analysis-guide-cauchy":4,"prose:10-complex-analysis-guide-uhp":4,"prose:10-complex-analysis-guide-nevanlinna":4,"prose:10-complex-analysis-modules":4,"prose:11-fourier-analysis-convolution-and-transforms-overview":4,"prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-1":4,"thm:riemann-lebesgue":4,"prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-2":4,"thm:parseval":4,"prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-3":4,"ex:sawtooth":4,"prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-4":4,"rem:basel":4,"prose:11-fourier-analysis-convolution-and-transforms-nar-fourier-5":4,"prose:11-fourier-analysis-convolution-and-transforms-guide-fourier":4,"prose:11-fourier-analysis-convolution-and-transforms-guide-convolution":4,"prose:11-fourier-analysis-convolution-and-transforms-guide-distributions":4,"prose:11-fourier-analysis-convolution-and-transforms-guide-mellin":4,"prose:11-fourier-analysis-convolution-and-transforms-modules":4,"prose:12-box-integrals-overview":4,"prose:12-box-integrals-nar-boxes-1":4,"thm:box-integrable":4,"prose:12-box-integrals-nar-boxes-2":4,"thm:divergence":4,"prose:12-box-integrals-nar-boxes-3":4,"ex:divergence-square":5,"prose:12-box-integrals-nar-boxes-4":5,"prose:12-box-integrals-guide-boxes":5,"prose:12-box-integrals-modules":5,"prose:analysis-open-problems":5,"prose:analysis-references":5},"ids":{"term-normed-space":0,"term-mod-mathlib-analysis-absolutevalue-equivalence":0,"term-mod-mathlib-analysis-functionalspaces-besselpotentialspace":0,"term-mod-mathlib-analysis-functionalspaces-sobolevinequality":0,"term-mod-mathlib-analysis-matrix-gelfandradius":0,"term-mod-mathlib-analysis-matrix-hermitian":0,"term-mod-mathlib-analysis-matrix-hermitianfunctionalcalculus":0,"term-mod-mathlib-analysis-matrix-ldl":0,"term-mod-mathlib-analysis-matrix-measurablespace":0,"term-mod-mathlib-analysis-matrix-normed":0,"term-mod-mathlib-analysis-matrix-order":0,"term-mod-mathlib-analysis-matrix-posdef":0,"term-mod-mathlib-analysis-matrix-spectrum":0,"term-mod-mathlib-analysis-normed-affine-addtorsor":0,"term-mod-mathlib-analysis-normed-affine-addtorsorbases":0,"term-mod-mathlib-analysis-normed-affine-asymptoticcone":0,"term-mod-mathlib-analysis-normed-affine-ceva":0,"term-mod-mathlib-analysis-normed-affine-continuousaffinemap":0,"term-mod-mathlib-analysis-normed-affine-convex":0,"term-mod-mathlib-analysis-normed-affine-isometry":0,"term-mod-mathlib-analysis-normed-affine-mazurulam":0,"term-mod-mathlib-analysis-normed-affine-simplex":0,"term-mod-mathlib-analysis-normed-algebra-basic":0,"term-mod-mathlib-analysis-normed-algebra-dualnumber":0,"term-mod-mathlib-analysis-normed-algebra-exponential":0,"term-mod-mathlib-analysis-normed-algebra-gelfandformula":0,"term-mod-mathlib-analysis-normed-algebra-gelfandmazur":0,"term-mod-mathlib-analysis-normed-algebra-gelfandradius":0,"term-mod-mathlib-analysis-normed-algebra-logarithm":0,"term-mod-mathlib-analysis-normed-algebra-matrixexponential":0,"term-mod-mathlib-analysis-normed-algebra-quaternionexponential":0,"term-mod-mathlib-analysis-normed-algebra-spectrum":0,"term-mod-mathlib-analysis-normed-algebra-trivsqzeroext":0,"term-mod-mathlib-analysis-normed-algebra-ultra":0,"term-mod-mathlib-analysis-normed-algebra-unitization":0,"term-mod-mathlib-analysis-normed-algebra-unitizationl1":0,"term-mod-mathlib-analysis-normed-field-approximation":0,"term-mod-mathlib-analysis-normed-field-basic":0,"term-mod-mathlib-analysis-normed-field-dense":0,"term-mod-mathlib-analysis-normed-field-instances":0,"term-mod-mathlib-analysis-normed-field-krasner":0,"term-mod-mathlib-analysis-normed-field-lemmas":0,"term-mod-mathlib-analysis-normed-field-properspace":0,"term-mod-mathlib-analysis-normed-field-transferinstance":0,"term-mod-mathlib-analysis-normed-field-ultra":0,"term-mod-mathlib-analysis-normed-field-unitball":0,"term-mod-mathlib-analysis-normed-field-withabs":0,"term-mod-mathlib-analysis-normed-group-addcircle":0,"term-mod-mathlib-analysis-normed-group-addtorsor":0,"term-mod-mathlib-analysis-normed-group-ballsphere":0,"term-mod-mathlib-analysis-normed-group-basic":0,"term-mod-mathlib-analysis-normed-group-bounded":0,"term-mod-mathlib-analysis-normed-group-cocompactmap":0,"term-mod-mathlib-analysis-normed-group-completeness":0,"term-mod-mathlib-analysis-normed-group-completion":0,"term-mod-mathlib-analysis-normed-group-constructions":0,"term-mod-mathlib-analysis-normed-group-continuity":0,"term-mod-mathlib-analysis-normed-group-controlledclosure":0,"term-mod-mathlib-analysis-normed-group-defs":0,"term-mod-mathlib-analysis-normed-group-functionseries":0,"term-mod-mathlib-analysis-normed-group-hom":0,"term-mod-mathlib-analysis-normed-group-homcompletion":0,"term-mod-mathlib-analysis-normed-group-indicator":0,"term-mod-mathlib-analysis-normed-group-infinitesum":0,"term-mod-mathlib-analysis-normed-group-int":0,"term-mod-mathlib-analysis-normed-group-lemmas":0,"term-mod-mathlib-analysis-normed-group-nullsubmodule":0,"term-mod-mathlib-analysis-normed-group-pointwise":0,"term-mod-mathlib-analysis-normed-group-quotient":0,"term-mod-mathlib-analysis-normed-group-radialfunction":0,"term-mod-mathlib-analysis-normed-group-rat":0,"term-mod-mathlib-analysis-normed-group-real":0,"term-mod-mathlib-analysis-normed-group-seminormedgrp":0,"term-mod-mathlib-analysis-normed-group-seminormedgrp-completion":0,"term-mod-mathlib-analysis-normed-group-seminormedgrp-kernels":0,"term-mod-mathlib-analysis-normed-group-seminorm":0,"term-mod-mathlib-analysis-normed-group-separationquotient":0,"term-mod-mathlib-analysis-normed-group-subgroup":0,"term-mod-mathlib-analysis-normed-group-submodule":0,"term-mod-mathlib-analysis-normed-group-tannery":0,"term-mod-mathlib-analysis-normed-group-ultra":0,"term-mod-mathlib-analysis-normed-group-uniform":0,"term-mod-mathlib-analysis-normed-group-zeroatinfty":0,"term-mod-mathlib-analysis-normed-lp-finsupp":0,"term-mod-mathlib-analysis-normed-lp-lpequiv":0,"term-mod-mathlib-analysis-normed-lp-matrix":0,"term-mod-mathlib-analysis-normed-lp-measurablespace":0,"term-mod-mathlib-analysis-normed-lp-pilp":0,"term-mod-mathlib-analysis-normed-lp-prodlp":0,"term-mod-mathlib-analysis-normed-lp-smoothapprox":0,"term-mod-mathlib-analysis-normed-lp-withlp":0,"term-mod-mathlib-analysis-normed-lp-lpholder":0,"term-mod-mathlib-analysis-normed-lp-lpspace":0,"term-mod-mathlib-analysis-normed-module-alternating-basic":0,"term-mod-mathlib-analysis-normed-module-alternating-curry":0,"term-mod-mathlib-analysis-normed-module-alternating-uncurry-fin":0,"term-mod-mathlib-analysis-normed-module-ball-action":0,"term-mod-mathlib-analysis-normed-module-ball-homeomorph":0,"term-mod-mathlib-analysis-normed-module-ball-pointwise":0,"term-mod-mathlib-analysis-normed-module-ball-radialequiv":0,"term-mod-mathlib-analysis-normed-module-bases":0,"term-mod-mathlib-analysis-normed-module-basic":0,"term-mod-mathlib-analysis-normed-module-complemented":0,"term-mod-mathlib-analysis-normed-module-completion":0,"term-mod-mathlib-analysis-normed-module-connected":0,"term-mod-mathlib-analysis-normed-module-continuousinverse":0,"term-mod-mathlib-analysis-normed-module-convex":0,"term-mod-mathlib-analysis-normed-module-doubledual":0,"term-mod-mathlib-analysis-normed-module-dual":0,"term-mod-mathlib-analysis-normed-module-extr":0,"term-mod-mathlib-analysis-normed-module-finitedimension":0,"term-mod-mathlib-analysis-normed-module-hahnbanach":0,"term-mod-mathlib-analysis-normed-module-mstructure":0,"term-mod-mathlib-analysis-normed-module-multilinear-basic":0,"term-mod-mathlib-analysis-normed-module-multilinear-curry":0,"term-mod-mathlib-analysis-normed-module-multipliableuniformlyon":0,"term-mod-mathlib-analysis-normed-module-normalize":0,"term-mod-mathlib-analysis-normed-module-pitensorproduct-injectiveseminorm":0,"term-mod-mathlib-analysis-normed-module-pitensorproduct-projectiveseminorm":0,"term-mod-mathlib-analysis-normed-module-rclike-basic":0,"term-mod-mathlib-analysis-normed-module-rclike-extend":0,"term-mod-mathlib-analysis-normed-module-rclike-real":0,"term-mod-mathlib-analysis-normed-module-ray":0,"term-mod-mathlib-analysis-normed-module-rieszlemma":0,"term-mod-mathlib-analysis-normed-module-seminorm-basic":0,"term-mod-mathlib-analysis-normed-module-seminorm-norm":0,"term-mod-mathlib-analysis-normed-module-shrink":0,"term-mod-mathlib-analysis-normed-module-span":0,"term-mod-mathlib-analysis-normed-module-transferinstance":0,"term-mod-mathlib-analysis-normed-module-weakdual":0,"term-mod-mathlib-analysis-normed-mulaction":0,"term-mod-mathlib-analysis-normed-operator-asymptotics":0,"term-mod-mathlib-analysis-normed-operator-banach":0,"term-mod-mathlib-analysis-normed-operator-banachsteinhaus":0,"term-mod-mathlib-analysis-normed-operator-basic":0,"term-mod-mathlib-analysis-normed-operator-bilinear":0,"term-mod-mathlib-analysis-normed-operator-boundedlinearmaps":0,"term-mod-mathlib-analysis-normed-operator-compact-basic":0,"term-mod-mathlib-analysis-normed-operator-compact-finitedimension":0,"term-mod-mathlib-analysis-normed-operator-compact-fredholmalternative":0,"term-mod-mathlib-analysis-normed-operator-completecodomain":0,"term-mod-mathlib-analysis-normed-operator-completeness":0,"term-mod-mathlib-analysis-normed-operator-conformal":0,"term-mod-mathlib-analysis-normed-operator-continuousalgequiv":0,"term-mod-mathlib-analysis-normed-operator-continuouslinearmap":0,"term-mod-mathlib-analysis-normed-operator-extend":0,"term-mod-mathlib-analysis-normed-operator-fredholm-basic":0,"term-mod-mathlib-analysis-normed-operator-fredholm-open":0,"term-mod-mathlib-analysis-normed-operator-linearisometry":0,"term-mod-mathlib-analysis-normed-operator-mul":0,"term-mod-mathlib-analysis-normed-operator-nnnorm":0,"term-mod-mathlib-analysis-normed-operator-normedspace":0,"term-mod-mathlib-analysis-normed-operator-perturbation-strictbyfinite":0,"term-mod-mathlib-analysis-normed-operator-prod":0,"term-mod-mathlib-analysis-normed-order-hom-basic":0,"term-mod-mathlib-analysis-normed-order-hom-ultra":0,"term-mod-mathlib-analysis-normed-order-lattice":0,"term-mod-mathlib-analysis-normed-order-upperlower":0,"term-mod-mathlib-analysis-normed-ring-basic":0,"term-mod-mathlib-analysis-normed-ring-finite":0,"term-mod-mathlib-analysis-normed-ring-infiniteprod":0,"term-mod-mathlib-analysis-normed-ring-infinitesum":0,"term-mod-mathlib-analysis-normed-ring-int":0,"term-mod-mathlib-analysis-normed-ring-lemmas":0,"term-mod-mathlib-analysis-normed-ring-transferinstance":0,"term-mod-mathlib-analysis-normed-ring-ultra":0,"term-mod-mathlib-analysis-normed-ring-units":0,"term-mod-mathlib-analysis-normed-ring-withabs":0,"term-mod-mathlib-analysis-normed-unbundled-algebranorm":0,"term-mod-mathlib-analysis-normed-unbundled-finiteextension":0,"term-mod-mathlib-analysis-normed-unbundled-gelfandradiusnorm":0,"term-mod-mathlib-analysis-normed-unbundled-invariantextension":0,"term-mod-mathlib-analysis-normed-unbundled-ispowmulfaithful":0,"term-mod-mathlib-analysis-normed-unbundled-ispowmultrivial":0,"term-mod-mathlib-analysis-normed-unbundled-ispowmulunique":0,"term-mod-mathlib-analysis-normed-unbundled-ringseminorm":0,"term-mod-mathlib-analysis-normed-unbundled-seminormfrombounded":0,"term-mod-mathlib-analysis-normed-unbundled-seminormfromconst":0,"term-mod-mathlib-analysis-normed-unbundled-smoothingseminorm":0,"term-mod-mathlib-analysis-normed-unbundled-spectralnorm":0,"term-mod-mathlib-analysis-quaternion":0,"term-mod-mathlib-analysis-rclike-basic":0,"term-mod-mathlib-analysis-rclike-boundedcontinuous":0,"term-mod-mathlib-analysis-rclike-continuousmap":0,"term-mod-mathlib-analysis-rclike-extend":0,"term-mod-mathlib-analysis-rclike-inner":0,"term-mod-mathlib-analysis-rclike-lemmas":0,"term-mod-mathlib-analysis-rclike-sqrt":0,"term-mod-mathlib-analysis-rclike-tangentcone":0,"term-mod-mathlib-analysis-rat-natsqrt-real":0,"term-mod-mathlib-analysis-real-cardinality":0,"term-mod-mathlib-analysis-real-hyperreal":0,"term-mod-mathlib-analysis-real-ofdigits":0,"term-mod-mathlib-analysis-real-pi-bounds":0,"term-mod-mathlib-analysis-real-pi-chudnovsky":0,"term-mod-mathlib-analysis-real-pi-irrational":0,"term-mod-mathlib-analysis-real-pi-leibniz":0,"term-mod-mathlib-analysis-real-pi-wallis":0,"term-mod-mathlib-analysis-real-spectrum":0,"term-mod-mathlib-analysis-real-sqrt":0,"term-mod-mathlib-analysis-seminorm":0,"term-mod-mathlib-analysis-convex-ampleset":1,"term-mod-mathlib-analysis-convex-approximation":1,"term-mod-mathlib-analysis-convex-basic":1,"term-mod-mathlib-analysis-convex-between":1,"term-mod-mathlib-analysis-convex-betweenlist":1,"term-mod-mathlib-analysis-convex-birkhoff":1,"term-mod-mathlib-analysis-convex-body":1,"term-mod-mathlib-analysis-convex-caratheodory":1,"term-mod-mathlib-analysis-convex-combination":1,"term-mod-mathlib-analysis-convex-cone-basic":1,"term-mod-mathlib-analysis-convex-cone-closure":1,"term-mod-mathlib-analysis-convex-cone-dual":1,"term-mod-mathlib-analysis-convex-cone-extension":1,"term-mod-mathlib-analysis-convex-cone-innerdual":1,"term-mod-mathlib-analysis-convex-cone-tensorproduct":1,"term-mod-mathlib-analysis-convex-continuous":1,"term-mod-mathlib-analysis-convex-continuouslinearequiv":1,"term-mod-mathlib-analysis-convex-contractible":1,"term-mod-mathlib-analysis-convex-deriv":1,"term-mod-mathlib-analysis-convex-doublystochasticmatrix":1,"term-mod-mathlib-analysis-convex-egauge":1,"term-mod-mathlib-analysis-convex-exposed":1,"term-mod-mathlib-analysis-convex-extrema":1,"term-mod-mathlib-analysis-convex-extreme":1,"term-mod-mathlib-analysis-convex-function":1,"term-mod-mathlib-analysis-convex-functiontopology":1,"term-mod-mathlib-analysis-convex-gauge":1,"term-mod-mathlib-analysis-convex-gaugerescale":1,"term-mod-mathlib-analysis-convex-hull":1,"term-mod-mathlib-analysis-convex-independent":1,"term-mod-mathlib-analysis-convex-integral":1,"term-mod-mathlib-analysis-convex-intrinsic":1,"term-mod-mathlib-analysis-convex-jensen":1,"term-mod-mathlib-analysis-convex-join":1,"term-mod-mathlib-analysis-convex-kreinmilman":1,"term-mod-mathlib-analysis-convex-linearisometry":1,"term-mod-mathlib-analysis-convex-measure":1,"term-mod-mathlib-analysis-convex-metricspace":1,"term-mod-mathlib-analysis-convex-mul":1,"term-mod-mathlib-analysis-convex-nnreal":1,"term-mod-mathlib-analysis-convex-partitionofunity":1,"term-mod-mathlib-analysis-convex-pathconnected":1,"term-mod-mathlib-analysis-convex-piecewise":1,"term-mod-mathlib-analysis-convex-quasiconvex":1,"term-mod-mathlib-analysis-convex-radon":1,"term-mod-mathlib-analysis-convex-segment":1,"term-mod-mathlib-analysis-convex-side":1,"term-mod-mathlib-analysis-convex-simplicialcomplex-affineindependentunion":1,"term-mod-mathlib-analysis-convex-simplicialcomplex-basic":1,"term-mod-mathlib-analysis-convex-slope":1,"term-mod-mathlib-analysis-convex-specificfunctions-basic":1,"term-mod-mathlib-analysis-convex-specificfunctions-deriv":1,"term-mod-mathlib-analysis-convex-specificfunctions-pow":1,"term-mod-mathlib-analysis-convex-star":1,"term-mod-mathlib-analysis-convex-stdsimplex":1,"term-mod-mathlib-analysis-convex-stoneseparation":1,"term-mod-mathlib-analysis-convex-strict":1,"term-mod-mathlib-analysis-convex-strict-extreme":1,"term-mod-mathlib-analysis-convex-strictcombination":1,"term-mod-mathlib-analysis-convex-strictconvexbetween":1,"term-mod-mathlib-analysis-convex-strictconvexspace":1,"term-mod-mathlib-analysis-convex-strong":1,"term-mod-mathlib-analysis-convex-topology":1,"term-mod-mathlib-analysis-convex-totallybounded":1,"term-mod-mathlib-analysis-convex-triangleequality":1,"term-mod-mathlib-analysis-convex-uniform":1,"term-mod-mathlib-analysis-convex-visible":1,"term-mod-mathlib-analysis-locallyconvex-absconvex":1,"term-mod-mathlib-analysis-locallyconvex-absconvexopen":1,"term-mod-mathlib-analysis-locallyconvex-asymptotics":1,"term-mod-mathlib-analysis-locallyconvex-balancedcorehull":1,"term-mod-mathlib-analysis-locallyconvex-barrelled":1,"term-mod-mathlib-analysis-locallyconvex-basic":1,"term-mod-mathlib-analysis-locallyconvex-bounded":1,"term-mod-mathlib-analysis-locallyconvex-continuousofbounded":1,"term-mod-mathlib-analysis-locallyconvex-hahnbanach":1,"term-mod-mathlib-analysis-locallyconvex-montel":1,"term-mod-mathlib-analysis-locallyconvex-pointwiseconvergence":1,"term-mod-mathlib-analysis-locallyconvex-polar":1,"term-mod-mathlib-analysis-locallyconvex-separatingdual":1,"term-mod-mathlib-analysis-locallyconvex-separation":1,"term-mod-mathlib-analysis-locallyconvex-strongtopology":1,"term-mod-mathlib-analysis-locallyconvex-weakdual":1,"term-mod-mathlib-analysis-locallyconvex-weakoperatortopology":1,"term-mod-mathlib-analysis-locallyconvex-weakspace":1,"term-mod-mathlib-analysis-locallyconvex-withseminorms":1,"term-inner-product-space":1,"term-mod-mathlib-analysis-innerproductspace-abs":1,"term-mod-mathlib-analysis-innerproductspace-adjoint":1,"term-mod-mathlib-analysis-innerproductspace-affine":1,"term-mod-mathlib-analysis-innerproductspace-basic":1,"term-mod-mathlib-analysis-innerproductspace-calculus":1,"term-mod-mathlib-analysis-innerproductspace-canonicaltensor":1,"term-mod-mathlib-analysis-innerproductspace-coalgebra":1,"term-mod-mathlib-analysis-innerproductspace-completion":1,"term-mod-mathlib-analysis-innerproductspace-conformallinearmap":1,"term-mod-mathlib-analysis-innerproductspace-continuous":1,"term-mod-mathlib-analysis-innerproductspace-convex":1,"term-mod-mathlib-analysis-innerproductspace-defs":1,"term-mod-mathlib-analysis-innerproductspace-dual":1,"term-mod-mathlib-analysis-innerproductspace-euclideandist":1,"term-mod-mathlib-analysis-innerproductspace-exteriorpower":1,"term-mod-mathlib-analysis-innerproductspace-grammatrix":1,"term-mod-mathlib-analysis-innerproductspace-gramschmidtortho":1,"term-mod-mathlib-analysis-innerproductspace-harmonic-basic":1,"term-mod-mathlib-analysis-innerproductspace-harmonic-constructions":1,"term-mod-mathlib-analysis-innerproductspace-harmonic-harmoniccontoncl":1,"term-mod-mathlib-analysis-innerproductspace-jointeigenspace":1,"term-mod-mathlib-analysis-innerproductspace-laplacian":1,"term-mod-mathlib-analysis-innerproductspace-laxmilgram":1,"term-mod-mathlib-analysis-innerproductspace-linearmap":1,"term-mod-mathlib-analysis-innerproductspace-linearpmap":1,"term-mod-mathlib-analysis-innerproductspace-meanergodic":1,"term-mod-mathlib-analysis-innerproductspace-mulopposite":1,"term-mod-mathlib-analysis-innerproductspace-normdet":1,"term-mod-mathlib-analysis-innerproductspace-normpow":1,"term-mod-mathlib-analysis-innerproductspace-ofnorm":1,"term-mod-mathlib-analysis-innerproductspace-orientation":1,"term-mod-mathlib-analysis-innerproductspace-orthogonal":1,"term-mod-mathlib-analysis-innerproductspace-orthonormal":1,"term-mod-mathlib-analysis-innerproductspace-pil2":1,"term-mod-mathlib-analysis-innerproductspace-positive":1,"term-mod-mathlib-analysis-innerproductspace-prodl2":1,"term-mod-mathlib-analysis-innerproductspace-projection-basic":1,"term-mod-mathlib-analysis-innerproductspace-projection-finitedimensional":1,"term-mod-mathlib-analysis-innerproductspace-projection-minimal":1,"term-mod-mathlib-analysis-innerproductspace-projection-reflection":1,"term-mod-mathlib-analysis-innerproductspace-projection-submodule":1,"term-mod-mathlib-analysis-innerproductspace-rayleigh":1,"term-mod-mathlib-analysis-innerproductspace-reproducing":1,"term-mod-mathlib-analysis-innerproductspace-reproducing-operations":1,"term-mod-mathlib-analysis-innerproductspace-semisimple":1,"term-mod-mathlib-analysis-innerproductspace-singularvalues":1,"term-mod-mathlib-analysis-innerproductspace-spectrum":1,"term-mod-mathlib-analysis-innerproductspace-standardsubspace":1,"term-mod-mathlib-analysis-innerproductspace-starorder":1,"term-mod-mathlib-analysis-innerproductspace-subspace":1,"term-mod-mathlib-analysis-innerproductspace-symmetric":1,"term-mod-mathlib-analysis-innerproductspace-tensorproduct":1,"term-mod-mathlib-analysis-innerproductspace-trace":1,"term-mod-mathlib-analysis-innerproductspace-twodim":1,"term-mod-mathlib-analysis-innerproductspace-weakoperatortopology":1,"term-mod-mathlib-analysis-innerproductspace-l2space":1,"term-mod-mathlib-analysis-cstaralgebra-approximateunit":1,"term-mod-mathlib-analysis-cstaralgebra-basic":1,"term-mod-mathlib-analysis-cstaralgebra-cstarmatrix":1,"term-mod-mathlib-analysis-cstaralgebra-classes":1,"term-mod-mathlib-analysis-cstaralgebra-commutative-pospart":1,"term-mod-mathlib-analysis-cstaralgebra-completelypositivemap":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-basic":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-commute":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-continuity":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-instances":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-integral":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-isometric":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-nonunital":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-note":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-order":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-pi":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-projection":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-range":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-realimaginarypart":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-restrict":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-transfer":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unique":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unital":1,"term-mod-mathlib-analysis-cstaralgebra-continuousfunctionalcalculus-unitary":1,"term-mod-mathlib-analysis-cstaralgebra-continuouslinearmap":1,"term-mod-mathlib-analysis-cstaralgebra-continuousmap":1,"term-mod-mathlib-analysis-cstaralgebra-exponential":1,"term-mod-mathlib-analysis-cstaralgebra-extreme":1,"term-mod-mathlib-analysis-cstaralgebra-fuglede":1,"term-mod-mathlib-analysis-cstaralgebra-gelfandduality":1,"term-mod-mathlib-analysis-cstaralgebra-gelfandnaimarksegal":1,"term-mod-mathlib-analysis-cstaralgebra-hom":1,"term-mod-mathlib-analysis-cstaralgebra-matrix":1,"term-mod-mathlib-analysis-cstaralgebra-module-constructions":1,"term-mod-mathlib-analysis-cstaralgebra-module-defs":1,"term-mod-mathlib-analysis-cstaralgebra-module-synonym":1,"term-mod-mathlib-analysis-cstaralgebra-multiplier":1,"term-mod-mathlib-analysis-cstaralgebra-positivelinearfunctional":1,"term-mod-mathlib-analysis-cstaralgebra-positivelinearmap":1,"term-mod-mathlib-analysis-cstaralgebra-projection":1,"term-mod-mathlib-analysis-cstaralgebra-specialfunctions-pospart":1,"term-mod-mathlib-analysis-cstaralgebra-spectrum":1,"term-mod-mathlib-analysis-cstaralgebra-unitary-connected":1,"term-mod-mathlib-analysis-cstaralgebra-unitary-maps":1,"term-mod-mathlib-analysis-cstaralgebra-unitary-span":1,"term-mod-mathlib-analysis-cstaralgebra-unitization":1,"term-mod-mathlib-analysis-cstaralgebra-lpspace":1,"term-mod-mathlib-analysis-vonneumannalgebra-basic":1,"term-is-big-o":1,"term-mod-mathlib-analysis-asymptotics-arith":2,"term-mod-mathlib-analysis-asymptotics-asymptoticequivalent":2,"term-mod-mathlib-analysis-asymptotics-basic":2,"term-mod-mathlib-analysis-asymptotics-completion":2,"term-mod-mathlib-analysis-asymptotics-defs":2,"term-mod-mathlib-analysis-asymptotics-expgrowth":2,"term-mod-mathlib-analysis-asymptotics-lemmas":2,"term-mod-mathlib-analysis-asymptotics-lineargrowth":2,"term-mod-mathlib-analysis-asymptotics-prod":2,"term-mod-mathlib-analysis-asymptotics-ring":2,"term-mod-mathlib-analysis-asymptotics-specificasymptotics":2,"term-mod-mathlib-analysis-asymptotics-superpolynomialdecay":2,"term-mod-mathlib-analysis-asymptotics-tvs":2,"term-mod-mathlib-analysis-asymptotics-theta":2,"term-mod-mathlib-analysis-oscillation":2,"term-mod-mathlib-analysis-pseries":2,"term-mod-mathlib-analysis-pseriescomplex":2,"term-mod-mathlib-analysis-specificlimits-arithmeticgeometric":2,"term-mod-mathlib-analysis-specificlimits-basic":2,"term-mod-mathlib-analysis-specificlimits-fibonacci":2,"term-mod-mathlib-analysis-specificlimits-floorpow":2,"term-mod-mathlib-analysis-specificlimits-normed":2,"term-mod-mathlib-analysis-specificlimits-rclike":2,"term-mod-mathlib-analysis-subadditive":2,"term-mod-mathlib-analysis-sumintegralcomparisons":2,"term-mod-mathlib-analysis-sumintegralexpdecay":2,"term-mod-mathlib-analysis-sumoverresidueclass":2,"term-fderiv":2,"term-mod-mathlib-analysis-boundedvariation":2,"term-mod-mathlib-analysis-calculus-absolutelymonotone":2,"term-mod-mathlib-analysis-calculus-addtorsor-affinemap":2,"term-mod-mathlib-analysis-calculus-addtorsor-coord":2,"term-mod-mathlib-analysis-calculus-bumpfunction-basic":2,"term-mod-mathlib-analysis-calculus-bumpfunction-convolution":2,"term-mod-mathlib-analysis-calculus-bumpfunction-finitedimension":2,"term-mod-mathlib-analysis-calculus-bumpfunction-innerproduct":2,"term-mod-mathlib-analysis-calculus-bumpfunction-normed":2,"term-mod-mathlib-analysis-calculus-bumpfunction-smoothapprox":2,"term-mod-mathlib-analysis-calculus-conformal-innerproduct":2,"term-mod-mathlib-analysis-calculus-conformal-normedspace":2,"term-mod-mathlib-analysis-calculus-contdiff-basic":2,"term-mod-mathlib-analysis-calculus-contdiff-bounds":2,"term-mod-mathlib-analysis-calculus-contdiff-cpolynomial":2,"term-mod-mathlib-analysis-calculus-contdiff-comp":2,"term-mod-mathlib-analysis-calculus-contdiff-convolution":2,"term-mod-mathlib-analysis-calculus-contdiff-defs":2,"term-mod-mathlib-analysis-calculus-contdiff-deriv":2,"term-mod-mathlib-analysis-calculus-contdiff-ftaylorseries":2,"term-mod-mathlib-analysis-calculus-contdiff-faadibruno":2,"term-mod-mathlib-analysis-calculus-contdiff-finitedimension":2,"term-mod-mathlib-analysis-calculus-contdiff-operations":2,"term-mod-mathlib-analysis-calculus-contdiff-polynomial":2,"term-mod-mathlib-analysis-calculus-contdiff-rclike":2,"term-mod-mathlib-analysis-calculus-contdiff-restrictscalars":2,"term-mod-mathlib-analysis-calculus-contdiff-withlp":2,"term-mod-mathlib-analysis-calculus-contdiffholder-pointwise":2,"term-mod-mathlib-analysis-calculus-dslope":2,"term-mod-mathlib-analysis-calculus-darboux":2,"term-mod-mathlib-analysis-calculus-deriv-abs":2,"term-mod-mathlib-analysis-calculus-deriv-add":2,"term-mod-mathlib-analysis-calculus-deriv-affinemap":2,"term-mod-mathlib-analysis-calculus-deriv-basic":2,"term-mod-mathlib-analysis-calculus-deriv-comp":2,"term-mod-mathlib-analysis-calculus-deriv-compmul":2,"term-mod-mathlib-analysis-calculus-deriv-inv":2,"term-mod-mathlib-analysis-calculus-deriv-inverse":2,"term-mod-mathlib-analysis-calculus-deriv-linear":2,"term-mod-mathlib-analysis-calculus-deriv-meanvalue":2,"term-mod-mathlib-analysis-calculus-deriv-mul":2,"term-mod-mathlib-analysis-calculus-deriv-pi":2,"term-mod-mathlib-analysis-calculus-deriv-polynomial":2,"term-mod-mathlib-analysis-calculus-deriv-pow":2,"term-mod-mathlib-analysis-calculus-deriv-prod":2,"term-mod-mathlib-analysis-calculus-deriv-shift":2,"term-mod-mathlib-analysis-calculus-deriv-slope":2,"term-mod-mathlib-analysis-calculus-deriv-star":2,"term-mod-mathlib-analysis-calculus-deriv-support":2,"term-mod-mathlib-analysis-calculus-deriv-zpow":2,"term-mod-mathlib-analysis-calculus-derivativetest":2,"term-mod-mathlib-analysis-calculus-diffcontoncl":2,"term-mod-mathlib-analysis-calculus-differentialform-basic":2,"term-mod-mathlib-analysis-calculus-differentialform-vectorfield":2,"term-mod-mathlib-analysis-calculus-fderiv-add":2,"term-mod-mathlib-analysis-calculus-fderiv-affine":2,"term-mod-mathlib-analysis-calculus-fderiv-analytic":2,"term-mod-mathlib-analysis-calculus-fderiv-basic":2,"term-mod-mathlib-analysis-calculus-fderiv-bilinear":2,"term-mod-mathlib-analysis-calculus-fderiv-comp":2,"term-mod-mathlib-analysis-calculus-fderiv-compclm":2,"term-mod-mathlib-analysis-calculus-fderiv-congr":2,"term-mod-mathlib-analysis-calculus-fderiv-const":2,"term-mod-mathlib-analysis-calculus-fderiv-continuousalternatingmap":2,"term-mod-mathlib-analysis-calculus-fderiv-continuousmultilinearmap":2,"term-mod-mathlib-analysis-calculus-fderiv-defs":2,"term-mod-mathlib-analysis-calculus-fderiv-equiv":2,"term-mod-mathlib-analysis-calculus-fderiv-extend":2,"term-mod-mathlib-analysis-calculus-fderiv-linear":2,"term-mod-mathlib-analysis-calculus-fderiv-measurable":2,"term-mod-mathlib-analysis-calculus-fderiv-mul":2,"term-mod-mathlib-analysis-calculus-fderiv-norm":2,"term-mod-mathlib-analysis-calculus-fderiv-ofcompleft":2,"term-mod-mathlib-analysis-calculus-fderiv-partial":2,"term-mod-mathlib-analysis-calculus-fderiv-pi":2,"term-mod-mathlib-analysis-calculus-fderiv-pow":2,"term-mod-mathlib-analysis-calculus-fderiv-prod":2,"term-mod-mathlib-analysis-calculus-fderiv-restrictscalars":2,"term-mod-mathlib-analysis-calculus-fderiv-star":2,"term-mod-mathlib-analysis-calculus-fderiv-symmetric":2,"term-mod-mathlib-analysis-calculus-fderiv-withlp":2,"term-mod-mathlib-analysis-calculus-formalmultilinearseries":2,"term-mod-mathlib-analysis-calculus-gradient-basic":2,"term-mod-mathlib-analysis-calculus-implicit":2,"term-mod-mathlib-analysis-calculus-implicitcontdiff":2,"term-mod-mathlib-analysis-calculus-implicitfunction-bivariate":2,"term-mod-mathlib-analysis-calculus-implicitfunction-proddomain":2,"term-mod-mathlib-analysis-calculus-inversefunctiontheorem-analytic":2,"term-mod-mathlib-analysis-calculus-inversefunctiontheorem-approximateslinearon":2,"term-mod-mathlib-analysis-calculus-inversefunctiontheorem-contdiff":2,"term-mod-mathlib-analysis-calculus-inversefunctiontheorem-deriv":2,"term-mod-mathlib-analysis-calculus-inversefunctiontheorem-fderiv":2,"term-mod-mathlib-analysis-calculus-inversefunctiontheorem-finitedimensional":2,"term-mod-mathlib-analysis-calculus-iteratedderiv-analytic":2,"term-mod-mathlib-analysis-calculus-iteratedderiv-convergenceonball":2,"term-mod-mathlib-analysis-calculus-iteratedderiv-defs":2,"term-mod-mathlib-analysis-calculus-iteratedderiv-faadibruno":2,"term-mod-mathlib-analysis-calculus-iteratedderiv-lemmas":2,"term-mod-mathlib-analysis-calculus-iteratedderiv-withinzpow":2,"term-mod-mathlib-analysis-calculus-lhopital":2,"term-mod-mathlib-analysis-calculus-lagrangemultipliers":2,"term-mod-mathlib-analysis-calculus-linederiv-basic":2,"term-mod-mathlib-analysis-calculus-linederiv-integrationbyparts":2,"term-mod-mathlib-analysis-calculus-linederiv-measurable":2,"term-mod-mathlib-analysis-calculus-linederiv-quadraticmap":2,"term-mod-mathlib-analysis-calculus-localextr-basic":2,"term-mod-mathlib-analysis-calculus-localextr-linederiv":2,"term-mod-mathlib-analysis-calculus-localextr-polynomial":2,"term-mod-mathlib-analysis-calculus-localextr-rolle":2,"term-mod-mathlib-analysis-calculus-logderiv":2,"term-mod-mathlib-analysis-calculus-logderivuniformlyon":2,"term-mod-mathlib-analysis-calculus-meanvalue":2,"term-mod-mathlib-analysis-calculus-monotone":2,"term-mod-mathlib-analysis-calculus-parametriccircleintegral":2,"term-mod-mathlib-analysis-calculus-parametricintegral":2,"term-mod-mathlib-analysis-calculus-parametricintervalintegral":2,"term-mod-mathlib-analysis-calculus-rademacher":2,"term-mod-mathlib-analysis-calculus-smoothseries":2,"term-mod-mathlib-analysis-calculus-tangentcone-basic":2,"term-mod-mathlib-analysis-calculus-tangentcone-defs":2,"term-mod-mathlib-analysis-calculus-tangentcone-dimone":2,"term-mod-mathlib-analysis-calculus-tangentcone-pi":2,"term-mod-mathlib-analysis-calculus-tangentcone-prod":2,"term-mod-mathlib-analysis-calculus-tangentcone-properspace":2,"term-mod-mathlib-analysis-calculus-tangentcone-real":2,"term-mod-mathlib-analysis-calculus-tangentcone-seq":2,"term-mod-mathlib-analysis-calculus-taylor":2,"term-mod-mathlib-analysis-calculus-taylorintegral":2,"term-mod-mathlib-analysis-calculus-uniformlimitsderiv":2,"term-mod-mathlib-analysis-calculus-vectorfield":2,"term-mod-mathlib-analysis-constantspeed":2,"term-mod-mathlib-analysis-hofer":2,"term-analytic-at":2,"term-mod-mathlib-analysis-analytic-basic":3,"term-mod-mathlib-analysis-analytic-binomial":3,"term-mod-mathlib-analysis-analytic-cpolynomial":3,"term-mod-mathlib-analysis-analytic-cpolynomialdef":3,"term-mod-mathlib-analysis-analytic-changeorigin":3,"term-mod-mathlib-analysis-analytic-composition":3,"term-mod-mathlib-analysis-analytic-constructions":3,"term-mod-mathlib-analysis-analytic-convergenceradius":3,"term-mod-mathlib-analysis-analytic-inverse":3,"term-mod-mathlib-analysis-analytic-isolatedzeros":3,"term-mod-mathlib-analysis-analytic-iteratedfderiv":3,"term-mod-mathlib-analysis-analytic-linear":3,"term-mod-mathlib-analysis-analytic-ofscalars":3,"term-mod-mathlib-analysis-analytic-order":3,"term-mod-mathlib-analysis-analytic-polynomial":3,"term-mod-mathlib-analysis-analytic-radiusliminf":3,"term-mod-mathlib-analysis-analytic-uniqueness":3,"term-mod-mathlib-analysis-analytic-withlp":3,"term-mod-mathlib-analysis-analytic-within":3,"term-mod-mathlib-analysis-meromorphic-basic":3,"term-mod-mathlib-analysis-meromorphic-complex":3,"term-mod-mathlib-analysis-meromorphic-divisor":3,"term-mod-mathlib-analysis-meromorphic-factorizedrational":3,"term-mod-mathlib-analysis-meromorphic-isolatedzeros":3,"term-mod-mathlib-analysis-meromorphic-logderiv":3,"term-mod-mathlib-analysis-meromorphic-normalform":3,"term-mod-mathlib-analysis-meromorphic-order":3,"term-mod-mathlib-analysis-meromorphic-rclike":3,"term-mod-mathlib-analysis-meromorphic-trailingcoefficient":3,"term-mod-mathlib-analysis-polynomial-basic":3,"term-mod-mathlib-analysis-polynomial-cauchybound":3,"term-mod-mathlib-analysis-polynomial-cauchyindex":3,"term-mod-mathlib-analysis-polynomial-factorization":3,"term-mod-mathlib-analysis-polynomial-fourier":3,"term-mod-mathlib-analysis-polynomial-mahlermeasure":3,"term-mod-mathlib-analysis-polynomial-norm":3,"term-mod-mathlib-analysis-polynomial-order":3,"term-mod-mathlib-analysis-polynomial-signright":3,"term-mod-mathlib-analysis-ode-basic":3,"term-mod-mathlib-analysis-ode-discretegronwall":3,"term-mod-mathlib-analysis-ode-existunique":3,"term-mod-mathlib-analysis-ode-gronwall":3,"term-mod-mathlib-analysis-ode-picardlindelof":3,"term-mod-mathlib-analysis-ode-transform":3,"term-mod-mathlib-analysis-meaninequalities":3,"term-mod-mathlib-analysis-meaninequalitiespow":3,"term-mod-mathlib-analysis-specialfunctions-arcosh":3,"term-mod-mathlib-analysis-specialfunctions-arithmeticgeometricmean":3,"term-mod-mathlib-analysis-specialfunctions-arsinh":3,"term-mod-mathlib-analysis-specialfunctions-artanh":3,"term-mod-mathlib-analysis-specialfunctions-bernstein":3,"term-mod-mathlib-analysis-specialfunctions-bessel":3,"term-mod-mathlib-analysis-specialfunctions-binaryentropy":3,"term-mod-mathlib-analysis-specialfunctions-choose":3,"term-mod-mathlib-analysis-specialfunctions-compareexp":3,"term-mod-mathlib-analysis-specialfunctions-complex-analytic":3,"term-mod-mathlib-analysis-specialfunctions-complex-arctan":3,"term-mod-mathlib-analysis-specialfunctions-complex-arg":3,"term-mod-mathlib-analysis-specialfunctions-complex-circle":3,"term-mod-mathlib-analysis-specialfunctions-complex-circleaddchar":3,"term-mod-mathlib-analysis-specialfunctions-complex-circlemap":3,"term-mod-mathlib-analysis-specialfunctions-complex-log":3,"term-mod-mathlib-analysis-specialfunctions-complex-logbounds":3,"term-mod-mathlib-analysis-specialfunctions-complex-logderiv":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-abs":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-explog-basic":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-explog-order":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-pospart-basic":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-pospart-isometric":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-rpow-basic":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-rpow-conjsqrt":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-rpow-integralrepresentation":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-rpow-isometric":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-rpow-measurable":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-rpow-order":3,"term-mod-mathlib-analysis-specialfunctions-continuousfunctionalcalculus-rpow-ringinverseorder":3,"term-mod-mathlib-analysis-specialfunctions-elliptic-weierstrass":3,"term-mod-mathlib-analysis-specialfunctions-exp":3,"term-mod-mathlib-analysis-specialfunctions-expderiv":3,"term-mod-mathlib-analysis-specialfunctions-exponential":3,"term-mod-mathlib-analysis-specialfunctions-frullaniintegral":3,"term-mod-mathlib-analysis-specialfunctions-gamma-basic":3,"term-mod-mathlib-analysis-specialfunctions-gamma-beta":3,"term-mod-mathlib-analysis-specialfunctions-gamma-bohrmollerup":3,"term-mod-mathlib-analysis-specialfunctions-gamma-deligne":3,"term-mod-mathlib-analysis-specialfunctions-gamma-deriv":3,"term-mod-mathlib-analysis-specialfunctions-gamma-digamma":3,"term-mod-mathlib-analysis-specialfunctions-gaussian-fouriertransform":3,"term-mod-mathlib-analysis-specialfunctions-gaussian-gaussianintegral":3,"term-mod-mathlib-analysis-specialfunctions-gaussian-poissonsummation":3,"term-mod-mathlib-analysis-specialfunctions-improperintegrals":3,"term-mod-mathlib-analysis-specialfunctions-integrability-basic":3,"term-mod-mathlib-analysis-specialfunctions-integrability-log":3,"term-mod-mathlib-analysis-specialfunctions-integrability-poslog":3,"term-mod-mathlib-analysis-specialfunctions-integrals-basic":3,"term-mod-mathlib-analysis-specialfunctions-integrals-log":3,"term-mod-mathlib-analysis-specialfunctions-integrals-poslog":3,"term-mod-mathlib-analysis-specialfunctions-japanesebracket":3,"term-mod-mathlib-analysis-specialfunctions-log-base":3,"term-mod-mathlib-analysis-specialfunctions-log-basic":3,"term-mod-mathlib-analysis-specialfunctions-log-deriv":3,"term-mod-mathlib-analysis-specialfunctions-log-ennreallog":3,"term-mod-mathlib-analysis-specialfunctions-log-ennreallogexp":3,"term-mod-mathlib-analysis-specialfunctions-log-erealexp":3,"term-mod-mathlib-analysis-specialfunctions-log-invlog":3,"term-mod-mathlib-analysis-specialfunctions-log-monotone":3,"term-mod-mathlib-analysis-specialfunctions-log-negmullog":3,"term-mod-mathlib-analysis-specialfunctions-log-poslog":3,"term-mod-mathlib-analysis-specialfunctions-log-rpowtendsto":3,"term-mod-mathlib-analysis-specialfunctions-log-sum":3,"term-mod-mathlib-analysis-specialfunctions-log-summable":3,"term-mod-mathlib-analysis-specialfunctions-mulexpnegmulsq":3,"term-mod-mathlib-analysis-specialfunctions-mulexpnegmulsqintegral":3,"term-mod-mathlib-analysis-specialfunctions-nonintegrable":3,"term-mod-mathlib-analysis-specialfunctions-ordinaryhypergeometric":3,"term-mod-mathlib-analysis-specialfunctions-pochhammer":3,"term-mod-mathlib-analysis-specialfunctions-polarcoord":3,"term-mod-mathlib-analysis-specialfunctions-polynomialexp":3,"term-mod-mathlib-analysis-specialfunctions-pow-asymptotics":3,"term-mod-mathlib-analysis-specialfunctions-pow-complex":3,"term-mod-mathlib-analysis-specialfunctions-pow-continuity":3,"term-mod-mathlib-analysis-specialfunctions-pow-deriv":3,"term-mod-mathlib-analysis-specialfunctions-pow-integral":3,"term-mod-mathlib-analysis-specialfunctions-pow-nnreal":3,"term-mod-mathlib-analysis-specialfunctions-pow-nthrootlemmas":3,"term-mod-mathlib-analysis-specialfunctions-pow-real":3,"term-mod-mathlib-analysis-specialfunctions-regularizedhypergeometric":3,"term-mod-mathlib-analysis-specialfunctions-sigmoid":3,"term-mod-mathlib-analysis-specialfunctions-smoothtransition":3,"term-mod-mathlib-analysis-specialfunctions-sqrt":3,"term-mod-mathlib-analysis-specialfunctions-stirling":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-angle":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-arctan":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-arctanderiv":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-basic":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-bounds":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-chebyshev-basic":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-chebyshev-chebyshevgauss":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-chebyshev-extremal":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-chebyshev-orthogonality":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-chebyshev-rootsextrema":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-complex":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-complexderiv":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-cotangent":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-deriv":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-derivhyp":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-eulersineprod":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-inverse":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-inversederiv":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-meromorphic":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-series":3,"term-mod-mathlib-analysis-specialfunctions-trigonometric-sinc":3,"term-mod-mathlib-analysis-complex-abellimit":4,"term-mod-mathlib-analysis-complex-absmax":4,"term-mod-mathlib-analysis-complex-angle":4,"term-mod-mathlib-analysis-complex-arg":4,"term-mod-mathlib-analysis-complex-asymptotics":4,"term-mod-mathlib-analysis-complex-basic":4,"term-mod-mathlib-analysis-complex-borelcaratheodory":4,"term-mod-mathlib-analysis-complex-branchlogroot":4,"term-mod-mathlib-analysis-complex-canonicaldecomposition":4,"term-mod-mathlib-analysis-complex-cardinality":4,"term-mod-mathlib-analysis-complex-cauchyintegral":4,"term-mod-mathlib-analysis-complex-circle":4,"term-mod-mathlib-analysis-complex-conformal":4,"term-mod-mathlib-analysis-complex-convex":4,"term-mod-mathlib-analysis-complex-coveringmap":4,"term-mod-mathlib-analysis-complex-exponential":4,"term-mod-mathlib-analysis-complex-exponentialbounds":4,"term-mod-mathlib-analysis-complex-hadamard":4,"term-mod-mathlib-analysis-complex-halfplane":4,"term-mod-mathlib-analysis-complex-harmonic-analytic":4,"term-mod-mathlib-analysis-complex-harmonic-liouville":4,"term-mod-mathlib-analysis-complex-harmonic-meanvalue":4,"term-mod-mathlib-analysis-complex-harmonic-poisson":4,"term-mod-mathlib-analysis-complex-hasprimitives":4,"term-mod-mathlib-analysis-complex-integercompl":4,"term-mod-mathlib-analysis-complex-isintegral":4,"term-mod-mathlib-analysis-complex-isometry":4,"term-mod-mathlib-analysis-complex-jensenformula":4,"term-mod-mathlib-analysis-complex-liouville":4,"term-mod-mathlib-analysis-complex-locallyuniformlimit":4,"term-mod-mathlib-analysis-complex-meanvalue":4,"term-mod-mathlib-analysis-complex-norm":4,"term-mod-mathlib-analysis-complex-openmapping":4,"term-mod-mathlib-analysis-complex-operatornorm":4,"term-mod-mathlib-analysis-complex-order":4,"term-mod-mathlib-analysis-complex-periodic":4,"term-mod-mathlib-analysis-complex-phragmenlindelof":4,"term-mod-mathlib-analysis-complex-poisson":4,"term-mod-mathlib-analysis-complex-polynomial-basic":4,"term-mod-mathlib-analysis-complex-polynomial-gausslucas":4,"term-mod-mathlib-analysis-complex-polynomial-unittrinomial":4,"term-mod-mathlib-analysis-complex-positivity":4,"term-mod-mathlib-analysis-complex-reimtopology":4,"term-mod-mathlib-analysis-complex-realderiv":4,"term-mod-mathlib-analysis-complex-removablesingularity":4,"term-mod-mathlib-analysis-complex-riemannmapping":4,"term-mod-mathlib-analysis-complex-schwarz":4,"term-mod-mathlib-analysis-complex-spectrum":4,"term-mod-mathlib-analysis-complex-sqrtderiv":4,"term-mod-mathlib-analysis-complex-summableuniformlyon":4,"term-mod-mathlib-analysis-complex-taylorseries":4,"term-mod-mathlib-analysis-complex-tietze":4,"term-mod-mathlib-analysis-complex-trigonometric":4,"term-mod-mathlib-analysis-complex-unitdisc-basic":4,"term-mod-mathlib-analysis-complex-upperhalfplane-basic":4,"term-mod-mathlib-analysis-complex-upperhalfplane-exp":4,"term-mod-mathlib-analysis-complex-upperhalfplane-fixedpoints":4,"term-mod-mathlib-analysis-complex-upperhalfplane-functionsboundedatinfty":4,"term-mod-mathlib-analysis-complex-upperhalfplane-manifold":4,"term-mod-mathlib-analysis-complex-upperhalfplane-measure":4,"term-mod-mathlib-analysis-complex-upperhalfplane-metric":4,"term-mod-mathlib-analysis-complex-upperhalfplane-moebiusaction":4,"term-mod-mathlib-analysis-complex-upperhalfplane-properaction":4,"term-mod-mathlib-analysis-complex-upperhalfplane-topology":4,"term-mod-mathlib-analysis-complex-valuedistribution-cartan":4,"term-mod-mathlib-analysis-complex-valuedistribution-characteristicfunction":4,"term-mod-mathlib-analysis-complex-valuedistribution-firstmaintheorem":4,"term-mod-mathlib-analysis-complex-valuedistribution-logcounting-asymptotic":4,"term-mod-mathlib-analysis-complex-valuedistribution-logcounting-basic":4,"term-mod-mathlib-analysis-complex-valuedistribution-logcounting-truncated":4,"term-mod-mathlib-analysis-complex-valuedistribution-proximity-basic":4,"term-mod-mathlib-analysis-complex-valuedistribution-proximity-integralpresentation":4,"term-mod-mathlib-analysis-complex-valuedistribution-secondmaintheorem":4,"term-mod-mathlib-analysis-aperiodicorder-delone-basic":4,"term-mod-mathlib-analysis-convolution":4,"term-mod-mathlib-analysis-distribution-aeeqofintegralcontdiff":4,"term-mod-mathlib-analysis-distribution-contdiffmapsupportedin":4,"term-mod-mathlib-analysis-distribution-derivnotation":4,"term-mod-mathlib-analysis-distribution-distribution":4,"term-mod-mathlib-analysis-distribution-fouriermultiplier":4,"term-mod-mathlib-analysis-distribution-schwartzspace-basic":4,"term-mod-mathlib-analysis-distribution-schwartzspace-compactsupport":4,"term-mod-mathlib-analysis-distribution-schwartzspace-deriv":4,"term-mod-mathlib-analysis-distribution-schwartzspace-fourier":4,"term-mod-mathlib-analysis-distribution-sobolev":4,"term-mod-mathlib-analysis-distribution-support":4,"term-mod-mathlib-analysis-distribution-temperategrowth":4,"term-mod-mathlib-analysis-distribution-tempereddistribution":4,"term-mod-mathlib-analysis-distribution-testfunction":4,"term-mod-mathlib-analysis-fourier-addcircle":4,"term-mod-mathlib-analysis-fourier-addcirclemulti":4,"term-mod-mathlib-analysis-fourier-boundedcontinuousfunctionchar":4,"term-mod-mathlib-analysis-fourier-convolution":4,"term-mod-mathlib-analysis-fourier-finiteabelian-orthogonality":4,"term-mod-mathlib-analysis-fourier-finiteabelian-pontryaginduality":4,"term-mod-mathlib-analysis-fourier-fouriertransform":4,"term-mod-mathlib-analysis-fourier-fouriertransformderiv":4,"term-mod-mathlib-analysis-fourier-inversion":4,"term-mod-mathlib-analysis-fourier-lpspace":4,"term-mod-mathlib-analysis-fourier-notation":4,"term-mod-mathlib-analysis-fourier-poissonsummation":4,"term-mod-mathlib-analysis-fourier-riemannlebesguelemma":4,"term-mod-mathlib-analysis-fourier-zmod":4,"term-mod-mathlib-analysis-lconvolution":4,"term-mod-mathlib-analysis-mellininversion":4,"term-mod-mathlib-analysis-mellintransform":4,"term-mod-mathlib-analysis-boxintegral-basic":5,"term-mod-mathlib-analysis-boxintegral-box-basic":5,"term-mod-mathlib-analysis-boxintegral-box-subboxinduction":5,"term-mod-mathlib-analysis-boxintegral-divergencetheorem":5,"term-mod-mathlib-analysis-boxintegral-integrability":5,"term-mod-mathlib-analysis-boxintegral-partition-additive":5,"term-mod-mathlib-analysis-boxintegral-partition-basic":5,"term-mod-mathlib-analysis-boxintegral-partition-filter":5,"term-mod-mathlib-analysis-boxintegral-partition-measure":5,"term-mod-mathlib-analysis-boxintegral-partition-split":5,"term-mod-mathlib-analysis-boxintegral-partition-subboxinduction":5,"term-mod-mathlib-analysis-boxintegral-partition-tagged":5,"term-mod-mathlib-analysis-boxintegral-unitpartition":5},"iri":{"at":"../../v0/papers/mathlib-analysis/blocks/","x":{}}}</script>
+<script>
+(() => {
+  const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
+  const pending = new Map();
+  let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
+  const fill = (data) => window.faKeepPlace(() => {
+    for (const [label, html] of Object.entries(data)) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
+      if (!ph || ph.dataset.filled) continue;
+      ph.innerHTML = html;
+      ph.dataset.filled = "1";
+      delete ph.dataset.lost;
+      if (window.faMathObserve) window.faMathObserve(ph);
+    }
+  });
+  // Fetch fails when the page is opened from disk: the whole document is one
+  // page away, so go there rather than show empty blocks.
+  const load = (n) => {
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-analysis/i18n/es/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
+  };
+  // Blocks above the target fill in after it is reached (and figures and
+  // math render), pushing it down the page. So jump (not the theme's smooth
+  // scroll, which a growing page outruns) and hold the target where it
+  // landed, each frame, until the reader scrolls, clicks or types, or the
+  // page has kept still for a few seconds.
+  let unpin = () => {};
+  let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
+  const pin = (el) => {
+    unpin();
+    pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
+    el.scrollIntoView({ behavior: "instant" });
+    const top = el.getBoundingClientRect().top;
+    let still = performance.now(), frame, lastY = scrollY;
+    const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
+      const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
+      // A scroll that carried the target the other way is someone's own (a
+      // scrollbar drag fires none of the events below, and page-layout lands
+      // a link under the stuck bar): let it stand. Text growing above moves
+      // the target down, and the browser's anchoring then scrolls down too.
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
+      if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
+      lastY = scrollY;
+      if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
+    };
+    const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    unpin = off;
+    for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
+    frame = requestAnimationFrame(hold);
+  };
+  // Whatever a later script adds above the pinned target (a comment count, a
+  // bar), it is put back in the same frame, so it is never seen to move. The
+  // hold above corrects a frame later; this is for additions we can wrap.
+  const keep = (f) => {
+    const t = pinned;
+    const y = t ? t.getBoundingClientRect().top : 0;
+    f();
+    if (!t || y >= innerHeight) return;
+    const d = t.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
+  };
+  window.faKeepPlace = keep;
+  const blks = [...document.querySelectorAll(".fa-blk")];
+  const loadAll = (list) => Promise.all([...new Set(list.map((b) => ix.of[b.dataset.blk]))].map(load));
+  // OPENED AT A LINK (#chap:, #prose:, a term), the page opens there and stays
+  // still (owner, 2026-10-31: "when this loads, it scrolls"). The text before
+  // the link loads in the background too, but stays folded under its chapter
+  // heading, so nothing above the reader grows: one tap opens a chapter, and
+  // the browser's find opens a block (`hidden="until-found"`). Below the
+  // link an empty block keeps its room, so the link can reach the top of the
+  // window before its text arrives. `LAZY_OPEN` drew all this at no height
+  // from the first paint.
+  const folded = new Set();
+  const unfold = (list) => keep(() => { for (const ph of list) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } });
+  let foldAt = null;
+  // In chapter mode nothing above a link is loaded, so nothing needs folding.
+  if (!ix.chap && document.documentElement.hasAttribute("data-fa-open")) {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    foldAt = document.getElementById(id) || (ix.ids[id] !== undefined ? blks.find((b) => ix.of[b.dataset.blk] === ix.ids[id]) : null) || null;
+  }
+  if (!foldAt) document.documentElement.removeAttribute("data-fa-open");
+  else {
+    const before = (a, b) => !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    const heads = [...(blks[0].closest(".fa-doc, main") || document).querySelectorAll("h2")];
+    const groups = new Map();
+    for (const ph of blks) {
+      if (!before(ph, foldAt)) { ph.dataset.below = ""; continue; }
+      ph.dataset.fold = "";
+      ph.setAttribute("hidden", "until-found");
+      folded.add(ph);
+      const h = heads.filter((x) => before(x, ph)).pop() || null;
+      if (!groups.has(h)) groups.set(h, []);
+      groups.get(h).push(ph);
+    }
+    for (const [h, list] of groups) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fa-unfold";
+      b.textContent = "Show this chapter's text";
+      b.addEventListener("click", () => { b.disabled = true; b.textContent = "Opening…"; loadAll(list).then(() => { unfold(list); b.remove(); }); });
+      if (h) h.after(b); else list[0].before(b);
+    }
+    addEventListener("beforematch", (e) => { if (e.target.dataset && "fold" in e.target.dataset) unfold([e.target]); });
+    // Land now, before the first paint: the styles are in (a script waits for
+    // them), and nothing above the link will grow from here on.
+    if (foldAt.id) pin(foldAt);
+  }
+  // CHAPTER MODE: a chapter's structure (sections, block placeholders, their
+  // [edit]/[feedback] rows) is data too, loaded when the reader comes near it,
+  // opens it, or follows a link into it. Its blocks then load as above.
+  const chapters = new Map();
+  const loadChap = (c) => {
+    if (!chapters.has(c)) {
+      const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
+      const btn = ph && ph.querySelector(".fa-chap-open");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-analysis/i18n/es/chapters/" + String(c).padStart(3, "0") + ".json")
+        .then((d) => {
+          keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
+          for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
+          if (window.faMathObserve) window.faMathObserve(ph);
+          ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
+        })
+        .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+    }
+    return chapters.get(c);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".fa-chap-open");
+    if (b) loadChap(Number(b.closest(".fa-chap").dataset.chap));
+  });
+  // A link to a block, or to a term inside one, loads its chunk and lands on it.
+  // A link back into the folded text opens all of it first.
+  const go = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    if (!id) return Promise.resolve();
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
+    let n = ix.of[id] ?? ix.ids[id];
+    const el = document.getElementById(id);
+    const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
+    const land = () => {
+      if (open.length) { for (const ph of open) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } for (const b of document.querySelectorAll(".fa-unfold")) b.remove(); }
+      const t = document.getElementById(id);
+      if (t) pin(t);
+    };
+    return Promise.all([n === undefined ? null : load(n), loadAll(open)]).then(land);
+  };
+  addEventListener("hashchange", go);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
+  }, { rootMargin: "2000px 0px" });
+  for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
+  const went = go();
+  if (ix.chap) {
+    // The first unloaded chapter near the window loads; when it has, the rest
+    // are measured again, so a long chapter pushes the next out of reach and
+    // only what the reader comes to is fetched.
+    const chs = [...document.querySelectorAll(".fa-chap")];
+    let busy = false;
+    const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
+    const pump = () => {
+      if (busy) return;
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
+      if (!el) return;
+      busy = true;
+      loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pump(); }); } }, { passive: true });
+    Promise.resolve(went).then(() => requestAnimationFrame(pump));
+  }
+  // Then the rest, one chunk at a time while the browser is idle, so the whole
+  // text is there for reading on and for the browser's own find.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  let next = 0;
+  const more = () => { while (next < ix.chunks && pending.has(next)) next++; if (next < ix.chunks) load(next).then(() => idle(more)); };
+  if (!ix.chap) addEventListener("load", () => idle(more));
+})();
+</script>
+</body>
+</html>

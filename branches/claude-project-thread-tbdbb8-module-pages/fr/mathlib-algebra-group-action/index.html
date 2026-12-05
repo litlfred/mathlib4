@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Group actions: Mathlib.Algebra.Group.Action</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-algebra-group-action/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-algebra-group-action/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-algebra-group-action/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-algebra-group-action/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-algebra-group-action/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-algebra-group-action/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-algebra-group-action/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1ljh6rbil2x.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1ljh6rbil2x"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Group actions: Mathlib.Algebra.Group.Action</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Group actions: Mathlib.Algebra.Group.Action</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-algebra-group-action/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-algebra-group-action/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-algebra-group-action/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-algebra-group-action/index.html" hreflang="fr" lang="fr" aria-current="page">français</a></li><li><a href="../../ru/mathlib-algebra-group-action/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-algebra-group-action/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 8 of 27 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-05 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/cd4418725492b1289572d8daab90bb220db95edf"><code>cd44187254</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:ga-overview"><span class="fa-num">1</span> Overview</a></summary><ol><li><a href="#sec:ga-overview"><span class="fa-num">1.1</span> Overview</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:ga-action-classes"><span class="fa-num">2</span> The action classes</a></summary><ol><li><a href="#sec:ga-axioms"><span class="fa-num">2.1</span> The axioms of an action</a></li><li><a href="#sec:ga-several"><span class="fa-num">2.2</span> Several actions on one set</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:ga-homomorphisms"><span class="fa-num">3</span> Actions as homomorphisms</a></summary><ol><li><a href="#sec:ga-homomorphisms"><span class="fa-num">3.1</span> Actions as homomorphisms</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:ga-faithful-pretransitive"><span class="fa-num">4</span> Faithful and pretransitive actions</a></summary><ol><li><a href="#sec:ga-faithful"><span class="fa-num">4.1</span> Faithful actions</a></li><li><a href="#sec:ga-pretransitive"><span class="fa-num">4.2</span> Pretransitive actions</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:ga-constructions"><span class="fa-num">5</span> Building new actions</a></summary><ol><li><a href="#sec:ga-constructions"><span class="fa-num">5.1</span> Building new actions</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:ga-equidecompositions"><span class="fa-num">6</span> Equidecompositions</a></summary><ol><li><a href="#sec:ga-equidecompositions"><span class="fa-num">6.1</span> Equidecompositions</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:ga-pointwise"><span class="fa-num">7</span> Pointwise actions on sets</a></summary><ol><li><a href="#sec:ga-pointwise"><span class="fa-num">7.1</span> Pointwise actions on sets</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:ga-modules"><span class="fa-num">8</span> Modules</a></summary><ol><li><a href="#sec:ga-modules"><span class="fa-num">8.1</span> Modules</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:ga-overview"></a></p>
+<h2><span class="fa-num">1</span> Overview</h2>
+<p><a id="sec:ga-overview"></a></p>
+<h3><span class="fa-num">1.1</span> Overview</h3>
+<p><a id="prose:ga-intro"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>What this page covers.</strong></p>
+<p>This page explains the modules under <code>Mathlib.Algebra.Group.Action</code>, the part of Mathlib's Algebra library that sets up actions of monoids and groups on sets. It is a companion to the chapter on <a href="../../en/mathlib-algebra/index.html#sec:03-actions-actions">group and monoid actions</a> in the <a href="../../en/mathlib-algebra/index.html">Algebra volume</a>. The volume tells the story of the subject; this page goes through one library group module by module, and says what each module proves and how the modules build on one another.</p>
+<p>An action of a <a href="../../en/mathlib-algebra/index.html#term-monoid">monoid</a> <code class="language-math math-inline">M</code> on a set <code class="language-math math-inline">X</code> is a rule <code class="language-math math-inline">(m,x)\mapsto m\cdot x</code> with <code class="language-math math-inline">1\cdot x=x</code> and <code class="language-math math-inline">(mn)\cdot x=m\cdot(n\cdot x)</code>. It makes precise the old point of view that <a href="../../en/mathlib-algebra/index.html#term-group">groups</a> are first met as groups of transformations: permutations of the roots of an equation, symmetries of a figure, invertible matrices moving vectors. Bourbaki opens the subject in <em>Algèbre</em> <span class="cite" data-keys="bourbaki-alg bourbaki-algebra-en">[<a href="../../en/bibliography/references/bourbaki-alg/">Bourbaki 1970</a>; <a href="../../en/bibliography/references/bourbaki-algebra-en/">Bourbaki 1989</a>, chap. I, §5]</span>, "groups operating on a set", and the order of this page follows that section: first the axioms, then actions read as homomorphisms into permutations, then faithful and transitive actions, then ways of building new actions from old.</p>
+<p><strong>Key results.</strong> <a href="#def:ga-mul-action">The action classes</a> and how they <a href="#def:ga-smul-comm-class">commute</a> and <a href="#def:ga-is-scalar-tower">stack</a>; <a href="#lem:ga-smul-inv-smul">cancelling a group element</a>; <a href="#def:ga-to-perm-hom">the permutation representation</a>; <a href="#def:ga-faithful-smul">faithful</a> and <a href="#def:ga-is-pretransitive">pretransitive</a> actions; <a href="#def:ga-equidecomp">equidecompositions</a>.</p>
+</div>
+<p><a id="prose:ga-reading-order"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>How the modules depend on one another.</strong></p>
+<p>The group has a single root. <code>Group.Action.Defs</code> imports nothing else from the group and defines the basic action classes; <code>TypeTags</code> and <code>Faithful</code> sit directly on it. <code>Pretransitive</code> imports <code>TypeTags</code>, <code>Hom</code> imports <code>Pretransitive</code>, and <code>Basic</code> (via <code>Units</code>) and <code>End</code> come next, so the dictionary between actions and homomorphisms is available once transitivity has been defined. The constructions — <code>Pi</code>, <code>Prod</code>, <code>Sum</code>, <code>Sigma</code>, <code>Option</code>, <code>Units</code>, <code>TransferInstance</code> — all import <code>Faithful</code>, because each one also checks that the new action is faithful when the old ones are. <code>Equidecomp</code>, <code>Pointwise.Set.Finite</code> and <code>Pointwise.Finset</code> are the leaves, with <code>Pointwise.Set.Basic</code> feeding <code>Pointwise.Finset</code>; they need finite sets and the pointwise operations on sets, which come from the sibling group <code>Mathlib.Algebra.Group.Pointwise</code>.</p>
+</div>
+<p><a id="chap:ga-action-classes"></a></p>
+<h2><span class="fa-num">2</span> The action classes</h2>
+<p><a id="sec:ga-axioms"></a></p>
+<h3><span class="fa-num">2.1</span> The axioms of an action</h3>
+<p><a id="prose:ga-classes-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>One symbol, several notions.</strong></p>
+<p>Mathlib does not define one notion of action but a small family, because the same symbol <code class="language-math math-inline">\cdot</code> is used for scalar multiplication on a <a href="../../en/mathlib-algebra/index.html#term-module">module</a>, for a group moving the points of a space, and for an additive group acting by translation. The module <code>Group.Action.Defs</code> sets up this family on top of the notation class <code>SMul</code>, which supplies only the symbol <code class="language-math math-inline">m\cdot a</code> and asks nothing of it. The first class adds the two axioms that make the symbol an action.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:ga-mul-action"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-action/assets/#definition" title="Every définition 2.1 in this document">Définition 2.1</a> <strong>Monoid action.</strong> Let <code class="language-math math-inline">M</code> be a monoid and <code class="language-math math-inline">\alpha</code> a type with a scalar multiplication <code class="language-math math-inline">M\times\alpha\to\alpha</code>. This is an <a href="../../en/mathlib-algebra/index.html#term-mul-action">action of the monoid</a> <code class="language-math math-inline">M</code> on <code class="language-math math-inline">\alpha</code> when <code class="language-math math-inline">1\cdot a=a</code> and <code class="language-math math-inline">(xy)\cdot a=x\cdot(y\cdot a)</code> for all <code class="language-math math-inline">x,y\in M</code> and <code class="language-math math-inline">a\in\alpha</code>.</p>
+</div>
+<p><a id="prose:ga-classes-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Relatives of the monoid action.</strong></p>
+<p>The additive twin <code>AddAction</code> is the same definition written with <code class="language-math math-inline">+_v</code>, and it is what an affine space uses: a group of vectors acts on points by translation. Below <code>MulAction</code> sits <code>SemigroupAction</code>, which keeps only the second axiom. Above it, <code>MulDistribMulAction</code> asks in addition that each <code class="language-math math-inline">m</code> acts on a monoid by a monoid homomorphism, <code class="language-math math-inline">m\cdot(ab)=(m\cdot a)(m\cdot b)</code>, as a group acts on a normal subgroup by conjugation. When the acting monoid is a group every element acts invertibly, and the next identity, proved in <code>Defs</code> from the two axioms alone, is the reason.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:ga-smul-inv-smul"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-action/assets/#lemma" title="Every lemme 2.2 in this document">Lemme 2.2</a> <strong>Cancelling a group element.</strong> Let a group <code class="language-math math-inline">G</code> act on <code class="language-math math-inline">\alpha</code>. For every <code class="language-math math-inline">g\in G</code> and <code class="language-math math-inline">a\in\alpha</code>,</p>
+<pre><code class="language-math math-display">g\cdot(g^{-1}\cdot a)=a.</code></pre>
+</div>
+<p><a id="prose:ga-classes-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Each element acts by a bijection.</strong></p>
+<p>The proof is one line: rewrite with the second axiom to get <code class="language-math math-inline">(gg^{-1})\cdot a</code>, then use <code class="language-math math-inline">gg^{-1}=1</code> and the first axiom. Together with its mirror <code>inv_smul_smul</code>, which says <code class="language-math math-inline">g^{-1}\cdot(g\cdot a)=a</code>, it shows that <code class="language-math math-inline">a\mapsto g\cdot a</code> has a two-sided inverse. <code>Group.Action.Basic</code> turns this into the permutation <code>MulAction.toPerm g</code> and into the cancellation law <code>smul_left_cancel</code>: from <code class="language-math math-inline">g\cdot x=g\cdot y</code> one may conclude <code class="language-math math-inline">x=y</code>. So a group action is the same as a family of permutations of <code class="language-math math-inline">\alpha</code>, one for each group element, composed as the group multiplies.</p>
+</div>
+<p><a id="sec:ga-several"></a></p>
+<h3><span class="fa-num">2.2</span> Several actions on one set</h3>
+<p><a id="prose:ga-classes-3b"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Two actions on one set.</strong></p>
+<p>Often two actions live on the same set at once — a ring acting on a bimodule from the left and from the right, or two subgroups of a group acting by left and right multiplication — and one needs to say how they interact. <code>Defs</code> provides two classes for this, the first saying that the two actions do not disturb one another.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:ga-smul-comm-class"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-action/assets/#definition" title="Every définition 2.3 in this document">Définition 2.3</a> <strong>Commuting actions.</strong> Let <code class="language-math math-inline">M</code> and <code class="language-math math-inline">N</code> act on <code class="language-math math-inline">\alpha</code>. The two actions <dfn class="defterm" id="term-commuting-actions">commute</dfn> when <code class="language-math math-inline">m\cdot(n\cdot a)=n\cdot(m\cdot a)</code> for all <code class="language-math math-inline">m\in M</code>, <code class="language-math math-inline">n\in N</code> and <code class="language-math math-inline">a\in\alpha</code>.</p>
+</div>
+<p><a id="prose:ga-classes-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Towers of actions.</strong></p>
+<p>A commutative monoid acting on anything commutes with itself (<code>smulCommClass_self</code>), and this is how Mathlib knows that scalar multiplication by elements of a commutative ring commutes with itself on a module. The second class covers the other common situation, where one acting object itself acts on the next: a field <code class="language-math math-inline">K</code> acts on an extension <code class="language-math math-inline">L</code>, and both act on an <code class="language-math math-inline">L</code>-vector space <code class="language-math math-inline">V</code>. Then scalars can be multiplied first or applied one after the other.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:ga-is-scalar-tower"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-action/assets/#definition" title="Every définition 2.4 in this document">Définition 2.4</a> <strong>Scalar tower.</strong> Let <code class="language-math math-inline">M</code> act on <code class="language-math math-inline">N</code>, <code class="language-math math-inline">N</code> act on <code class="language-math math-inline">\alpha</code>, and <code class="language-math math-inline">M</code> act on <code class="language-math math-inline">\alpha</code>. These form a <dfn class="defterm" id="term-scalar-tower">scalar tower</dfn> when <code class="language-math math-inline">(m\cdot n)\cdot a=m\cdot(n\cdot a)</code> for all <code class="language-math math-inline">m\in M</code>, <code class="language-math math-inline">n\in N</code> and <code class="language-math math-inline">a\in\alpha</code>.</p>
+</div>
+<p><a id="prose:ga-classes-5"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Central scalars.</strong></p>
+<p>Every monoid is a scalar tower over itself, which is just associativity (<code>Semigroup.isScalarTower</code>). The two classes are everywhere in Mathlib: restricting scalars along a ring map, viewing an algebra as a module, or forming a tensor product all go through them. Another class of <code>Defs</code>, <code>IsCentralScalar</code>, says that acting on the left and on the right (through the opposite monoid <code class="language-math math-inline">M^{\mathrm{mop}}</code>) agree, as they do for a commutative ring acting on a module. With these classes in place, the next chapter reads an action as a homomorphism.</p>
+</div>
+<p><a id="chap:ga-homomorphisms"></a></p>
+<h2><span class="fa-num">3</span> Actions as homomorphisms</h2>
+<p><a id="sec:ga-homomorphisms"></a></p>
+<h3><span class="fa-num">3.1</span> Actions as homomorphisms</h3>
+<p><a id="prose:ga-hom-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Actions are homomorphisms.</strong></p>
+<p>The previous chapter ended with the remark that a group action is a family of permutations composed as the group multiplies. Bourbaki takes this as an equivalent definition, and <code>Group.Action.End</code> makes the dictionary precise in both directions. For a monoid the target is <code>Function.End α</code>, the monoid of all maps <code class="language-math math-inline">\alpha\to\alpha</code> under composition; for a group it is the group of permutations.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:ga-to-perm-hom"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-action/assets/#definition" title="Every définition 3.1 in this document">Définition 3.1</a> <strong>Permutation representation.</strong> Let a group <code class="language-math math-inline">G</code> act on <code class="language-math math-inline">\alpha</code>. Its <dfn class="defterm" id="term-permutation-representation">permutation representation</dfn> is the group homomorphism <code class="language-math math-inline">G\to\mathrm{Perm}(\alpha)</code> sending <code class="language-math math-inline">g</code> to the permutation <code class="language-math math-inline">a\mapsto g\cdot a</code>.</p>
+</div>
+<p><a id="prose:ga-hom-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>From homomorphisms back to actions.</strong></p>
+<p>For a monoid the analogue is <code>MulAction.toEndHom</code>, and the converse <code>MulAction.ofEndHom</code> builds an action out of any homomorphism into <code>Function.End α</code>. The converse is a special case of <code>MulAction.compHom</code> from <code>Group.Action.Hom</code>, which pulls an action of <code class="language-math math-inline">M</code> back along a monoid homomorphism <code class="language-math math-inline">N\to M</code>. The same module proves <code>monoidHomEquivMulActionIsScalarTower</code>: monoid homomorphisms <code class="language-math math-inline">M\to N</code> correspond exactly to actions of <code class="language-math math-inline">M</code> on <code class="language-math math-inline">N</code> that form a <a href="#scalar-tower">scalar tower</a> with <code class="language-math math-inline">N</code> acting on itself, the pattern behind the passage from a ring map to an algebra structure.</p>
+<p><code>End</code> also records the tautological actions that make the dictionary work. The monoid of maps acts on <code class="language-math math-inline">\alpha</code> by evaluation (<code>Function.End.applyMulAction</code>), the permutation group acts on <code class="language-math math-inline">\alpha</code> (<code>Equiv.Perm.applyMulAction</code>, which is moreover pretransitive), and the automorphism group of a monoid acts on it (<code>MulAut.applyMulAction</code>). Composing an action with these gives back the action one started from.</p>
+</div>
+<p><a id="chap:ga-faithful-pretransitive"></a></p>
+<h2><span class="fa-num">4</span> Faithful and pretransitive actions</h2>
+<p><a id="sec:ga-faithful"></a></p>
+<h3><span class="fa-num">4.1</span> Faithful actions</h3>
+<p><a id="prose:ga-ft-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Two properties of an action.</strong></p>
+<p>Two properties of an action matter all through group theory: whether distinct elements of the group act differently, and whether any point can be carried to any other. Each has its own small module, <code>Group.Action.Faithful</code> and <code>Group.Action.Pretransitive</code>, both kept free of the rest of group theory so that they can be imported early.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:ga-faithful-smul"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-action/assets/#definition" title="Every définition 4.1 in this document">Définition 4.1</a> <strong>Faithful action.</strong> An action of <code class="language-math math-inline">M</code> on <code class="language-math math-inline">\alpha</code> is <dfn class="defterm" id="term-faithful-action">faithful</dfn> when two elements that act in the same way are equal: if <code class="language-math math-inline">m_1\cdot a=m_2\cdot a</code> for every <code class="language-math math-inline">a\in\alpha</code>, then <code class="language-math math-inline">m_1=m_2</code>.</p>
+</div>
+<p><a id="prose:ga-ft-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Faithfulness and Cayley's theorem.</strong></p>
+<p>Equivalently, the map <code class="language-math math-inline">m\mapsto(a\mapsto m\cdot a)</code> is injective; <code>smul_left_injective'</code> gives this direction, and for a group this says that the <a href="#permutation-representation">permutation representation</a> is injective (<code>MulAction.toPerm_injective</code>). A monoid acting on itself by left multiplication is faithful, by evaluating at <code class="language-math math-inline">1</code>, so every group embeds in a permutation group: this is Cayley's theorem, here a two-line consequence of the definitions. For groups, <code>faithfulSMul_iff</code> reduces faithfulness to the statement that only the identity fixes every point.</p>
+</div>
+<p><a id="sec:ga-pretransitive"></a></p>
+<h3><span class="fa-num">4.2</span> Pretransitive actions</h3>
+<p><a id="prose:ga-ft-2b"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Moving any point to any other.</strong></p>
+<p>Faithfulness is about the group; transitivity is about the set. The permutation group of a set acts on it in this way, since any point can be swapped with any other, and so does a group acting on itself by left multiplication, since <code class="language-math math-inline">(yx^{-1})\cdot x=y</code>. The definition asks for this and nothing more.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:ga-is-pretransitive"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-action/assets/#definition" title="Every définition 4.2 in this document">Définition 4.2</a> <strong>Pretransitive action.</strong> An action of <code class="language-math math-inline">M</code> on <code class="language-math math-inline">\alpha</code> is <dfn class="defterm" id="term-pretransitive-action">pretransitive</dfn> when for all <code class="language-math math-inline">x,y\in\alpha</code> there is <code class="language-math math-inline">m\in M</code> with <code class="language-math math-inline">m\cdot x=y</code>.</p>
+</div>
+<p><a id="prose:ga-ft-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Why pretransitive.</strong></p>
+<p>The prefix is there because the empty set satisfies the condition: a transitive action, in Bourbaki's sense, is a pretransitive action on a nonempty set, and a set with such a group action is a homogeneous space. The module gives the condition in usable form, <code>MulAction.exists_smul_eq</code> and <code>MulAction.surjective_smul</code> (every orbit map is onto), and shows it passes along a <a href="#scalar-tower">scalar tower</a> (<code>MulAction.IsPretransitive.of_isScalarTower</code>). Orbits, stabilizers and the orbit–stabilizer theorem are not here: they live in <code>Mathlib.GroupTheory.GroupAction</code>, narrated in the <a href="../../en/mathlib-group-theory/index.html">Group theory volume</a>.</p>
+</div>
+<p><a id="chap:ga-constructions"></a></p>
+<h2><span class="fa-num">5</span> Building new actions</h2>
+<p><a id="sec:ga-constructions"></a></p>
+<h3><span class="fa-num">5.1</span> Building new actions</h3>
+<p><a id="prose:ga-cons-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>New actions from old.</strong></p>
+<p>Most of the remaining modules build new actions out of given ones, so that the action classes reach every type Mathlib forms. If <code class="language-math math-inline">M</code> acts on each <code class="language-math math-inline">\alpha_i</code>, it acts on the product <code class="language-math math-inline">\prod_i\alpha_i</code> coordinatewise (<code>Group.Action.Pi</code>), on a binary product (<code>Prod</code>), on a sum <code class="language-math math-inline">\alpha\oplus\beta</code> and a dependent sum (<code>Sum</code>, <code>Sigma</code>), and on <code>Option α</code> by fixing the added point (<code>Option</code>). Each module checks that the new action inherits the commuting and tower conditions, and that it is faithful when the old one is (for a binary product, provided the other factor is nonempty; for an indexed product, provided every factor is nonempty). <code>Prod</code> also bundles scalar multiplication <code class="language-math math-inline">M\times\beta\to\beta</code> as a monoid homomorphism, <code>smulMonoidHom</code>, when <code class="language-math math-inline">M</code> acts on a monoid <code class="language-math math-inline">\beta</code> by a <a href="#scalar-tower">scalar tower</a> that <a href="#commuting-actions">commutes</a> with multiplication.</p>
+<p>A second set of modules changes the acting object. <code>Units</code> lets the units <code class="language-math math-inline">M^\times</code> of a monoid act wherever <code class="language-math math-inline">M</code> does; <code>Opposite</code> defines actions on and by the opposite monoid, with the notation <code class="language-math math-inline">m &#x3C;\cdot r</code> for right actions; <code>TypeTags</code> turns a multiplicative action into an additive one and back; <code>TransferInstance</code> moves an action across a bijection of types; and <code>FunLike</code> provides, without registering them as instances, the pointwise action on bundled maps such as homomorphisms.</p>
+</div>
+<p><a id="chap:ga-equidecompositions"></a></p>
+<h2><span class="fa-num">6</span> Equidecompositions</h2>
+<p><a id="sec:ga-equidecompositions"></a></p>
+<h3><span class="fa-num">6.1</span> Equidecompositions</h3>
+<p><a id="prose:ga-eq-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Cutting and moving.</strong></p>
+<p>Group actions meet measure in the paradox of Banach and Tarski: a ball in space can be cut into finitely many pieces which, moved by rotations, reassemble into two balls of the same size <span class="cite" data-keys="tomkowicz-wagon">[<a href="../../en/bibliography/references/tomkowicz-wagon/">Tomkowicz and Wagon 2016</a>]</span>. The notion behind it is equidecomposability, where one set is cut into finitely many pieces and the pieces are moved by elements of a group acting on the space. <code>Group.Action.Equidecomp</code> starts this theory, using a definition that is easier to work with than partitions.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:ga-equidecomp"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-action/assets/#definition" title="Every définition 6.1 in this document">Définition 6.1</a> <strong>Equidecomposition.</strong> Let a group <code class="language-math math-inline">G</code> act on <code class="language-math math-inline">X</code>, and let <code class="language-math math-inline">A,B\subseteq X</code>. An <dfn class="defterm" id="term-equidecomposition">equidecomposition</dfn> of <code class="language-math math-inline">A</code> with <code class="language-math math-inline">B</code> is a bijection <code class="language-math math-inline">f\colon A\to B</code> for which there is a finite set <code class="language-math math-inline">S\subseteq G</code> with <code class="language-math math-inline">f(a)\in S\cdot a</code> for every <code class="language-math math-inline">a\in A</code>.</p>
+</div>
+<p><a id="prose:ga-eq-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>What the module proves.</strong></p>
+<p>Given a partition of <code class="language-math math-inline">A</code> into finitely many pieces and one group element per piece, the map that moves each point by the element of its piece is such a bijection; conversely the finite set <code class="language-math math-inline">S</code> yields the pieces, up to the choice of element when several fit. The module records that the identity is an equidecomposition (<code>Equidecomp.refl</code>), that they invert (<code>Equidecomp.symm</code>), compose (<code>Equidecomp.trans</code>) and restrict to subsets (<code>Equidecomp.restr</code>), so equidecomposability is an equivalence relation on subsets. The equivalence with the partition definition, and a Schröder–Bernstein theorem for equidecomposability, are listed in the module as still to be formalised.</p>
+</div>
+<p><a id="chap:ga-pointwise"></a></p>
+<h2><span class="fa-num">7</span> Pointwise actions on sets</h2>
+<p><a id="sec:ga-pointwise"></a></p>
+<h3><span class="fa-num">7.1</span> Pointwise actions on sets</h3>
+<p><a id="prose:ga-pw-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Acting on subsets.</strong></p>
+<p>An action of <code class="language-math math-inline">\alpha</code> on <code class="language-math math-inline">\beta</code> induces an action on subsets, <code class="language-math math-inline">a\cdot s=\{a\cdot x : x\in s\}</code>, and on finite subsets; a set of group elements acts as well, <code class="language-math math-inline">t\cdot s=\{a\cdot x : a\in t,\ x\in s\}</code>. <code>Group.Action.Pointwise.Set.Basic</code> and <code>Group.Action.Pointwise.Finset</code> show that these inherit the properties of the original action, and <code>Pointwise.Set.Finite</code> that translating a set by a group element preserves finiteness (<code>Set.finite_smul_set</code>). The instances are scoped to <code>Pointwise</code> and must be opened before use. The pointwise operations themselves — products <code class="language-math math-inline">s\cdot t</code> and inverses of subsets of a group — belong to <code>Mathlib.Algebra.Group.Pointwise</code> and to the <a href="../../en/mathlib-algebra/index.html#sec:03-actions-pointwise">pointwise operations</a> part of the Algebra volume.</p>
+</div>
+<p><a id="chap:ga-modules"></a></p>
+<h2><span class="fa-num">8</span> Modules</h2>
+<p><a id="sec:ga-modules"></a></p>
+<h3><span class="fa-num">8.1</span> Modules</h3>
+<p><a id="prose:ga-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The 20 modules of <code>Mathlib.Algebra.Group.Action</code>, in import order. Each module name links to the part of this page that explains it; the last column links to its rendered Lean source on this site and to Mathlib's documentation.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it contains</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#sec:ga-axioms"><code>Mathlib.Algebra.Group.Action.Defs</code></a></td>
+<td>Defines the basic action classes: <code>MulAction</code>, <code>AddAction</code>, <code>SMulCommClass</code>, <code>IsScalarTower</code>, <code>IsCentralScalar</code>, <code>MulDistribMulAction</code>; proves the cancellation laws.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Defs/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-constructions"><code>Mathlib.Algebra.Group.Action.TypeTags</code></a></td>
+<td>Turns multiplicative actions into additive ones and back through <code>Additive</code> and <code>Multiplicative</code>.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.TypeTags/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/TypeTags.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-faithful"><code>Mathlib.Algebra.Group.Action.Faithful</code></a></td>
+<td>Faithful actions, <code>FaithfulSMul</code>; a monoid acts faithfully on itself.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Faithful/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Faithful.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-pretransitive"><code>Mathlib.Algebra.Group.Action.Pretransitive</code></a></td>
+<td>Pretransitive actions, <code>MulAction.IsPretransitive</code>, and <code>MulAction.exists_smul_eq</code>.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Pretransitive/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Pretransitive.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-homomorphisms"><code>Mathlib.Algebra.Group.Action.Hom</code></a></td>
+<td>Pulls an action back along a homomorphism (<code>MulAction.compHom</code>); homomorphisms as scalar towers.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Hom/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Hom.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-constructions"><code>Mathlib.Algebra.Group.Action.Units</code></a></td>
+<td>Units of a monoid act wherever the monoid does.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Units/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-axioms"><code>Mathlib.Algebra.Group.Action.Basic</code></a></td>
+<td>Each group element acts by a permutation (<code>MulAction.toPerm</code>); cancellation and invertible elements.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Basic/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-homomorphisms"><code>Mathlib.Algebra.Group.Action.End</code></a></td>
+<td>Actions as homomorphisms into maps or permutations (<code>MulAction.toPermHom</code>); the tautological actions.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.End/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/End.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-constructions"><code>Mathlib.Algebra.Group.Action.Opposite</code></a></td>
+<td>Actions on and by the opposite monoid; right-action notation.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Opposite/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Opposite.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-constructions"><code>Mathlib.Algebra.Group.Action.Option</code></a></td>
+<td>The action on <code>Option α</code>, fixing the added point.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Option/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Option.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-constructions"><code>Mathlib.Algebra.Group.Action.Pi</code></a></td>
+<td>The coordinatewise action on a product of types.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Pi/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Pi.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-constructions"><code>Mathlib.Algebra.Group.Action.Prod</code></a></td>
+<td>The action on a binary product; scalar multiplication as a monoid homomorphism (<code>smulMonoidHom</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Prod/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Prod.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-constructions"><code>Mathlib.Algebra.Group.Action.Sum</code></a></td>
+<td>The action on a binary sum.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Sum/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Sum.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-constructions"><code>Mathlib.Algebra.Group.Action.Sigma</code></a></td>
+<td>The action on a dependent sum.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Sigma/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Sigma.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-constructions"><code>Mathlib.Algebra.Group.Action.TransferInstance</code></a></td>
+<td>Moves an action across a bijection of types.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.TransferInstance/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/TransferInstance.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-constructions"><code>Mathlib.Algebra.Group.Action.FunLike</code></a></td>
+<td>Pointwise actions on bundled maps, as definitions rather than instances.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.FunLike/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/FunLike.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-equidecompositions"><code>Mathlib.Algebra.Group.Action.Equidecomp</code></a></td>
+<td>Equidecompositions of subsets (<code>Equidecomp</code>) and their composition and inverses.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Equidecomp/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Equidecomp.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-pointwise"><code>Mathlib.Algebra.Group.Action.Pointwise.Set.Basic</code></a></td>
+<td>The induced action on subsets.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Pointwise.Set.Basic/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Pointwise/Set/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-pointwise"><code>Mathlib.Algebra.Group.Action.Pointwise.Set.Finite</code></a></td>
+<td>Translating a subset preserves finiteness.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Pointwise.Set.Finite/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Pointwise/Set/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:ga-pointwise"><code>Mathlib.Algebra.Group.Action.Pointwise.Finset</code></a></td>
+<td>The induced action on finite subsets.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Action.Pointwise.Finset/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Action/Pointwise/Finset.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>
