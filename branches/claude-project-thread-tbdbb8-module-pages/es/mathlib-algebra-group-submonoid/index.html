@@ -1,0 +1,509 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Submonoids: Mathlib.Algebra.Group.Submonoid</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-algebra-group-submonoid/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-algebra-group-submonoid/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-algebra-group-submonoid/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-algebra-group-submonoid/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-algebra-group-submonoid/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-algebra-group-submonoid/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-algebra-group-submonoid/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-8txncst7z5.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-8txncst7z5"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Submonoids: Mathlib.Algebra.Group.Submonoid</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Submonoids: Mathlib.Algebra.Group.Submonoid</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-algebra-group-submonoid/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-algebra-group-submonoid/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-algebra-group-submonoid/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/mathlib-algebra-group-submonoid/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-algebra-group-submonoid/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-algebra-group-submonoid/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 13 of 31 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-05 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/e7ef1f6f2362a107f916abc50b10ee483bbc08f1"><code>e7ef1f6f23</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:sm-overview"><span class="fa-num">1</span> Overview</a></summary><ol><li><a href="#sec:sm-overview"><span class="fa-num">1.1</span> Overview</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sm-submonoids"><span class="fa-num">2</span> Submonoids</a></summary><ol><li><a href="#sec:sm-submonoids"><span class="fa-num">2.1</span> Submonoids</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sm-generation"><span class="fa-num">3</span> Generated submonoids</a></summary><ol><li><a href="#sec:sm-lattice"><span class="fa-num">3.1</span> The lattice of submonoids</a></li><li><a href="#sec:sm-membership"><span class="fa-num">3.2</span> Membership criteria</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sm-operations"><span class="fa-num">4</span> Homomorphisms and constructions</a></summary><ol><li><a href="#sec:sm-operations"><span class="fa-num">4.1</span> Images, ranges and products</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sm-products"><span class="fa-num">5</span> Products of many elements</a></summary><ol><li><a href="#sec:sm-products"><span class="fa-num">5.1</span> Products of many elements</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sm-saturation-units"><span class="fa-num">6</span> Saturation, units and supports</a></summary><ol><li><a href="#sec:sm-saturation"><span class="fa-num">6.1</span> Saturated submonoids</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sm-more"><span class="fa-num">7</span> Other modules</a></summary><ol><li><a href="#sec:sm-more"><span class="fa-num">7.1</span> Other modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sm-modules"><span class="fa-num">8</span> Modules</a></summary><ol><li><a href="#sec:sm-modules"><span class="fa-num">8.1</span> Modules</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:sm-overview"></a></p>
+<h2><span class="fa-num">1</span> Overview</h2>
+<p><a id="sec:sm-overview"></a></p>
+<h3><span class="fa-num">1.1</span> Overview</h3>
+<p><a id="prose:sm-intro"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>What this page covers.</strong></p>
+<p>This page explains the modules under <code>Mathlib.Algebra.Group.Submonoid</code>, the part of Mathlib's Algebra library that defines submonoids of a <a href="../../en/mathlib-algebra/index.html#term-monoid">monoid</a> and proves their first properties. It is a companion to the part on <a href="../../en/mathlib-algebra/index.html#sec:01-laws-of-composition-monoids-and-groups-sub">submonoids and subgroups</a> in the <a href="../../en/mathlib-algebra/index.html">Algebra volume</a>, and to the page on <a href="../../en/mathlib-algebra-group-subgroup/index.html">subgroups</a>, which builds on this one.</p>
+<p>Bourbaki introduces stable subsets and the induced law in <em>Algèbre</em>, chap. I, §1, and the identity element in §2 <span class="cite" data-keys="bourbaki-alg bourbaki-algebra-en">[<a href="../../en/bibliography/references/bourbaki-alg/">Bourbaki 1970</a>; <a href="../../en/bibliography/references/bourbaki-algebra-en/">Bourbaki 1989</a>, chap. I, §§1–2]</span>; a submonoid is a stable subset that contains the identity. This page follows the same order: the definition, the submonoid generated by a set, images and inverse images under homomorphisms, products of many elements, and then three constructions that the later theory needs, namely saturation, units and supports. Mathlib states everything for multiplicative monoids and obtains the additive versions, such as <code>AddSubmonoid</code> and <code>AddSubmonoid.multiples</code>, automatically.</p>
+</div>
+<p><a id="prose:sm-reading-order"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>How the modules depend on one another.</strong></p>
+<p><code>Submonoid.Defs</code> is the root; it imports <code>Mathlib.Algebra.Group.Subsemigroup.Defs</code>, because a submonoid is defined as a subsemigroup with one more property. <code>MulAction</code> and <code>Basic</code> build on <code>Defs</code>, and <code>DistribMulAction</code> on <code>MulAction</code>. <code>Operations</code> builds on <code>Basic</code> and <code>MulAction</code>, and <code>MulOpposite</code> on <code>Basic</code>, and <code>Membership</code> on <code>Operations</code> and <code>MulOpposite</code>. <code>BigOperators</code> and <code>Saturation</code> need only <code>Basic</code>, and <code>Finite</code> needs <code>Operations</code>. <code>Pointwise</code> builds on <code>Membership</code>, and <code>Units</code> on <code>Pointwise</code> and on the lattice of subgroups. <code>Support</code> sits on top of <code>Mathlib.Algebra.Group.Subgroup.Pointwise</code>, and <code>Finsupp</code> on the theory of finitely supported functions.</p>
+</div>
+<p><a id="chap:sm-submonoids"></a></p>
+<h2><span class="fa-num">2</span> Submonoids</h2>
+<p><a id="sec:sm-submonoids"></a></p>
+<h3><span class="fa-num">2.1</span> Submonoids</h3>
+<p><a id="prose:sm-def-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Submonoids as bundled structures.</strong></p>
+<p>In Mathlib a submonoid is not a predicate on sets but a structure: a carrier set together with proofs that it is closed under multiplication and contains the identity. The first condition is that of a subsemigroup, so <code>Submonoid.Defs</code> builds submonoids by extending subsemigroups with the second. The ambient type needs only a multiplication and an identity, not associativity.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:sm-submonoid"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-submonoid/assets/#definition" title="Every definición 2.1 in this document">Definición 2.1</a> <strong>Submonoid.</strong> Let <code class="language-math math-inline">M</code> be a monoid. A <dfn class="defterm" id="term-submonoid">submonoid</dfn> of <code class="language-math math-inline">M</code> is a subset <code class="language-math math-inline">S\subseteq M</code> with <code class="language-math math-inline">1\in S</code> such that <code class="language-math math-inline">xy\in S</code> whenever <code class="language-math math-inline">x,y\in S</code>.</p>
+</div>
+<p><a id="prose:sm-def-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Working with membership.</strong></p>
+<p>Because the structure carries its proofs, the submonoids of <code class="language-math math-inline">M</code> form a type, <code>Submonoid M</code>, ordered by inclusion and written with <code class="language-math math-inline">\le</code>. Every submonoid of a monoid is itself a monoid (<code>Submonoid.toMonoid</code>), commutative when <code class="language-math math-inline">M</code> is (<code>Submonoid.toCommMonoid</code>), and <code>Submonoid.subtype</code> is its inclusion homomorphism. The class <code>SubmonoidClass</code> lets the same lemmas apply to every kind of object whose elements form a submonoid, such as subgroups and subsemirings. The module also defines the submonoid on which two homomorphisms agree (<code>MonoidHom.eqLocusM</code>).</p>
+</div>
+<p><a id="chap:sm-generation"></a></p>
+<h2><span class="fa-num">3</span> Generated submonoids</h2>
+<p><a id="sec:sm-lattice"></a></p>
+<h3><span class="fa-num">3.1</span> The lattice of submonoids</h3>
+<p><a id="prose:sm-lat-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Submonoids form a complete lattice.</strong></p>
+<p>Any intersection of submonoids is a submonoid, so the <a href="#term-submonoid">submonoids</a> of <code class="language-math math-inline">M</code>, ordered by inclusion, form a <a href="../../en/mathlib-order/index.html#term-complete-lattice">complete lattice</a>: <code>Submonoid.Basic</code> provides the instance, with <code class="language-math math-inline">\bot=\{1\}</code> at the bottom and <code class="language-math math-inline">M</code> itself at the top. The infimum is the intersection, but the supremum of two submonoids is usually larger than their union, and generation fills the gap.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:sm-closure"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-submonoid/assets/#definition" title="Every definición 3.1 in this document">Definición 3.1</a> <strong>Submonoid generated by a set.</strong> Let <code class="language-math math-inline">M</code> be a monoid and <code class="language-math math-inline">s\subseteq M</code>. The <dfn class="defterm" id="term-generated-submonoid">submonoid generated by</dfn> <code class="language-math math-inline">s</code> is the intersection of all submonoids of <code class="language-math math-inline">M</code> that contain <code class="language-math math-inline">s</code>.</p>
+</div>
+<p><a id="prose:sm-lat-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>The smallest submonoid containing a set.</strong></p>
+<p><code>Submonoid.closure_le</code> gives the defining property: the generated submonoid lies in <code class="language-math math-inline">S</code> exactly when <code class="language-math math-inline">s\subseteq S</code>, so it is the smallest submonoid containing <code class="language-math math-inline">s</code>, and <code>Submonoid.gi</code> packages this as a Galois insertion. Defining the closure as an intersection makes such facts immediate, but to prove that every element of the closure has a property one needs an induction principle whose cases follow the description of the closure as the set of finite products of elements of <code class="language-math math-inline">s</code>.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:sm-closure-induction"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-submonoid/assets/#theorem" title="Every teorema 3.2 in this document">Teorema 3.2</a> <strong>Induction on the generated submonoid.</strong> Let <code class="language-math math-inline">M</code> be a monoid, <code class="language-math math-inline">s\subseteq M</code>, and <code class="language-math math-inline">p</code> a property of elements of the <a href="#term-generated-submonoid">submonoid generated by</a> <code class="language-math math-inline">s</code>. If <code class="language-math math-inline">p</code> holds for every element of <code class="language-math math-inline">s</code> and for <code class="language-math math-inline">1</code>, and is preserved by products, then <code class="language-math math-inline">p</code> holds for every element of the submonoid generated by <code class="language-math math-inline">s</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:sm-closure-induction"></a>
+<span class="fa-block-kind">Demostración</span> The elements satisfying <code class="language-math math-inline">p</code> form a submonoid that contains <code class="language-math math-inline">s</code>, so by the defining property of the closure it contains the submonoid generated by <code class="language-math math-inline">s</code>. In Mathlib this is <code>Submonoid.closure_induction</code>.</p>
+</div>
+<p><a id="prose:sm-lat-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Dense sets.</strong></p>
+<p>When <code class="language-math math-inline">s</code> generates all of <code class="language-math math-inline">M</code> the principle becomes <code>Submonoid.dense_induction</code>, and it gives a convenient way to build homomorphisms: if <code class="language-math math-inline">f(1)=1</code> and <code class="language-math math-inline">f(xy)=f(x)f(y)</code> whenever <code class="language-math math-inline">y\in s</code>, then <code class="language-math math-inline">f</code> is a homomorphism (<code>MonoidHom.ofClosureMEqTopRight</code>, with a left-handed twin). For example, through the additive twin <code>AddMonoidHom.ofClosureMEqTopRight</code>, a map <code class="language-math math-inline">f\colon\mathbb{N}\to A</code> to an additive monoid with <code class="language-math math-inline">f(0)=0</code> and <code class="language-math math-inline">f(x+1)=f(x)+f(1)</code> is additive, because <code class="language-math math-inline">\{1\}</code> generates <code class="language-math math-inline">\mathbb{N}</code> as an additive monoid.</p>
+</div>
+<p><a id="sec:sm-membership"></a></p>
+<h3><span class="fa-num">3.2</span> Membership criteria</h3>
+<p><a id="prose:sm-mem-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Explicit descriptions of generated submonoids.</strong></p>
+<p><code>Submonoid.Membership</code> describes generated submonoids explicitly. Every element of the closure of <code class="language-math math-inline">s</code> is the product of a list of elements of <code class="language-math math-inline">s</code> (<code>Submonoid.exists_list_of_mem_closure</code>); the closure of <code class="language-math math-inline">\{x\}</code> is the set of powers <code class="language-math math-inline">x^n</code> with <code class="language-math math-inline">n\in\mathbb{N}</code> (<code>Submonoid.mem_closure_singleton</code>), which the module also defines directly as <code>Submonoid.powers</code>; and in a commutative monoid the supremum of two submonoids is the set of products <code class="language-math math-inline">yz</code> (<code>Submonoid.mem_sup</code>). Suprema of directed families are simpler still.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:sm-mem-isup-of-directed"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-submonoid/assets/#theorem" title="Every teorema 3.3 in this document">Teorema 3.3</a> <strong>Supremum of a directed family.</strong> Let <code class="language-math math-inline">M</code> be a monoid and <code class="language-math math-inline">(S_i)_{i\in I}</code> a nonempty family of <a href="#term-submonoid">submonoids</a> of <code class="language-math math-inline">M</code> that is directed: any two members are contained in a third. Then <code class="language-math math-inline">x\in\sup_i S_i</code> if and only if <code class="language-math math-inline">x\in S_i</code> for some <code class="language-math math-inline">i</code>, so the supremum is the union.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:sm-mem-isup-of-directed"></a>
+<span class="fa-block-kind">Demostración</span> Each <code class="language-math math-inline">S_i</code> lies in the supremum. Conversely, the union contains <code class="language-math math-inline">1</code> because the family is nonempty, and two of its elements lie in some <code class="language-math math-inline">S_i</code> and <code class="language-math math-inline">S_j</code>, hence in a common <code class="language-math math-inline">S_k</code>, which contains their product; so the union is a submonoid containing every <code class="language-math math-inline">S_i</code>, and it contains the supremum. In Mathlib this is <code>Submonoid.mem_iSup_of_directed</code>.</p>
+</div>
+<p><a id="prose:sm-mem-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Why directedness suffices.</strong></p>
+<p>This is the step behind every argument that builds an object as an increasing union, and <code>Membership</code> states it also for sets of submonoids (<code>Submonoid.mem_sSup_of_directedOn</code>). The same module proves that a submonoid with at most one element is trivial (<code>Submonoid.eq_bot_of_card_le</code>).</p>
+</div>
+<p><a id="chap:sm-operations"></a></p>
+<h2><span class="fa-num">4</span> Homomorphisms and constructions</h2>
+<p><a id="sec:sm-operations"></a></p>
+<h3><span class="fa-num">4.1</span> Images, ranges and products</h3>
+<p><a id="prose:sm-op-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Images and inverse images.</strong></p>
+<p>A <a href="../../en/mathlib-algebra/index.html#term-monoid-hom">homomorphism</a> <code class="language-math math-inline">f\colon M\to N</code> carries submonoids of <code class="language-math math-inline">M</code> to submonoids of <code class="language-math math-inline">N</code> by taking images (<code>Submonoid.map</code>), and submonoids of <code class="language-math math-inline">N</code> back to submonoids of <code class="language-math math-inline">M</code> by taking inverse images (<code>Submonoid.comap</code>). <code>Submonoid.Operations</code> defines both, together with most other constructions on submonoids, and proves that they form an adjoint pair of monotone maps.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:sm-gc-map-comap"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-submonoid/assets/#theorem" title="Every teorema 4.1 in this document">Teorema 4.1</a> <strong>Image and inverse image.</strong> Let <code class="language-math math-inline">f\colon M\to N</code> be a homomorphism of monoids. For every submonoid <code class="language-math math-inline">S</code> of <code class="language-math math-inline">M</code> and every submonoid <code class="language-math math-inline">T</code> of <code class="language-math math-inline">N</code>,</p>
+<pre><code class="language-math math-display">f(S)\le T\iff S\le f^{-1}(T),</code></pre>
+<p>so taking images and taking inverse images form a Galois connection between the submonoids of <code class="language-math math-inline">M</code> and the submonoids of <code class="language-math math-inline">N</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:sm-gc-map-comap"></a>
+<span class="fa-block-kind">Demostración</span> Both sides say that <code class="language-math math-inline">f(x)\in T</code> for every <code class="language-math math-inline">x\in S</code>. In Mathlib this is <code>Submonoid.gc_map_comap</code>.</p>
+</div>
+<p><a id="prose:sm-op-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Ranges, kernels and products.</strong></p>
+<p>The general theory of Galois connections then gives that images preserve joins and inverse images preserve meets; for surjective <code class="language-math math-inline">f</code> the connection is a Galois insertion (<code>Submonoid.giMapComap</code>), and for injective <code class="language-math math-inline">f</code> a Galois coinsertion (<code>Submonoid.gciMapComap</code>). The same module defines the range and the kernel of a homomorphism as submonoids (<code>MonoidHom.mrange</code>, <code>MonoidHom.mker</code>), products of submonoids in <code class="language-math math-inline">M\times N</code> (<code>Submonoid.prod</code>) and in products of monoids (<code>Submonoid.pi</code>), and the inclusion of one submonoid in a larger one (<code>Submonoid.inclusion</code>). <code>Submonoid.Finite</code> shows that for a finite index set the submonoid generated by a product of sets, each containing <code class="language-math math-inline">1</code>, is the product of the generated submonoids (<code>Submonoid.closure_pi</code>).</p>
+</div>
+<p><a id="chap:sm-products"></a></p>
+<h2><span class="fa-num">5</span> Products of many elements</h2>
+<p><a id="sec:sm-products"></a></p>
+<h3><span class="fa-num">5.1</span> Products of many elements</h3>
+<p><a id="prose:sm-prod-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A submonoid is closed under products of two elements, and so, by induction, under products of any finite collection. <code>Submonoid.BigOperators</code> states this for lists in any monoid (<code>Submonoid.list_prod_mem</code>) and for multisets and finite indexed products in a commutative monoid, where the order of the factors does not matter; in any monoid, products of pairwise commuting factors are covered by <code>Submonoid.noncommProd_mem</code>.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:sm-prod-mem"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-submonoid/assets/#theorem" title="Every teorema 5.1 in this document">Teorema 5.1</a> <strong>Finite products in a submonoid.</strong> Let <code class="language-math math-inline">M</code> be a commutative monoid, <code class="language-math math-inline">S</code> a <a href="#term-submonoid">submonoid</a> of <code class="language-math math-inline">M</code>, <code class="language-math math-inline">t</code> a finite set of indices in a type <code class="language-math math-inline">\iota</code> and <code class="language-math math-inline">f\colon\iota\to M</code> a function with <code class="language-math math-inline">f(c)\in S</code> for every <code class="language-math math-inline">c\in t</code>. Then <code class="language-math math-inline">\prod_{c\in t}f(c)\in S</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:sm-prod-mem"></a>
+<span class="fa-block-kind">Demostración</span> By induction on the finite set <code class="language-math math-inline">t</code>: the empty product is <code class="language-math math-inline">1\in S</code>, and adding one element multiplies the product by an element of <code class="language-math math-inline">S</code>. In Mathlib this is <code>Submonoid.prod_mem</code>.</p>
+</div>
+<p><a id="prose:sm-prod-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Generated submonoids of commutative monoids.</strong></p>
+<p>The additive versions say that a sum of elements of an additive submonoid lies in it. Conversely, in a commutative monoid every element of the submonoid generated by a family <code class="language-math math-inline">(f_i)</code> is a finite product <code class="language-math math-inline">\prod_i f_i^{a_i}</code> with natural exponents: <code>Submonoid.Finsupp</code> proves this with the exponents given as a finitely supported function (<code>Submonoid.exists_finsupp_of_mem_closure_range</code>), and with a plain function when the index type is finite.</p>
+</div>
+<p><a id="chap:sm-saturation-units"></a></p>
+<h2><span class="fa-num">6</span> Saturation, units and supports</h2>
+<p><a id="sec:sm-saturation"></a></p>
+<h3><span class="fa-num">6.1</span> Saturated submonoids</h3>
+<p><a id="prose:sm-sat-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Submonoids closed under factors.</strong></p>
+<p>Some submonoids contain, with every product, each of its factors: the units of a commutative monoid, or the elements of a commutative ring outside a prime ideal. One may <a href="../../en/mathlib-ring-theory/index.html#term-localization">localize</a> a commutative ring at any submonoid, but the localization at <code class="language-math math-inline">S</code> is canonically isomorphic to the localization at the saturation of <code class="language-math math-inline">S</code>, so saturated submonoids are natural representatives. <code>Submonoid.Saturation</code> defines the condition and the smallest saturated submonoid containing a given one.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:sm-mul-saturated"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-submonoid/assets/#definition" title="Every definición 6.1 in this document">Definición 6.1</a> <strong>Saturated submonoid.</strong> A <a href="#term-submonoid">submonoid</a> <code class="language-math math-inline">S</code> of <code class="language-math math-inline">M</code> is <dfn class="defterm" id="term-saturated-submonoid">saturated</dfn> if <code class="language-math math-inline">x\in S</code> and <code class="language-math math-inline">y\in S</code> whenever <code class="language-math math-inline">xy\in S</code>.</p>
+</div>
+<p><a id="prose:sm-sat-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>The saturation of a submonoid.</strong></p>
+<p>Saturated submonoids form a complete lattice of their own (<code>SaturatedSubmonoid</code>), and the saturation of <code class="language-math math-inline">S</code> (<code>Submonoid.saturation</code>) is the smallest saturated submonoid containing it, defined as an intersection; <code>Submonoid.gc_saturation</code> makes this a Galois connection. In a commutative monoid the saturation has an explicit description.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:sm-mem-saturation-iff"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-submonoid/assets/#theorem" title="Every teorema 6.2 in this document">Teorema 6.2</a> <strong>Elements of the saturation.</strong> Let <code class="language-math math-inline">M</code> be a commutative monoid and <code class="language-math math-inline">S</code> a submonoid of <code class="language-math math-inline">M</code>. Then <code class="language-math math-inline">x</code> lies in the <a href="#term-saturated-submonoid">saturation</a> of <code class="language-math math-inline">S</code> if and only if <code class="language-math math-inline">xy\in S</code> for some <code class="language-math math-inline">y\in M</code>.</p>
+</div>
+<div class="fa-block fa-block-proof" markdown="1">
+<p><a id="prf:sm-mem-saturation-iff"></a>
+<span class="fa-block-kind">Demostración</span> If <code class="language-math math-inline">xy\in S</code> for some <code class="language-math math-inline">y</code>, then <code class="language-math math-inline">xy</code> lies in the saturation, which is saturated, so <code class="language-math math-inline">x</code> lies in it. Conversely, the set of <code class="language-math math-inline">x</code> with <code class="language-math math-inline">xy\in S</code> for some <code class="language-math math-inline">y</code> contains <code class="language-math math-inline">S</code> (take <code class="language-math math-inline">y=1</code>), is a submonoid and is saturated, both by commutativity, so it contains the saturation. In Mathlib this is <code>Submonoid.mem_saturation_iff</code>.</p>
+</div>
+<p><a id="prose:sm-sat-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Units and supports.</strong></p>
+<p>So the saturation consists of the divisors of elements of <code class="language-math math-inline">S</code>. Two further modules extract subgroups from a submonoid. <code>Submonoid.Units</code> defines <code>Submonoid.units</code>, the subgroup of the group of units <code class="language-math math-inline">M^\times</code> formed by the units <code class="language-math math-inline">u</code> with <code class="language-math math-inline">u</code> and <code class="language-math math-inline">u^{-1}</code> both in <code class="language-math math-inline">S</code>; in the other direction <code>Subgroup.ofUnits</code> turns a subgroup of <code class="language-math math-inline">M^\times</code> into a submonoid of <code class="language-math math-inline">M</code>, and the two maps form a Galois coinsertion (<code>ofUnits_units_gci</code>). For a submonoid <code class="language-math math-inline">S</code> of a group, <code>Submonoid.Support</code> defines the support <code class="language-math math-inline">S\cap S^{-1}</code> (<code>Submonoid.mulSupport</code>), the largest subgroup contained in <code class="language-math math-inline">S</code>, and calls <code class="language-math math-inline">S</code> pointed when its support is trivial; in additive notation these are the positive cones of ordered groups.</p>
+</div>
+<p><a id="chap:sm-more"></a></p>
+<h2><span class="fa-num">7</span> Other modules</h2>
+<p><a id="sec:sm-more"></a></p>
+<h3><span class="fa-num">7.1</span> Other modules</h3>
+<p><a id="prose:sm-more-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>The remaining modules.</strong></p>
+<p><code>Submonoid.MulAction</code> lets a submonoid act wherever the monoid acts, with <code class="language-math math-inline">s\cdot a=(s:M)\cdot a</code>, and <code>Submonoid.DistribMulAction</code> does the same for distributive actions. <code>Submonoid.MulOpposite</code> identifies the submonoids of <code class="language-math math-inline">M</code> with those of the opposite monoid <code class="language-math math-inline">M^{\mathrm{mop}}</code> (<code>Submonoid.opEquiv</code>). <code>Submonoid.Pointwise</code> connects submonoids with the <a href="../../en/mathlib-algebra-group-pointwise/index.html">pointwise operations</a>: a product of subsets of a submonoid lies in it (<code>Submonoid.mul_subset</code>), the supremum <code class="language-math math-inline">H\sqcup K</code> is generated by the product set <code class="language-math math-inline">HK</code> (<code>Submonoid.sup_eq_closure_mul</code>) and equals it in a commutative monoid (<code>Submonoid.coe_sup</code>); in a group, inverting every element gives a submonoid again (<code>Submonoid.inv</code>), and, in the <code>Pointwise</code> scope, a monoid acting on <code class="language-math math-inline">M</code> by monoid endomorphisms (a <code>MulDistribMulAction</code>) acts on its submonoids by taking images (<code>Submonoid.pointwiseMulAction</code>).</p>
+</div>
+<p><a id="chap:sm-modules"></a></p>
+<h2><span class="fa-num">8</span> Modules</h2>
+<p><a id="sec:sm-modules"></a></p>
+<h3><span class="fa-num">8.1</span> Modules</h3>
+<p><a id="prose:sm-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The 14 modules of <code>Mathlib.Algebra.Group.Submonoid</code>, roughly in import order. Each module name links to the part of this page that explains it; the last column links to its rendered Lean source on this site and to Mathlib's documentation.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it contains</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#sec:sm-submonoids"><code>Mathlib.Algebra.Group.Submonoid.Defs</code></a></td>
+<td>Submonoids (<code>Submonoid</code>), <code>SubmonoidClass</code>, the induced monoid structure, the submonoid where two homomorphisms agree.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.Defs/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-more"><code>Mathlib.Algebra.Group.Submonoid.MulAction</code></a></td>
+<td>A submonoid acts wherever the monoid acts.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.MulAction/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/MulAction.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-lattice"><code>Mathlib.Algebra.Group.Submonoid.Basic</code></a></td>
+<td>The complete lattice of submonoids; the generated submonoid (<code>Submonoid.closure</code>) and induction on it; homomorphisms determined on a generating set.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.Basic/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-more"><code>Mathlib.Algebra.Group.Submonoid.DistribMulAction</code></a></td>
+<td>Distributive actions of submonoids.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.DistribMulAction/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/DistribMulAction.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-operations"><code>Mathlib.Algebra.Group.Submonoid.Operations</code></a></td>
+<td>Images and inverse images (<code>Submonoid.gc_map_comap</code>), range and kernel of a homomorphism, products, inclusions.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.Operations/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Operations.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-more"><code>Mathlib.Algebra.Group.Submonoid.MulOpposite</code></a></td>
+<td>Submonoids of the opposite monoid.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.MulOpposite/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/MulOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-membership"><code>Mathlib.Algebra.Group.Submonoid.Membership</code></a></td>
+<td>Directed suprema (<code>Submonoid.mem_iSup_of_directed</code>), the closure of one element (<code>Submonoid.powers</code>), products in a commutative monoid.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.Membership/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Membership.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-products"><code>Mathlib.Algebra.Group.Submonoid.BigOperators</code></a></td>
+<td>Finite products of elements of a submonoid (<code>Submonoid.prod_mem</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.BigOperators/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-operations"><code>Mathlib.Algebra.Group.Submonoid.Finite</code></a></td>
+<td>Submonoids of a finite product of monoids (<code>Submonoid.closure_pi</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.Finite/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-saturation"><code>Mathlib.Algebra.Group.Submonoid.Saturation</code></a></td>
+<td>Saturated submonoids (<code>Submonoid.MulSaturated</code>) and the saturation of a submonoid.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.Saturation/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Saturation.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-more"><code>Mathlib.Algebra.Group.Submonoid.Pointwise</code></a></td>
+<td>Submonoids and pointwise operations on sets; inverses in a group; the pointwise action of a monoid acting by endomorphisms.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.Pointwise/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-saturation"><code>Mathlib.Algebra.Group.Submonoid.Units</code></a></td>
+<td>The subgroup of units of a submonoid (<code>Submonoid.units</code>) and its Galois coinsertion with <code>Subgroup.ofUnits</code>.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.Units/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Units.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-saturation"><code>Mathlib.Algebra.Group.Submonoid.Support</code></a></td>
+<td>The support of a submonoid of a group and pointed submonoids.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.Support/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Support.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sm-products"><code>Mathlib.Algebra.Group.Submonoid.Finsupp</code></a></td>
+<td>Elements of a generated submonoid of a commutative monoid as finite products of powers.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Submonoid.Finsupp/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Submonoid/Finsupp.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>
