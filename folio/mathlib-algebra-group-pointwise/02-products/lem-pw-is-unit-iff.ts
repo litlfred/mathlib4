@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   "label": "lem:pw-is-unit-iff",
-  "title": "Invertible subsets are singletons",
+  "title": "Invertible subsets",
   "uses": [
     "def:pw-set-monoid"
   ],

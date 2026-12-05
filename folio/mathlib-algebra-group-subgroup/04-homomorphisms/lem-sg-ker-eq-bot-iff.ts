@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   "label": "lem:sg-ker-eq-bot-iff",
-  "title": "Injective exactly when the kernel is trivial",
+  "title": "Kernel and injectivity",
   "uses": [
     "def:sg-ker"
   ],

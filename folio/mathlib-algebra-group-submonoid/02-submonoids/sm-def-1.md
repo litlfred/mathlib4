@@ -1,0 +1,1 @@
+In Mathlib a submonoid is not a predicate on sets but a structure: a carrier set together with proofs that it is closed under multiplication and contains the identity. The first condition is that of a subsemigroup, so `Submonoid.Defs` builds submonoids by extending subsemigroups with the second. The ambient type needs only a multiplication and an identity, not associativity.

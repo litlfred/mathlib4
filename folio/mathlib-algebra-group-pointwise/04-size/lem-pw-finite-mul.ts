@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   "label": "lem:pw-finite-mul",
-  "title": "Products of finite sets are finite",
+  "title": "Finiteness of products",
   "uses": [
     "def:pw-set-mul"
   ],

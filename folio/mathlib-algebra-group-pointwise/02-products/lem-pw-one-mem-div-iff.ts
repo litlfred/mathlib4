@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   "label": "lem:pw-one-mem-div-iff",
-  "title": "The identity lies in a quotient of sets",
+  "title": "The identity in a quotient of sets",
   "uses": [
     "def:pw-set-mul"
   ],

@@ -1,0 +1,1 @@
+$G$ has as many elements as the finite nonempty group $H$, so $G$ is finite, and the inclusion of $H$ in $G$ is an injective map between finite sets of the same size, hence a bijection. In Mathlib this is `Subgroup.eq_top_of_card_eq`.

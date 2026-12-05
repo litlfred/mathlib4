@@ -1,0 +1,1 @@
+If the kernel is trivial and $f(x)=f(y)$, then $f(x^{-1}y)=1$, so $x^{-1}y=1$ and $x=y$. Conversely, if $f$ is injective and $x$ lies in the kernel, $f(x)=1=f(1)$ forces $x=1$. In Mathlib this is `MonoidHom.ker_eq_bot_iff`.

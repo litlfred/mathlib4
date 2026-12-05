@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   "label": "lem:pw-card-le-card-mul-left",
-  "title": "A product is at least as large as a factor",
+  "title": "Lower bound for a product",
   "uses": [
     "def:pw-set-mul"
   ],

@@ -2,7 +2,7 @@ import { theorem } from "../../schema/builders";
 
 export default theorem({
   "label": "thm:sg-gc-map-comap",
-  "title": "Image and inverse image are adjoint",
+  "title": "Image and inverse image",
   "uses": [
     "def:sg-subgroup"
   ],

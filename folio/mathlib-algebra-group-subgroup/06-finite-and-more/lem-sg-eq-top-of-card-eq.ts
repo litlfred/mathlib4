@@ -2,7 +2,7 @@ import { lemma } from "../../schema/builders";
 
 export default lemma({
   "label": "lem:sg-eq-top-of-card-eq",
-  "title": "A subgroup as large as the group",
+  "title": "Subgroups of full size",
   "uses": [
     "def:sg-subgroup"
   ],
