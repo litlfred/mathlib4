@@ -1,0 +1,1 @@
+The second root, `Set.Scalar`, does for a scalar multiplication $\alpha\times\beta\to\beta$ what `Set.Basic` does for a multiplication. A single scalar can act on a set, a set of scalars can act on a set, and the additive versions give translation $a+_v s$ and the set of differences $s-_v t$ in an affine space. The first of these is the one met most often.

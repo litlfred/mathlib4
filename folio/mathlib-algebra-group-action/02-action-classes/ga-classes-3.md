@@ -1,0 +1,2 @@
+
+Together with its mirror `inv_smul_smul`, which says $g^{-1}\cdot(g\cdot a)=a$, it shows that $a\mapsto g\cdot a$ has a two-sided inverse. `Group.Action.Basic` turns this into the permutation `MulAction.toPerm g` and into the cancellation law `smul_left_cancel`: from $g\cdot x=g\cdot y$ one may conclude $x=y$. So a group action is the same as a family of permutations of $\alpha$, one for each group element, composed as the group multiplies.

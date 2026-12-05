@@ -1,0 +1,1 @@
+An injective homomorphism identifies $G$ with its range, `MonoidHom.ofInjective`, and a surjective one has range $\top$ (`MonoidHom.range_eq_top_of_surjective`). The isomorphism theorems, which compare a quotient by a kernel with a range, are in `Mathlib.GroupTheory.QuotientGroup`.

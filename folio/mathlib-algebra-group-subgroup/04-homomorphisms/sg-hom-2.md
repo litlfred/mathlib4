@@ -1,0 +1,1 @@
+Mathlib derives the formal consequences from the general theory of Galois connections in the Order library: images preserve joins and inverse images preserve meets, and both are monotone. Two subgroups are attached to every homomorphism. The range $f(G)$ is `MonoidHom.range`, defined in `Subgroup.Ker`; the same module defines the other one.

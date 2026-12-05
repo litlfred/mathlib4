@@ -1,0 +1,1 @@
+Both $a$ and $b$ are multiples of $\gcd(a,b)$, so the subgroup they generate lies among the multiples of $\gcd(a,b)$. Conversely, by Bézout's identity $\gcd(a,b)=xa+yb$ for some integers $x,y$, so it lies in that subgroup, and so do all its multiples. In Mathlib this is `Int.closure_eq_zmultiples`.

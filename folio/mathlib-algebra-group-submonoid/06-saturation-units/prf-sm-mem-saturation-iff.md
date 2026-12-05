@@ -1,0 +1,1 @@
+If $xy\in S$ for some $y$, then $xy$ lies in the saturation, which is saturated, so $x$ lies in it. Conversely, the set of $x$ with $xy\in S$ for some $y$ contains $S$ (take $y=1$), is a submonoid and is saturated, both by commutativity, so it contains the saturation. In Mathlib this is `Submonoid.mem_saturation_iff`.

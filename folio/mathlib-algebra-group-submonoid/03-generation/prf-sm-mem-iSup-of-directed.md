@@ -1,0 +1,1 @@
+Each $S_i$ lies in the supremum. Conversely, the union contains $1$ because the family is nonempty, and two of its elements lie in some $S_i$ and $S_j$, hence in a common $S_k$, which contains their product; so the union is a submonoid containing every $S_i$, and it contains the supremum. In Mathlib this is `Submonoid.mem_iSup_of_directed`.

@@ -1,0 +1,1 @@
+For a subgroup $H$ and an element $g$ the conjugate $gHg^{-1}$ is again a subgroup, of the same size, but it need not equal $H$. The subgroups that are equal to all of their conjugates are singled out by the following definition, which `Subgroup.Defs` states as a condition on single elements.
