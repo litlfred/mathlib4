@@ -1,0 +1,525 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pointwise operations: Mathlib.Algebra.Group.Pointwise</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-algebra-group-pointwise/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-algebra-group-pointwise/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-algebra-group-pointwise/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-algebra-group-pointwise/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-algebra-group-pointwise/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-algebra-group-pointwise/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-algebra-group-pointwise/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-a67nvwq1em.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-a67nvwq1em"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Pointwise operations: Mathlib.Algebra.Group.Pointwise</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Pointwise operations: Mathlib.Algebra.Group.Pointwise</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-algebra-group-pointwise/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-algebra-group-pointwise/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-algebra-group-pointwise/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/mathlib-algebra-group-pointwise/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-algebra-group-pointwise/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-algebra-group-pointwise/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 11 of 32 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-05 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/a1ff9a578d020211388fa95247bcc8a226835ae5"><code>a1ff9a578d</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:pw-overview"><span class="fa-num">1</span> Overview</a></summary><ol><li><a href="#sec:pw-overview"><span class="fa-num">1.1</span> Overview</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:pw-products"><span class="fa-num">2</span> Products of subsets</a></summary><ol><li><a href="#sec:pw-products"><span class="fa-num">2.1</span> The monoid of subsets</a></li><li><a href="#sec:pw-units"><span class="fa-num">2.2</span> Units and quotients</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:pw-scalar"><span class="fa-num">3</span> Scalar operations</a></summary><ol><li><a href="#sec:pw-scalar"><span class="fa-num">3.1</span> Scalar operations</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:pw-size"><span class="fa-num">4</span> Finiteness and size</a></summary><ol><li><a href="#sec:pw-finite"><span class="fa-num">4.1</span> Finiteness</a></li><li><a href="#sec:pw-card"><span class="fa-num">4.2</span> Size of a product</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:pw-unions-products"><span class="fa-num">5</span> Unions and iterated products</a></summary><ol><li><a href="#sec:pw-iterated"><span class="fa-num">5.1</span> Unions and iterated products</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:pw-symmetric-sets"><span class="fa-num">6</span> Symmetric sets and other modules</a></summary><ol><li><a href="#sec:pw-symmetric"><span class="fa-num">6.1</span> Symmetric sets and other modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:pw-modules"><span class="fa-num">7</span> Modules</a></summary><ol><li><a href="#sec:pw-modules"><span class="fa-num">7.1</span> Modules</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:pw-overview"></a></p>
+<h2><span class="fa-num">1</span> Overview</h2>
+<p><a id="sec:pw-overview"></a></p>
+<h3><span class="fa-num">1.1</span> Overview</h3>
+<p><a id="prose:pw-intro"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>What this page covers.</strong></p>
+<p>This page explains the modules under <code>Mathlib.Algebra.Group.Pointwise</code>, the part of Mathlib's Algebra library that multiplies, inverts and scales whole subsets of a <a href="../../en/mathlib-algebra/index.html#term-monoid">monoid</a> or <a href="../../en/mathlib-algebra/index.html#term-group">group</a>. It is a companion to the part on <a href="../../en/mathlib-algebra/index.html#sec:03-actions-pointwise">pointwise operations</a> in the <a href="../../en/mathlib-algebra/index.html">Algebra volume</a>: the volume explains why the subject matters, and this page goes through the library group module by module, saying what each module proves and how the modules build on one another.</p>
+<p>The idea is old. A law of composition on a set <code class="language-math math-inline">E</code> induces one on the set of its subsets, <code class="language-math math-inline">A\cdot B=\{ab : a\in A,\ b\in B\}</code>, and Bourbaki introduces it among the first examples of laws of composition <span class="cite" data-keys="bourbaki-alg bourbaki-algebra-en">[<a href="../../en/bibliography/references/bourbaki-alg/">Bourbaki 1970</a>; <a href="../../en/bibliography/references/bourbaki-algebra-en/">Bourbaki 1989</a>, chap. I, §1]</span>. Cosets <code class="language-math math-inline">gH</code>, products <code class="language-math math-inline">HK</code> of subgroups, and the sumsets <code class="language-math math-inline">A+A</code> of additive combinatorics are all instances. Mathlib writes everything multiplicatively and obtains the additive versions (<code class="language-math math-inline">s+t</code>, <code class="language-math math-inline">-s</code>, <code class="language-math math-inline">s-t</code>) automatically, so each statement below has an additive twin with the same proof.</p>
+<p><strong>Key results.</strong> The pointwise product <a href="#def:pw-set-monoid">makes subsets a monoid</a>; the only <a href="#lem:pw-is-unit-iff">invertible subsets are singletons</a>; a product of finite sets <a href="#thm:pw-card-mul-le">has at most the product of their sizes</a> and, under left cancellation, <a href="#lem:pw-card-le-card-mul-left">at least the size of the right factor</a>.</p>
+</div>
+<p><a id="prose:pw-reading-order"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>How the modules depend on one another.</strong></p>
+<p>The group has two roots, <code>Set.Basic</code> for products, inverses and quotients of subsets and <code>Set.Scalar</code> for scalar operations such as <code class="language-math math-inline">a\cdot s</code> and <code class="language-math math-inline">s\cdot t</code>. <code>Set.Finite</code> and <code>Set.Lattice</code> import both. <code>Set.ListOfFn</code>, <code>Set.BigOperators</code> and <code>Set.Small</code> sit on <code>Set.Basic</code>; <code>Set.SelfInv</code> sits on <code>Set.Lattice</code>; and <code>Set.Card</code> combines <code>Set.Finite</code> with <code>Mathlib.Algebra.Group.Action.Basic</code>, the sibling group explained on the <a href="../../en/mathlib-algebra-group-action/index.html">group actions page</a>. The finite-set side starts at <code>Finset.Basic</code>, which imports <code>Set.Finite</code> and <code>Set.ListOfFn</code>; <code>Finset.Scalar</code> imports <code>Set.Finite</code> directly; and <code>Finset.BigOperators</code>, <code>Finset.Interval</code> and <code>Finset.SelfInv</code> are leaves over <code>Finset.Basic</code>, with <code>Finset.SelfInv</code> also importing <code>Set.SelfInv</code> and <code>Finset.Interval</code> importing the interval lemmas of <code>Mathlib.Algebra.Order.Group.Pointwise.Interval</code>. <code>Finset.Density</code> is the one module that needs the pointwise part of the group-actions page, through <code>Mathlib.Algebra.Group.Action.Pointwise.Finset</code>.</p>
+</div>
+<p><a id="chap:pw-products"></a></p>
+<h2><span class="fa-num">2</span> Products of subsets</h2>
+<p><a id="sec:pw-products"></a></p>
+<h3><span class="fa-num">2.1</span> The monoid of subsets</h3>
+<p><a id="prose:pw-prod-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Multiplying two subsets.</strong></p>
+<p>The basic construction of the library group lives in <code>Set.Basic</code>. Given a type <code class="language-math math-inline">\alpha</code> with a multiplication, two subsets are multiplied by multiplying every element of the first with every element of the second, and collecting the results. Nothing is asked of the multiplication: it need not be associative, have a unit, or be invertible.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:pw-set-mul"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#definition" title="Every definición 2.1 in this document">Definición 2.1</a> <strong>Pointwise product of subsets.</strong> Let <code class="language-math math-inline">\alpha</code> be a type with a multiplication and let <code class="language-math math-inline">s,t\subseteq\alpha</code>. Their <dfn class="defterm" id="term-pointwise-product">pointwise product</dfn> is the subset</p>
+<pre><code class="language-math math-display">s\cdot t=\{x\,y : x\in s,\ y\in t\}\subseteq\alpha .</code></pre>
+</div>
+<p><a id="prose:pw-prod-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>The scope and the monoid structure.</strong></p>
+<p>In Lean the product is the image of <code class="language-math math-inline">s\times t</code> under multiplication (<code>Set.image2</code>), and membership unfolds to <code>Set.mem_mul</code>: <code class="language-math math-inline">a\in s\cdot t</code> exactly when <code class="language-math math-inline">a=xy</code> with <code class="language-math math-inline">x\in s</code> and <code class="language-math math-inline">y\in t</code>. The product is monotone in both arguments (<code>Set.mul_subset_mul</code>). All the pointwise instances are placed in the scope <code>Pointwise</code>, so a file must say <code>open scoped Pointwise</code> before it can write <code class="language-math math-inline">s\cdot t</code> for sets. When the multiplication of <code class="language-math math-inline">\alpha</code> is associative with a unit, the product of subsets inherits both properties, with the singleton <code class="language-math math-inline">\{1\}</code> as unit.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:pw-set-monoid"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#definition" title="Every definición 2.2 in this document">Definición 2.2</a> <strong>The monoid of subsets.</strong> Let <code class="language-math math-inline">\alpha</code> be a monoid. The subsets of <code class="language-math math-inline">\alpha</code> form a monoid under the <a href="#term-pointwise-product">pointwise product</a>, with unit <code class="language-math math-inline">\{1\}</code>.</p>
+</div>
+<p><a id="prose:pw-prod-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Powers and the ambiguity of n • s.</strong></p>
+<p>Associativity is inherited because <code class="language-math math-inline">(st)u</code> and <code class="language-math math-inline">s(tu)</code> both consist of all products <code class="language-math math-inline">xyz</code>; the unit law holds because multiplying by <code class="language-math math-inline">1</code> changes nothing. <code>Set.commMonoid</code> adds commutativity when <code class="language-math math-inline">\alpha</code> is commutative. The monoid structure brings powers: <code class="language-math math-inline">s^n</code> is the set of all products of <code class="language-math math-inline">n</code> elements of <code class="language-math math-inline">s</code>, and <code>Set.pow_mem_pow</code> says that <code class="language-math math-inline">a\in s</code> implies <code class="language-math math-inline">a^n\in s^n</code>. Additively this creates an ambiguity that the module documentation spells out. For <code class="language-math math-inline">n\in\mathbb{N}</code>, the expression <code class="language-math math-inline">n\cdot s</code> can mean scaling every element by <code class="language-math math-inline">n</code> or adding <code class="language-math math-inline">s</code> to itself <code class="language-math math-inline">n</code> times: <code class="language-math math-inline">2\cdot\{1,2\}</code> is <code class="language-math math-inline">\{2,4\}</code> in the first reading and <code class="language-math math-inline">\{2,3,4\}</code> in the second. Mathlib gives priority to the second, repeated addition, because scaling is easy to write out in other ways.</p>
+</div>
+<p><a id="sec:pw-units"></a></p>
+<h3><span class="fa-num">2.2</span> Units and quotients</h3>
+<p><a id="prose:pw-units-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Subsets of a group are not a group.</strong></p>
+<p>When <code class="language-math math-inline">\alpha</code> is a group one might hope that its subsets form a group too, with <code class="language-math math-inline">s^{-1}=\{x^{-1}:x\in s\}</code> as inverse. They do not: for <code class="language-math math-inline">s=\{1,g\}</code> with <code class="language-math math-inline">g\neq1</code>, the product <code class="language-math math-inline">s\cdot s^{-1}=\{1,g,g^{-1}\}</code> is larger than <code class="language-math math-inline">\{1\}</code>. What survives is the structure of a division monoid (<code>Set.divisionMonoid</code>): inversion is involutive and reverses products, <code class="language-math math-inline">(st)^{-1}=t^{-1}s^{-1}</code>. Inside that structure Mathlib determines exactly which subsets do have inverses.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:pw-is-unit-iff"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#lemma" title="Every lema 2.3 in this document">Lema 2.3</a> <strong>Invertible subsets are singletons.</strong> Let <code class="language-math math-inline">\alpha</code> be a division monoid and <code class="language-math math-inline">s\subseteq\alpha</code>. Then <code class="language-math math-inline">s</code> is a unit of the monoid of subsets if and only if <code class="language-math math-inline">s=\{a\}</code> for some unit <code class="language-math math-inline">a</code> of <code class="language-math math-inline">\alpha</code>.</p>
+</div>
+<p><a id="prose:pw-units-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Why only singletons.</strong></p>
+<p>The reason is a counting argument on elements, not on sizes: if <code class="language-math math-inline">st=\{1\}</code> then every product <code class="language-math math-inline">xy</code> with <code class="language-math math-inline">x\in s</code>, <code class="language-math math-inline">y\in t</code> equals <code class="language-math math-inline">1</code>, so each <code class="language-math math-inline">x\in s</code> is the inverse of every <code class="language-math math-inline">y\in t</code>, which forces <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code> to be singletons. In a group every element is a unit, and <code>Set.isUnit_iff_singleton</code> simplifies the statement to <code class="language-math math-inline">s=\{a\}</code>. The same section proves <code>Set.mul_eq_one_iff</code>, describing when <code class="language-math math-inline">st=\{1\}</code>. Quotients <code class="language-math math-inline">s/t=\{xy^{-1}\}</code> come next, and their simplest property detects whether two sets meet.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:pw-one-mem-div-iff"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#lemma" title="Every lema 2.4 in this document">Lema 2.4</a> <strong>The identity lies in a quotient of sets.</strong> Let <code class="language-math math-inline">\alpha</code> be a group and <code class="language-math math-inline">s,t\subseteq\alpha</code>. Then <code class="language-math math-inline">1\in s/t</code> if and only if <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code> are not disjoint.</p>
+</div>
+<p><a id="prose:pw-units-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Quotients and cosets.</strong></p>
+<p>Indeed <code class="language-math math-inline">xy^{-1}=1</code> exactly when <code class="language-math math-inline">x=y</code>, so a witness for <code class="language-math math-inline">1\in s/t</code> is a common point of <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code>. This is the form in which pointwise sets enter group theory: the coset <code class="language-math math-inline">gH</code> is the scaled set <code class="language-math math-inline">g\cdot H</code>, two cosets <code class="language-math math-inline">gH</code> and <code class="language-math math-inline">kH</code> meet exactly when <code class="language-math math-inline">1\in gH(kH)^{-1}=gHk^{-1}</code>, and when <code class="language-math math-inline">K</code> is a normal subgroup the product <code class="language-math math-inline">HK</code> is the subgroup generated by <code class="language-math math-inline">H</code> and <code class="language-math math-inline">K</code> (<code>Subgroup.mul_normal</code>). Those subgroup statements are proved in <code>Mathlib.Algebra.Group.Subgroup.Pointwise</code>, outside this group, on top of the lemmas here.</p>
+</div>
+<p><a id="chap:pw-scalar"></a></p>
+<h2><span class="fa-num">3</span> Scalar operations</h2>
+<p><a id="sec:pw-scalar"></a></p>
+<h3><span class="fa-num">3.1</span> Scalar operations</h3>
+<p><a id="prose:pw-sc-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Scaling and translating subsets.</strong></p>
+<p>The second root, <code>Set.Scalar</code>, does for a scalar multiplication <code class="language-math math-inline">\alpha\times\beta\to\beta</code> what <code>Set.Basic</code> does for a multiplication. A single scalar can act on a set, a set of scalars can act on a set, and the additive versions give translation <code class="language-math math-inline">a+_v s</code> and the set of differences <code class="language-math math-inline">s-_v t</code> in an affine space. The first of these is the one met most often.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:pw-smul-set"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#definition" title="Every definición 3.1 in this document">Definición 3.1</a> <strong>Scaling a subset.</strong> Let <code class="language-math math-inline">\alpha</code> act on <code class="language-math math-inline">\beta</code> by a scalar multiplication, let <code class="language-math math-inline">a\in\alpha</code> and <code class="language-math math-inline">s\subseteq\beta</code>. The <dfn class="defterm" id="term-scaled-subset">scaled subset</dfn> is <code class="language-math math-inline">a\cdot s=\{a\cdot x : x\in s\}\subseteq\beta</code>.</p>
+</div>
+<p><a id="prose:pw-sc-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Sets of scalars.</strong></p>
+<p>Membership is <code>Set.mem_smul_set</code>: <code class="language-math math-inline">x\in a\cdot s</code> exactly when <code class="language-math math-inline">x=a\cdot y</code> for some <code class="language-math math-inline">y\in s</code>. The companion <code>Set.smul</code> lets a set of scalars act, <code class="language-math math-inline">t\cdot s=\{a\cdot x : a\in t,\ x\in s\}</code>, which for <code class="language-math math-inline">\beta=\alpha</code> acting on itself is the <a href="#term-pointwise-product">pointwise product</a> again. This module only defines the operations and proves their algebraic identities; that <code class="language-math math-inline">a\cdot s</code> is an action of <code class="language-math math-inline">\alpha</code> on subsets when the original operation is an action is proved later, in <code>Mathlib.Algebra.Group.Action.Pointwise.Set.Basic</code>, as explained on the <a href="../../en/mathlib-algebra-group-action/index.html#sec:ga-pointwise">group actions page</a>. <code>Finset.Scalar</code> repeats all of this for finite sets.</p>
+</div>
+<p><a id="chap:pw-size"></a></p>
+<h2><span class="fa-num">4</span> Finiteness and size</h2>
+<p><a id="sec:pw-finite"></a></p>
+<h3><span class="fa-num">4.1</span> Finiteness</h3>
+<p><a id="prose:pw-size-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Finite sets stay finite.</strong></p>
+<p>Additive combinatorics measures how much a set grows when it is added to itself, and every such estimate starts from the fact that products of finite sets are finite. <code>Set.Finite</code> proves this for every pointwise operation, using that a product is the image of a finite set of pairs.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:pw-finite-mul"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#lemma" title="Every lema 4.1 in this document">Lema 4.1</a> <strong>Products of finite sets are finite.</strong> Let <code class="language-math math-inline">\alpha</code> be a type with a multiplication and <code class="language-math math-inline">s,t\subseteq\alpha</code>. If <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code> are finite, then <code class="language-math math-inline">s\cdot t</code> is finite.</p>
+</div>
+<p><a id="prose:pw-size-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Finite subsets as their own type.</strong></p>
+<p>The converse fails, since <code class="language-math math-inline">\{0\}\cdot\mathbb{Z}=\{0\}</code> in the integers under multiplication, but when multiplication cancels on both sides it holds as soon as neither set is empty (<code>Set.finite_mul</code>). For counting one wants to work with <a href="../../en/mathlib-data/index.html#term-finset">finite sets</a> as a type of their own, <code>Finset α</code>, whose elements carry their size. <code>Finset.Basic</code> rebuilds the pointwise operations on that type, and <code>Finset.coe_mul</code> checks that they agree with the operations on sets.</p>
+</div>
+<p><a id="sec:pw-card"></a></p>
+<h3><span class="fa-num">4.2</span> Size of a product</h3>
+<p><a id="prose:pw-size-2b"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Counting elements of a product.</strong></p>
+<p>Once finite subsets carry their size, the natural question is how the size of <code class="language-math math-inline">s\cdot t</code> compares with the sizes of <code class="language-math math-inline">s</code> and <code class="language-math math-inline">t</code>. A product of two sets of sizes <code class="language-math math-inline">m</code> and <code class="language-math math-inline">n</code> is made from <code class="language-math math-inline">mn</code> products of elements, some of which may coincide, and that immediately limits how large it can be.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:pw-card-mul-le"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#theorem" title="Every teorema 4.2 in this document">Teorema 4.2</a> <strong>Size of a product of finite sets.</strong> Let <code class="language-math math-inline">\alpha</code> be a type with a multiplication and decidable equality, and let <code class="language-math math-inline">s,t</code> be finite subsets of <code class="language-math math-inline">\alpha</code>. Then</p>
+<pre><code class="language-math math-display">|s\cdot t|\le |s|\,|t| .</code></pre>
+</div>
+<p><a id="prose:pw-size-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>A lower bound needs cancellation.</strong></p>
+<p>The bound holds because <code class="language-math math-inline">s\cdot t</code> is the image of <code class="language-math math-inline">s\times t</code>, and it is attained when all products are distinct, as for <code class="language-math math-inline">\{1,2\}+\{10,20\}</code> in the integers. A lower bound is subtler. Without cancellation a product can collapse to a single element, as <code class="language-math math-inline">\{0\}\cdot t</code> does for multiplication in <code class="language-math math-inline">\mathbb{Z}</code>. With left cancellation, multiplying by one fixed element is injective, and that already gives a bound; with right cancellation the mirror statement <code>Finset.card_le_card_mul_right</code> bounds the left factor.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:pw-card-le-card-mul-left"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#lemma" title="Every lema 4.3 in this document">Lema 4.3</a> <strong>A product is at least as large as a factor.</strong> Let <code class="language-math math-inline">\alpha</code> be a type with a left-cancellative multiplication and decidable equality, and let <code class="language-math math-inline">s,t</code> be finite subsets of <code class="language-math math-inline">\alpha</code> with <code class="language-math math-inline">s</code> nonempty. Then <code class="language-math math-inline">|t|\le|s\cdot t|</code>.</p>
+</div>
+<p><a id="prose:pw-size-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>From here to sumset inequalities.</strong></p>
+<p>Pick <code class="language-math math-inline">a\in s</code>; then <code class="language-math math-inline">a\cdot t\subseteq s\cdot t</code> and <code class="language-math math-inline">y\mapsto ay</code> is injective, so <code class="language-math math-inline">|t|=|a\cdot t|\le|s\cdot t|</code>. The two bounds frame the questions of additive combinatorics, which asks how close to the lower bound <code class="language-math math-inline">|s+s|</code> can be: the <a href="../../en/mathlib-combinatorics/index.html#thm:cauchy-davenport">Cauchy–Davenport theorem</a>, the <a href="../../en/mathlib-combinatorics/index.html#thm:ruzsa-triangle">Ruzsa triangle inequality</a> and the <a href="../../en/mathlib-combinatorics/index.html#thm:pluennecke">Plünnecke–Ruzsa inequality</a> in the Combinatorics volume all start here. <code>Set.Card</code> gives the same upper bound for infinite sets, with <a href="../../en/mathlib-set-theory/index.html#term-cardinal">cardinal numbers</a> (<code>Cardinal.mk_mul_le</code>), and shows that inversion preserves size (<code>Cardinal.mk_inv</code>); <code>Finset.Density</code> shows that inversion and the action of a group element preserve the density of a finite set in a finite type (<code>Finset.dens_inv</code>, <code>Finset.dens_smul_finset</code>).</p>
+</div>
+<p><a id="chap:pw-unions-products"></a></p>
+<h2><span class="fa-num">5</span> Unions and iterated products</h2>
+<p><a id="sec:pw-iterated"></a></p>
+<h3><span class="fa-num">5.1</span> Unions and iterated products</h3>
+<p><a id="prose:pw-lat-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Products distribute over unions.</strong></p>
+<p>Since a product of sets is defined elementwise, it interacts well with set operations that are also defined elementwise. <code>Set.Lattice</code> collects these interactions for indexed unions and intersections, the most useful being that a product of a union is the union of the products.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:pw-iunion-mul"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#lemma" title="Every lema 5.1 in this document">Lema 5.1</a> <strong>Product of a union.</strong> Let <code class="language-math math-inline">\alpha</code> be a type with a multiplication, let <code class="language-math math-inline">(s_i)_{i\in\iota}</code> be a family of subsets of <code class="language-math math-inline">\alpha</code> and <code class="language-math math-inline">t\subseteq\alpha</code>. Then</p>
+<pre><code class="language-math math-display">\Bigl(\bigcup_i s_i\Bigr)\cdot t=\bigcup_i\,(s_i\cdot t).</code></pre>
+</div>
+<p><a id="prose:pw-lat-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Intersections only give an inclusion.</strong></p>
+<p>For intersections only one inclusion holds, <code class="language-math math-inline">\bigl(\bigcap_i s_i\bigr)\cdot t\subseteq\bigcap_i(s_i\cdot t)</code> (<code>Set.iInter_mul_subset</code>), because a point of the right side may be written as a product in a different way for each <code class="language-math math-inline">i</code>. The next modules describe iterated products. <code>Set.ListOfFn</code> describes the product of a list of sets, and in particular gives an explicit description of a power <code class="language-math math-inline">s^n</code> in the <a href="#def:pw-set-monoid">monoid of subsets</a>.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:pw-mem-pow"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#lemma" title="Every lema 5.2 in this document">Lema 5.2</a> <strong>Elements of a power of a set.</strong> Let <code class="language-math math-inline">\alpha</code> be a monoid, <code class="language-math math-inline">s\subseteq\alpha</code> and <code class="language-math math-inline">n\in\mathbb{N}</code>. Then <code class="language-math math-inline">a\in s^n</code> if and only if there are <code class="language-math math-inline">x_0,\dots,x_{n-1}\in s</code> with <code class="language-math math-inline">x_0x_1\cdots x_{n-1}=a</code>.</p>
+</div>
+<p><a id="prose:pw-lat-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Big products of sets.</strong></p>
+<p>For <code class="language-math math-inline">n=0</code> the empty product is <code class="language-math math-inline">1</code>, matching <code class="language-math math-inline">s^0=\{1\}</code>. In Lean the <code class="language-math math-inline">x_i</code> are a function from <code>Fin n</code> to <code class="language-math math-inline">s</code>, and the product is taken over <code>List.ofFn</code> in order, so no commutativity is needed. <code>Set.BigOperators</code> extends this, for a commutative monoid, to products indexed by a finite set (<code>Set.mem_finsetProd</code>), and shows for any monoid that a monoid homomorphism carries the product of a list of sets to the product of their images (<code>Set.image_list_prod</code>). <code>Finset.BigOperators</code> gives the corresponding statements for finite sets, such as <code>Finset.coe_prod</code>.</p>
+</div>
+<p><a id="chap:pw-symmetric-sets"></a></p>
+<h2><span class="fa-num">6</span> Symmetric sets and other modules</h2>
+<p><a id="sec:pw-symmetric"></a></p>
+<h3><span class="fa-num">6.1</span> Symmetric sets and other modules</h3>
+<p><a id="prose:pw-si-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Symmetric sets.</strong></p>
+<p>A set closed under inverses is called symmetric, and symmetric generating sets appear everywhere: Cayley graphs, word metrics on groups and approximate groups all use them. Mathlib names the property <code>IsSelfInv</code>, meaning <code class="language-math math-inline">s^{-1}=s</code>, and <code>Set.SelfInv</code> shows that half of the equality is enough.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:pw-self-inv"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-pointwise/assets/#lemma" title="Every lema 6.1 in this document">Lema 6.1</a> <strong>A set closed under inverses is symmetric.</strong> Let <code class="language-math math-inline">\alpha</code> have an involutive inversion and let <code class="language-math math-inline">s\subseteq\alpha</code>. Then <code class="language-math math-inline">s^{-1}=s</code> if and only if <code class="language-math math-inline">s^{-1}\subseteq s</code>.</p>
+</div>
+<p><a id="prose:pw-si-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Making a set symmetric, and two smaller modules.</strong></p>
+<p>If <code class="language-math math-inline">s^{-1}\subseteq s</code>, inverting both sides gives <code class="language-math math-inline">s\subseteq s^{-1}</code>, because inversion is involutive. Every set lies in a symmetric one, <code class="language-math math-inline">s\cup s^{-1}</code> (<code>Set.isSelfInv_union_inv</code>), and symmetric sets are closed under unions and intersections; <code>Finset.SelfInv</code> repeats this for finite sets. Two short modules finish the group. <code>Set.Small</code> shows that pointwise products of small sets are small, in the universe sense used by set-theoretic constructions (<code>small_mul</code>). <code>Finset.Interval</code> shows how products of intervals behave for a multiplication on a preorder that is monotone in each argument, for instance <code class="language-math math-inline">[a,b]\cdot[c,d]\subseteq[ac,bd]</code> (<code>Finset.Icc_mul_Icc_subset'</code>), and is kept parallel to <code>Mathlib.Algebra.Order.Group.Pointwise.Interval</code>.</p>
+</div>
+<p><a id="chap:pw-modules"></a></p>
+<h2><span class="fa-num">7</span> Modules</h2>
+<p><a id="sec:pw-modules"></a></p>
+<h3><span class="fa-num">7.1</span> Modules</h3>
+<p><a id="prose:pw-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The 15 modules of <code>Mathlib.Algebra.Group.Pointwise</code>, in import order. Each module name links to the part of this page that explains it; the last column links to its rendered Lean source on this site and to Mathlib's documentation.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it contains</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#sec:pw-products"><code>Mathlib.Algebra.Group.Pointwise.Set.Basic</code></a></td>
+<td>Products, inverses and quotients of subsets (<code>Set.mul</code>); the monoid and division-monoid structures; units of the monoid of subsets.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Set.Basic/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-scalar"><code>Mathlib.Algebra.Group.Pointwise.Set.Scalar</code></a></td>
+<td>Scalar operations on subsets: scaling <code class="language-math math-inline">a\cdot s</code> (<code>Set.smulSet</code>), <code class="language-math math-inline">t\cdot s</code>, translation and differences.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Set.Scalar/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Scalar.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-finite"><code>Mathlib.Algebra.Group.Pointwise.Set.Finite</code></a></td>
+<td>Pointwise operations preserve finiteness (<code>Set.Finite.mul</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Set.Finite/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-iterated"><code>Mathlib.Algebra.Group.Pointwise.Set.Lattice</code></a></td>
+<td>Products of indexed unions and intersections (<code>Set.iUnion_mul</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Set.Lattice/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-iterated"><code>Mathlib.Algebra.Group.Pointwise.Set.ListOfFn</code></a></td>
+<td>Products of lists of sets; elements of a power <code class="language-math math-inline">s^n</code> (<code>Set.mem_pow</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Set.ListOfFn/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/ListOfFn.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-iterated"><code>Mathlib.Algebra.Group.Pointwise.Set.BigOperators</code></a></td>
+<td>Products of sets indexed by finite sets; images of products under homomorphisms.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Set.BigOperators/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-symmetric"><code>Mathlib.Algebra.Group.Pointwise.Set.Small</code></a></td>
+<td>Pointwise operations on small sets give small sets (<code>small_mul</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Set.Small/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Small.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-symmetric"><code>Mathlib.Algebra.Group.Pointwise.Set.SelfInv</code></a></td>
+<td>Symmetric sets, <code>IsSelfInv</code> (<code>Set.isSelfInv_iff_inv_subset</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Set.SelfInv/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/SelfInv.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-card"><code>Mathlib.Algebra.Group.Pointwise.Set.Card</code></a></td>
+<td>Cardinal bounds for products and inverses (<code>Cardinal.mk_mul_le</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Set.Card/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Set/Card.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-card"><code>Mathlib.Algebra.Group.Pointwise.Finset.Basic</code></a></td>
+<td>Pointwise operations on finite sets; size bounds (<code>Finset.card_mul_le</code>, <code>Finset.card_le_card_mul_left</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Finset.Basic/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-scalar"><code>Mathlib.Algebra.Group.Pointwise.Finset.Scalar</code></a></td>
+<td>Scalar operations on finite sets (<code>Finset.smulFinset</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Finset.Scalar/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/Scalar.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-iterated"><code>Mathlib.Algebra.Group.Pointwise.Finset.BigOperators</code></a></td>
+<td>Big products of finite sets (<code>Finset.coe_prod</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Finset.BigOperators/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/BigOperators.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-symmetric"><code>Mathlib.Algebra.Group.Pointwise.Finset.Interval</code></a></td>
+<td>Products of intervals in an ordered monoid (<code>Finset.Icc_mul_Icc_subset'</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Finset.Interval/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/Interval.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-symmetric"><code>Mathlib.Algebra.Group.Pointwise.Finset.SelfInv</code></a></td>
+<td>Symmetric finite sets.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Finset.SelfInv/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/SelfInv.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:pw-card"><code>Mathlib.Algebra.Group.Pointwise.Finset.Density</code></a></td>
+<td>Inversion and translation preserve density (<code>Finset.dens_inv</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Pointwise.Finset.Density/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Pointwise/Finset/Density.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>
