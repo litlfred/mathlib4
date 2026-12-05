@@ -1,0 +1,521 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Subgroups: Mathlib.Algebra.Group.Subgroup</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-algebra-group-subgroup/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-algebra-group-subgroup/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-algebra-group-subgroup/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-algebra-group-subgroup/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-algebra-group-subgroup/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-algebra-group-subgroup/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-algebra-group-subgroup/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<meta name="fa-search-post-build" content="true"><meta name="fa-search-document" content="./">
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-i9h7lpwshx.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-i9h7lpwshx"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Subgroups: Mathlib.Algebra.Group.Subgroup</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Subgroups: Mathlib.Algebra.Group.Subgroup</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-algebra-group-subgroup/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-algebra-group-subgroup/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-algebra-group-subgroup/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-algebra-group-subgroup/index.html" hreflang="fr" lang="fr" aria-current="page">français</a></li><li><a href="../../ru/mathlib-algebra-group-subgroup/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-algebra-group-subgroup/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 10 of 31 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-05 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/1d8e1ea001904b5269d35b8df4c6d1d14f94b5d8"><code>1d8e1ea001</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:sg-overview"><span class="fa-num">1</span> Overview</a></summary><ol><li><a href="#sec:sg-overview"><span class="fa-num">1.1</span> Overview</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sg-subgroups"><span class="fa-num">2</span> Subgroups and normal subgroups</a></summary><ol><li><a href="#sec:sg-subgroups"><span class="fa-num">2.1</span> Subgroups</a></li><li><a href="#sec:sg-normal"><span class="fa-num">2.2</span> Normal subgroups</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sg-lattice"><span class="fa-num">3</span> The lattice of subgroups</a></summary><ol><li><a href="#sec:sg-lattice"><span class="fa-num">3.1</span> The lattice of subgroups</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sg-homomorphisms"><span class="fa-num">4</span> Homomorphisms, images and kernels</a></summary><ol><li><a href="#sec:sg-map"><span class="fa-num">4.1</span> Images and inverse images</a></li><li><a href="#sec:sg-ker"><span class="fa-num">4.2</span> Kernels</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sg-zpowers"><span class="fa-num">5</span> Cyclic subgroups</a></summary><ol><li><a href="#sec:sg-zpowers"><span class="fa-num">5.1</span> Cyclic subgroups</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sg-finite-and-more"><span class="fa-num">6</span> Finite subgroups and other modules</a></summary><ol><li><a href="#sec:sg-finite"><span class="fa-num">6.1</span> Finite subgroups</a></li><li><a href="#sec:sg-more"><span class="fa-num">6.2</span> Other modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:sg-modules"><span class="fa-num">7</span> Modules</a></summary><ol><li><a href="#sec:sg-modules"><span class="fa-num">7.1</span> Modules</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:sg-overview"></a></p>
+<h2><span class="fa-num">1</span> Overview</h2>
+<p><a id="sec:sg-overview"></a></p>
+<h3><span class="fa-num">1.1</span> Overview</h3>
+<p><a id="prose:sg-intro"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>What this page covers.</strong></p>
+<p>This page explains the modules under <code>Mathlib.Algebra.Group.Subgroup</code>, the part of Mathlib's Algebra library that defines subgroups of a <a href="../../en/mathlib-algebra/index.html#term-group">group</a> and proves their first properties. It is a companion to the part on <a href="../../en/mathlib-algebra/index.html#sec:01-laws-of-composition-monoids-and-groups-sub">submonoids and subgroups</a> in the <a href="../../en/mathlib-algebra/index.html">Algebra volume</a>. The chapter on <a href="../../en/mathlib-group-theory/index.html#sec:01-submonoids-subgroups-and-generators-subgroups">subgroups and generators</a> of the <a href="../../en/mathlib-group-theory/index.html">Group theory volume</a> tells the mathematical story; this page goes through the library group module by module and says what each module proves.</p>
+<p>A subgroup of <code class="language-math math-inline">G</code> is a subset that is a group under the operations of <code class="language-math math-inline">G</code>. Bourbaki defines it in <em>Algèbre</em> as a stable subset that is a group for the induced law <span class="cite" data-keys="bourbaki-alg bourbaki-algebra-en">[<a href="../../en/bibliography/references/bourbaki-alg/">Bourbaki 1970</a>; <a href="../../en/bibliography/references/bourbaki-algebra-en/">Bourbaki 1989</a>, chap. I, §4]</span>, and the subjects this library group covers follow in the same order there: subgroups generated by a subset, normal subgroups, and the images and inverse images of subgroups under homomorphisms. Mathlib states everything for multiplicative groups and obtains the additive versions, such as <code>AddSubgroup</code> and <code>AddSubgroup.zmultiples</code>, automatically.</p>
+<p><strong>Key results.</strong> A <a href="#def:sg-subgroup">subgroup</a> and a <a href="#def:sg-normal">normal subgroup</a>; <a href="#thm:sg-closure-induction">induction over the subgroup generated by a set</a>; <a href="#thm:sg-gc-map-comap">images and inverse images form a Galois connection</a>; a homomorphism is <a href="#lem:sg-ker-eq-bot-iff">injective exactly when its kernel is trivial</a>; <a href="#thm:sg-closure-eq-zmultiples">Bézout's identity as a statement about subgroups of the integers</a>.</p>
+</div>
+<p><a id="prose:sg-reading-order"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>How the modules depend on one another.</strong></p>
+<p><code>Subgroup.Defs</code> is the root. It imports <code>Mathlib.Algebra.Group.Submonoid.Defs</code>, because a subgroup is defined as a submonoid with one more property. <code>Lattice</code> comes next and also needs the operations on submonoids. <code>Map</code> builds on <code>Lattice</code>, <code>Ker</code> and <code>ZPowers.Basic</code> build on <code>Map</code>, and <code>Basic</code> gathers the results that need kernels and conjugation. <code>Finite</code>, <code>Order</code> and <code>MulOppositeLemmas</code> build on <code>Basic</code>. Three modules attach directly to the early ones: <code>MulOpposite</code> and <code>Even</code> to <code>Defs</code>, and <code>Finsupp</code> to <code>Lattice</code>. <code>Pointwise</code> and <code>ZPowers.Lemmas</code> are leaves that combine several of these with other parts of the library. <code>Actions</code> sits apart from the rest of the group, on top of the submonoid actions and the centre of a group from <code>Mathlib.GroupTheory</code>.</p>
+</div>
+<p><a id="chap:sg-subgroups"></a></p>
+<h2><span class="fa-num">2</span> Subgroups and normal subgroups</h2>
+<p><a id="sec:sg-subgroups"></a></p>
+<h3><span class="fa-num">2.1</span> Subgroups</h3>
+<p><a id="prose:sg-def-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Subgroups as bundled structures.</strong></p>
+<p>In Mathlib a subgroup is not a predicate on sets but a structure: a carrier set together with proofs that it contains the identity, is closed under multiplication and is closed under inverses. The first two conditions are exactly those of a submonoid, so <code>Subgroup.Defs</code> builds subgroups by extending submonoids with the third.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:sg-subgroup"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-subgroup/assets/#definition" title="Every définition 2.1 in this document">Définition 2.1</a> <strong>Subgroup.</strong> Let <code class="language-math math-inline">G</code> be a group. A <a href="../../en/mathlib-group-theory/index.html#term-subgroup">subgroup</a> of <code class="language-math math-inline">G</code> is a subset <code class="language-math math-inline">H\subseteq G</code> with <code class="language-math math-inline">1\in H</code> such that <code class="language-math math-inline">xy\in H</code> and <code class="language-math math-inline">x^{-1}\in H</code> whenever <code class="language-math math-inline">x,y\in H</code>.</p>
+</div>
+<p><a id="prose:sg-def-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Working with membership.</strong></p>
+<p>Because the structure carries its proofs, the subgroups of <code class="language-math math-inline">G</code> form a type, <code>Subgroup G</code>, with an order given by inclusion, and every subgroup is itself a group (<code>Subgroup.toGroup</code>). The lemmas <code>Subgroup.mul_mem</code>, <code>Subgroup.inv_mem</code> and <code>Subgroup.div_mem</code> are the closure properties in usable form, and <code>Subgroup.mul_mem_cancel_left</code> says that when <code class="language-math math-inline">x\in H</code>, the product <code class="language-math math-inline">xy</code> lies in <code class="language-math math-inline">H</code> exactly when <code class="language-math math-inline">y</code> does. The classical one-step test is <code>Subgroup.ofDiv</code>, which builds a subgroup from a nonempty set closed under <code class="language-math math-inline">(x,y)\mapsto xy^{-1}</code>. The class <code>SubgroupClass</code>, with its additive twin <code>AddSubgroupClass</code>, lets the same lemmas apply to other kinds of objects whose elements form a subgroup; subrings, for example, are an <code>AddSubgroupClass</code>. The module ends with the most important special kind of subgroup.</p>
+</div>
+<p><a id="sec:sg-normal"></a></p>
+<h3><span class="fa-num">2.2</span> Normal subgroups</h3>
+<p><a id="prose:sg-def-2b"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Subgroups stable under conjugation.</strong></p>
+<p>For a subgroup <code class="language-math math-inline">H</code> and an element <code class="language-math math-inline">g</code> the conjugate <code class="language-math math-inline">gHg^{-1}</code> is again a subgroup, of the same size, but it need not equal <code class="language-math math-inline">H</code>. The subgroups that are equal to all of their conjugates are singled out by the following definition, which <code>Subgroup.Defs</code> states as a condition on single elements.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:sg-normal"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-subgroup/assets/#definition" title="Every définition 2.2 in this document">Définition 2.2</a> <strong>Normal subgroup.</strong> A subgroup <code class="language-math math-inline">H</code> of a group <code class="language-math math-inline">G</code> is <a href="../../en/mathlib-group-theory/index.html#term-normal-subgroup">normal</a> when <code class="language-math math-inline">gng^{-1}\in H</code> for every <code class="language-math math-inline">n\in H</code> and every <code class="language-math math-inline">g\in G</code>.</p>
+</div>
+<p><a id="prose:sg-def-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Normal subgroups and normalizers.</strong></p>
+<p>Normal subgroups are the kernels of homomorphisms and the subgroups by which one can form a quotient group; quotients themselves are built in <code>Mathlib.GroupTheory.QuotientGroup</code>, narrated in the chapter on <a href="../../en/mathlib-group-theory/index.html#sec:02-cosets-quotients-and-normal-subgroups-quotients">cosets, quotients and normal subgroups</a> of the Group theory volume. In Mathlib <code>Subgroup.Normal</code> is a class, so normality is found by instance search. The same module defines the normalizer of a set <code class="language-math math-inline">S</code>, the subgroup of elements <code class="language-math math-inline">g</code> with <code class="language-math math-inline">n\in S\iff gng^{-1}\in S</code> for all <code class="language-math math-inline">n</code>, and <code>Subgroup.Basic</code> proves that a subgroup is normal exactly when its normalizer is all of <code class="language-math math-inline">G</code> (<code>Subgroup.normalizer_eq_top_iff</code>).</p>
+</div>
+<p><a id="chap:sg-lattice"></a></p>
+<h2><span class="fa-num">3</span> The lattice of subgroups</h2>
+<p><a id="sec:sg-lattice"></a></p>
+<h3><span class="fa-num">3.1</span> The lattice of subgroups</h3>
+<p><a id="prose:sg-lat-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Subgroups form a complete lattice.</strong></p>
+<p>Any intersection of subgroups is a subgroup, so the subgroups of <code class="language-math math-inline">G</code>, ordered by inclusion, form a <a href="../../en/mathlib-order/index.html#term-complete-lattice">complete lattice</a>: <code>Subgroup.Lattice</code> provides the instance, with the trivial subgroup <code class="language-math math-inline">\bot=\{1\}</code> at the bottom and <code class="language-math math-inline">G</code> itself at the top. The infimum is the intersection, while the supremum of two subgroups is usually larger than their union. Generation fills this gap.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:sg-closure"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-subgroup/assets/#definition" title="Every définition 3.1 in this document">Définition 3.1</a> <strong>Subgroup generated by a set.</strong> Let <code class="language-math math-inline">G</code> be a group and <code class="language-math math-inline">k\subseteq G</code>. The <dfn class="defterm" id="term-generated-subgroup">subgroup generated by</dfn> <code class="language-math math-inline">k</code> is the intersection of all subgroups of <code class="language-math math-inline">G</code> that contain <code class="language-math math-inline">k</code>.</p>
+</div>
+<p><a id="prose:sg-lat-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>The smallest subgroup containing a set.</strong></p>
+<p><code>Subgroup.mem_closure</code> unfolds the definition, and <code>Subgroup.closure_le</code> gives its defining property: the generated subgroup lies in <code class="language-math math-inline">K</code> exactly when <code class="language-math math-inline">k\subseteq K</code>. So it is the smallest subgroup containing <code class="language-math math-inline">k</code>, and the supremum <code class="language-math math-inline">H\sqcup K</code> is the subgroup generated by <code class="language-math math-inline">H\cup K</code>. Defining the closure as an intersection makes these facts immediate, but to prove that every element of the closure has some property one needs an induction principle. Its cases follow the description of the generated subgroup as the set of all products of elements of <code class="language-math math-inline">k</code> and their inverses.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:sg-closure-induction"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-subgroup/assets/#theorem" title="Every théorème 3.2 in this document">Théorème 3.2</a> <strong>Induction on the generated subgroup.</strong> Let <code class="language-math math-inline">G</code> be a group, <code class="language-math math-inline">k\subseteq G</code>, and <code class="language-math math-inline">p</code> a property of elements of the <a href="#term-generated-subgroup">subgroup generated by</a> <code class="language-math math-inline">k</code>. If <code class="language-math math-inline">p</code> holds for every element of <code class="language-math math-inline">k</code> and for <code class="language-math math-inline">1</code>, and is preserved by products and by inverses, then <code class="language-math math-inline">p</code> holds for every element of the subgroup generated by <code class="language-math math-inline">k</code>.</p>
+</div>
+<p><a id="prose:sg-lat-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Using the induction principle.</strong></p>
+<p>The proof builds the subgroup of all elements satisfying <code class="language-math math-inline">p</code> and applies the defining property of the closure to it. <code>Subgroup.closure_induction₂</code> is the version for properties of two elements. With these, <code>Lattice</code> describes joins with a normal subgroup: if <code class="language-math math-inline">t</code> is normal, <code class="language-math math-inline">x\in s\sqcup t</code> exactly when <code class="language-math math-inline">x=yz</code> with <code class="language-math math-inline">y\in s</code> and <code class="language-math math-inline">z\in t</code> (<code>Subgroup.mem_sup_of_normal_right</code>). <code>Subgroup.Order</code> shows that in a commutative group the lattice of subgroups is modular, and <code>Subgroup.Finsupp</code> shows that in a commutative group every element of the subgroup generated by a family <code class="language-math math-inline">(f_i)</code> is a finite product <code class="language-math math-inline">\prod_i f_i^{a_i}</code> with integer exponents (<code>Subgroup.exists_finsupp_of_mem_closure_range</code>).</p>
+</div>
+<p><a id="chap:sg-homomorphisms"></a></p>
+<h2><span class="fa-num">4</span> Homomorphisms, images and kernels</h2>
+<p><a id="sec:sg-map"></a></p>
+<h3><span class="fa-num">4.1</span> Images and inverse images</h3>
+<p><a id="prose:sg-hom-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>A <a href="../../en/mathlib-algebra/index.html#term-monoid-hom">homomorphism</a> <code class="language-math math-inline">f\colon G\to N</code> carries subgroups of <code class="language-math math-inline">G</code> to subgroups of <code class="language-math math-inline">N</code> by taking images (<code>Subgroup.map</code>), and subgroups of <code class="language-math math-inline">N</code> back to subgroups of <code class="language-math math-inline">G</code> by taking inverse images (<code>Subgroup.comap</code>). <code>Subgroup.Map</code> defines both and proves that they are related as an adjoint pair of monotone maps.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:sg-gc-map-comap"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-subgroup/assets/#theorem" title="Every théorème 4.1 in this document">Théorème 4.1</a> <strong>Image and inverse image are adjoint.</strong> Let <code class="language-math math-inline">f\colon G\to N</code> be a homomorphism of groups. For every subgroup <code class="language-math math-inline">H</code> of <code class="language-math math-inline">G</code> and every subgroup <code class="language-math math-inline">K</code> of <code class="language-math math-inline">N</code>,</p>
+<pre><code class="language-math math-display">f(H)\le K\iff H\le f^{-1}(K),</code></pre>
+<p>so taking images and taking inverse images form a Galois connection between the subgroups of <code class="language-math math-inline">G</code> and the subgroups of <code class="language-math math-inline">N</code>.</p>
+</div>
+<p><a id="prose:sg-hom-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>What the Galois connection gives.</strong></p>
+<p>Both sides say that <code class="language-math math-inline">f(h)\in K</code> for every <code class="language-math math-inline">h\in H</code>. Mathlib derives the formal consequences from the general theory of Galois connections in the Order library: images preserve joins and inverse images preserve meets, and both are monotone. Two subgroups are attached to every homomorphism. The range <code class="language-math math-inline">f(G)</code> is <code>MonoidHom.range</code>, defined in <code>Subgroup.Ker</code>; the same module defines the other one.</p>
+</div>
+<p><a id="sec:sg-ker"></a></p>
+<h3><span class="fa-num">4.2</span> Kernels</h3>
+<p><a id="prose:sg-hom-2b"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>The elements sent to the identity.</strong></p>
+<p>Besides its range, each homomorphism <code class="language-math math-inline">f</code> has a subgroup on the side of its domain: the set of elements that <code class="language-math math-inline">f</code> sends to the identity. The definition only needs the target to be a monoid (indeed any <code>MulOneClass</code>), since the inverses come from the group <code class="language-math math-inline">G</code>, and <code>Subgroup.Ker</code> states it in that generality.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:sg-ker"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-subgroup/assets/#definition" title="Every définition 4.2 in this document">Définition 4.2</a> <strong>Kernel of a homomorphism.</strong> Let <code class="language-math math-inline">G</code> be a group, <code class="language-math math-inline">M</code> a monoid and <code class="language-math math-inline">f\colon G\to M</code> a homomorphism. The <dfn class="defterm" id="term-kernel-subgroup">kernel</dfn> of <code class="language-math math-inline">f</code> is the subgroup <code class="language-math math-inline">\{x\in G : f(x)=1\}</code> of <code class="language-math math-inline">G</code>.</p>
+</div>
+<p><a id="prose:sg-hom-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Kernels are normal.</strong></p>
+<p>The kernel is closed under inverses because <code class="language-math math-inline">f(x^{-1})f(x)=f(1)=1</code>, so <code class="language-math math-inline">f(x)=1</code> forces <code class="language-math math-inline">f(x^{-1})=1</code>. It is normal, since <code class="language-math math-inline">f(gng^{-1})=f(g)f(n)f(g^{-1})=f(g)f(g^{-1})=f(gg^{-1})=1</code> for <code class="language-math math-inline">n</code> in the kernel, and Mathlib records this as an instance (<code>MonoidHom.normal_ker</code>). The kernel measures how far <code class="language-math math-inline">f</code> is from being injective, and the trivial kernel characterises injectivity exactly.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:sg-ker-eq-bot-iff"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-subgroup/assets/#lemma" title="Every lemme 4.3 in this document">Lemme 4.3</a> <strong>Injective exactly when the kernel is trivial.</strong> Let <code class="language-math math-inline">G</code> be a group, <code class="language-math math-inline">M</code> a monoid and <code class="language-math math-inline">f\colon G\to M</code> a homomorphism. Then the <a href="#term-kernel-subgroup">kernel</a> of <code class="language-math math-inline">f</code> is <code class="language-math math-inline">\{1\}</code> if and only if <code class="language-math math-inline">f</code> is injective.</p>
+</div>
+<p><a id="prose:sg-hom-4"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Injective homomorphisms and their ranges.</strong></p>
+<p>If the kernel is trivial and <code class="language-math math-inline">f(x)=f(y)</code>, then <code class="language-math math-inline">f(x^{-1}y)=1</code>, so <code class="language-math math-inline">x^{-1}y=1</code> and <code class="language-math math-inline">x=y</code>; the converse is immediate because <code class="language-math math-inline">f(1)=1</code>. An injective homomorphism identifies <code class="language-math math-inline">G</code> with its range, <code>MonoidHom.ofInjective</code>, and a surjective one has range <code class="language-math math-inline">\top</code> (<code>MonoidHom.range_eq_top_of_surjective</code>). The isomorphism theorems, which compare a quotient by a kernel with a range, are in <code>Mathlib.GroupTheory.QuotientGroup</code>.</p>
+</div>
+<p><a id="chap:sg-zpowers"></a></p>
+<h2><span class="fa-num">5</span> Cyclic subgroups</h2>
+<p><a id="sec:sg-zpowers"></a></p>
+<h3><span class="fa-num">5.1</span> Cyclic subgroups</h3>
+<p><a id="prose:sg-zp-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Subgroups generated by one element.</strong></p>
+<p>The simplest generated subgroups are those generated by a single element. <code>Subgroup.ZPowers.Basic</code> describes them directly rather than through the closure, as the set of all integer powers of the element, which is easier to compute with.</p>
+<div class="fa-block fa-block-definition" markdown="1">
+</div>
+<p><a id="def:sg-zpowers"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-subgroup/assets/#definition" title="Every définition 5.1 in this document">Définition 5.1</a> <strong>Subgroup of integer powers.</strong> Let <code class="language-math math-inline">G</code> be a group and <code class="language-math math-inline">g\in G</code>. The subgroup of integer powers of <code class="language-math math-inline">g</code> is <code class="language-math math-inline">\{g^n : n\in\mathbb{Z}\}</code>.</p>
+</div>
+<p><a id="prose:sg-zp-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Multiples in an additive group.</strong></p>
+<p>Membership is <code>Subgroup.mem_zpowers_iff</code>, and <code>Subgroup.zpowers_eq_closure</code> identifies this subgroup with the subgroup generated by <code class="language-math math-inline">\{g\}</code>, so it is cyclic. Additively it is <code>AddSubgroup.zmultiples a</code>, the set of integer multiples <code class="language-math math-inline">na</code>. In the integers every subgroup has this form, and <code>ZPowers.Lemmas</code> computes the generator of the subgroup generated by two integers.</p>
+<div class="fa-block fa-block-theorem" markdown="1">
+</div>
+<p><a id="thm:sg-closure-eq-zmultiples"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-subgroup/assets/#theorem" title="Every théorème 5.2 in this document">Théorème 5.2</a> <strong>Subgroup of the integers generated by two elements.</strong> For integers <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code>, the additive subgroup of <code class="language-math math-inline">\mathbb{Z}</code> generated by <code class="language-math math-inline">a</code> and <code class="language-math math-inline">b</code> is the set of integer multiples of <code class="language-math math-inline">\gcd(a,b)</code>.</p>
+</div>
+<p><a id="prose:sg-zp-3"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Bézout's identity.</strong></p>
+<p>This is Bézout's identity in the language of subgroups: every combination <code class="language-math math-inline">xa+yb</code> is a multiple of <code class="language-math math-inline">\gcd(a,b)</code>, and <code class="language-math math-inline">\gcd(a,b)</code> itself is such a combination. <code>Int.closure_eq_zmultiples_finsetGcd</code> extends it to any finite set of integers. The same module shows that the subgroup generated by a finite set is the join of the cyclic subgroups of its elements (<code>Subgroup.finsetSup_zpowers</code>). The structure theory of cyclic groups is in <code>Mathlib.GroupTheory.SpecificGroups.Cyclic</code>.</p>
+</div>
+<p><a id="chap:sg-finite-and-more"></a></p>
+<h2><span class="fa-num">6</span> Finite subgroups and other modules</h2>
+<p><a id="sec:sg-finite"></a></p>
+<h3><span class="fa-num">6.1</span> Finite subgroups</h3>
+<p><a id="prose:sg-fin-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>Counting elements of subgroups.</strong></p>
+<p>For finite groups the size of a subgroup carries information. <code>Subgroup.Finite</code> counts elements with <code>Nat.card</code>, which is defined for every type and equals <code class="language-math math-inline">0</code> for infinite ones, and proves the comparisons that do not need cosets. The most used is that a subgroup with as many elements as the whole group is the whole group.</p>
+<div class="fa-block fa-block-lemma" markdown="1">
+</div>
+<p><a id="lem:sg-eq-top-of-card-eq"></a>
+<a class="fa-block-kind" href="../../en/mathlib-algebra-group-subgroup/assets/#lemma" title="Every lemme 6.1 in this document">Lemme 6.1</a> <strong>A subgroup as large as the group.</strong> Let <code class="language-math math-inline">G</code> be a group and <code class="language-math math-inline">H</code> a finite subgroup of <code class="language-math math-inline">G</code>. If <code class="language-math math-inline">H</code> and <code class="language-math math-inline">G</code> have the same number of elements, then <code class="language-math math-inline">H=G</code>.</p>
+</div>
+<p><a id="prose:sg-fin-2"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>From counting to Lagrange.</strong></p>
+<p>The hypothesis makes <code class="language-math math-inline">G</code> finite too, and an injective map between finite sets of the same size is a bijection. Related lemmas say that a subgroup with one element is trivial (<code>Subgroup.eq_bot_of_card_eq</code>) and that a strictly smaller subgroup has strictly fewer elements (<code>Subgroup.card_lt_of_lt</code>). Divisibility of the order of the group by the order of a subgroup needs cosets, and <a href="../../en/mathlib-group-theory/index.html#thm:lagrange">Lagrange's theorem</a> is proved in the Group theory volume.</p>
+</div>
+<p><a id="sec:sg-more"></a></p>
+<h3><span class="fa-num">6.2</span> Other modules</h3>
+<p><a id="prose:sg-more-1"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p><strong>The remaining modules.</strong></p>
+<p><code>Subgroup.Basic</code> collects further constructions: products of subgroups in a product of groups (<code>Subgroup.prod</code>, <code>Subgroup.pi</code>), characteristic subgroups, which are fixed by every automorphism and therefore normal (<code>Subgroup.Characteristic</code>), and the theory of normalizers. <code>Subgroup.Pointwise</code> connects subgroups with the <a href="../../en/mathlib-algebra-group-pointwise/index.html">pointwise operations</a>: a subgroup is equal to its own set of inverses, translating it by one of its own elements gives it back (<code>Subgroup.smul_coe_set</code>), and, in the <code>Pointwise</code> scope, any monoid acting on <code class="language-math math-inline">G</code> by automorphisms acts on its subgroups (<code>Subgroup.pointwiseMulAction</code>); when <code class="language-math math-inline">N</code> is normal, the product set <code class="language-math math-inline">HN</code> is the subgroup <code class="language-math math-inline">H\sqcup N</code> (<code>Subgroup.mul_normal</code>). <code>Subgroup.MulOpposite</code> and <code>MulOppositeLemmas</code> transport subgroups to the opposite group, where right multiplication becomes left multiplication. <code>Subgroup.Even</code> defines the subgroup of squares of a commutative group (<code>Subgroup.square</code>), <code>Subgroup.Order</code> makes a subgroup of an ordered commutative group an ordered monoid and treats maximal subgroups under the normalizer condition, and <code>Subgroup.Actions</code> lets a subgroup act wherever the group acts.</p>
+</div>
+<p><a id="chap:sg-modules"></a></p>
+<h2><span class="fa-num">7</span> Modules</h2>
+<p><a id="sec:sg-modules"></a></p>
+<h3><span class="fa-num">7.1</span> Modules</h3>
+<p><a id="prose:sg-modules"></a></p>
+<div class="fa-untranslated" lang="en" dir="ltr">
+<p class="fa-untranslated-mark">(untranslated)</p>
+<p>The 15 modules of <code>Mathlib.Algebra.Group.Subgroup</code>, in import order. Each module name links to the part of this page that explains it; the last column links to its rendered Lean source on this site and to Mathlib's documentation.</p>
+<table>
+<thead>
+<tr>
+<th>Module</th>
+<th>What it contains</th>
+<th>Lean</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><a href="#sec:sg-subgroups"><code>Mathlib.Algebra.Group.Subgroup.Defs</code></a></td>
+<td>Subgroups (<code>Subgroup</code>), <code>SubgroupClass</code>, normal subgroups (<code>Subgroup.Normal</code>) and normalizers.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Defs/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Defs.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-more"><code>Mathlib.Algebra.Group.Subgroup.Even</code></a></td>
+<td>The subgroup of squares of a commutative group (<code>Subgroup.square</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Even/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Even.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-lattice"><code>Mathlib.Algebra.Group.Subgroup.Lattice</code></a></td>
+<td>The complete lattice of subgroups; the subgroup generated by a set (<code>Subgroup.closure</code>) and induction on it.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Lattice/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Lattice.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-more"><code>Mathlib.Algebra.Group.Subgroup.MulOpposite</code></a></td>
+<td>Subgroups of the opposite group (<code>Subgroup.op</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.MulOpposite/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/MulOpposite.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-lattice"><code>Mathlib.Algebra.Group.Subgroup.Finsupp</code></a></td>
+<td>Elements of a generated subgroup of a commutative group as finite products of powers.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Finsupp/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Finsupp.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-map"><code>Mathlib.Algebra.Group.Subgroup.Map</code></a></td>
+<td>Images and inverse images of subgroups and their Galois connection (<code>Subgroup.gc_map_comap</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Map/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Map.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-zpowers"><code>Mathlib.Algebra.Group.Subgroup.ZPowers.Basic</code></a></td>
+<td>The subgroup of integer powers of an element (<code>Subgroup.zpowers</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.ZPowers.Basic/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/ZPowers/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-ker"><code>Mathlib.Algebra.Group.Subgroup.Ker</code></a></td>
+<td>Range and kernel of a homomorphism (<code>MonoidHom.ker</code>); injectivity and trivial kernel.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Ker/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Ker.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-more"><code>Mathlib.Algebra.Group.Subgroup.Basic</code></a></td>
+<td>Products of subgroups, characteristic subgroups, normalizers.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Basic/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Basic.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-finite"><code>Mathlib.Algebra.Group.Subgroup.Finite</code></a></td>
+<td>Counting elements of subgroups (<code>Subgroup.eq_top_of_card_eq</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Finite/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Finite.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-lattice"><code>Mathlib.Algebra.Group.Subgroup.Order</code></a></td>
+<td>Modularity of the lattice of subgroups of a commutative group; subgroups of ordered commutative groups; maximal subgroups under the normalizer condition.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Order/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Order.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-more"><code>Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas</code></a></td>
+<td>Further results on subgroups of the opposite group.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.MulOppositeLemmas/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/MulOppositeLemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-zpowers"><code>Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas</code></a></td>
+<td>Generated subgroups of the integers and greatest common divisors (<code>Int.closure_eq_zmultiples</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.ZPowers.Lemmas/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/ZPowers/Lemmas.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-more"><code>Mathlib.Algebra.Group.Subgroup.Pointwise</code></a></td>
+<td>Subgroups and pointwise operations on sets; the pointwise action of automorphisms (<code>Subgroup.pointwiseMulAction</code>); the product with a normal subgroup (<code>Subgroup.mul_normal</code>).</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Pointwise/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Pointwise.html">docs</a></td>
+</tr>
+<tr>
+<td><a href="#sec:sg-more"><code>Mathlib.Algebra.Group.Subgroup.Actions</code></a></td>
+<td>A subgroup acts wherever the group acts.</td>
+<td><a href="../../en/lean/m/Mathlib.Algebra.Group.Subgroup.Actions/">render</a> · <a href="https://leanprover-community.github.io/mathlib4_docs/Mathlib/Algebra/Group/Subgroup/Actions.html">docs</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+
+</main>
+</body>
+</html>
