@@ -1,0 +1,1320 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ring Theory</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-ring-theory/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-ring-theory/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-ring-theory/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-ring-theory/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-ring-theory/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-ring-theory/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-ring-theory/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-eqezucis9m.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-eqezucis9m"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Ring Theory</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
+<style>
+html[data-fa-open] .fa-blk:not([data-filled]), html[data-fa-open] .fa-blk[data-fold] { min-height: 0; }
+html[data-fa-open] .fa-blk[data-below]:not([data-filled]) { min-height: 3rem; }
+html[data-fa-open] .fa-blk:not([data-below])::before { content: none; }
+html[data-fa-open] p:has(+ .fa-blk:not([data-filled])) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
+.fa-unfold { font: inherit; font-size: .85rem; margin: .2rem 0 .8rem; padding: .35rem .8rem; border-radius: .4rem; cursor: pointer; }
+</style>
+<p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
+<noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Ring Theory</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-ring-theory/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-ring-theory/index.html" hreflang="ar" lang="ar" aria-current="page">العربية</a></li><li><a href="../../es/mathlib-ring-theory/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-ring-theory/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-ring-theory/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-ring-theory/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 125 of 308 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-05 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/1fe09c2b02d44c43163b0e47514f830d9f7702d9"><code>1fe09c2b02</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> الصفحات التمهيدية</a></summary><ol><li><a href="#sec:ring-theory-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> مقدمة</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-subrings-ideals-and-quotients"><span class="fa-num">2</span> Subrings, ideals and quotients</a></summary><ol><li><a href="#sec:01-subrings-ideals-and-quotients-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-subrings-ideals-and-quotients-ideals"><span class="fa-num">2.2</span> Ideals, primes and decomposition</a></li><li><a href="#sec:01-subrings-ideals-and-quotients-finiteness"><span class="fa-num">2.3</span> Finiteness conditions</a></li><li><a href="#sec:01-subrings-ideals-and-quotients-spectrum"><span class="fa-num">2.4</span> The spectrum and properties of ring maps</a></li><li><a href="#sec:01-subrings-ideals-and-quotients-noncommutative"><span class="fa-num">2.5</span> Simple and semisimple rings</a></li><li><a href="#sec:01-subrings-ideals-and-quotients-arithmetic"><span class="fa-num">2.6</span> Special rings and arithmetic invariants</a></li><li><a href="#sec:01-subrings-ideals-and-quotients-modules"><span class="fa-num">2.7</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-factorisation"><span class="fa-num">3</span> Factorisation</a></summary><ol><li><a href="#sec:02-factorisation-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-factorisation-pids"><span class="fa-num">3.2</span> Euclidean and principal ideal domains</a></li><li><a href="#sec:02-factorisation-ufds"><span class="fa-num">3.3</span> Unique factorisation</a></li><li><a href="#sec:02-factorisation-modules"><span class="fa-num">3.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-algebras-adjunction-and-towers"><span class="fa-num">4</span> Algebras, adjunction and towers</a></summary><ol><li><a href="#sec:03-algebras-adjunction-and-towers-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-algebras-adjunction-and-towers-adjunction"><span class="fa-num">4.2</span> Adjoining elements</a></li><li><a href="#sec:03-algebras-adjunction-and-towers-algebraic"><span class="fa-num">4.3</span> Algebraic and transcendental elements</a></li><li><a href="#sec:03-algebras-adjunction-and-towers-tensor"><span class="fa-num">4.4</span> Tensor products of algebras</a></li><li><a href="#sec:03-algebras-adjunction-and-towers-modules"><span class="fa-num">4.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-polynomials-and-power-series"><span class="fa-num">5</span> Polynomials and power series</a></summary><ol><li><a href="#sec:04-polynomials-and-power-series-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-polynomials-and-power-series-polynomials"><span class="fa-num">5.2</span> Polynomials in one variable</a></li><li><a href="#sec:04-polynomials-and-power-series-multivariate"><span class="fa-num">5.3</span> Polynomials in several variables</a></li><li><a href="#sec:04-polynomials-and-power-series-power-series"><span class="fa-num">5.4</span> Power series</a></li><li><a href="#sec:04-polynomials-and-power-series-witt"><span class="fa-num">5.5</span> Witt vectors</a></li><li><a href="#sec:04-polynomials-and-power-series-modules"><span class="fa-num">5.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-coalgebras-bialgebras-and-hopf-algebras"><span class="fa-num">6</span> Coalgebras, bialgebras and Hopf algebras</a></summary><ol><li><a href="#sec:05-coalgebras-bialgebras-and-hopf-algebras-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-coalgebras-bialgebras-and-hopf-algebras-coalgebras"><span class="fa-num">6.2</span> Coalgebras</a></li><li><a href="#sec:05-coalgebras-bialgebras-and-hopf-algebras-bialgebras"><span class="fa-num">6.3</span> Bialgebras and Hopf algebras</a></li><li><a href="#sec:05-coalgebras-bialgebras-and-hopf-algebras-modules"><span class="fa-num">6.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-graded-and-filtered-algebras"><span class="fa-num">7</span> Graded and filtered algebras</a></summary><ol><li><a href="#sec:06-graded-and-filtered-algebras-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-graded-and-filtered-algebras-graded"><span class="fa-num">7.2</span> Graded and filtered algebras</a></li><li><a href="#sec:06-graded-and-filtered-algebras-adic"><span class="fa-num">7.3</span> Adic topology and completion</a></li><li><a href="#sec:06-graded-and-filtered-algebras-modules"><span class="fa-num">7.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-flat-modules"><span class="fa-num">8</span> Flat modules</a></summary><ol><li><a href="#sec:07-flat-modules-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-flat-modules-flatness"><span class="fa-num">8.2</span> Flat modules</a></li><li><a href="#sec:07-flat-modules-faithful"><span class="fa-num">8.3</span> Faithful flatness</a></li><li><a href="#sec:07-flat-modules-modules"><span class="fa-num">8.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-localisation"><span class="fa-num">9</span> Localisation</a></summary><ol><li><a href="#sec:08-localisation-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-localisation-localisation"><span class="fa-num">9.2</span> Localisation</a></li><li><a href="#sec:08-localisation-local-rings"><span class="fa-num">9.3</span> Local rings</a></li><li><a href="#sec:08-localisation-local-properties"><span class="fa-num">9.4</span> Local properties</a></li><li><a href="#sec:08-localisation-modules"><span class="fa-num">9.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-integral-extensions"><span class="fa-num">10</span> Integral extensions</a></summary><ol><li><a href="#sec:09-integral-extensions-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-integral-extensions-integrality"><span class="fa-num">10.2</span> Integral elements and integral closure</a></li><li><a href="#sec:09-integral-extensions-nullstellensatz"><span class="fa-num">10.3</span> Noether normalisation and the Nullstellensatz</a></li><li><a href="#sec:09-integral-extensions-modules"><span class="fa-num">10.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-valuations"><span class="fa-num">11</span> Valuations</a></summary><ol><li><a href="#sec:10-valuations-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-valuations-valuations"><span class="fa-num">11.2</span> Valuations and valuation rings</a></li><li><a href="#sec:10-valuations-dvr"><span class="fa-num">11.3</span> Discrete valuation rings</a></li><li><a href="#sec:10-valuations-modules"><span class="fa-num">11.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-divisors-and-dedekind-domains"><span class="fa-num">12</span> Divisors and Dedekind domains</a></summary><ol><li><a href="#sec:11-divisors-and-dedekind-domains-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-divisors-and-dedekind-domains-dedekind"><span class="fa-num">12.2</span> Dedekind domains and fractional ideals</a></li><li><a href="#sec:11-divisors-and-dedekind-domains-ramification"><span class="fa-num">12.3</span> Ramification and inertia</a></li><li><a href="#sec:11-divisors-and-dedekind-domains-modules"><span class="fa-num">12.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:12-dimension"><span class="fa-num">13</span> Dimension</a></summary><ol><li><a href="#sec:12-dimension-overview"><span class="fa-num">13.1</span> Overview</a></li><li><a href="#sec:12-dimension-dimension"><span class="fa-num">13.2</span> Krull dimension</a></li><li><a href="#sec:12-dimension-modules"><span class="fa-num">13.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:13-depth-and-regularity"><span class="fa-num">14</span> Depth and regularity</a></summary><ol><li><a href="#sec:13-depth-and-regularity-overview"><span class="fa-num">14.1</span> Overview</a></li><li><a href="#sec:13-depth-and-regularity-regularity"><span class="fa-num">14.2</span> Regular sequences and regular local rings</a></li><li><a href="#sec:13-depth-and-regularity-modules"><span class="fa-num">14.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:14-derivations-and-differentials"><span class="fa-num">15</span> Derivations and differentials</a></summary><ol><li><a href="#sec:14-derivations-and-differentials-overview"><span class="fa-num">15.1</span> Overview</a></li><li><a href="#sec:14-derivations-and-differentials-differentials"><span class="fa-num">15.2</span> Derivations and Kähler differentials</a></li><li><a href="#sec:14-derivations-and-differentials-modules"><span class="fa-num">15.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:15-tale-smooth-and-unramified-algebras"><span class="fa-num">16</span> Étale, smooth and unramified algebras</a></summary><ol><li><a href="#sec:15-tale-smooth-and-unramified-algebras-overview"><span class="fa-num">16.1</span> Overview</a></li><li><a href="#sec:15-tale-smooth-and-unramified-algebras-presentations"><span class="fa-num">16.2</span> Presentations and the cotangent complex</a></li><li><a href="#sec:15-tale-smooth-and-unramified-algebras-smooth"><span class="fa-num">16.3</span> Smooth algebras</a></li><li><a href="#sec:15-tale-smooth-and-unramified-algebras-etale"><span class="fa-num">16.4</span> Étale and unramified algebras</a></li><li><a href="#sec:15-tale-smooth-and-unramified-algebras-modules"><span class="fa-num">16.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:ring-theory-back-matter"><span class="fa-num">17</span> Open problems and references</a></summary><ol><li><a href="#sec:ring-theory-open-problems"><span class="fa-num">17.1</span> Open problems</a></li><li><a href="#sec:ring-theory-references"><span class="fa-num">17.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:front-matter"></a></p>
+<h2><span class="fa-num">1</span> الصفحات التمهيدية</h2>
+<p><a id="sec:ring-theory-abstract"></a></p>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
+<p><a id="prose:ring-theory-abstract"></a></p>
+<div class="fa-blk" data-blk="prose:ring-theory-abstract"></div>
+<p><a id="sec:introduction"></a></p>
+<h3><span class="fa-num">1.2</span> مقدمة</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-blk" data-blk="prose:introduction"></div>
+<p><a id="chap:01-subrings-ideals-and-quotients"></a></p>
+<h2><span class="fa-num">2</span> Subrings, ideals and quotients</h2>
+<p><a id="sec:01-subrings-ideals-and-quotients-overview"></a></p>
+<h3><span class="fa-num">2.1</span> Overview</h3>
+<p><a id="prose:01-subrings-ideals-and-quotients-overview"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-overview"></div>
+<p><a id="sec:01-subrings-ideals-and-quotients-ideals"></a></p>
+<h3><span class="fa-num">2.2</span> Ideals, primes and decomposition</h3>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-ideals-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-ideals-1"></div>
+<p><a id="def:ideal"></a></p>
+<div class="fa-blk" data-blk="def:ideal"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-ideals-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-ideals-2"></div>
+<p><a id="def:maximal-ideal"></a></p>
+<div class="fa-blk" data-blk="def:maximal-ideal"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-ideals-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-ideals-3"></div>
+<p><a id="def:prime-ideal"></a></p>
+<div class="fa-blk" data-blk="def:prime-ideal"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-ideals-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-ideals-4"></div>
+<p><a id="thm:krull-maximal"></a></p>
+<div class="fa-blk" data-blk="thm:krull-maximal"></div>
+<p><a id="prf:krull-maximal"></a></p>
+<div class="fa-blk" data-blk="prf:krull-maximal"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-ideals-5"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-ideals-5"></div>
+<p><a id="thm:chinese-remainder"></a></p>
+<div class="fa-blk" data-blk="thm:chinese-remainder"></div>
+<p><a id="prf:chinese-remainder"></a></p>
+<div class="fa-blk" data-blk="prf:chinese-remainder"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-ideals-6"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-ideals-6"></div>
+<p><a id="ex:crt-integers"></a></p>
+<div class="fa-blk" data-blk="ex:crt-integers"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-ideals-7"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-ideals-7"></div>
+<p><a id="thm:prime-avoidance"></a></p>
+<div class="fa-blk" data-blk="thm:prime-avoidance"></div>
+<p><a id="prf:prime-avoidance"></a></p>
+<div class="fa-blk" data-blk="prf:prime-avoidance"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-ideals-8"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-ideals-8"></div>
+<p><a id="thm:lasker"></a></p>
+<div class="fa-blk" data-blk="thm:lasker"></div>
+<p><a id="prf:lasker"></a></p>
+<div class="fa-blk" data-blk="prf:lasker"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-ideals-9"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-ideals-9"></div>
+<p><a id="ex:primary-decomposition"></a></p>
+<div class="fa-blk" data-blk="ex:primary-decomposition"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-ideals-10"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-ideals-10"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-guide-ideals"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-guide-ideals"></div>
+<p><a id="sec:01-subrings-ideals-and-quotients-finiteness"></a></p>
+<h3><span class="fa-num">2.3</span> Finiteness conditions</h3>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-finiteness-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-finiteness-1"></div>
+<p><a id="thm:nakayama"></a></p>
+<div class="fa-blk" data-blk="thm:nakayama"></div>
+<p><a id="prf:nakayama"></a></p>
+<div class="fa-blk" data-blk="prf:nakayama"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-finiteness-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-finiteness-2"></div>
+<p><a id="thm:hopkins-levitzki"></a></p>
+<div class="fa-blk" data-blk="thm:hopkins-levitzki"></div>
+<p><a id="prf:hopkins-levitzki"></a></p>
+<div class="fa-blk" data-blk="prf:hopkins-levitzki"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-finiteness-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-finiteness-3"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-guide-finiteness"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-guide-finiteness"></div>
+<p><a id="sec:01-subrings-ideals-and-quotients-spectrum"></a></p>
+<h3><span class="fa-num">2.4</span> The spectrum and properties of ring maps</h3>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-spectrum-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-spectrum-1"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-guide-spectrum"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-guide-spectrum"></div>
+<p><a id="sec:01-subrings-ideals-and-quotients-noncommutative"></a></p>
+<h3><span class="fa-num">2.5</span> Simple and semisimple rings</h3>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-noncommutative-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-noncommutative-1"></div>
+<p><a id="thm:wedderburn-artin"></a></p>
+<div class="fa-blk" data-blk="thm:wedderburn-artin"></div>
+<p><a id="prf:wedderburn-artin"></a></p>
+<div class="fa-blk" data-blk="prf:wedderburn-artin"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-noncommutative-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-noncommutative-2"></div>
+<p><a id="thm:little-wedderburn"></a></p>
+<div class="fa-blk" data-blk="thm:little-wedderburn"></div>
+<p><a id="prf:little-wedderburn"></a></p>
+<div class="fa-blk" data-blk="prf:little-wedderburn"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-noncommutative-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-noncommutative-3"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-guide-noncommutative"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-guide-noncommutative"></div>
+<p><a id="sec:01-subrings-ideals-and-quotients-arithmetic"></a></p>
+<h3><span class="fa-num">2.6</span> Special rings and arithmetic invariants</h3>
+<p><a id="prose:01-subrings-ideals-and-quotients-nar-arithmetic-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-nar-arithmetic-1"></div>
+<p><a id="prose:01-subrings-ideals-and-quotients-guide-arithmetic"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-guide-arithmetic"></div>
+<p><a id="sec:01-subrings-ideals-and-quotients-modules"></a></p>
+<h3><span class="fa-num">2.7</span> Modules</h3>
+<p><a id="prose:01-subrings-ideals-and-quotients-modules"></a></p>
+<div class="fa-blk" data-blk="prose:01-subrings-ideals-and-quotients-modules"></div>
+<p><a id="chap:02-factorisation"></a></p>
+<h2><span class="fa-num">3</span> Factorisation</h2>
+<p><a id="sec:02-factorisation-overview"></a></p>
+<h3><span class="fa-num">3.1</span> Overview</h3>
+<p><a id="prose:02-factorisation-overview"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-overview"></div>
+<p><a id="sec:02-factorisation-pids"></a></p>
+<h3><span class="fa-num">3.2</span> Euclidean and principal ideal domains</h3>
+<p><a id="prose:02-factorisation-nar-pids-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-nar-pids-1"></div>
+<p><a id="thm:euclidean-pid"></a></p>
+<div class="fa-blk" data-blk="thm:euclidean-pid"></div>
+<p><a id="prf:euclidean-pid"></a></p>
+<div class="fa-blk" data-blk="prf:euclidean-pid"></div>
+<p><a id="prose:02-factorisation-nar-pids-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-nar-pids-2"></div>
+<p><a id="ex:gaussian-integers"></a></p>
+<div class="fa-blk" data-blk="ex:gaussian-integers"></div>
+<p><a id="prose:02-factorisation-nar-pids-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-nar-pids-3"></div>
+<p><a id="def:noetherian-ring"></a></p>
+<div class="fa-blk" data-blk="def:noetherian-ring"></div>
+<p><a id="prose:02-factorisation-nar-pids-4"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-nar-pids-4"></div>
+<p><a id="thm:pid-noetherian"></a></p>
+<div class="fa-blk" data-blk="thm:pid-noetherian"></div>
+<p><a id="prf:pid-noetherian"></a></p>
+<div class="fa-blk" data-blk="prf:pid-noetherian"></div>
+<p><a id="prose:02-factorisation-nar-pids-5"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-nar-pids-5"></div>
+<p><a id="prose:02-factorisation-guide-pids"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-guide-pids"></div>
+<p><a id="sec:02-factorisation-ufds"></a></p>
+<h3><span class="fa-num">3.3</span> Unique factorisation</h3>
+<p><a id="prose:02-factorisation-nar-ufds-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-nar-ufds-1"></div>
+<p><a id="thm:pid-ufd"></a></p>
+<div class="fa-blk" data-blk="thm:pid-ufd"></div>
+<p><a id="prf:pid-ufd"></a></p>
+<div class="fa-blk" data-blk="prf:pid-ufd"></div>
+<p><a id="prose:02-factorisation-nar-ufds-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-nar-ufds-2"></div>
+<p><a id="ex:sqrt-minus-five"></a></p>
+<div class="fa-blk" data-blk="ex:sqrt-minus-five"></div>
+<p><a id="prose:02-factorisation-nar-ufds-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-nar-ufds-3"></div>
+<p><a id="prose:02-factorisation-guide-ufds"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-guide-ufds"></div>
+<p><a id="sec:02-factorisation-modules"></a></p>
+<h3><span class="fa-num">3.4</span> Modules</h3>
+<p><a id="prose:02-factorisation-modules"></a></p>
+<div class="fa-blk" data-blk="prose:02-factorisation-modules"></div>
+<p><a id="chap:03-algebras-adjunction-and-towers"></a></p>
+<h2><span class="fa-num">4</span> Algebras, adjunction and towers</h2>
+<p><a id="sec:03-algebras-adjunction-and-towers-overview"></a></p>
+<h3><span class="fa-num">4.1</span> Overview</h3>
+<p><a id="prose:03-algebras-adjunction-and-towers-overview"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-overview"></div>
+<p><a id="sec:03-algebras-adjunction-and-towers-adjunction"></a></p>
+<h3><span class="fa-num">4.2</span> Adjoining elements</h3>
+<p><a id="prose:03-algebras-adjunction-and-towers-nar-adjunction-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-nar-adjunction-1"></div>
+<p><a id="thm:adjoin-singleton"></a></p>
+<div class="fa-blk" data-blk="thm:adjoin-singleton"></div>
+<p><a id="prf:adjoin-singleton"></a></p>
+<div class="fa-blk" data-blk="prf:adjoin-singleton"></div>
+<p><a id="prose:03-algebras-adjunction-and-towers-nar-adjunction-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-nar-adjunction-2"></div>
+<p><a id="ex:adjoin-root"></a></p>
+<div class="fa-blk" data-blk="ex:adjoin-root"></div>
+<p><a id="prose:03-algebras-adjunction-and-towers-nar-adjunction-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-nar-adjunction-3"></div>
+<p><a id="prose:03-algebras-adjunction-and-towers-guide-adjunction"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-guide-adjunction"></div>
+<p><a id="sec:03-algebras-adjunction-and-towers-algebraic"></a></p>
+<h3><span class="fa-num">4.3</span> Algebraic and transcendental elements</h3>
+<p><a id="prose:03-algebras-adjunction-and-towers-nar-algebraic-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-nar-algebraic-1"></div>
+<p><a id="thm:transcendence-basis"></a></p>
+<div class="fa-blk" data-blk="thm:transcendence-basis"></div>
+<p><a id="prf:transcendence-basis"></a></p>
+<div class="fa-blk" data-blk="prf:transcendence-basis"></div>
+<p><a id="prose:03-algebras-adjunction-and-towers-nar-algebraic-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-nar-algebraic-2"></div>
+<p><a id="ex:transcendence-degree"></a></p>
+<div class="fa-blk" data-blk="ex:transcendence-degree"></div>
+<p><a id="prose:03-algebras-adjunction-and-towers-nar-algebraic-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-nar-algebraic-3"></div>
+<p><a id="prose:03-algebras-adjunction-and-towers-guide-algebraic"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-guide-algebraic"></div>
+<p><a id="sec:03-algebras-adjunction-and-towers-tensor"></a></p>
+<h3><span class="fa-num">4.4</span> Tensor products of algebras</h3>
+<p><a id="prose:03-algebras-adjunction-and-towers-nar-tensor-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-nar-tensor-1"></div>
+<p><a id="prose:03-algebras-adjunction-and-towers-guide-tensor"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-guide-tensor"></div>
+<p><a id="sec:03-algebras-adjunction-and-towers-modules"></a></p>
+<h3><span class="fa-num">4.5</span> Modules</h3>
+<p><a id="prose:03-algebras-adjunction-and-towers-modules"></a></p>
+<div class="fa-blk" data-blk="prose:03-algebras-adjunction-and-towers-modules"></div>
+<p><a id="chap:04-polynomials-and-power-series"></a></p>
+<h2><span class="fa-num">5</span> Polynomials and power series</h2>
+<p><a id="sec:04-polynomials-and-power-series-overview"></a></p>
+<h3><span class="fa-num">5.1</span> Overview</h3>
+<p><a id="prose:04-polynomials-and-power-series-overview"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-overview"></div>
+<p><a id="sec:04-polynomials-and-power-series-polynomials"></a></p>
+<h3><span class="fa-num">5.2</span> Polynomials in one variable</h3>
+<p><a id="prose:04-polynomials-and-power-series-nar-polynomials-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-polynomials-1"></div>
+<p><a id="thm:hilbert-basis"></a></p>
+<div class="fa-blk" data-blk="thm:hilbert-basis"></div>
+<p><a id="prf:hilbert-basis"></a></p>
+<div class="fa-blk" data-blk="prf:hilbert-basis"></div>
+<p><a id="prose:04-polynomials-and-power-series-nar-polynomials-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-polynomials-2"></div>
+<p><a id="thm:gauss-ufd"></a></p>
+<div class="fa-blk" data-blk="thm:gauss-ufd"></div>
+<p><a id="prf:gauss-ufd"></a></p>
+<div class="fa-blk" data-blk="prf:gauss-ufd"></div>
+<p><a id="prose:04-polynomials-and-power-series-nar-polynomials-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-polynomials-3"></div>
+<p><a id="thm:eisenstein"></a></p>
+<div class="fa-blk" data-blk="thm:eisenstein"></div>
+<p><a id="prf:eisenstein"></a></p>
+<div class="fa-blk" data-blk="prf:eisenstein"></div>
+<p><a id="prose:04-polynomials-and-power-series-nar-polynomials-4"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-polynomials-4"></div>
+<p><a id="ex:eisenstein"></a></p>
+<div class="fa-blk" data-blk="ex:eisenstein"></div>
+<p><a id="prose:04-polynomials-and-power-series-nar-polynomials-5"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-polynomials-5"></div>
+<p><a id="thm:cyclotomic-irreducible"></a></p>
+<div class="fa-blk" data-blk="thm:cyclotomic-irreducible"></div>
+<p><a id="prf:cyclotomic-irreducible"></a></p>
+<div class="fa-blk" data-blk="prf:cyclotomic-irreducible"></div>
+<p><a id="prose:04-polynomials-and-power-series-nar-polynomials-6"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-polynomials-6"></div>
+<p><a id="prose:04-polynomials-and-power-series-guide-polynomials"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-guide-polynomials"></div>
+<p><a id="sec:04-polynomials-and-power-series-multivariate"></a></p>
+<h3><span class="fa-num">5.3</span> Polynomials in several variables</h3>
+<p><a id="prose:04-polynomials-and-power-series-nar-multivariate-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-multivariate-1"></div>
+<p><a id="thm:symmetric-polynomials"></a></p>
+<div class="fa-blk" data-blk="thm:symmetric-polynomials"></div>
+<p><a id="prf:symmetric-polynomials"></a></p>
+<div class="fa-blk" data-blk="prf:symmetric-polynomials"></div>
+<p><a id="prose:04-polynomials-and-power-series-nar-multivariate-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-multivariate-2"></div>
+<p><a id="ex:newton"></a></p>
+<div class="fa-blk" data-blk="ex:newton"></div>
+<p><a id="prose:04-polynomials-and-power-series-nar-multivariate-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-multivariate-3"></div>
+<p><a id="prose:04-polynomials-and-power-series-guide-multivariate"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-guide-multivariate"></div>
+<p><a id="sec:04-polynomials-and-power-series-power-series"></a></p>
+<h3><span class="fa-num">5.4</span> Power series</h3>
+<p><a id="prose:04-polynomials-and-power-series-nar-power-series-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-power-series-1"></div>
+<p><a id="thm:power-series-units"></a></p>
+<div class="fa-blk" data-blk="thm:power-series-units"></div>
+<p><a id="prf:power-series-units"></a></p>
+<div class="fa-blk" data-blk="prf:power-series-units"></div>
+<p><a id="prose:04-polynomials-and-power-series-nar-power-series-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-power-series-2"></div>
+<p><a id="ex:geometric-series"></a></p>
+<div class="fa-blk" data-blk="ex:geometric-series"></div>
+<p><a id="prose:04-polynomials-and-power-series-nar-power-series-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-power-series-3"></div>
+<p><a id="prose:04-polynomials-and-power-series-guide-power-series"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-guide-power-series"></div>
+<p><a id="sec:04-polynomials-and-power-series-witt"></a></p>
+<h3><span class="fa-num">5.5</span> Witt vectors</h3>
+<p><a id="prose:04-polynomials-and-power-series-nar-witt-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-nar-witt-1"></div>
+<p><a id="prose:04-polynomials-and-power-series-guide-witt"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-guide-witt"></div>
+<p><a id="sec:04-polynomials-and-power-series-modules"></a></p>
+<h3><span class="fa-num">5.6</span> Modules</h3>
+<p><a id="prose:04-polynomials-and-power-series-modules"></a></p>
+<div class="fa-blk" data-blk="prose:04-polynomials-and-power-series-modules"></div>
+<p><a id="chap:05-coalgebras-bialgebras-and-hopf-algebras"></a></p>
+<h2><span class="fa-num">6</span> Coalgebras, bialgebras and Hopf algebras</h2>
+<p><a id="sec:05-coalgebras-bialgebras-and-hopf-algebras-overview"></a></p>
+<h3><span class="fa-num">6.1</span> Overview</h3>
+<p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-overview"></a></p>
+<div class="fa-blk" data-blk="prose:05-coalgebras-bialgebras-and-hopf-algebras-overview"></div>
+<p><a id="sec:05-coalgebras-bialgebras-and-hopf-algebras-coalgebras"></a></p>
+<h3><span class="fa-num">6.2</span> Coalgebras</h3>
+<p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-coalgebras-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-coalgebras-1"></div>
+<p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-guide-coalgebras"></a></p>
+<div class="fa-blk" data-blk="prose:05-coalgebras-bialgebras-and-hopf-algebras-guide-coalgebras"></div>
+<p><a id="sec:05-coalgebras-bialgebras-and-hopf-algebras-bialgebras"></a></p>
+<h3><span class="fa-num">6.3</span> Bialgebras and Hopf algebras</h3>
+<p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-1"></div>
+<p><a id="thm:grouplike-independent"></a></p>
+<div class="fa-blk" data-blk="thm:grouplike-independent"></div>
+<p><a id="prf:grouplike-independent"></a></p>
+<div class="fa-blk" data-blk="prf:grouplike-independent"></div>
+<p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-2"></a></p>
+<div class="fa-blk" data-blk="prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-2"></div>
+<p><a id="thm:grouplike-units"></a></p>
+<div class="fa-blk" data-blk="thm:grouplike-units"></div>
+<p><a id="prf:grouplike-units"></a></p>
+<div class="fa-blk" data-blk="prf:grouplike-units"></div>
+<p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-3"></a></p>
+<div class="fa-blk" data-blk="prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-3"></div>
+<p><a id="ex:group-algebra"></a></p>
+<div class="fa-blk" data-blk="ex:group-algebra"></div>
+<p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-4"></a></p>
+<div class="fa-blk" data-blk="prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-4"></div>
+<p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-guide-bialgebras"></a></p>
+<div class="fa-blk" data-blk="prose:05-coalgebras-bialgebras-and-hopf-algebras-guide-bialgebras"></div>
+<p><a id="sec:05-coalgebras-bialgebras-and-hopf-algebras-modules"></a></p>
+<h3><span class="fa-num">6.4</span> Modules</h3>
+<p><a id="prose:05-coalgebras-bialgebras-and-hopf-algebras-modules"></a></p>
+<div class="fa-blk" data-blk="prose:05-coalgebras-bialgebras-and-hopf-algebras-modules"></div>
+<p><a id="chap:06-graded-and-filtered-algebras"></a></p>
+<h2><span class="fa-num">7</span> Graded and filtered algebras</h2>
+<p><a id="sec:06-graded-and-filtered-algebras-overview"></a></p>
+<h3><span class="fa-num">7.1</span> Overview</h3>
+<p><a id="prose:06-graded-and-filtered-algebras-overview"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-overview"></div>
+<p><a id="sec:06-graded-and-filtered-algebras-graded"></a></p>
+<h3><span class="fa-num">7.2</span> Graded and filtered algebras</h3>
+<p><a id="prose:06-graded-and-filtered-algebras-nar-graded-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-nar-graded-1"></div>
+<p><a id="prose:06-graded-and-filtered-algebras-guide-graded"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-guide-graded"></div>
+<p><a id="sec:06-graded-and-filtered-algebras-adic"></a></p>
+<h3><span class="fa-num">7.3</span> Adic topology and completion</h3>
+<p><a id="prose:06-graded-and-filtered-algebras-nar-adic-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-nar-adic-1"></div>
+<p><a id="thm:artin-rees"></a></p>
+<div class="fa-blk" data-blk="thm:artin-rees"></div>
+<p><a id="prf:artin-rees"></a></p>
+<div class="fa-blk" data-blk="prf:artin-rees"></div>
+<p><a id="prose:06-graded-and-filtered-algebras-nar-adic-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-nar-adic-2"></div>
+<p><a id="thm:krull-intersection"></a></p>
+<div class="fa-blk" data-blk="thm:krull-intersection"></div>
+<p><a id="prf:krull-intersection"></a></p>
+<div class="fa-blk" data-blk="prf:krull-intersection"></div>
+<p><a id="prose:06-graded-and-filtered-algebras-nar-adic-3"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-nar-adic-3"></div>
+<p><a id="ex:krull-intersection"></a></p>
+<div class="fa-blk" data-blk="ex:krull-intersection"></div>
+<p><a id="prose:06-graded-and-filtered-algebras-nar-adic-4"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-nar-adic-4"></div>
+<p><a id="thm:complete-henselian"></a></p>
+<div class="fa-blk" data-blk="thm:complete-henselian"></div>
+<p><a id="prf:complete-henselian"></a></p>
+<div class="fa-blk" data-blk="prf:complete-henselian"></div>
+<p><a id="prose:06-graded-and-filtered-algebras-nar-adic-5"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-nar-adic-5"></div>
+<p><a id="ex:hensel-p-adic"></a></p>
+<div class="fa-blk" data-blk="ex:hensel-p-adic"></div>
+<p><a id="prose:06-graded-and-filtered-algebras-nar-adic-6"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-nar-adic-6"></div>
+<p><a id="prose:06-graded-and-filtered-algebras-guide-adic"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-guide-adic"></div>
+<p><a id="sec:06-graded-and-filtered-algebras-modules"></a></p>
+<h3><span class="fa-num">7.4</span> Modules</h3>
+<p><a id="prose:06-graded-and-filtered-algebras-modules"></a></p>
+<div class="fa-blk" data-blk="prose:06-graded-and-filtered-algebras-modules"></div>
+<p><a id="chap:07-flat-modules"></a></p>
+<h2><span class="fa-num">8</span> Flat modules</h2>
+<p><a id="sec:07-flat-modules-overview"></a></p>
+<h3><span class="fa-num">8.1</span> Overview</h3>
+<p><a id="prose:07-flat-modules-overview"></a></p>
+<div class="fa-blk" data-blk="prose:07-flat-modules-overview"></div>
+<p><a id="sec:07-flat-modules-flatness"></a></p>
+<h3><span class="fa-num">8.2</span> Flat modules</h3>
+<p><a id="prose:07-flat-modules-nar-flatness-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-flat-modules-nar-flatness-1"></div>
+<p><a id="thm:flat-ideal-criterion"></a></p>
+<div class="fa-blk" data-blk="thm:flat-ideal-criterion"></div>
+<p><a id="prf:flat-ideal-criterion"></a></p>
+<div class="fa-blk" data-blk="prf:flat-ideal-criterion"></div>
+<p><a id="prose:07-flat-modules-nar-flatness-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-flat-modules-nar-flatness-2"></div>
+<p><a id="ex:not-flat"></a></p>
+<div class="fa-blk" data-blk="ex:not-flat"></div>
+<p><a id="prose:07-flat-modules-nar-flatness-3"></a></p>
+<div class="fa-blk" data-blk="prose:07-flat-modules-nar-flatness-3"></div>
+<p><a id="thm:localization-flat"></a></p>
+<div class="fa-blk" data-blk="thm:localization-flat"></div>
+<p><a id="prf:localization-flat"></a></p>
+<div class="fa-blk" data-blk="prf:localization-flat"></div>
+<p><a id="prose:07-flat-modules-nar-flatness-4"></a></p>
+<div class="fa-blk" data-blk="prose:07-flat-modules-nar-flatness-4"></div>
+<p><a id="prose:07-flat-modules-guide-flatness"></a></p>
+<div class="fa-blk" data-blk="prose:07-flat-modules-guide-flatness"></div>
+<p><a id="sec:07-flat-modules-faithful"></a></p>
+<h3><span class="fa-num">8.3</span> Faithful flatness</h3>
+<p><a id="prose:07-flat-modules-nar-faithful-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-flat-modules-nar-faithful-1"></div>
+<p><a id="prose:07-flat-modules-guide-faithful"></a></p>
+<div class="fa-blk" data-blk="prose:07-flat-modules-guide-faithful"></div>
+<p><a id="sec:07-flat-modules-modules"></a></p>
+<h3><span class="fa-num">8.4</span> Modules</h3>
+<p><a id="prose:07-flat-modules-modules"></a></p>
+<div class="fa-blk" data-blk="prose:07-flat-modules-modules"></div>
+<p><a id="chap:08-localisation"></a></p>
+<h2><span class="fa-num">9</span> Localisation</h2>
+<p><a id="sec:08-localisation-overview"></a></p>
+<h3><span class="fa-num">9.1</span> Overview</h3>
+<p><a id="prose:08-localisation-overview"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-overview"></div>
+<p><a id="sec:08-localisation-localisation"></a></p>
+<h3><span class="fa-num">9.2</span> Localisation</h3>
+<p><a id="prose:08-localisation-nar-localisation-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-nar-localisation-1"></div>
+<p><a id="def:localization"></a></p>
+<div class="fa-blk" data-blk="def:localization"></div>
+<p><a id="prose:08-localisation-nar-localisation-2"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-nar-localisation-2"></div>
+<p><a id="thm:localization-universal"></a></p>
+<div class="fa-blk" data-blk="thm:localization-universal"></div>
+<p><a id="prf:localization-universal"></a></p>
+<div class="fa-blk" data-blk="prf:localization-universal"></div>
+<p><a id="prose:08-localisation-nar-localisation-3"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-nar-localisation-3"></div>
+<p><a id="thm:primes-of-localization"></a></p>
+<div class="fa-blk" data-blk="thm:primes-of-localization"></div>
+<p><a id="prf:primes-of-localization"></a></p>
+<div class="fa-blk" data-blk="prf:primes-of-localization"></div>
+<p><a id="prose:08-localisation-nar-localisation-4"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-nar-localisation-4"></div>
+<p><a id="ex:z-localizations"></a></p>
+<div class="fa-blk" data-blk="ex:z-localizations"></div>
+<p><a id="prose:08-localisation-nar-localisation-5"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-nar-localisation-5"></div>
+<p><a id="prose:08-localisation-guide-localisation"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-guide-localisation"></div>
+<p><a id="sec:08-localisation-local-rings"></a></p>
+<h3><span class="fa-num">9.3</span> Local rings</h3>
+<p><a id="prose:08-localisation-nar-local-rings-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-nar-local-rings-1"></div>
+<p><a id="prose:08-localisation-guide-local-rings"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-guide-local-rings"></div>
+<p><a id="sec:08-localisation-local-properties"></a></p>
+<h3><span class="fa-num">9.4</span> Local properties</h3>
+<p><a id="prose:08-localisation-nar-local-properties-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-nar-local-properties-1"></div>
+<p><a id="thm:local-zero"></a></p>
+<div class="fa-blk" data-blk="thm:local-zero"></div>
+<p><a id="prf:local-zero"></a></p>
+<div class="fa-blk" data-blk="prf:local-zero"></div>
+<p><a id="prose:08-localisation-nar-local-properties-2"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-nar-local-properties-2"></div>
+<p><a id="prose:08-localisation-guide-local-properties"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-guide-local-properties"></div>
+<p><a id="sec:08-localisation-modules"></a></p>
+<h3><span class="fa-num">9.5</span> Modules</h3>
+<p><a id="prose:08-localisation-modules"></a></p>
+<div class="fa-blk" data-blk="prose:08-localisation-modules"></div>
+<p><a id="chap:09-integral-extensions"></a></p>
+<h2><span class="fa-num">10</span> Integral extensions</h2>
+<p><a id="sec:09-integral-extensions-overview"></a></p>
+<h3><span class="fa-num">10.1</span> Overview</h3>
+<p><a id="prose:09-integral-extensions-overview"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-overview"></div>
+<p><a id="sec:09-integral-extensions-integrality"></a></p>
+<h3><span class="fa-num">10.2</span> Integral elements and integral closure</h3>
+<p><a id="prose:09-integral-extensions-nar-integrality-1"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-nar-integrality-1"></div>
+<p><a id="def:integral-element"></a></p>
+<div class="fa-blk" data-blk="def:integral-element"></div>
+<p><a id="prose:09-integral-extensions-nar-integrality-2"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-nar-integrality-2"></div>
+<p><a id="thm:integral-transitive"></a></p>
+<div class="fa-blk" data-blk="thm:integral-transitive"></div>
+<p><a id="prf:integral-transitive"></a></p>
+<div class="fa-blk" data-blk="prf:integral-transitive"></div>
+<p><a id="prose:09-integral-extensions-nar-integrality-3"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-nar-integrality-3"></div>
+<p><a id="ex:gaussian-integers-integral"></a></p>
+<div class="fa-blk" data-blk="ex:gaussian-integers-integral"></div>
+<p><a id="prose:09-integral-extensions-nar-integrality-4"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-nar-integrality-4"></div>
+<p><a id="thm:lying-over"></a></p>
+<div class="fa-blk" data-blk="thm:lying-over"></div>
+<p><a id="prf:lying-over"></a></p>
+<div class="fa-blk" data-blk="prf:lying-over"></div>
+<p><a id="prose:09-integral-extensions-nar-integrality-5"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-nar-integrality-5"></div>
+<p><a id="prose:09-integral-extensions-guide-integrality"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-guide-integrality"></div>
+<p><a id="sec:09-integral-extensions-nullstellensatz"></a></p>
+<h3><span class="fa-num">10.3</span> Noether normalisation and the Nullstellensatz</h3>
+<p><a id="prose:09-integral-extensions-nar-nullstellensatz-1"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-nar-nullstellensatz-1"></div>
+<p><a id="thm:noether-normalization"></a></p>
+<div class="fa-blk" data-blk="thm:noether-normalization"></div>
+<p><a id="prf:noether-normalization"></a></p>
+<div class="fa-blk" data-blk="prf:noether-normalization"></div>
+<p><a id="prose:09-integral-extensions-nar-nullstellensatz-2"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-nar-nullstellensatz-2"></div>
+<p><a id="thm:nullstellensatz"></a></p>
+<div class="fa-blk" data-blk="thm:nullstellensatz"></div>
+<p><a id="prf:nullstellensatz"></a></p>
+<div class="fa-blk" data-blk="prf:nullstellensatz"></div>
+<p><a id="prose:09-integral-extensions-nar-nullstellensatz-3"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-nar-nullstellensatz-3"></div>
+<p><a id="ex:nullstellensatz"></a></p>
+<div class="fa-blk" data-blk="ex:nullstellensatz"></div>
+<p><a id="prose:09-integral-extensions-nar-nullstellensatz-4"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-nar-nullstellensatz-4"></div>
+<p><a id="prose:09-integral-extensions-guide-nullstellensatz"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-guide-nullstellensatz"></div>
+<p><a id="sec:09-integral-extensions-modules"></a></p>
+<h3><span class="fa-num">10.4</span> Modules</h3>
+<p><a id="prose:09-integral-extensions-modules"></a></p>
+<div class="fa-blk" data-blk="prose:09-integral-extensions-modules"></div>
+<p><a id="chap:10-valuations"></a></p>
+<h2><span class="fa-num">11</span> Valuations</h2>
+<p><a id="sec:10-valuations-overview"></a></p>
+<h3><span class="fa-num">11.1</span> Overview</h3>
+<p><a id="prose:10-valuations-overview"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-overview"></div>
+<p><a id="sec:10-valuations-valuations"></a></p>
+<h3><span class="fa-num">11.2</span> Valuations and valuation rings</h3>
+<p><a id="prose:10-valuations-nar-valuations-1"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-nar-valuations-1"></div>
+<p><a id="def:valuation"></a></p>
+<div class="fa-blk" data-blk="def:valuation"></div>
+<p><a id="prose:10-valuations-nar-valuations-2"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-nar-valuations-2"></div>
+<p><a id="ex:p-adic-valuation"></a></p>
+<div class="fa-blk" data-blk="ex:p-adic-valuation"></div>
+<p><a id="prose:10-valuations-nar-valuations-3"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-nar-valuations-3"></div>
+<p><a id="thm:valuation-ring-total"></a></p>
+<div class="fa-blk" data-blk="thm:valuation-ring-total"></div>
+<p><a id="prf:valuation-ring-total"></a></p>
+<div class="fa-blk" data-blk="prf:valuation-ring-total"></div>
+<p><a id="prose:10-valuations-nar-valuations-4"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-nar-valuations-4"></div>
+<p><a id="ex:non-noetherian-valuation"></a></p>
+<div class="fa-blk" data-blk="ex:non-noetherian-valuation"></div>
+<p><a id="prose:10-valuations-nar-valuations-5"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-nar-valuations-5"></div>
+<p><a id="prose:10-valuations-guide-valuations"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-guide-valuations"></div>
+<p><a id="sec:10-valuations-dvr"></a></p>
+<h3><span class="fa-num">11.3</span> Discrete valuation rings</h3>
+<p><a id="prose:10-valuations-nar-dvr-1"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-nar-dvr-1"></div>
+<p><a id="thm:dvr-tfae"></a></p>
+<div class="fa-blk" data-blk="thm:dvr-tfae"></div>
+<p><a id="prf:dvr-tfae"></a></p>
+<div class="fa-blk" data-blk="prf:dvr-tfae"></div>
+<p><a id="prose:10-valuations-nar-dvr-2"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-nar-dvr-2"></div>
+<p><a id="prose:10-valuations-guide-dvr"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-guide-dvr"></div>
+<p><a id="sec:10-valuations-modules"></a></p>
+<h3><span class="fa-num">11.4</span> Modules</h3>
+<p><a id="prose:10-valuations-modules"></a></p>
+<div class="fa-blk" data-blk="prose:10-valuations-modules"></div>
+<p><a id="chap:11-divisors-and-dedekind-domains"></a></p>
+<h2><span class="fa-num">12</span> Divisors and Dedekind domains</h2>
+<p><a id="sec:11-divisors-and-dedekind-domains-overview"></a></p>
+<h3><span class="fa-num">12.1</span> Overview</h3>
+<p><a id="prose:11-divisors-and-dedekind-domains-overview"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-overview"></div>
+<p><a id="sec:11-divisors-and-dedekind-domains-dedekind"></a></p>
+<h3><span class="fa-num">12.2</span> Dedekind domains and fractional ideals</h3>
+<p><a id="prose:11-divisors-and-dedekind-domains-nar-dedekind-1"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-nar-dedekind-1"></div>
+<p><a id="def:dedekind-domain"></a></p>
+<div class="fa-blk" data-blk="def:dedekind-domain"></div>
+<p><a id="prose:11-divisors-and-dedekind-domains-nar-dedekind-2"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-nar-dedekind-2"></div>
+<p><a id="thm:dedekind-invertible"></a></p>
+<div class="fa-blk" data-blk="thm:dedekind-invertible"></div>
+<p><a id="prf:dedekind-invertible"></a></p>
+<div class="fa-blk" data-blk="prf:dedekind-invertible"></div>
+<p><a id="prose:11-divisors-and-dedekind-domains-nar-dedekind-3"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-nar-dedekind-3"></div>
+<p><a id="thm:ideal-factorisation"></a></p>
+<div class="fa-blk" data-blk="thm:ideal-factorisation"></div>
+<p><a id="prf:ideal-factorisation"></a></p>
+<div class="fa-blk" data-blk="prf:ideal-factorisation"></div>
+<p><a id="prose:11-divisors-and-dedekind-domains-nar-dedekind-4"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-nar-dedekind-4"></div>
+<p><a id="ex:sqrt-minus-five-ideals"></a></p>
+<div class="fa-blk" data-blk="ex:sqrt-minus-five-ideals"></div>
+<p><a id="prose:11-divisors-and-dedekind-domains-nar-dedekind-5"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-nar-dedekind-5"></div>
+<p><a id="prose:11-divisors-and-dedekind-domains-guide-dedekind"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-guide-dedekind"></div>
+<p><a id="sec:11-divisors-and-dedekind-domains-ramification"></a></p>
+<h3><span class="fa-num">12.3</span> Ramification and inertia</h3>
+<p><a id="prose:11-divisors-and-dedekind-domains-nar-ramification-1"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-nar-ramification-1"></div>
+<p><a id="thm:sum-ef"></a></p>
+<div class="fa-blk" data-blk="thm:sum-ef"></div>
+<p><a id="prf:sum-ef"></a></p>
+<div class="fa-blk" data-blk="prf:sum-ef"></div>
+<p><a id="prose:11-divisors-and-dedekind-domains-nar-ramification-2"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-nar-ramification-2"></div>
+<p><a id="ex:gaussian-splitting"></a></p>
+<div class="fa-blk" data-blk="ex:gaussian-splitting"></div>
+<p><a id="prose:11-divisors-and-dedekind-domains-nar-ramification-3"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-nar-ramification-3"></div>
+<p><a id="prose:11-divisors-and-dedekind-domains-guide-ramification"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-guide-ramification"></div>
+<p><a id="sec:11-divisors-and-dedekind-domains-modules"></a></p>
+<h3><span class="fa-num">12.4</span> Modules</h3>
+<p><a id="prose:11-divisors-and-dedekind-domains-modules"></a></p>
+<div class="fa-blk" data-blk="prose:11-divisors-and-dedekind-domains-modules"></div>
+<p><a id="chap:12-dimension"></a></p>
+<h2><span class="fa-num">13</span> Dimension</h2>
+<p><a id="sec:12-dimension-overview"></a></p>
+<h3><span class="fa-num">13.1</span> Overview</h3>
+<p><a id="prose:12-dimension-overview"></a></p>
+<div class="fa-blk" data-blk="prose:12-dimension-overview"></div>
+<p><a id="sec:12-dimension-dimension"></a></p>
+<h3><span class="fa-num">13.2</span> Krull dimension</h3>
+<p><a id="prose:12-dimension-nar-dimension-1"></a></p>
+<div class="fa-blk" data-blk="prose:12-dimension-nar-dimension-1"></div>
+<p><a id="thm:krull-pit"></a></p>
+<div class="fa-blk" data-blk="thm:krull-pit"></div>
+<p><a id="prf:krull-pit"></a></p>
+<div class="fa-blk" data-blk="prf:krull-pit"></div>
+<p><a id="prose:12-dimension-nar-dimension-2"></a></p>
+<div class="fa-blk" data-blk="prose:12-dimension-nar-dimension-2"></div>
+<p><a id="thm:pid-dimension-one"></a></p>
+<div class="fa-blk" data-blk="thm:pid-dimension-one"></div>
+<p><a id="prf:pid-dimension-one"></a></p>
+<div class="fa-blk" data-blk="prf:pid-dimension-one"></div>
+<p><a id="prose:12-dimension-nar-dimension-3"></a></p>
+<div class="fa-blk" data-blk="prose:12-dimension-nar-dimension-3"></div>
+<p><a id="ex:polynomial-dimension"></a></p>
+<div class="fa-blk" data-blk="ex:polynomial-dimension"></div>
+<p><a id="prose:12-dimension-nar-dimension-4"></a></p>
+<div class="fa-blk" data-blk="prose:12-dimension-nar-dimension-4"></div>
+<p><a id="prose:12-dimension-guide-dimension"></a></p>
+<div class="fa-blk" data-blk="prose:12-dimension-guide-dimension"></div>
+<p><a id="sec:12-dimension-modules"></a></p>
+<h3><span class="fa-num">13.3</span> Modules</h3>
+<p><a id="prose:12-dimension-modules"></a></p>
+<div class="fa-blk" data-blk="prose:12-dimension-modules"></div>
+<p><a id="chap:13-depth-and-regularity"></a></p>
+<h2><span class="fa-num">14</span> Depth and regularity</h2>
+<p><a id="sec:13-depth-and-regularity-overview"></a></p>
+<h3><span class="fa-num">14.1</span> Overview</h3>
+<p><a id="prose:13-depth-and-regularity-overview"></a></p>
+<div class="fa-blk" data-blk="prose:13-depth-and-regularity-overview"></div>
+<p><a id="sec:13-depth-and-regularity-regularity"></a></p>
+<h3><span class="fa-num">14.2</span> Regular sequences and regular local rings</h3>
+<p><a id="prose:13-depth-and-regularity-nar-regularity-1"></a></p>
+<div class="fa-blk" data-blk="prose:13-depth-and-regularity-nar-regularity-1"></div>
+<p><a id="thm:regular-sequence-permutation"></a></p>
+<div class="fa-blk" data-blk="thm:regular-sequence-permutation"></div>
+<p><a id="prf:regular-sequence-permutation"></a></p>
+<div class="fa-blk" data-blk="prf:regular-sequence-permutation"></div>
+<p><a id="prose:13-depth-and-regularity-nar-regularity-2"></a></p>
+<div class="fa-blk" data-blk="prose:13-depth-and-regularity-nar-regularity-2"></div>
+<p><a id="ex:regular-sequence"></a></p>
+<div class="fa-blk" data-blk="ex:regular-sequence"></div>
+<p><a id="prose:13-depth-and-regularity-nar-regularity-3"></a></p>
+<div class="fa-blk" data-blk="prose:13-depth-and-regularity-nar-regularity-3"></div>
+<p><a id="thm:pid-regular"></a></p>
+<div class="fa-blk" data-blk="thm:pid-regular"></div>
+<p><a id="prf:pid-regular"></a></p>
+<div class="fa-blk" data-blk="prf:pid-regular"></div>
+<p><a id="prose:13-depth-and-regularity-nar-regularity-4"></a></p>
+<div class="fa-blk" data-blk="prose:13-depth-and-regularity-nar-regularity-4"></div>
+<p><a id="ex:singular-point"></a></p>
+<div class="fa-blk" data-blk="ex:singular-point"></div>
+<p><a id="prose:13-depth-and-regularity-nar-regularity-5"></a></p>
+<div class="fa-blk" data-blk="prose:13-depth-and-regularity-nar-regularity-5"></div>
+<p><a id="prose:13-depth-and-regularity-guide-regularity"></a></p>
+<div class="fa-blk" data-blk="prose:13-depth-and-regularity-guide-regularity"></div>
+<p><a id="sec:13-depth-and-regularity-modules"></a></p>
+<h3><span class="fa-num">14.3</span> Modules</h3>
+<p><a id="prose:13-depth-and-regularity-modules"></a></p>
+<div class="fa-blk" data-blk="prose:13-depth-and-regularity-modules"></div>
+<p><a id="chap:14-derivations-and-differentials"></a></p>
+<h2><span class="fa-num">15</span> Derivations and differentials</h2>
+<p><a id="sec:14-derivations-and-differentials-overview"></a></p>
+<h3><span class="fa-num">15.1</span> Overview</h3>
+<p><a id="prose:14-derivations-and-differentials-overview"></a></p>
+<div class="fa-blk" data-blk="prose:14-derivations-and-differentials-overview"></div>
+<p><a id="sec:14-derivations-and-differentials-differentials"></a></p>
+<h3><span class="fa-num">15.2</span> Derivations and Kähler differentials</h3>
+<p><a id="prose:14-derivations-and-differentials-nar-differentials-1"></a></p>
+<div class="fa-blk" data-blk="prose:14-derivations-and-differentials-nar-differentials-1"></div>
+<p><a id="thm:kaehler-universal"></a></p>
+<div class="fa-blk" data-blk="thm:kaehler-universal"></div>
+<p><a id="prf:kaehler-universal"></a></p>
+<div class="fa-blk" data-blk="prf:kaehler-universal"></div>
+<p><a id="prose:14-derivations-and-differentials-nar-differentials-2"></a></p>
+<div class="fa-blk" data-blk="prose:14-derivations-and-differentials-nar-differentials-2"></div>
+<p><a id="ex:polynomial-differentials"></a></p>
+<div class="fa-blk" data-blk="ex:polynomial-differentials"></div>
+<p><a id="prose:14-derivations-and-differentials-nar-differentials-3"></a></p>
+<div class="fa-blk" data-blk="prose:14-derivations-and-differentials-nar-differentials-3"></div>
+<p><a id="prose:14-derivations-and-differentials-guide-differentials"></a></p>
+<div class="fa-blk" data-blk="prose:14-derivations-and-differentials-guide-differentials"></div>
+<p><a id="sec:14-derivations-and-differentials-modules"></a></p>
+<h3><span class="fa-num">15.3</span> Modules</h3>
+<p><a id="prose:14-derivations-and-differentials-modules"></a></p>
+<div class="fa-blk" data-blk="prose:14-derivations-and-differentials-modules"></div>
+<p><a id="chap:15-tale-smooth-and-unramified-algebras"></a></p>
+<h2><span class="fa-num">16</span> Étale, smooth and unramified algebras</h2>
+<p><a id="sec:15-tale-smooth-and-unramified-algebras-overview"></a></p>
+<h3><span class="fa-num">16.1</span> Overview</h3>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-overview"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-overview"></div>
+<p><a id="sec:15-tale-smooth-and-unramified-algebras-presentations"></a></p>
+<h3><span class="fa-num">16.2</span> Presentations and the cotangent complex</h3>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-nar-presentations-1"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-nar-presentations-1"></div>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-guide-presentations"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-guide-presentations"></div>
+<p><a id="sec:15-tale-smooth-and-unramified-algebras-smooth"></a></p>
+<h3><span class="fa-num">16.3</span> Smooth algebras</h3>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-nar-smooth-1"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-nar-smooth-1"></div>
+<p><a id="thm:smooth-flat"></a></p>
+<div class="fa-blk" data-blk="thm:smooth-flat"></div>
+<p><a id="prf:smooth-flat"></a></p>
+<div class="fa-blk" data-blk="prf:smooth-flat"></div>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-nar-smooth-2"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-nar-smooth-2"></div>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-guide-smooth"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-guide-smooth"></div>
+<p><a id="sec:15-tale-smooth-and-unramified-algebras-etale"></a></p>
+<h3><span class="fa-num">16.4</span> Étale and unramified algebras</h3>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-nar-etale-1"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-nar-etale-1"></div>
+<p><a id="thm:etale-smooth-unramified"></a></p>
+<div class="fa-blk" data-blk="thm:etale-smooth-unramified"></div>
+<p><a id="prf:etale-smooth-unramified"></a></p>
+<div class="fa-blk" data-blk="prf:etale-smooth-unramified"></div>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-nar-etale-2"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-nar-etale-2"></div>
+<p><a id="thm:etale-field"></a></p>
+<div class="fa-blk" data-blk="thm:etale-field"></div>
+<p><a id="prf:etale-field"></a></p>
+<div class="fa-blk" data-blk="prf:etale-field"></div>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-nar-etale-3"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-nar-etale-3"></div>
+<p><a id="ex:etale-algebra"></a></p>
+<div class="fa-blk" data-blk="ex:etale-algebra"></div>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-nar-etale-4"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-nar-etale-4"></div>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-guide-etale"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-guide-etale"></div>
+<p><a id="sec:15-tale-smooth-and-unramified-algebras-modules"></a></p>
+<h3><span class="fa-num">16.5</span> Modules</h3>
+<p><a id="prose:15-tale-smooth-and-unramified-algebras-modules"></a></p>
+<div class="fa-blk" data-blk="prose:15-tale-smooth-and-unramified-algebras-modules"></div>
+<p><a id="chap:ring-theory-back-matter"></a></p>
+<h2><span class="fa-num">17</span> Open problems and references</h2>
+<p><a id="sec:ring-theory-open-problems"></a></p>
+<h3><span class="fa-num">17.1</span> Open problems</h3>
+<p><a id="prose:ring-theory-open-problems"></a></p>
+<div class="fa-blk" data-blk="prose:ring-theory-open-problems"></div>
+<p><a id="sec:ring-theory-references"></a></p>
+<h3><span class="fa-num">17.2</span> References</h3>
+<p><a id="prose:ring-theory-references"></a></p>
+<div class="fa-blk" data-blk="prose:ring-theory-references"></div>
+
+</main>
+<script type="application/json" id="fa-blocks">{"chunks":8,"of":{"prose:ring-theory-abstract":0,"prose:introduction":0,"prose:01-subrings-ideals-and-quotients-overview":0,"prose:01-subrings-ideals-and-quotients-nar-ideals-1":0,"def:ideal":0,"prose:01-subrings-ideals-and-quotients-nar-ideals-2":0,"def:maximal-ideal":0,"prose:01-subrings-ideals-and-quotients-nar-ideals-3":0,"def:prime-ideal":0,"prose:01-subrings-ideals-and-quotients-nar-ideals-4":0,"thm:krull-maximal":0,"prf:krull-maximal":0,"prose:01-subrings-ideals-and-quotients-nar-ideals-5":0,"thm:chinese-remainder":0,"prf:chinese-remainder":0,"prose:01-subrings-ideals-and-quotients-nar-ideals-6":0,"ex:crt-integers":0,"prose:01-subrings-ideals-and-quotients-nar-ideals-7":0,"thm:prime-avoidance":0,"prf:prime-avoidance":0,"prose:01-subrings-ideals-and-quotients-nar-ideals-8":0,"thm:lasker":0,"prf:lasker":0,"prose:01-subrings-ideals-and-quotients-nar-ideals-9":0,"ex:primary-decomposition":0,"prose:01-subrings-ideals-and-quotients-nar-ideals-10":0,"prose:01-subrings-ideals-and-quotients-guide-ideals":0,"prose:01-subrings-ideals-and-quotients-nar-finiteness-1":0,"thm:nakayama":0,"prf:nakayama":0,"prose:01-subrings-ideals-and-quotients-nar-finiteness-2":0,"thm:hopkins-levitzki":0,"prf:hopkins-levitzki":0,"prose:01-subrings-ideals-and-quotients-nar-finiteness-3":0,"prose:01-subrings-ideals-and-quotients-guide-finiteness":0,"prose:01-subrings-ideals-and-quotients-nar-spectrum-1":0,"prose:01-subrings-ideals-and-quotients-guide-spectrum":0,"prose:01-subrings-ideals-and-quotients-nar-noncommutative-1":0,"thm:wedderburn-artin":0,"prf:wedderburn-artin":0,"prose:01-subrings-ideals-and-quotients-nar-noncommutative-2":1,"thm:little-wedderburn":1,"prf:little-wedderburn":1,"prose:01-subrings-ideals-and-quotients-nar-noncommutative-3":1,"prose:01-subrings-ideals-and-quotients-guide-noncommutative":1,"prose:01-subrings-ideals-and-quotients-nar-arithmetic-1":1,"prose:01-subrings-ideals-and-quotients-guide-arithmetic":1,"prose:01-subrings-ideals-and-quotients-modules":1,"prose:02-factorisation-overview":1,"prose:02-factorisation-nar-pids-1":1,"thm:euclidean-pid":1,"prf:euclidean-pid":1,"prose:02-factorisation-nar-pids-2":1,"ex:gaussian-integers":1,"prose:02-factorisation-nar-pids-3":1,"def:noetherian-ring":1,"prose:02-factorisation-nar-pids-4":1,"thm:pid-noetherian":1,"prf:pid-noetherian":1,"prose:02-factorisation-nar-pids-5":1,"prose:02-factorisation-guide-pids":1,"prose:02-factorisation-nar-ufds-1":1,"thm:pid-ufd":1,"prf:pid-ufd":1,"prose:02-factorisation-nar-ufds-2":1,"ex:sqrt-minus-five":1,"prose:02-factorisation-nar-ufds-3":1,"prose:02-factorisation-guide-ufds":1,"prose:02-factorisation-modules":1,"prose:03-algebras-adjunction-and-towers-overview":1,"prose:03-algebras-adjunction-and-towers-nar-adjunction-1":1,"thm:adjoin-singleton":1,"prf:adjoin-singleton":1,"prose:03-algebras-adjunction-and-towers-nar-adjunction-2":1,"ex:adjoin-root":1,"prose:03-algebras-adjunction-and-towers-nar-adjunction-3":1,"prose:03-algebras-adjunction-and-towers-guide-adjunction":1,"prose:03-algebras-adjunction-and-towers-nar-algebraic-1":1,"thm:transcendence-basis":1,"prf:transcendence-basis":1,"prose:03-algebras-adjunction-and-towers-nar-algebraic-2":2,"ex:transcendence-degree":2,"prose:03-algebras-adjunction-and-towers-nar-algebraic-3":2,"prose:03-algebras-adjunction-and-towers-guide-algebraic":2,"prose:03-algebras-adjunction-and-towers-nar-tensor-1":2,"prose:03-algebras-adjunction-and-towers-guide-tensor":2,"prose:03-algebras-adjunction-and-towers-modules":2,"prose:04-polynomials-and-power-series-overview":2,"prose:04-polynomials-and-power-series-nar-polynomials-1":2,"thm:hilbert-basis":2,"prf:hilbert-basis":2,"prose:04-polynomials-and-power-series-nar-polynomials-2":2,"thm:gauss-ufd":2,"prf:gauss-ufd":2,"prose:04-polynomials-and-power-series-nar-polynomials-3":2,"thm:eisenstein":2,"prf:eisenstein":2,"prose:04-polynomials-and-power-series-nar-polynomials-4":2,"ex:eisenstein":2,"prose:04-polynomials-and-power-series-nar-polynomials-5":2,"thm:cyclotomic-irreducible":2,"prf:cyclotomic-irreducible":2,"prose:04-polynomials-and-power-series-nar-polynomials-6":2,"prose:04-polynomials-and-power-series-guide-polynomials":2,"prose:04-polynomials-and-power-series-nar-multivariate-1":2,"thm:symmetric-polynomials":2,"prf:symmetric-polynomials":2,"prose:04-polynomials-and-power-series-nar-multivariate-2":2,"ex:newton":2,"prose:04-polynomials-and-power-series-nar-multivariate-3":2,"prose:04-polynomials-and-power-series-guide-multivariate":2,"prose:04-polynomials-and-power-series-nar-power-series-1":2,"thm:power-series-units":2,"prf:power-series-units":2,"prose:04-polynomials-and-power-series-nar-power-series-2":2,"ex:geometric-series":2,"prose:04-polynomials-and-power-series-nar-power-series-3":2,"prose:04-polynomials-and-power-series-guide-power-series":2,"prose:04-polynomials-and-power-series-nar-witt-1":2,"prose:04-polynomials-and-power-series-guide-witt":2,"prose:04-polynomials-and-power-series-modules":3,"prose:05-coalgebras-bialgebras-and-hopf-algebras-overview":3,"prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-coalgebras-1":3,"prose:05-coalgebras-bialgebras-and-hopf-algebras-guide-coalgebras":3,"prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-1":3,"thm:grouplike-independent":3,"prf:grouplike-independent":3,"prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-2":3,"thm:grouplike-units":3,"prf:grouplike-units":3,"prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-3":3,"ex:group-algebra":3,"prose:05-coalgebras-bialgebras-and-hopf-algebras-nar-bialgebras-4":3,"prose:05-coalgebras-bialgebras-and-hopf-algebras-guide-bialgebras":3,"prose:05-coalgebras-bialgebras-and-hopf-algebras-modules":3,"prose:06-graded-and-filtered-algebras-overview":3,"prose:06-graded-and-filtered-algebras-nar-graded-1":3,"prose:06-graded-and-filtered-algebras-guide-graded":3,"prose:06-graded-and-filtered-algebras-nar-adic-1":3,"thm:artin-rees":3,"prf:artin-rees":3,"prose:06-graded-and-filtered-algebras-nar-adic-2":3,"thm:krull-intersection":3,"prf:krull-intersection":3,"prose:06-graded-and-filtered-algebras-nar-adic-3":3,"ex:krull-intersection":3,"prose:06-graded-and-filtered-algebras-nar-adic-4":3,"thm:complete-henselian":3,"prf:complete-henselian":3,"prose:06-graded-and-filtered-algebras-nar-adic-5":3,"ex:hensel-p-adic":3,"prose:06-graded-and-filtered-algebras-nar-adic-6":3,"prose:06-graded-and-filtered-algebras-guide-adic":3,"prose:06-graded-and-filtered-algebras-modules":3,"prose:07-flat-modules-overview":3,"prose:07-flat-modules-nar-flatness-1":3,"thm:flat-ideal-criterion":3,"prf:flat-ideal-criterion":3,"prose:07-flat-modules-nar-flatness-2":3,"ex:not-flat":3,"prose:07-flat-modules-nar-flatness-3":4,"thm:localization-flat":4,"prf:localization-flat":4,"prose:07-flat-modules-nar-flatness-4":4,"prose:07-flat-modules-guide-flatness":4,"prose:07-flat-modules-nar-faithful-1":4,"prose:07-flat-modules-guide-faithful":4,"prose:07-flat-modules-modules":4,"prose:08-localisation-overview":4,"prose:08-localisation-nar-localisation-1":4,"def:localization":4,"prose:08-localisation-nar-localisation-2":4,"thm:localization-universal":4,"prf:localization-universal":4,"prose:08-localisation-nar-localisation-3":4,"thm:primes-of-localization":4,"prf:primes-of-localization":4,"prose:08-localisation-nar-localisation-4":4,"ex:z-localizations":4,"prose:08-localisation-nar-localisation-5":4,"prose:08-localisation-guide-localisation":4,"prose:08-localisation-nar-local-rings-1":4,"prose:08-localisation-guide-local-rings":4,"prose:08-localisation-nar-local-properties-1":4,"thm:local-zero":4,"prf:local-zero":4,"prose:08-localisation-nar-local-properties-2":4,"prose:08-localisation-guide-local-properties":4,"prose:08-localisation-modules":4,"prose:09-integral-extensions-overview":4,"prose:09-integral-extensions-nar-integrality-1":4,"def:integral-element":4,"prose:09-integral-extensions-nar-integrality-2":4,"thm:integral-transitive":4,"prf:integral-transitive":4,"prose:09-integral-extensions-nar-integrality-3":4,"ex:gaussian-integers-integral":4,"prose:09-integral-extensions-nar-integrality-4":4,"thm:lying-over":4,"prf:lying-over":4,"prose:09-integral-extensions-nar-integrality-5":5,"prose:09-integral-extensions-guide-integrality":5,"prose:09-integral-extensions-nar-nullstellensatz-1":5,"thm:noether-normalization":5,"prf:noether-normalization":5,"prose:09-integral-extensions-nar-nullstellensatz-2":5,"thm:nullstellensatz":5,"prf:nullstellensatz":5,"prose:09-integral-extensions-nar-nullstellensatz-3":5,"ex:nullstellensatz":5,"prose:09-integral-extensions-nar-nullstellensatz-4":5,"prose:09-integral-extensions-guide-nullstellensatz":5,"prose:09-integral-extensions-modules":5,"prose:10-valuations-overview":5,"prose:10-valuations-nar-valuations-1":5,"def:valuation":5,"prose:10-valuations-nar-valuations-2":5,"ex:p-adic-valuation":5,"prose:10-valuations-nar-valuations-3":5,"thm:valuation-ring-total":5,"prf:valuation-ring-total":5,"prose:10-valuations-nar-valuations-4":5,"ex:non-noetherian-valuation":5,"prose:10-valuations-nar-valuations-5":5,"prose:10-valuations-guide-valuations":5,"prose:10-valuations-nar-dvr-1":5,"thm:dvr-tfae":5,"prf:dvr-tfae":5,"prose:10-valuations-nar-dvr-2":5,"prose:10-valuations-guide-dvr":5,"prose:10-valuations-modules":5,"prose:11-divisors-and-dedekind-domains-overview":5,"prose:11-divisors-and-dedekind-domains-nar-dedekind-1":5,"def:dedekind-domain":5,"prose:11-divisors-and-dedekind-domains-nar-dedekind-2":5,"thm:dedekind-invertible":5,"prf:dedekind-invertible":5,"prose:11-divisors-and-dedekind-domains-nar-dedekind-3":5,"thm:ideal-factorisation":5,"prf:ideal-factorisation":5,"prose:11-divisors-and-dedekind-domains-nar-dedekind-4":6,"ex:sqrt-minus-five-ideals":6,"prose:11-divisors-and-dedekind-domains-nar-dedekind-5":6,"prose:11-divisors-and-dedekind-domains-guide-dedekind":6,"prose:11-divisors-and-dedekind-domains-nar-ramification-1":6,"thm:sum-ef":6,"prf:sum-ef":6,"prose:11-divisors-and-dedekind-domains-nar-ramification-2":6,"ex:gaussian-splitting":6,"prose:11-divisors-and-dedekind-domains-nar-ramification-3":6,"prose:11-divisors-and-dedekind-domains-guide-ramification":6,"prose:11-divisors-and-dedekind-domains-modules":6,"prose:12-dimension-overview":6,"prose:12-dimension-nar-dimension-1":6,"thm:krull-pit":6,"prf:krull-pit":6,"prose:12-dimension-nar-dimension-2":6,"thm:pid-dimension-one":6,"prf:pid-dimension-one":6,"prose:12-dimension-nar-dimension-3":6,"ex:polynomial-dimension":6,"prose:12-dimension-nar-dimension-4":6,"prose:12-dimension-guide-dimension":6,"prose:12-dimension-modules":6,"prose:13-depth-and-regularity-overview":6,"prose:13-depth-and-regularity-nar-regularity-1":6,"thm:regular-sequence-permutation":6,"prf:regular-sequence-permutation":6,"prose:13-depth-and-regularity-nar-regularity-2":6,"ex:regular-sequence":6,"prose:13-depth-and-regularity-nar-regularity-3":6,"thm:pid-regular":6,"prf:pid-regular":6,"prose:13-depth-and-regularity-nar-regularity-4":6,"ex:singular-point":6,"prose:13-depth-and-regularity-nar-regularity-5":6,"prose:13-depth-and-regularity-guide-regularity":6,"prose:13-depth-and-regularity-modules":6,"prose:14-derivations-and-differentials-overview":6,"prose:14-derivations-and-differentials-nar-differentials-1":6,"thm:kaehler-universal":7,"prf:kaehler-universal":7,"prose:14-derivations-and-differentials-nar-differentials-2":7,"ex:polynomial-differentials":7,"prose:14-derivations-and-differentials-nar-differentials-3":7,"prose:14-derivations-and-differentials-guide-differentials":7,"prose:14-derivations-and-differentials-modules":7,"prose:15-tale-smooth-and-unramified-algebras-overview":7,"prose:15-tale-smooth-and-unramified-algebras-nar-presentations-1":7,"prose:15-tale-smooth-and-unramified-algebras-guide-presentations":7,"prose:15-tale-smooth-and-unramified-algebras-nar-smooth-1":7,"thm:smooth-flat":7,"prf:smooth-flat":7,"prose:15-tale-smooth-and-unramified-algebras-nar-smooth-2":7,"prose:15-tale-smooth-and-unramified-algebras-guide-smooth":7,"prose:15-tale-smooth-and-unramified-algebras-nar-etale-1":7,"thm:etale-smooth-unramified":7,"prf:etale-smooth-unramified":7,"prose:15-tale-smooth-and-unramified-algebras-nar-etale-2":7,"thm:etale-field":7,"prf:etale-field":7,"prose:15-tale-smooth-and-unramified-algebras-nar-etale-3":7,"ex:etale-algebra":7,"prose:15-tale-smooth-and-unramified-algebras-nar-etale-4":7,"prose:15-tale-smooth-and-unramified-algebras-guide-etale":7,"prose:15-tale-smooth-and-unramified-algebras-modules":7,"prose:ring-theory-open-problems":7,"prose:ring-theory-references":7},"ids":{"term-ideal":0,"term-maximal-ideal":0,"term-prime-ideal":0,"term-mod-mathlib-ringtheory-artinian-algebra":1,"term-mod-mathlib-ringtheory-artinian-defs":1,"term-mod-mathlib-ringtheory-artinian-instances":1,"term-mod-mathlib-ringtheory-artinian-module":1,"term-mod-mathlib-ringtheory-artinian-ring":1,"term-mod-mathlib-ringtheory-binomial":1,"term-mod-mathlib-ringtheory-chainofdivisors":1,"term-mod-mathlib-ringtheory-complex":1,"term-mod-mathlib-ringtheory-conductor":1,"term-mod-mathlib-ringtheory-congruence-basic":1,"term-mod-mathlib-ringtheory-congruence-bigoperators":1,"term-mod-mathlib-ringtheory-congruence-defs":1,"term-mod-mathlib-ringtheory-congruence-hom":1,"term-mod-mathlib-ringtheory-congruence-opposite":1,"term-mod-mathlib-ringtheory-congruence-star":1,"term-mod-mathlib-ringtheory-coprime-basic":1,"term-mod-mathlib-ringtheory-coprime-ideal":1,"term-mod-mathlib-ringtheory-coprime-lemmas":1,"term-mod-mathlib-ringtheory-discriminant":1,"term-mod-mathlib-ringtheory-essentialfiniteness":1,"term-mod-mathlib-ringtheory-finitelength":1,"term-mod-mathlib-ringtheory-finitepresentation":1,"term-mod-mathlib-ringtheory-finitestability":1,"term-mod-mathlib-ringtheory-finitetype":1,"term-mod-mathlib-ringtheory-finiteness-basic":1,"term-mod-mathlib-ringtheory-finiteness-bilinear":1,"term-mod-mathlib-ringtheory-finiteness-cardinality":1,"term-mod-mathlib-ringtheory-finiteness-cofinite":1,"term-mod-mathlib-ringtheory-finiteness-defs":1,"term-mod-mathlib-ringtheory-finiteness-descent":1,"term-mod-mathlib-ringtheory-finiteness-finitepresentationlocal":1,"term-mod-mathlib-ringtheory-finiteness-finitetypelocal":1,"term-mod-mathlib-ringtheory-finiteness-finsupp":1,"term-mod-mathlib-ringtheory-finiteness-ideal":1,"term-mod-mathlib-ringtheory-finiteness-lattice":1,"term-mod-mathlib-ringtheory-finiteness-modulefinitepresentation":1,"term-mod-mathlib-ringtheory-finiteness-nakayama":1,"term-mod-mathlib-ringtheory-finiteness-nilpotent":1,"term-mod-mathlib-ringtheory-finiteness-nilpotentker":1,"term-mod-mathlib-ringtheory-finiteness-prod":1,"term-mod-mathlib-ringtheory-finiteness-projective":1,"term-mod-mathlib-ringtheory-finiteness-quotient":1,"term-mod-mathlib-ringtheory-finiteness-small":1,"term-mod-mathlib-ringtheory-finiteness-subalgebra":1,"term-mod-mathlib-ringtheory-fintype":1,"term-mod-mathlib-ringtheory-freecommring":1,"term-mod-mathlib-ringtheory-freering":1,"term-mod-mathlib-ringtheory-frobenius":1,"term-mod-mathlib-ringtheory-grassmannian":1,"term-mod-mathlib-ringtheory-hopkinslevitzki":1,"term-mod-mathlib-ringtheory-ideal-associatedprime-basic":1,"term-mod-mathlib-ringtheory-ideal-associatedprime-finiteness":1,"term-mod-mathlib-ringtheory-ideal-associatedprime-localization":1,"term-mod-mathlib-ringtheory-ideal-basic":1,"term-mod-mathlib-ringtheory-ideal-basis":1,"term-mod-mathlib-ringtheory-ideal-bigoperators":1,"term-mod-mathlib-ringtheory-ideal-colon":1,"term-mod-mathlib-ringtheory-ideal-cotangent":1,"term-mod-mathlib-ringtheory-ideal-cotangentbasechange":1,"term-mod-mathlib-ringtheory-ideal-defs":1,"term-mod-mathlib-ringtheory-ideal-finsupp":1,"term-mod-mathlib-ringtheory-ideal-goingdown":1,"term-mod-mathlib-ringtheory-ideal-goingup":1,"term-mod-mathlib-ringtheory-ideal-hasgoingup":1,"term-mod-mathlib-ringtheory-ideal-height":1,"term-mod-mathlib-ringtheory-ideal-idempotentfg":1,"term-mod-mathlib-ringtheory-ideal-int":1,"term-mod-mathlib-ringtheory-ideal-isaugmentation":1,"term-mod-mathlib-ringtheory-ideal-isprimary":1,"term-mod-mathlib-ringtheory-ideal-isprincipal":1,"term-mod-mathlib-ringtheory-ideal-isprincipalpowquotient":1,"term-mod-mathlib-ringtheory-ideal-krullsheighttheorem":1,"term-mod-mathlib-ringtheory-ideal-lattice":1,"term-mod-mathlib-ringtheory-ideal-maps":1,"term-mod-mathlib-ringtheory-ideal-maximal":1,"term-mod-mathlib-ringtheory-ideal-minimalprime-basic":1,"term-mod-mathlib-ringtheory-ideal-minimalprime-colon":1,"term-mod-mathlib-ringtheory-ideal-minimalprime-localization":1,"term-mod-mathlib-ringtheory-ideal-minimalprime-noetherian":1,"term-mod-mathlib-ringtheory-ideal-monicspan":1,"term-mod-mathlib-ringtheory-ideal-natint":1,"term-mod-mathlib-ringtheory-ideal-nonunits":1,"term-mod-mathlib-ringtheory-ideal-norm-absnorm":1,"term-mod-mathlib-ringtheory-ideal-norm-relnorm":1,"term-mod-mathlib-ringtheory-ideal-oka":1,"term-mod-mathlib-ringtheory-ideal-operations":1,"term-mod-mathlib-ringtheory-ideal-over":1,"term-mod-mathlib-ringtheory-ideal-pointwise":1,"term-mod-mathlib-ringtheory-ideal-prime":1,"term-mod-mathlib-ringtheory-ideal-prod":1,"term-mod-mathlib-ringtheory-ideal-pure":1,"term-mod-mathlib-ringtheory-ideal-quotient-basic":1,"term-mod-mathlib-ringtheory-ideal-quotient-chineseremainder":1,"term-mod-mathlib-ringtheory-ideal-quotient-defs":1,"term-mod-mathlib-ringtheory-ideal-quotient-hasfinitequotients":1,"term-mod-mathlib-ringtheory-ideal-quotient-hasfinitequotients-basic":1,"term-mod-mathlib-ringtheory-ideal-quotient-hasfinitequotients-norm":1,"term-mod-mathlib-ringtheory-ideal-quotient-index":1,"term-mod-mathlib-ringtheory-ideal-quotient-nilpotent":1,"term-mod-mathlib-ringtheory-ideal-quotient-noetherian":1,"term-mod-mathlib-ringtheory-ideal-quotient-operations":1,"term-mod-mathlib-ringtheory-ideal-quotient-over":1,"term-mod-mathlib-ringtheory-ideal-quotient-powtransition":1,"term-mod-mathlib-ringtheory-ideal-span":1,"term-mod-mathlib-ringtheory-ideal-ufd":1,"term-mod-mathlib-ringtheory-idealfilter-basic":1,"term-mod-mathlib-ringtheory-idealfilter-topology":1,"term-mod-mathlib-ringtheory-idempotents":1,"term-mod-mathlib-ringtheory-int-basic":1,"term-mod-mathlib-ringtheory-integraldomain":1,"term-mod-mathlib-ringtheory-invariant-basic":1,"term-mod-mathlib-ringtheory-invariant-defs":1,"term-mod-mathlib-ringtheory-invariant-galois":1,"term-mod-mathlib-ringtheory-invariant-profinite":1,"term-mod-mathlib-ringtheory-isprimary":1,"term-mod-mathlib-ringtheory-jacobson-artinian":1,"term-mod-mathlib-ringtheory-jacobson-ideal":1,"term-mod-mathlib-ringtheory-jacobson-polynomial":1,"term-mod-mathlib-ringtheory-jacobson-radical":1,"term-mod-mathlib-ringtheory-jacobson-ring":1,"term-mod-mathlib-ringtheory-jacobson-semiprimary":1,"term-mod-mathlib-ringtheory-lasker":1,"term-mod-mathlib-ringtheory-length":1,"term-mod-mathlib-ringtheory-littlewedderburn":1,"term-mod-mathlib-ringtheory-localiso":1,"term-mod-mathlib-ringtheory-matrixalgebra":1,"term-mod-mathlib-ringtheory-matrixpolynomialalgebra":1,"term-mod-mathlib-ringtheory-morita-basic":1,"term-mod-mathlib-ringtheory-morita-matrix":1,"term-mod-mathlib-ringtheory-multiplicity":1,"term-mod-mathlib-ringtheory-nakayama":1,"term-mod-mathlib-ringtheory-nilpotent-basic":1,"term-mod-mathlib-ringtheory-nilpotent-defs":1,"term-mod-mathlib-ringtheory-nilpotent-exp":1,"term-mod-mathlib-ringtheory-nilpotent-geometricallyreduced":1,"term-mod-mathlib-ringtheory-nilpotent-lemmas":1,"term-mod-mathlib-ringtheory-noetherian-basic":1,"term-mod-mathlib-ringtheory-noetherian-defs":1,"term-mod-mathlib-ringtheory-noetherian-filter":1,"term-mod-mathlib-ringtheory-noetherian-nilpotent":1,"term-mod-mathlib-ringtheory-noetherian-ofprime":1,"term-mod-mathlib-ringtheory-noetherian-orzech":1,"term-mod-mathlib-ringtheory-noetherian-uniquefactorizationdomain":1,"term-mod-mathlib-ringtheory-nonunitalsubring-basic":1,"term-mod-mathlib-ringtheory-nonunitalsubring-defs":1,"term-mod-mathlib-ringtheory-nonunitalsubsemiring-basic":1,"term-mod-mathlib-ringtheory-nonunitalsubsemiring-defs":1,"term-mod-mathlib-ringtheory-norm-basic":1,"term-mod-mathlib-ringtheory-norm-defs":1,"term-mod-mathlib-ringtheory-norm-transitivity":1,"term-mod-mathlib-ringtheory-normtrace":1,"term-mod-mathlib-ringtheory-orzechproperty":1,"term-mod-mathlib-ringtheory-perfection":1,"term-mod-mathlib-ringtheory-perfectoid-bderham":1,"term-mod-mathlib-ringtheory-perfectoid-fontainetheta":1,"term-mod-mathlib-ringtheory-perfectoid-untilt":1,"term-mod-mathlib-ringtheory-picardgroup":1,"term-mod-mathlib-ringtheory-prime":1,"term-mod-mathlib-ringtheory-quotsmultop":1,"term-mod-mathlib-ringtheory-radical-basic":1,"term-mod-mathlib-ringtheory-radical-natint":1,"term-mod-mathlib-ringtheory-ringhom-bijective":1,"term-mod-mathlib-ringtheory-ringhom-essfinitetype":1,"term-mod-mathlib-ringtheory-ringhom-etale":1,"term-mod-mathlib-ringtheory-ringhom-faithfullyflat":1,"term-mod-mathlib-ringtheory-ringhom-finite":1,"term-mod-mathlib-ringtheory-ringhom-finitepresentation":1,"term-mod-mathlib-ringtheory-ringhom-finitetype":1,"term-mod-mathlib-ringtheory-ringhom-flat":1,"term-mod-mathlib-ringtheory-ringhom-injective":1,"term-mod-mathlib-ringtheory-ringhom-integral":1,"term-mod-mathlib-ringtheory-ringhom-locally":1,"term-mod-mathlib-ringtheory-ringhom-locallystandardsmooth":1,"term-mod-mathlib-ringtheory-ringhom-openimmersion":1,"term-mod-mathlib-ringtheory-ringhom-purelyinseparable":1,"term-mod-mathlib-ringtheory-ringhom-quasifinite":1,"term-mod-mathlib-ringtheory-ringhom-smooth":1,"term-mod-mathlib-ringtheory-ringhom-standardsmooth":1,"term-mod-mathlib-ringtheory-ringhom-surjective":1,"term-mod-mathlib-ringtheory-ringhom-unramified":1,"term-mod-mathlib-ringtheory-ringhomproperties":1,"term-mod-mathlib-ringtheory-ringinvo":1,"term-mod-mathlib-ringtheory-simplemodule-basic":1,"term-mod-mathlib-ringtheory-simplemodule-injectiveprojective":1,"term-mod-mathlib-ringtheory-simplemodule-isalgclosed":1,"term-mod-mathlib-ringtheory-simplemodule-isotypic":1,"term-mod-mathlib-ringtheory-simplemodule-rank":1,"term-mod-mathlib-ringtheory-simplemodule-wedderburnartin":1,"term-mod-mathlib-ringtheory-simplering-basic":1,"term-mod-mathlib-ringtheory-simplering-congr":1,"term-mod-mathlib-ringtheory-simplering-defs":1,"term-mod-mathlib-ringtheory-simplering-divisionring":1,"term-mod-mathlib-ringtheory-simplering-field":1,"term-mod-mathlib-ringtheory-simplering-matrix":1,"term-mod-mathlib-ringtheory-simplering-principal":1,"term-mod-mathlib-ringtheory-spectrum-maximal-basic":1,"term-mod-mathlib-ringtheory-spectrum-maximal-defs":1,"term-mod-mathlib-ringtheory-spectrum-maximal-localization":1,"term-mod-mathlib-ringtheory-spectrum-maximal-topology":1,"term-mod-mathlib-ringtheory-spectrum-prime-basic":1,"term-mod-mathlib-ringtheory-spectrum-prime-chevalley":1,"term-mod-mathlib-ringtheory-spectrum-prime-chevalleycomplexity":1,"term-mod-mathlib-ringtheory-spectrum-prime-constructibleset":1,"term-mod-mathlib-ringtheory-spectrum-prime-defs":1,"term-mod-mathlib-ringtheory-spectrum-prime-freelocus":1,"term-mod-mathlib-ringtheory-spectrum-prime-homeomorph":1,"term-mod-mathlib-ringtheory-spectrum-prime-isopencomapc":1,"term-mod-mathlib-ringtheory-spectrum-prime-jacobson":1,"term-mod-mathlib-ringtheory-spectrum-prime-ltseries":1,"term-mod-mathlib-ringtheory-spectrum-prime-module":1,"term-mod-mathlib-ringtheory-spectrum-prime-noetherian":1,"term-mod-mathlib-ringtheory-spectrum-prime-polynomial":1,"term-mod-mathlib-ringtheory-spectrum-prime-ringhom":1,"term-mod-mathlib-ringtheory-spectrum-prime-tensorproduct":1,"term-mod-mathlib-ringtheory-spectrum-prime-topology":1,"term-mod-mathlib-ringtheory-support":1,"term-mod-mathlib-ringtheory-surjectiveonstalks":1,"term-mod-mathlib-ringtheory-teichmuller":1,"term-mod-mathlib-ringtheory-trace-basic":1,"term-mod-mathlib-ringtheory-trace-defs":1,"term-mod-mathlib-ringtheory-trace-quotient":1,"term-mod-mathlib-ringtheory-twosidedideal-basic":1,"term-mod-mathlib-ringtheory-twosidedideal-bigoperators":1,"term-mod-mathlib-ringtheory-twosidedideal-instances":1,"term-mod-mathlib-ringtheory-twosidedideal-kernel":1,"term-mod-mathlib-ringtheory-twosidedideal-lattice":1,"term-mod-mathlib-ringtheory-twosidedideal-operations":1,"term-mod-mathlib-ringtheory-zmod":1,"term-mod-mathlib-ringtheory-zmod-localring":1,"term-mod-mathlib-ringtheory-zmod-torsion":1,"term-mod-mathlib-ringtheory-zmod-unitscyclic":1,"term-noetherian-ring":1,"term-mod-mathlib-ringtheory-bezout":1,"term-mod-mathlib-ringtheory-euclideandomain":1,"term-mod-mathlib-ringtheory-principalidealdomain":1,"term-mod-mathlib-ringtheory-principalidealdomainofprime":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-basic":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-classgroup":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-defs":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-factorset":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-finite":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-finsupp":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-gcdmonoid":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-ideal":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-kaplansky":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-localization":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-moebius":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-multiplicative":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-multiplicity":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-nat":1,"term-mod-mathlib-ringtheory-uniquefactorizationdomain-normalizedfactors":1,"term-mod-mathlib-ringtheory-adjoin-basic":2,"term-mod-mathlib-ringtheory-adjoin-dimension":2,"term-mod-mathlib-ringtheory-adjoin-fg":2,"term-mod-mathlib-ringtheory-adjoin-fgbasechange":2,"term-mod-mathlib-ringtheory-adjoin-field":2,"term-mod-mathlib-ringtheory-adjoin-polynomial-basic":2,"term-mod-mathlib-ringtheory-adjoin-polynomial-bivariate":2,"term-mod-mathlib-ringtheory-adjoin-polynomial-transcendental":2,"term-mod-mathlib-ringtheory-adjoin-powerbasis":2,"term-mod-mathlib-ringtheory-adjoin-singleton":2,"term-mod-mathlib-ringtheory-adjoin-tower":2,"term-mod-mathlib-ringtheory-adjoinroot":2,"term-mod-mathlib-ringtheory-algebratower":2,"term-mod-mathlib-ringtheory-algebraic-basic":2,"term-mod-mathlib-ringtheory-algebraic-cardinality":2,"term-mod-mathlib-ringtheory-algebraic-defs":2,"term-mod-mathlib-ringtheory-algebraic-denominator":2,"term-mod-mathlib-ringtheory-algebraic-integral":2,"term-mod-mathlib-ringtheory-algebraic-linearindependent":2,"term-mod-mathlib-ringtheory-algebraic-mvpolynomial":2,"term-mod-mathlib-ringtheory-algebraic-pi":2,"term-mod-mathlib-ringtheory-algebraic-stronglytranscendental":2,"term-mod-mathlib-ringtheory-algebraicindependent-adjoin":2,"term-mod-mathlib-ringtheory-algebraicindependent-algebraicclosure":2,"term-mod-mathlib-ringtheory-algebraicindependent-basic":2,"term-mod-mathlib-ringtheory-algebraicindependent-defs":2,"term-mod-mathlib-ringtheory-algebraicindependent-rankandcardinality":2,"term-mod-mathlib-ringtheory-algebraicindependent-transcendencebasis":2,"term-mod-mathlib-ringtheory-algebraicindependent-transcendental":2,"term-mod-mathlib-ringtheory-dualnumber":2,"term-mod-mathlib-ringtheory-isadjoinroot":2,"term-mod-mathlib-ringtheory-isgaloisgroup-basic":2,"term-mod-mathlib-ringtheory-isgaloisgroup-defs":2,"term-mod-mathlib-ringtheory-istensorproduct":2,"term-mod-mathlib-ringtheory-lineardisjoint":2,"term-mod-mathlib-ringtheory-normalclosure":2,"term-mod-mathlib-ringtheory-pitensorproduct":2,"term-mod-mathlib-ringtheory-powerbasis":2,"term-mod-mathlib-ringtheory-quadraticalgebra":2,"term-mod-mathlib-ringtheory-tensorproduct-basic":2,"term-mod-mathlib-ringtheory-tensorproduct-directlimitfg":2,"term-mod-mathlib-ringtheory-tensorproduct-finite":2,"term-mod-mathlib-ringtheory-tensorproduct-free":2,"term-mod-mathlib-ringtheory-tensorproduct-includeleftsubright":2,"term-mod-mathlib-ringtheory-tensorproduct-isbasechangefree":2,"term-mod-mathlib-ringtheory-tensorproduct-isbasechangehom":2,"term-mod-mathlib-ringtheory-tensorproduct-isbasechangepi":2,"term-mod-mathlib-ringtheory-tensorproduct-isbasechangerightexact":2,"term-mod-mathlib-ringtheory-tensorproduct-maps":2,"term-mod-mathlib-ringtheory-tensorproduct-monoidalgebra":2,"term-mod-mathlib-ringtheory-tensorproduct-mvpolynomial":2,"term-mod-mathlib-ringtheory-tensorproduct-nontrivial":2,"term-mod-mathlib-ringtheory-tensorproduct-pi":2,"term-mod-mathlib-ringtheory-tensorproduct-quotient":2,"term-mod-mathlib-ringtheory-totallysplit":2,"term-mod-mathlib-ringtheory-hahnseries-addition":3,"term-mod-mathlib-ringtheory-hahnseries-basic":3,"term-mod-mathlib-ringtheory-hahnseries-binomial":3,"term-mod-mathlib-ringtheory-hahnseries-cardinal":3,"term-mod-mathlib-ringtheory-hahnseries-heval":3,"term-mod-mathlib-ringtheory-hahnseries-hahnembedding":3,"term-mod-mathlib-ringtheory-hahnseries-lex":3,"term-mod-mathlib-ringtheory-hahnseries-multiplication":3,"term-mod-mathlib-ringtheory-hahnseries-powerseries":3,"term-mod-mathlib-ringtheory-hahnseries-summable":3,"term-mod-mathlib-ringtheory-hahnseries-valuation":3,"term-mod-mathlib-ringtheory-laurentseries":3,"term-mod-mathlib-ringtheory-mvpolynomial":3,"term-mod-mathlib-ringtheory-mvpolynomial-basic":3,"term-mod-mathlib-ringtheory-mvpolynomial-determinantalideal":3,"term-mod-mathlib-ringtheory-mvpolynomial-euleridentity":3,"term-mod-mathlib-ringtheory-mvpolynomial-expand":3,"term-mod-mathlib-ringtheory-mvpolynomial-freecommring":3,"term-mod-mathlib-ringtheory-mvpolynomial-groebner":3,"term-mod-mathlib-ringtheory-mvpolynomial-homogeneous":3,"term-mod-mathlib-ringtheory-mvpolynomial-ideal":3,"term-mod-mathlib-ringtheory-mvpolynomial-irreduciblequadratic":3,"term-mod-mathlib-ringtheory-mvpolynomial-localization":3,"term-mod-mathlib-ringtheory-mvpolynomial-monomialorder":3,"term-mod-mathlib-ringtheory-mvpolynomial-monomialorder-deglex":3,"term-mod-mathlib-ringtheory-mvpolynomial-symmetric-defs":3,"term-mod-mathlib-ringtheory-mvpolynomial-symmetric-eval":3,"term-mod-mathlib-ringtheory-mvpolynomial-symmetric-fundamentaltheorem":3,"term-mod-mathlib-ringtheory-mvpolynomial-symmetric-newtonidentities":3,"term-mod-mathlib-ringtheory-mvpolynomial-tower":3,"term-mod-mathlib-ringtheory-mvpolynomial-weightedhomogeneous":3,"term-mod-mathlib-ringtheory-mvpowerseries-basic":3,"term-mod-mathlib-ringtheory-mvpowerseries-derivative":3,"term-mod-mathlib-ringtheory-mvpowerseries-equiv":3,"term-mod-mathlib-ringtheory-mvpowerseries-evaluation":3,"term-mod-mathlib-ringtheory-mvpowerseries-expand":3,"term-mod-mathlib-ringtheory-mvpowerseries-gaussnorm":3,"term-mod-mathlib-ringtheory-mvpowerseries-ideal":3,"term-mod-mathlib-ringtheory-mvpowerseries-inverse":3,"term-mod-mathlib-ringtheory-mvpowerseries-lexorder":3,"term-mod-mathlib-ringtheory-mvpowerseries-lineartopology":3,"term-mod-mathlib-ringtheory-mvpowerseries-nozerodivisors":3,"term-mod-mathlib-ringtheory-mvpowerseries-order":3,"term-mod-mathlib-ringtheory-mvpowerseries-pitopology":3,"term-mod-mathlib-ringtheory-mvpowerseries-rename":3,"term-mod-mathlib-ringtheory-mvpowerseries-restricted":3,"term-mod-mathlib-ringtheory-mvpowerseries-substitution":3,"term-mod-mathlib-ringtheory-mvpowerseries-trunc":3,"term-mod-mathlib-ringtheory-polynomial-basic":3,"term-mod-mathlib-ringtheory-polynomial-bernstein":3,"term-mod-mathlib-ringtheory-polynomial-chebyshev":3,"term-mod-mathlib-ringtheory-polynomial-content":3,"term-mod-mathlib-ringtheory-polynomial-contentideal":3,"term-mod-mathlib-ringtheory-polynomial-cyclotomic-basic":3,"term-mod-mathlib-ringtheory-polynomial-cyclotomic-eval":3,"term-mod-mathlib-ringtheory-polynomial-cyclotomic-expand":3,"term-mod-mathlib-ringtheory-polynomial-cyclotomic-factorization":3,"term-mod-mathlib-ringtheory-polynomial-cyclotomic-roots":3,"term-mod-mathlib-ringtheory-polynomial-degreelt":3,"term-mod-mathlib-ringtheory-polynomial-dickson":3,"term-mod-mathlib-ringtheory-polynomial-eisenstein-basic":3,"term-mod-mathlib-ringtheory-polynomial-eisenstein-criterion":3,"term-mod-mathlib-ringtheory-polynomial-eisenstein-distinguished":3,"term-mod-mathlib-ringtheory-polynomial-eisenstein-isintegral":3,"term-mod-mathlib-ringtheory-polynomial-gausslemma":3,"term-mod-mathlib-ringtheory-polynomial-gaussnorm":3,"term-mod-mathlib-ringtheory-polynomial-hermite-basic":3,"term-mod-mathlib-ringtheory-polynomial-hermite-gaussian":3,"term-mod-mathlib-ringtheory-polynomial-hilbertpoly":3,"term-mod-mathlib-ringtheory-polynomial-ideal":3,"term-mod-mathlib-ringtheory-polynomial-integralnormalization":3,"term-mod-mathlib-ringtheory-polynomial-irreduciblering":3,"term-mod-mathlib-ringtheory-polynomial-isintegral":3,"term-mod-mathlib-ringtheory-polynomial-morse":3,"term-mod-mathlib-ringtheory-polynomial-nilpotent":3,"term-mod-mathlib-ringtheory-polynomial-opposites":3,"term-mod-mathlib-ringtheory-polynomial-pochhammer":3,"term-mod-mathlib-ringtheory-polynomial-quotient":3,"term-mod-mathlib-ringtheory-polynomial-radical":3,"term-mod-mathlib-ringtheory-polynomial-rationalroot":3,"term-mod-mathlib-ringtheory-polynomial-resultant-basic":3,"term-mod-mathlib-ringtheory-polynomial-scaleroots":3,"term-mod-mathlib-ringtheory-polynomial-selmer":3,"term-mod-mathlib-ringtheory-polynomial-separabledegree":3,"term-mod-mathlib-ringtheory-polynomial-shiftedlegendre":3,"term-mod-mathlib-ringtheory-polynomial-smalldegreevieta":3,"term-mod-mathlib-ringtheory-polynomial-subring":3,"term-mod-mathlib-ringtheory-polynomial-tower":3,"term-mod-mathlib-ringtheory-polynomial-uniquefactorization":3,"term-mod-mathlib-ringtheory-polynomial-universalfactorizationring":3,"term-mod-mathlib-ringtheory-polynomial-vieta":3,"term-mod-mathlib-ringtheory-polynomial-wronskian":3,"term-mod-mathlib-ringtheory-polynomialalgebra":3,"term-mod-mathlib-ringtheory-polynomiallaw-basic":3,"term-mod-mathlib-ringtheory-powerseries-basic":3,"term-mod-mathlib-ringtheory-powerseries-binomial":3,"term-mod-mathlib-ringtheory-powerseries-catalan":3,"term-mod-mathlib-ringtheory-powerseries-coeffmulmem":3,"term-mod-mathlib-ringtheory-powerseries-derivative":3,"term-mod-mathlib-ringtheory-powerseries-evaluation":3,"term-mod-mathlib-ringtheory-powerseries-exp":3,"term-mod-mathlib-ringtheory-powerseries-expand":3,"term-mod-mathlib-ringtheory-powerseries-exponentialmodule":3,"term-mod-mathlib-ringtheory-powerseries-gaussnorm":3,"term-mod-mathlib-ringtheory-powerseries-ideal":3,"term-mod-mathlib-ringtheory-powerseries-inverse":3,"term-mod-mathlib-ringtheory-powerseries-log":3,"term-mod-mathlib-ringtheory-powerseries-nozerodivisors":3,"term-mod-mathlib-ringtheory-powerseries-order":3,"term-mod-mathlib-ringtheory-powerseries-pitopology":3,"term-mod-mathlib-ringtheory-powerseries-restricted":3,"term-mod-mathlib-ringtheory-powerseries-schroder":3,"term-mod-mathlib-ringtheory-powerseries-substitution":3,"term-mod-mathlib-ringtheory-powerseries-trunc":3,"term-mod-mathlib-ringtheory-powerseries-weierstrasspreparation":3,"term-mod-mathlib-ringtheory-powerseries-wellknown":3,"term-mod-mathlib-ringtheory-rootsofunity-algebraicallyclosed":3,"term-mod-mathlib-ringtheory-rootsofunity-basic":3,"term-mod-mathlib-ringtheory-rootsofunity-complex":3,"term-mod-mathlib-ringtheory-rootsofunity-cyclotomicunits":3,"term-mod-mathlib-ringtheory-rootsofunity-enoughrootsofunity":3,"term-mod-mathlib-ringtheory-rootsofunity-lemmas":3,"term-mod-mathlib-ringtheory-rootsofunity-minpoly":3,"term-mod-mathlib-ringtheory-rootsofunity-primitiveroots":3,"term-mod-mathlib-ringtheory-wittvector-basic":3,"term-mod-mathlib-ringtheory-wittvector-compare":3,"term-mod-mathlib-ringtheory-wittvector-complete":3,"term-mod-mathlib-ringtheory-wittvector-defs":3,"term-mod-mathlib-ringtheory-wittvector-discretevaluationring":3,"term-mod-mathlib-ringtheory-wittvector-domain":3,"term-mod-mathlib-ringtheory-wittvector-frobenius":3,"term-mod-mathlib-ringtheory-wittvector-frobeniusfractionfield":3,"term-mod-mathlib-ringtheory-wittvector-identities":3,"term-mod-mathlib-ringtheory-wittvector-inittail":3,"term-mod-mathlib-ringtheory-wittvector-ispoly":3,"term-mod-mathlib-ringtheory-wittvector-isocrystal":3,"term-mod-mathlib-ringtheory-wittvector-mulcoeff":3,"term-mod-mathlib-ringtheory-wittvector-mulp":3,"term-mod-mathlib-ringtheory-wittvector-structurepolynomial":3,"term-mod-mathlib-ringtheory-wittvector-teichmuller":3,"term-mod-mathlib-ringtheory-wittvector-teichmullerseries":3,"term-mod-mathlib-ringtheory-wittvector-truncated":3,"term-mod-mathlib-ringtheory-wittvector-verschiebung":3,"term-mod-mathlib-ringtheory-wittvector-wittpolynomial":3,"term-mod-mathlib-ringtheory-bialgebra-basic":3,"term-mod-mathlib-ringtheory-bialgebra-convolution":3,"term-mod-mathlib-ringtheory-bialgebra-equiv":3,"term-mod-mathlib-ringtheory-bialgebra-grouplike":3,"term-mod-mathlib-ringtheory-bialgebra-hom":3,"term-mod-mathlib-ringtheory-bialgebra-monoidalgebra":3,"term-mod-mathlib-ringtheory-bialgebra-primitive":3,"term-mod-mathlib-ringtheory-bialgebra-quotient":3,"term-mod-mathlib-ringtheory-bialgebra-symmetricalgebra":3,"term-mod-mathlib-ringtheory-bialgebra-tensorproduct":3,"term-mod-mathlib-ringtheory-coalgebra-basic":3,"term-mod-mathlib-ringtheory-coalgebra-coassocsimps":3,"term-mod-mathlib-ringtheory-coalgebra-convolution":3,"term-mod-mathlib-ringtheory-coalgebra-equiv":3,"term-mod-mathlib-ringtheory-coalgebra-grouplike":3,"term-mod-mathlib-ringtheory-coalgebra-hom":3,"term-mod-mathlib-ringtheory-coalgebra-isfrobenius":3,"term-mod-mathlib-ringtheory-coalgebra-monoidalgebra":3,"term-mod-mathlib-ringtheory-coalgebra-mulopposite":3,"term-mod-mathlib-ringtheory-coalgebra-primitive":3,"term-mod-mathlib-ringtheory-coalgebra-quotient":3,"term-mod-mathlib-ringtheory-coalgebra-tensorproduct":3,"term-mod-mathlib-ringtheory-formalgroup-basic":3,"term-mod-mathlib-ringtheory-hopfalgebra-basic":3,"term-mod-mathlib-ringtheory-hopfalgebra-convolution":3,"term-mod-mathlib-ringtheory-hopfalgebra-grouplike":3,"term-mod-mathlib-ringtheory-hopfalgebra-monoidalgebra":3,"term-mod-mathlib-ringtheory-hopfalgebra-primitive":3,"term-mod-mathlib-ringtheory-hopfalgebra-quotient":3,"term-mod-mathlib-ringtheory-hopfalgebra-tensorproduct":3,"term-mod-mathlib-ringtheory-adiccompletion-algebra":3,"term-mod-mathlib-ringtheory-adiccompletion-astensorproduct":3,"term-mod-mathlib-ringtheory-adiccompletion-basic":3,"term-mod-mathlib-ringtheory-adiccompletion-completeness":3,"term-mod-mathlib-ringtheory-adiccompletion-exactness":3,"term-mod-mathlib-ringtheory-adiccompletion-functoriality":3,"term-mod-mathlib-ringtheory-adiccompletion-localring":3,"term-mod-mathlib-ringtheory-adiccompletion-noetherian":3,"term-mod-mathlib-ringtheory-adiccompletion-ringhom":3,"term-mod-mathlib-ringtheory-adiccompletion-topology":3,"term-mod-mathlib-ringtheory-dividedpoweralgebra-init":3,"term-mod-mathlib-ringtheory-dividedpowers-basic":3,"term-mod-mathlib-ringtheory-dividedpowers-dpmorphism":3,"term-mod-mathlib-ringtheory-dividedpowers-padic":3,"term-mod-mathlib-ringtheory-dividedpowers-ratalgebra":3,"term-mod-mathlib-ringtheory-dividedpowers-subdpideal":3,"term-mod-mathlib-ringtheory-filteredalgebra-basic":3,"term-mod-mathlib-ringtheory-filtration":3,"term-mod-mathlib-ringtheory-gradedalgebra-alghom":3,"term-mod-mathlib-ringtheory-gradedalgebra-basic":3,"term-mod-mathlib-ringtheory-gradedalgebra-finitetype":3,"term-mod-mathlib-ringtheory-gradedalgebra-homogeneous-ideal":3,"term-mod-mathlib-ringtheory-gradedalgebra-homogeneous-maps":3,"term-mod-mathlib-ringtheory-gradedalgebra-homogeneous-submodule":3,"term-mod-mathlib-ringtheory-gradedalgebra-homogeneous-subsemiring":3,"term-mod-mathlib-ringtheory-gradedalgebra-homogeneouslocalization":3,"term-mod-mathlib-ringtheory-gradedalgebra-noetherian":3,"term-mod-mathlib-ringtheory-gradedalgebra-radical":3,"term-mod-mathlib-ringtheory-gradedalgebra-ringhom":3,"term-mod-mathlib-ringtheory-gradedalgebra-tensorproduct":3,"term-mod-mathlib-ringtheory-henselian":3,"term-mod-mathlib-ringtheory-reesalgebra":3,"term-mod-mathlib-ringtheory-flat-basic":4,"term-mod-mathlib-ringtheory-flat-categorytheory":4,"term-mod-mathlib-ringtheory-flat-domain":4,"term-mod-mathlib-ringtheory-flat-equalizer":4,"term-mod-mathlib-ringtheory-flat-equationalcriterion":4,"term-mod-mathlib-ringtheory-flat-faithfullyflat-algebra":4,"term-mod-mathlib-ringtheory-flat-faithfullyflat-basic":4,"term-mod-mathlib-ringtheory-flat-faithfullyflat-descent":4,"term-mod-mathlib-ringtheory-flat-isbasechange":4,"term-mod-mathlib-ringtheory-flat-localization":4,"term-mod-mathlib-ringtheory-flat-locallyfree":4,"term-mod-mathlib-ringtheory-flat-rank":4,"term-mod-mathlib-ringtheory-flat-stability":4,"term-mod-mathlib-ringtheory-flat-tensor":4,"term-mod-mathlib-ringtheory-flat-torsionfree":4,"term-localization":4,"term-mod-mathlib-ringtheory-localproperties-basic":4,"term-mod-mathlib-ringtheory-localproperties-exactness":4,"term-mod-mathlib-ringtheory-localproperties-finitepresentation":4,"term-mod-mathlib-ringtheory-localproperties-injective":4,"term-mod-mathlib-ringtheory-localproperties-injectivedimension":4,"term-mod-mathlib-ringtheory-localproperties-integrallyclosed":4,"term-mod-mathlib-ringtheory-localproperties-invertible":4,"term-mod-mathlib-ringtheory-localproperties-projective":4,"term-mod-mathlib-ringtheory-localproperties-projectivedimension":4,"term-mod-mathlib-ringtheory-localproperties-reduced":4,"term-mod-mathlib-ringtheory-localproperties-semilocal":4,"term-mod-mathlib-ringtheory-localproperties-submodule":4,"term-mod-mathlib-ringtheory-localring-basic":4,"term-mod-mathlib-ringtheory-localring-defs":4,"term-mod-mathlib-ringtheory-localring-etale":4,"term-mod-mathlib-ringtheory-localring-length":4,"term-mod-mathlib-ringtheory-localring-localsubring":4,"term-mod-mathlib-ringtheory-localring-maximalideal-basic":4,"term-mod-mathlib-ringtheory-localring-maximalideal-defs":4,"term-mod-mathlib-ringtheory-localring-maximalideal-square":4,"term-mod-mathlib-ringtheory-localring-module":4,"term-mod-mathlib-ringtheory-localring-nonlocalring":4,"term-mod-mathlib-ringtheory-localring-pullback":4,"term-mod-mathlib-ringtheory-localring-quotient":4,"term-mod-mathlib-ringtheory-localring-residuefield-basic":4,"term-mod-mathlib-ringtheory-localring-residuefield-defs":4,"term-mod-mathlib-ringtheory-localring-residuefield-fiber":4,"term-mod-mathlib-ringtheory-localring-residuefield-ideal":4,"term-mod-mathlib-ringtheory-localring-residuefield-instances":4,"term-mod-mathlib-ringtheory-localring-residuefield-polynomial":4,"term-mod-mathlib-ringtheory-localring-residuefield-separable":4,"term-mod-mathlib-ringtheory-localring-ringhom-basic":4,"term-mod-mathlib-ringtheory-localring-subring":4,"term-mod-mathlib-ringtheory-localization-algebra":4,"term-mod-mathlib-ringtheory-localization-assubring":4,"term-mod-mathlib-ringtheory-localization-atprime-basic":4,"term-mod-mathlib-ringtheory-localization-atprime-extension":4,"term-mod-mathlib-ringtheory-localization-away-adjoinroot":4,"term-mod-mathlib-ringtheory-localization-away-basic":4,"term-mod-mathlib-ringtheory-localization-away-lemmas":4,"term-mod-mathlib-ringtheory-localization-basechange":4,"term-mod-mathlib-ringtheory-localization-basic":4,"term-mod-mathlib-ringtheory-localization-cardinality":4,"term-mod-mathlib-ringtheory-localization-defs":4,"term-mod-mathlib-ringtheory-localization-finiteness":4,"term-mod-mathlib-ringtheory-localization-fractionring":4,"term-mod-mathlib-ringtheory-localization-free":4,"term-mod-mathlib-ringtheory-localization-ideal":4,"term-mod-mathlib-ringtheory-localization-integer":4,"term-mod-mathlib-ringtheory-localization-integral":4,"term-mod-mathlib-ringtheory-localization-invsubmonoid":4,"term-mod-mathlib-ringtheory-localization-localizationlocalization":4,"term-mod-mathlib-ringtheory-localization-module":4,"term-mod-mathlib-ringtheory-localization-normtrace":4,"term-mod-mathlib-ringtheory-localization-numden":4,"term-mod-mathlib-ringtheory-localization-pi":4,"term-mod-mathlib-ringtheory-localization-rat":4,"term-mod-mathlib-ringtheory-localization-saturation":4,"term-mod-mathlib-ringtheory-localization-submodule":4,"term-mod-mathlib-ringtheory-orelocalization-basic":4,"term-mod-mathlib-ringtheory-orelocalization-cardinality":4,"term-mod-mathlib-ringtheory-orelocalization-nonzerodivisors":4,"term-mod-mathlib-ringtheory-orelocalization-oreset":4,"term-mod-mathlib-ringtheory-orelocalization-ring":4,"term-integral-element":4,"term-mod-mathlib-ringtheory-integralclosure-algebra-basic":5,"term-mod-mathlib-ringtheory-integralclosure-algebra-defs":5,"term-mod-mathlib-ringtheory-integralclosure-algebra-ideal":5,"term-mod-mathlib-ringtheory-integralclosure-goingdown":5,"term-mod-mathlib-ringtheory-integralclosure-integralrestrict":5,"term-mod-mathlib-ringtheory-integralclosure-integrallyclosed":5,"term-mod-mathlib-ringtheory-integralclosure-isintegral-almostintegral":5,"term-mod-mathlib-ringtheory-integralclosure-isintegral-basic":5,"term-mod-mathlib-ringtheory-integralclosure-isintegral-defs":5,"term-mod-mathlib-ringtheory-integralclosure-isintegralclosure-basic":5,"term-mod-mathlib-ringtheory-integralclosure-isintegralclosure-defs":5,"term-mod-mathlib-ringtheory-noethernormalization":5,"term-mod-mathlib-ringtheory-nullstellensatz":5,"term-mod-mathlib-ringtheory-quasifinite-basic":5,"term-mod-mathlib-ringtheory-quasifinite-polynomial":5,"term-mod-mathlib-ringtheory-quasifinite-weakly":5,"term-mod-mathlib-ringtheory-zariskismaintheorem":5,"term-valuation":5,"term-mod-mathlib-ringtheory-discretevaluationring-basic":5,"term-mod-mathlib-ringtheory-discretevaluationring-tfae":5,"term-mod-mathlib-ringtheory-orderofvanishing-basic":5,"term-mod-mathlib-ringtheory-orderofvanishing-noetherian":5,"term-mod-mathlib-ringtheory-valuation-algebrainstances":5,"term-mod-mathlib-ringtheory-valuation-algebraic":5,"term-mod-mathlib-ringtheory-valuation-archimedean":5,"term-mod-mathlib-ringtheory-valuation-basic":5,"term-mod-mathlib-ringtheory-valuation-discrete-basic":5,"term-mod-mathlib-ringtheory-valuation-discrete-isdiscretevaluationring":5,"term-mod-mathlib-ringtheory-valuation-discrete-rankone":5,"term-mod-mathlib-ringtheory-valuation-discretevaluativerel":5,"term-mod-mathlib-ringtheory-valuation-extendtolocalization":5,"term-mod-mathlib-ringtheory-valuation-extension":5,"term-mod-mathlib-ringtheory-valuation-integers":5,"term-mod-mathlib-ringtheory-valuation-integral":5,"term-mod-mathlib-ringtheory-valuation-istrivialon":5,"term-mod-mathlib-ringtheory-valuation-localsubring":5,"term-mod-mathlib-ringtheory-valuation-minpoly":5,"term-mod-mathlib-ringtheory-valuation-primemultiplicity":5,"term-mod-mathlib-ringtheory-valuation-quotient":5,"term-mod-mathlib-ringtheory-valuation-ramificationgroup":5,"term-mod-mathlib-ringtheory-valuation-rankone":5,"term-mod-mathlib-ringtheory-valuation-valuationring":5,"term-mod-mathlib-ringtheory-valuation-valuationsubring":5,"term-mod-mathlib-ringtheory-valuation-valuativerel-basic":5,"term-mod-mathlib-ringtheory-valuation-valuativerel-trivial":5,"term-dedekind-domain":5,"term-mod-mathlib-ringtheory-classgroup":6,"term-mod-mathlib-ringtheory-classgroup-basic":6,"term-mod-mathlib-ringtheory-classgroup-extendedhom":6,"term-mod-mathlib-ringtheory-dedekinddomain-adicvaluation":6,"term-mod-mathlib-ringtheory-dedekinddomain-adicvaluation-completion":6,"term-mod-mathlib-ringtheory-dedekinddomain-adicvaluation-ramification":6,"term-mod-mathlib-ringtheory-dedekinddomain-adicvaluation-valuation":6,"term-mod-mathlib-ringtheory-dedekinddomain-basic":6,"term-mod-mathlib-ringtheory-dedekinddomain-different":6,"term-mod-mathlib-ringtheory-dedekinddomain-dvr":6,"term-mod-mathlib-ringtheory-dedekinddomain-factorization":6,"term-mod-mathlib-ringtheory-dedekinddomain-finiteadelering":6,"term-mod-mathlib-ringtheory-dedekinddomain-gausslemma":6,"term-mod-mathlib-ringtheory-dedekinddomain-ideal-basic":6,"term-mod-mathlib-ringtheory-dedekinddomain-ideal-lemmas":6,"term-mod-mathlib-ringtheory-dedekinddomain-instances":6,"term-mod-mathlib-ringtheory-dedekinddomain-integralclosure":6,"term-mod-mathlib-ringtheory-dedekinddomain-lineardisjoint":6,"term-mod-mathlib-ringtheory-dedekinddomain-pid":6,"term-mod-mathlib-ringtheory-dedekinddomain-sinteger":6,"term-mod-mathlib-ringtheory-dedekinddomain-selmergroup":6,"term-mod-mathlib-ringtheory-fractionalideal-basic":6,"term-mod-mathlib-ringtheory-fractionalideal-extended":6,"term-mod-mathlib-ringtheory-fractionalideal-inverse":6,"term-mod-mathlib-ringtheory-fractionalideal-norm":6,"term-mod-mathlib-ringtheory-fractionalideal-operations":6,"term-mod-mathlib-ringtheory-ramificationinertia-basic":6,"term-mod-mathlib-ringtheory-ramificationinertia-inertia":6,"term-mod-mathlib-ringtheory-ramificationinertia-ramification":6,"term-mod-mathlib-ringtheory-krulldimension-basic":6,"term-mod-mathlib-ringtheory-krulldimension-field":6,"term-mod-mathlib-ringtheory-krulldimension-localring":6,"term-mod-mathlib-ringtheory-krulldimension-module":6,"term-mod-mathlib-ringtheory-krulldimension-nonzerodivisors":6,"term-mod-mathlib-ringtheory-krulldimension-pid":6,"term-mod-mathlib-ringtheory-krulldimension-polynomial":6,"term-mod-mathlib-ringtheory-krulldimension-regular":6,"term-mod-mathlib-ringtheory-krulldimension-zero":6,"term-mod-mathlib-ringtheory-depth-basic":6,"term-mod-mathlib-ringtheory-depth-rees":6,"term-mod-mathlib-ringtheory-regular-category":6,"term-mod-mathlib-ringtheory-regular-flat":6,"term-mod-mathlib-ringtheory-regular-free":6,"term-mod-mathlib-ringtheory-regular-issmulregular":6,"term-mod-mathlib-ringtheory-regular-linearmap":6,"term-mod-mathlib-ringtheory-regular-projectivedimension":6,"term-mod-mathlib-ringtheory-regular-regularsequence":6,"term-mod-mathlib-ringtheory-regularlocalring-defs":6,"term-mod-mathlib-ringtheory-regularlocalring-polynomial":6,"term-mod-mathlib-ringtheory-derivation-basic":7,"term-mod-mathlib-ringtheory-derivation-differentialring":7,"term-mod-mathlib-ringtheory-derivation-lie":7,"term-mod-mathlib-ringtheory-derivation-mapcoeffs":7,"term-mod-mathlib-ringtheory-derivation-tosquarezero":7,"term-mod-mathlib-ringtheory-kaehler-basic":7,"term-mod-mathlib-ringtheory-kaehler-jacobizariski":7,"term-mod-mathlib-ringtheory-kaehler-polynomial":7,"term-mod-mathlib-ringtheory-kaehler-tensorproduct":7,"term-mod-mathlib-ringtheory-etale-basic":7,"term-mod-mathlib-ringtheory-etale-descent":7,"term-mod-mathlib-ringtheory-etale-field":7,"term-mod-mathlib-ringtheory-etale-finite":7,"term-mod-mathlib-ringtheory-etale-kaehler":7,"term-mod-mathlib-ringtheory-etale-locus":7,"term-mod-mathlib-ringtheory-etale-pi":7,"term-mod-mathlib-ringtheory-etale-quasifinite":7,"term-mod-mathlib-ringtheory-etale-standardetale":7,"term-mod-mathlib-ringtheory-etale-weakly":7,"term-mod-mathlib-ringtheory-extension-basic":7,"term-mod-mathlib-ringtheory-extension-cotangent-basechange":7,"term-mod-mathlib-ringtheory-extension-cotangent-basic":7,"term-mod-mathlib-ringtheory-extension-cotangent-basis":7,"term-mod-mathlib-ringtheory-extension-cotangent-free":7,"term-mod-mathlib-ringtheory-extension-cotangent-localizationaway":7,"term-mod-mathlib-ringtheory-extension-extendscalars":7,"term-mod-mathlib-ringtheory-extension-generators":7,"term-mod-mathlib-ringtheory-extension-presentation-basic":7,"term-mod-mathlib-ringtheory-extension-presentation-core":7,"term-mod-mathlib-ringtheory-extension-presentation-submersive":7,"term-mod-mathlib-ringtheory-smooth-adiccompletion":7,"term-mod-mathlib-ringtheory-smooth-basic":7,"term-mod-mathlib-ringtheory-smooth-fiber":7,"term-mod-mathlib-ringtheory-smooth-field":7,"term-mod-mathlib-ringtheory-smooth-flat":7,"term-mod-mathlib-ringtheory-smooth-integralclosure":7,"term-mod-mathlib-ringtheory-smooth-kaehler":7,"term-mod-mathlib-ringtheory-smooth-local":7,"term-mod-mathlib-ringtheory-smooth-locus":7,"term-mod-mathlib-ringtheory-smooth-noetheriandescent":7,"term-mod-mathlib-ringtheory-smooth-pi":7,"term-mod-mathlib-ringtheory-smooth-quotient":7,"term-mod-mathlib-ringtheory-smooth-standardsmooth":7,"term-mod-mathlib-ringtheory-smooth-standardsmoothcotangent":7,"term-mod-mathlib-ringtheory-smooth-standardsmoothoffree":7,"term-mod-mathlib-ringtheory-unramified-basic":7,"term-mod-mathlib-ringtheory-unramified-dedekind":7,"term-mod-mathlib-ringtheory-unramified-field":7,"term-mod-mathlib-ringtheory-unramified-finite":7,"term-mod-mathlib-ringtheory-unramified-localring":7,"term-mod-mathlib-ringtheory-unramified-localstructure":7,"term-mod-mathlib-ringtheory-unramified-locus":7,"term-mod-mathlib-ringtheory-unramified-pi":7},"iri":{"at":"../../v0/papers/mathlib-ring-theory/blocks/","x":{}}}</script>
+<script>
+(() => {
+  const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
+  const pending = new Map();
+  let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
+  const fill = (data) => window.faKeepPlace(() => {
+    for (const [label, html] of Object.entries(data)) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
+      if (!ph || ph.dataset.filled) continue;
+      ph.innerHTML = html;
+      ph.dataset.filled = "1";
+      delete ph.dataset.lost;
+      if (window.faMathObserve) window.faMathObserve(ph);
+    }
+  });
+  // Fetch fails when the page is opened from disk: the whole document is one
+  // page away, so go there rather than show empty blocks.
+  const load = (n) => {
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-ring-theory/i18n/ar/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
+  };
+  // Blocks above the target fill in after it is reached (and figures and
+  // math render), pushing it down the page. So jump (not the theme's smooth
+  // scroll, which a growing page outruns) and hold the target where it
+  // landed, each frame, until the reader scrolls, clicks or types, or the
+  // page has kept still for a few seconds.
+  let unpin = () => {};
+  let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
+  const pin = (el) => {
+    unpin();
+    pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
+    el.scrollIntoView({ behavior: "instant" });
+    const top = el.getBoundingClientRect().top;
+    let still = performance.now(), frame, lastY = scrollY;
+    const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
+      const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
+      // A scroll that carried the target the other way is someone's own (a
+      // scrollbar drag fires none of the events below, and page-layout lands
+      // a link under the stuck bar): let it stand. Text growing above moves
+      // the target down, and the browser's anchoring then scrolls down too.
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
+      if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
+      lastY = scrollY;
+      if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
+    };
+    const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    unpin = off;
+    for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
+    frame = requestAnimationFrame(hold);
+  };
+  // Whatever a later script adds above the pinned target (a comment count, a
+  // bar), it is put back in the same frame, so it is never seen to move. The
+  // hold above corrects a frame later; this is for additions we can wrap.
+  const keep = (f) => {
+    const t = pinned;
+    const y = t ? t.getBoundingClientRect().top : 0;
+    f();
+    if (!t || y >= innerHeight) return;
+    const d = t.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
+  };
+  window.faKeepPlace = keep;
+  const blks = [...document.querySelectorAll(".fa-blk")];
+  const loadAll = (list) => Promise.all([...new Set(list.map((b) => ix.of[b.dataset.blk]))].map(load));
+  // OPENED AT A LINK (#chap:, #prose:, a term), the page opens there and stays
+  // still (owner, 2026-10-31: "when this loads, it scrolls"). The text before
+  // the link loads in the background too, but stays folded under its chapter
+  // heading, so nothing above the reader grows: one tap opens a chapter, and
+  // the browser's find opens a block (`hidden="until-found"`). Below the
+  // link an empty block keeps its room, so the link can reach the top of the
+  // window before its text arrives. `LAZY_OPEN` drew all this at no height
+  // from the first paint.
+  const folded = new Set();
+  const unfold = (list) => keep(() => { for (const ph of list) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } });
+  let foldAt = null;
+  // In chapter mode nothing above a link is loaded, so nothing needs folding.
+  if (!ix.chap && document.documentElement.hasAttribute("data-fa-open")) {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    foldAt = document.getElementById(id) || (ix.ids[id] !== undefined ? blks.find((b) => ix.of[b.dataset.blk] === ix.ids[id]) : null) || null;
+  }
+  if (!foldAt) document.documentElement.removeAttribute("data-fa-open");
+  else {
+    const before = (a, b) => !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    const heads = [...(blks[0].closest(".fa-doc, main") || document).querySelectorAll("h2")];
+    const groups = new Map();
+    for (const ph of blks) {
+      if (!before(ph, foldAt)) { ph.dataset.below = ""; continue; }
+      ph.dataset.fold = "";
+      ph.setAttribute("hidden", "until-found");
+      folded.add(ph);
+      const h = heads.filter((x) => before(x, ph)).pop() || null;
+      if (!groups.has(h)) groups.set(h, []);
+      groups.get(h).push(ph);
+    }
+    for (const [h, list] of groups) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fa-unfold";
+      b.textContent = "Show this chapter's text";
+      b.addEventListener("click", () => { b.disabled = true; b.textContent = "Opening…"; loadAll(list).then(() => { unfold(list); b.remove(); }); });
+      if (h) h.after(b); else list[0].before(b);
+    }
+    addEventListener("beforematch", (e) => { if (e.target.dataset && "fold" in e.target.dataset) unfold([e.target]); });
+    // Land now, before the first paint: the styles are in (a script waits for
+    // them), and nothing above the link will grow from here on.
+    if (foldAt.id) pin(foldAt);
+  }
+  // CHAPTER MODE: a chapter's structure (sections, block placeholders, their
+  // [edit]/[feedback] rows) is data too, loaded when the reader comes near it,
+  // opens it, or follows a link into it. Its blocks then load as above.
+  const chapters = new Map();
+  const loadChap = (c) => {
+    if (!chapters.has(c)) {
+      const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
+      const btn = ph && ph.querySelector(".fa-chap-open");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-ring-theory/i18n/ar/chapters/" + String(c).padStart(3, "0") + ".json")
+        .then((d) => {
+          keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
+          for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
+          if (window.faMathObserve) window.faMathObserve(ph);
+          ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
+        })
+        .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+    }
+    return chapters.get(c);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".fa-chap-open");
+    if (b) loadChap(Number(b.closest(".fa-chap").dataset.chap));
+  });
+  // A link to a block, or to a term inside one, loads its chunk and lands on it.
+  // A link back into the folded text opens all of it first.
+  const go = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    if (!id) return Promise.resolve();
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
+    let n = ix.of[id] ?? ix.ids[id];
+    const el = document.getElementById(id);
+    const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
+    const land = () => {
+      if (open.length) { for (const ph of open) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } for (const b of document.querySelectorAll(".fa-unfold")) b.remove(); }
+      const t = document.getElementById(id);
+      if (t) pin(t);
+    };
+    return Promise.all([n === undefined ? null : load(n), loadAll(open)]).then(land);
+  };
+  addEventListener("hashchange", go);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
+  }, { rootMargin: "2000px 0px" });
+  for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
+  const went = go();
+  if (ix.chap) {
+    // The first unloaded chapter near the window loads; when it has, the rest
+    // are measured again, so a long chapter pushes the next out of reach and
+    // only what the reader comes to is fetched.
+    const chs = [...document.querySelectorAll(".fa-chap")];
+    let busy = false;
+    const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
+    const pump = () => {
+      if (busy) return;
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
+      if (!el) return;
+      busy = true;
+      loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pump(); }); } }, { passive: true });
+    Promise.resolve(went).then(() => requestAnimationFrame(pump));
+  }
+  // Then the rest, one chunk at a time while the browser is idle, so the whole
+  // text is there for reading on and for the browser's own find.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  let next = 0;
+  const more = () => { while (next < ix.chunks && pending.has(next)) next++; if (next < ix.chunks) load(next).then(() => idle(more)); };
+  if (!ix.chap) addEventListener("load", () => idle(more));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,1202 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Algebra</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-algebra/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-algebra/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-algebra/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-algebra/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-algebra/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-algebra/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-algebra/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-m48zx3j7c8.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-m48zx3j7c8"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Algebra</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
+<style>
+html[data-fa-open] .fa-blk:not([data-filled]), html[data-fa-open] .fa-blk[data-fold] { min-height: 0; }
+html[data-fa-open] .fa-blk[data-below]:not([data-filled]) { min-height: 3rem; }
+html[data-fa-open] .fa-blk:not([data-below])::before { content: none; }
+html[data-fa-open] p:has(+ .fa-blk:not([data-filled])) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
+.fa-unfold { font: inherit; font-size: .85rem; margin: .2rem 0 .8rem; padding: .35rem .8rem; border-radius: .4rem; cursor: pointer; }
+</style>
+<p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
+<noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Algebra</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-algebra/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-algebra/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-algebra/index.html" hreflang="es" lang="es">Español</a></li><li><a href="../../fr/mathlib-algebra/index.html" hreflang="fr" lang="fr" aria-current="page">français</a></li><li><a href="../../ru/mathlib-algebra/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-algebra/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 67 of 229 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-05 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/1fe09c2b02d44c43163b0e47514f830d9f7702d9"><code>1fe09c2b02</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Pages liminaires</a></summary><ol><li><a href="#sec:algebra-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introduction</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-laws-of-composition-monoids-and-groups"><span class="fa-num">2</span> Laws of composition, monoids and groups</a></summary><ol><li><a href="#sec:01-laws-of-composition-monoids-and-groups-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-laws-of-composition-monoids-and-groups-hier"><span class="fa-num">2.2</span> The algebraic hierarchy: semigroups to groups</a></li><li><a href="#sec:01-laws-of-composition-monoids-and-groups-sub"><span class="fa-num">2.3</span> Submonoids, subgroups and their lattices</a></li><li><a href="#sec:01-laws-of-composition-monoids-and-groups-div"><span class="fa-num">2.4</span> Divisibility, primes and gcd monoids</a></li><li><a href="#sec:01-laws-of-composition-monoids-and-groups-free"><span class="fa-num">2.5</span> Free and presented monoids and groups</a></li><li><a href="#sec:01-laws-of-composition-monoids-and-groups-torsor"><span class="fa-num">2.6</span> Torsors and translation-equivariant maps</a></li><li><a href="#sec:01-laws-of-composition-monoids-and-groups-exotic"><span class="fa-num">2.7</span> Tropical semirings, quandles and symmetrisation</a></li><li><a href="#sec:01-laws-of-composition-monoids-and-groups-modules"><span class="fa-num">2.8</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-groups-with-zero"><span class="fa-num">3</span> Groups with zero</a></summary><ol><li><a href="#sec:02-groups-with-zero-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-groups-with-zero-gwz"><span class="fa-num">3.2</span> Monoids and groups with zero</a></li><li><a href="#sec:02-groups-with-zero-action"><span class="fa-num">3.3</span> Actions of groups with zero</a></li><li><a href="#sec:02-groups-with-zero-modules"><span class="fa-num">3.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-actions"><span class="fa-num">4</span> Actions</a></summary><ol><li><a href="#sec:03-actions-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-actions-actions"><span class="fa-num">4.2</span> Group and monoid actions</a></li><li><a href="#sec:03-actions-pointwise"><span class="fa-num">4.3</span> Pointwise operations on sets</a></li><li><a href="#sec:03-actions-modules"><span class="fa-num">4.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-rings-and-fields"><span class="fa-num">5</span> Rings and fields</a></summary><ol><li><a href="#sec:04-rings-and-fields-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-rings-and-fields-rings"><span class="fa-num">5.2</span> Semirings and rings</a></li><li><a href="#sec:04-rings-and-fields-sub"><span class="fa-num">5.3</span> Subrings, subsemirings and quotient rings</a></li><li><a href="#sec:04-rings-and-fields-fields"><span class="fa-num">5.4</span> Fields and Euclidean domains</a></li><li><a href="#sec:04-rings-and-fields-char"><span class="fa-num">5.5</span> Characteristic</a></li><li><a href="#sec:04-rings-and-fields-star"><span class="fa-num">5.6</span> Star rings and the centre</a></li><li><a href="#sec:04-rings-and-fields-special"><span class="fa-num">5.7</span> Specific rings and algebras</a></li><li><a href="#sec:04-rings-and-fields-arith"><span class="fa-num">5.8</span> Continued fractions, discriminants and recurrences</a></li><li><a href="#sec:04-rings-and-fields-ringact"><span class="fa-num">5.9</span> Groups acting on rings</a></li><li><a href="#sec:04-rings-and-fields-modules"><span class="fa-num">5.10</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-finite-sums-and-products"><span class="fa-num">6</span> Finite sums and products</a></summary><ol><li><a href="#sec:05-finite-sums-and-products-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-finite-sums-and-products-bigops"><span class="fa-num">6.2</span> Finite sums and products</a></li><li><a href="#sec:05-finite-sums-and-products-ring"><span class="fa-num">6.3</span> Sums and products in rings and fields</a></li><li><a href="#sec:05-finite-sums-and-products-finsupp"><span class="fa-num">6.4</span> Finitely supported sums</a></li><li><a href="#sec:05-finite-sums-and-products-modules"><span class="fa-num">6.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-modules"><span class="fa-num">7</span> Modules</a></summary><ol><li><a href="#sec:06-modules-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-modules-module"><span class="fa-num">7.2</span> Modules</a></li><li><a href="#sec:06-modules-submodule"><span class="fa-num">7.3</span> Submodules and their lattice</a></li><li><a href="#sec:06-modules-linmap"><span class="fa-num">7.4</span> Linear maps and equivalences</a></li><li><a href="#sec:06-modules-exact"><span class="fa-num">7.5</span> Exact sequences, the five lemma and colimits of modules</a></li><li><a href="#sec:06-modules-directsum"><span class="fa-num">7.6</span> Direct sums</a></li><li><a href="#sec:06-modules-struct"><span class="fa-num">7.7</span> Torsion, presentations and localized modules</a></li><li><a href="#sec:06-modules-zlattice"><span class="fa-num">7.8</span> Lattices in real vector spaces</a></li><li><a href="#sec:06-modules-modules"><span class="fa-num">7.9</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-algebras"><span class="fa-num">8</span> Algebras</a></summary><ol><li><a href="#sec:07-algebras-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-algebras-algebra"><span class="fa-num">8.2</span> Algebras over a commutative ring</a></li><li><a href="#sec:07-algebras-subalg"><span class="fa-num">8.3</span> Subalgebras</a></li><li><a href="#sec:07-algebras-monoidalg"><span class="fa-num">8.4</span> Monoid algebras and free algebras</a></li><li><a href="#sec:07-algebras-spectrum"><span class="fa-num">8.5</span> Spectrum and resolvent</a></li><li><a href="#sec:07-algebras-brauer"><span class="fa-num">8.6</span> Azumaya algebras and the Brauer group</a></li><li><a href="#sec:07-algebras-vertex"><span class="fa-num">8.7</span> Vertex algebras</a></li><li><a href="#sec:07-algebras-modules"><span class="fa-num">8.8</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-polynomials-in-one-variable"><span class="fa-num">9</span> Polynomials in one variable</a></summary><ol><li><a href="#sec:08-polynomials-in-one-variable-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-polynomials-in-one-variable-poly"><span class="fa-num">9.2</span> Polynomials in one variable</a></li><li><a href="#sec:08-polynomials-in-one-variable-degree"><span class="fa-num">9.3</span> Degree and leading coefficients</a></li><li><a href="#sec:08-polynomials-in-one-variable-eval"><span class="fa-num">9.4</span> Evaluation and algebra maps</a></li><li><a href="#sec:08-polynomials-in-one-variable-roots"><span class="fa-num">9.5</span> Division, roots and splitting</a></li><li><a href="#sec:08-polynomials-in-one-variable-deriv"><span class="fa-num">9.6</span> Derivatives and Taylor expansion</a></li><li><a href="#sec:08-polynomials-in-one-variable-module"><span class="fa-num">9.7</span> Polynomials and modules</a></li><li><a href="#sec:08-polynomials-in-one-variable-modules"><span class="fa-num">9.8</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-polynomials-in-several-variables"><span class="fa-num">10</span> Polynomials in several variables</a></summary><ol><li><a href="#sec:09-polynomials-in-several-variables-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-polynomials-in-several-variables-mv"><span class="fa-num">10.2</span> Polynomials in several variables</a></li><li><a href="#sec:09-polynomials-in-several-variables-modules"><span class="fa-num">10.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-ordered-groups-rings-and-fields"><span class="fa-num">11</span> Ordered groups, rings and fields</a></summary><ol><li><a href="#sec:10-ordered-groups-rings-and-fields-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-ordered-groups-rings-and-fields-monoid"><span class="fa-num">11.2</span> Ordered monoids and groups</a></li><li><a href="#sec:10-ordered-groups-rings-and-fields-ring"><span class="fa-num">11.3</span> Ordered rings and fields</a></li><li><a href="#sec:10-ordered-groups-rings-and-fields-arch"><span class="fa-num">11.4</span> Archimedean structure, floor and rounding</a></li><li><a href="#sec:10-ordered-groups-rings-and-fields-module"><span class="fa-num">11.5</span> Ordered modules</a></li><li><a href="#sec:10-ordered-groups-rings-and-fields-sums"><span class="fa-num">11.6</span> Ordered sums, intervals and antidiagonals</a></li><li><a href="#sec:10-ordered-groups-rings-and-fields-modules"><span class="fa-num">11.7</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-lie-algebras-and-lie-rinehart-algebras"><span class="fa-num">12</span> Lie algebras and Lie–Rinehart algebras</a></summary><ol><li><a href="#sec:11-lie-algebras-and-lie-rinehart-algebras-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-lie-algebras-and-lie-rinehart-algebras-basic"><span class="fa-num">12.2</span> Lie algebras, ideals and modules</a></li><li><a href="#sec:11-lie-algebras-and-lie-rinehart-algebras-struct"><span class="fa-num">12.3</span> Solvable, nilpotent and semisimple Lie algebras</a></li><li><a href="#sec:11-lie-algebras-and-lie-rinehart-algebras-weights"><span class="fa-num">12.4</span> Cartan subalgebras, weights and root systems</a></li><li><a href="#sec:11-lie-algebras-and-lie-rinehart-algebras-rinehart"><span class="fa-num">12.5</span> Lie–Rinehart algebras</a></li><li><a href="#sec:11-lie-algebras-and-lie-rinehart-algebras-modules"><span class="fa-num">12.6</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:12-complexes-homology-and-derived-functors"><span class="fa-num">13</span> Complexes, homology and derived functors</a></summary><ol><li><a href="#sec:12-complexes-homology-and-derived-functors-overview"><span class="fa-num">13.1</span> Overview</a></li><li><a href="#sec:12-complexes-homology-and-derived-functors-complexes"><span class="fa-num">13.2</span> Chain complexes and complex shapes</a></li><li><a href="#sec:12-complexes-homology-and-derived-functors-short"><span class="fa-num">13.3</span> Short complexes and homology</a></li><li><a href="#sec:12-complexes-homology-and-derived-functors-homotopy"><span class="fa-num">13.4</span> Chain homotopies and the homotopy category</a></li><li><a href="#sec:12-complexes-homology-and-derived-functors-derived"><span class="fa-num">13.5</span> The derived category and Ext</a></li><li><a href="#sec:12-complexes-homology-and-derived-functors-spectral"><span class="fa-num">13.6</span> Spectral objects and spectral sequences</a></li><li><a href="#sec:12-complexes-homology-and-derived-functors-modules"><span class="fa-num">13.7</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:13-categories-of-algebraic-objects"><span class="fa-num">14</span> Categories of algebraic objects</a></summary><ol><li><a href="#sec:13-categories-of-algebraic-objects-overview"><span class="fa-num">14.1</span> Overview</a></li><li><a href="#sec:13-categories-of-algebraic-objects-basics"><span class="fa-num">14.2</span> Bundled algebraic categories</a></li><li><a href="#sec:13-categories-of-algebraic-objects-grp"><span class="fa-num">14.3</span> Categories of monoids and groups</a></li><li><a href="#sec:13-categories-of-algebraic-objects-ring"><span class="fa-num">14.4</span> Categories of rings and algebras</a></li><li><a href="#sec:13-categories-of-algebraic-objects-modcat"><span class="fa-num">14.5</span> Module categories</a></li><li><a href="#sec:13-categories-of-algebraic-objects-sheafmod"><span class="fa-num">14.6</span> Presheaves and sheaves of modules</a></li><li><a href="#sec:13-categories-of-algebraic-objects-hopf"><span class="fa-num">14.7</span> Coalgebras, bialgebras and Hopf algebras as categories</a></li><li><a href="#sec:13-categories-of-algebraic-objects-modules"><span class="fa-num">14.8</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:algebra-back-matter"><span class="fa-num">15</span> Open problems and references</a></summary><ol><li><a href="#sec:algebra-open-problems"><span class="fa-num">15.1</span> Open problems</a></li><li><a href="#sec:algebra-references"><span class="fa-num">15.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:front-matter"></a></p>
+<h2><span class="fa-num">1</span> Pages liminaires</h2>
+<p><a id="sec:algebra-abstract"></a></p>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
+<p><a id="prose:algebra-abstract"></a></p>
+<div class="fa-blk" data-blk="prose:algebra-abstract"></div>
+<p><a id="sec:introduction"></a></p>
+<h3><span class="fa-num">1.2</span> Introduction</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-blk" data-blk="prose:introduction"></div>
+<p><a id="chap:01-laws-of-composition-monoids-and-groups"></a></p>
+<h2><span class="fa-num">2</span> Laws of composition, monoids and groups</h2>
+<p><a id="sec:01-laws-of-composition-monoids-and-groups-overview"></a></p>
+<h3><span class="fa-num">2.1</span> Overview</h3>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-overview"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-overview"></div>
+<p><a id="sec:01-laws-of-composition-monoids-and-groups-hier"></a></p>
+<h3><span class="fa-num">2.2</span> The algebraic hierarchy: semigroups to groups</h3>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-nar-hier-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-nar-hier-1"></div>
+<p><a id="def:monoid"></a></p>
+<div class="fa-blk" data-blk="def:monoid"></div>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-nar-hier-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-nar-hier-2"></div>
+<p><a id="def:group"></a></p>
+<div class="fa-blk" data-blk="def:group"></div>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-nar-hier-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-nar-hier-3"></div>
+<p><a id="def:commutative-group"></a></p>
+<div class="fa-blk" data-blk="def:commutative-group"></div>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-nar-hier-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-nar-hier-4"></div>
+<p><a id="def:monoid-hom"></a></p>
+<div class="fa-blk" data-blk="def:monoid-hom"></div>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-nar-hier-5"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-nar-hier-5"></div>
+<p><a id="thm:mul-inv-rev"></a></p>
+<div class="fa-blk" data-blk="thm:mul-inv-rev"></div>
+<p><a id="prf:mul-inv-rev"></a></p>
+<div class="fa-blk" data-blk="prf:mul-inv-rev"></div>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-nar-hier-6"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-nar-hier-6"></div>
+<p><a id="ex:inverse-order"></a></p>
+<div class="fa-blk" data-blk="ex:inverse-order"></div>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-nar-hier-7"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-nar-hier-7"></div>
+<p><a id="thm:mul-left-cancel"></a></p>
+<div class="fa-blk" data-blk="thm:mul-left-cancel"></div>
+<p><a id="prf:mul-left-cancel"></a></p>
+<div class="fa-blk" data-blk="prf:mul-left-cancel"></div>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-nar-hier-8"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-nar-hier-8"></div>
+<p><a id="ex:monoid-no-cancel"></a></p>
+<div class="fa-blk" data-blk="ex:monoid-no-cancel"></div>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-nar-hier-9"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-nar-hier-9"></div>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-guide-hier"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-guide-hier"></div>
+<p><a id="sec:01-laws-of-composition-monoids-and-groups-sub"></a></p>
+<h3><span class="fa-num">2.3</span> Submonoids, subgroups and their lattices</h3>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-guide-sub"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-guide-sub"></div>
+<p><a id="sec:01-laws-of-composition-monoids-and-groups-div"></a></p>
+<h3><span class="fa-num">2.4</span> Divisibility, primes and gcd monoids</h3>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-guide-div"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-guide-div"></div>
+<p><a id="sec:01-laws-of-composition-monoids-and-groups-free"></a></p>
+<h3><span class="fa-num">2.5</span> Free and presented monoids and groups</h3>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-guide-free"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-guide-free"></div>
+<p><a id="sec:01-laws-of-composition-monoids-and-groups-torsor"></a></p>
+<h3><span class="fa-num">2.6</span> Torsors and translation-equivariant maps</h3>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-guide-torsor"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-guide-torsor"></div>
+<p><a id="sec:01-laws-of-composition-monoids-and-groups-exotic"></a></p>
+<h3><span class="fa-num">2.7</span> Tropical semirings, quandles and symmetrisation</h3>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-guide-exotic"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-guide-exotic"></div>
+<p><a id="sec:01-laws-of-composition-monoids-and-groups-modules"></a></p>
+<h3><span class="fa-num">2.8</span> Modules</h3>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-modules"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-modules"></div>
+<p><a id="chap:02-groups-with-zero"></a></p>
+<h2><span class="fa-num">3</span> Groups with zero</h2>
+<p><a id="sec:02-groups-with-zero-overview"></a></p>
+<h3><span class="fa-num">3.1</span> Overview</h3>
+<p><a id="prose:02-groups-with-zero-overview"></a></p>
+<div class="fa-blk" data-blk="prose:02-groups-with-zero-overview"></div>
+<p><a id="sec:02-groups-with-zero-gwz"></a></p>
+<h3><span class="fa-num">3.2</span> Monoids and groups with zero</h3>
+<p><a id="prose:02-groups-with-zero-nar-gwz-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-groups-with-zero-nar-gwz-1"></div>
+<p><a id="def:group-with-zero"></a></p>
+<div class="fa-blk" data-blk="def:group-with-zero"></div>
+<p><a id="prose:02-groups-with-zero-nar-gwz-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-groups-with-zero-nar-gwz-2"></div>
+<p><a id="lem:mul-inv-cancel0"></a></p>
+<div class="fa-blk" data-blk="lem:mul-inv-cancel0"></div>
+<p><a id="prose:02-groups-with-zero-nar-gwz-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-groups-with-zero-nar-gwz-3"></div>
+<p><a id="lem:mul-self-eq-zero"></a></p>
+<div class="fa-blk" data-blk="lem:mul-self-eq-zero"></div>
+<p><a id="prose:02-groups-with-zero-nar-gwz-4"></a></p>
+<div class="fa-blk" data-blk="prose:02-groups-with-zero-nar-gwz-4"></div>
+<p><a id="ex:zmod6"></a></p>
+<div class="fa-blk" data-blk="ex:zmod6"></div>
+<p><a id="prose:02-groups-with-zero-nar-gwz-5"></a></p>
+<div class="fa-blk" data-blk="prose:02-groups-with-zero-nar-gwz-5"></div>
+<p><a id="prose:02-groups-with-zero-guide-gwz"></a></p>
+<div class="fa-blk" data-blk="prose:02-groups-with-zero-guide-gwz"></div>
+<p><a id="sec:02-groups-with-zero-action"></a></p>
+<h3><span class="fa-num">3.3</span> Actions of groups with zero</h3>
+<p><a id="prose:02-groups-with-zero-guide-action"></a></p>
+<div class="fa-blk" data-blk="prose:02-groups-with-zero-guide-action"></div>
+<p><a id="sec:02-groups-with-zero-modules"></a></p>
+<h3><span class="fa-num">3.4</span> Modules</h3>
+<p><a id="prose:02-groups-with-zero-modules"></a></p>
+<div class="fa-blk" data-blk="prose:02-groups-with-zero-modules"></div>
+<p><a id="chap:03-actions"></a></p>
+<h2><span class="fa-num">4</span> Actions</h2>
+<p><a id="sec:03-actions-overview"></a></p>
+<h3><span class="fa-num">4.1</span> Overview</h3>
+<p><a id="prose:03-actions-overview"></a></p>
+<div class="fa-blk" data-blk="prose:03-actions-overview"></div>
+<p><a id="sec:03-actions-actions"></a></p>
+<h3><span class="fa-num">4.2</span> Group and monoid actions</h3>
+<p><a id="prose:03-actions-nar-actions-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-actions-nar-actions-1"></div>
+<p><a id="def:mul-action"></a></p>
+<div class="fa-blk" data-blk="def:mul-action"></div>
+<p><a id="prose:03-actions-nar-actions-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-actions-nar-actions-2"></div>
+<p><a id="lem:smul-smul"></a></p>
+<div class="fa-blk" data-blk="lem:smul-smul"></div>
+<p><a id="prose:03-actions-nar-actions-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-actions-nar-actions-3"></div>
+<p><a id="ex:square"></a></p>
+<div class="fa-blk" data-blk="ex:square"></div>
+<p><a id="prose:03-actions-nar-actions-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-actions-nar-actions-4"></div>
+<p><a id="prose:03-actions-guide-actions"></a></p>
+<div class="fa-blk" data-blk="prose:03-actions-guide-actions"></div>
+<p><a id="sec:03-actions-pointwise"></a></p>
+<h3><span class="fa-num">4.3</span> Pointwise operations on sets</h3>
+<p><a id="prose:03-actions-guide-pointwise"></a></p>
+<div class="fa-blk" data-blk="prose:03-actions-guide-pointwise"></div>
+<p><a id="sec:03-actions-modules"></a></p>
+<h3><span class="fa-num">4.4</span> Modules</h3>
+<p><a id="prose:03-actions-modules"></a></p>
+<div class="fa-blk" data-blk="prose:03-actions-modules"></div>
+<p><a id="chap:04-rings-and-fields"></a></p>
+<h2><span class="fa-num">5</span> Rings and fields</h2>
+<p><a id="sec:04-rings-and-fields-overview"></a></p>
+<h3><span class="fa-num">5.1</span> Overview</h3>
+<p><a id="prose:04-rings-and-fields-overview"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-overview"></div>
+<p><a id="sec:04-rings-and-fields-rings"></a></p>
+<h3><span class="fa-num">5.2</span> Semirings and rings</h3>
+<p><a id="prose:04-rings-and-fields-nar-rings-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-nar-rings-1"></div>
+<p><a id="def:ring"></a></p>
+<div class="fa-blk" data-blk="def:ring"></div>
+<p><a id="prose:04-rings-and-fields-nar-rings-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-nar-rings-2"></div>
+<p><a id="def:commutative-ring"></a></p>
+<div class="fa-blk" data-blk="def:commutative-ring"></div>
+<p><a id="prose:04-rings-and-fields-nar-rings-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-nar-rings-3"></div>
+<p><a id="def:field"></a></p>
+<div class="fa-blk" data-blk="def:field"></div>
+<p><a id="prose:04-rings-and-fields-nar-rings-4"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-nar-rings-4"></div>
+<p><a id="def:ring-hom"></a></p>
+<div class="fa-blk" data-blk="def:ring-hom"></div>
+<p><a id="prose:04-rings-and-fields-nar-rings-5"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-nar-rings-5"></div>
+<p><a id="thm:neg-mul-neg"></a></p>
+<div class="fa-blk" data-blk="thm:neg-mul-neg"></div>
+<p><a id="prf:neg-mul-neg"></a></p>
+<div class="fa-blk" data-blk="prf:neg-mul-neg"></div>
+<p><a id="prose:04-rings-and-fields-nar-rings-6"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-nar-rings-6"></div>
+<p><a id="ex:matrix-signs"></a></p>
+<div class="fa-blk" data-blk="ex:matrix-signs"></div>
+<p><a id="prose:04-rings-and-fields-nar-rings-7"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-nar-rings-7"></div>
+<p><a id="rem:rule-of-signs"></a></p>
+<div class="fa-blk" data-blk="rem:rule-of-signs"></div>
+<p><a id="prose:04-rings-and-fields-nar-rings-8"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-nar-rings-8"></div>
+<p><a id="prose:04-rings-and-fields-guide-rings"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-guide-rings"></div>
+<p><a id="sec:04-rings-and-fields-sub"></a></p>
+<h3><span class="fa-num">5.3</span> Subrings, subsemirings and quotient rings</h3>
+<p><a id="prose:01-laws-of-composition-monoids-and-groups-guide-sub"></a></p>
+<div class="fa-blk" data-blk="prose:01-laws-of-composition-monoids-and-groups-guide-sub"></div>
+<p><a id="sec:04-rings-and-fields-fields"></a></p>
+<h3><span class="fa-num">5.4</span> Fields and Euclidean domains</h3>
+<p><a id="prose:04-rings-and-fields-guide-fields"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-guide-fields"></div>
+<p><a id="sec:04-rings-and-fields-char"></a></p>
+<h3><span class="fa-num">5.5</span> Characteristic</h3>
+<p><a id="prose:04-rings-and-fields-guide-char"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-guide-char"></div>
+<p><a id="sec:04-rings-and-fields-star"></a></p>
+<h3><span class="fa-num">5.6</span> Star rings and the centre</h3>
+<p><a id="prose:04-rings-and-fields-guide-star"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-guide-star"></div>
+<p><a id="sec:04-rings-and-fields-special"></a></p>
+<h3><span class="fa-num">5.7</span> Specific rings and algebras</h3>
+<p><a id="prose:04-rings-and-fields-guide-special"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-guide-special"></div>
+<p><a id="sec:04-rings-and-fields-arith"></a></p>
+<h3><span class="fa-num">5.8</span> Continued fractions, discriminants and recurrences</h3>
+<p><a id="prose:04-rings-and-fields-guide-arith"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-guide-arith"></div>
+<p><a id="sec:04-rings-and-fields-ringact"></a></p>
+<h3><span class="fa-num">5.9</span> Groups acting on rings</h3>
+<p><a id="prose:04-rings-and-fields-guide-ringact"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-guide-ringact"></div>
+<p><a id="sec:04-rings-and-fields-modules"></a></p>
+<h3><span class="fa-num">5.10</span> Modules</h3>
+<p><a id="prose:04-rings-and-fields-modules"></a></p>
+<div class="fa-blk" data-blk="prose:04-rings-and-fields-modules"></div>
+<p><a id="chap:05-finite-sums-and-products"></a></p>
+<h2><span class="fa-num">6</span> Finite sums and products</h2>
+<p><a id="sec:05-finite-sums-and-products-overview"></a></p>
+<h3><span class="fa-num">6.1</span> Overview</h3>
+<p><a id="prose:05-finite-sums-and-products-overview"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-overview"></div>
+<p><a id="sec:05-finite-sums-and-products-bigops"></a></p>
+<h3><span class="fa-num">6.2</span> Finite sums and products</h3>
+<p><a id="prose:05-finite-sums-and-products-nar-bigops-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-nar-bigops-1"></div>
+<p><a id="thm:gauss-sum"></a></p>
+<div class="fa-blk" data-blk="thm:gauss-sum"></div>
+<p><a id="prf:gauss-sum"></a></p>
+<div class="fa-blk" data-blk="prf:gauss-sum"></div>
+<p><a id="prose:05-finite-sums-and-products-nar-bigops-2"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-nar-bigops-2"></div>
+<p><a id="ex:gauss-100"></a></p>
+<div class="fa-blk" data-blk="ex:gauss-100"></div>
+<p><a id="prose:05-finite-sums-and-products-nar-bigops-3"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-nar-bigops-3"></div>
+<p><a id="rem:gauss-history"></a></p>
+<div class="fa-blk" data-blk="rem:gauss-history"></div>
+<p><a id="prose:05-finite-sums-and-products-nar-bigops-4"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-nar-bigops-4"></div>
+<p><a id="thm:geom-sum"></a></p>
+<div class="fa-blk" data-blk="thm:geom-sum"></div>
+<p><a id="prf:geom-sum"></a></p>
+<div class="fa-blk" data-blk="prf:geom-sum"></div>
+<p><a id="prose:05-finite-sums-and-products-nar-bigops-5"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-nar-bigops-5"></div>
+<p><a id="ex:powers-of-two"></a></p>
+<div class="fa-blk" data-blk="ex:powers-of-two"></div>
+<p><a id="prose:05-finite-sums-and-products-nar-bigops-6"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-nar-bigops-6"></div>
+<p><a id="lem:prod-range-succ"></a></p>
+<div class="fa-blk" data-blk="lem:prod-range-succ"></div>
+<p><a id="prose:05-finite-sums-and-products-nar-bigops-7"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-nar-bigops-7"></div>
+<p><a id="prose:05-finite-sums-and-products-guide-bigops"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-guide-bigops"></div>
+<p><a id="sec:05-finite-sums-and-products-ring"></a></p>
+<h3><span class="fa-num">6.3</span> Sums and products in rings and fields</h3>
+<p><a id="prose:05-finite-sums-and-products-guide-ring"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-guide-ring"></div>
+<p><a id="sec:05-finite-sums-and-products-finsupp"></a></p>
+<h3><span class="fa-num">6.4</span> Finitely supported sums</h3>
+<p><a id="prose:05-finite-sums-and-products-guide-finsupp"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-guide-finsupp"></div>
+<p><a id="sec:05-finite-sums-and-products-modules"></a></p>
+<h3><span class="fa-num">6.5</span> Modules</h3>
+<p><a id="prose:05-finite-sums-and-products-modules"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-modules"></div>
+<p><a id="chap:06-modules"></a></p>
+<h2><span class="fa-num">7</span> Modules</h2>
+<p><a id="sec:06-modules-overview"></a></p>
+<h3><span class="fa-num">7.1</span> Overview</h3>
+<p><a id="prose:06-modules-overview"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-overview"></div>
+<p><a id="sec:06-modules-module"></a></p>
+<h3><span class="fa-num">7.2</span> Modules</h3>
+<p><a id="prose:06-modules-nar-module-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-nar-module-1"></div>
+<p><a id="def:module"></a></p>
+<div class="fa-blk" data-blk="def:module"></div>
+<p><a id="prose:06-modules-nar-module-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-nar-module-2"></div>
+<p><a id="lem:smul-add"></a></p>
+<div class="fa-blk" data-blk="lem:smul-add"></div>
+<p><a id="prose:06-modules-nar-module-3"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-nar-module-3"></div>
+<p><a id="ex:abelian-groups"></a></p>
+<div class="fa-blk" data-blk="ex:abelian-groups"></div>
+<p><a id="prose:06-modules-nar-module-4"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-nar-module-4"></div>
+<p><a id="prose:06-modules-guide-module"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-guide-module"></div>
+<p><a id="sec:06-modules-submodule"></a></p>
+<h3><span class="fa-num">7.3</span> Submodules and their lattice</h3>
+<p><a id="prose:06-modules-guide-submodule"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-guide-submodule"></div>
+<p><a id="sec:06-modules-linmap"></a></p>
+<h3><span class="fa-num">7.4</span> Linear maps and equivalences</h3>
+<p><a id="prose:06-modules-guide-linmap"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-guide-linmap"></div>
+<p><a id="sec:06-modules-exact"></a></p>
+<h3><span class="fa-num">7.5</span> Exact sequences, the five lemma and colimits of modules</h3>
+<p><a id="prose:06-modules-guide-exact"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-guide-exact"></div>
+<p><a id="sec:06-modules-directsum"></a></p>
+<h3><span class="fa-num">7.6</span> Direct sums</h3>
+<p><a id="prose:06-modules-guide-directsum"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-guide-directsum"></div>
+<p><a id="sec:06-modules-struct"></a></p>
+<h3><span class="fa-num">7.7</span> Torsion, presentations and localized modules</h3>
+<p><a id="prose:06-modules-guide-struct"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-guide-struct"></div>
+<p><a id="sec:06-modules-zlattice"></a></p>
+<h3><span class="fa-num">7.8</span> Lattices in real vector spaces</h3>
+<p><a id="prose:06-modules-guide-zlattice"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-guide-zlattice"></div>
+<p><a id="sec:06-modules-modules"></a></p>
+<h3><span class="fa-num">7.9</span> Modules</h3>
+<p><a id="prose:06-modules-modules"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-modules"></div>
+<p><a id="chap:07-algebras"></a></p>
+<h2><span class="fa-num">8</span> Algebras</h2>
+<p><a id="sec:07-algebras-overview"></a></p>
+<h3><span class="fa-num">8.1</span> Overview</h3>
+<p><a id="prose:07-algebras-overview"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-overview"></div>
+<p><a id="sec:07-algebras-algebra"></a></p>
+<h3><span class="fa-num">8.2</span> Algebras over a commutative ring</h3>
+<p><a id="prose:07-algebras-nar-algebra-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-nar-algebra-1"></div>
+<p><a id="def:algebra"></a></p>
+<div class="fa-blk" data-blk="def:algebra"></div>
+<p><a id="prose:07-algebras-nar-algebra-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-nar-algebra-2"></div>
+<p><a id="thm:algebra-commutes"></a></p>
+<div class="fa-blk" data-blk="thm:algebra-commutes"></div>
+<p><a id="prose:07-algebras-nar-algebra-3"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-nar-algebra-3"></div>
+<p><a id="lem:algebra-map-smul-one"></a></p>
+<div class="fa-blk" data-blk="lem:algebra-map-smul-one"></div>
+<p><a id="prose:07-algebras-nar-algebra-4"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-nar-algebra-4"></div>
+<p><a id="ex:complex-real"></a></p>
+<div class="fa-blk" data-blk="ex:complex-real"></div>
+<p><a id="prose:07-algebras-nar-algebra-5"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-nar-algebra-5"></div>
+<p><a id="prose:07-algebras-guide-algebra"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-guide-algebra"></div>
+<p><a id="sec:07-algebras-subalg"></a></p>
+<h3><span class="fa-num">8.3</span> Subalgebras</h3>
+<p><a id="prose:07-algebras-guide-subalg"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-guide-subalg"></div>
+<p><a id="sec:07-algebras-monoidalg"></a></p>
+<h3><span class="fa-num">8.4</span> Monoid algebras and free algebras</h3>
+<p><a id="prose:07-algebras-guide-monoidalg"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-guide-monoidalg"></div>
+<p><a id="sec:07-algebras-spectrum"></a></p>
+<h3><span class="fa-num">8.5</span> Spectrum and resolvent</h3>
+<p><a id="prose:07-algebras-guide-spectrum"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-guide-spectrum"></div>
+<p><a id="sec:07-algebras-brauer"></a></p>
+<h3><span class="fa-num">8.6</span> Azumaya algebras and the Brauer group</h3>
+<p><a id="prose:07-algebras-guide-brauer"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-guide-brauer"></div>
+<p><a id="sec:07-algebras-vertex"></a></p>
+<h3><span class="fa-num">8.7</span> Vertex algebras</h3>
+<p><a id="prose:07-algebras-guide-vertex"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-guide-vertex"></div>
+<p><a id="sec:07-algebras-modules"></a></p>
+<h3><span class="fa-num">8.8</span> Modules</h3>
+<p><a id="prose:07-algebras-modules"></a></p>
+<div class="fa-blk" data-blk="prose:07-algebras-modules"></div>
+<p><a id="chap:08-polynomials-in-one-variable"></a></p>
+<h2><span class="fa-num">9</span> Polynomials in one variable</h2>
+<p><a id="sec:08-polynomials-in-one-variable-overview"></a></p>
+<h3><span class="fa-num">9.1</span> Overview</h3>
+<p><a id="prose:08-polynomials-in-one-variable-overview"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-overview"></div>
+<p><a id="sec:08-polynomials-in-one-variable-poly"></a></p>
+<h3><span class="fa-num">9.2</span> Polynomials in one variable</h3>
+<p><a id="prose:08-polynomials-in-one-variable-nar-poly-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-nar-poly-1"></div>
+<p><a id="def:polynomial"></a></p>
+<div class="fa-blk" data-blk="def:polynomial"></div>
+<p><a id="prose:08-polynomials-in-one-variable-nar-poly-2"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-nar-poly-2"></div>
+<p><a id="lem:degree-mul"></a></p>
+<div class="fa-blk" data-blk="lem:degree-mul"></div>
+<p><a id="prose:08-polynomials-in-one-variable-nar-poly-3"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-nar-poly-3"></div>
+<p><a id="thm:division-monic"></a></p>
+<div class="fa-blk" data-blk="thm:division-monic"></div>
+<p><a id="prose:08-polynomials-in-one-variable-nar-poly-4"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-nar-poly-4"></div>
+<p><a id="thm:factor-theorem"></a></p>
+<div class="fa-blk" data-blk="thm:factor-theorem"></div>
+<p><a id="prf:factor-theorem"></a></p>
+<div class="fa-blk" data-blk="prf:factor-theorem"></div>
+<p><a id="prose:08-polynomials-in-one-variable-nar-poly-5"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-nar-poly-5"></div>
+<p><a id="ex:factor"></a></p>
+<div class="fa-blk" data-blk="ex:factor"></div>
+<p><a id="prose:08-polynomials-in-one-variable-nar-poly-6"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-nar-poly-6"></div>
+<p><a id="thm:card-roots"></a></p>
+<div class="fa-blk" data-blk="thm:card-roots"></div>
+<p><a id="prf:card-roots"></a></p>
+<div class="fa-blk" data-blk="prf:card-roots"></div>
+<p><a id="prose:08-polynomials-in-one-variable-nar-poly-7"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-nar-poly-7"></div>
+<p><a id="ex:roots-z8"></a></p>
+<div class="fa-blk" data-blk="ex:roots-z8"></div>
+<p><a id="prose:08-polynomials-in-one-variable-nar-poly-8"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-nar-poly-8"></div>
+<p><a id="rem:descartes"></a></p>
+<div class="fa-blk" data-blk="rem:descartes"></div>
+<p><a id="prose:08-polynomials-in-one-variable-nar-poly-9"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-nar-poly-9"></div>
+<p><a id="prose:08-polynomials-in-one-variable-guide-poly"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-guide-poly"></div>
+<p><a id="sec:08-polynomials-in-one-variable-degree"></a></p>
+<h3><span class="fa-num">9.3</span> Degree and leading coefficients</h3>
+<p><a id="prose:08-polynomials-in-one-variable-guide-degree"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-guide-degree"></div>
+<p><a id="sec:08-polynomials-in-one-variable-eval"></a></p>
+<h3><span class="fa-num">9.4</span> Evaluation and algebra maps</h3>
+<p><a id="prose:08-polynomials-in-one-variable-guide-eval"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-guide-eval"></div>
+<p><a id="sec:08-polynomials-in-one-variable-roots"></a></p>
+<h3><span class="fa-num">9.5</span> Division, roots and splitting</h3>
+<p><a id="prose:08-polynomials-in-one-variable-guide-roots"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-guide-roots"></div>
+<p><a id="sec:08-polynomials-in-one-variable-deriv"></a></p>
+<h3><span class="fa-num">9.6</span> Derivatives and Taylor expansion</h3>
+<p><a id="prose:08-polynomials-in-one-variable-guide-deriv"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-guide-deriv"></div>
+<p><a id="sec:08-polynomials-in-one-variable-module"></a></p>
+<h3><span class="fa-num">9.7</span> Polynomials and modules</h3>
+<p><a id="prose:06-modules-guide-module"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-guide-module"></div>
+<p><a id="sec:08-polynomials-in-one-variable-modules"></a></p>
+<h3><span class="fa-num">9.8</span> Modules</h3>
+<p><a id="prose:08-polynomials-in-one-variable-modules"></a></p>
+<div class="fa-blk" data-blk="prose:08-polynomials-in-one-variable-modules"></div>
+<p><a id="chap:09-polynomials-in-several-variables"></a></p>
+<h2><span class="fa-num">10</span> Polynomials in several variables</h2>
+<p><a id="sec:09-polynomials-in-several-variables-overview"></a></p>
+<h3><span class="fa-num">10.1</span> Overview</h3>
+<p><a id="prose:09-polynomials-in-several-variables-overview"></a></p>
+<div class="fa-blk" data-blk="prose:09-polynomials-in-several-variables-overview"></div>
+<p><a id="sec:09-polynomials-in-several-variables-mv"></a></p>
+<h3><span class="fa-num">10.2</span> Polynomials in several variables</h3>
+<p><a id="prose:09-polynomials-in-several-variables-nar-mv-1"></a></p>
+<div class="fa-blk" data-blk="prose:09-polynomials-in-several-variables-nar-mv-1"></div>
+<p><a id="def:mv-polynomial"></a></p>
+<div class="fa-blk" data-blk="def:mv-polynomial"></div>
+<p><a id="prose:09-polynomials-in-several-variables-nar-mv-2"></a></p>
+<div class="fa-blk" data-blk="prose:09-polynomials-in-several-variables-nar-mv-2"></div>
+<p><a id="thm:mv-universal"></a></p>
+<div class="fa-blk" data-blk="thm:mv-universal"></div>
+<p><a id="prose:09-polynomials-in-several-variables-nar-mv-3"></a></p>
+<div class="fa-blk" data-blk="prose:09-polynomials-in-several-variables-nar-mv-3"></div>
+<p><a id="ex:mv-eval"></a></p>
+<div class="fa-blk" data-blk="ex:mv-eval"></div>
+<p><a id="prose:09-polynomials-in-several-variables-nar-mv-4"></a></p>
+<div class="fa-blk" data-blk="prose:09-polynomials-in-several-variables-nar-mv-4"></div>
+<p><a id="prose:09-polynomials-in-several-variables-guide-mv"></a></p>
+<div class="fa-blk" data-blk="prose:09-polynomials-in-several-variables-guide-mv"></div>
+<p><a id="sec:09-polynomials-in-several-variables-modules"></a></p>
+<h3><span class="fa-num">10.3</span> Modules</h3>
+<p><a id="prose:09-polynomials-in-several-variables-modules"></a></p>
+<div class="fa-blk" data-blk="prose:09-polynomials-in-several-variables-modules"></div>
+<p><a id="chap:10-ordered-groups-rings-and-fields"></a></p>
+<h2><span class="fa-num">11</span> Ordered groups, rings and fields</h2>
+<p><a id="sec:10-ordered-groups-rings-and-fields-overview"></a></p>
+<h3><span class="fa-num">11.1</span> Overview</h3>
+<p><a id="prose:10-ordered-groups-rings-and-fields-overview"></a></p>
+<div class="fa-blk" data-blk="prose:10-ordered-groups-rings-and-fields-overview"></div>
+<p><a id="sec:10-ordered-groups-rings-and-fields-monoid"></a></p>
+<h3><span class="fa-num">11.2</span> Ordered monoids and groups</h3>
+<p><a id="prose:10-ordered-groups-rings-and-fields-guide-monoid"></a></p>
+<div class="fa-blk" data-blk="prose:10-ordered-groups-rings-and-fields-guide-monoid"></div>
+<p><a id="sec:10-ordered-groups-rings-and-fields-ring"></a></p>
+<h3><span class="fa-num">11.3</span> Ordered rings and fields</h3>
+<p><a id="prose:10-ordered-groups-rings-and-fields-nar-ring-1"></a></p>
+<div class="fa-blk" data-blk="prose:10-ordered-groups-rings-and-fields-nar-ring-1"></div>
+<p><a id="lem:two-mul-le-add-sq"></a></p>
+<div class="fa-blk" data-blk="lem:two-mul-le-add-sq"></div>
+<p><a id="prose:10-ordered-groups-rings-and-fields-nar-ring-2"></a></p>
+<div class="fa-blk" data-blk="prose:10-ordered-groups-rings-and-fields-nar-ring-2"></div>
+<p><a id="thm:cauchy-schwarz"></a></p>
+<div class="fa-blk" data-blk="thm:cauchy-schwarz"></div>
+<p><a id="prose:10-ordered-groups-rings-and-fields-nar-ring-3"></a></p>
+<div class="fa-blk" data-blk="prose:10-ordered-groups-rings-and-fields-nar-ring-3"></div>
+<p><a id="ex:cs-vectors"></a></p>
+<div class="fa-blk" data-blk="ex:cs-vectors"></div>
+<p><a id="prose:10-ordered-groups-rings-and-fields-nar-ring-4"></a></p>
+<div class="fa-blk" data-blk="prose:10-ordered-groups-rings-and-fields-nar-ring-4"></div>
+<p><a id="rem:cauchy"></a></p>
+<div class="fa-blk" data-blk="rem:cauchy"></div>
+<p><a id="prose:10-ordered-groups-rings-and-fields-nar-ring-5"></a></p>
+<div class="fa-blk" data-blk="prose:10-ordered-groups-rings-and-fields-nar-ring-5"></div>
+<p><a id="prose:05-finite-sums-and-products-guide-ring"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-guide-ring"></div>
+<p><a id="sec:10-ordered-groups-rings-and-fields-arch"></a></p>
+<h3><span class="fa-num">11.4</span> Archimedean structure, floor and rounding</h3>
+<p><a id="prose:10-ordered-groups-rings-and-fields-guide-arch"></a></p>
+<div class="fa-blk" data-blk="prose:10-ordered-groups-rings-and-fields-guide-arch"></div>
+<p><a id="sec:10-ordered-groups-rings-and-fields-module"></a></p>
+<h3><span class="fa-num">11.5</span> Ordered modules</h3>
+<p><a id="prose:06-modules-guide-module"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-guide-module"></div>
+<p><a id="sec:10-ordered-groups-rings-and-fields-sums"></a></p>
+<h3><span class="fa-num">11.6</span> Ordered sums, intervals and antidiagonals</h3>
+<p><a id="prose:10-ordered-groups-rings-and-fields-guide-sums"></a></p>
+<div class="fa-blk" data-blk="prose:10-ordered-groups-rings-and-fields-guide-sums"></div>
+<p><a id="sec:10-ordered-groups-rings-and-fields-modules"></a></p>
+<h3><span class="fa-num">11.7</span> Modules</h3>
+<p><a id="prose:10-ordered-groups-rings-and-fields-modules"></a></p>
+<div class="fa-blk" data-blk="prose:10-ordered-groups-rings-and-fields-modules"></div>
+<p><a id="chap:11-lie-algebras-and-lie-rinehart-algebras"></a></p>
+<h2><span class="fa-num">12</span> Lie algebras and Lie–Rinehart algebras</h2>
+<p><a id="sec:11-lie-algebras-and-lie-rinehart-algebras-overview"></a></p>
+<h3><span class="fa-num">12.1</span> Overview</h3>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-overview"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-overview"></div>
+<p><a id="sec:11-lie-algebras-and-lie-rinehart-algebras-basic"></a></p>
+<h3><span class="fa-num">12.2</span> Lie algebras, ideals and modules</h3>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-1"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-1"></div>
+<p><a id="def:lie-ring"></a></p>
+<div class="fa-blk" data-blk="def:lie-ring"></div>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-2"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-2"></div>
+<p><a id="thm:jacobi"></a></p>
+<div class="fa-blk" data-blk="thm:jacobi"></div>
+<p><a id="prf:jacobi"></a></p>
+<div class="fa-blk" data-blk="prf:jacobi"></div>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-3"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-3"></div>
+<p><a id="ex:cross-product"></a></p>
+<div class="fa-blk" data-blk="ex:cross-product"></div>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-4"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-4"></div>
+<p><a id="ex:commutator"></a></p>
+<div class="fa-blk" data-blk="ex:commutator"></div>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-5"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-5"></div>
+<p><a id="lem:leibniz"></a></p>
+<div class="fa-blk" data-blk="lem:leibniz"></div>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-6"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-6"></div>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-guide-basic"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-guide-basic"></div>
+<p><a id="sec:11-lie-algebras-and-lie-rinehart-algebras-struct"></a></p>
+<h3><span class="fa-num">12.3</span> Solvable, nilpotent and semisimple Lie algebras</h3>
+<p><a id="prose:06-modules-guide-struct"></a></p>
+<div class="fa-blk" data-blk="prose:06-modules-guide-struct"></div>
+<p><a id="sec:11-lie-algebras-and-lie-rinehart-algebras-weights"></a></p>
+<h3><span class="fa-num">12.4</span> Cartan subalgebras, weights and root systems</h3>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-guide-weights"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-guide-weights"></div>
+<p><a id="sec:11-lie-algebras-and-lie-rinehart-algebras-rinehart"></a></p>
+<h3><span class="fa-num">12.5</span> Lie–Rinehart algebras</h3>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-guide-rinehart"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-guide-rinehart"></div>
+<p><a id="sec:11-lie-algebras-and-lie-rinehart-algebras-modules"></a></p>
+<h3><span class="fa-num">12.6</span> Modules</h3>
+<p><a id="prose:11-lie-algebras-and-lie-rinehart-algebras-modules"></a></p>
+<div class="fa-blk" data-blk="prose:11-lie-algebras-and-lie-rinehart-algebras-modules"></div>
+<p><a id="chap:12-complexes-homology-and-derived-functors"></a></p>
+<h2><span class="fa-num">13</span> Complexes, homology and derived functors</h2>
+<p><a id="sec:12-complexes-homology-and-derived-functors-overview"></a></p>
+<h3><span class="fa-num">13.1</span> Overview</h3>
+<p><a id="prose:12-complexes-homology-and-derived-functors-overview"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-overview"></div>
+<p><a id="sec:12-complexes-homology-and-derived-functors-complexes"></a></p>
+<h3><span class="fa-num">13.2</span> Chain complexes and complex shapes</h3>
+<p><a id="prose:12-complexes-homology-and-derived-functors-guide-complexes"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-guide-complexes"></div>
+<p><a id="sec:12-complexes-homology-and-derived-functors-short"></a></p>
+<h3><span class="fa-num">13.3</span> Short complexes and homology</h3>
+<p><a id="prose:12-complexes-homology-and-derived-functors-nar-short-1"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-nar-short-1"></div>
+<p><a id="thm:snake"></a></p>
+<div class="fa-blk" data-blk="thm:snake"></div>
+<p><a id="prose:12-complexes-homology-and-derived-functors-nar-short-2"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-nar-short-2"></div>
+<p><a id="ex:multiplication-by-n"></a></p>
+<div class="fa-blk" data-blk="ex:multiplication-by-n"></div>
+<p><a id="prose:12-complexes-homology-and-derived-functors-nar-short-3"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-nar-short-3"></div>
+<p><a id="thm:homology-exact"></a></p>
+<div class="fa-blk" data-blk="thm:homology-exact"></div>
+<p><a id="prose:12-complexes-homology-and-derived-functors-nar-short-4"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-nar-short-4"></div>
+<p><a id="prose:12-complexes-homology-and-derived-functors-guide-short"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-guide-short"></div>
+<p><a id="sec:12-complexes-homology-and-derived-functors-homotopy"></a></p>
+<h3><span class="fa-num">13.4</span> Chain homotopies and the homotopy category</h3>
+<p><a id="prose:12-complexes-homology-and-derived-functors-guide-homotopy"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-guide-homotopy"></div>
+<p><a id="sec:12-complexes-homology-and-derived-functors-derived"></a></p>
+<h3><span class="fa-num">13.5</span> The derived category and Ext</h3>
+<p><a id="prose:12-complexes-homology-and-derived-functors-guide-derived"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-guide-derived"></div>
+<p><a id="sec:12-complexes-homology-and-derived-functors-spectral"></a></p>
+<h3><span class="fa-num">13.6</span> Spectral objects and spectral sequences</h3>
+<p><a id="prose:12-complexes-homology-and-derived-functors-guide-spectral"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-guide-spectral"></div>
+<p><a id="sec:12-complexes-homology-and-derived-functors-modules"></a></p>
+<h3><span class="fa-num">13.7</span> Modules</h3>
+<p><a id="prose:12-complexes-homology-and-derived-functors-modules"></a></p>
+<div class="fa-blk" data-blk="prose:12-complexes-homology-and-derived-functors-modules"></div>
+<p><a id="chap:13-categories-of-algebraic-objects"></a></p>
+<h2><span class="fa-num">14</span> Categories of algebraic objects</h2>
+<p><a id="sec:13-categories-of-algebraic-objects-overview"></a></p>
+<h3><span class="fa-num">14.1</span> Overview</h3>
+<p><a id="prose:13-categories-of-algebraic-objects-overview"></a></p>
+<div class="fa-blk" data-blk="prose:13-categories-of-algebraic-objects-overview"></div>
+<p><a id="sec:13-categories-of-algebraic-objects-basics"></a></p>
+<h3><span class="fa-num">14.2</span> Bundled algebraic categories</h3>
+<p><a id="prose:13-categories-of-algebraic-objects-nar-basics-1"></a></p>
+<div class="fa-blk" data-blk="prose:13-categories-of-algebraic-objects-nar-basics-1"></div>
+<p><a id="ex:free-forgetful"></a></p>
+<div class="fa-blk" data-blk="ex:free-forgetful"></div>
+<p><a id="prose:13-categories-of-algebraic-objects-nar-basics-2"></a></p>
+<div class="fa-blk" data-blk="prose:13-categories-of-algebraic-objects-nar-basics-2"></div>
+<p><a id="sec:13-categories-of-algebraic-objects-grp"></a></p>
+<h3><span class="fa-num">14.3</span> Categories of monoids and groups</h3>
+<p><a id="prose:13-categories-of-algebraic-objects-guide-grp"></a></p>
+<div class="fa-blk" data-blk="prose:13-categories-of-algebraic-objects-guide-grp"></div>
+<p><a id="sec:13-categories-of-algebraic-objects-ring"></a></p>
+<h3><span class="fa-num">14.4</span> Categories of rings and algebras</h3>
+<p><a id="prose:05-finite-sums-and-products-guide-ring"></a></p>
+<div class="fa-blk" data-blk="prose:05-finite-sums-and-products-guide-ring"></div>
+<p><a id="sec:13-categories-of-algebraic-objects-modcat"></a></p>
+<h3><span class="fa-num">14.5</span> Module categories</h3>
+<p><a id="prose:13-categories-of-algebraic-objects-guide-modcat"></a></p>
+<div class="fa-blk" data-blk="prose:13-categories-of-algebraic-objects-guide-modcat"></div>
+<p><a id="sec:13-categories-of-algebraic-objects-sheafmod"></a></p>
+<h3><span class="fa-num">14.6</span> Presheaves and sheaves of modules</h3>
+<p><a id="prose:13-categories-of-algebraic-objects-guide-sheafmod"></a></p>
+<div class="fa-blk" data-blk="prose:13-categories-of-algebraic-objects-guide-sheafmod"></div>
+<p><a id="sec:13-categories-of-algebraic-objects-hopf"></a></p>
+<h3><span class="fa-num">14.7</span> Coalgebras, bialgebras and Hopf algebras as categories</h3>
+<p><a id="prose:13-categories-of-algebraic-objects-guide-hopf"></a></p>
+<div class="fa-blk" data-blk="prose:13-categories-of-algebraic-objects-guide-hopf"></div>
+<p><a id="sec:13-categories-of-algebraic-objects-modules"></a></p>
+<h3><span class="fa-num">14.8</span> Modules</h3>
+<p><a id="prose:13-categories-of-algebraic-objects-modules"></a></p>
+<div class="fa-blk" data-blk="prose:13-categories-of-algebraic-objects-modules"></div>
+<p><a id="chap:algebra-back-matter"></a></p>
+<h2><span class="fa-num">15</span> Open problems and references</h2>
+<p><a id="sec:algebra-open-problems"></a></p>
+<h3><span class="fa-num">15.1</span> Open problems</h3>
+<p><a id="prose:algebra-open-problems"></a></p>
+<div class="fa-blk" data-blk="prose:algebra-open-problems"></div>
+<p><a id="sec:algebra-references"></a></p>
+<h3><span class="fa-num">15.2</span> References</h3>
+<p><a id="prose:algebra-references"></a></p>
+<div class="fa-blk" data-blk="prose:algebra-references"></div>
+
+</main>
+<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:algebra-abstract":0,"prose:introduction":0,"prose:01-laws-of-composition-monoids-and-groups-overview":0,"prose:01-laws-of-composition-monoids-and-groups-nar-hier-1":0,"def:monoid":0,"prose:01-laws-of-composition-monoids-and-groups-nar-hier-2":0,"def:group":0,"prose:01-laws-of-composition-monoids-and-groups-nar-hier-3":0,"def:commutative-group":0,"prose:01-laws-of-composition-monoids-and-groups-nar-hier-4":0,"def:monoid-hom":0,"prose:01-laws-of-composition-monoids-and-groups-nar-hier-5":0,"thm:mul-inv-rev":0,"prf:mul-inv-rev":0,"prose:01-laws-of-composition-monoids-and-groups-nar-hier-6":0,"ex:inverse-order":0,"prose:01-laws-of-composition-monoids-and-groups-nar-hier-7":0,"thm:mul-left-cancel":0,"prf:mul-left-cancel":0,"prose:01-laws-of-composition-monoids-and-groups-nar-hier-8":0,"ex:monoid-no-cancel":0,"prose:01-laws-of-composition-monoids-and-groups-nar-hier-9":0,"prose:01-laws-of-composition-monoids-and-groups-guide-hier":0,"prose:01-laws-of-composition-monoids-and-groups-guide-sub":1,"prose:01-laws-of-composition-monoids-and-groups-guide-div":0,"prose:01-laws-of-composition-monoids-and-groups-guide-free":0,"prose:01-laws-of-composition-monoids-and-groups-guide-torsor":0,"prose:01-laws-of-composition-monoids-and-groups-guide-exotic":0,"prose:01-laws-of-composition-monoids-and-groups-modules":0,"prose:02-groups-with-zero-overview":0,"prose:02-groups-with-zero-nar-gwz-1":0,"def:group-with-zero":0,"prose:02-groups-with-zero-nar-gwz-2":0,"lem:mul-inv-cancel0":0,"prose:02-groups-with-zero-nar-gwz-3":0,"lem:mul-self-eq-zero":0,"prose:02-groups-with-zero-nar-gwz-4":0,"ex:zmod6":0,"prose:02-groups-with-zero-nar-gwz-5":0,"prose:02-groups-with-zero-guide-gwz":0,"prose:02-groups-with-zero-guide-action":1,"prose:02-groups-with-zero-modules":1,"prose:03-actions-overview":1,"prose:03-actions-nar-actions-1":1,"def:mul-action":1,"prose:03-actions-nar-actions-2":1,"lem:smul-smul":1,"prose:03-actions-nar-actions-3":1,"ex:square":1,"prose:03-actions-nar-actions-4":1,"prose:03-actions-guide-actions":1,"prose:03-actions-guide-pointwise":1,"prose:03-actions-modules":1,"prose:04-rings-and-fields-overview":1,"prose:04-rings-and-fields-nar-rings-1":1,"def:ring":1,"prose:04-rings-and-fields-nar-rings-2":1,"def:commutative-ring":1,"prose:04-rings-and-fields-nar-rings-3":1,"def:field":1,"prose:04-rings-and-fields-nar-rings-4":1,"def:ring-hom":1,"prose:04-rings-and-fields-nar-rings-5":1,"thm:neg-mul-neg":1,"prf:neg-mul-neg":1,"prose:04-rings-and-fields-nar-rings-6":1,"ex:matrix-signs":1,"prose:04-rings-and-fields-nar-rings-7":1,"rem:rule-of-signs":1,"prose:04-rings-and-fields-nar-rings-8":1,"prose:04-rings-and-fields-guide-rings":1,"prose:04-rings-and-fields-guide-fields":1,"prose:04-rings-and-fields-guide-char":1,"prose:04-rings-and-fields-guide-star":1,"prose:04-rings-and-fields-guide-special":1,"prose:04-rings-and-fields-guide-arith":1,"prose:04-rings-and-fields-guide-ringact":1,"prose:04-rings-and-fields-modules":1,"prose:05-finite-sums-and-products-overview":1,"prose:05-finite-sums-and-products-nar-bigops-1":2,"thm:gauss-sum":2,"prf:gauss-sum":2,"prose:05-finite-sums-and-products-nar-bigops-2":2,"ex:gauss-100":2,"prose:05-finite-sums-and-products-nar-bigops-3":2,"rem:gauss-history":2,"prose:05-finite-sums-and-products-nar-bigops-4":2,"thm:geom-sum":2,"prf:geom-sum":2,"prose:05-finite-sums-and-products-nar-bigops-5":2,"ex:powers-of-two":2,"prose:05-finite-sums-and-products-nar-bigops-6":2,"lem:prod-range-succ":2,"prose:05-finite-sums-and-products-nar-bigops-7":2,"prose:05-finite-sums-and-products-guide-bigops":2,"prose:05-finite-sums-and-products-guide-ring":5,"prose:05-finite-sums-and-products-guide-finsupp":2,"prose:05-finite-sums-and-products-modules":2,"prose:06-modules-overview":2,"prose:06-modules-nar-module-1":2,"def:module":2,"prose:06-modules-nar-module-2":2,"lem:smul-add":2,"prose:06-modules-nar-module-3":2,"ex:abelian-groups":2,"prose:06-modules-nar-module-4":2,"prose:06-modules-guide-module":4,"prose:06-modules-guide-submodule":2,"prose:06-modules-guide-linmap":2,"prose:06-modules-guide-exact":2,"prose:06-modules-guide-directsum":2,"prose:06-modules-guide-struct":4,"prose:06-modules-guide-zlattice":2,"prose:06-modules-modules":2,"prose:07-algebras-overview":2,"prose:07-algebras-nar-algebra-1":2,"def:algebra":2,"prose:07-algebras-nar-algebra-2":2,"thm:algebra-commutes":2,"prose:07-algebras-nar-algebra-3":3,"lem:algebra-map-smul-one":3,"prose:07-algebras-nar-algebra-4":3,"ex:complex-real":3,"prose:07-algebras-nar-algebra-5":3,"prose:07-algebras-guide-algebra":3,"prose:07-algebras-guide-subalg":3,"prose:07-algebras-guide-monoidalg":3,"prose:07-algebras-guide-spectrum":3,"prose:07-algebras-guide-brauer":3,"prose:07-algebras-guide-vertex":3,"prose:07-algebras-modules":3,"prose:08-polynomials-in-one-variable-overview":3,"prose:08-polynomials-in-one-variable-nar-poly-1":3,"def:polynomial":3,"prose:08-polynomials-in-one-variable-nar-poly-2":3,"lem:degree-mul":3,"prose:08-polynomials-in-one-variable-nar-poly-3":3,"thm:division-monic":3,"prose:08-polynomials-in-one-variable-nar-poly-4":3,"thm:factor-theorem":3,"prf:factor-theorem":3,"prose:08-polynomials-in-one-variable-nar-poly-5":3,"ex:factor":3,"prose:08-polynomials-in-one-variable-nar-poly-6":3,"thm:card-roots":3,"prf:card-roots":3,"prose:08-polynomials-in-one-variable-nar-poly-7":3,"ex:roots-z8":3,"prose:08-polynomials-in-one-variable-nar-poly-8":3,"rem:descartes":3,"prose:08-polynomials-in-one-variable-nar-poly-9":3,"prose:08-polynomials-in-one-variable-guide-poly":3,"prose:08-polynomials-in-one-variable-guide-degree":3,"prose:08-polynomials-in-one-variable-guide-eval":3,"prose:08-polynomials-in-one-variable-guide-roots":3,"prose:08-polynomials-in-one-variable-guide-deriv":3,"prose:08-polynomials-in-one-variable-modules":3,"prose:09-polynomials-in-several-variables-overview":3,"prose:09-polynomials-in-several-variables-nar-mv-1":4,"def:mv-polynomial":4,"prose:09-polynomials-in-several-variables-nar-mv-2":4,"thm:mv-universal":4,"prose:09-polynomials-in-several-variables-nar-mv-3":4,"ex:mv-eval":4,"prose:09-polynomials-in-several-variables-nar-mv-4":4,"prose:09-polynomials-in-several-variables-guide-mv":4,"prose:09-polynomials-in-several-variables-modules":4,"prose:10-ordered-groups-rings-and-fields-overview":4,"prose:10-ordered-groups-rings-and-fields-guide-monoid":4,"prose:10-ordered-groups-rings-and-fields-nar-ring-1":4,"lem:two-mul-le-add-sq":4,"prose:10-ordered-groups-rings-and-fields-nar-ring-2":4,"thm:cauchy-schwarz":4,"prose:10-ordered-groups-rings-and-fields-nar-ring-3":4,"ex:cs-vectors":4,"prose:10-ordered-groups-rings-and-fields-nar-ring-4":4,"rem:cauchy":4,"prose:10-ordered-groups-rings-and-fields-nar-ring-5":4,"prose:10-ordered-groups-rings-and-fields-guide-arch":4,"prose:10-ordered-groups-rings-and-fields-guide-sums":4,"prose:10-ordered-groups-rings-and-fields-modules":4,"prose:11-lie-algebras-and-lie-rinehart-algebras-overview":4,"prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-1":4,"def:lie-ring":4,"prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-2":4,"thm:jacobi":4,"prf:jacobi":4,"prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-3":4,"ex:cross-product":4,"prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-4":4,"ex:commutator":4,"prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-5":4,"lem:leibniz":4,"prose:11-lie-algebras-and-lie-rinehart-algebras-nar-basic-6":4,"prose:11-lie-algebras-and-lie-rinehart-algebras-guide-basic":4,"prose:11-lie-algebras-and-lie-rinehart-algebras-guide-weights":5,"prose:11-lie-algebras-and-lie-rinehart-algebras-guide-rinehart":5,"prose:11-lie-algebras-and-lie-rinehart-algebras-modules":5,"prose:12-complexes-homology-and-derived-functors-overview":5,"prose:12-complexes-homology-and-derived-functors-guide-complexes":5,"prose:12-complexes-homology-and-derived-functors-nar-short-1":5,"thm:snake":5,"prose:12-complexes-homology-and-derived-functors-nar-short-2":5,"ex:multiplication-by-n":5,"prose:12-complexes-homology-and-derived-functors-nar-short-3":5,"thm:homology-exact":5,"prose:12-complexes-homology-and-derived-functors-nar-short-4":5,"prose:12-complexes-homology-and-derived-functors-guide-short":5,"prose:12-complexes-homology-and-derived-functors-guide-homotopy":5,"prose:12-complexes-homology-and-derived-functors-guide-derived":5,"prose:12-complexes-homology-and-derived-functors-guide-spectral":5,"prose:12-complexes-homology-and-derived-functors-modules":5,"prose:13-categories-of-algebraic-objects-overview":5,"prose:13-categories-of-algebraic-objects-nar-basics-1":5,"ex:free-forgetful":5,"prose:13-categories-of-algebraic-objects-nar-basics-2":5,"prose:13-categories-of-algebraic-objects-guide-grp":5,"prose:13-categories-of-algebraic-objects-guide-modcat":5,"prose:13-categories-of-algebraic-objects-guide-sheafmod":5,"prose:13-categories-of-algebraic-objects-guide-hopf":5,"prose:13-categories-of-algebraic-objects-modules":5,"prose:algebra-open-problems":5,"prose:algebra-references":5},"ids":{"term-monoid":0,"term-group":0,"term-commutative-group":0,"term-monoid-hom":0,"term-mod-mathlib-algebra-addconstmap-basic":0,"term-mod-mathlib-algebra-addconstmap-equiv":0,"term-mod-mathlib-algebra-addtorsor-basic":0,"term-mod-mathlib-algebra-addtorsor-defs":0,"term-mod-mathlib-algebra-affinemonoid-basic":0,"term-mod-mathlib-algebra-affinemonoid-embedding":0,"term-mod-mathlib-algebra-affinemonoid-irreducible":0,"term-mod-mathlib-algebra-affinemonoid-uniquesums":0,"term-mod-mathlib-algebra-divisibility-basic":0,"term-mod-mathlib-algebra-divisibility-finite":0,"term-mod-mathlib-algebra-divisibility-hom":0,"term-mod-mathlib-algebra-divisibility-prod":0,"term-mod-mathlib-algebra-divisibility-units":0,"term-mod-mathlib-algebra-expr":0,"term-mod-mathlib-algebra-free":0,"term-mod-mathlib-algebra-freeabeliangroup-finsupp":0,"term-mod-mathlib-algebra-freeabeliangroup-uniquesums":0,"term-mod-mathlib-algebra-freemonoid-basic":0,"term-mod-mathlib-algebra-freemonoid-count":0,"term-mod-mathlib-algebra-freemonoid-freesemigroup":0,"term-mod-mathlib-algebra-freemonoid-symbols":0,"term-mod-mathlib-algebra-freemonoid-uniqueprods":0,"term-mod-mathlib-algebra-gcdmonoid-basic":0,"term-mod-mathlib-algebra-gcdmonoid-finset":0,"term-mod-mathlib-algebra-gcdmonoid-finsetlemmas":0,"term-mod-mathlib-algebra-gcdmonoid-integrallyclosed":0,"term-mod-mathlib-algebra-gcdmonoid-multiset":0,"term-mod-mathlib-algebra-gcdmonoid-nat":0,"term-mod-mathlib-algebra-gcdmonoid-punit":0,"term-mod-mathlib-algebra-gradedfunlike":0,"term-mod-mathlib-algebra-gradedmonoid":0,"term-mod-mathlib-algebra-group-addchar":0,"term-mod-mathlib-algebra-group-basic":0,"term-mod-mathlib-algebra-group-center":0,"term-mod-mathlib-algebra-group-commutator":0,"term-mod-mathlib-algebra-group-commute-basic":0,"term-mod-mathlib-algebra-group-commute-defs":0,"term-mod-mathlib-algebra-group-commute-hom":0,"term-mod-mathlib-algebra-group-commute-units":0,"term-mod-mathlib-algebra-group-conj":0,"term-mod-mathlib-algebra-group-conjfinite":0,"term-mod-mathlib-algebra-group-defs":0,"term-mod-mathlib-algebra-group-divinvmonoid":0,"term-mod-mathlib-algebra-group-embedding":0,"term-mod-mathlib-algebra-group-end":0,"term-mod-mathlib-algebra-group-equiv-basic":0,"term-mod-mathlib-algebra-group-equiv-defs":0,"term-mod-mathlib-algebra-group-equiv-finite":0,"term-mod-mathlib-algebra-group-equiv-opposite":0,"term-mod-mathlib-algebra-group-equiv-typetags":0,"term-mod-mathlib-algebra-group-even":0,"term-mod-mathlib-algebra-group-evenfunction":0,"term-mod-mathlib-algebra-group-ext":0,"term-mod-mathlib-algebra-group-fin-basic":0,"term-mod-mathlib-algebra-group-fin-tuple":0,"term-mod-mathlib-algebra-group-finsupp":0,"term-mod-mathlib-algebra-group-forwarddiff":0,"term-mod-mathlib-algebra-group-funlike":0,"term-mod-mathlib-algebra-group-graph":0,"term-mod-mathlib-algebra-group-hom-basic":0,"term-mod-mathlib-algebra-group-hom-comptypeclasses":0,"term-mod-mathlib-algebra-group-hom-defs":0,"term-mod-mathlib-algebra-group-hom-end":0,"term-mod-mathlib-algebra-group-hom-instances":0,"term-mod-mathlib-algebra-group-ideal":0,"term-mod-mathlib-algebra-group-idempotent":0,"term-mod-mathlib-algebra-group-indicator":0,"term-mod-mathlib-algebra-group-injsurj":0,"term-mod-mathlib-algebra-group-int-defs":0,"term-mod-mathlib-algebra-group-int-even":0,"term-mod-mathlib-algebra-group-int-typetags":0,"term-mod-mathlib-algebra-group-int-units":0,"term-mod-mathlib-algebra-group-invertible-basic":0,"term-mod-mathlib-algebra-group-invertible-defs":0,"term-mod-mathlib-algebra-group-irreducible-defs":0,"term-mod-mathlib-algebra-group-irreducible-indecomposable":0,"term-mod-mathlib-algebra-group-irreducible-lemmas":0,"term-mod-mathlib-algebra-group-isapply":0,"term-mod-mathlib-algebra-group-iscommutative":0,"term-mod-mathlib-algebra-group-minimalaxioms":0,"term-mod-mathlib-algebra-group-modeq":0,"term-mod-mathlib-algebra-group-monoid":0,"term-mod-mathlib-algebra-group-nat-defs":0,"term-mod-mathlib-algebra-group-nat-even":0,"term-mod-mathlib-algebra-group-nat-hom":0,"term-mod-mathlib-algebra-group-nat-range":0,"term-mod-mathlib-algebra-group-nat-typetags":0,"term-mod-mathlib-algebra-group-nat-units":0,"term-mod-mathlib-algebra-group-natpowassoc":0,"term-mod-mathlib-algebra-group-opposite":0,"term-mod-mathlib-algebra-group-pnatpowassoc":0,"term-mod-mathlib-algebra-group-punit":0,"term-mod-mathlib-algebra-group-pi-basic":0,"term-mod-mathlib-algebra-group-pi-hom":0,"term-mod-mathlib-algebra-group-pi-lemmas":0,"term-mod-mathlib-algebra-group-pi-torsion":0,"term-mod-mathlib-algebra-group-pi-units":0,"term-mod-mathlib-algebra-group-powiterate":0,"term-mod-mathlib-algebra-group-prod":0,"term-mod-mathlib-algebra-group-selfinv":0,"term-mod-mathlib-algebra-group-semiconj-basic":0,"term-mod-mathlib-algebra-group-semiconj-defs":0,"term-mod-mathlib-algebra-group-semiconj-units":0,"term-mod-mathlib-algebra-group-semigroup":0,"term-mod-mathlib-algebra-group-shrink":0,"term-mod-mathlib-algebra-group-subgroup-actions":0,"term-mod-mathlib-algebra-group-subgroup-basic":0,"term-mod-mathlib-algebra-group-subgroup-defs":0,"term-mod-mathlib-algebra-group-subgroup-even":0,"term-mod-mathlib-algebra-group-subgroup-finite":0,"term-mod-mathlib-algebra-group-subgroup-finsupp":0,"term-mod-mathlib-algebra-group-subgroup-ker":0,"term-mod-mathlib-algebra-group-subgroup-lattice":0,"term-mod-mathlib-algebra-group-subgroup-map":0,"term-mod-mathlib-algebra-group-subgroup-mulopposite":0,"term-mod-mathlib-algebra-group-subgroup-muloppositelemmas":0,"term-mod-mathlib-algebra-group-subgroup-order":0,"term-mod-mathlib-algebra-group-subgroup-pointwise":0,"term-mod-mathlib-algebra-group-subgroup-zpowers-basic":0,"term-mod-mathlib-algebra-group-subgroup-zpowers-lemmas":0,"term-mod-mathlib-algebra-group-submonoid-basic":0,"term-mod-mathlib-algebra-group-submonoid-bigoperators":0,"term-mod-mathlib-algebra-group-submonoid-defs":0,"term-mod-mathlib-algebra-group-submonoid-distribmulaction":0,"term-mod-mathlib-algebra-group-submonoid-finite":0,"term-mod-mathlib-algebra-group-submonoid-finsupp":0,"term-mod-mathlib-algebra-group-submonoid-membership":0,"term-mod-mathlib-algebra-group-submonoid-mulaction":0,"term-mod-mathlib-algebra-group-submonoid-mulopposite":0,"term-mod-mathlib-algebra-group-submonoid-operations":0,"term-mod-mathlib-algebra-group-submonoid-pointwise":0,"term-mod-mathlib-algebra-group-submonoid-saturation":0,"term-mod-mathlib-algebra-group-submonoid-support":0,"term-mod-mathlib-algebra-group-submonoid-units":0,"term-mod-mathlib-algebra-group-subsemigroup-basic":0,"term-mod-mathlib-algebra-group-subsemigroup-defs":0,"term-mod-mathlib-algebra-group-subsemigroup-lemmas":0,"term-mod-mathlib-algebra-group-subsemigroup-membership":0,"term-mod-mathlib-algebra-group-subsemigroup-mulopposite":0,"term-mod-mathlib-algebra-group-subsemigroup-operations":0,"term-mod-mathlib-algebra-group-support":0,"term-mod-mathlib-algebra-group-torsion":0,"term-mod-mathlib-algebra-group-transferinstance":0,"term-mod-mathlib-algebra-group-translate":0,"term-mod-mathlib-algebra-group-typetags-basic":0,"term-mod-mathlib-algebra-group-typetags-finite":0,"term-mod-mathlib-algebra-group-typetags-hom":0,"term-mod-mathlib-algebra-group-typetags-pointwise":0,"term-mod-mathlib-algebra-group-ulift":0,"term-mod-mathlib-algebra-group-uniqueprods-basic":0,"term-mod-mathlib-algebra-group-uniqueprods-vectorspace":0,"term-mod-mathlib-algebra-group-units-basic":0,"term-mod-mathlib-algebra-group-units-defs":0,"term-mod-mathlib-algebra-group-units-equiv":0,"term-mod-mathlib-algebra-group-units-hom":0,"term-mod-mathlib-algebra-group-units-opposite":0,"term-mod-mathlib-algebra-group-withone-basic":0,"term-mod-mathlib-algebra-group-withone-defs":0,"term-mod-mathlib-algebra-group-withone-map":0,"term-mod-mathlib-algebra-hierarchydesign":0,"term-mod-mathlib-algebra-isprimepow":0,"term-mod-mathlib-algebra-nezero":0,"term-mod-mathlib-algebra-notation":0,"term-mod-mathlib-algebra-notation-bracket":0,"term-mod-mathlib-algebra-notation-defs":0,"term-mod-mathlib-algebra-notation-finitesupport":0,"term-mod-mathlib-algebra-notation-indicator":0,"term-mod-mathlib-algebra-notation-lemmas":0,"term-mod-mathlib-algebra-notation-pi-basic":0,"term-mod-mathlib-algebra-notation-pi-defs":0,"term-mod-mathlib-algebra-notation-prod":0,"term-mod-mathlib-algebra-notation-support":0,"term-mod-mathlib-algebra-opposites":0,"term-mod-mathlib-algebra-pemptyinstances":0,"term-mod-mathlib-algebra-pointwise-stabilizer":0,"term-mod-mathlib-algebra-presentedmonoid-basic":0,"term-mod-mathlib-algebra-prime-defs":0,"term-mod-mathlib-algebra-prime-lemmas":0,"term-mod-mathlib-algebra-quandle":0,"term-mod-mathlib-algebra-quotient":0,"term-mod-mathlib-algebra-regular-basic":0,"term-mod-mathlib-algebra-regular-defs":0,"term-mod-mathlib-algebra-regular-opposite":0,"term-mod-mathlib-algebra-regular-pi":0,"term-mod-mathlib-algebra-regular-pow":0,"term-mod-mathlib-algebra-regular-prod":0,"term-mod-mathlib-algebra-regular-smul":0,"term-mod-mathlib-algebra-regular-ulift":0,"term-mod-mathlib-algebra-squarefree-basic":0,"term-mod-mathlib-algebra-symmetrized":0,"term-mod-mathlib-algebra-torsor-basic":0,"term-mod-mathlib-algebra-torsor-defs":0,"term-mod-mathlib-algebra-tropical-basic":0,"term-mod-mathlib-algebra-tropical-bigoperators":0,"term-mod-mathlib-algebra-tropical-lattice":0,"term-group-with-zero":0,"term-mod-mathlib-algebra-groupwithzero-action-basic":1,"term-mod-mathlib-algebra-groupwithzero-action-center":1,"term-mod-mathlib-algebra-groupwithzero-action-conjact":1,"term-mod-mathlib-algebra-groupwithzero-action-defs":1,"term-mod-mathlib-algebra-groupwithzero-action-end":1,"term-mod-mathlib-algebra-groupwithzero-action-funlike":1,"term-mod-mathlib-algebra-groupwithzero-action-hom":1,"term-mod-mathlib-algebra-groupwithzero-action-opposite":1,"term-mod-mathlib-algebra-groupwithzero-action-pi":1,"term-mod-mathlib-algebra-groupwithzero-action-pointwise-finset":1,"term-mod-mathlib-algebra-groupwithzero-action-pointwise-set":1,"term-mod-mathlib-algebra-groupwithzero-action-prod":1,"term-mod-mathlib-algebra-groupwithzero-action-regular":1,"term-mod-mathlib-algebra-groupwithzero-action-transferinstance":1,"term-mod-mathlib-algebra-groupwithzero-action-units":1,"term-mod-mathlib-algebra-groupwithzero-associated":1,"term-mod-mathlib-algebra-groupwithzero-basic":1,"term-mod-mathlib-algebra-groupwithzero-center":1,"term-mod-mathlib-algebra-groupwithzero-commute":1,"term-mod-mathlib-algebra-groupwithzero-conj":1,"term-mod-mathlib-algebra-groupwithzero-defs":1,"term-mod-mathlib-algebra-groupwithzero-divisibility":1,"term-mod-mathlib-algebra-groupwithzero-equiv":1,"term-mod-mathlib-algebra-groupwithzero-funlike":1,"term-mod-mathlib-algebra-groupwithzero-hom":1,"term-mod-mathlib-algebra-groupwithzero-idempotent":1,"term-mod-mathlib-algebra-groupwithzero-indicator":1,"term-mod-mathlib-algebra-groupwithzero-injsurj":1,"term-mod-mathlib-algebra-groupwithzero-invertible":1,"term-mod-mathlib-algebra-groupwithzero-nat":1,"term-mod-mathlib-algebra-groupwithzero-nezero":1,"term-mod-mathlib-algebra-groupwithzero-nonzerodivisors":1,"term-mod-mathlib-algebra-groupwithzero-opposite":1,"term-mod-mathlib-algebra-groupwithzero-pi":1,"term-mod-mathlib-algebra-groupwithzero-pointwise-finset":1,"term-mod-mathlib-algebra-groupwithzero-pointwise-set-basic":1,"term-mod-mathlib-algebra-groupwithzero-pointwise-set-card":1,"term-mod-mathlib-algebra-groupwithzero-prod":1,"term-mod-mathlib-algebra-groupwithzero-prodhom":1,"term-mod-mathlib-algebra-groupwithzero-range":1,"term-mod-mathlib-algebra-groupwithzero-regular":1,"term-mod-mathlib-algebra-groupwithzero-semiconj":1,"term-mod-mathlib-algebra-groupwithzero-shrink":1,"term-mod-mathlib-algebra-groupwithzero-subgroup":1,"term-mod-mathlib-algebra-groupwithzero-submonoid-cancelmulzero":1,"term-mod-mathlib-algebra-groupwithzero-submonoid-instances":1,"term-mod-mathlib-algebra-groupwithzero-submonoid-pointwise":1,"term-mod-mathlib-algebra-groupwithzero-submonoid-primal":1,"term-mod-mathlib-algebra-groupwithzero-torsion":1,"term-mod-mathlib-algebra-groupwithzero-transferinstance":1,"term-mod-mathlib-algebra-groupwithzero-ulift":1,"term-mod-mathlib-algebra-groupwithzero-units-basic":1,"term-mod-mathlib-algebra-groupwithzero-units-equiv":1,"term-mod-mathlib-algebra-groupwithzero-units-fintype":1,"term-mod-mathlib-algebra-groupwithzero-units-lemmas":1,"term-mod-mathlib-algebra-groupwithzero-withzero":1,"term-mod-mathlib-algebra-nozerosmuldivisors-basic":1,"term-mod-mathlib-algebra-nozerosmuldivisors-defs":1,"term-mod-mathlib-algebra-nozerosmuldivisors-pi":1,"term-mul-action":1,"term-mod-mathlib-algebra-gradedmulaction":1,"term-mod-mathlib-algebra-group-action-basic":1,"term-mod-mathlib-algebra-group-action-defs":1,"term-mod-mathlib-algebra-group-action-end":1,"term-mod-mathlib-algebra-group-action-equidecomp":1,"term-mod-mathlib-algebra-group-action-faithful":1,"term-mod-mathlib-algebra-group-action-funlike":1,"term-mod-mathlib-algebra-group-action-hom":1,"term-mod-mathlib-algebra-group-action-opposite":1,"term-mod-mathlib-algebra-group-action-option":1,"term-mod-mathlib-algebra-group-action-pi":1,"term-mod-mathlib-algebra-group-action-pointwise-finset":1,"term-mod-mathlib-algebra-group-action-pointwise-set-basic":1,"term-mod-mathlib-algebra-group-action-pointwise-set-finite":1,"term-mod-mathlib-algebra-group-action-pretransitive":1,"term-mod-mathlib-algebra-group-action-prod":1,"term-mod-mathlib-algebra-group-action-sigma":1,"term-mod-mathlib-algebra-group-action-sum":1,"term-mod-mathlib-algebra-group-action-transferinstance":1,"term-mod-mathlib-algebra-group-action-typetags":1,"term-mod-mathlib-algebra-group-action-units":1,"term-mod-mathlib-algebra-group-pointwise-finset-basic":1,"term-mod-mathlib-algebra-group-pointwise-finset-bigoperators":1,"term-mod-mathlib-algebra-group-pointwise-finset-density":1,"term-mod-mathlib-algebra-group-pointwise-finset-interval":1,"term-mod-mathlib-algebra-group-pointwise-finset-scalar":1,"term-mod-mathlib-algebra-group-pointwise-finset-selfinv":1,"term-mod-mathlib-algebra-group-pointwise-set-basic":1,"term-mod-mathlib-algebra-group-pointwise-set-bigoperators":1,"term-mod-mathlib-algebra-group-pointwise-set-card":1,"term-mod-mathlib-algebra-group-pointwise-set-finite":1,"term-mod-mathlib-algebra-group-pointwise-set-lattice":1,"term-mod-mathlib-algebra-group-pointwise-set-listoffn":1,"term-mod-mathlib-algebra-group-pointwise-set-scalar":1,"term-mod-mathlib-algebra-group-pointwise-set-selfinv":1,"term-mod-mathlib-algebra-group-pointwise-set-small":1,"term-ring":1,"term-commutative-ring":1,"term-field":1,"term-ring-hom":1,"term-mod-mathlib-algebra-algebraiccard":1,"term-mod-mathlib-algebra-central-basic":1,"term-mod-mathlib-algebra-central-defs":1,"term-mod-mathlib-algebra-central-end":1,"term-mod-mathlib-algebra-central-matrix":1,"term-mod-mathlib-algebra-central-tensorproduct":1,"term-mod-mathlib-algebra-charp-algebra":1,"term-mod-mathlib-algebra-charp-basic":1,"term-mod-mathlib-algebra-charp-charandcard":1,"term-mod-mathlib-algebra-charp-defs":1,"term-mod-mathlib-algebra-charp-frobenius":1,"term-mod-mathlib-algebra-charp-intermediatefield":1,"term-mod-mathlib-algebra-charp-invertible":1,"term-mod-mathlib-algebra-charp-lemmas":1,"term-mod-mathlib-algebra-charp-linearmaps":1,"term-mod-mathlib-algebra-charp-localring":1,"term-mod-mathlib-algebra-charp-mixedcharzero":1,"term-mod-mathlib-algebra-charp-pi":1,"term-mod-mathlib-algebra-charp-quotient":1,"term-mod-mathlib-algebra-charp-reduced":1,"term-mod-mathlib-algebra-charp-subring":1,"term-mod-mathlib-algebra-charp-synonym":1,"term-mod-mathlib-algebra-charp-two":1,"term-mod-mathlib-algebra-charzero-addmonoidhom":1,"term-mod-mathlib-algebra-charzero-defs":1,"term-mod-mathlib-algebra-charzero-infinite":1,"term-mod-mathlib-algebra-charzero-quotient":1,"term-mod-mathlib-algebra-continuedfractions-basic":1,"term-mod-mathlib-algebra-continuedfractions-computation-approximationcorollaries":1,"term-mod-mathlib-algebra-continuedfractions-computation-approximations":1,"term-mod-mathlib-algebra-continuedfractions-computation-basic":1,"term-mod-mathlib-algebra-continuedfractions-computation-correctnessterminating":1,"term-mod-mathlib-algebra-continuedfractions-computation-terminatesiffrat":1,"term-mod-mathlib-algebra-continuedfractions-computation-translations":1,"term-mod-mathlib-algebra-continuedfractions-continuantsrecurrence":1,"term-mod-mathlib-algebra-continuedfractions-convergentsequiv":1,"term-mod-mathlib-algebra-continuedfractions-determinant":1,"term-mod-mathlib-algebra-continuedfractions-euler":1,"term-mod-mathlib-algebra-continuedfractions-terminatedstable":1,"term-mod-mathlib-algebra-continuedfractions-translations":1,"term-mod-mathlib-algebra-cubicdiscriminant":1,"term-mod-mathlib-algebra-dualnumber":1,"term-mod-mathlib-algebra-dualquaternion":1,"term-mod-mathlib-algebra-euclideandomain-basic":1,"term-mod-mathlib-algebra-euclideandomain-defs":1,"term-mod-mathlib-algebra-euclideandomain-field":1,"term-mod-mathlib-algebra-euclideandomain-int":1,"term-mod-mathlib-algebra-field-action-conjact":1,"term-mod-mathlib-algebra-field-basic":1,"term-mod-mathlib-algebra-field-defs":1,"term-mod-mathlib-algebra-field-equiv":1,"term-mod-mathlib-algebra-field-geomsum":1,"term-mod-mathlib-algebra-field-isfield":1,"term-mod-mathlib-algebra-field-minimalaxioms":1,"term-mod-mathlib-algebra-field-modeq":1,"term-mod-mathlib-algebra-field-negonepow":1,"term-mod-mathlib-algebra-field-opposite":1,"term-mod-mathlib-algebra-field-periodic":1,"term-mod-mathlib-algebra-field-rat":1,"term-mod-mathlib-algebra-field-shrink":1,"term-mod-mathlib-algebra-field-subfield-basic":1,"term-mod-mathlib-algebra-field-subfield-defs":1,"term-mod-mathlib-algebra-field-transferinstance":1,"term-mod-mathlib-algebra-field-ulift":1,"term-mod-mathlib-algebra-field-zmod":1,"term-mod-mathlib-algebra-jordan-basic":1,"term-mod-mathlib-algebra-linearrecurrence":1,"term-mod-mathlib-algebra-nonassoc-lieadmissible-defs":1,"term-mod-mathlib-algebra-nonassoc-prelie-basic":1,"term-mod-mathlib-algebra-quadraticalgebra-alghom":1,"term-mod-mathlib-algebra-quadraticalgebra-basechange":1,"term-mod-mathlib-algebra-quadraticalgebra-basic":1,"term-mod-mathlib-algebra-quadraticalgebra-defs":1,"term-mod-mathlib-algebra-quadraticalgebra-discr":1,"term-mod-mathlib-algebra-quadraticalgebra-discriminant":1,"term-mod-mathlib-algebra-quadraticalgebra-int":1,"term-mod-mathlib-algebra-quadraticalgebra-integral":1,"term-mod-mathlib-algebra-quadraticalgebra-isquadraticextension":1,"term-mod-mathlib-algebra-quadraticalgebra-normdeterminant":1,"term-mod-mathlib-algebra-quadraticalgebra-rat":1,"term-mod-mathlib-algebra-quadraticdiscriminant":1,"term-mod-mathlib-algebra-quaternion":1,"term-mod-mathlib-algebra-quaternionbasis":1,"term-mod-mathlib-algebra-ring-action-basic":1,"term-mod-mathlib-algebra-ring-action-conjact":1,"term-mod-mathlib-algebra-ring-action-end":1,"term-mod-mathlib-algebra-ring-action-field":1,"term-mod-mathlib-algebra-ring-action-group":1,"term-mod-mathlib-algebra-ring-action-invariant":1,"term-mod-mathlib-algebra-ring-action-pointwise-finset":1,"term-mod-mathlib-algebra-ring-action-pointwise-set":1,"term-mod-mathlib-algebra-ring-action-rat":1,"term-mod-mathlib-algebra-ring-action-submonoid":1,"term-mod-mathlib-algebra-ring-action-subobjects":1,"term-mod-mathlib-algebra-ring-addaut":1,"term-mod-mathlib-algebra-ring-associated":1,"term-mod-mathlib-algebra-ring-associator":1,"term-mod-mathlib-algebra-ring-aut":1,"term-mod-mathlib-algebra-ring-basic":1,"term-mod-mathlib-algebra-ring-booleanring":1,"term-mod-mathlib-algebra-ring-center":1,"term-mod-mathlib-algebra-ring-centralizer":1,"term-mod-mathlib-algebra-ring-centroidhom":1,"term-mod-mathlib-algebra-ring-charzero":1,"term-mod-mathlib-algebra-ring-commute":1,"term-mod-mathlib-algebra-ring-comptypeclasses":1,"term-mod-mathlib-algebra-ring-defs":1,"term-mod-mathlib-algebra-ring-divisibility-basic":1,"term-mod-mathlib-algebra-ring-divisibility-lemmas":1,"term-mod-mathlib-algebra-ring-equiv":1,"term-mod-mathlib-algebra-ring-ext":1,"term-mod-mathlib-algebra-ring-fin":1,"term-mod-mathlib-algebra-ring-funlike":1,"term-mod-mathlib-algebra-ring-geomsum":1,"term-mod-mathlib-algebra-ring-grindinstances":1,"term-mod-mathlib-algebra-ring-hom-defs":1,"term-mod-mathlib-algebra-ring-hom-injsurj":1,"term-mod-mathlib-algebra-ring-idempotent":1,"term-mod-mathlib-algebra-ring-identities":1,"term-mod-mathlib-algebra-ring-injsurj":1,"term-mod-mathlib-algebra-ring-int-defs":1,"term-mod-mathlib-algebra-ring-int-field":1,"term-mod-mathlib-algebra-ring-int-parity":1,"term-mod-mathlib-algebra-ring-int-units":1,"term-mod-mathlib-algebra-ring-invertible":1,"term-mod-mathlib-algebra-ring-isformallyreal":1,"term-mod-mathlib-algebra-ring-minimalaxioms":1,"term-mod-mathlib-algebra-ring-nat":1,"term-mod-mathlib-algebra-ring-negonepow":1,"term-mod-mathlib-algebra-ring-nonzerodivisors":1,"term-mod-mathlib-algebra-ring-opposite":1,"term-mod-mathlib-algebra-ring-punit":1,"term-mod-mathlib-algebra-ring-parity":1,"term-mod-mathlib-algebra-ring-periodic":1,"term-mod-mathlib-algebra-ring-pi":1,"term-mod-mathlib-algebra-ring-pointwise-finset":1,"term-mod-mathlib-algebra-ring-pointwise-set":1,"term-mod-mathlib-algebra-ring-prod":1,"term-mod-mathlib-algebra-ring-rat":1,"term-mod-mathlib-algebra-ring-regular":1,"term-mod-mathlib-algebra-ring-semiconj":1,"term-mod-mathlib-algebra-ring-semireal-defs":1,"term-mod-mathlib-algebra-ring-shrink":1,"term-mod-mathlib-algebra-ring-subgroup":1,"term-mod-mathlib-algebra-ring-submonoid-basic":1,"term-mod-mathlib-algebra-ring-submonoid-pointwise":1,"term-mod-mathlib-algebra-ring-subring-basic":1,"term-mod-mathlib-algebra-ring-subring-defs":1,"term-mod-mathlib-algebra-ring-subring-intpolynomial":1,"term-mod-mathlib-algebra-ring-subring-mulopposite":1,"term-mod-mathlib-algebra-ring-subring-order":1,"term-mod-mathlib-algebra-ring-subring-pointwise":1,"term-mod-mathlib-algebra-ring-subring-units":1,"term-mod-mathlib-algebra-ring-subsemiring-basic":1,"term-mod-mathlib-algebra-ring-subsemiring-defs":1,"term-mod-mathlib-algebra-ring-subsemiring-mulopposite":1,"term-mod-mathlib-algebra-ring-subsemiring-order":1,"term-mod-mathlib-algebra-ring-subsemiring-pointwise":1,"term-mod-mathlib-algebra-ring-subsemiring-support":1,"term-mod-mathlib-algebra-ring-sumsofsquares":1,"term-mod-mathlib-algebra-ring-torsion":1,"term-mod-mathlib-algebra-ring-transferinstance":1,"term-mod-mathlib-algebra-ring-ulift":1,"term-mod-mathlib-algebra-ring-units":1,"term-mod-mathlib-algebra-ring-withzero":1,"term-mod-mathlib-algebra-ringquot":1,"term-mod-mathlib-algebra-star-basic":1,"term-mod-mathlib-algebra-star-bigoperators":1,"term-mod-mathlib-algebra-star-chsh":1,"term-mod-mathlib-algebra-star-center":1,"term-mod-mathlib-algebra-star-centroidhom":1,"term-mod-mathlib-algebra-star-conjneg":1,"term-mod-mathlib-algebra-star-free":1,"term-mod-mathlib-algebra-star-linearmap":1,"term-mod-mathlib-algebra-star-module":1,"term-mod-mathlib-algebra-star-monoidhom":1,"term-mod-mathlib-algebra-star-nonunitalsubalgebra":1,"term-mod-mathlib-algebra-star-nonunitalsubsemiring":1,"term-mod-mathlib-algebra-star-orthogonal":1,"term-mod-mathlib-algebra-star-pi":1,"term-mod-mathlib-algebra-star-pointwise":1,"term-mod-mathlib-algebra-star-prod":1,"term-mod-mathlib-algebra-star-rat":1,"term-mod-mathlib-algebra-star-ringquot":1,"term-mod-mathlib-algebra-star-selfadjoint":1,"term-mod-mathlib-algebra-star-staralghom":1,"term-mod-mathlib-algebra-star-starprojection":1,"term-mod-mathlib-algebra-star-starringhom":1,"term-mod-mathlib-algebra-star-subalgebra":1,"term-mod-mathlib-algebra-star-subsemiring":1,"term-mod-mathlib-algebra-star-tensorproduct":1,"term-mod-mathlib-algebra-star-transferinstance":1,"term-mod-mathlib-algebra-star-unitary":1,"term-mod-mathlib-algebra-star-unitarystaralgaut":1,"term-mod-mathlib-algebra-trivsqzeroext-basic":1,"term-mod-mathlib-algebra-trivsqzeroext-ideal":1,"term-mod-mathlib-algebra-withconv":1,"term-mod-mathlib-algebra-bigoperators-associated":2,"term-mod-mathlib-algebra-bigoperators-balance":2,"term-mod-mathlib-algebra-bigoperators-expect":2,"term-mod-mathlib-algebra-bigoperators-field":2,"term-mod-mathlib-algebra-bigoperators-fin":2,"term-mod-mathlib-algebra-bigoperators-finprod":2,"term-mod-mathlib-algebra-bigoperators-finsupp-basic":2,"term-mod-mathlib-algebra-bigoperators-finsupp-fin":2,"term-mod-mathlib-algebra-bigoperators-group-finset-basic":2,"term-mod-mathlib-algebra-bigoperators-group-finset-defs":2,"term-mod-mathlib-algebra-bigoperators-group-finset-gaps":2,"term-mod-mathlib-algebra-bigoperators-group-finset-indicator":2,"term-mod-mathlib-algebra-bigoperators-group-finset-interval":2,"term-mod-mathlib-algebra-bigoperators-group-finset-lemmas":2,"term-mod-mathlib-algebra-bigoperators-group-finset-pi":2,"term-mod-mathlib-algebra-bigoperators-group-finset-piecewise":2,"term-mod-mathlib-algebra-bigoperators-group-finset-powerset":2,"term-mod-mathlib-algebra-bigoperators-group-finset-preimage":2,"term-mod-mathlib-algebra-bigoperators-group-finset-sigma":2,"term-mod-mathlib-algebra-bigoperators-group-list-basic":2,"term-mod-mathlib-algebra-bigoperators-group-list-defs":2,"term-mod-mathlib-algebra-bigoperators-group-list-lemmas":2,"term-mod-mathlib-algebra-bigoperators-group-multiset-basic":2,"term-mod-mathlib-algebra-bigoperators-group-multiset-defs":2,"term-mod-mathlib-algebra-bigoperators-groupwithzero-action":2,"term-mod-mathlib-algebra-bigoperators-groupwithzero-finset":2,"term-mod-mathlib-algebra-bigoperators-intervals":2,"term-mod-mathlib-algebra-bigoperators-modeq":2,"term-mod-mathlib-algebra-bigoperators-module":2,"term-mod-mathlib-algebra-bigoperators-natantidiagonal":2,"term-mod-mathlib-algebra-bigoperators-option":2,"term-mod-mathlib-algebra-bigoperators-pi":2,"term-mod-mathlib-algebra-bigoperators-ring-finset":2,"term-mod-mathlib-algebra-bigoperators-ring-list":2,"term-mod-mathlib-algebra-bigoperators-ring-multiset":2,"term-mod-mathlib-algebra-bigoperators-ring-nat":2,"term-mod-mathlib-algebra-bigoperators-ringequiv":2,"term-mod-mathlib-algebra-bigoperators-sym":2,"term-mod-mathlib-algebra-bigoperators-withtop":2,"term-mod-mathlib-algebra-finitesupport-basic":2,"term-mod-mathlib-algebra-finitesupport-defs":2,"term-module":2,"term-mod-mathlib-algebra-colimit-directlimit":2,"term-mod-mathlib-algebra-colimit-finiteness":2,"term-mod-mathlib-algebra-colimit-module":2,"term-mod-mathlib-algebra-colimit-ring":2,"term-mod-mathlib-algebra-colimit-tensorproduct":2,"term-mod-mathlib-algebra-directsum-addchar":2,"term-mod-mathlib-algebra-directsum-algebra":2,"term-mod-mathlib-algebra-directsum-basic":2,"term-mod-mathlib-algebra-directsum-decomposition":2,"term-mod-mathlib-algebra-directsum-finsupp":2,"term-mod-mathlib-algebra-directsum-idempotents":2,"term-mod-mathlib-algebra-directsum-internal":2,"term-mod-mathlib-algebra-directsum-linearmap":2,"term-mod-mathlib-algebra-directsum-module":2,"term-mod-mathlib-algebra-directsum-ring":2,"term-mod-mathlib-algebra-exact":2,"term-mod-mathlib-algebra-exact-basic":2,"term-mod-mathlib-algebra-exact-sequence":2,"term-mod-mathlib-algebra-fivelemma":2,"term-mod-mathlib-algebra-module-basic":2,"term-mod-mathlib-algebra-module-bigoperators":2,"term-mod-mathlib-algebra-module-bimodule":2,"term-mod-mathlib-algebra-module-card":2,"term-mod-mathlib-algebra-module-charactermodule":2,"term-mod-mathlib-algebra-module-congruence-defs":2,"term-mod-mathlib-algebra-module-dedekinddomain":2,"term-mod-mathlib-algebra-module-defs":2,"term-mod-mathlib-algebra-module-end":2,"term-mod-mathlib-algebra-module-equiv-basic":2,"term-mod-mathlib-algebra-module-equiv-defs":2,"term-mod-mathlib-algebra-module-equiv-opposite":2,"term-mod-mathlib-algebra-module-finitepresentation":2,"term-mod-mathlib-algebra-module-funlike":2,"term-mod-mathlib-algebra-module-gradedmodule":2,"term-mod-mathlib-algebra-module-hom":2,"term-mod-mathlib-algebra-module-injective":2,"term-mod-mathlib-algebra-module-lattice":2,"term-mod-mathlib-algebra-module-lattice-basic":2,"term-mod-mathlib-algebra-module-lattice-full":2,"term-mod-mathlib-algebra-module-linearmap-basic":2,"term-mod-mathlib-algebra-module-linearmap-defs":2,"term-mod-mathlib-algebra-module-linearmap-divisionring":2,"term-mod-mathlib-algebra-module-linearmap-end":2,"term-mod-mathlib-algebra-module-linearmap-finiterange":2,"term-mod-mathlib-algebra-module-linearmap-index":2,"term-mod-mathlib-algebra-module-linearmap-polynomial":2,"term-mod-mathlib-algebra-module-linearmap-prod":2,"term-mod-mathlib-algebra-module-linearmap-rat":2,"term-mod-mathlib-algebra-module-linearmap-star":2,"term-mod-mathlib-algebra-module-localizedmodule-atprime":2,"term-mod-mathlib-algebra-module-localizedmodule-away":2,"term-mod-mathlib-algebra-module-localizedmodule-basic":2,"term-mod-mathlib-algebra-module-localizedmodule-exact":2,"term-mod-mathlib-algebra-module-localizedmodule-int":2,"term-mod-mathlib-algebra-module-localizedmodule-islocalization":2,"term-mod-mathlib-algebra-module-localizedmodule-submodule":2,"term-mod-mathlib-algebra-module-minimalaxioms":2,"term-mod-mathlib-algebra-module-minimalgenerators":2,"term-mod-mathlib-algebra-module-natint":2,"term-mod-mathlib-algebra-module-opposite":2,"term-mod-mathlib-algebra-module-pid":2,"term-mod-mathlib-algebra-module-punit":2,"term-mod-mathlib-algebra-module-pi":2,"term-mod-mathlib-algebra-module-pointwisepi":2,"term-mod-mathlib-algebra-module-presentation-basic":2,"term-mod-mathlib-algebra-module-presentation-cokernel":2,"term-mod-mathlib-algebra-module-presentation-differentials":2,"term-mod-mathlib-algebra-module-presentation-directsum":2,"term-mod-mathlib-algebra-module-presentation-finite":2,"term-mod-mathlib-algebra-module-presentation-free":2,"term-mod-mathlib-algebra-module-presentation-restrictscalars":2,"term-mod-mathlib-algebra-module-presentation-tautological":2,"term-mod-mathlib-algebra-module-presentation-tensor":2,"term-mod-mathlib-algebra-module-prod":2,"term-mod-mathlib-algebra-module-projective":2,"term-mod-mathlib-algebra-module-rat":2,"term-mod-mathlib-algebra-module-ringhom":2,"term-mod-mathlib-algebra-module-shrink":2,"term-mod-mathlib-algebra-module-snakelemma":2,"term-mod-mathlib-algebra-module-spanrank":2,"term-mod-mathlib-algebra-module-spanrankoperations":2,"term-mod-mathlib-algebra-module-stablyfree-basic":2,"term-mod-mathlib-algebra-module-stablyfree-freeofinvertible":2,"term-mod-mathlib-algebra-module-submodule-basic":2,"term-mod-mathlib-algebra-module-submodule-bilinear":2,"term-mod-mathlib-algebra-module-submodule-defs":2,"term-mod-mathlib-algebra-module-submodule-eqlocus":2,"term-mod-mathlib-algebra-module-submodule-equiv":2,"term-mod-mathlib-algebra-module-submodule-finsupp":2,"term-mod-mathlib-algebra-module-submodule-invariant":2,"term-mod-mathlib-algebra-module-submodule-iteratemapcomap":2,"term-mod-mathlib-algebra-module-submodule-ker":2,"term-mod-mathlib-algebra-module-submodule-lattice":2,"term-mod-mathlib-algebra-module-submodule-linearmap":2,"term-mod-mathlib-algebra-module-submodule-map":2,"term-mod-mathlib-algebra-module-submodule-order":2,"term-mod-mathlib-algebra-module-submodule-pointwise":2,"term-mod-mathlib-algebra-module-submodule-range":2,"term-mod-mathlib-algebra-module-submodule-restrictscalars":2,"term-mod-mathlib-algebra-module-submodule-union":2,"term-mod-mathlib-algebra-module-torsion-basic":2,"term-mod-mathlib-algebra-module-torsion-field":2,"term-mod-mathlib-algebra-module-torsion-free":2,"term-mod-mathlib-algebra-module-torsion-pi":2,"term-mod-mathlib-algebra-module-torsion-primarycomponent":2,"term-mod-mathlib-algebra-module-torsion-prod":2,"term-mod-mathlib-algebra-module-transferinstance":2,"term-mod-mathlib-algebra-module-ulift":2,"term-mod-mathlib-algebra-module-zlattice-basic":2,"term-mod-mathlib-algebra-module-zlattice-covolume":2,"term-mod-mathlib-algebra-module-zlattice-summable":2,"term-mod-mathlib-algebra-module-zmod":2,"term-algebra":2,"term-mod-mathlib-algebra-algebra-basic":3,"term-mod-mathlib-algebra-algebra-bilinear":3,"term-mod-mathlib-algebra-algebra-defs":3,"term-mod-mathlib-algebra-algebra-epi":3,"term-mod-mathlib-algebra-algebra-equiv":3,"term-mod-mathlib-algebra-algebra-field":3,"term-mod-mathlib-algebra-algebra-hom":3,"term-mod-mathlib-algebra-algebra-hom-rat":3,"term-mod-mathlib-algebra-algebra-issimplering":3,"term-mod-mathlib-algebra-algebra-nonunitalhom":3,"term-mod-mathlib-algebra-algebra-nonunitalsubalgebra":3,"term-mod-mathlib-algebra-algebra-operations":3,"term-mod-mathlib-algebra-algebra-opposite":3,"term-mod-mathlib-algebra-algebra-pi":3,"term-mod-mathlib-algebra-algebra-prod":3,"term-mod-mathlib-algebra-algebra-rat":3,"term-mod-mathlib-algebra-algebra-restrictscalars":3,"term-mod-mathlib-algebra-algebra-shrink":3,"term-mod-mathlib-algebra-algebra-spectrum-basic":3,"term-mod-mathlib-algebra-algebra-spectrum-pi":3,"term-mod-mathlib-algebra-algebra-spectrum-quasispectrum":3,"term-mod-mathlib-algebra-algebra-strictpositivity":3,"term-mod-mathlib-algebra-algebra-subalgebra-basic":3,"term-mod-mathlib-algebra-algebra-subalgebra-centralizer":3,"term-mod-mathlib-algebra-algebra-subalgebra-directed":3,"term-mod-mathlib-algebra-algebra-subalgebra-issimpleorder":3,"term-mod-mathlib-algebra-algebra-subalgebra-lattice":3,"term-mod-mathlib-algebra-algebra-subalgebra-matrix":3,"term-mod-mathlib-algebra-algebra-subalgebra-mulopposite":3,"term-mod-mathlib-algebra-algebra-subalgebra-operations":3,"term-mod-mathlib-algebra-algebra-subalgebra-order":3,"term-mod-mathlib-algebra-algebra-subalgebra-pi":3,"term-mod-mathlib-algebra-algebra-subalgebra-pointwise":3,"term-mod-mathlib-algebra-algebra-subalgebra-prod":3,"term-mod-mathlib-algebra-algebra-subalgebra-rank":3,"term-mod-mathlib-algebra-algebra-subalgebra-tower":3,"term-mod-mathlib-algebra-algebra-subalgebra-unitization":3,"term-mod-mathlib-algebra-algebra-tower":3,"term-mod-mathlib-algebra-algebra-transferinstance":3,"term-mod-mathlib-algebra-algebra-unitization":3,"term-mod-mathlib-algebra-algebra-zmod":3,"term-mod-mathlib-algebra-azumaya-basic":3,"term-mod-mathlib-algebra-azumaya-defs":3,"term-mod-mathlib-algebra-azumaya-matrix":3,"term-mod-mathlib-algebra-brauergroup-defs":3,"term-mod-mathlib-algebra-freealgebra":3,"term-mod-mathlib-algebra-freealgebra-cardinality":3,"term-mod-mathlib-algebra-freenonunitalnonassocalgebra":3,"term-mod-mathlib-algebra-monoidalgebra-basic":3,"term-mod-mathlib-algebra-monoidalgebra-cardinal":3,"term-mod-mathlib-algebra-monoidalgebra-defs":3,"term-mod-mathlib-algebra-monoidalgebra-degree":3,"term-mod-mathlib-algebra-monoidalgebra-division":3,"term-mod-mathlib-algebra-monoidalgebra-grading":3,"term-mod-mathlib-algebra-monoidalgebra-ideal":3,"term-mod-mathlib-algebra-monoidalgebra-lift":3,"term-mod-mathlib-algebra-monoidalgebra-mapdomain":3,"term-mod-mathlib-algebra-monoidalgebra-module":3,"term-mod-mathlib-algebra-monoidalgebra-nozerodivisors":3,"term-mod-mathlib-algebra-monoidalgebra-opposite":3,"term-mod-mathlib-algebra-monoidalgebra-pointwisesmul":3,"term-mod-mathlib-algebra-monoidalgebra-support":3,"term-mod-mathlib-algebra-monoidalgebra-todirectsum":3,"term-mod-mathlib-algebra-skewmonoidalgebra-basic":3,"term-mod-mathlib-algebra-skewmonoidalgebra-lift":3,"term-mod-mathlib-algebra-skewmonoidalgebra-single":3,"term-mod-mathlib-algebra-skewmonoidalgebra-support":3,"term-mod-mathlib-algebra-totalmonoidalgebra-defs":3,"term-mod-mathlib-algebra-vertex-hvertexoperator":3,"term-mod-mathlib-algebra-vertex-vertexoperator":3,"term-polynomial":3,"term-mod-mathlib-algebra-polynomial-algebramap":3,"term-mod-mathlib-algebra-polynomial-basic":3,"term-mod-mathlib-algebra-polynomial-basis":3,"term-mod-mathlib-algebra-polynomial-bigoperators":3,"term-mod-mathlib-algebra-polynomial-bivariate":3,"term-mod-mathlib-algebra-polynomial-cancelleads":3,"term-mod-mathlib-algebra-polynomial-cardinal":3,"term-mod-mathlib-algebra-polynomial-coeff":3,"term-mod-mathlib-algebra-polynomial-coefflist":3,"term-mod-mathlib-algebra-polynomial-coeffmem":3,"term-mod-mathlib-algebra-polynomial-degree-cardpowdegree":3,"term-mod-mathlib-algebra-polynomial-degree-defs":3,"term-mod-mathlib-algebra-polynomial-degree-domain":3,"term-mod-mathlib-algebra-polynomial-degree-ismonicofdegree":3,"term-mod-mathlib-algebra-polynomial-degree-lemmas":3,"term-mod-mathlib-algebra-polynomial-degree-monomial":3,"term-mod-mathlib-algebra-polynomial-degree-operations":3,"term-mod-mathlib-algebra-polynomial-degree-smalldegree":3,"term-mod-mathlib-algebra-polynomial-degree-support":3,"term-mod-mathlib-algebra-polynomial-degree-trailingdegree":3,"term-mod-mathlib-algebra-polynomial-degree-units":3,"term-mod-mathlib-algebra-polynomial-denomsclearable":3,"term-mod-mathlib-algebra-polynomial-derivation":3,"term-mod-mathlib-algebra-polynomial-derivative":3,"term-mod-mathlib-algebra-polynomial-div":3,"term-mod-mathlib-algebra-polynomial-eraselead":3,"term-mod-mathlib-algebra-polynomial-eval-algebra":3,"term-mod-mathlib-algebra-polynomial-eval-coeff":3,"term-mod-mathlib-algebra-polynomial-eval-defs":3,"term-mod-mathlib-algebra-polynomial-eval-degree":3,"term-mod-mathlib-algebra-polynomial-eval-irreducible":3,"term-mod-mathlib-algebra-polynomial-eval-smul":3,"term-mod-mathlib-algebra-polynomial-eval-subring":3,"term-mod-mathlib-algebra-polynomial-expand":3,"term-mod-mathlib-algebra-polynomial-fielddivision":3,"term-mod-mathlib-algebra-polynomial-groupringaction":3,"term-mod-mathlib-algebra-polynomial-hassederiv":3,"term-mod-mathlib-algebra-polynomial-homogenize":3,"term-mod-mathlib-algebra-polynomial-identities":3,"term-mod-mathlib-algebra-polynomial-inductions":3,"term-mod-mathlib-algebra-polynomial-laurent":3,"term-mod-mathlib-algebra-polynomial-laurent-roots":3,"term-mod-mathlib-algebra-polynomial-lifts":3,"term-mod-mathlib-algebra-polynomial-mirror":3,"term-mod-mathlib-algebra-polynomial-module-aeval":3,"term-mod-mathlib-algebra-polynomial-module-basic":3,"term-mod-mathlib-algebra-polynomial-module-finitedimensional":3,"term-mod-mathlib-algebra-polynomial-module-tensorproduct":3,"term-mod-mathlib-algebra-polynomial-monic":3,"term-mod-mathlib-algebra-polynomial-monomial":3,"term-mod-mathlib-algebra-polynomial-offn":3,"term-mod-mathlib-algebra-polynomial-partialfractions":3,"term-mod-mathlib-algebra-polynomial-reverse":3,"term-mod-mathlib-algebra-polynomial-ringdivision":3,"term-mod-mathlib-algebra-polynomial-roots":3,"term-mod-mathlib-algebra-polynomial-ruleofsigns":3,"term-mod-mathlib-algebra-polynomial-sequence":3,"term-mod-mathlib-algebra-polynomial-smeval":3,"term-mod-mathlib-algebra-polynomial-specificdegree":3,"term-mod-mathlib-algebra-polynomial-splits":3,"term-mod-mathlib-algebra-polynomial-sturm-sequence":3,"term-mod-mathlib-algebra-polynomial-sumiteratedderivative":3,"term-mod-mathlib-algebra-polynomial-taylor":3,"term-mod-mathlib-algebra-polynomial-unittrinomial":3,"term-mod-mathlib-algebra-skewpolynomial-basic":3,"term-mv-polynomial":4,"term-mod-mathlib-algebra-mvpolynomial-basic":4,"term-mod-mathlib-algebra-mvpolynomial-cardinal":4,"term-mod-mathlib-algebra-mvpolynomial-coeff":4,"term-mod-mathlib-algebra-mvpolynomial-comap":4,"term-mod-mathlib-algebra-mvpolynomial-commring":4,"term-mod-mathlib-algebra-mvpolynomial-counit":4,"term-mod-mathlib-algebra-mvpolynomial-degrees":4,"term-mod-mathlib-algebra-mvpolynomial-derivation":4,"term-mod-mathlib-algebra-mvpolynomial-division":4,"term-mod-mathlib-algebra-mvpolynomial-equiv":4,"term-mod-mathlib-algebra-mvpolynomial-eval":4,"term-mod-mathlib-algebra-mvpolynomial-expand":4,"term-mod-mathlib-algebra-mvpolynomial-funext":4,"term-mod-mathlib-algebra-mvpolynomial-invertible":4,"term-mod-mathlib-algebra-mvpolynomial-monad":4,"term-mod-mathlib-algebra-mvpolynomial-nilpotent":4,"term-mod-mathlib-algebra-mvpolynomial-nozerodivisors":4,"term-mod-mathlib-algebra-mvpolynomial-pderiv":4,"term-mod-mathlib-algebra-mvpolynomial-polynomial":4,"term-mod-mathlib-algebra-mvpolynomial-rename":4,"term-mod-mathlib-algebra-mvpolynomial-schwartzzippel":4,"term-mod-mathlib-algebra-mvpolynomial-supported":4,"term-mod-mathlib-algebra-mvpolynomial-variables":4,"term-mod-mathlib-algebra-order-absolutevalue-basic":4,"term-mod-mathlib-algebra-order-absolutevalue-euclidean":4,"term-mod-mathlib-algebra-order-absolutevalue-int":4,"term-mod-mathlib-algebra-order-addgroupwithtop":4,"term-mod-mathlib-algebra-order-addtorsor":4,"term-mod-mathlib-algebra-order-algebra":4,"term-mod-mathlib-algebra-order-antidiag-finsupp":4,"term-mod-mathlib-algebra-order-antidiag-finsuppequiv":4,"term-mod-mathlib-algebra-order-antidiag-nat":4,"term-mod-mathlib-algebra-order-antidiag-pi":4,"term-mod-mathlib-algebra-order-antidiag-prod":4,"term-mod-mathlib-algebra-order-antidiag-tendsto":4,"term-mod-mathlib-algebra-order-archimedean-basic":4,"term-mod-mathlib-algebra-order-archimedean-class":4,"term-mod-mathlib-algebra-order-archimedean-defs":4,"term-mod-mathlib-algebra-order-archimedean-hom":4,"term-mod-mathlib-algebra-order-archimedean-indicatorcard":4,"term-mod-mathlib-algebra-order-archimedean-real-basic":4,"term-mod-mathlib-algebra-order-archimedean-real-hom":4,"term-mod-mathlib-algebra-order-archimedean-submonoid":4,"term-mod-mathlib-algebra-order-bigoperators-expect":4,"term-mod-mathlib-algebra-order-bigoperators-group-finset":4,"term-mod-mathlib-algebra-order-bigoperators-group-list":4,"term-mod-mathlib-algebra-order-bigoperators-group-locallyfinite":4,"term-mod-mathlib-algebra-order-bigoperators-group-multiset":4,"term-mod-mathlib-algebra-order-bigoperators-groupwithzero-finset":4,"term-mod-mathlib-algebra-order-bigoperators-groupwithzero-list":4,"term-mod-mathlib-algebra-order-bigoperators-groupwithzero-multiset":4,"term-mod-mathlib-algebra-order-bigoperators-ring-finset":4,"term-mod-mathlib-algebra-order-bigoperators-ring-list":4,"term-mod-mathlib-algebra-order-bigoperators-ring-multiset":4,"term-mod-mathlib-algebra-order-causeq-basic":4,"term-mod-mathlib-algebra-order-causeq-bigoperators":4,"term-mod-mathlib-algebra-order-causeq-completion":4,"term-mod-mathlib-algebra-order-chebyshev":4,"term-mod-mathlib-algebra-order-completefield":4,"term-mod-mathlib-algebra-order-disjointed":4,"term-mod-mathlib-algebra-order-field-basic":4,"term-mod-mathlib-algebra-order-field-canonical":4,"term-mod-mathlib-algebra-order-field-geomsum":4,"term-mod-mathlib-algebra-order-field-pi":4,"term-mod-mathlib-algebra-order-field-pointwise":4,"term-mod-mathlib-algebra-order-field-power":4,"term-mod-mathlib-algebra-order-field-rat":4,"term-mod-mathlib-algebra-order-field-subfield":4,"term-mod-mathlib-algebra-order-floor-bigoperators":4,"term-mod-mathlib-algebra-order-floor-defs":4,"term-mod-mathlib-algebra-order-floor-div":4,"term-mod-mathlib-algebra-order-floor-extended":4,"term-mod-mathlib-algebra-order-floor-ring":4,"term-mod-mathlib-algebra-order-floor-semifield":4,"term-mod-mathlib-algebra-order-floor-semiring":4,"term-mod-mathlib-algebra-order-group-abs":4,"term-mod-mathlib-algebra-order-group-action":4,"term-mod-mathlib-algebra-order-group-action-end":4,"term-mod-mathlib-algebra-order-group-action-flag":4,"term-mod-mathlib-algebra-order-group-action-synonym":4,"term-mod-mathlib-algebra-order-group-basic":4,"term-mod-mathlib-algebra-order-group-bounds":4,"term-mod-mathlib-algebra-order-group-completelattice":4,"term-mod-mathlib-algebra-order-group-cone":4,"term-mod-mathlib-algebra-order-group-cyclic":4,"term-mod-mathlib-algebra-order-group-defs":4,"term-mod-mathlib-algebra-order-group-denselyordered":4,"term-mod-mathlib-algebra-order-group-end":4,"term-mod-mathlib-algebra-order-group-equiv":4,"term-mod-mathlib-algebra-order-group-finset":4,"term-mod-mathlib-algebra-order-group-ideal":4,"term-mod-mathlib-algebra-order-group-indicator":4,"term-mod-mathlib-algebra-order-group-int":4,"term-mod-mathlib-algebra-order-group-int-sum":4,"term-mod-mathlib-algebra-order-group-lattice":4,"term-mod-mathlib-algebra-order-group-minmax":4,"term-mod-mathlib-algebra-order-group-multiset":4,"term-mod-mathlib-algebra-order-group-nat":4,"term-mod-mathlib-algebra-order-group-opposite":4,"term-mod-mathlib-algebra-order-group-orderiso":4,"term-mod-mathlib-algebra-order-group-partialsups":4,"term-mod-mathlib-algebra-order-group-pilex":4,"term-mod-mathlib-algebra-order-group-pointwise-bounds":4,"term-mod-mathlib-algebra-order-group-pointwise-completelattice":4,"term-mod-mathlib-algebra-order-group-pointwise-interval":4,"term-mod-mathlib-algebra-order-group-pospart":4,"term-mod-mathlib-algebra-order-group-subgroup":4,"term-mod-mathlib-algebra-order-group-synonym":4,"term-mod-mathlib-algebra-order-group-unbundled-abs":4,"term-mod-mathlib-algebra-order-group-unbundled-basic":4,"term-mod-mathlib-algebra-order-group-unbundled-int":4,"term-mod-mathlib-algebra-order-group-units":4,"term-mod-mathlib-algebra-order-groupwithzero-action-synonym":4,"term-mod-mathlib-algebra-order-groupwithzero-associated":4,"term-mod-mathlib-algebra-order-groupwithzero-basic":4,"term-mod-mathlib-algebra-order-groupwithzero-bounds":4,"term-mod-mathlib-algebra-order-groupwithzero-canonical":4,"term-mod-mathlib-algebra-order-groupwithzero-defs":4,"term-mod-mathlib-algebra-order-groupwithzero-finset":4,"term-mod-mathlib-algebra-order-groupwithzero-lex":4,"term-mod-mathlib-algebra-order-groupwithzero-orderiso":4,"term-mod-mathlib-algebra-order-groupwithzero-range":4,"term-mod-mathlib-algebra-order-groupwithzero-submonoid":4,"term-mod-mathlib-algebra-order-groupwithzero-synonym":4,"term-mod-mathlib-algebra-order-groupwithzero-unbundled-basic":4,"term-mod-mathlib-algebra-order-groupwithzero-unbundled-defs":4,"term-mod-mathlib-algebra-order-groupwithzero-unbundled-orderiso":4,"term-mod-mathlib-algebra-order-groupwithzero-withzero":4,"term-mod-mathlib-algebra-order-hom-basic":4,"term-mod-mathlib-algebra-order-hom-groupnorm":4,"term-mod-mathlib-algebra-order-hom-lattice":4,"term-mod-mathlib-algebra-order-hom-monoid":4,"term-mod-mathlib-algebra-order-hom-monoidwithzero":4,"term-mod-mathlib-algebra-order-hom-ring":4,"term-mod-mathlib-algebra-order-hom-ringnorm":4,"term-mod-mathlib-algebra-order-hom-submonoid":4,"term-mod-mathlib-algebra-order-hom-typetags":4,"term-mod-mathlib-algebra-order-hom-units":4,"term-mod-mathlib-algebra-order-interval-basic":4,"term-mod-mathlib-algebra-order-interval-finset-basic":4,"term-mod-mathlib-algebra-order-interval-finset-succpred":4,"term-mod-mathlib-algebra-order-interval-multiset":4,"term-mod-mathlib-algebra-order-interval-set-group":4,"term-mod-mathlib-algebra-order-interval-set-instances":4,"term-mod-mathlib-algebra-order-interval-set-monoid":4,"term-mod-mathlib-algebra-order-interval-set-succpred":4,"term-mod-mathlib-algebra-order-invertible":4,"term-mod-mathlib-algebra-order-isbotone":4,"term-mod-mathlib-algebra-order-kleene":4,"term-mod-mathlib-algebra-order-module-archimedean":4,"term-mod-mathlib-algebra-order-module-basic":4,"term-mod-mathlib-algebra-order-module-defs":4,"term-mod-mathlib-algebra-order-module-equiv":4,"term-mod-mathlib-algebra-order-module-field":4,"term-mod-mathlib-algebra-order-module-hahnembedding":4,"term-mod-mathlib-algebra-order-module-pointwise":4,"term-mod-mathlib-algebra-order-module-positivelinearmap":4,"term-mod-mathlib-algebra-order-module-rat":4,"term-mod-mathlib-algebra-order-module-synonym":4,"term-mod-mathlib-algebra-order-monoid-associated":4,"term-mod-mathlib-algebra-order-monoid-basic":4,"term-mod-mathlib-algebra-order-monoid-canonical-basic":4,"term-mod-mathlib-algebra-order-monoid-canonical-defs":4,"term-mod-mathlib-algebra-order-monoid-defs":4,"term-mod-mathlib-algebra-order-monoid-lex":4,"term-mod-mathlib-algebra-order-monoid-locallyfiniteorder":4,"term-mod-mathlib-algebra-order-monoid-multiset":4,"term-mod-mathlib-algebra-order-monoid-natcast":4,"term-mod-mathlib-algebra-order-monoid-orderdual":4,"term-mod-mathlib-algebra-order-monoid-pnat":4,"term-mod-mathlib-algebra-order-monoid-prod":4,"term-mod-mathlib-algebra-order-monoid-submonoid":4,"term-mod-mathlib-algebra-order-monoid-tomulbot":4,"term-mod-mathlib-algebra-order-monoid-typetags":4,"term-mod-mathlib-algebra-order-monoid-unbundled-basic":4,"term-mod-mathlib-algebra-order-monoid-unbundled-defs":4,"term-mod-mathlib-algebra-order-monoid-unbundled-existsofle":4,"term-mod-mathlib-algebra-order-monoid-unbundled-minmax":4,"term-mod-mathlib-algebra-order-monoid-unbundled-orderdual":4,"term-mod-mathlib-algebra-order-monoid-unbundled-pow":4,"term-mod-mathlib-algebra-order-monoid-unbundled-typetags":4,"term-mod-mathlib-algebra-order-monoid-unbundled-units":4,"term-mod-mathlib-algebra-order-monoid-unbundled-withtop":4,"term-mod-mathlib-algebra-order-monoid-units":4,"term-mod-mathlib-algebra-order-monoid-withtop":4,"term-mod-mathlib-algebra-order-monovary":4,"term-mod-mathlib-algebra-order-nonneg-basic":4,"term-mod-mathlib-algebra-order-nonneg-field":4,"term-mod-mathlib-algebra-order-nonneg-floor":4,"term-mod-mathlib-algebra-order-nonneg-lattice":4,"term-mod-mathlib-algebra-order-nonneg-module":4,"term-mod-mathlib-algebra-order-nonneg-ring":4,"term-mod-mathlib-algebra-order-punit":4,"term-mod-mathlib-algebra-order-pi":4,"term-mod-mathlib-algebra-order-positive-field":4,"term-mod-mathlib-algebra-order-positive-ring":4,"term-mod-mathlib-algebra-order-quantale":4,"term-mod-mathlib-algebra-order-rearrangement":4,"term-mod-mathlib-algebra-order-ring-abs":4,"term-mod-mathlib-algebra-order-ring-archimedean":4,"term-mod-mathlib-algebra-order-ring-basic":4,"term-mod-mathlib-algebra-order-ring-canonical":4,"term-mod-mathlib-algebra-order-ring-cast":4,"term-mod-mathlib-algebra-order-ring-cone":4,"term-mod-mathlib-algebra-order-ring-defs":4,"term-mod-mathlib-algebra-order-ring-finset":4,"term-mod-mathlib-algebra-order-ring-geomsum":4,"term-mod-mathlib-algebra-order-ring-idempotent":4,"term-mod-mathlib-algebra-order-ring-injsurj":4,"term-mod-mathlib-algebra-order-ring-int":4,"term-mod-mathlib-algebra-order-ring-interval":4,"term-mod-mathlib-algebra-order-ring-isnonarchimedean":4,"term-mod-mathlib-algebra-order-ring-nnrat":4,"term-mod-mathlib-algebra-order-ring-nat":4,"term-mod-mathlib-algebra-order-ring-opposite":4,"term-mod-mathlib-algebra-order-ring-ordering-basic":4,"term-mod-mathlib-algebra-order-ring-ordering-defs":4,"term-mod-mathlib-algebra-order-ring-pow":4,"term-mod-mathlib-algebra-order-ring-prod":4,"term-mod-mathlib-algebra-order-ring-rat":4,"term-mod-mathlib-algebra-order-ring-standardpart":4,"term-mod-mathlib-algebra-order-ring-star":4,"term-mod-mathlib-algebra-order-ring-synonym":4,"term-mod-mathlib-algebra-order-ring-unbundled-basic":4,"term-mod-mathlib-algebra-order-ring-unbundled-rat":4,"term-mod-mathlib-algebra-order-ring-units":4,"term-mod-mathlib-algebra-order-ring-withtop":4,"term-mod-mathlib-algebra-order-round":4,"term-mod-mathlib-algebra-order-star-basic":4,"term-mod-mathlib-algebra-order-star-conjneg":4,"term-mod-mathlib-algebra-order-star-conjugate":4,"term-mod-mathlib-algebra-order-star-int":4,"term-mod-mathlib-algebra-order-star-orthogonal":4,"term-mod-mathlib-algebra-order-star-pi":4,"term-mod-mathlib-algebra-order-star-prod":4,"term-mod-mathlib-algebra-order-star-projection":4,"term-mod-mathlib-algebra-order-star-rat":4,"term-mod-mathlib-algebra-order-star-real":4,"term-mod-mathlib-algebra-order-star-unitization":4,"term-mod-mathlib-algebra-order-sub-basic":4,"term-mod-mathlib-algebra-order-sub-defs":4,"term-mod-mathlib-algebra-order-sub-prod":4,"term-mod-mathlib-algebra-order-sub-unbundled-basic":4,"term-mod-mathlib-algebra-order-sub-unbundled-hom":4,"term-mod-mathlib-algebra-order-sub-withtop":4,"term-mod-mathlib-algebra-order-succpred":4,"term-mod-mathlib-algebra-order-succpred-partialsups":4,"term-mod-mathlib-algebra-order-succpred-typetags":4,"term-mod-mathlib-algebra-order-succpred-withbot":4,"term-mod-mathlib-algebra-order-sum":4,"term-mod-mathlib-algebra-order-tointervalmod":4,"term-mod-mathlib-algebra-order-upperlower":4,"term-mod-mathlib-algebra-order-withtop-untop0":4,"term-mod-mathlib-algebra-order-zeroleone":4,"term-lie-ring":4,"term-mod-mathlib-algebra-lie-abelian":5,"term-mod-mathlib-algebra-lie-adjointaction-basic":5,"term-mod-mathlib-algebra-lie-adjointaction-derivation":5,"term-mod-mathlib-algebra-lie-adjointaction-jordanchevalley":5,"term-mod-mathlib-algebra-lie-basechange":5,"term-mod-mathlib-algebra-lie-basic":5,"term-mod-mathlib-algebra-lie-basis":5,"term-mod-mathlib-algebra-lie-basis-base":5,"term-mod-mathlib-algebra-lie-basis-basic":5,"term-mod-mathlib-algebra-lie-basis-prod":5,"term-mod-mathlib-algebra-lie-cartancriterion":5,"term-mod-mathlib-algebra-lie-cartanexists":5,"term-mod-mathlib-algebra-lie-cartansubalgebra":5,"term-mod-mathlib-algebra-lie-character":5,"term-mod-mathlib-algebra-lie-classical":5,"term-mod-mathlib-algebra-lie-cochain":5,"term-mod-mathlib-algebra-lie-derivation-basechange":5,"term-mod-mathlib-algebra-lie-derivation-basic":5,"term-mod-mathlib-algebra-lie-derivation-killing":5,"term-mod-mathlib-algebra-lie-directsum":5,"term-mod-mathlib-algebra-lie-engel":5,"term-mod-mathlib-algebra-lie-engelsubalgebra":5,"term-mod-mathlib-algebra-lie-extension":5,"term-mod-mathlib-algebra-lie-free":5,"term-mod-mathlib-algebra-lie-graded":5,"term-mod-mathlib-algebra-lie-ideal":5,"term-mod-mathlib-algebra-lie-idealoperations":5,"term-mod-mathlib-algebra-lie-invariantform":5,"term-mod-mathlib-algebra-lie-killing":5,"term-mod-mathlib-algebra-lie-lietheorem":5,"term-mod-mathlib-algebra-lie-loop":5,"term-mod-mathlib-algebra-lie-matrix":5,"term-mod-mathlib-algebra-lie-nilpotent":5,"term-mod-mathlib-algebra-lie-nonunitalnonassocalgebra":5,"term-mod-mathlib-algebra-lie-normalizer":5,"term-mod-mathlib-algebra-lie-ofassociative":5,"term-mod-mathlib-algebra-lie-prod":5,"term-mod-mathlib-algebra-lie-quotient":5,"term-mod-mathlib-algebra-lie-rank":5,"term-mod-mathlib-algebra-lie-semidirect":5,"term-mod-mathlib-algebra-lie-semisimple-basic":5,"term-mod-mathlib-algebra-lie-semisimple-defs":5,"term-mod-mathlib-algebra-lie-semisimple-lemmas":5,"term-mod-mathlib-algebra-lie-serreconstruction":5,"term-mod-mathlib-algebra-lie-skewadjoint":5,"term-mod-mathlib-algebra-lie-sl2":5,"term-mod-mathlib-algebra-lie-solvable":5,"term-mod-mathlib-algebra-lie-subalgebra":5,"term-mod-mathlib-algebra-lie-submodule":5,"term-mod-mathlib-algebra-lie-tensorproduct":5,"term-mod-mathlib-algebra-lie-traceform":5,"term-mod-mathlib-algebra-lie-transferinstance":5,"term-mod-mathlib-algebra-lie-universalenveloping":5,"term-mod-mathlib-algebra-lie-weights-basic":5,"term-mod-mathlib-algebra-lie-weights-cartan":5,"term-mod-mathlib-algebra-lie-weights-chain":5,"term-mod-mathlib-algebra-lie-weights-issimple":5,"term-mod-mathlib-algebra-lie-weights-killing":5,"term-mod-mathlib-algebra-lie-weights-linear":5,"term-mod-mathlib-algebra-lie-weights-rootsystem":5,"term-mod-mathlib-algebra-lierinehartalgebra-defs":5,"term-mod-mathlib-algebra-lierinehartalgebra-quotient":5,"term-mod-mathlib-algebra-lierinehartalgebra-strictideal":5,"term-mod-mathlib-algebra-lierinehartalgebra-subalgebra":5,"term-mod-mathlib-algebra-homology-additive":5,"term-mod-mathlib-algebra-homology-alternatingconst":5,"term-mod-mathlib-algebra-homology-augment":5,"term-mod-mathlib-algebra-homology-bifunctor":5,"term-mod-mathlib-algebra-homology-bifunctorassociator":5,"term-mod-mathlib-algebra-homology-bifunctorflip":5,"term-mod-mathlib-algebra-homology-bifunctorhomotopy":5,"term-mod-mathlib-algebra-homology-bifunctorshift":5,"term-mod-mathlib-algebra-homology-cochaincomplexminus":5,"term-mod-mathlib-algebra-homology-cochaincomplexopposite":5,"term-mod-mathlib-algebra-homology-cochaincomplexplus":5,"term-mod-mathlib-algebra-homology-commsq":5,"term-mod-mathlib-algebra-homology-complexshape":5,"term-mod-mathlib-algebra-homology-complexshapesigns":5,"term-mod-mathlib-algebra-homology-concretecategory":5,"term-mod-mathlib-algebra-homology-derivedcategory-basic":5,"term-mod-mathlib-algebra-homology-derivedcategory-derivabilitystructureinjectives":5,"term-mod-mathlib-algebra-homology-derivedcategory-exactfunctor":5,"term-mod-mathlib-algebra-homology-derivedcategory-ext-basic":5,"term-mod-mathlib-algebra-homology-derivedcategory-ext-enoughinjectives":5,"term-mod-mathlib-algebra-homology-derivedcategory-ext-enoughprojectives":5,"term-mod-mathlib-algebra-homology-derivedcategory-ext-exactsequences":5,"term-mod-mathlib-algebra-homology-derivedcategory-ext-extclass":5,"term-mod-mathlib-algebra-homology-derivedcategory-ext-linear":5,"term-mod-mathlib-algebra-homology-derivedcategory-ext-map":5,"term-mod-mathlib-algebra-homology-derivedcategory-ext-mapadjunction":5,"term-mod-mathlib-algebra-homology-derivedcategory-ext-mapbijective":5,"term-mod-mathlib-algebra-homology-derivedcategory-ext-tstructure":5,"term-mod-mathlib-algebra-homology-derivedcategory-fractions":5,"term-mod-mathlib-algebra-homology-derivedcategory-fullyfaithful":5,"term-mod-mathlib-algebra-homology-derivedcategory-homologysequence":5,"term-mod-mathlib-algebra-homology-derivedcategory-kinjective":5,"term-mod-mathlib-algebra-homology-derivedcategory-kprojective":5,"term-mod-mathlib-algebra-homology-derivedcategory-linear":5,"term-mod-mathlib-algebra-homology-derivedcategory-plus":5,"term-mod-mathlib-algebra-homology-derivedcategory-rightderivedfunctorplus":5,"term-mod-mathlib-algebra-homology-derivedcategory-shortexact":5,"term-mod-mathlib-algebra-homology-derivedcategory-singletriangle":5,"term-mod-mathlib-algebra-homology-derivedcategory-smallshiftedhom":5,"term-mod-mathlib-algebra-homology-derivedcategory-tstructure":5,"term-mod-mathlib-algebra-homology-differentialobject":5,"term-mod-mathlib-algebra-homology-double":5,"term-mod-mathlib-algebra-homology-embedding-arecomplementary":5,"term-mod-mathlib-algebra-homology-embedding-basic":5,"term-mod-mathlib-algebra-homology-embedding-boundary":5,"term-mod-mathlib-algebra-homology-embedding-cochaincomplex":5,"term-mod-mathlib-algebra-homology-embedding-connect":5,"term-mod-mathlib-algebra-homology-embedding-extend":5,"term-mod-mathlib-algebra-homology-embedding-extendhomology":5,"term-mod-mathlib-algebra-homology-embedding-extendhomotopy":5,"term-mod-mathlib-algebra-homology-embedding-homequiv":5,"term-mod-mathlib-algebra-homology-embedding-issupported":5,"term-mod-mathlib-algebra-homology-embedding-restriction":5,"term-mod-mathlib-algebra-homology-embedding-restrictionhomology":5,"term-mod-mathlib-algebra-homology-embedding-splitting":5,"term-mod-mathlib-algebra-homology-embedding-stupidtrunc":5,"term-mod-mathlib-algebra-homology-embedding-truncge":5,"term-mod-mathlib-algebra-homology-embedding-truncgehomology":5,"term-mod-mathlib-algebra-homology-embedding-truncle":5,"term-mod-mathlib-algebra-homology-embedding-trunclehomology":5,"term-mod-mathlib-algebra-homology-eulercharacteristic":5,"term-mod-mathlib-algebra-homology-exactsequence":5,"term-mod-mathlib-algebra-homology-exactsequencefour":5,"term-mod-mathlib-algebra-homology-factorizations-basic":5,"term-mod-mathlib-algebra-homology-factorizations-cm5a":5,"term-mod-mathlib-algebra-homology-factorizations-cm5b":5,"term-mod-mathlib-algebra-homology-fullsubcategory":5,"term-mod-mathlib-algebra-homology-functor":5,"term-mod-mathlib-algebra-homology-grothendieckabelian":5,"term-mod-mathlib-algebra-homology-hasnoloop":5,"term-mod-mathlib-algebra-homology-homologicalbicomplex":5,"term-mod-mathlib-algebra-homology-homologicalcomplex":5,"term-mod-mathlib-algebra-homology-homologicalcomplexabelian":5,"term-mod-mathlib-algebra-homology-homologicalcomplexbiprod":5,"term-mod-mathlib-algebra-homology-homologicalcomplexkernels":5,"term-mod-mathlib-algebra-homology-homologicalcomplexlimits":5,"term-mod-mathlib-algebra-homology-homologicalcomplexlimitseventuallyconstant":5,"term-mod-mathlib-algebra-homology-homologysequence":5,"term-mod-mathlib-algebra-homology-homologysequencelemmas":5,"term-mod-mathlib-algebra-homology-homotopy":5,"term-mod-mathlib-algebra-homology-homotopycategory":5,"term-mod-mathlib-algebra-homology-homotopycategory-acyclic":5,"term-mod-mathlib-algebra-homology-homotopycategory-chaincomplex":5,"term-mod-mathlib-algebra-homology-homotopycategory-degreewisesplit":5,"term-mod-mathlib-algebra-homology-homotopycategory-homcomplex":5,"term-mod-mathlib-algebra-homology-homotopycategory-homcomplexcohomology":5,"term-mod-mathlib-algebra-homology-homotopycategory-homcomplexinduction":5,"term-mod-mathlib-algebra-homology-homotopycategory-homcomplexisstrictlyge":5,"term-mod-mathlib-algebra-homology-homotopycategory-homcomplexshift":5,"term-mod-mathlib-algebra-homology-homotopycategory-homcomplexsingle":5,"term-mod-mathlib-algebra-homology-homotopycategory-homologicalfunctor":5,"term-mod-mathlib-algebra-homology-homotopycategory-kinjective":5,"term-mod-mathlib-algebra-homology-homotopycategory-kprojective":5,"term-mod-mathlib-algebra-homology-homotopycategory-mappingcocone":5,"term-mod-mathlib-algebra-homology-homotopycategory-mappingcone":5,"term-mod-mathlib-algebra-homology-homotopycategory-plus":5,"term-mod-mathlib-algebra-homology-homotopycategory-pretriangulated":5,"term-mod-mathlib-algebra-homology-homotopycategory-shift":5,"term-mod-mathlib-algebra-homology-homotopycategory-shiftsequence":5,"term-mod-mathlib-algebra-homology-homotopycategory-shortexact":5,"term-mod-mathlib-algebra-homology-homotopycategory-singlefunctors":5,"term-mod-mathlib-algebra-homology-homotopycategory-spectralobject":5,"term-mod-mathlib-algebra-homology-homotopycategory-triangulated":5,"term-mod-mathlib-algebra-homology-homotopycofiber":5,"term-mod-mathlib-algebra-homology-homotopyfiber":5,"term-mod-mathlib-algebra-homology-imagetokernel":5,"term-mod-mathlib-algebra-homology-leftresolution-basic":5,"term-mod-mathlib-algebra-homology-leftresolution-reduced":5,"term-mod-mathlib-algebra-homology-leftresolution-transport":5,"term-mod-mathlib-algebra-homology-linear":5,"term-mod-mathlib-algebra-homology-linearyonedaobj":5,"term-mod-mathlib-algebra-homology-localcohomology":5,"term-mod-mathlib-algebra-homology-localization":5,"term-mod-mathlib-algebra-homology-modelcategory-injective":5,"term-mod-mathlib-algebra-homology-modelcategory-lifting":5,"term-mod-mathlib-algebra-homology-monoidal":5,"term-mod-mathlib-algebra-homology-opposite":5,"term-mod-mathlib-algebra-homology-precylinder":5,"term-mod-mathlib-algebra-homology-quasiiso":5,"term-mod-mathlib-algebra-homology-refinements":5,"term-mod-mathlib-algebra-homology-shortcomplex-ab":5,"term-mod-mathlib-algebra-homology-shortcomplex-abelian":5,"term-mod-mathlib-algebra-homology-shortcomplex-basic":5,"term-mod-mathlib-algebra-homology-shortcomplex-concretecategory":5,"term-mod-mathlib-algebra-homology-shortcomplex-exact":5,"term-mod-mathlib-algebra-homology-shortcomplex-exactfunctor":5,"term-mod-mathlib-algebra-homology-shortcomplex-functorequivalence":5,"term-mod-mathlib-algebra-homology-shortcomplex-homologicalcomplex":5,"term-mod-mathlib-algebra-homology-shortcomplex-homology":5,"term-mod-mathlib-algebra-homology-shortcomplex-homologycofork":5,"term-mod-mathlib-algebra-homology-shortcomplex-lefthomology":5,"term-mod-mathlib-algebra-homology-shortcomplex-limits":5,"term-mod-mathlib-algebra-homology-shortcomplex-linear":5,"term-mod-mathlib-algebra-homology-shortcomplex-modulecat":5,"term-mod-mathlib-algebra-homology-shortcomplex-preadditive":5,"term-mod-mathlib-algebra-homology-shortcomplex-preserveshomology":5,"term-mod-mathlib-algebra-homology-shortcomplex-pullback":5,"term-mod-mathlib-algebra-homology-shortcomplex-pushout":5,"term-mod-mathlib-algebra-homology-shortcomplex-quasiiso":5,"term-mod-mathlib-algebra-homology-shortcomplex-retract":5,"term-mod-mathlib-algebra-homology-shortcomplex-righthomology":5,"term-mod-mathlib-algebra-homology-shortcomplex-shortexact":5,"term-mod-mathlib-algebra-homology-shortcomplex-snakelemma":5,"term-mod-mathlib-algebra-homology-single":5,"term-mod-mathlib-algebra-homology-singlehomology":5,"term-mod-mathlib-algebra-homology-spectralobject-basic":5,"term-mod-mathlib-algebra-homology-spectralobject-cycles":5,"term-mod-mathlib-algebra-homology-spectralobject-differentials":5,"term-mod-mathlib-algebra-homology-spectralobject-epimono":5,"term-mod-mathlib-algebra-homology-spectralobject-firstpage":5,"term-mod-mathlib-algebra-homology-spectralobject-hasspectralsequence":5,"term-mod-mathlib-algebra-homology-spectralobject-homology":5,"term-mod-mathlib-algebra-homology-spectralobject-page":5,"term-mod-mathlib-algebra-homology-spectralobject-spectralsequence":5,"term-mod-mathlib-algebra-homology-spectralsequence-basic":5,"term-mod-mathlib-algebra-homology-spectralsequence-complexshape":5,"term-mod-mathlib-algebra-homology-square":5,"term-mod-mathlib-algebra-homology-totalcomplex":5,"term-mod-mathlib-algebra-homology-totalcomplexshift":5,"term-mod-mathlib-algebra-homology-totalcomplexsymmetry":5,"term-mod-mathlib-algebra-category-algcat-basic":5,"term-mod-mathlib-algebra-category-algcat-filteredcolimits":5,"term-mod-mathlib-algebra-category-algcat-limits":5,"term-mod-mathlib-algebra-category-algcat-monoidal":5,"term-mod-mathlib-algebra-category-algcat-symmetric":5,"term-mod-mathlib-algebra-category-algcat-tensoralgebra":5,"term-mod-mathlib-algebra-category-bialgcat-basic":5,"term-mod-mathlib-algebra-category-bialgcat-monoidal":5,"term-mod-mathlib-algebra-category-boolring":5,"term-mod-mathlib-algebra-category-coalgcat-basic":5,"term-mod-mathlib-algebra-category-coalgcat-comonequivalence":5,"term-mod-mathlib-algebra-category-coalgcat-monoidal":5,"term-mod-mathlib-algebra-category-commalgcat-basic":5,"term-mod-mathlib-algebra-category-commalgcat-finitetype":5,"term-mod-mathlib-algebra-category-commalgcat-monoidal":5,"term-mod-mathlib-algebra-category-commbialgcat":5,"term-mod-mathlib-algebra-category-commhopfalgcat":5,"term-mod-mathlib-algebra-category-fgmodulecat-abelian":5,"term-mod-mathlib-algebra-category-fgmodulecat-basic":5,"term-mod-mathlib-algebra-category-fgmodulecat-colimits":5,"term-mod-mathlib-algebra-category-fgmodulecat-essentiallysmall":5,"term-mod-mathlib-algebra-category-fgmodulecat-limits":5,"term-mod-mathlib-algebra-category-grp-ab":5,"term-mod-mathlib-algebra-category-grp-abelian":5,"term-mod-mathlib-algebra-category-grp-adjunctions":5,"term-mod-mathlib-algebra-category-grp-basic":5,"term-mod-mathlib-algebra-category-grp-biproducts":5,"term-mod-mathlib-algebra-category-grp-cartesianmonoidal":5,"term-mod-mathlib-algebra-category-grp-colimits":5,"term-mod-mathlib-algebra-category-grp-enoughinjectives":5,"term-mod-mathlib-algebra-category-grp-epimono":5,"term-mod-mathlib-algebra-category-grp-equivalencegroupaddgroup":5,"term-mod-mathlib-algebra-category-grp-filteredcolimits":5,"term-mod-mathlib-algebra-category-grp-finitegrp":5,"term-mod-mathlib-algebra-category-grp-forgetcorepresentable":5,"term-mod-mathlib-algebra-category-grp-images":5,"term-mod-mathlib-algebra-category-grp-injective":5,"term-mod-mathlib-algebra-category-grp-isfinite":5,"term-mod-mathlib-algebra-category-grp-kernels":5,"term-mod-mathlib-algebra-category-grp-largecolimits":5,"term-mod-mathlib-algebra-category-grp-leftexactfunctor":5,"term-mod-mathlib-algebra-category-grp-limits":5,"term-mod-mathlib-algebra-category-grp-preadditive":5,"term-mod-mathlib-algebra-category-grp-shrink":5,"term-mod-mathlib-algebra-category-grp-subobject":5,"term-mod-mathlib-algebra-category-grp-ulift":5,"term-mod-mathlib-algebra-category-grp-yoneda":5,"term-mod-mathlib-algebra-category-grp-zmoduleequivalence":5,"term-mod-mathlib-algebra-category-grp-zero":5,"term-mod-mathlib-algebra-category-grpwithzero":5,"term-mod-mathlib-algebra-category-hopfalgcat-basic":5,"term-mod-mathlib-algebra-category-hopfalgcat-monoidal":5,"term-mod-mathlib-algebra-category-modulecat-ab":5,"term-mod-mathlib-algebra-category-modulecat-abelian":5,"term-mod-mathlib-algebra-category-modulecat-adjunctions":5,"term-mod-mathlib-algebra-category-modulecat-algebra":5,"term-mod-mathlib-algebra-category-modulecat-basic":5,"term-mod-mathlib-algebra-category-modulecat-biproducts":5,"term-mod-mathlib-algebra-category-modulecat-changeofrings":5,"term-mod-mathlib-algebra-category-modulecat-changeofringsexact":5,"term-mod-mathlib-algebra-category-modulecat-colimits":5,"term-mod-mathlib-algebra-category-modulecat-descent":5,"term-mod-mathlib-algebra-category-modulecat-differentials-basic":5,"term-mod-mathlib-algebra-category-modulecat-differentials-presheaf":5,"term-mod-mathlib-algebra-category-modulecat-enoughinjectives":5,"term-mod-mathlib-algebra-category-modulecat-epimono":5,"term-mod-mathlib-algebra-category-modulecat-ext-baer":5,"term-mod-mathlib-algebra-category-modulecat-ext-basic":5,"term-mod-mathlib-algebra-category-modulecat-ext-dimensionshifting":5,"term-mod-mathlib-algebra-category-modulecat-ext-finite":5,"term-mod-mathlib-algebra-category-modulecat-ext-hasext":5,"term-mod-mathlib-algebra-category-modulecat-exteriorpower":5,"term-mod-mathlib-algebra-category-modulecat-filteredcolimits":5,"term-mod-mathlib-algebra-category-modulecat-free":5,"term-mod-mathlib-algebra-category-modulecat-images":5,"term-mod-mathlib-algebra-category-modulecat-injective":5,"term-mod-mathlib-algebra-category-modulecat-injectivedimension":5,"term-mod-mathlib-algebra-category-modulecat-kernels":5,"term-mod-mathlib-algebra-category-modulecat-leftresolution":5,"term-mod-mathlib-algebra-category-modulecat-limits":5,"term-mod-mathlib-algebra-category-modulecat-localization":5,"term-mod-mathlib-algebra-category-modulecat-monoidal-adjunction":5,"term-mod-mathlib-algebra-category-modulecat-monoidal-basic":5,"term-mod-mathlib-algebra-category-modulecat-monoidal-closed":5,"term-mod-mathlib-algebra-category-modulecat-monoidal-symmetric":5,"term-mod-mathlib-algebra-category-modulecat-presheaf":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-abelian":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-changeofrings":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-colimitfunctor":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-colimits":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-epimono":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-free":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-generator":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-limits":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-monoidal":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-ofcommring":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-pullback":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-pushforward":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-pushforwardzeromonoidal":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-sheafification":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-sheafify":5,"term-mod-mathlib-algebra-category-modulecat-presheaf-submodule":5,"term-mod-mathlib-algebra-category-modulecat-products":5,"term-mod-mathlib-algebra-category-modulecat-projective":5,"term-mod-mathlib-algebra-category-modulecat-projectivedimension":5,"term-mod-mathlib-algebra-category-modulecat-pseudofunctor":5,"term-mod-mathlib-algebra-category-modulecat-semi":5,"term-mod-mathlib-algebra-category-modulecat-sheaf":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-abelian":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-changeofrings":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-colimits":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-free":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-generators":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-limits":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-localization":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-locallyfree":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-pullbackcontinuous":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-pullbackfree":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-pushforwardcontinuous":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-quasicoherent":5,"term-mod-mathlib-algebra-category-modulecat-sheaf-submodule":5,"term-mod-mathlib-algebra-category-modulecat-simple":5,"term-mod-mathlib-algebra-category-modulecat-stalk":5,"term-mod-mathlib-algebra-category-modulecat-subobject":5,"term-mod-mathlib-algebra-category-modulecat-tannaka":5,"term-mod-mathlib-algebra-category-modulecat-topology-basic":5,"term-mod-mathlib-algebra-category-modulecat-topology-homology":5,"term-mod-mathlib-algebra-category-modulecat-ulift":5,"term-mod-mathlib-algebra-category-moncat-adjunctions":5,"term-mod-mathlib-algebra-category-moncat-basic":5,"term-mod-mathlib-algebra-category-moncat-colimits":5,"term-mod-mathlib-algebra-category-moncat-filteredcolimits":5,"term-mod-mathlib-algebra-category-moncat-forgetcorepresentable":5,"term-mod-mathlib-algebra-category-moncat-limits":5,"term-mod-mathlib-algebra-category-moncat-shrink":5,"term-mod-mathlib-algebra-category-moncat-yoneda":5,"term-mod-mathlib-algebra-category-ring-adjunctions":5,"term-mod-mathlib-algebra-category-ring-basic":5,"term-mod-mathlib-algebra-category-ring-colimits":5,"term-mod-mathlib-algebra-category-ring-constructions":5,"term-mod-mathlib-algebra-category-ring-epi":5,"term-mod-mathlib-algebra-category-ring-equalizerpushout":5,"term-mod-mathlib-algebra-category-ring-filteredcolimits":5,"term-mod-mathlib-algebra-category-ring-filteredcolimitslocal":5,"term-mod-mathlib-algebra-category-ring-finitepresentation":5,"term-mod-mathlib-algebra-category-ring-instances":5,"term-mod-mathlib-algebra-category-ring-limits":5,"term-mod-mathlib-algebra-category-ring-linearalgebra":5,"term-mod-mathlib-algebra-category-ring-small":5,"term-mod-mathlib-algebra-category-ring-topology":5,"term-mod-mathlib-algebra-category-ring-under-basic":5,"term-mod-mathlib-algebra-category-ring-under-limits":5,"term-mod-mathlib-algebra-category-ring-under-property":5,"term-mod-mathlib-algebra-category-semigrp-basic":5},"iri":{"at":"../../v0/papers/mathlib-algebra/blocks/","x":{}}}</script>
+<script>
+(() => {
+  const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
+  const pending = new Map();
+  let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
+  const fill = (data) => window.faKeepPlace(() => {
+    for (const [label, html] of Object.entries(data)) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
+      if (!ph || ph.dataset.filled) continue;
+      ph.innerHTML = html;
+      ph.dataset.filled = "1";
+      delete ph.dataset.lost;
+      if (window.faMathObserve) window.faMathObserve(ph);
+    }
+  });
+  // Fetch fails when the page is opened from disk: the whole document is one
+  // page away, so go there rather than show empty blocks.
+  const load = (n) => {
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-algebra/i18n/fr/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
+  };
+  // Blocks above the target fill in after it is reached (and figures and
+  // math render), pushing it down the page. So jump (not the theme's smooth
+  // scroll, which a growing page outruns) and hold the target where it
+  // landed, each frame, until the reader scrolls, clicks or types, or the
+  // page has kept still for a few seconds.
+  let unpin = () => {};
+  let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
+  const pin = (el) => {
+    unpin();
+    pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
+    el.scrollIntoView({ behavior: "instant" });
+    const top = el.getBoundingClientRect().top;
+    let still = performance.now(), frame, lastY = scrollY;
+    const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
+      const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
+      // A scroll that carried the target the other way is someone's own (a
+      // scrollbar drag fires none of the events below, and page-layout lands
+      // a link under the stuck bar): let it stand. Text growing above moves
+      // the target down, and the browser's anchoring then scrolls down too.
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
+      if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
+      lastY = scrollY;
+      if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
+    };
+    const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    unpin = off;
+    for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
+    frame = requestAnimationFrame(hold);
+  };
+  // Whatever a later script adds above the pinned target (a comment count, a
+  // bar), it is put back in the same frame, so it is never seen to move. The
+  // hold above corrects a frame later; this is for additions we can wrap.
+  const keep = (f) => {
+    const t = pinned;
+    const y = t ? t.getBoundingClientRect().top : 0;
+    f();
+    if (!t || y >= innerHeight) return;
+    const d = t.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
+  };
+  window.faKeepPlace = keep;
+  const blks = [...document.querySelectorAll(".fa-blk")];
+  const loadAll = (list) => Promise.all([...new Set(list.map((b) => ix.of[b.dataset.blk]))].map(load));
+  // OPENED AT A LINK (#chap:, #prose:, a term), the page opens there and stays
+  // still (owner, 2026-10-31: "when this loads, it scrolls"). The text before
+  // the link loads in the background too, but stays folded under its chapter
+  // heading, so nothing above the reader grows: one tap opens a chapter, and
+  // the browser's find opens a block (`hidden="until-found"`). Below the
+  // link an empty block keeps its room, so the link can reach the top of the
+  // window before its text arrives. `LAZY_OPEN` drew all this at no height
+  // from the first paint.
+  const folded = new Set();
+  const unfold = (list) => keep(() => { for (const ph of list) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } });
+  let foldAt = null;
+  // In chapter mode nothing above a link is loaded, so nothing needs folding.
+  if (!ix.chap && document.documentElement.hasAttribute("data-fa-open")) {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    foldAt = document.getElementById(id) || (ix.ids[id] !== undefined ? blks.find((b) => ix.of[b.dataset.blk] === ix.ids[id]) : null) || null;
+  }
+  if (!foldAt) document.documentElement.removeAttribute("data-fa-open");
+  else {
+    const before = (a, b) => !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    const heads = [...(blks[0].closest(".fa-doc, main") || document).querySelectorAll("h2")];
+    const groups = new Map();
+    for (const ph of blks) {
+      if (!before(ph, foldAt)) { ph.dataset.below = ""; continue; }
+      ph.dataset.fold = "";
+      ph.setAttribute("hidden", "until-found");
+      folded.add(ph);
+      const h = heads.filter((x) => before(x, ph)).pop() || null;
+      if (!groups.has(h)) groups.set(h, []);
+      groups.get(h).push(ph);
+    }
+    for (const [h, list] of groups) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fa-unfold";
+      b.textContent = "Show this chapter's text";
+      b.addEventListener("click", () => { b.disabled = true; b.textContent = "Opening…"; loadAll(list).then(() => { unfold(list); b.remove(); }); });
+      if (h) h.after(b); else list[0].before(b);
+    }
+    addEventListener("beforematch", (e) => { if (e.target.dataset && "fold" in e.target.dataset) unfold([e.target]); });
+    // Land now, before the first paint: the styles are in (a script waits for
+    // them), and nothing above the link will grow from here on.
+    if (foldAt.id) pin(foldAt);
+  }
+  // CHAPTER MODE: a chapter's structure (sections, block placeholders, their
+  // [edit]/[feedback] rows) is data too, loaded when the reader comes near it,
+  // opens it, or follows a link into it. Its blocks then load as above.
+  const chapters = new Map();
+  const loadChap = (c) => {
+    if (!chapters.has(c)) {
+      const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
+      const btn = ph && ph.querySelector(".fa-chap-open");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-algebra/i18n/fr/chapters/" + String(c).padStart(3, "0") + ".json")
+        .then((d) => {
+          keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
+          for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
+          if (window.faMathObserve) window.faMathObserve(ph);
+          ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
+        })
+        .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+    }
+    return chapters.get(c);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".fa-chap-open");
+    if (b) loadChap(Number(b.closest(".fa-chap").dataset.chap));
+  });
+  // A link to a block, or to a term inside one, loads its chunk and lands on it.
+  // A link back into the folded text opens all of it first.
+  const go = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    if (!id) return Promise.resolve();
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
+    let n = ix.of[id] ?? ix.ids[id];
+    const el = document.getElementById(id);
+    const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
+    const land = () => {
+      if (open.length) { for (const ph of open) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } for (const b of document.querySelectorAll(".fa-unfold")) b.remove(); }
+      const t = document.getElementById(id);
+      if (t) pin(t);
+    };
+    return Promise.all([n === undefined ? null : load(n), loadAll(open)]).then(land);
+  };
+  addEventListener("hashchange", go);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
+  }, { rootMargin: "2000px 0px" });
+  for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
+  const went = go();
+  if (ix.chap) {
+    // The first unloaded chapter near the window loads; when it has, the rest
+    // are measured again, so a long chapter pushes the next out of reach and
+    // only what the reader comes to is fetched.
+    const chs = [...document.querySelectorAll(".fa-chap")];
+    let busy = false;
+    const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
+    const pump = () => {
+      if (busy) return;
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
+      if (!el) return;
+      busy = true;
+      loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pump(); }); } }, { passive: true });
+    Promise.resolve(went).then(() => requestAnimationFrame(pump));
+  }
+  // Then the rest, one chunk at a time while the browser is idle, so the whole
+  // text is there for reading on and for the browser's own find.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  let next = 0;
+  const more = () => { while (next < ix.chunks && pending.has(next)) next++; if (next < ix.chunks) load(next).then(() => idle(more)); };
+  if (!ix.chap) addEventListener("load", () => idle(more));
+})();
+</script>
+</body>
+</html>

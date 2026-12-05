@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="es">
+<head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order</title>
+<style>
+  :root { color-scheme: light dark; --fg: #1b1b1b; --bg: #fdfdfb; --muted: #5b5b5b; --link: #0b5cad; }
+  @media (prefers-color-scheme: dark) { :root:not([data-fa-scheme="light"]) { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; } }
+  :root[data-fa-scheme="dark"] { --fg: #e8e8e6; --bg: #161616; --muted: #a8a8a4; --link: #7db4ff; }
+  :root[data-fa-scheme="light"] { color-scheme: light; } :root[data-fa-scheme="dark"] { color-scheme: dark; }
+  body { margin: 0; font: 1.05rem/1.6 system-ui, sans-serif; color: var(--fg); background: var(--bg); }
+  /* The column and its gutters belong to main, not body: the harness rail sets
+     body padding-left to clear its strip, which replaced a body's own gutter and
+     put the text flush against the rail (owner, 2026-10-05). No tag names in
+     this comment: the rail injector finds the page's first body and main tags
+     by text. */
+  main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.5rem 4rem; }
+  a { color: var(--link); }
+  a:focus-visible { outline: 3px solid var(--link); outline-offset: 2px; }
+  h1, h2, h3 { line-height: 1.25; }
+
+  table { display: block; box-sizing: border-box; width: max-content; min-width: 0; max-width: 100%; overflow-x: auto; margin: 1.5rem 0; border-collapse: collapse;
+    background: #fff; color: #2d3748; border: 1px solid #14213d; border-radius: 6px; box-shadow: 0 1px 4px rgba(20, 33, 61, .18); font-size: .92em; }
+  th, td { border: 1px solid #c9cfd8; padding: .4rem .65rem; text-align: left; vertical-align: top; background: #fff; color: #2d3748; }
+  thead th { background: #14213d; color: #fff; font-weight: 600; border-color: #14213d; }
+  tbody tr:nth-child(even) > td { background: #f3f4f6; }
+  table a { color: #0b5cad; }
+  table code { color: inherit; background: none; padding: 0; }
+  /* The card is white in both modes, so its cells are too: a dark theme's own
+     "th, td" fill (just-the-docs dark: #302d36) put ink on ink, and its
+     "table { min-width: 100% }" stretched the card past its rows into a white
+     strip (owner, 2026-11-08: "light mode hard to read", "and dark mode",
+     "ugly white padding on right"). */
+  /* Tables sit at the start of the reading column, never centred or pushed past it ("tables should be left aligned",
+     2026-11-02); a table wider than the column scrolls inside it. */
+  :target, main [id] { scroll-margin-top: 1rem; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; }
+  dfn.defterm { font-style: italic; font-weight: inherit; }
+  .cite { color: var(--muted); }
+  .fa-blk:empty { min-height: 3rem; }
+  .fa-chap:not([data-filled]) { padding: .25rem 0 1rem; }
+  .fa-chap-open { font: inherit; font-size: .85rem; cursor: pointer; }
+  .fa-blk:not([data-filled]):empty::before { content: "Loading…"; display: block; padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-blk-lost { padding: .75rem 0; color: var(--muted); font-size: .9rem; }
+  .fa-one-page { font-size: .85rem; color: var(--muted); }
+  .fa-downloads { font-size: .9rem; color: var(--muted); }
+
+  .fa-contents { border: 1px solid rgba(127,127,127,.35); border-radius: 10px; padding: .75rem 1.25rem; margin: 1rem 0 1.5rem; background: rgba(127,127,127,.06); box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+  .fa-contents .fa-contents-title { margin: .25rem 0 .5rem; }
+  /* Condensed, and no list numbers on the left (owner, 2026-11-29: "can
+     condense TOC card. dont need numbers there on lhs"); nested rows indent
+     as the rail's do ("same layout on LHS navbar and TOC card"). */
+  .fa-contents ol { list-style: none; margin: 0 0 .35rem; padding-inline-start: 0; line-height: 1.3; }
+  /* The rule above drops the browser's markers, but on the themed page
+     just-the-docs numbers every ordered-list item itself, with
+     ".main-content ol > li::before { content: counter(step-counter) }" (and
+     lower-alpha one level down). That rule outranks a bare ".fa-contents li",
+     so the card still showed "1", "a", "b" — drawn over the disclosure
+     triangles of the expandable rows (owner, 2026-11-30: "it shows both the
+     opening closing triangles as well as a b ... overlaid on top of each
+     other"; 2026-12-01: "done need #s and letters"). The card carries its own
+     numbers in the titles (I.1.1 …), so the theme's counters go, everywhere
+     in it (qou bean qou-tocm). Scoped, the selector reads
+     ".fa-doc .fa-contents ol > li::before", which outranks the theme's. */
+  .fa-contents ol > li::before { content: none; display: none; }
+  .fa-contents ol > li { counter-increment: none; }
+  /* The triangle of a top-level row sits outside its text, so the top list
+     keeps room for it inside the card's border instead of drawing it over the
+     edge. */
+  .fa-contents details.fa-contents-card > ol { padding-inline-start: 1rem; }
+  .fa-contents ol ol { margin: .1rem 0; padding-inline-start: 1rem; font-size: .92em; }
+  .fa-contents li { margin: .05rem 0; }
+  .fa-contents summary { cursor: pointer; }
+  .fa-contents summary.fa-contents-title { margin: .25rem 0 .5rem; }
+  .fa-contents details:not([open]) > summary.fa-contents-title { margin-bottom: .25rem; }
+  .fa-contents details.fa-contents-sub > summary { list-style-position: outside; }
+  .fa-contents details.fa-contents-sub > ol { margin-top: .15rem; }
+  /* A figure's drawing centred, its title under it centred at no more than
+     67% of the column (owner, 2026-11-17; figure-numbers.ts moves the title). */
+  .fa-numbered { margin: .75em 0; }
+  .fa-numbered > p { max-width: 67%; margin: .2em auto; text-align: center; }
+  .fa-numbered > p:has(> img), .fa-numbered > p:has(> svg), .fa-numbered > p:has(> object) { max-width: none; }
+  .fa-numbered > p img, .fa-numbered > p object { margin-inline: auto; }
+  .fa-numbered-table > p { max-width: none; margin-inline: 0; text-align: start; }
+  @media (max-width: 49.99rem) { .fa-numbered > p { max-width: none; } }
+  .fa-live-figure, .fa-live-figure img { display: block; max-width: 100%; height: auto; }
+  .fa-live-figure-note { display: block; font-size: .85rem; color: var(--muted); }
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<style>
+  /* A typeset book, not a web page (owner, 2026-11-28: "much more like a math
+     book with chrome than a website"): the text face is the math face
+     (KaTeX_Main is Computer Modern) at the same size, justified and
+     hyphenated; the title centred in roman, chapters in centred small capitals,
+     sections in bold; tables ruled as booktabs; citations and links in the
+     text's own ink. The column keeps the screen's width (owner, same day: "not
+     narrow width content"). body is the page's own body here and the document
+     wrapper on a themed page (scope-css.ts), so the face never reaches the
+     theme's chrome. Before the block rules below, which win inside a block. */
+  body { font-family: KaTeX_Main, "Latin Modern Roman", "CMU Serif", "STIX Two Text", Cambria, "Times New Roman", serif; font-size: 1.125rem; line-height: 1.5; font-kerning: normal; font-variant-ligatures: common-ligatures; }
+  .katex { font-size: 1em; }
+  main { max-width: none; padding-inline: clamp(1rem, 4vw, 4.5rem); }
+  p, li { text-align: justify; hyphens: auto; }
+  h1, h2, h3, h4, h5, h6 { font-family: inherit; color: inherit; letter-spacing: 0; text-transform: none; line-height: 1.25; }
+  h1 { text-align: center; font-size: 1.85em; font-weight: 400; margin: 1.5em 0 .5em; }
+  h2 { font-size: 1.4em; font-weight: 400; font-variant: small-caps; text-align: center; margin: 3em 0 1.25em; }
+  h3 { font-size: 1.1em; font-weight: 700; margin: 2em 0 .75em; }
+  /* A Part opens like a book's part page: a rule, the number spaced out above, the title larger than a chapter's. */
+  h2.fa-part { font-size: 1.9em; font-variant: normal; margin: 4.5rem 0 2.5rem; padding-top: 2.5rem; border-top: 1px solid rgba(128, 128, 128, .45); }
+  h2.fa-part .fa-part-num { display: block; font-size: .5em; letter-spacing: .25em; text-transform: uppercase; margin-bottom: .4em; opacity: .75; }
+  .fa-num { margin-inline-end: .4em; font-variant-numeric: lining-nums; }
+  /* !important only to beat the theme's own (just-the-docs sets h4-h6 at 11-12px !important). */
+  h4, h5, h6 { font-size: 1em !important; font-weight: 700; margin: 1.5em 0 .5em; }
+  .fa-front { text-align: center; margin: 0 0 2rem; }
+  .fa-authors { font-size: .9em; font-variant: small-caps; letter-spacing: .02em; margin: .25em 0; text-align: center; }
+  .fa-date { font-size: .85em; margin: .25em 0; text-align: center; }
+  .fa-abstract { margin: 1.75rem clamp(0rem, 6%, 4rem) 0; font-size: .92em; text-align: start; }
+  .fa-abstract .fa-abstract-title { font-size: 1em; font-weight: 700; font-variant: small-caps; text-align: center; margin: 0 0 .4em; }
+  /* The title, badges, downloads, authors and date left, the contents card
+     right; the abstract under both at full width; one column when narrow. */
+  .fa-front-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(14rem, 20rem); gap: 1.5rem; align-items: start; margin: 0 0 1.5rem; }
+  .fa-front-grid .fa-front { margin-bottom: 0; }
+  .fa-front-grid .fa-front-main > h1:first-child { margin-top: .5em; }
+  .fa-front-grid .fa-contents { margin: 1rem 0 0; }
+  .fa-front-grid + .fa-abstract { margin-inline: 0; }
+  @media (max-width: 52rem) { .fa-front-grid { grid-template-columns: minmax(0, 1fr); } .fa-front-grid .fa-contents { margin-top: 0; } }
+  a.fa-block-kind, .fa-block-kind { color: inherit; text-decoration: none; font-family: inherit; }
+  .cite, .cite a { color: inherit; opacity: 1; }
+  :is(p, li) a:not(.fa-block-kind, .ba-edit, .ba-suggest, .ba-feedback) { color: inherit; text-decoration: underline dotted; text-decoration-thickness: 1px; text-underline-offset: .15em; }
+  :is(p, li) a:not(.fa-block-kind):hover { color: var(--link, #2c84fa); }
+  .fa-block-proof > :last-child::after { content: "\220E"; float: right; margin-inline-start: 1em; }
+  .fa-downloads, .fa-one-page, .fa-translation-badges, .fa-chap-open, .fa-lang-switch { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: .8rem; text-align: center; }
+  .fa-translation-badges { display: flex; justify-content: center; flex-wrap: wrap; gap: .25rem; }
+  table { background: none; color: inherit; border: 0; border-top: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; border-radius: 0; box-shadow: none; font-size: .95em; }
+  th, td { background: none; color: inherit; border: 0; padding: .3rem .75rem; }
+  thead th { background: none; color: inherit; font-weight: 700; border: 0; border-bottom: .75px solid currentColor; }
+  tbody tr:nth-child(even) > td { background: none; }
+  table a { color: inherit; }
+  .fa-block-theorem, .fa-block-proposition, .fa-block-lemma, .fa-block-corollary, .fa-block-conjecture, .fa-block-claim, .fa-block-axiom, .fa-block-hypothesis, .fa-block-definition, .fa-block-proof, .fa-block-remark, .fa-block-example, .fa-block-notation, .fa-block-construction { background: none; border: 0; border-radius: 0; padding: 0; margin: 1em 0; min-width: 0; overflow-wrap: anywhere; }
+  .fa-block-theorem p, .fa-block-theorem li, .fa-block-proposition p, .fa-block-proposition li, .fa-block-lemma p, .fa-block-lemma li, .fa-block-corollary p, .fa-block-corollary li, .fa-block-conjecture p, .fa-block-conjecture li, .fa-block-claim p, .fa-block-claim li, .fa-block-axiom p, .fa-block-axiom li, .fa-block-hypothesis p, .fa-block-hypothesis li { font-style: italic; }
+  .fa-block-theorem :is(strong, .fa-block-kind, a, code, .katex), .fa-block-proposition :is(strong, .fa-block-kind, a, code, .katex), .fa-block-lemma :is(strong, .fa-block-kind, a, code, .katex), .fa-block-corollary :is(strong, .fa-block-kind, a, code, .katex), .fa-block-conjecture :is(strong, .fa-block-kind, a, code, .katex), .fa-block-claim :is(strong, .fa-block-kind, a, code, .katex), .fa-block-axiom :is(strong, .fa-block-kind, a, code, .katex), .fa-block-hypothesis :is(strong, .fa-block-kind, a, code, .katex) { font-style: normal; }
+  .fa-block-theorem .fa-block-kind, .fa-block-proposition .fa-block-kind, .fa-block-lemma .fa-block-kind, .fa-block-corollary .fa-block-kind, .fa-block-conjecture .fa-block-kind, .fa-block-claim .fa-block-kind, .fa-block-axiom .fa-block-kind, .fa-block-hypothesis .fa-block-kind, .fa-block-definition .fa-block-kind, .fa-block-proof .fa-block-kind, .fa-block-remark .fa-block-kind, .fa-block-example .fa-block-kind, .fa-block-notation .fa-block-kind, .fa-block-construction .fa-block-kind { font-size: 1em; font-weight: 700; letter-spacing: 0; text-transform: none; opacity: 1; }
+  .fa-block-proof .fa-block-kind { font-weight: 400; font-style: italic; }
+  /* The title after "Remark" / "Theorem" is the block's note, set at the text's
+     weight as amsthm sets it; only the kind label is bold (owner, 2026-11-29:
+     "titles of remarks don't need to be bold"). */
+  .fa-block-theorem p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proposition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-lemma p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-corollary p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-conjecture p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-claim p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-axiom p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-hypothesis p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-definition p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-proof p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-remark p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-example p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-notation p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type, .fa-block-construction p:has(> .fa-block-kind) > .fa-block-kind ~ strong:first-of-type { font-weight: 400; }
+  /* A heading inside a block is a run-in subheading of that block, not a section:
+     it must not inherit h2's centred small caps, which made a remark's subheading
+     read as a new chapter (owner, 2026-11-29: "random centering of text"). */
+  .fa-block :is(h1, h2, h3, h4, h5, h6) { font-size: 1em; font-weight: 600; font-style: normal; font-variant: normal; text-align: start; text-transform: none; letter-spacing: 0; margin: .8em 0 .2em; line-height: inherit; }
+  .fa-block .katex-display { overflow-x: auto; overflow-y: hidden; max-width: 100%; text-align: center; }
+  .fa-block pre { overflow-x: auto; max-width: 100%; }
+  .fa-tex { margin: .75em 0; text-align: center; overflow-x: auto; max-width: 100%; }
+  .fa-tex-svg { zoom: 1.4; max-width: calc(100% / 1.4); height: auto; } /* dvisvgm draws at 10pt; the page sets ~16px type */
+  .fa-tex .tex-ph { text-align: start; }
+</style>
+<script>
+addEventListener("DOMContentLoaded", () => {
+  // Rendered as each equation nears the viewport, not all at once: a paper
+  // page can hold ~80,000 equations, and rendering them up front measured 78 s
+  // before the page was usable (qou, 2026-10-05).
+  const macros = {"\\bigbowtie":"\\bowtie","\\smallmatrix":"\\begin{smallmatrix}","\\qed":"\\square"};
+  const render = (el) => {
+    const display = el.classList.contains("math-display");
+    const out = document.createElement(display ? "div" : "span");
+    try { katex.render(el.textContent, out, { throwOnError: false, displayMode: display, macros }); }
+    catch { return; }
+    const host = display && el.parentElement && el.parentElement.tagName === "PRE" ? el.parentElement : el;
+    host.replaceWith(out);
+  };
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) { io.unobserve(e.target); render(e.target); }
+  }, { rootMargin: "1500px 0px" });
+  // Blocks a lazy page loads later call this on what they add (bean v433).
+  window.faMathObserve = (root) => { for (const el of root.querySelectorAll("code.math-inline, code.math-display")) io.observe(el); };
+  window.faMathObserve(document);
+});
+</script><link rel="alternate" hreflang="en" href="../../en/mathlib-order/index.html">
+<link rel="alternate" hreflang="ar" href="../../ar/mathlib-order/index.html">
+<link rel="alternate" hreflang="es" href="../../es/mathlib-order/index.html">
+<link rel="alternate" hreflang="fr" href="../../fr/mathlib-order/index.html">
+<link rel="alternate" hreflang="ru" href="../../ru/mathlib-order/index.html">
+<link rel="alternate" hreflang="zh" href="../../zh/mathlib-order/index.html">
+<link rel="alternate" hreflang="x-default" href="../../en/mathlib-order/index.html">
+<style>
+  .fa-lang-switch ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .75rem; padding: 0; margin: .25rem 0 1rem; font-size: .9rem; }
+  .fa-lang-switch a[aria-current="page"] { font-weight: 600; text-decoration: none; }
+  .fa-untranslated { border-inline-start: 3px solid var(--muted, #888); padding-inline-start: .75rem; }
+  .fa-untranslated-mark, .fa-translation-status { font-size: .85rem; color: var(--muted, #666); font-style: italic; }
+</style>
+
+<link rel="stylesheet" href="../../assets/css/navbar.css"><script src="../../assets/navbar/rail-1rdr8gmii6c.js" defer></script><script src="../../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../../assets/page-layout.css" data-fa-page-layout><script src="../../assets/page-layout.js" defer data-fa-page-layout></script><script src="../../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../../assets/css/docs-ui.css" data-fa-platform-ui><script src="../../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content="../.."></head>
+<body><div data-fa-staging-banner lang="en" dir="ltr" style="background:#4F6F52;color:#fff;padding:8px 16px;font-size:14px;text-align:center;position:fixed;top:0;left:0;right:0;box-sizing:border-box;z-index:2147483001;font-family:var(--fa-font-sans,system-ui,sans-serif)">🔀 <b>FEATURE BRANCH</b> <span data-fa-staging-detail>— loading build details…</span></div><style>:root{--fa-staging-offset:0px}body{margin:0}.side-bar,.fa-nav{top:var(--fa-staging-offset,0px)!important}html{padding-top:var(--fa-staging-offset,0px)}</style><script>(function(){
+var b=document.querySelector('[data-fa-staging-banner]'),d=document.querySelector('[data-fa-staging-detail]');
+if(b)document.documentElement.style.setProperty('--fa-staging-offset',b.getBoundingClientRect().height+'px');
+var m=location.pathname.match(/^(.*\/(?:branches|STAGING)\/[^/]+\/)/);
+if(!m){if(d)d.textContent='\u2014 build details unavailable (not served from a preview path)';return;}
+var s=document.createElement('script');s.src=m[1]+'staging-banner.js';
+s.onerror=function(){if(d)d.textContent='\u2014 build details unavailable';};
+(document.head||document.documentElement).appendChild(s);
+})();</script><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="../..">{"data":"rail-1rdr8gmii6c"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../../">mathlib4</a><span class="fa-page-bar-doc"><span aria-hidden="true">: </span>Order</span><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+
+<script>if (location.hash.length > 1) document.documentElement.setAttribute("data-fa-open", "");</script>
+<style>
+html[data-fa-open] .fa-blk:not([data-filled]), html[data-fa-open] .fa-blk[data-fold] { min-height: 0; }
+html[data-fa-open] .fa-blk[data-below]:not([data-filled]) { min-height: 3rem; }
+html[data-fa-open] .fa-blk:not([data-below])::before { content: none; }
+html[data-fa-open] p:has(+ .fa-blk:not([data-filled])) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .block-actions,
+html[data-fa-open] p:has(+ .fa-blk[data-fold]) > .pc-note { display: none; }
+.fa-unfold { font: inherit; font-size: .85rem; margin: .2rem 0 .8rem; padding: .35rem .8rem; border-radius: .4rem; cursor: pointer; }
+</style>
+<p class="fa-one-page">The text loads as you read. <a href="index.hydrated.html">The whole document on one page.</a></p>
+<noscript><p><a href="index.hydrated.html">Read the whole document on one page.</a></p></noscript>
+<div class="fa-front-grid">
+<div class="fa-front-main">
+<h1>Order</h1>
+<nav class="fa-lang-switch" aria-label="Language"><ul><li><a href="../../en/mathlib-order/index.html" hreflang="en" lang="en">English</a></li><li><a href="../../ar/mathlib-order/index.html" hreflang="ar" lang="ar">العربية</a></li><li><a href="../../es/mathlib-order/index.html" hreflang="es" lang="es" aria-current="page">Español</a></li><li><a href="../../fr/mathlib-order/index.html" hreflang="fr" lang="fr">français</a></li><li><a href="../../ru/mathlib-order/index.html" hreflang="ru" lang="ru">Русский</a></li><li><a href="../../zh/mathlib-order/index.html" hreflang="zh" lang="zh">中文</a></li></ul></nav>
+<p class="fa-translation-status" lang="en" dir="ltr">Unofficial translation: 81 of 205 blocks translated. Text not yet translated is shown in the source language, marked (untranslated).</p>
+<div class="fa-front">
+<p class="fa-authors">The mathlib Community</p>
+<p class="fa-date">2026-12-05 <span class="fa-date-commit">(commit <a href="https://github.com/litlfred/mathlib4/commit/1fe09c2b02d44c43163b0e47514f830d9f7702d9"><code>1fe09c2b02</code></a>)</span></p>
+</div>
+</div>
+<div class="fa-front-side">
+<nav class="fa-contents" aria-label="Contents">
+<details class="fa-contents-card" open>
+<summary class="fa-contents-title"><strong>Contents</strong></summary>
+<ol><li><details class="fa-contents-sub"><summary><a href="#chap:front-matter"><span class="fa-num">1</span> Preliminares</a></summary><ol><li><a href="#sec:order-abstract"><span class="fa-num">1.1</span> Abstract</a></li><li><a href="#sec:introduction"><span class="fa-num">1.2</span> Introducción</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:01-preorders-and-partial-orders"><span class="fa-num">2</span> Preorders and partial orders</a></summary><ol><li><a href="#sec:01-preorders-and-partial-orders-overview"><span class="fa-num">2.1</span> Overview</a></li><li><a href="#sec:01-preorders-and-partial-orders-hierarchy"><span class="fa-num">2.2</span> The hierarchy of order classes</a></li><li><a href="#sec:01-preorders-and-partial-orders-constructions"><span class="fa-num">2.3</span> Duals, products, sums and order types</a></li><li><a href="#sec:01-preorders-and-partial-orders-modules"><span class="fa-num">2.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:02-monotone-maps-order-embeddings-and-isomorphisms"><span class="fa-num">3</span> Monotone maps, order embeddings and isomorphisms</a></summary><ol><li><a href="#sec:02-monotone-maps-order-embeddings-and-isomorphisms-overview"><span class="fa-num">3.1</span> Overview</a></li><li><a href="#sec:02-monotone-maps-order-embeddings-and-isomorphisms-morphisms"><span class="fa-num">3.2</span> Order homomorphisms and isomorphisms</a></li><li><a href="#sec:02-monotone-maps-order-embeddings-and-isomorphisms-monotone"><span class="fa-num">3.3</span> Monotone functions</a></li><li><a href="#sec:02-monotone-maps-order-embeddings-and-isomorphisms-modules"><span class="fa-num">3.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:03-bounds-maxima-and-minima"><span class="fa-num">4</span> Bounds, maxima and minima</a></summary><ol><li><a href="#sec:03-bounds-maxima-and-minima-overview"><span class="fa-num">4.1</span> Overview</a></li><li><a href="#sec:03-bounds-maxima-and-minima-bounds"><span class="fa-num">4.2</span> Bounds, suprema, maxima and minima</a></li><li><a href="#sec:03-bounds-maxima-and-minima-directed"><span class="fa-num">4.3</span> Directed and cofinal sets</a></li><li><a href="#sec:03-bounds-maxima-and-minima-modules"><span class="fa-num">4.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:04-intervals"><span class="fa-num">5</span> Intervals</a></summary><ol><li><a href="#sec:04-intervals-overview"><span class="fa-num">5.1</span> Overview</a></li><li><a href="#sec:04-intervals-set-intervals"><span class="fa-num">5.2</span> Intervals as sets</a></li><li><a href="#sec:04-intervals-finite-intervals"><span class="fa-num">5.3</span> Locally finite orders</a></li><li><a href="#sec:04-intervals-upper-lower"><span class="fa-num">5.4</span> Upper and lower sets</a></li><li><a href="#sec:04-intervals-modules"><span class="fa-num">5.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:05-well-founded-orders-and-well-orders"><span class="fa-num">6</span> Well-founded orders and well-orders</a></summary><ol><li><a href="#sec:05-well-founded-orders-and-well-orders-overview"><span class="fa-num">6.1</span> Overview</a></li><li><a href="#sec:05-well-founded-orders-and-well-orders-well-founded"><span class="fa-num">6.2</span> Well-founded orders and well-orders</a></li><li><a href="#sec:05-well-founded-orders-and-well-orders-succ-pred"><span class="fa-num">6.3</span> Successors, covers, grading and dimension</a></li><li><a href="#sec:05-well-founded-orders-and-well-orders-modules"><span class="fa-num">6.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:06-zorn-s-lemma-and-the-axiom-of-choice"><span class="fa-num">7</span> Zorn's lemma and the axiom of choice</a></summary><ol><li><a href="#sec:06-zorn-s-lemma-and-the-axiom-of-choice-overview"><span class="fa-num">7.1</span> Overview</a></li><li><a href="#sec:06-zorn-s-lemma-and-the-axiom-of-choice-choice"><span class="fa-num">7.2</span> Zorn’s lemma and its equivalents</a></li><li><a href="#sec:06-zorn-s-lemma-and-the-axiom-of-choice-modules"><span class="fa-num">7.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:07-lattices-and-semilattices"><span class="fa-num">8</span> Lattices and semilattices</a></summary><ol><li><a href="#sec:07-lattices-and-semilattices-overview"><span class="fa-num">8.1</span> Overview</a></li><li><a href="#sec:07-lattices-and-semilattices-lattices"><span class="fa-num">8.2</span> Lattices and their elements</a></li><li><a href="#sec:07-lattices-and-semilattices-extensions"><span class="fa-num">8.3</span> Linear extensions and composition series</a></li><li><a href="#sec:07-lattices-and-semilattices-partitions"><span class="fa-num">8.4</span> Equivalence relations and partitions</a></li><li><a href="#sec:07-lattices-and-semilattices-modules"><span class="fa-num">8.5</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:08-complete-lattices"><span class="fa-num">9</span> Complete lattices</a></summary><ol><li><a href="#sec:08-complete-lattices-overview"><span class="fa-num">9.1</span> Overview</a></li><li><a href="#sec:08-complete-lattices-complete"><span class="fa-num">9.2</span> Complete and conditionally complete lattices</a></li><li><a href="#sec:08-complete-lattices-fixed-points"><span class="fa-num">9.3</span> Fixed points, Galois connections and closure</a></li><li><a href="#sec:08-complete-lattices-modules"><span class="fa-num">9.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:09-boolean-and-heyting-algebras"><span class="fa-num">10</span> Boolean and Heyting algebras</a></summary><ol><li><a href="#sec:09-boolean-and-heyting-algebras-overview"><span class="fa-num">10.1</span> Overview</a></li><li><a href="#sec:09-boolean-and-heyting-algebras-boolean"><span class="fa-num">10.2</span> Boolean algebras and Birkhoff duality</a></li><li><a href="#sec:09-boolean-and-heyting-algebras-heyting"><span class="fa-num">10.3</span> Heyting algebras</a></li><li><a href="#sec:09-boolean-and-heyting-algebras-modules"><span class="fa-num">10.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:10-ideals-and-filters"><span class="fa-num">11</span> Ideals and filters</a></summary><ol><li><a href="#sec:10-ideals-and-filters-overview"><span class="fa-num">11.1</span> Overview</a></li><li><a href="#sec:10-ideals-and-filters-filters"><span class="fa-num">11.2</span> Filters and limits</a></li><li><a href="#sec:10-ideals-and-filters-ideals"><span class="fa-num">11.3</span> Order ideals, prime ideals and related constructions</a></li><li><a href="#sec:10-ideals-and-filters-modules"><span class="fa-num">11.4</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:11-the-category-of-ordered-sets"><span class="fa-num">12</span> The category of ordered sets</a></summary><ol><li><a href="#sec:11-the-category-of-ordered-sets-overview"><span class="fa-num">12.1</span> Overview</a></li><li><a href="#sec:11-the-category-of-ordered-sets-categories"><span class="fa-num">12.2</span> Categories of ordered structures</a></li><li><a href="#sec:11-the-category-of-ordered-sets-modules"><span class="fa-num">12.3</span> Modules</a></li></ol></details></li><li><details class="fa-contents-sub"><summary><a href="#chap:order-back-matter"><span class="fa-num">13</span> Open problems and references</a></summary><ol><li><a href="#sec:order-open-problems"><span class="fa-num">13.1</span> Open problems</a></li><li><a href="#sec:order-references"><span class="fa-num">13.2</span> References</a></li></ol></details></li></ol>
+</details>
+</nav>
+</div>
+</div>
+
+<p><a id="chap:front-matter"></a></p>
+<h2><span class="fa-num">1</span> Preliminares</h2>
+<p><a id="sec:order-abstract"></a></p>
+<h3><span class="fa-num">1.1</span> Abstract</h3>
+<p><a id="prose:order-abstract"></a></p>
+<div class="fa-blk" data-blk="prose:order-abstract"></div>
+<p><a id="sec:introduction"></a></p>
+<h3><span class="fa-num">1.2</span> Introducción</h3>
+<p><a id="prose:introduction"></a></p>
+<div class="fa-blk" data-blk="prose:introduction"></div>
+<p><a id="chap:01-preorders-and-partial-orders"></a></p>
+<h2><span class="fa-num">2</span> Preorders and partial orders</h2>
+<p><a id="sec:01-preorders-and-partial-orders-overview"></a></p>
+<h3><span class="fa-num">2.1</span> Overview</h3>
+<p><a id="prose:01-preorders-and-partial-orders-overview"></a></p>
+<div class="fa-blk" data-blk="prose:01-preorders-and-partial-orders-overview"></div>
+<p><a id="sec:01-preorders-and-partial-orders-hierarchy"></a></p>
+<h3><span class="fa-num">2.2</span> The hierarchy of order classes</h3>
+<p><a id="prose:01-preorders-and-partial-orders-nar-hierarchy-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-preorders-and-partial-orders-nar-hierarchy-1"></div>
+<p><a id="def:partial-order"></a></p>
+<div class="fa-blk" data-blk="def:partial-order"></div>
+<p><a id="prose:01-preorders-and-partial-orders-nar-hierarchy-2"></a></p>
+<div class="fa-blk" data-blk="prose:01-preorders-and-partial-orders-nar-hierarchy-2"></div>
+<p><a id="thm:antisymmetrization"></a></p>
+<div class="fa-blk" data-blk="thm:antisymmetrization"></div>
+<p><a id="prf:antisymmetrization"></a></p>
+<div class="fa-blk" data-blk="prf:antisymmetrization"></div>
+<p><a id="prose:01-preorders-and-partial-orders-nar-hierarchy-3"></a></p>
+<div class="fa-blk" data-blk="prose:01-preorders-and-partial-orders-nar-hierarchy-3"></div>
+<p><a id="ex:divisibility"></a></p>
+<div class="fa-blk" data-blk="ex:divisibility"></div>
+<p><a id="prose:01-preorders-and-partial-orders-nar-hierarchy-4"></a></p>
+<div class="fa-blk" data-blk="prose:01-preorders-and-partial-orders-nar-hierarchy-4"></div>
+<p><a id="ex:lex"></a></p>
+<div class="fa-blk" data-blk="ex:lex"></div>
+<p><a id="prose:01-preorders-and-partial-orders-nar-hierarchy-5"></a></p>
+<div class="fa-blk" data-blk="prose:01-preorders-and-partial-orders-nar-hierarchy-5"></div>
+<p><a id="prose:01-preorders-and-partial-orders-guide-hierarchy"></a></p>
+<div class="fa-blk" data-blk="prose:01-preorders-and-partial-orders-guide-hierarchy"></div>
+<p><a id="sec:01-preorders-and-partial-orders-constructions"></a></p>
+<h3><span class="fa-num">2.3</span> Duals, products, sums and order types</h3>
+<p><a id="prose:01-preorders-and-partial-orders-nar-constructions-1"></a></p>
+<div class="fa-blk" data-blk="prose:01-preorders-and-partial-orders-nar-constructions-1"></div>
+<p><a id="prose:01-preorders-and-partial-orders-guide-constructions"></a></p>
+<div class="fa-blk" data-blk="prose:01-preorders-and-partial-orders-guide-constructions"></div>
+<p><a id="sec:01-preorders-and-partial-orders-modules"></a></p>
+<h3><span class="fa-num">2.4</span> Modules</h3>
+<p><a id="prose:01-preorders-and-partial-orders-modules"></a></p>
+<div class="fa-blk" data-blk="prose:01-preorders-and-partial-orders-modules"></div>
+<p><a id="chap:02-monotone-maps-order-embeddings-and-isomorphisms"></a></p>
+<h2><span class="fa-num">3</span> Monotone maps, order embeddings and isomorphisms</h2>
+<p><a id="sec:02-monotone-maps-order-embeddings-and-isomorphisms-overview"></a></p>
+<h3><span class="fa-num">3.1</span> Overview</h3>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-overview"></a></p>
+<div class="fa-blk" data-blk="prose:02-monotone-maps-order-embeddings-and-isomorphisms-overview"></div>
+<p><a id="sec:02-monotone-maps-order-embeddings-and-isomorphisms-morphisms"></a></p>
+<h3><span class="fa-num">3.2</span> Order homomorphisms and isomorphisms</h3>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-1"></div>
+<p><a id="thm:monotone-subsequence"></a></p>
+<div class="fa-blk" data-blk="thm:monotone-subsequence"></div>
+<p><a id="prf:monotone-subsequence"></a></p>
+<div class="fa-blk" data-blk="prf:monotone-subsequence"></div>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-2"></div>
+<p><a id="ex:bolzano"></a></p>
+<div class="fa-blk" data-blk="ex:bolzano"></div>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-3"></div>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-guide-morphisms"></a></p>
+<div class="fa-blk" data-blk="prose:02-monotone-maps-order-embeddings-and-isomorphisms-guide-morphisms"></div>
+<p><a id="sec:02-monotone-maps-order-embeddings-and-isomorphisms-monotone"></a></p>
+<h3><span class="fa-num">3.3</span> Monotone functions</h3>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-1"></a></p>
+<div class="fa-blk" data-blk="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-1"></div>
+<p><a id="def:monotone"></a></p>
+<div class="fa-blk" data-blk="def:monotone"></div>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-2"></a></p>
+<div class="fa-blk" data-blk="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-2"></div>
+<p><a id="ex:order-iso"></a></p>
+<div class="fa-blk" data-blk="ex:order-iso"></div>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-3"></a></p>
+<div class="fa-blk" data-blk="prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-3"></div>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-guide-monotone"></a></p>
+<div class="fa-blk" data-blk="prose:02-monotone-maps-order-embeddings-and-isomorphisms-guide-monotone"></div>
+<p><a id="sec:02-monotone-maps-order-embeddings-and-isomorphisms-modules"></a></p>
+<h3><span class="fa-num">3.4</span> Modules</h3>
+<p><a id="prose:02-monotone-maps-order-embeddings-and-isomorphisms-modules"></a></p>
+<div class="fa-blk" data-blk="prose:02-monotone-maps-order-embeddings-and-isomorphisms-modules"></div>
+<p><a id="chap:03-bounds-maxima-and-minima"></a></p>
+<h2><span class="fa-num">4</span> Bounds, maxima and minima</h2>
+<p><a id="sec:03-bounds-maxima-and-minima-overview"></a></p>
+<h3><span class="fa-num">4.1</span> Overview</h3>
+<p><a id="prose:03-bounds-maxima-and-minima-overview"></a></p>
+<div class="fa-blk" data-blk="prose:03-bounds-maxima-and-minima-overview"></div>
+<p><a id="sec:03-bounds-maxima-and-minima-bounds"></a></p>
+<h3><span class="fa-num">4.2</span> Bounds, suprema, maxima and minima</h3>
+<p><a id="prose:03-bounds-maxima-and-minima-nar-bounds-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-bounds-maxima-and-minima-nar-bounds-1"></div>
+<p><a id="thm:lub-unique"></a></p>
+<div class="fa-blk" data-blk="thm:lub-unique"></div>
+<p><a id="prf:lub-unique"></a></p>
+<div class="fa-blk" data-blk="prf:lub-unique"></div>
+<p><a id="prose:03-bounds-maxima-and-minima-nar-bounds-2"></a></p>
+<div class="fa-blk" data-blk="prose:03-bounds-maxima-and-minima-nar-bounds-2"></div>
+<p><a id="ex:sup-open-interval"></a></p>
+<div class="fa-blk" data-blk="ex:sup-open-interval"></div>
+<p><a id="prose:03-bounds-maxima-and-minima-nar-bounds-3"></a></p>
+<div class="fa-blk" data-blk="prose:03-bounds-maxima-and-minima-nar-bounds-3"></div>
+<p><a id="ex:maximal-not-greatest"></a></p>
+<div class="fa-blk" data-blk="ex:maximal-not-greatest"></div>
+<p><a id="prose:03-bounds-maxima-and-minima-nar-bounds-4"></a></p>
+<div class="fa-blk" data-blk="prose:03-bounds-maxima-and-minima-nar-bounds-4"></div>
+<p><a id="prose:03-bounds-maxima-and-minima-guide-bounds"></a></p>
+<div class="fa-blk" data-blk="prose:03-bounds-maxima-and-minima-guide-bounds"></div>
+<p><a id="sec:03-bounds-maxima-and-minima-directed"></a></p>
+<h3><span class="fa-num">4.3</span> Directed and cofinal sets</h3>
+<p><a id="prose:03-bounds-maxima-and-minima-nar-directed-1"></a></p>
+<div class="fa-blk" data-blk="prose:03-bounds-maxima-and-minima-nar-directed-1"></div>
+<p><a id="prose:03-bounds-maxima-and-minima-guide-directed"></a></p>
+<div class="fa-blk" data-blk="prose:03-bounds-maxima-and-minima-guide-directed"></div>
+<p><a id="sec:03-bounds-maxima-and-minima-modules"></a></p>
+<h3><span class="fa-num">4.4</span> Modules</h3>
+<p><a id="prose:03-bounds-maxima-and-minima-modules"></a></p>
+<div class="fa-blk" data-blk="prose:03-bounds-maxima-and-minima-modules"></div>
+<p><a id="chap:04-intervals"></a></p>
+<h2><span class="fa-num">5</span> Intervals</h2>
+<p><a id="sec:04-intervals-overview"></a></p>
+<h3><span class="fa-num">5.1</span> Overview</h3>
+<p><a id="prose:04-intervals-overview"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-overview"></div>
+<p><a id="sec:04-intervals-set-intervals"></a></p>
+<h3><span class="fa-num">5.2</span> Intervals as sets</h3>
+<p><a id="prose:04-intervals-nar-set-intervals-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-nar-set-intervals-1"></div>
+<p><a id="thm:icc-union"></a></p>
+<div class="fa-blk" data-blk="thm:icc-union"></div>
+<p><a id="prf:icc-union"></a></p>
+<div class="fa-blk" data-blk="prf:icc-union"></div>
+<p><a id="prose:04-intervals-nar-set-intervals-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-nar-set-intervals-2"></div>
+<p><a id="thm:ord-connected-inter"></a></p>
+<div class="fa-blk" data-blk="thm:ord-connected-inter"></div>
+<p><a id="prf:ord-connected-inter"></a></p>
+<div class="fa-blk" data-blk="prf:ord-connected-inter"></div>
+<p><a id="prose:04-intervals-nar-set-intervals-3"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-nar-set-intervals-3"></div>
+<p><a id="ex:intervals-reals"></a></p>
+<div class="fa-blk" data-blk="ex:intervals-reals"></div>
+<p><a id="prose:04-intervals-nar-set-intervals-4"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-nar-set-intervals-4"></div>
+<p><a id="prose:04-intervals-guide-set-intervals"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-guide-set-intervals"></div>
+<p><a id="sec:04-intervals-finite-intervals"></a></p>
+<h3><span class="fa-num">5.3</span> Locally finite orders</h3>
+<p><a id="prose:04-intervals-nar-finite-intervals-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-nar-finite-intervals-1"></div>
+<p><a id="thm:nat-card-icc"></a></p>
+<div class="fa-blk" data-blk="thm:nat-card-icc"></div>
+<p><a id="prf:nat-card-icc"></a></p>
+<div class="fa-blk" data-blk="prf:nat-card-icc"></div>
+<p><a id="prose:04-intervals-nar-finite-intervals-2"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-nar-finite-intervals-2"></div>
+<p><a id="prose:04-intervals-guide-finite-intervals"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-guide-finite-intervals"></div>
+<p><a id="sec:04-intervals-upper-lower"></a></p>
+<h3><span class="fa-num">5.4</span> Upper and lower sets</h3>
+<p><a id="prose:04-intervals-nar-upper-lower-1"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-nar-upper-lower-1"></div>
+<p><a id="prose:04-intervals-guide-upper-lower"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-guide-upper-lower"></div>
+<p><a id="sec:04-intervals-modules"></a></p>
+<h3><span class="fa-num">5.5</span> Modules</h3>
+<p><a id="prose:04-intervals-modules"></a></p>
+<div class="fa-blk" data-blk="prose:04-intervals-modules"></div>
+<p><a id="chap:05-well-founded-orders-and-well-orders"></a></p>
+<h2><span class="fa-num">6</span> Well-founded orders and well-orders</h2>
+<p><a id="sec:05-well-founded-orders-and-well-orders-overview"></a></p>
+<h3><span class="fa-num">6.1</span> Overview</h3>
+<p><a id="prose:05-well-founded-orders-and-well-orders-overview"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-overview"></div>
+<p><a id="sec:05-well-founded-orders-and-well-orders-well-founded"></a></p>
+<h3><span class="fa-num">6.2</span> Well-founded orders and well-orders</h3>
+<p><a id="prose:05-well-founded-orders-and-well-orders-nar-well-founded-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-nar-well-founded-1"></div>
+<p><a id="thm:wf-no-descending"></a></p>
+<div class="fa-blk" data-blk="thm:wf-no-descending"></div>
+<p><a id="prf:wf-no-descending"></a></p>
+<div class="fa-blk" data-blk="prf:wf-no-descending"></div>
+<p><a id="prose:05-well-founded-orders-and-well-orders-nar-well-founded-2"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-nar-well-founded-2"></div>
+<p><a id="ex:integers-not-wf"></a></p>
+<div class="fa-blk" data-blk="ex:integers-not-wf"></div>
+<p><a id="prose:05-well-founded-orders-and-well-orders-nar-well-founded-3"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-nar-well-founded-3"></div>
+<p><a id="thm:strict-mono-id-le"></a></p>
+<div class="fa-blk" data-blk="thm:strict-mono-id-le"></div>
+<p><a id="prf:strict-mono-id-le"></a></p>
+<div class="fa-blk" data-blk="prf:strict-mono-id-le"></div>
+<p><a id="prose:05-well-founded-orders-and-well-orders-nar-well-founded-4"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-nar-well-founded-4"></div>
+<p><a id="thm:well-order-comparison"></a></p>
+<div class="fa-blk" data-blk="thm:well-order-comparison"></div>
+<p><a id="prf:well-order-comparison"></a></p>
+<div class="fa-blk" data-blk="prf:well-order-comparison"></div>
+<p><a id="prose:05-well-founded-orders-and-well-orders-nar-well-founded-5"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-nar-well-founded-5"></div>
+<p><a id="thm:dickson"></a></p>
+<div class="fa-blk" data-blk="thm:dickson"></div>
+<p><a id="prf:dickson"></a></p>
+<div class="fa-blk" data-blk="prf:dickson"></div>
+<p><a id="prose:05-well-founded-orders-and-well-orders-nar-well-founded-6"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-nar-well-founded-6"></div>
+<p><a id="ex:dickson-lemma"></a></p>
+<div class="fa-blk" data-blk="ex:dickson-lemma"></div>
+<p><a id="prose:05-well-founded-orders-and-well-orders-nar-well-founded-7"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-nar-well-founded-7"></div>
+<p><a id="prose:05-well-founded-orders-and-well-orders-guide-well-founded"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-guide-well-founded"></div>
+<p><a id="sec:05-well-founded-orders-and-well-orders-succ-pred"></a></p>
+<h3><span class="fa-num">6.3</span> Successors, covers, grading and dimension</h3>
+<p><a id="prose:05-well-founded-orders-and-well-orders-nar-succ-pred-1"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-nar-succ-pred-1"></div>
+<p><a id="prose:05-well-founded-orders-and-well-orders-guide-succ-pred"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-guide-succ-pred"></div>
+<p><a id="sec:05-well-founded-orders-and-well-orders-modules"></a></p>
+<h3><span class="fa-num">6.4</span> Modules</h3>
+<p><a id="prose:05-well-founded-orders-and-well-orders-modules"></a></p>
+<div class="fa-blk" data-blk="prose:05-well-founded-orders-and-well-orders-modules"></div>
+<p><a id="chap:06-zorn-s-lemma-and-the-axiom-of-choice"></a></p>
+<h2><span class="fa-num">7</span> Zorn's lemma and the axiom of choice</h2>
+<p><a id="sec:06-zorn-s-lemma-and-the-axiom-of-choice-overview"></a></p>
+<h3><span class="fa-num">7.1</span> Overview</h3>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-overview"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-overview"></div>
+<p><a id="sec:06-zorn-s-lemma-and-the-axiom-of-choice-choice"></a></p>
+<h3><span class="fa-num">7.2</span> Zorn’s lemma and its equivalents</h3>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-1"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-1"></div>
+<p><a id="def:zorn"></a></p>
+<div class="fa-blk" data-blk="def:zorn"></div>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-2"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-2"></div>
+<p><a id="thm:hausdorff-maximal"></a></p>
+<div class="fa-blk" data-blk="thm:hausdorff-maximal"></div>
+<p><a id="prf:hausdorff-maximal"></a></p>
+<div class="fa-blk" data-blk="prf:hausdorff-maximal"></div>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-3"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-3"></div>
+<p><a id="thm:teichmuller-tukey"></a></p>
+<div class="fa-blk" data-blk="thm:teichmuller-tukey"></div>
+<p><a id="prf:teichmuller-tukey"></a></p>
+<div class="fa-blk" data-blk="prf:teichmuller-tukey"></div>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-4"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-4"></div>
+<p><a id="ex:zorn-basis"></a></p>
+<div class="fa-blk" data-blk="ex:zorn-basis"></div>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-5"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-5"></div>
+<p><a id="thm:bourbaki-witt"></a></p>
+<div class="fa-blk" data-blk="thm:bourbaki-witt"></div>
+<p><a id="prf:bourbaki-witt"></a></p>
+<div class="fa-blk" data-blk="prf:bourbaki-witt"></div>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-6"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-6"></div>
+<p><a id="thm:konig"></a></p>
+<div class="fa-blk" data-blk="thm:konig"></div>
+<p><a id="prf:konig"></a></p>
+<div class="fa-blk" data-blk="prf:konig"></div>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-7"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-7"></div>
+<p><a id="ex:konig-tree"></a></p>
+<div class="fa-blk" data-blk="ex:konig-tree"></div>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-8"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-8"></div>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-guide-choice"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-guide-choice"></div>
+<p><a id="sec:06-zorn-s-lemma-and-the-axiom-of-choice-modules"></a></p>
+<h3><span class="fa-num">7.3</span> Modules</h3>
+<p><a id="prose:06-zorn-s-lemma-and-the-axiom-of-choice-modules"></a></p>
+<div class="fa-blk" data-blk="prose:06-zorn-s-lemma-and-the-axiom-of-choice-modules"></div>
+<p><a id="chap:07-lattices-and-semilattices"></a></p>
+<h2><span class="fa-num">8</span> Lattices and semilattices</h2>
+<p><a id="sec:07-lattices-and-semilattices-overview"></a></p>
+<h3><span class="fa-num">8.1</span> Overview</h3>
+<p><a id="prose:07-lattices-and-semilattices-overview"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-overview"></div>
+<p><a id="sec:07-lattices-and-semilattices-lattices"></a></p>
+<h3><span class="fa-num">8.2</span> Lattices and their elements</h3>
+<p><a id="prose:07-lattices-and-semilattices-nar-lattices-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-nar-lattices-1"></div>
+<p><a id="def:lattice"></a></p>
+<div class="fa-blk" data-blk="def:lattice"></div>
+<p><a id="prose:07-lattices-and-semilattices-nar-lattices-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-nar-lattices-2"></div>
+<p><a id="thm:diamond"></a></p>
+<div class="fa-blk" data-blk="thm:diamond"></div>
+<p><a id="prf:diamond"></a></p>
+<div class="fa-blk" data-blk="prf:diamond"></div>
+<p><a id="prose:07-lattices-and-semilattices-nar-lattices-3"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-nar-lattices-3"></div>
+<p><a id="ex:n5-m3"></a></p>
+<div class="fa-blk" data-blk="ex:n5-m3"></div>
+<p><a id="prose:07-lattices-and-semilattices-nar-lattices-4"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-nar-lattices-4"></div>
+<p><a id="prose:07-lattices-and-semilattices-guide-lattices"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-guide-lattices"></div>
+<p><a id="sec:07-lattices-and-semilattices-extensions"></a></p>
+<h3><span class="fa-num">8.3</span> Linear extensions and composition series</h3>
+<p><a id="prose:07-lattices-and-semilattices-nar-extensions-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-nar-extensions-1"></div>
+<p><a id="thm:szpilrajn"></a></p>
+<div class="fa-blk" data-blk="thm:szpilrajn"></div>
+<p><a id="prf:szpilrajn"></a></p>
+<div class="fa-blk" data-blk="prf:szpilrajn"></div>
+<p><a id="prose:07-lattices-and-semilattices-nar-extensions-2"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-nar-extensions-2"></div>
+<p><a id="thm:jordan-holder"></a></p>
+<div class="fa-blk" data-blk="thm:jordan-holder"></div>
+<p><a id="prf:jordan-holder"></a></p>
+<div class="fa-blk" data-blk="prf:jordan-holder"></div>
+<p><a id="prose:07-lattices-and-semilattices-nar-extensions-3"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-nar-extensions-3"></div>
+<p><a id="ex:subgroup-lattice"></a></p>
+<div class="fa-blk" data-blk="ex:subgroup-lattice"></div>
+<p><a id="prose:07-lattices-and-semilattices-nar-extensions-4"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-nar-extensions-4"></div>
+<p><a id="prose:07-lattices-and-semilattices-guide-extensions"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-guide-extensions"></div>
+<p><a id="sec:07-lattices-and-semilattices-partitions"></a></p>
+<h3><span class="fa-num">8.4</span> Equivalence relations and partitions</h3>
+<p><a id="prose:07-lattices-and-semilattices-nar-partitions-1"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-nar-partitions-1"></div>
+<p><a id="prose:07-lattices-and-semilattices-guide-partitions"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-guide-partitions"></div>
+<p><a id="sec:07-lattices-and-semilattices-modules"></a></p>
+<h3><span class="fa-num">8.5</span> Modules</h3>
+<p><a id="prose:07-lattices-and-semilattices-modules"></a></p>
+<div class="fa-blk" data-blk="prose:07-lattices-and-semilattices-modules"></div>
+<p><a id="chap:08-complete-lattices"></a></p>
+<h2><span class="fa-num">9</span> Complete lattices</h2>
+<p><a id="sec:08-complete-lattices-overview"></a></p>
+<h3><span class="fa-num">9.1</span> Overview</h3>
+<p><a id="prose:08-complete-lattices-overview"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-overview"></div>
+<p><a id="sec:08-complete-lattices-complete"></a></p>
+<h3><span class="fa-num">9.2</span> Complete and conditionally complete lattices</h3>
+<p><a id="prose:08-complete-lattices-nar-complete-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-nar-complete-1"></div>
+<p><a id="def:complete-lattice"></a></p>
+<div class="fa-blk" data-blk="def:complete-lattice"></div>
+<p><a id="prose:08-complete-lattices-nar-complete-2"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-nar-complete-2"></div>
+<p><a id="thm:cantor-dense"></a></p>
+<div class="fa-blk" data-blk="thm:cantor-dense"></div>
+<p><a id="prf:cantor-dense"></a></p>
+<div class="fa-blk" data-blk="prf:cantor-dense"></div>
+<p><a id="prose:08-complete-lattices-nar-complete-3"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-nar-complete-3"></div>
+<p><a id="ex:rationals-dyadic"></a></p>
+<div class="fa-blk" data-blk="ex:rationals-dyadic"></div>
+<p><a id="prose:08-complete-lattices-nar-complete-4"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-nar-complete-4"></div>
+<p><a id="prose:08-complete-lattices-guide-complete"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-guide-complete"></div>
+<p><a id="sec:08-complete-lattices-fixed-points"></a></p>
+<h3><span class="fa-num">9.3</span> Fixed points, Galois connections and closure</h3>
+<p><a id="prose:08-complete-lattices-nar-fixed-points-1"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-nar-fixed-points-1"></div>
+<p><a id="thm:knaster-tarski"></a></p>
+<div class="fa-blk" data-blk="thm:knaster-tarski"></div>
+<p><a id="prf:knaster-tarski"></a></p>
+<div class="fa-blk" data-blk="prf:knaster-tarski"></div>
+<p><a id="prose:08-complete-lattices-nar-fixed-points-2"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-nar-fixed-points-2"></div>
+<p><a id="thm:kleene"></a></p>
+<div class="fa-blk" data-blk="thm:kleene"></div>
+<p><a id="prf:kleene"></a></p>
+<div class="fa-blk" data-blk="prf:kleene"></div>
+<p><a id="prose:08-complete-lattices-nar-fixed-points-3"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-nar-fixed-points-3"></div>
+<p><a id="ex:inductive-definition"></a></p>
+<div class="fa-blk" data-blk="ex:inductive-definition"></div>
+<p><a id="prose:08-complete-lattices-nar-fixed-points-4"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-nar-fixed-points-4"></div>
+<p><a id="thm:galois-sup"></a></p>
+<div class="fa-blk" data-blk="thm:galois-sup"></div>
+<p><a id="prf:galois-sup"></a></p>
+<div class="fa-blk" data-blk="prf:galois-sup"></div>
+<p><a id="prose:08-complete-lattices-nar-fixed-points-5"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-nar-fixed-points-5"></div>
+<p><a id="prose:08-complete-lattices-guide-fixed-points"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-guide-fixed-points"></div>
+<p><a id="sec:08-complete-lattices-modules"></a></p>
+<h3><span class="fa-num">9.4</span> Modules</h3>
+<p><a id="prose:08-complete-lattices-modules"></a></p>
+<div class="fa-blk" data-blk="prose:08-complete-lattices-modules"></div>
+<p><a id="chap:09-boolean-and-heyting-algebras"></a></p>
+<h2><span class="fa-num">10</span> Boolean and Heyting algebras</h2>
+<p><a id="sec:09-boolean-and-heyting-algebras-overview"></a></p>
+<h3><span class="fa-num">10.1</span> Overview</h3>
+<p><a id="prose:09-boolean-and-heyting-algebras-overview"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-overview"></div>
+<p><a id="sec:09-boolean-and-heyting-algebras-boolean"></a></p>
+<h3><span class="fa-num">10.2</span> Boolean algebras and Birkhoff duality</h3>
+<p><a id="prose:09-boolean-and-heyting-algebras-nar-boolean-1"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-nar-boolean-1"></div>
+<p><a id="def:boolean-algebra"></a></p>
+<div class="fa-blk" data-blk="def:boolean-algebra"></div>
+<p><a id="prose:09-boolean-and-heyting-algebras-nar-boolean-2"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-nar-boolean-2"></div>
+<p><a id="thm:birkhoff"></a></p>
+<div class="fa-blk" data-blk="thm:birkhoff"></div>
+<p><a id="prf:birkhoff"></a></p>
+<div class="fa-blk" data-blk="prf:birkhoff"></div>
+<p><a id="prose:09-boolean-and-heyting-algebras-nar-boolean-3"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-nar-boolean-3"></div>
+<p><a id="ex:finite-boolean"></a></p>
+<div class="fa-blk" data-blk="ex:finite-boolean"></div>
+<p><a id="prose:09-boolean-and-heyting-algebras-nar-boolean-4"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-nar-boolean-4"></div>
+<p><a id="thm:de-morgan"></a></p>
+<div class="fa-blk" data-blk="thm:de-morgan"></div>
+<p><a id="prf:de-morgan"></a></p>
+<div class="fa-blk" data-blk="prf:de-morgan"></div>
+<p><a id="prose:09-boolean-and-heyting-algebras-nar-boolean-5"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-nar-boolean-5"></div>
+<p><a id="prose:09-boolean-and-heyting-algebras-guide-boolean"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-guide-boolean"></div>
+<p><a id="sec:09-boolean-and-heyting-algebras-heyting"></a></p>
+<h3><span class="fa-num">10.3</span> Heyting algebras</h3>
+<p><a id="prose:09-boolean-and-heyting-algebras-nar-heyting-1"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-nar-heyting-1"></div>
+<p><a id="thm:heyting-adjunction"></a></p>
+<div class="fa-blk" data-blk="thm:heyting-adjunction"></div>
+<p><a id="prf:heyting-adjunction"></a></p>
+<div class="fa-blk" data-blk="prf:heyting-adjunction"></div>
+<p><a id="prose:09-boolean-and-heyting-algebras-nar-heyting-2"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-nar-heyting-2"></div>
+<p><a id="ex:open-sets"></a></p>
+<div class="fa-blk" data-blk="ex:open-sets"></div>
+<p><a id="prose:09-boolean-and-heyting-algebras-nar-heyting-3"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-nar-heyting-3"></div>
+<p><a id="prose:09-boolean-and-heyting-algebras-guide-heyting"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-guide-heyting"></div>
+<p><a id="sec:09-boolean-and-heyting-algebras-modules"></a></p>
+<h3><span class="fa-num">10.4</span> Modules</h3>
+<p><a id="prose:09-boolean-and-heyting-algebras-modules"></a></p>
+<div class="fa-blk" data-blk="prose:09-boolean-and-heyting-algebras-modules"></div>
+<p><a id="chap:10-ideals-and-filters"></a></p>
+<h2><span class="fa-num">11</span> Ideals and filters</h2>
+<p><a id="sec:10-ideals-and-filters-overview"></a></p>
+<h3><span class="fa-num">11.1</span> Overview</h3>
+<p><a id="prose:10-ideals-and-filters-overview"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-overview"></div>
+<p><a id="sec:10-ideals-and-filters-filters"></a></p>
+<h3><span class="fa-num">11.2</span> Filters and limits</h3>
+<p><a id="prose:10-ideals-and-filters-nar-filters-1"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-nar-filters-1"></div>
+<p><a id="def:filter"></a></p>
+<div class="fa-blk" data-blk="def:filter"></div>
+<p><a id="prose:10-ideals-and-filters-nar-filters-2"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-nar-filters-2"></div>
+<p><a id="ex:cofinite-filter"></a></p>
+<div class="fa-blk" data-blk="ex:cofinite-filter"></div>
+<p><a id="prose:10-ideals-and-filters-nar-filters-3"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-nar-filters-3"></div>
+<p><a id="thm:ultrafilter-exists"></a></p>
+<div class="fa-blk" data-blk="thm:ultrafilter-exists"></div>
+<p><a id="prf:ultrafilter-exists"></a></p>
+<div class="fa-blk" data-blk="prf:ultrafilter-exists"></div>
+<p><a id="prose:10-ideals-and-filters-nar-filters-4"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-nar-filters-4"></div>
+<p><a id="prose:10-ideals-and-filters-guide-filters"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-guide-filters"></div>
+<p><a id="sec:10-ideals-and-filters-ideals"></a></p>
+<h3><span class="fa-num">11.3</span> Order ideals, prime ideals and related constructions</h3>
+<p><a id="prose:10-ideals-and-filters-nar-ideals-1"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-nar-ideals-1"></div>
+<p><a id="thm:prime-separation"></a></p>
+<div class="fa-blk" data-blk="thm:prime-separation"></div>
+<p><a id="prf:prime-separation"></a></p>
+<div class="fa-blk" data-blk="prf:prime-separation"></div>
+<p><a id="prose:10-ideals-and-filters-nar-ideals-2"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-nar-ideals-2"></div>
+<p><a id="ex:stone"></a></p>
+<div class="fa-blk" data-blk="ex:stone"></div>
+<p><a id="prose:10-ideals-and-filters-nar-ideals-3"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-nar-ideals-3"></div>
+<p><a id="prose:10-ideals-and-filters-guide-ideals"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-guide-ideals"></div>
+<p><a id="sec:10-ideals-and-filters-modules"></a></p>
+<h3><span class="fa-num">11.4</span> Modules</h3>
+<p><a id="prose:10-ideals-and-filters-modules"></a></p>
+<div class="fa-blk" data-blk="prose:10-ideals-and-filters-modules"></div>
+<p><a id="chap:11-the-category-of-ordered-sets"></a></p>
+<h2><span class="fa-num">12</span> The category of ordered sets</h2>
+<p><a id="sec:11-the-category-of-ordered-sets-overview"></a></p>
+<h3><span class="fa-num">12.1</span> Overview</h3>
+<p><a id="prose:11-the-category-of-ordered-sets-overview"></a></p>
+<div class="fa-blk" data-blk="prose:11-the-category-of-ordered-sets-overview"></div>
+<p><a id="sec:11-the-category-of-ordered-sets-categories"></a></p>
+<h3><span class="fa-num">12.2</span> Categories of ordered structures</h3>
+<p><a id="prose:11-the-category-of-ordered-sets-nar-categories-1"></a></p>
+<div class="fa-blk" data-blk="prose:11-the-category-of-ordered-sets-nar-categories-1"></div>
+<p><a id="thm:antisymmetrization-adjoint"></a></p>
+<div class="fa-blk" data-blk="thm:antisymmetrization-adjoint"></div>
+<p><a id="prf:antisymmetrization-adjoint"></a></p>
+<div class="fa-blk" data-blk="prf:antisymmetrization-adjoint"></div>
+<p><a id="prose:11-the-category-of-ordered-sets-nar-categories-2"></a></p>
+<div class="fa-blk" data-blk="prose:11-the-category-of-ordered-sets-nar-categories-2"></div>
+<p><a id="ex:dual-functor"></a></p>
+<div class="fa-blk" data-blk="ex:dual-functor"></div>
+<p><a id="prose:11-the-category-of-ordered-sets-nar-categories-3"></a></p>
+<div class="fa-blk" data-blk="prose:11-the-category-of-ordered-sets-nar-categories-3"></div>
+<p><a id="prose:11-the-category-of-ordered-sets-guide-categories"></a></p>
+<div class="fa-blk" data-blk="prose:11-the-category-of-ordered-sets-guide-categories"></div>
+<p><a id="sec:11-the-category-of-ordered-sets-modules"></a></p>
+<h3><span class="fa-num">12.3</span> Modules</h3>
+<p><a id="prose:11-the-category-of-ordered-sets-modules"></a></p>
+<div class="fa-blk" data-blk="prose:11-the-category-of-ordered-sets-modules"></div>
+<p><a id="chap:order-back-matter"></a></p>
+<h2><span class="fa-num">13</span> Open problems and references</h2>
+<p><a id="sec:order-open-problems"></a></p>
+<h3><span class="fa-num">13.1</span> Open problems</h3>
+<p><a id="prose:order-open-problems"></a></p>
+<div class="fa-blk" data-blk="prose:order-open-problems"></div>
+<p><a id="sec:order-references"></a></p>
+<h3><span class="fa-num">13.2</span> References</h3>
+<p><a id="prose:order-references"></a></p>
+<div class="fa-blk" data-blk="prose:order-references"></div>
+
+</main>
+<script type="application/json" id="fa-blocks">{"chunks":6,"of":{"prose:order-abstract":0,"prose:introduction":0,"prose:01-preorders-and-partial-orders-overview":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-1":0,"def:partial-order":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-2":0,"thm:antisymmetrization":0,"prf:antisymmetrization":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-3":0,"ex:divisibility":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-4":0,"ex:lex":0,"prose:01-preorders-and-partial-orders-nar-hierarchy-5":0,"prose:01-preorders-and-partial-orders-guide-hierarchy":0,"prose:01-preorders-and-partial-orders-nar-constructions-1":0,"prose:01-preorders-and-partial-orders-guide-constructions":0,"prose:01-preorders-and-partial-orders-modules":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-overview":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-1":0,"thm:monotone-subsequence":0,"prf:monotone-subsequence":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-2":0,"ex:bolzano":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-morphisms-3":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-guide-morphisms":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-1":0,"def:monotone":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-2":0,"ex:order-iso":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-nar-monotone-3":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-guide-monotone":0,"prose:02-monotone-maps-order-embeddings-and-isomorphisms-modules":0,"prose:03-bounds-maxima-and-minima-overview":0,"prose:03-bounds-maxima-and-minima-nar-bounds-1":0,"thm:lub-unique":0,"prf:lub-unique":0,"prose:03-bounds-maxima-and-minima-nar-bounds-2":0,"ex:sup-open-interval":0,"prose:03-bounds-maxima-and-minima-nar-bounds-3":0,"ex:maximal-not-greatest":0,"prose:03-bounds-maxima-and-minima-nar-bounds-4":1,"prose:03-bounds-maxima-and-minima-guide-bounds":1,"prose:03-bounds-maxima-and-minima-nar-directed-1":1,"prose:03-bounds-maxima-and-minima-guide-directed":1,"prose:03-bounds-maxima-and-minima-modules":1,"prose:04-intervals-overview":1,"prose:04-intervals-nar-set-intervals-1":1,"thm:icc-union":1,"prf:icc-union":1,"prose:04-intervals-nar-set-intervals-2":1,"thm:ord-connected-inter":1,"prf:ord-connected-inter":1,"prose:04-intervals-nar-set-intervals-3":1,"ex:intervals-reals":1,"prose:04-intervals-nar-set-intervals-4":1,"prose:04-intervals-guide-set-intervals":1,"prose:04-intervals-nar-finite-intervals-1":1,"thm:nat-card-icc":1,"prf:nat-card-icc":1,"prose:04-intervals-nar-finite-intervals-2":1,"prose:04-intervals-guide-finite-intervals":1,"prose:04-intervals-nar-upper-lower-1":1,"prose:04-intervals-guide-upper-lower":1,"prose:04-intervals-modules":1,"prose:05-well-founded-orders-and-well-orders-overview":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-1":1,"thm:wf-no-descending":1,"prf:wf-no-descending":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-2":1,"ex:integers-not-wf":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-3":1,"thm:strict-mono-id-le":1,"prf:strict-mono-id-le":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-4":1,"thm:well-order-comparison":1,"prf:well-order-comparison":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-5":1,"thm:dickson":1,"prf:dickson":1,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-6":1,"ex:dickson-lemma":2,"prose:05-well-founded-orders-and-well-orders-nar-well-founded-7":2,"prose:05-well-founded-orders-and-well-orders-guide-well-founded":2,"prose:05-well-founded-orders-and-well-orders-nar-succ-pred-1":2,"prose:05-well-founded-orders-and-well-orders-guide-succ-pred":2,"prose:05-well-founded-orders-and-well-orders-modules":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-overview":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-1":2,"def:zorn":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-2":2,"thm:hausdorff-maximal":2,"prf:hausdorff-maximal":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-3":2,"thm:teichmuller-tukey":2,"prf:teichmuller-tukey":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-4":2,"ex:zorn-basis":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-5":2,"thm:bourbaki-witt":2,"prf:bourbaki-witt":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-6":2,"thm:konig":2,"prf:konig":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-7":2,"ex:konig-tree":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-nar-choice-8":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-guide-choice":2,"prose:06-zorn-s-lemma-and-the-axiom-of-choice-modules":2,"prose:07-lattices-and-semilattices-overview":2,"prose:07-lattices-and-semilattices-nar-lattices-1":2,"def:lattice":2,"prose:07-lattices-and-semilattices-nar-lattices-2":2,"thm:diamond":2,"prf:diamond":2,"prose:07-lattices-and-semilattices-nar-lattices-3":2,"ex:n5-m3":2,"prose:07-lattices-and-semilattices-nar-lattices-4":2,"prose:07-lattices-and-semilattices-guide-lattices":2,"prose:07-lattices-and-semilattices-nar-extensions-1":2,"thm:szpilrajn":2,"prf:szpilrajn":3,"prose:07-lattices-and-semilattices-nar-extensions-2":3,"thm:jordan-holder":3,"prf:jordan-holder":3,"prose:07-lattices-and-semilattices-nar-extensions-3":3,"ex:subgroup-lattice":3,"prose:07-lattices-and-semilattices-nar-extensions-4":3,"prose:07-lattices-and-semilattices-guide-extensions":3,"prose:07-lattices-and-semilattices-nar-partitions-1":3,"prose:07-lattices-and-semilattices-guide-partitions":3,"prose:07-lattices-and-semilattices-modules":3,"prose:08-complete-lattices-overview":3,"prose:08-complete-lattices-nar-complete-1":3,"def:complete-lattice":3,"prose:08-complete-lattices-nar-complete-2":3,"thm:cantor-dense":3,"prf:cantor-dense":3,"prose:08-complete-lattices-nar-complete-3":3,"ex:rationals-dyadic":3,"prose:08-complete-lattices-nar-complete-4":3,"prose:08-complete-lattices-guide-complete":3,"prose:08-complete-lattices-nar-fixed-points-1":3,"thm:knaster-tarski":3,"prf:knaster-tarski":3,"prose:08-complete-lattices-nar-fixed-points-2":3,"thm:kleene":3,"prf:kleene":3,"prose:08-complete-lattices-nar-fixed-points-3":3,"ex:inductive-definition":3,"prose:08-complete-lattices-nar-fixed-points-4":3,"thm:galois-sup":3,"prf:galois-sup":3,"prose:08-complete-lattices-nar-fixed-points-5":3,"prose:08-complete-lattices-guide-fixed-points":3,"prose:08-complete-lattices-modules":3,"prose:09-boolean-and-heyting-algebras-overview":3,"prose:09-boolean-and-heyting-algebras-nar-boolean-1":3,"def:boolean-algebra":3,"prose:09-boolean-and-heyting-algebras-nar-boolean-2":3,"thm:birkhoff":3,"prf:birkhoff":4,"prose:09-boolean-and-heyting-algebras-nar-boolean-3":4,"ex:finite-boolean":4,"prose:09-boolean-and-heyting-algebras-nar-boolean-4":4,"thm:de-morgan":4,"prf:de-morgan":4,"prose:09-boolean-and-heyting-algebras-nar-boolean-5":4,"prose:09-boolean-and-heyting-algebras-guide-boolean":4,"prose:09-boolean-and-heyting-algebras-nar-heyting-1":4,"thm:heyting-adjunction":4,"prf:heyting-adjunction":4,"prose:09-boolean-and-heyting-algebras-nar-heyting-2":4,"ex:open-sets":4,"prose:09-boolean-and-heyting-algebras-nar-heyting-3":4,"prose:09-boolean-and-heyting-algebras-guide-heyting":4,"prose:09-boolean-and-heyting-algebras-modules":4,"prose:10-ideals-and-filters-overview":4,"prose:10-ideals-and-filters-nar-filters-1":4,"def:filter":4,"prose:10-ideals-and-filters-nar-filters-2":4,"ex:cofinite-filter":4,"prose:10-ideals-and-filters-nar-filters-3":4,"thm:ultrafilter-exists":4,"prf:ultrafilter-exists":4,"prose:10-ideals-and-filters-nar-filters-4":4,"prose:10-ideals-and-filters-guide-filters":4,"prose:10-ideals-and-filters-nar-ideals-1":4,"thm:prime-separation":4,"prf:prime-separation":4,"prose:10-ideals-and-filters-nar-ideals-2":4,"ex:stone":4,"prose:10-ideals-and-filters-nar-ideals-3":4,"prose:10-ideals-and-filters-guide-ideals":4,"prose:10-ideals-and-filters-modules":4,"prose:11-the-category-of-ordered-sets-overview":4,"prose:11-the-category-of-ordered-sets-nar-categories-1":4,"thm:antisymmetrization-adjoint":4,"prf:antisymmetrization-adjoint":4,"prose:11-the-category-of-ordered-sets-nar-categories-2":4,"ex:dual-functor":4,"prose:11-the-category-of-ordered-sets-nar-categories-3":5,"prose:11-the-category-of-ordered-sets-guide-categories":5,"prose:11-the-category-of-ordered-sets-modules":5,"prose:order-open-problems":5,"prose:order-references":5},"ids":{"term-partial-order":0,"term-mod-mathlib-order-antisymmetrization":0,"term-mod-mathlib-order-basic":0,"term-mod-mathlib-order-comparable":0,"term-mod-mathlib-order-compare":0,"term-mod-mathlib-order-copy":0,"term-mod-mathlib-order-defs-lattice":0,"term-mod-mathlib-order-defs-linearorder":0,"term-mod-mathlib-order-defs-partialorder":0,"term-mod-mathlib-order-defs-prop":0,"term-mod-mathlib-order-defs-unbundled":0,"term-mod-mathlib-order-lex":0,"term-mod-mathlib-order-notation":0,"term-mod-mathlib-order-orderdual":0,"term-mod-mathlib-order-psigma":0,"term-mod-mathlib-order-part":0,"term-mod-mathlib-order-pilex":0,"term-mod-mathlib-order-preorder-chain":0,"term-mod-mathlib-order-preorder-finite":0,"term-mod-mathlib-order-preorder-finsupp":0,"term-mod-mathlib-order-preorder-pairwisechain":0,"term-mod-mathlib-order-prod-lex-basic":0,"term-mod-mathlib-order-prod-lex-hom":0,"term-mod-mathlib-order-propinstances":0,"term-mod-mathlib-order-rel-galoisconnection":0,"term-mod-mathlib-order-relclasses":0,"term-mod-mathlib-order-restriction":0,"term-mod-mathlib-order-set":0,"term-mod-mathlib-order-setnotation":0,"term-mod-mathlib-order-shrink":0,"term-mod-mathlib-order-sigma":0,"term-mod-mathlib-order-sigma-lex":0,"term-mod-mathlib-order-std":0,"term-mod-mathlib-order-sum-lattice":0,"term-mod-mathlib-order-sum-order":0,"term-mod-mathlib-order-typetags":0,"term-mod-mathlib-order-types-arithmetic":0,"term-mod-mathlib-order-types-defs":0,"term-mod-mathlib-order-ulift":0,"term-mod-mathlib-order-withbot":0,"term-mod-mathlib-order-withbottop":0,"term-monotone":0,"term-mod-mathlib-order-hom-basic":0,"term-mod-mathlib-order-hom-bounded":0,"term-mod-mathlib-order-hom-boundedlattice":0,"term-mod-mathlib-order-hom-completelattice":0,"term-mod-mathlib-order-hom-lattice":0,"term-mod-mathlib-order-hom-lex":0,"term-mod-mathlib-order-hom-order":0,"term-mod-mathlib-order-hom-powersetcard":0,"term-mod-mathlib-order-hom-set":0,"term-mod-mathlib-order-hom-withtopbot":0,"term-mod-mathlib-order-iterate":0,"term-mod-mathlib-order-monotone-basic":0,"term-mod-mathlib-order-monotone-defs":0,"term-mod-mathlib-order-monotone-extension":0,"term-mod-mathlib-order-monotone-monovary":0,"term-mod-mathlib-order-monotone-monovaryorder":0,"term-mod-mathlib-order-monotone-odd":0,"term-mod-mathlib-order-monotone-union":0,"term-mod-mathlib-order-ordcontinuous":0,"term-mod-mathlib-order-orderisonat":0,"term-mod-mathlib-order-reliso-basic":0,"term-mod-mathlib-order-reliso-set":0,"term-mod-mathlib-order-semiconjsup":0,"term-mod-mathlib-order-boundedorder-basic":1,"term-mod-mathlib-order-boundedorder-lattice":1,"term-mod-mathlib-order-boundedorder-monotone":1,"term-mod-mathlib-order-bounds-basic":1,"term-mod-mathlib-order-bounds-defs":1,"term-mod-mathlib-order-bounds-image":1,"term-mod-mathlib-order-bounds-lattice":1,"term-mod-mathlib-order-bounds-orderiso":1,"term-mod-mathlib-order-cofinal":1,"term-mod-mathlib-order-dirsupclosed":1,"term-mod-mathlib-order-directed":1,"term-mod-mathlib-order-directedinversesystem":1,"term-mod-mathlib-order-max":1,"term-mod-mathlib-order-minmax":1,"term-mod-mathlib-order-minimal":1,"term-mod-mathlib-order-setismax":1,"term-mod-mathlib-order-completelatticeintervals":1,"term-mod-mathlib-order-interval-basic":1,"term-mod-mathlib-order-interval-finset-basic":1,"term-mod-mathlib-order-interval-finset-box":1,"term-mod-mathlib-order-interval-finset-defs":1,"term-mod-mathlib-order-interval-finset-denselyordered":1,"term-mod-mathlib-order-interval-finset-fin":1,"term-mod-mathlib-order-interval-finset-floor":1,"term-mod-mathlib-order-interval-finset-gaps":1,"term-mod-mathlib-order-interval-finset-nat":1,"term-mod-mathlib-order-interval-finset-succpred":1,"term-mod-mathlib-order-interval-lex":1,"term-mod-mathlib-order-interval-multiset":1,"term-mod-mathlib-order-interval-set-basic":1,"term-mod-mathlib-order-interval-set-card":1,"term-mod-mathlib-order-interval-set-defs":1,"term-mod-mathlib-order-interval-set-disjoint":1,"term-mod-mathlib-order-interval-set-fin":1,"term-mod-mathlib-order-interval-set-final":1,"term-mod-mathlib-order-interval-set-image":1,"term-mod-mathlib-order-interval-set-infinite":1,"term-mod-mathlib-order-interval-set-initialseg":1,"term-mod-mathlib-order-interval-set-isoioo":1,"term-mod-mathlib-order-interval-set-limit":1,"term-mod-mathlib-order-interval-set-linearorder":1,"term-mod-mathlib-order-interval-set-monotone":1,"term-mod-mathlib-order-interval-set-nat":1,"term-mod-mathlib-order-interval-set-ordconnected":1,"term-mod-mathlib-order-interval-set-ordconnectedcomponent":1,"term-mod-mathlib-order-interval-set-ordconnectedlinear":1,"term-mod-mathlib-order-interval-set-orderembedding":1,"term-mod-mathlib-order-interval-set-orderiso":1,"term-mod-mathlib-order-interval-set-pi":1,"term-mod-mathlib-order-interval-set-projicc":1,"term-mod-mathlib-order-interval-set-succorder":1,"term-mod-mathlib-order-interval-set-succpred":1,"term-mod-mathlib-order-interval-set-surjon":1,"term-mod-mathlib-order-interval-set-union":1,"term-mod-mathlib-order-interval-set-unorderedinterval":1,"term-mod-mathlib-order-interval-set-withbottop":1,"term-mod-mathlib-order-latticeintervals":1,"term-mod-mathlib-order-upperlower-basic":1,"term-mod-mathlib-order-upperlower-closure":1,"term-mod-mathlib-order-upperlower-completelattice":1,"term-mod-mathlib-order-upperlower-fibration":1,"term-mod-mathlib-order-upperlower-hom":1,"term-mod-mathlib-order-upperlower-locallyfinite":1,"term-mod-mathlib-order-upperlower-principal":1,"term-mod-mathlib-order-upperlower-prod":1,"term-mod-mathlib-order-upperlower-relative":1,"term-mod-mathlib-order-cover":2,"term-mod-mathlib-order-fin-basic":2,"term-mod-mathlib-order-fin-clamp":2,"term-mod-mathlib-order-fin-finset":2,"term-mod-mathlib-order-fin-insertnth":2,"term-mod-mathlib-order-fin-prod":2,"term-mod-mathlib-order-fin-succaboveorderiso":2,"term-mod-mathlib-order-fin-tuple":2,"term-mod-mathlib-order-gameadd":2,"term-mod-mathlib-order-grade":2,"term-mod-mathlib-order-height":2,"term-mod-mathlib-order-initialseg":2,"term-mod-mathlib-order-int-conditionallycompleteorder":2,"term-mod-mathlib-order-int-leastgreatest":2,"term-mod-mathlib-order-krulldimension":2,"term-mod-mathlib-order-nat":2,"term-mod-mathlib-order-relseries":2,"term-mod-mathlib-order-succpred-archimedean":2,"term-mod-mathlib-order-succpred-basic":2,"term-mod-mathlib-order-succpred-completelinearorder":2,"term-mod-mathlib-order-succpred-enat":2,"term-mod-mathlib-order-succpred-fin":2,"term-mod-mathlib-order-succpred-initialseg":2,"term-mod-mathlib-order-succpred-int":2,"term-mod-mathlib-order-succpred-intervalsucc":2,"term-mod-mathlib-order-succpred-limit":2,"term-mod-mathlib-order-succpred-linearlocallyfinite":2,"term-mod-mathlib-order-succpred-nat":2,"term-mod-mathlib-order-succpred-pnat":2,"term-mod-mathlib-order-succpred-relation":2,"term-mod-mathlib-order-succpred-tree":2,"term-mod-mathlib-order-succpred-withbot":2,"term-mod-mathlib-order-transfiniteiteration":2,"term-mod-mathlib-order-wellfounded":2,"term-mod-mathlib-order-wellfoundedset":2,"term-mod-mathlib-order-wellquasiorder":2,"term-zorn":2,"term-mod-mathlib-order-bourbakiwitt":2,"term-mod-mathlib-order-koniglemma":2,"term-mod-mathlib-order-nonemptyfinitechains":2,"term-mod-mathlib-order-teichmullertukey":2,"term-mod-mathlib-order-zorn":2,"term-mod-mathlib-order-zornatoms":2,"term-lattice":2,"term-mod-mathlib-order-antichain":3,"term-mod-mathlib-order-atoms":3,"term-mod-mathlib-order-atoms-finite":3,"term-mod-mathlib-order-countablesupclosed":3,"term-mod-mathlib-order-disjoint":3,"term-mod-mathlib-order-disjointed":3,"term-mod-mathlib-order-extension-linear":3,"term-mod-mathlib-order-extension-well":3,"term-mod-mathlib-order-irreducible":3,"term-mod-mathlib-order-jordanholder":3,"term-mod-mathlib-order-lattice":3,"term-mod-mathlib-order-lattice-congruence":3,"term-mod-mathlib-order-lattice-nat":3,"term-mod-mathlib-order-modularlattice":3,"term-mod-mathlib-order-partialsups":3,"term-mod-mathlib-order-partition-basic":3,"term-mod-mathlib-order-partition-equipartition":3,"term-mod-mathlib-order-partition-finpartition":3,"term-mod-mathlib-order-quotient":3,"term-mod-mathlib-order-setoid-basic":3,"term-mod-mathlib-order-setoid-partition":3,"term-mod-mathlib-order-setoid-partition-card":3,"term-mod-mathlib-order-sublattice":3,"term-mod-mathlib-order-supclosed":3,"term-mod-mathlib-order-supindep":3,"term-mod-mathlib-order-sym2":3,"term-mod-mathlib-order-symmdiff":3,"term-complete-lattice":3,"term-mod-mathlib-order-circular":3,"term-mod-mathlib-order-circular-zmod":3,"term-mod-mathlib-order-closure":3,"term-mod-mathlib-order-compactlygenerated-basic":3,"term-mod-mathlib-order-compactlygenerated-intervals":3,"term-mod-mathlib-order-completelattice-basic":3,"term-mod-mathlib-order-completelattice-chain":3,"term-mod-mathlib-order-completelattice-defs":3,"term-mod-mathlib-order-completelattice-finset":3,"term-mod-mathlib-order-completelattice-group":3,"term-mod-mathlib-order-completelattice-lemmas":3,"term-mod-mathlib-order-completelattice-multicoequalizerdiagram":3,"term-mod-mathlib-order-completelattice-pilex":3,"term-mod-mathlib-order-completelattice-setlike":3,"term-mod-mathlib-order-completepartialorder":3,"term-mod-mathlib-order-completesublattice":3,"term-mod-mathlib-order-completion":3,"term-mod-mathlib-order-concept":3,"term-mod-mathlib-order-conditionallycompletelattice-basic":3,"term-mod-mathlib-order-conditionallycompletelattice-defs":3,"term-mod-mathlib-order-conditionallycompletelattice-finset":3,"term-mod-mathlib-order-conditionallycompletelattice-group":3,"term-mod-mathlib-order-conditionallycompletelattice-indexed":3,"term-mod-mathlib-order-conditionallycompletelattice-withtop":3,"term-mod-mathlib-order-conditionallycompletepartialorder-basic":3,"term-mod-mathlib-order-conditionallycompletepartialorder-defs":3,"term-mod-mathlib-order-conditionallycompletepartialorder-indexed":3,"term-mod-mathlib-order-countabledenselinearorder":3,"term-mod-mathlib-order-fixedpoints":3,"term-mod-mathlib-order-galoisconnection-basic":3,"term-mod-mathlib-order-galoisconnection-defs":3,"term-mod-mathlib-order-nucleus":3,"term-mod-mathlib-order-omegacompletepartialorder":3,"term-mod-mathlib-order-scottcontinuity":3,"term-mod-mathlib-order-scottcontinuity-complete":3,"term-mod-mathlib-order-scottcontinuity-prod":3,"term-mod-mathlib-order-sublocale":3,"term-boolean-algebra":3,"term-mod-mathlib-order-birkhoff":4,"term-mod-mathlib-order-booleanalgebra-basic":4,"term-mod-mathlib-order-booleanalgebra-defs":4,"term-mod-mathlib-order-booleanalgebra-set":4,"term-mod-mathlib-order-booleangenerators":4,"term-mod-mathlib-order-booleansubalgebra":4,"term-mod-mathlib-order-booleanisation":4,"term-mod-mathlib-order-completebooleanalgebra":4,"term-mod-mathlib-order-heyting-basic":4,"term-mod-mathlib-order-heyting-boundary":4,"term-mod-mathlib-order-heyting-hom":4,"term-mod-mathlib-order-heyting-regular":4,"term-filter":4,"term-mod-mathlib-order-filter-attopbot-archimedean":4,"term-mod-mathlib-order-filter-attopbot-basic":4,"term-mod-mathlib-order-filter-attopbot-bigoperators":4,"term-mod-mathlib-order-filter-attopbot-completelattice":4,"term-mod-mathlib-order-filter-attopbot-countablygenerated":4,"term-mod-mathlib-order-filter-attopbot-defs":4,"term-mod-mathlib-order-filter-attopbot-disjoint":4,"term-mod-mathlib-order-filter-attopbot-field":4,"term-mod-mathlib-order-filter-attopbot-finite":4,"term-mod-mathlib-order-filter-attopbot-finset":4,"term-mod-mathlib-order-filter-attopbot-floor":4,"term-mod-mathlib-order-filter-attopbot-group":4,"term-mod-mathlib-order-filter-attopbot-interval":4,"term-mod-mathlib-order-filter-attopbot-map":4,"term-mod-mathlib-order-filter-attopbot-modeq":4,"term-mod-mathlib-order-filter-attopbot-monoid":4,"term-mod-mathlib-order-filter-attopbot-prod":4,"term-mod-mathlib-order-filter-attopbot-ring":4,"term-mod-mathlib-order-filter-attopbot-tendsto":4,"term-mod-mathlib-order-filter-bases-basic":4,"term-mod-mathlib-order-filter-bases-finite":4,"term-mod-mathlib-order-filter-basic":4,"term-mod-mathlib-order-filter-cardinalinter":4,"term-mod-mathlib-order-filter-cocardinal":4,"term-mod-mathlib-order-filter-cofinite":4,"term-mod-mathlib-order-filter-countableinter":4,"term-mod-mathlib-order-filter-countableseparatingon":4,"term-mod-mathlib-order-filter-countablygenerated":4,"term-mod-mathlib-order-filter-curry":4,"term-mod-mathlib-order-filter-defs":4,"term-mod-mathlib-order-filter-ennreal":4,"term-mod-mathlib-order-filter-eventuallyconst":4,"term-mod-mathlib-order-filter-extr":4,"term-mod-mathlib-order-filter-filterproduct":4,"term-mod-mathlib-order-filter-finite":4,"term-mod-mathlib-order-filter-germ-basic":4,"term-mod-mathlib-order-filter-germ-orderedmonoid":4,"term-mod-mathlib-order-filter-indicatorfunction":4,"term-mod-mathlib-order-filter-interval":4,"term-mod-mathlib-order-filter-isbounded":4,"term-mod-mathlib-order-filter-ker":4,"term-mod-mathlib-order-filter-lift":4,"term-mod-mathlib-order-filter-listtraverse":4,"term-mod-mathlib-order-filter-map":4,"term-mod-mathlib-order-filter-nary":4,"term-mod-mathlib-order-filter-partial":4,"term-mod-mathlib-order-filter-pi":4,"term-mod-mathlib-order-filter-pointwise":4,"term-mod-mathlib-order-filter-prod":4,"term-mod-mathlib-order-filter-ring":4,"term-mod-mathlib-order-filter-smallsets":4,"term-mod-mathlib-order-filter-subsingleton":4,"term-mod-mathlib-order-filter-tendsto":4,"term-mod-mathlib-order-filter-tendstocofinite":4,"term-mod-mathlib-order-filter-ultrafilter-basic":4,"term-mod-mathlib-order-filter-ultrafilter-cardinality":4,"term-mod-mathlib-order-filter-ultrafilter-defs":4,"term-mod-mathlib-order-filter-zeroandboundedatfilter":4,"term-mod-mathlib-order-ideal":4,"term-mod-mathlib-order-liminflimsup":4,"term-mod-mathlib-order-northcott":4,"term-mod-mathlib-order-pfilter":4,"term-mod-mathlib-order-primeideal":4,"term-mod-mathlib-order-primeseparator":4,"term-mod-mathlib-order-radical":4,"term-mod-mathlib-order-saddlepoint":4,"term-mod-mathlib-order-setaccumulate":4,"term-mod-mathlib-order-setdissipate":4,"term-mod-mathlib-order-category-bdddistlat":5,"term-mod-mathlib-order-category-bddlat":5,"term-mod-mathlib-order-category-bddord":5,"term-mod-mathlib-order-category-boolalg":5,"term-mod-mathlib-order-category-completelat":5,"term-mod-mathlib-order-category-distlat":5,"term-mod-mathlib-order-category-finbdddistlat":5,"term-mod-mathlib-order-category-finboolalg":5,"term-mod-mathlib-order-category-finpartord":5,"term-mod-mathlib-order-category-frm":5,"term-mod-mathlib-order-category-heytalg":5,"term-mod-mathlib-order-category-lat":5,"term-mod-mathlib-order-category-linord":5,"term-mod-mathlib-order-category-nonemptyfinlinord":5,"term-mod-mathlib-order-category-omegacompletepartialorder":5,"term-mod-mathlib-order-category-partord":5,"term-mod-mathlib-order-category-partordemb":5,"term-mod-mathlib-order-category-preord":5,"term-mod-mathlib-order-category-semilat":5},"iri":{"at":"../../v0/papers/mathlib-order/blocks/","x":{}}}</script>
+<script>
+(() => {
+  const ix = JSON.parse(document.getElementById("fa-blocks").textContent);
+  const pending = new Map();
+  let failed = false;
+  // The page and its data are published together but cached apart (GitHub
+  // Pages keeps each for 10 minutes), and chunks are numbered by position, so
+  // one block added shifts every later block into another chunk. A page from
+  // one build reading data from the next left blocks empty for good, and a
+  // chapter's new block asked for chunk "undefined" (2026-11-29: 1,411 of
+  // 3,967 qou blocks changed chunk in one deploy). The data is revalidated on
+  // every fetch, so only the page can be stale: when it is, it is fetched
+  // again, once for this index.
+  const stale = () => {
+    if (failed) return;
+    const key = "fa-stale:" + location.pathname + ":" + document.getElementById("fa-blocks").textContent.length;
+    try { if (sessionStorage.getItem(key)) return; sessionStorage.setItem(key, "1"); } catch { return; }
+    failed = true;
+    // A new address, not a reload: it passes every cache on the way, and the
+    // fresh page lands on the link (a reload would put back this page's
+    // scroll offset, which the other build's layout does not share).
+    const q = new URLSearchParams(location.search);
+    q.set("fa-fresh", String(Date.now()));
+    location.replace(location.pathname + "?" + q + location.hash);
+  };
+  if (/[?&]fa-fresh=/.test(location.search)) {
+    const q = new URLSearchParams(location.search);
+    q.delete("fa-fresh");
+    try { history.replaceState(history.state, "", location.pathname + (String(q) ? "?" + q : "") + location.hash); } catch {}
+  }
+  // A block that cannot be loaded here (its chunk failed twice, or this page
+  // and its data are from different builds and the one fresh fetch is spent)
+  // says so and links to its own page, at its IRI, and to its place in the
+  // whole document, rather than showing "Loading…" for good (owner,
+  // 2026-12-01). A later fill still replaces the note: it marks no block filled.
+  const lost = new Set();
+  const lostHref = (l) => !ix.iri ? null : (ix.iri.x[l] ?? ix.iri.at + l.replace(/:/g, "-"));
+  const showLost = () => {
+    for (const l of lost) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(l) + '"]');
+      if (!ph || ph.dataset.filled || ph.dataset.lost) continue;
+      const p = document.createElement("p");
+      p.className = "fa-blk-lost";
+      p.append("This block did not load. ");
+      const own = lostHref(l);
+      const link = (href, text) => { const a = document.createElement("a"); a.href = href; a.textContent = text; return a; };
+      if (own) p.append(link(own, "Open it on its own page"), " or ");
+      p.append(link("index.hydrated.html#" + l, own ? "in the whole document" : "Read it in the whole document on one page"), ".");
+      ph.replaceChildren(p);
+      ph.dataset.lost = "1";
+    }
+  };
+  const lose = (labels) => { if (failed) return; for (const l of labels) lost.add(l); window.faKeepPlace ? window.faKeepPlace(showLost) : showLost(); };
+  // A fetch that fails is tried once more before the block says so (above);
+  // a dropped connection is not a reason to load 20 MB. Opened from disk,
+  // where no fetch can work, the whole document opens instead.
+  const json = (url) => fetch(url, { cache: "no-cache" }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+  const get = (url) => json(url).catch((e) => (location.protocol === "file:" ? Promise.reject(e) : new Promise((ok) => setTimeout(ok, 1500)).then(() => json(url))));
+  const fill = (data) => window.faKeepPlace(() => {
+    for (const [label, html] of Object.entries(data)) {
+      const ph = document.querySelector('.fa-blk[data-blk="' + CSS.escape(label) + '"]');
+      if (!ph || ph.dataset.filled) continue;
+      ph.innerHTML = html;
+      ph.dataset.filled = "1";
+      delete ph.dataset.lost;
+      if (window.faMathObserve) window.faMathObserve(ph);
+    }
+  });
+  // Fetch fails when the page is opened from disk: the whole document is one
+  // page away, so go there rather than show empty blocks.
+  const load = (n) => {
+    if (n === undefined) { stale(); return Promise.resolve(); }
+    if (!pending.has(n)) pending.set(n, get("../../mathlib-order/i18n/es/blocks/" + String(n).padStart(3, "0") + ".json")
+      .then((d) => {
+        const miss = Object.keys(ix.of).filter((l) => ix.of[l] === n && !(l in d));
+        if (miss.length) { stale(); lose(miss); }
+        return d;
+      })
+      .catch(() => {
+        if (location.protocol !== "file:") { lose(Object.keys(ix.of).filter((l) => ix.of[l] === n)); return; }
+        if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); }
+      }));
+    // Fill on EVERY call, not once per fetch. One chunk can span two
+    // chapters, and a chapter's placeholders are inserted only when it is
+    // loaded: a chunk fetched for the first chapter must still fill the
+    // second one's blocks when they appear later. fill skips filled blocks.
+    return pending.get(n).then((d) => { if (d) fill(d); });
+  };
+  // Blocks above the target fill in after it is reached (and figures and
+  // math render), pushing it down the page. So jump (not the theme's smooth
+  // scroll, which a growing page outruns) and hold the target where it
+  // landed, each frame, until the reader scrolls, clicks or types, or the
+  // page has kept still for a few seconds.
+  let unpin = () => {};
+  let pinned = null;
+  // Where keep (below) last scrolled to: its own correction, which the hold
+  // must not read as somebody else's scroll.
+  let keptY = null;
+  const pin = (el) => {
+    unpin();
+    pinned = el;
+    // The hold below is the only anchoring while the target is pinned: the
+    // browser's own picks some other node above it, which a block filling in
+    // then moves, and its correction carried the target off the screen.
+    const anchor = document.documentElement.style.overflowAnchor;
+    document.documentElement.style.overflowAnchor = "none";
+    el.scrollIntoView({ behavior: "instant" });
+    const top = el.getBoundingClientRect().top;
+    let still = performance.now(), frame, lastY = scrollY;
+    const hold = (now) => {
+      if (keptY !== null) { lastY = keptY; keptY = null; }
+      const d = el.getBoundingClientRect().top - top, dy = scrollY - lastY;
+      // A scroll that carried the target the other way is someone's own (a
+      // scrollbar drag fires none of the events below, and page-layout lands
+      // a link under the stuck bar): let it stand. Text growing above moves
+      // the target down, and the browser's anchoring then scrolls down too.
+      // Not this loader's own correction (keep, below), which leaves the
+      // target where it was: only a scroll that moved the target counts.
+      if (Math.abs(dy) > 2 && Math.abs(d) > 1 && dy * d < 0) return unpin();
+      if (Math.abs(d) > 1) { scrollBy({ top: d, behavior: "instant" }); still = now; }
+      lastY = scrollY;
+      if (now - still > 4000) unpin(); else frame = requestAnimationFrame(hold);
+    };
+    const stop = ["wheel", "touchstart", "pointerdown", "keydown"];
+    const off = () => { pinned = null; document.documentElement.style.overflowAnchor = anchor; cancelAnimationFrame(frame); for (const t of stop) removeEventListener(t, off, true); };
+    unpin = off;
+    for (const t of stop) addEventListener(t, off, { capture: true, passive: true });
+    frame = requestAnimationFrame(hold);
+  };
+  // Whatever a later script adds above the pinned target (a comment count, a
+  // bar), it is put back in the same frame, so it is never seen to move. The
+  // hold above corrects a frame later; this is for additions we can wrap.
+  const keep = (f) => {
+    const t = pinned;
+    const y = t ? t.getBoundingClientRect().top : 0;
+    f();
+    if (!t || y >= innerHeight) return;
+    const d = t.getBoundingClientRect().top - y;
+    if (Math.abs(d) > 0.5) { scrollBy({ top: d, behavior: "instant" }); keptY = scrollY; }
+  };
+  window.faKeepPlace = keep;
+  const blks = [...document.querySelectorAll(".fa-blk")];
+  const loadAll = (list) => Promise.all([...new Set(list.map((b) => ix.of[b.dataset.blk]))].map(load));
+  // OPENED AT A LINK (#chap:, #prose:, a term), the page opens there and stays
+  // still (owner, 2026-10-31: "when this loads, it scrolls"). The text before
+  // the link loads in the background too, but stays folded under its chapter
+  // heading, so nothing above the reader grows: one tap opens a chapter, and
+  // the browser's find opens a block (`hidden="until-found"`). Below the
+  // link an empty block keeps its room, so the link can reach the top of the
+  // window before its text arrives. `LAZY_OPEN` drew all this at no height
+  // from the first paint.
+  const folded = new Set();
+  const unfold = (list) => keep(() => { for (const ph of list) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } });
+  let foldAt = null;
+  // In chapter mode nothing above a link is loaded, so nothing needs folding.
+  if (!ix.chap && document.documentElement.hasAttribute("data-fa-open")) {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    foldAt = document.getElementById(id) || (ix.ids[id] !== undefined ? blks.find((b) => ix.of[b.dataset.blk] === ix.ids[id]) : null) || null;
+  }
+  if (!foldAt) document.documentElement.removeAttribute("data-fa-open");
+  else {
+    const before = (a, b) => !!(b.compareDocumentPosition(a) & Node.DOCUMENT_POSITION_PRECEDING);
+    const heads = [...(blks[0].closest(".fa-doc, main") || document).querySelectorAll("h2")];
+    const groups = new Map();
+    for (const ph of blks) {
+      if (!before(ph, foldAt)) { ph.dataset.below = ""; continue; }
+      ph.dataset.fold = "";
+      ph.setAttribute("hidden", "until-found");
+      folded.add(ph);
+      const h = heads.filter((x) => before(x, ph)).pop() || null;
+      if (!groups.has(h)) groups.set(h, []);
+      groups.get(h).push(ph);
+    }
+    for (const [h, list] of groups) {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "fa-unfold";
+      b.textContent = "Show this chapter's text";
+      b.addEventListener("click", () => { b.disabled = true; b.textContent = "Opening…"; loadAll(list).then(() => { unfold(list); b.remove(); }); });
+      if (h) h.after(b); else list[0].before(b);
+    }
+    addEventListener("beforematch", (e) => { if (e.target.dataset && "fold" in e.target.dataset) unfold([e.target]); });
+    // Land now, before the first paint: the styles are in (a script waits for
+    // them), and nothing above the link will grow from here on.
+    if (foldAt.id) pin(foldAt);
+  }
+  // CHAPTER MODE: a chapter's structure (sections, block placeholders, their
+  // [edit]/[feedback] rows) is data too, loaded when the reader comes near it,
+  // opens it, or follows a link into it. Its blocks then load as above.
+  const chapters = new Map();
+  const loadChap = (c) => {
+    if (!chapters.has(c)) {
+      const ph = document.querySelector('.fa-chap[data-chap="' + c + '"]');
+      const btn = ph && ph.querySelector(".fa-chap-open");
+      if (btn) { btn.disabled = true; btn.textContent = "Loading…"; }
+      chapters.set(c, !ph ? Promise.resolve() : get("../../mathlib-order/i18n/es/chapters/" + String(c).padStart(3, "0") + ".json")
+        .then((d) => {
+          keep(() => { ph.innerHTML = d.html; ph.dataset.filled = "1"; });
+          const unknown = [...ph.querySelectorAll(".fa-blk")].map((b) => b.dataset.blk).filter((l) => ix.of[l] === undefined);
+          if (unknown.length) { stale(); lose(unknown); }
+          showLost();
+          for (const b of ph.querySelectorAll(".fa-blk")) io.observe(b);
+          if (window.faMathObserve) window.faMathObserve(ph);
+          ph.dispatchEvent(new CustomEvent("fa:chapter", { bubbles: true, detail: { chapter: c } }));
+        })
+        .catch(() => { if (!failed) { failed = true; location.replace("index.hydrated.html" + location.search + location.hash); } }));
+    }
+    return chapters.get(c);
+  };
+  document.addEventListener("click", (e) => {
+    const b = e.target.closest && e.target.closest(".fa-chap-open");
+    if (b) loadChap(Number(b.closest(".fa-chap").dataset.chap));
+  });
+  // A link to a block, or to a term inside one, loads its chunk and lands on it.
+  // A link back into the folded text opens all of it first.
+  const go = () => {
+    let id;
+    try { id = decodeURIComponent(location.hash.slice(1)); } catch { id = location.hash.slice(1); }
+    if (!id) return Promise.resolve();
+    let c = ix.chap ? ix.chap.of[id] : undefined;
+    // A chapter's own heading (`#chap:…`) sits outside its placeholder, so
+    // it names no chapter in the index: load the chapter that follows it.
+    if (ix.chap && c === undefined) {
+      const at = document.getElementById(id);
+      const nx = at && [...document.querySelectorAll(".fa-chap")].find((x) => at.compareDocumentPosition(x) & Node.DOCUMENT_POSITION_FOLLOWING);
+      if (nx) c = Number(nx.dataset.chap);
+    }
+    if (c !== undefined && !failed && !document.querySelector('.fa-chap[data-chap="' + c + '"][data-filled]')) {
+      // Land on the target now if it is already on the page (a chapter's
+      // heading is), so the window does not sit at the top while the
+      // chapter loads, and the rail's own place-keeping (navbar.ts
+      // wireNavAnchor) records the target rather than the top of the page.
+      const at = document.getElementById(id);
+      if (at) pin(at);
+      return loadChap(c).then(go);
+    }
+    let n = ix.of[id] ?? ix.ids[id];
+    const el = document.getElementById(id);
+    const open = folded.size && (!el || [...folded].some((ph) => ph === el || ph.contains(el) || (el.compareDocumentPosition(ph) & Node.DOCUMENT_POSITION_FOLLOWING))) ? [...folded] : [];
+    const land = () => {
+      if (open.length) { for (const ph of open) { ph.removeAttribute("hidden"); delete ph.dataset.fold; folded.delete(ph); } for (const b of document.querySelectorAll(".fa-unfold")) b.remove(); }
+      const t = document.getElementById(id);
+      if (t) pin(t);
+    };
+    return Promise.all([n === undefined ? null : load(n), loadAll(open)]).then(land);
+  };
+  addEventListener("hashchange", go);
+  const io = new IntersectionObserver((entries) => {
+    for (const e of entries) if (e.isIntersecting) {
+      io.unobserve(e.target);
+      const n = ix.of[e.target.dataset.blk];
+      if (n === undefined) { stale(); lose([e.target.dataset.blk]); } else load(n);
+    }
+  }, { rootMargin: "2000px 0px" });
+  for (const ph of blks) if (!folded.has(ph)) io.observe(ph);
+  const went = go();
+  if (ix.chap) {
+    // The first unloaded chapter near the window loads; when it has, the rest
+    // are measured again, so a long chapter pushes the next out of reach and
+    // only what the reader comes to is fetched.
+    const chs = [...document.querySelectorAll(".fa-chap")];
+    let busy = false;
+    const near = (el) => { const r = el.getBoundingClientRect(); return r.top < innerHeight + 800 && r.bottom > -800; };
+    const pump = () => {
+      if (busy) return;
+      // What the reader is looking at, and below it, comes first; the
+      // nearest chapter above comes last, so loading it (and the page
+      // growing above the reader) never delays the one they opened.
+      const cand = chs.filter((x) => !chapters.has(Number(x.dataset.chap)) && near(x));
+      const el = cand.find((x) => x.getBoundingClientRect().bottom > 0) || cand[cand.length - 1];
+      if (!el) return;
+      busy = true;
+      loadChap(Number(el.dataset.chap)).then(() => { busy = false; requestAnimationFrame(pump); });
+    };
+    let tick = false;
+    addEventListener("scroll", () => { if (!tick) { tick = true; requestAnimationFrame(() => { tick = false; pump(); }); } }, { passive: true });
+    Promise.resolve(went).then(() => requestAnimationFrame(pump));
+  }
+  // Then the rest, one chunk at a time while the browser is idle, so the whole
+  // text is there for reading on and for the browser's own find.
+  const idle = window.requestIdleCallback || ((f) => setTimeout(f, 200));
+  let next = 0;
+  const more = () => { while (next < ix.chunks && pending.has(next)) next++; if (next < ix.chunks) load(next).then(() => idle(more)); };
+  if (!ix.chap) addEventListener("load", () => idle(more));
+})();
+</script>
+</body>
+</html>
