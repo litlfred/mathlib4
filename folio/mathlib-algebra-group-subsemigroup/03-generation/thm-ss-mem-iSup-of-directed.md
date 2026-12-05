@@ -1,0 +1,1 @@
+Let $M$ be a magma and $(S_i)_{i\in I}$ a family of [subsemigroups](#term-subsemigroup) of $M$ that is directed: any two members are contained in a third. Then $x\in\sup_i S_i$ if and only if $x\in S_i$ for some $i$, so the supremum is the union.
