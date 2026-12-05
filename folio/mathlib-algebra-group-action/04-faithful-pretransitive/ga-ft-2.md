@@ -1,0 +1,2 @@
+
+Equivalently, the map $m\mapsto(a\mapsto m\cdot a)$ is injective; `smul_left_injective'` gives this direction, and for a group this says that the [permutation representation](#permutation-representation) is injective (`MulAction.toPerm_injective`). A monoid acting on itself by left multiplication is faithful, by evaluating at $1$, so every group embeds in a permutation group: this is Cayley's theorem, here a two-line consequence of the definitions. For groups, `faithfulSMul_iff` reduces faithfulness to the statement that only the identity fixes every point.
