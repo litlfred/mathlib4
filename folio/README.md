@@ -38,7 +38,7 @@ tables. Narration result by result follows library by library.
 | 12 | Category Theory | 9 | 1142 | 8 | [en/mathlib-category-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-1xjmxi/en/mathlib-category-theory/) | [CategoryTheory/structure.md](CategoryTheory/structure.md) |
 | 13 | Dynamics | 2 | 37 | 2 | [en/mathlib-dynamics](https://litlfred.github.io/mathlib4/branches/claude-project-thread-1xjmxi/en/mathlib-dynamics/) | [Dynamics/structure.md](Dynamics/structure.md) |
 | 14 | Algebraic Topology | 4 | 167 | 3 | [en/mathlib-algebraic-topology](https://litlfred.github.io/mathlib4/branches/claude-project-thread-1xjmxi/en/mathlib-algebraic-topology/) | [AlgebraicTopology/structure.md](AlgebraicTopology/structure.md) |
-| 15 | Information Theory | 3 | 9 | 6 | [en/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-1xjmxi/en/information-theory/) | [InformationTheory/structure.md](InformationTheory/structure.md) |
+| 15 | Information Theory | 3 | 9 | 6 | [en/information-theory](https://litlfred.github.io/mathlib4/en/information-theory/) | [InformationTheory/structure.md](InformationTheory/structure.md) |
 | 16 | Linear Algebra | 9 | 393 | 7 | [en/mathlib-linear-algebra](https://litlfred.github.io/mathlib4/branches/claude-project-thread-1xjmxi/en/mathlib-linear-algebra/) | [LinearAlgebra/structure.md](LinearAlgebra/structure.md) |
 | 17 | Ring Theory | 15 | 736 | 8 | [en/mathlib-ring-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-1xjmxi/en/mathlib-ring-theory/) | [RingTheory/structure.md](RingTheory/structure.md) |
 | 18 | Analysis | 12 | 820 | 5 | [en/mathlib-analysis](https://litlfred.github.io/mathlib4/branches/claude-project-thread-1xjmxi/en/mathlib-analysis/) | [Analysis/structure.md](Analysis/structure.md) |
@@ -62,12 +62,12 @@ English source.
 
 | Language | Site | Markdown | Front matter | Chapters |
 |---|---|---|---|---|
-| English (source) | [en/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/en/information-theory/) | [information-theory.en.md](rendered/information-theory.en.md) | source | source |
-| العربية | [ar/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/ar/information-theory/) | [information-theory.ar.md](rendered/information-theory.ar.md) | translated | English |
-| Español | [es/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/es/information-theory/) | [information-theory.es.md](rendered/information-theory.es.md) | translated | English |
-| Français | [fr/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/fr/information-theory/) | [information-theory.fr.md](rendered/information-theory.fr.md) | translated | English |
-| Русский | [ru/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/ru/information-theory/) | [information-theory.ru.md](rendered/information-theory.ru.md) | translated | English |
-| 中文 | [zh/information-theory](https://litlfred.github.io/mathlib4/branches/claude-project-thread-b830c8/zh/information-theory/) | [information-theory.zh.md](rendered/information-theory.zh.md) | translated | English |
+| English (source) | [en/information-theory](https://litlfred.github.io/mathlib4/en/information-theory/) | [information-theory.en.md](rendered/information-theory.en.md) | source | source |
+| العربية | [ar/information-theory](https://litlfred.github.io/mathlib4/ar/information-theory/) | [information-theory.ar.md](rendered/information-theory.ar.md) | translated | English |
+| Español | [es/information-theory](https://litlfred.github.io/mathlib4/es/information-theory/) | [information-theory.es.md](rendered/information-theory.es.md) | translated | English |
+| Français | [fr/information-theory](https://litlfred.github.io/mathlib4/fr/information-theory/) | [information-theory.fr.md](rendered/information-theory.fr.md) | translated | English |
+| Русский | [ru/information-theory](https://litlfred.github.io/mathlib4/ru/information-theory/) | [information-theory.ru.md](rendered/information-theory.ru.md) | translated | English |
+| 中文 | [zh/information-theory](https://litlfred.github.io/mathlib4/zh/information-theory/) | [information-theory.zh.md](rendered/information-theory.zh.md) | translated | English |
 
 The site is the staging preview of this branch. The Markdown pages are built from the blocks and `translations/<locale>/front-matter.po`
 by `buildDocumentMarkdown` and are regenerated, not edited.
