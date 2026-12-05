@@ -1,0 +1,2 @@
+
+Every monoid is a scalar tower over itself, which is just associativity (`Semigroup.isScalarTower`). The two classes are everywhere in Mathlib: restricting scalars along a ring map, viewing an algebra as a module, or forming a tensor product all go through them. Another class of `Defs`, `IsCentralScalar`, says that acting on the left and on the right (through the opposite monoid $M^{\mathrm{mop}}$) agree, as they do for a commutative ring acting on a module. With these classes in place, the next chapter reads an action as a homomorphism.

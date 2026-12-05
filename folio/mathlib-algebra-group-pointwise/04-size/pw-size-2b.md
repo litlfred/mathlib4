@@ -1,0 +1,1 @@
+Once finite subsets carry their size, the natural question is how the size of $s\cdot t$ compares with the sizes of $s$ and $t$. A product of two sets of sizes $m$ and $n$ is made from $mn$ products of elements, some of which may coincide, and that immediately limits how large it can be.

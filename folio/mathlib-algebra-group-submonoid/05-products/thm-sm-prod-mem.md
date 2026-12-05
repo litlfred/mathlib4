@@ -1,0 +1,1 @@
+Let $M$ be a commutative monoid, $S$ a [submonoid](#term-submonoid) of $M$, $t$ a finite set of indices in a type $\iota$ and $f\colon\iota\to M$ a function with $f(c)\in S$ for every $c\in t$. Then $\prod_{c\in t}f(c)\in S$.

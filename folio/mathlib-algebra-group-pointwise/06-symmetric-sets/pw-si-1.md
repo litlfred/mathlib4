@@ -1,0 +1,1 @@
+A set closed under inverses is called symmetric, and symmetric generating sets appear everywhere: Cayley graphs, word metrics on groups and approximate groups all use them. Mathlib names the property `IsSelfInv`, meaning $s^{-1}=s$, and `Set.SelfInv` shows that half of the equality is enough.

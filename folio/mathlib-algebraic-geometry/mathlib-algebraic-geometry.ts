@@ -8,6 +8,7 @@ export default paper({
   title: "Algebraic Geometry",
   authors: ["The mathlib Community"],
   date: "2026-12-03",
+  meta: { partsLabel: "Library groups" },
   chapters: [
     chapterRef({ dir: "front-matter" }),
     chapterRef({ dir: "01-spectra-and-the-structure-sheaf" }),
