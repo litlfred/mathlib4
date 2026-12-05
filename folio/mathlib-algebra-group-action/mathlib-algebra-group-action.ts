@@ -9,6 +9,7 @@ export default paper({
   title: "Group actions: Mathlib.Algebra.Group.Action",
   authors: ["The mathlib Community"],
   date: "2026-12-05",
+  meta: { partOf: "mathlib-algebra" },
   chapters: [
     chapterRef({ dir: "01-overview" }),
     chapterRef({ dir: "02-action-classes" }),
