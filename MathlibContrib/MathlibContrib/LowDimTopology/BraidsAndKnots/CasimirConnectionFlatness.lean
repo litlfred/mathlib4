@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Leitner. All rights reserved.
-Released under CC BY 4.0.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.NoncommRing

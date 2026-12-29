@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 QOU contributors. Released under the project licence.
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 
 # The cell expansion of an observable is exhaustive
 

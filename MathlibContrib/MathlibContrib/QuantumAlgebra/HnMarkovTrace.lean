@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 Frederick Leitner. All rights reserved.
-Released under MIT license. Authors: Claude (Anthropic).
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude (Anthropic).
 
 # Markov-trace class abstraction for the Iwahori-Hecke tower
 
