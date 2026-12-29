@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 qou contributors. Released under the CC BY 4.0 license.
+Copyright (c) 2026 qou contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.CategoryTheory.Monoidal.Braided.Basic
 import Mathlib.Data.List.Perm.Basic
