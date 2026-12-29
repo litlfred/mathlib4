@@ -814,6 +814,7 @@ import MathlibContrib.CategoryTheory.SheafCohomologyVanishing
 import MathlibContrib.CategoryTheory.StackGerbe
 import MathlibContrib.CategoryTheory.StrandMoves
 import MathlibContrib.CategoryTheory.StrandRootOfQ
+import MathlibContrib.CategoryTheory.TensorSquareEndomorphisms
 import MathlibContrib.CategoryTheory.TimeCommutator
 import MathlibContrib.CategoryTheory.TimeDifference
 import MathlibContrib.CategoryTheory.TwistedGroupAlgebra.InternalEnd
