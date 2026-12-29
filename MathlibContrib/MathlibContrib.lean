@@ -511,6 +511,7 @@ import MathlibContrib.Algebra.OrderedRing.PositiveForms
 import MathlibContrib.Algebra.PL.UniformBarycenter
 import MathlibContrib.Algebra.PLParamGeneric
 import MathlibContrib.Algebra.Particles.Graviton
+import MathlibContrib.Algebra.PathWeightNormalForm
 import MathlibContrib.Algebra.PauliWitness.CharacterRatio
 import MathlibContrib.Algebra.PhotonCartanSplitPeirce
 import MathlibContrib.Algebra.PimsnerPopa.BestConstant
@@ -1166,6 +1167,7 @@ import MathlibContrib.CategoryTheory.Sites.PresheafCentralExtensionObstruction
 import MathlibContrib.CategoryTheory.Sites.SheafCohomologyVanishing
 import MathlibContrib.CategoryTheory.Sites.StackGerbe
 import MathlibContrib.CategoryTheory.StrandRootOfQ
+import MathlibContrib.CategoryTheory.TensorSquareEndomorphisms
 import MathlibContrib.CategoryTheory.TimeCommutator
 import MathlibContrib.CategoryTheory.TimeDifference
 import MathlibContrib.CategoryTheory.TwistedGroupAlgebra.InternalEnd
