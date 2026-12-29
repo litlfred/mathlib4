@@ -528,6 +528,7 @@ import MathlibContrib.Algebra.PairPartitionWeight
 import MathlibContrib.Algebra.PairedTraceStepBound
 import MathlibContrib.Algebra.PairwiseCumulantVanishing
 import MathlibContrib.Algebra.PartialProducts
+import MathlibContrib.Algebra.PathWeightNormalForm
 import MathlibContrib.Algebra.PeelingAreaBound
 import MathlibContrib.Algebra.PeriodPolynomialPairing
 import MathlibContrib.Algebra.PeriodicSummatory
