@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 Leitner. Released under the CC BY 4.0 license.
+Copyright (c) 2026 Leitner. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Data.Set.Finite.Lemmas
 import Mathlib.Order.Basic
