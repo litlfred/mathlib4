@@ -1,5 +1,5 @@
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
-import MathlibContrib.Algebra.StarGramSchmidtTriangular
+import MathlibContrib.LinearAlgebra.Span.StarGramSchmidtTriangular
 
 /-!
 # Measurability of products of vectors

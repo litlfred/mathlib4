@@ -2,7 +2,7 @@ import Mathlib.FieldTheory.RatFunc.Basic
 import Mathlib.RingTheory.Derivation.Basic
 import Mathlib.Algebra.Polynomial.Derivative
 import Mathlib.Algebra.Polynomial.Derivation
-import MathlibContrib.RingTheory.DerivationLocalization
+import MathlibContrib.Algebra.TrivSqZeroExt.DerivationLocalization
 
 /-!
 # The derivation `d/dx` on `K(x)`
