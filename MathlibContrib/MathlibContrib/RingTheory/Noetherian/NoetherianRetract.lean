@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Carl Leitner. All rights reserved.
-Released under CC BY 4.0 as described in the repository LICENSE.
+Released under Apache 2.0 license as described in the file LICENSE.
 
 # Noetherian retracts
 

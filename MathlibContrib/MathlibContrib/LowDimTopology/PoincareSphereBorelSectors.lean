@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 QOU contributors. Released under CC BY 4.0.
+Copyright (c) 2026 QOU contributors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 
 # Σ(2,3,5): the period-60 character and its Borel-sector actions
 

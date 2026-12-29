@@ -1,6 +1,7 @@
 /-
 Copyright (c) 2026 litlfred. All rights reserved.
-Released under MIT license. Authors: Claude (Anthropic).
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Claude (Anthropic).
 
 # Level-selection is logarithmic — conditional on tower growth (GAP-A-3)
 

@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Quantum Observable Universe Contributors. All rights reserved.
-Released under CC BY 4.0 license as described in the file LICENSE.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.Module.Submodule.LinearMap
 import Mathlib.Algebra.BigOperators.Pi

@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026. Released under CC BY 4.0.
+Copyright (c) 2026. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 
 # Divided differences and the up/down branching identities on beta-sets
 
