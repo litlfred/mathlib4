@@ -778,12 +778,14 @@ import MathlibContrib.CategoryTheory.ConnectedGroupoidGerbe
 import MathlibContrib.CategoryTheory.Core.Basic
 import MathlibContrib.CategoryTheory.Core.Glossary
 import MathlibContrib.CategoryTheory.CrossedGroupoid
+import MathlibContrib.CategoryTheory.DualTrace
 import MathlibContrib.CategoryTheory.DualizableFibre
 import MathlibContrib.CategoryTheory.EightfoldWay.TraceSplitting
 import MathlibContrib.CategoryTheory.EmptySite
 import MathlibContrib.CategoryTheory.FibreLoopScalar
 import MathlibContrib.CategoryTheory.FibreTorsionFree
 import MathlibContrib.CategoryTheory.HaagDualityRestriction
+import MathlibContrib.CategoryTheory.HiddenCharge
 import MathlibContrib.CategoryTheory.JetObject
 import MathlibContrib.CategoryTheory.KaroubiMonoidal
 import MathlibContrib.CategoryTheory.LanternRelation
@@ -798,6 +800,7 @@ import MathlibContrib.CategoryTheory.MonoidalCalcVar
 import MathlibContrib.CategoryTheory.MonoidalMeridian
 import MathlibContrib.CategoryTheory.MugerCentre
 import MathlibContrib.CategoryTheory.OddDirac
+import MathlibContrib.CategoryTheory.PairingTrace
 import MathlibContrib.CategoryTheory.PresheafCentralExtensionObstruction
 import MathlibContrib.CategoryTheory.PrimitiveLogarithm
 import MathlibContrib.CategoryTheory.RetractEndomorphisms
