@@ -1,6 +1,6 @@
 /-
 Copyright (c) 2026 Quantum Observable Universe Project.
-Released under the MIT license.
+Released under Apache 2.0 license as described in the file LICENSE.
 
 Active `F9` + `F18(d > 4)` Rare-Decay Golden-Mode FCNC Suite:
 Inami–Lim `X_0(x_t), Y_0(x_t)` Ordered-Ring Rational Bounds & 3-Way Loop Ordering

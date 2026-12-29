@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 QOU authors. Released under CC BY 4.0.
+Copyright (c) 2026 QOU authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 -/
 import Mathlib.Algebra.BigOperators.Intervals
 import Mathlib.Algebra.Ring.GeomSum

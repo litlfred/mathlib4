@@ -1,5 +1,6 @@
 /-
-Copyright (c) 2026 QOU authors. Released under CC BY 4.0.
+Copyright (c) 2026 QOU authors. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
 
 # A bond to a fresh strand is a Markov stabilisation: the vacuum-ring trace has no port cap
 
