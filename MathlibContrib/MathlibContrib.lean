@@ -566,7 +566,6 @@ import MathlibContrib.LinearAlgebra.CoordinateTransvections
 import MathlibContrib.LinearAlgebra.CrossSeven
 import MathlibContrib.LinearAlgebra.CrossSevenIsotropy
 import MathlibContrib.LinearAlgebra.CrossSquareUniqueness
-import MathlibContrib.LinearAlgebra.CupEigenspace
 import MathlibContrib.LinearAlgebra.DerivationConnection
 import MathlibContrib.LinearAlgebra.DetFin
 import MathlibContrib.LinearAlgebra.DetOneAddMinors
@@ -696,7 +695,6 @@ import MathlibContrib.LowDimTopology.BraidThreeDimThree.CubicCells
 import MathlibContrib.LowDimTopology.BraidedEventJoin
 import MathlibContrib.LowDimTopology.BraidedQuantumDimension
 import MathlibContrib.LowDimTopology.BraidedSlide
-import MathlibContrib.LowDimTopology.BranchPointSixNotForced
 import MathlibContrib.LowDimTopology.BrauerTwoStrandSpectral
 import MathlibContrib.LowDimTopology.BringConeLinkEulerNumber
 import MathlibContrib.LowDimTopology.BringConjugationChirality
@@ -1332,7 +1330,6 @@ import MathlibContrib.RingTheory.TorsionFreeDependence
 import MathlibContrib.RingTheory.TraceNilpotent
 import MathlibContrib.RingTheory.TranscendentalAdjoint
 import MathlibContrib.RingTheory.UnitParticlePrincipalPart
-import MathlibContrib.RingTheory.VacuumAlgebra
 import MathlibContrib.SetTheory.MirrorComplex
 import MathlibContrib.Topology.AlexandrovConeSheaf
 import MathlibContrib.Topology.Analytic.AnnulusHomotopy
