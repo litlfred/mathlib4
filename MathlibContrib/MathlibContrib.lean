@@ -70,6 +70,7 @@ import MathlibContrib.Algebra.BigOperators.PiTensorMonomialBasis
 import MathlibContrib.Algebra.BigOperators.RankTwoColourJunction
 import MathlibContrib.Algebra.BigOperators.RydbergPressureGreen
 import MathlibContrib.Algebra.BigOperators.SelfAssumingContexts
+import MathlibContrib.Algebra.BigOperators.SeriesRatioError
 import MathlibContrib.Algebra.BigOperators.SimplicialHodgeLaplacian
 import MathlibContrib.Algebra.BigOperators.SixOneShapeDiscriminant
 import MathlibContrib.Algebra.BigOperators.StokesMatrixDescent
@@ -867,6 +868,7 @@ import MathlibContrib.Analysis.Convex.ConvexSublevel
 import MathlibContrib.Analysis.Convex.OperatorSelectionStrongDuality
 import MathlibContrib.Analysis.Convex.PolytopeEdges
 import MathlibContrib.Analysis.Convex.PolytopeFaces
+import MathlibContrib.Analysis.Convex.ReferenceJensen
 import MathlibContrib.Analysis.Convex.StarConvexRay
 import MathlibContrib.Analysis.CoshCosSeparation.OneLtCosDivCos
 import MathlibContrib.Analysis.DSSObstructions.QKappaIsRootOfUnity
@@ -976,12 +978,14 @@ import MathlibContrib.Analysis.SpecialFunctions.AtomBranchConvexityBound
 import MathlibContrib.Analysis.SpecialFunctions.BurgersCoreStrainCap
 import MathlibContrib.Analysis.SpecialFunctions.C1ZeroSideExponents
 import MathlibContrib.Analysis.SpecialFunctions.CartanPeriodAmbiguity
+import MathlibContrib.Analysis.SpecialFunctions.CosAverageBounds
 import MathlibContrib.Analysis.SpecialFunctions.CoshCosSeparation
 import MathlibContrib.Analysis.SpecialFunctions.CotMittagLefflerReal
 import MathlibContrib.Analysis.SpecialFunctions.CotThreeTermBounds
 import MathlibContrib.Analysis.SpecialFunctions.CrossingTraceWeights
 import MathlibContrib.Analysis.SpecialFunctions.ExpChordLength
 import MathlibContrib.Analysis.SpecialFunctions.ExpNegTaylorOne
+import MathlibContrib.Analysis.SpecialFunctions.ExpSumError
 import MathlibContrib.Analysis.SpecialFunctions.FreeEnergyReadingIsSignedAlgebra
 import MathlibContrib.Analysis.SpecialFunctions.GaussianSumBound
 import MathlibContrib.Analysis.SpecialFunctions.GaussianSumBounds
