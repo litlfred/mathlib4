@@ -777,6 +777,7 @@ import MathlibContrib.Algebra.TrivSqZeroExt.LocalizationDerivation
 import MathlibContrib.Algebra.TrivSqZeroExt.NoncommJet
 import MathlibContrib.Algebra.TwistedGroupAlgebra.Basic
 import MathlibContrib.Algebra.UndeclaredChoicesD2cu
+import MathlibContrib.Algebra.UqMinus
 import MathlibContrib.Algebra.UqRankTwoFibre
 import MathlibContrib.Algebra.VacuumRingFreshStrand
 import MathlibContrib.Algebra.VacuumRingStrandCycle
@@ -1127,10 +1128,14 @@ import MathlibContrib.CategoryTheory.AcyclicResolution
 import MathlibContrib.CategoryTheory.BBStratification
 import MathlibContrib.CategoryTheory.Basic
 import MathlibContrib.CategoryTheory.CategoricalPolyJets
+import MathlibContrib.CategoryTheory.CategoricalTime
 import MathlibContrib.CategoryTheory.ConnectedGroupoidGerbe
+import MathlibContrib.CategoryTheory.DualTrace
 import MathlibContrib.CategoryTheory.Glossary
+import MathlibContrib.CategoryTheory.HiddenCharge
 import MathlibContrib.CategoryTheory.JetObject
 import MathlibContrib.CategoryTheory.KaroubiMonoidal
+import MathlibContrib.CategoryTheory.LanternRelation
 import MathlibContrib.CategoryTheory.Linear.EmptySite
 import MathlibContrib.CategoryTheory.Linear.FibreTorsionFree
 import MathlibContrib.CategoryTheory.Linear.ModuleConnection
@@ -1148,13 +1153,21 @@ import MathlibContrib.CategoryTheory.Monoidal.RightDualIsoUnique
 import MathlibContrib.CategoryTheory.Monoidal.SeparableAlgebra
 import MathlibContrib.CategoryTheory.Monoidal.StrandMoves
 import MathlibContrib.CategoryTheory.Monoidal.UnitScalars
+import MathlibContrib.CategoryTheory.PairingTrace
 import MathlibContrib.CategoryTheory.Preadditive.FibreLoopScalar
 import MathlibContrib.CategoryTheory.Preadditive.MonoidalCalcVar
 import MathlibContrib.CategoryTheory.Preadditive.OddDirac
+import MathlibContrib.CategoryTheory.RibbonClosure
+import MathlibContrib.CategoryTheory.RibbonPartialTrace
+import MathlibContrib.CategoryTheory.RibbonTrace
+import MathlibContrib.CategoryTheory.RigidTensorDual
 import MathlibContrib.CategoryTheory.Sites.CausalSite
 import MathlibContrib.CategoryTheory.Sites.PresheafCentralExtensionObstruction
 import MathlibContrib.CategoryTheory.Sites.SheafCohomologyVanishing
 import MathlibContrib.CategoryTheory.Sites.StackGerbe
+import MathlibContrib.CategoryTheory.StrandRootOfQ
+import MathlibContrib.CategoryTheory.TimeCommutator
+import MathlibContrib.CategoryTheory.TimeDifference
 import MathlibContrib.CategoryTheory.TwistedGroupAlgebra.InternalEnd
 import MathlibContrib.Combinatorics.Enumerative.HuygensTautochroneAndAbelCatalanBridge
 import MathlibContrib.Combinatorics.Enumerative.PartitionCountSix
@@ -1315,6 +1328,8 @@ import MathlibContrib.Data.Fintype.TwistSeparationContent
 import MathlibContrib.Data.Fintype.TwoBodyIsovectorCount
 import MathlibContrib.Data.FiveTwoOffset.Defs
 import MathlibContrib.Data.FunctionalEquations.ShiftCocycle
+import MathlibContrib.Data.GAlgebraNoetherian
+import MathlibContrib.Data.GAlgebraTools
 import MathlibContrib.Data.GrobnerShirshov.FlagPanelQuadratic
 import MathlibContrib.Data.HalfOpenSimplexCount
 import MathlibContrib.Data.HigherDerivation
@@ -1987,6 +2002,7 @@ import MathlibContrib.LinearAlgebra.SymmetricDifferentials
 import MathlibContrib.LinearAlgebra.TangentAlgebraSplitting
 import MathlibContrib.LinearAlgebra.TensorEigenvalueSum
 import MathlibContrib.LinearAlgebra.TwistedInvariants
+import MathlibContrib.LinearAlgebra.UqMinusA2Noetherian
 import MathlibContrib.LinearAlgebra.VacuumAlgebra
 import MathlibContrib.LinearAlgebra.WeightProjections
 import MathlibContrib.Logic.BetaDifferenceIsospinSlope
@@ -2535,6 +2551,7 @@ import MathlibContrib.LowDimTopology.RationalAssociator.NaturalDenominators
 import MathlibContrib.LowDimTopology.RationalAssociator.SlTwoInvariantThreeForm
 import MathlibContrib.LowDimTopology.ReidemeisterMassInvariance
 import MathlibContrib.LowDimTopology.ResidueAtRoot
+import MathlibContrib.LowDimTopology.RibbonHopfLink
 import MathlibContrib.LowDimTopology.RossmannCCBridge
 import MathlibContrib.LowDimTopology.RoundedWaterfillExchange
 import MathlibContrib.LowDimTopology.S4S3HalfSymmetricProjection
@@ -2941,6 +2958,7 @@ import MathlibContrib.QuantumAlgebra.Hecke.T2HeckeTwoSeparable
 import MathlibContrib.QuantumAlgebra.Hecke.TowerStateMarkovFromStabilisation
 import MathlibContrib.QuantumAlgebra.Hecke.WenzlPochhammerBoundary
 import MathlibContrib.QuantumAlgebra.HeckeBaerStarGeneric
+import MathlibContrib.QuantumAlgebra.HeckeLineDegree
 import MathlibContrib.QuantumAlgebra.HeckeTemperleyLieb.YoungChannelLogRatioLe
 import MathlibContrib.QuantumAlgebra.HeckeTowerHeat.NotGaussian
 import MathlibContrib.QuantumAlgebra.HigmanNormMap
@@ -3074,6 +3092,7 @@ import MathlibContrib.QuantumAlgebra.QuantumGroups.UqSU4CasimirFromFullTwist
 import MathlibContrib.QuantumAlgebra.QuantumGroups.UqSU4CasimirOfYoungShape
 import MathlibContrib.QuantumAlgebra.QuantumGroups.UqSl3QuantumCasimir
 import MathlibContrib.QuantumAlgebra.QuantumGroups.WeightedTraceCasimir
+import MathlibContrib.QuantumAlgebra.QuantumPlaneMonomialPowers
 import MathlibContrib.QuantumAlgebra.QuantumSL2.Contraction
 import MathlibContrib.QuantumAlgebra.QuantumSixJ.QInt
 import MathlibContrib.QuantumAlgebra.QuantumTensorSquare.Basic
@@ -3114,6 +3133,7 @@ import MathlibContrib.QuantumAlgebra.TiltingSl2.SplitExtension
 import MathlibContrib.QuantumAlgebra.TowerGapEquation
 import MathlibContrib.QuantumAlgebra.TwBasis
 import MathlibContrib.QuantumAlgebra.TwistedAmbidextrousAdjunction
+import MathlibContrib.QuantumAlgebra.UqMinusA2PBW
 import MathlibContrib.QuantumAlgebra.WedderburnIdempotents
 import MathlibContrib.QuantumAlgebra.WedderburnTraceDecomposition
 import MathlibContrib.QuantumAlgebra.WedderburnWeightCanonical
@@ -3171,6 +3191,7 @@ import MathlibContrib.RingTheory.BergmanDiamondLemma
 import MathlibContrib.RingTheory.Bialgebra.ConvolutionDual
 import MathlibContrib.RingTheory.Bialgebra.FibreCoend
 import MathlibContrib.RingTheory.Bialgebra.LaurentGroupLike
+import MathlibContrib.RingTheory.CellSplit
 import MathlibContrib.RingTheory.CellularAlgebra
 import MathlibContrib.RingTheory.CentralCornerRadical
 import MathlibContrib.RingTheory.Coalgebra.ConvolutionAlgebra
@@ -3200,10 +3221,12 @@ import MathlibContrib.RingTheory.Finiteness.ComplexSpan
 import MathlibContrib.RingTheory.Finiteness.LocalCohomologyPrincipal
 import MathlibContrib.RingTheory.Finiteness.PhotonPolarisationCount
 import MathlibContrib.RingTheory.FormalGroupLaw
+import MathlibContrib.RingTheory.GolodShafarevichDegree
 import MathlibContrib.RingTheory.GradedAlgebra.GradingOfCoaction
 import MathlibContrib.RingTheory.GradedAlgebra.ReebWeightGrading
 import MathlibContrib.RingTheory.GradedAlgebra.StephensonZhang
 import MathlibContrib.RingTheory.HochschildChainComplexAndHKR
+import MathlibContrib.RingTheory.HomogeneousRelationGrowth
 import MathlibContrib.RingTheory.Ideal.AdjointUnits
 import MathlibContrib.RingTheory.Ideal.AmplitudeVariance
 import MathlibContrib.RingTheory.Ideal.ArrayThree
@@ -3282,6 +3305,7 @@ import MathlibContrib.RingTheory.RootsOfUnity.KowalskiWeylIndependence
 import MathlibContrib.RingTheory.RootsOfUnity.RegularRootOfUnity
 import MathlibContrib.RingTheory.RootsOfUnity.RootsOfUnityProduct
 import MathlibContrib.RingTheory.RootsOfUnity.StrangeSumRootOfUnity
+import MathlibContrib.RingTheory.SerreCriticalRing
 import MathlibContrib.RingTheory.SimpleModule.CobdDuality
 import MathlibContrib.RingTheory.SimpleModule.ContravariantForm
 import MathlibContrib.RingTheory.SimpleModule.MatrixSemisimple
@@ -3301,6 +3325,7 @@ import MathlibContrib.RingTheory.TorsionIso
 import MathlibContrib.RingTheory.TraceNilpotent
 import MathlibContrib.RingTheory.ValuationOfRoots
 import MathlibContrib.RingTheory.VanDerPutReversatAlgebra
+import MathlibContrib.RingTheory.VolumeFormRing
 import MathlibContrib.SetTheory.Cardinal.MirrorComplex
 import MathlibContrib.SetTheory.Cardinal.PermFiveCode
 import MathlibContrib.SetTheory.Cardinal.RealRingHom
