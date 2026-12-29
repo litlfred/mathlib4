@@ -1,4 +1,4 @@
-import MathlibContrib.Algebra.RingInversePos
+import MathlibContrib.Algebra.GroupWithZero.RingInversePos
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.Tactic.Ring
 import Mathlib.Tactic.Linarith

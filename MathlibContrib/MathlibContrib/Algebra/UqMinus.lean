@@ -1,4 +1,4 @@
-import MathlibContrib.QuantumAlgebra.QuantumWeightModule
+import MathlibContrib.QuantumAlgebra.QuantumGroups.QuantumWeightModule
 import Mathlib.Algebra.FreeAlgebra
 import Mathlib.Algebra.RingQuot
 

@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Quantum Observable Universe Formalization Team
 -/
 import MathlibContrib.Algebra.GaussianComparison.Near
-import MathlibContrib.Algebra.TruncatedExpLog
+import MathlibContrib.Data.Nat.TruncatedExpLog
 
 /-!
 # The truncated logarithm and powers of `1 + X`

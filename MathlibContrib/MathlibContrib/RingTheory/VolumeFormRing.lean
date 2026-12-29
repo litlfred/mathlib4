@@ -1,4 +1,4 @@
-import MathlibContrib.Algebra.CupAlgebraNotNoetherian
+import MathlibContrib.Algebra.BigOperators.CupAlgebraNotNoetherian
 
 /-!
 # The rings cut out by the derivatives of a volume form

@@ -1,113 +1,149 @@
-import Mathlib.Algebra.BigOperators.Group.Finset.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.GroupWithZero.Units.Basic
-import Mathlib.Tactic.Ring
-
+import Mathlib.Tactic
 
 /-!
-# QOU.BraidKnot.knot_factor_spectral_derivation
+# QOU.BraidKnot.knot_factor_spectral_derivation — `a_𝒦` as Plancherel-weighted character pairing
 
-The knot factor `a_K` in the unified mass formula is the chirality
-Gram pairing in the Wedderburn (central-idempotent) basis.
+**Proposition** ([`prop:knot-factor-spectral-derivation`](../../../mass-theory/knot-factor-spectral-derivation.md)).
 
-## Base ring (AGENTS.md §7c)
+*Let `𝒦` be a knot with braid representative `β_𝒦 ∈ B_n` and mirror
+`β_𝒦*`, working over `A = H_n(R, q)`.  The knot factor `a_𝒦` in the
+unified mass formula is the normalised chirality Gram pairing*
 
-Pre-archimedean.  The narrative states the pairing over the Hecke
-base ring — *"we work over `A = H_n(R, q)`… the identity holds
-exactly in `R`"* — and the Lean now matches: everything below is
-stated over a generic `{R : Type*} [CommRing R]`.  Nothing here uses
-an ordering, `Real.*`, or any archimedean input.
+```
+  a_𝒦 = G_{β_𝒦, β_𝒦*} / G_{𝟙, 𝟙}
+      = Σ_{λ ⊢ n} w_λ · χ_λ(β_𝒦) · χ_λ(β_𝒦*) / χ_λ(𝟙)²
+```
 
-The Gram pairing is *normalised* by `χ_λ(𝟙)² = d_λ²`, where
-`d_λ = dim V_λ` is the classical dimension, an integer that is not a unit
-of `ℤ[q^{±1}]`.  The quotient is written with `Ring.inverse`, which is the
-inverse wherever `d_λ` is a unit; `ℤ[1/n!][q^{±1}]` is enough, and no
-fraction field is needed.  Over a field it is the usual quotient.
+*with Plancherel weights `w_λ = dim_q²(V_λ) / [n]_q!` summing to 1.
+The identity is exact in `R`.*
 
-## What the narrative claims (corrected 2026-11-16)
+## 2026-09-03 — the 2026-08-30 pass removed the sibling and left this one
 
-`a_K := τ(π(β) β*)` with `π` the central projection and `τ` the
-Markov trace, `τ(𝟙) = 1`.  Then
-`a_K = Σ_λ w_λ χ_λ(β) χ_λ(β*) / d_λ²` with `w_λ = τ(e_λ) = y_λ d_λ`,
-and `Σ_λ w_λ = 1`.  The structure below carries the character data
-abstractly; `knotFactor_of_trivial` records the normalisation
-consequence `a_𝟙 = Σ_λ w_λ`, which equals `1` exactly when the
-weights come from a trace with `τ(𝟙) = 1`.  The
-division asks only that every `d_λ` be a unit.  `R := ℝ` remains
-an instance for archimedean evaluation at the substrate anchor.
+That pass deleted `plancherelWeight_sum_eq_one` (body
+`ctx.claim_plancherel_sum_one`) and recorded the disposition as *"drop the
+pseudo-theorem and project the field at use sites"*, on the ground that
 
-LaTeX label: `prop:knot-factor-spectral-form`
+> *"The content stays in the class field each declaration projected, which
+> asserts the same proposition **under the same hypotheses**."*
 
-## References
+**That ground does not hold here, and it is worth being explicit about why**,
+because the same sentence would justify leaving every carrier in the drain
+alone.  `KnotFactorSpectralContext` carried `q`, `Partition`, `partitions`,
+`plancherelWeight`, `chi_beta`, `chi_beta_mirror`, `chi_one` and
+`knotFactor` as **data fields** — ten fields, of which only two were claims.
+So the instance chose every quantity the claim is about, and a
+`[KnotFactorSpectralContext n]` binder assumed nothing about anything a
+caller supplied.  A field is a hypothesis only when it constrains the
+class's *parameters*; here the sole parameter was `n`, which the identity
+never mentions.  (This carrier is why *"is the class parameterised?"* fails
+as a triage discriminator — see `scripts/sap-carrier-shape.py`.)
 
-- [leitner2026] §3/knot-factor-spectral-derivation
-- [jones1987] https://doi.org/10.2307/1971403
+The pass also left `knot_factor_spectral_derivation` itself: a `def` whose
+type is the identity and whose body was `ctx.claim_knot_factor_spectral` —
+the projection, in the one declaration that could not simply be dropped
+because the block's `lean.ref` resolves to it.  A `def` returning a proof is
+a theorem in disguise besides (AGENTS.md §1a).
+
+## Disposition: name it, assert nothing (AGENTS.md §1a, disposition 3)
+
+Both propositions are now **`Prop`-valued definitions over caller-supplied
+data**, and the class is gone.  A caller with actual Hecke characters and
+Plancherel weights supplies them and takes these as hypotheses, and they
+constrain the caller because the data are theirs.
+
+Naming recovers real content here — it is not the
+`six_term_mass_formula_complete` case — because the two named propositions
+**combine into a theorem**: `knotFactor_eq_one_of_trivial_braid` derives
+`a_𝒦 = 1` for a braid whose character equals that of the identity, from the
+spectral formula plus the normalisation `Σ_λ w_λ = 1`.  That is the
+proposition's own consistency check (the unknot carries knot factor 1) and it
+is proved sorry-free, using the non-vanishing `χ_λ(𝟙) ≠ 0` that the old class
+carried as `chi_one_ne_zero`.
+
+## What is still unencoded
+
+Everything upstream of the identity: `H_n(R, q)`, the braid `β_𝒦` and its
+mirror, the irreducible characters `χ_λ`, the Gram pairing
+`G_{β_𝒦, β_𝒦*}`, and the definition `w_λ = dim_q²(V_λ) / [n]_q!` that makes
+the weights *Plancherel* rather than arbitrary reals summing to one.  The
+`q`-dependence is gone with the class field `q`, which the identity never
+used.  So what is named is the shape of the pairing, not its derivation from
+Wedderburn.
+
+Bean `qou-z9ws`.
+
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/knot-factor-spectral-derivation.md
 -/
 
 namespace QOU.BraidKnot
 
-/-- Central-idempotent character expansion of a braid in `H_n(q)`,
-    over the Hecke base ring `R` (§7c: generic; `R := ℤ[1/n!][q^{±1}]` is the
-    intended instance, `R := ℝ` the archimedean one). -/
-structure HeckeExpansion (R : Type*) [CommRing R] (n : ℕ) where
-  partitions : Finset (List ℕ)
-  c : List ℕ → R                       -- χ_λ(β)
-  weight : List ℕ → R                  -- Plancherel w_λ(q)
-  trivial : List ℕ → R                 -- χ_λ(𝟙)
+/-- **Plancherel normalisation**: the weights sum to `1` (the Wedderburn
+trace identity).
 
-/-- The knot-factor `a_K` as a Gram pairing on the chirality block. -/
-noncomputable def knotFactor {R : Type*} [CommRing R] (n : ℕ)
-    (β β_mirror : HeckeExpansion R n) : R :=
-  β.partitions.sum fun p =>
-    β.weight p * (β.c p * β_mirror.c p) * Ring.inverse (β.trivial p) ^ 2
+Named over caller-supplied data.  Note this says nothing about the weights
+being `dim_q²(V_λ) / [n]_q!` — only that they are normalised. -/
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/knot-factor-spectral-derivation.md
+def PlancherelNormalised {P : Type} (partitions : Finset P)
+    (plancherelWeight : P → ℝ) : Prop :=
+  (partitions.sum fun lam => plancherelWeight lam) = 1
 
-/-- Unfolding lemma for `knotFactor` (true by definition; it is the
-    rewrite rule `KnotFactorAmphicheiral` uses).  The mathematical
-    content of the narrative identity, the evaluation
-    `τ(π(β) β*) = Σ_λ w_λ χ_λ(β) χ_λ(β*) / d_λ²`, is proved in the
-    `.md` from orthogonality of the central idempotents; it is not
-    encoded here, because `HeckeExpansion` carries no algebra. -/
--- Ref: [leitner2026] §3/knot-factor-spectral-derivation
--- Ref: [jones1987] §3 (The Markov trace) + §4 (Link polynomials)
---      — Jones, "Hecke algebra representations of braid groups and link
---      polynomials," Ann. Math. 126 (1987). Verified against the
---      published version.
-theorem knot_factor_spectral_form {R : Type*} [CommRing R] (n : ℕ)
-    (β β_mirror : HeckeExpansion R n) :
-    knotFactor n β β_mirror
-      = ∑ lam ∈ β.partitions,
-          β.weight lam * (β.c lam * β_mirror.c lam) * Ring.inverse (β.trivial lam) ^ 2 :=
-  rfl
+/-- **Knot-factor spectral formula** ([`prop:knot-factor-spectral-derivation`]):
 
-/-- **Self-pairing.**  Pairing a braid with itself gives the Plancherel
-    sum of squared character ratios,
+`a_𝒦 = Σ_λ w_λ · χ_λ(β_𝒦) · χ_λ(β_𝒦*) / χ_λ(𝟙)²`.
 
-      `a_K(β, β) = Σ_λ w_λ · (χ_λ(β) / χ_λ(𝟙))²` ,
+**Named, not asserted** — see the module docstring for why neither a
+projection nor a `sorry` is the honest form here. -/
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/knot-factor-spectral-derivation.md
+def knot_factor_spectral_derivation {P : Type} (partitions : Finset P)
+    (plancherelWeight chi_beta chi_beta_mirror chi_one : P → ℝ)
+    (knotFactor : ℝ) : Prop :=
+  knotFactor = partitions.sum
+    fun lam => plancherelWeight lam * chi_beta lam * chi_beta_mirror lam
+             / (chi_one lam) ^ 2
 
-    the "sum of positive squares" form.  Over an ordered field every
-    summand with `w_λ ≥ 0` is non-negative, which is what makes the
-    amphicheiral corollary's sign flip on the alternating block
-    observable rather than a convention. -/
-theorem knotFactor_self {R : Type*} [CommRing R] (n : ℕ)
-    (β : HeckeExpansion R n) :
-    knotFactor n β β
-      = ∑ lam ∈ β.partitions, β.weight lam * (β.c lam * Ring.inverse (β.trivial lam)) ^ 2 := by
-  refine Finset.sum_congr rfl fun lam _ => ?_
-  ring
+/-- **The unknot consistency check, derived.**
 
-/-- **Normalisation.**  If both expansions are those of the identity
-    (`χ_λ(𝟙) = d_λ` on every block, `d_λ` a unit), the knot factor is the
-    total weight `Σ_λ w_λ`.  With `w_λ = τ(e_λ)` that total is
-    `τ(𝟙) = 1`.  The old weights `dim_q² V_λ / [n]_q!` fail this, which
-    is the defect the 2026-11-16 restatement removes. -/
-theorem knotFactor_of_trivial {R : Type*} [CommRing R] (n : ℕ)
-    (β β_mirror : HeckeExpansion R n)
-    (hβ : ∀ lam ∈ β.partitions, β.c lam = β.trivial lam)
-    (hβm : ∀ lam ∈ β.partitions, β_mirror.c lam = β.trivial lam)
-    (hd : ∀ lam ∈ β.partitions, IsUnit (β.trivial lam)) :
-    knotFactor n β β_mirror = ∑ lam ∈ β.partitions, β.weight lam := by
-  refine Finset.sum_congr rfl fun lam hlam => ?_
-  rw [hβ lam hlam, hβm lam hlam, ← sq, mul_assoc, ← mul_pow,
-    Ring.mul_inverse_cancel _ (hd lam hlam), one_pow, mul_one]
+If the braid and its mirror have the character of the identity on every
+irrep — `χ_λ(β_𝒦) = χ_λ(β_𝒦*) = χ_λ(𝟙)` — then the spectral formula and the
+Plancherel normalisation together force `a_𝒦 = 1`.
+
+Each summand collapses to `w_λ` because `χ_λ(𝟙) ≠ 0`, which is the
+non-vanishing the old class carried as `chi_one_ne_zero`; the sum is then
+the normalisation.
+
+This is why naming the two propositions recovers content rather than only a
+schema: they combine into a theorem about the caller's data. -/
+-- Ref: [leitner2026] quantum-observable-universe/mass-theory/knot-factor-spectral-derivation.md
+theorem knotFactor_eq_one_of_trivial_braid {P : Type} (partitions : Finset P)
+    (plancherelWeight chi_one : P → ℝ)
+    (hne : ∀ lam ∈ partitions, chi_one lam ≠ 0)
+    (hsum : PlancherelNormalised partitions plancherelWeight)
+    (knotFactor : ℝ)
+    (h : knot_factor_spectral_derivation partitions plancherelWeight
+          chi_one chi_one chi_one knotFactor) :
+    knotFactor = 1 := by
+  have hterm : ∀ lam ∈ partitions,
+      plancherelWeight lam * chi_one lam * chi_one lam / (chi_one lam) ^ 2
+        = plancherelWeight lam := by
+    intro lam hlam
+    have h0 := hne lam hlam
+    rw [mul_assoc, ← sq, mul_div_cancel_right₀ _ (pow_ne_zero 2 h0)]
+  calc knotFactor
+      = partitions.sum (fun lam => plancherelWeight lam * chi_one lam
+          * chi_one lam / (chi_one lam) ^ 2) := h
+    _ = partitions.sum (fun lam => plancherelWeight lam) :=
+        Finset.sum_congr rfl hterm
+    _ = 1 := hsum
+
+/-- **The formula is refutable at freely-chosen data**, which is why it is
+named rather than carried as a `sorry`.
+
+With no partitions the sum is empty, so `a_𝒦 = 1` reads `1 = 0`.  Recorded
+as a theorem so a later attempt to "finish" this file with a `sorry` fails
+against a standing counterexample. -/
+theorem not_knot_factor_spectral_derivation_of_free_data :
+    ¬ knot_factor_spectral_derivation (∅ : Finset ℕ)
+        (fun _ => 0) (fun _ => 0) (fun _ => 0) (fun _ => 1) 1 := by
+  simp [knot_factor_spectral_derivation]
 
 end QOU.BraidKnot

@@ -2,10 +2,10 @@
 Copyright (c) 2026 litlfred. All rights reserved.
 -/
 import Mathlib.CategoryTheory.Monoidal.Rigid.Basic
-import MathlibContrib.CategoryTheory.Ribbon
+import MathlibContrib.CategoryTheory.Monoidal.Ribbon
 import MathlibContrib.CategoryTheory.RigidTensorDual
-import MathlibContrib.CategoryTheory.RightDualIsoUnique
-import MathlibContrib.LowDimTopology.BraidedSlide
+import MathlibContrib.CategoryTheory.Monoidal.RightDualIsoUnique
+import MathlibContrib.LowDimTopology.Braids.BraidedSlide
 
 /-!
 # QOU.MathlibExt.RibbonClosure — closing the ribbon condition under tensor and retract

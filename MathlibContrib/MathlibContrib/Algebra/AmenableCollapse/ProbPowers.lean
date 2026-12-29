@@ -1,5 +1,5 @@
 /- Copyright (c) 2026 Quantum Observable Universe Contributors. Released under Apache 2.0 license. -/
-import MathlibContrib.Algebra.Mean
+import MathlibContrib.Data.Real.Mean
 import Mathlib.Algebra.MonoidAlgebra.Basic
 import Mathlib.Algebra.Order.Field.GeomSum
 import Mathlib.LinearAlgebra.Finsupp.LinearCombination

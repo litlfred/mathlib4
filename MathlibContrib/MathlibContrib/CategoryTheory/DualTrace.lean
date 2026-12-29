@@ -6,7 +6,7 @@ import Mathlib.CategoryTheory.Linear.Basic
 import Mathlib.CategoryTheory.Monoidal.Linear
 import Mathlib.CategoryTheory.Monoidal.Rigid.Braided
 import MathlibContrib.CategoryTheory.PairingTrace
-import MathlibContrib.CategoryTheory.Ribbon
+import MathlibContrib.CategoryTheory.Monoidal.Ribbon
 
 /-!
 # A process and its dual have the same trace

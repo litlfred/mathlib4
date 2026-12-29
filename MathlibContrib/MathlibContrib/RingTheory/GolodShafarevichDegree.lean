@@ -1,5 +1,5 @@
-import MathlibContrib.Algebra.GolodShafarevich
-import MathlibContrib.RingTheory.StephensonZhang
+import MathlibContrib.Algebra.MonoidAlgebra.GolodShafarevich
+import MathlibContrib.RingTheory.GradedAlgebra.StephensonZhang
 import MathlibContrib.RingTheory.VolumeFormRing
 import Mathlib.RingTheory.Ideal.Quotient.Operations
 
