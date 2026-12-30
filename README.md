@@ -8,6 +8,14 @@
 It contains both programming infrastructure and mathematics,
 as well as tactics that use the former and allow to develop the latter.
 
+## This Fork (`litlfred/mathlib4`) — Build & Independently Verify
+
+In addition to upstream `Mathlib` (`leanprover/lean4:v4.37.0-rc1`), this repository hosts two non-interfering overlays:
+
+- **[`MathlibContrib/`](MathlibContrib/)** (`leanprover/lean4:v4.35.0`) — standalone Lake package of general-purpose Lean 4 theorems contributed from [`litlfred/qou`](https://github.com/litlfred/qou), pinned to upstream `mathlib4 @ 56a005855ea17e0b0958f73ec801ae140b0a1679`.
+- **[`folio/`](folio/)** — 26-volume Bourbaki-style HTML treatise and cited Lean declaration visualizer published at **[litlfred.github.io/mathlib4](https://litlfred.github.io/mathlib4/)** ([Lean declaration visualizer](https://litlfred.github.io/mathlib4/en/lean/)).
+- **Standalone human reproduction & kernel verification guide (no AI tooling required):** **[`docs/HOW-TO-BUILD.md`](docs/HOW-TO-BUILD.md)** (published at **[litlfred.github.io/mathlib4/how-to-build/](https://litlfred.github.io/mathlib4/how-to-build/)**; companion `qou` verification guide at [`litlfred/qou/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/qou/blob/main/docs/HOW-TO-BUILD.md)).
+
 ## Installation
 
 You can find detailed instructions to install Lean, mathlib, and supporting tools on [our website](https://leanprover-community.github.io/get_started.html).

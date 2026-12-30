@@ -8,7 +8,19 @@ builds against the Mathlib revision in `lakefile.toml`, not against the Mathlib
 in this checkout. Mathlib's build cache is keyed on the root `lakefile.lean`,
 `lean-toolchain` and `lake-manifest.json`, so none of those are touched.
 
-To use it:
+## Build & Verify From Scratch
+
+For complete cached (`~5–15 min`), cold zero-trust from-source (`~60–90 min`), and kernel axiom-audit instructions with no AI tooling required, see **[`../docs/HOW-TO-BUILD.md`](../docs/HOW-TO-BUILD.md)** (web view: [`litlfred.github.io/mathlib4/how-to-build/`](https://litlfred.github.io/mathlib4/how-to-build/)).
+
+Quick verification with upstream Mathlib's precompiled `.olean` cache:
+
+```bash
+cd MathlibContrib
+lake exe cache get
+lake build
+```
+
+To use it as a Lake dependency:
 
 ```toml
 [[require]]
