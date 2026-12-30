@@ -1163,6 +1163,8 @@ import MathlibContrib.Analysis.LambPrefactorFromLadder.LadderHasDerivAt
 import MathlibContrib.Analysis.LambPrefactorFromLadder.LambLogAdditive
 import MathlibContrib.Analysis.LaplaceCubic.AbsExpNegSubLe
 import MathlibContrib.Analysis.LaplaceTest.IntegrableMulExp
+import MathlibContrib.Analysis.LatticeFermion.FilledSea
+import MathlibContrib.Analysis.LatticeFermion.WilsonDeterminant
 import MathlibContrib.Analysis.LatticeLocalCLT.JordanCosBound
 import MathlibContrib.Analysis.LatticeLocalCLT.ReturnKernel
 import MathlibContrib.Analysis.LatticeLocalCLT.WallisEven
@@ -1173,6 +1175,7 @@ import MathlibContrib.Analysis.LevyContinuity.TrigPolyApprox
 import MathlibContrib.Analysis.LiWangRegulatorPeriods.DifferentiableAtEval2
 import MathlibContrib.Analysis.LiWangRegulatorPeriods.Symbol
 import MathlibContrib.Analysis.LinearAlgebra.DetOneAddHolder
+import MathlibContrib.Analysis.LinearAlgebra.LogDetTangent
 import MathlibContrib.Analysis.LinearAlgebra.SimultaneousDiagonal
 import MathlibContrib.Analysis.LinearAlgebra.TraceHolder
 import MathlibContrib.Analysis.LinearAlgebra.TwoComponentChain
