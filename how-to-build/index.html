@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en"><head>
+<script data-folio-saved-scheme>(function(){var d=document.documentElement,s=null,c="dark";try{s=localStorage.getItem("fa-color-scheme")}catch(e){}if(s!=="light"&&s!=="dark"){s="light";try{if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches)s="dark"}catch(e){}}try{var n=document.getElementById("fa-site-scheme");if(n)c=JSON.parse(n.textContent).scheme==="light"?"light":"dark"}catch(e){}d.setAttribute("data-fa-scheme",s);var j=window.jtd;if(s!==c&&j&&typeof j.setTheme==="function"){try{j.setTheme(s)}catch(e){}}})();</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>How to Build and Independently Verify | mathlib4 &amp; MathlibContrib</title><style>body{font:16px/1.55 system-ui,sans-serif;max-width:52rem;margin:0 auto;padding:1rem 1.25rem;color:#1f2328;background:#fff}
+a{color:#0969da}code{font-size:.9em}dl.fa-bib-fields{display:grid;grid-template-columns:max-content 1fr;gap:.25rem 1rem}dt{font-weight:600}
+@media (prefers-color-scheme:dark){body{color:#e6edf3;background:#0d1117}a{color:#58a6ff}}
+html[data-theme=dark] body{color:#e6edf3;background:#0d1117}html[data-theme=light] body{color:#1f2328;background:#fff}</style><link rel="stylesheet" href="../assets/css/navbar.css"><script src="../assets/navbar/rail-28bnnsh45bc.js" defer></script><script src="../assets/js/navbar.js" defer></script><link rel="stylesheet" href="../assets/page-layout.css" data-fa-page-layout><script src="../assets/page-layout.js" defer data-fa-page-layout></script><script src="../assets/draft-banner.js" defer data-fa-page-layout></script><noscript data-fa-draft-noscript><link rel="stylesheet" href="../assets/draft-banner-noscript.css"></noscript><meta name="fa-platform-base" content="https://litlfred.github.io/folio-assistant" data-fa-platform-ui><link rel="stylesheet" href="../assets/css/docs-ui.css" data-fa-platform-ui><script src="../assets/js/docs-ui.js" defer data-fa-platform-ui></script><meta name="fa-pinned-data" content=".."></head>
+<body><script type="application/json" id="fa-rail" data-fa-root="https://litlfred.github.io/folio-assistant" data-fa-to-root="..">{"data":"rail-28bnnsh45bc"}</script><nav class="fa-nav" aria-label="folio-assistant" data-fa-rail="pending"><a href="../">mathlib4</a></nav><div id="main-header" class="main-header fa-site-bar fa-page-bar"><a class="fa-page-bar-home" href="../">mathlib4</a><span class="fa-page-bar-locale" data-fa-slot="locale"></span></div>
+<main>
+<h1>How to Build and Independently Verify (<code>litlfred/mathlib4</code>)</h1>
+<p>This guide explains how any reader or referee can reproduce and verify every component of <a href="https://github.com/litlfred/mathlib4"><code>litlfred/mathlib4</code></a> from a clean machine using standard open-source tools (<code>git</code>, <code>elan</code>, <code>lake</code>, <code>bun</code>, and <code>python3</code>), <strong>with no AI tooling or proprietary services required</strong>.</p>
+<hr>
+<h2>Architecture Overview: Two Lean Toolchains + One HTML Treatise Overlay</h2>
+<p>This repository hosts three non-interfering layers:</p>
+<table>
+<thead>
+<tr>
+<th>Layer</th>
+<th>Directory</th>
+<th>Lean Toolchain</th>
+<th>Purpose</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>1. <code>MathlibContrib</code></strong></td>
+<td><a href="https://github.com/litlfred/mathlib4/tree/main/MathlibContrib/"><code>MathlibContrib/</code></a></td>
+<td><code>leanprover/lean4:v4.35.0</code></td>
+<td>Standalone Lake package of general-purpose mathematical theorems contributed from <a href="https://github.com/litlfred/qou"><code>litlfred/qou</code></a>. Builds against pinned upstream Mathlib (<code>56a005855ea17e0b0958f73ec801ae140b0a1679</code>) via <a href="https://github.com/litlfred/mathlib4/blob/main/MathlibContrib/lakefile.toml"><code>MathlibContrib/lakefile.toml</code></a> and <a href="https://github.com/litlfred/mathlib4/blob/main/MathlibContrib/lake-manifest.json"><code>MathlibContrib/lake-manifest.json</code></a>. Never modifies root <code>Mathlib/</code>.</td>
+</tr>
+<tr>
+<td><strong>2. Root <code>Mathlib</code></strong></td>
+<td><a href="https://github.com/litlfred/mathlib4/tree/main/Mathlib/"><code>Mathlib/</code></a>, <a href="https://github.com/litlfred/mathlib4/blob/main/lakefile.lean"><code>lakefile.lean</code></a></td>
+<td><code>leanprover/lean4:v4.37.0-rc1</code></td>
+<td>Upstream Mathlib4 tree (<code>Mathlib.lean</code>, <code>MathlibTest/</code>, <code>Archive/</code>, <code>Counterexamples/</code>), untouched by <code>MathlibContrib/</code> and <code>folio/</code>.</td>
+</tr>
+<tr>
+<td><strong>3. Mathlib as a Treatise</strong></td>
+<td><a href="https://github.com/litlfred/mathlib4/tree/main/folio/"><code>folio/</code></a></td>
+<td>None required at site build (reads published <code>doc-gen4</code> JSON + source declarations)</td>
+<td>Multi-volume Bourbaki-style exposition of Mathlib across 26 mathematical volumes and 6 UN languages, published at <a href="https://litlfred.github.io/mathlib4/"><code>https://litlfred.github.io/mathlib4/</code></a> with the cited Lean declaration visualizer at <a href="https://litlfred.github.io/mathlib4/en/lean/"><code>/en/lean/</code></a>.</td>
+</tr>
+</tbody>
+</table>
+<p>Because <code>elan</code> switches Lean toolchains automatically per directory via each directory's <code>lean-toolchain</code> file, commands run inside <code>MathlibContrib/</code> automatically invoke <code>leanprover/lean4:v4.35.0</code>, while commands run at the repository root invoke <code>leanprover/lean4:v4.37.0-rc1</code>.</p>
+<hr>
+<h2>1. Prerequisites</h2>
+<table>
+<thead>
+<tr>
+<th>Tool</th>
+<th>Required For</th>
+<th>Minimum Version &#x26; Official Install</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong><code>git</code> &#x26; <code>curl</code></strong></td>
+<td>All workflows</td>
+<td>Standard OS package manager (<code>xcode-select --install</code> on macOS; <code>apt install git curl</code> on Debian/Ubuntu)</td>
+</tr>
+<tr>
+<td><strong><code>elan</code></strong> (Lean version manager)</td>
+<td><code>MathlibContrib</code> &#x26; <code>Mathlib</code> kernel verification</td>
+<td>Installs Lean <code>v4.35.0</code> and <code>v4.37.0-rc1</code> automatically on first <code>lake</code> invocation:<br><code>curl -sSf https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none</code><br>Then ensure <code>~/.elan/bin</code> is on your <code>PATH</code> (<code>export PATH="$HOME/.elan/bin:$PATH"</code>).</td>
+</tr>
+<tr>
+<td><strong>Disk &#x26; RAM</strong></td>
+<td>Lean builds</td>
+<td><strong>Fast cached build:</strong> ~12 GB free disk, 8+ GB RAM.<br><strong>Cold from-source build:</strong> ~16 GB free disk, 16+ GB RAM (or 8 GB RAM with <code>LEAN_NUM_THREADS=1</code>).</td>
+</tr>
+<tr>
+<td><strong><code>bun</code></strong> <em>(optional)</em></td>
+<td>Building the HTML treatise &#x26; Lean visualizer site locally</td>
+<td><code>bun >= 1.3</code> (<code>curl -fsSL https://bun.sh/install | bash</code>)</td>
+</tr>
+<tr>
+<td><strong><code>node</code> / <code>npm</code></strong> <em>(optional)</em></td>
+<td>Offline/firewalled cold build of <code>ProofWidgets4</code> TypeScript bundle only</td>
+<td>Node.js >= 18 (only needed if GitHub release downloads are blocked during a cold from-source build)</td>
+</tr>
+</tbody>
+</table>
+<p>Clone the repository once:</p>
+<pre><code class="language-bash">git clone https://github.com/litlfred/mathlib4.git
+cd mathlib4
+</code></pre>
+<hr>
+<h2>2. Fast Path: Verify <code>MathlibContrib</code> (<code>v4.35.0</code>) with Prebuilt Mathlib Cache (~5–15 min)</h2>
+<p>If you trust upstream <a href="https://github.com/leanprover-community/mathlib4"><code>leanprover-community/mathlib4</code></a>'s public <code>.olean</code> build cache (<code>https://cache.mathlib.org</code>) for the pinned upstream commit <code>56a005855ea17e0b0958f73ec801ae140b0a1679</code> and want the Lean 4 <code>v4.35.0</code> kernel to type-check every theorem in <code>MathlibContrib/</code>:</p>
+<pre><code class="language-bash">cd MathlibContrib
+
+# 1. Fetch pinned upstream Mathlib + transitive packages (per committed lake-manifest.json)
+#    and download precompiled upstream Mathlib v4.35.0 .olean files:
+lake exe cache get
+
+# 2. Type-check all MathlibContrib modules from source with Lean v4.35.0:
+lake build
+</code></pre>
+<h3>Verify an Individual Module or Declaration</h3>
+<p>To type-check a single module (and its transitive <code>MathlibContrib</code> dependencies):</p>
+<pre><code class="language-bash">cd MathlibContrib
+lake build MathlibContrib.Algebra.Arithmetic.CartwrightPolynomials
+</code></pre>
+<h3>Audit Kernel Axioms and Confirm Zero <code>sorryAx</code></h3>
+<p>After <code>lake build</code> succeeds in <code>MathlibContrib/</code>, you can ask the Lean <code>v4.35.0</code> kernel directly to inspect every declaration in <code>MathlibContrib</code> and verify that <strong>zero</strong> declarations depend on <code>sorryAx</code> or any non-standard custom axiom (beyond Lean's three standard foundational axioms <code>propext</code>, <code>Classical.choice</code>, and <code>Quot.sound</code>):</p>
+<pre><code class="language-bash">cd MathlibContrib
+lake env lean --stdin &#x3C;&#x3C;'LEAN'
+import MathlibContrib
+
+open Lean in
+#eval show MetaM Unit from do
+  let env ← getEnv
+  let allowed : NameSet :=
+    NameSet.empty
+      |>.insert `propext
+      |>.insert `Classical.choice
+      |>.insert `Quot.sound
+  let mut checked := 0
+  let mut bad : Array (Name × List Name) := #[]
+  for (declName, _) in env.constants.map₁.toList do
+    let root := declName.getRoot
+    if root == `MathlibContrib then
+      checked := checked + 1
+      let axioms := (CollectAxioms.collect declName).run env |>.2.axioms.toList
+      let unexpected := axioms.filter fun a => !allowed.contains a
+      if !unexpected.isEmpty then
+        bad := bad.push (declName, unexpected)
+  IO.println s!"Audited {checked} MathlibContrib kernel declarations."
+  if bad.isEmpty then
+    IO.println "PASS: 0 sorryAx, 0 custom axioms (only propext, Classical.choice, Quot.sound)."
+  else
+    for (d, axs) in bad do
+      IO.eprintln s!"FAIL: {d} depends on {axs}"
+    throwError "Unexpected axioms detected"
+LEAN
+</code></pre>
+<hr>
+<h2>3. Cold Zero-Trust Path: Verify <code>MathlibContrib</code> + <code>Mathlib</code> Completely From Source (~60–90 min)</h2>
+<p>For maximum assurance—trusting <strong>zero</strong> precompiled <code>.olean</code> caches from any server—compile every dependency (<code>batteries</code>, <code>Qq</code>, <code>aesop</code>, <code>proofwidgets</code>, upstream <code>Mathlib</code>, and <code>MathlibContrib</code>) from Lean source code through the <code>leanprover/lean4:v4.35.0</code> kernel:</p>
+<pre><code class="language-bash">cd MathlibContrib
+
+# Remove any existing .lake build artifacts or downloaded caches
+rm -rf .lake
+
+# Compile all upstream dependencies + all MathlibContrib modules from scratch
+lake build
+</code></pre>
+<blockquote>
+<p><strong>Offline / firewalled <code>ProofWidgets4</code> note:</strong> During a cold build without <code>lake exe cache get</code>, <code>ProofWidgets4</code> attempts to fetch its prebuilt JavaScript bundle (<code>widgetJsAll</code>) from GitHub Releases; some corporate proxies or rate-limited networks return HTTP 403 on release asset redirects. If <code>proofwidgets</code> fails on <code>widgetJsAll</code>, build its JavaScript bundle locally from TypeScript source and resume <code>lake build</code>:</p>
+<pre><code class="language-bash">(cd .lake/packages/proofwidgets/widget &#x26;&#x26; npm ci &#x26;&#x26; npm run build)
+lake build
+</code></pre>
+</blockquote>
+<p>Once the cold <code>lake build</code> completes, run the <code>#eval</code> kernel axiom audit in §2 above to verify <code>0 sorryAx</code> across the freshly compiled environment.</p>
+<hr>
+<h2>4. Building and Testing Root <code>Mathlib</code> (<code>v4.37.0-rc1</code>)</h2>
+<p>From the repository root (outside <code>MathlibContrib/</code>), <code>elan</code> uses root <a href="https://github.com/litlfred/mathlib4/blob/main/lean-toolchain"><code>lean-toolchain</code></a> (<code>leanprover/lean4:v4.37.0-rc1</code>):</p>
+<pre><code class="language-bash">cd /path/to/mathlib4
+
+# Download precompiled root Mathlib .olean cache
+lake exe cache get
+
+# Build root Mathlib (or a specific module)
+lake build
+lake build Mathlib.InformationTheory.Hamming
+
+# Run Mathlib's test suite
+lake test
+</code></pre>
+<p>To build upstream-style <code>doc-gen4</code> API documentation locally for root <code>Mathlib</code>, follow the <code>mathlib4_docs</code> workflow in <a href="https://github.com/litlfred/mathlib4/blob/main/README.md#building-html-documentation"><code>README.md</code> §Building HTML documentation</a>.</p>
+<hr>
+<h2>5. Build and Preview the HTML Treatise &#x26; Lean Visualizer Site Locally (<code>folio/</code>)</h2>
+<p>The 26-volume HTML treatise (<a href="https://litlfred.github.io/mathlib4/"><code>https://litlfred.github.io/mathlib4/</code></a>), cited Lean declaration visualizer (<a href="https://litlfred.github.io/mathlib4/en/lean/"><code>/en/lean/</code></a>), multilingual bibliography, and Lean-to-prose QA reports (<a href="https://litlfred.github.io/mathlib4/en/qa/"><code>/en/qa/</code></a>) are built from <a href="https://github.com/litlfred/mathlib4/tree/main/folio/"><code>folio/</code></a> and <a href="https://github.com/litlfred/mathlib4/tree/main/translations/"><code>translations/</code></a> by <a href="https://github.com/litlfred/mathlib4/blob/main/.github/folio-tools/build-site.sh"><code>.github/folio-tools/build-site.sh</code></a>.</p>
+<p>All platform layers (<code>folio-assistant-sci</code>, <code>folio-assistant-core</code>, <code>cat-harness</code>, <code>cat-harness-tools</code>, <code>bootstrap-tools</code>) are pinned by commit SHA and SHA-256 tree digest in <a href="https://github.com/litlfred/mathlib4/blob/main/index.lock.json"><code>index.lock.json</code></a>:</p>
+<pre><code class="language-bash">cd /path/to/mathlib4
+
+# 1. Mount the pinned platform layers and verify SHA-256 tree digests against index.lock.json
+bash .github/mount-from-lock.sh --root .
+
+# 2. Install workspace TypeScript dependencies
+bun install
+
+# 3. Build the complete static site into _site/
+bash .github/folio-tools/build-site.sh _site
+
+# 4. Serve locally and inspect in any browser
+python3 -m http.server -d _site 8000
+</code></pre>
+<p>Open in your browser:</p>
+<ul>
+<li><code>http://localhost:8000/</code> — Landing page across all 26 Mathlib treatise volumes (6 UN locales)</li>
+<li><code>http://localhost:8000/en/information-theory/</code> — Worked narrated volume (<em>Information Theory</em>) with interactive <code>∀</code> Lean declaration side-panel</li>
+<li><code>http://localhost:8000/en/lean/</code> — Rendered Lean declaration visualizer for cited Mathlib theorems and definitions</li>
+<li><code>http://localhost:8000/en/qa/</code> — Per-volume Lean-to-prose verification dashboard</li>
+<li><code>http://localhost:8000/how-to-build/</code> — Rendered HTML copy of this build and verification guide</li>
+</ul>
+<hr>
+<h2>6. Downstream Verification in <code>litlfred/qou</code></h2>
+<p><a href="https://github.com/litlfred/qou"><code>litlfred/qou</code></a> consumes <code>MathlibContrib</code> via an explicit commit pin in <code>folio/quantum-observable-universe/lean/lakefile.toml</code>:</p>
+<pre><code class="language-toml">[[require]]
+name = "mathlibContrib"
+git = "https://github.com/litlfred/mathlib4"
+rev = "&#x3C;pinned-40-char-commit-sha>"
+subDir = "MathlibContrib"
+</code></pre>
+<p>To verify <code>litlfred/qou</code>'s own 18 Lean 4 libraries, 5-volume typeset LaTeX/PDF monograph, 80-decimal-place <code>mpmath</code>/<code>python-flint</code> numerical witnesses, and interactive HTML/WebGL site from scratch, follow the companion guide:</p>
+<ul>
+<li><strong>GitHub source:</strong> <a href="https://github.com/litlfred/qou/blob/main/docs/HOW-TO-BUILD.md"><code>litlfred/qou/docs/HOW-TO-BUILD.md</code></a></li>
+<li><strong>Published web guide:</strong> <a href="https://litlfred.github.io/qou/how-to-build/"><code>https://litlfred.github.io/qou/how-to-build/</code></a></li>
+</ul>
+<hr>
+<h2>7. Troubleshooting</h2>
+<table>
+<thead>
+<tr>
+<th>Symptom</th>
+<th>Cause</th>
+<th>Fix</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>lake: command not found</code></td>
+<td><code>~/.elan/bin</code> not in <code>PATH</code></td>
+<td>Run <code>export PATH="$HOME/.elan/bin:$PATH"</code> (and add to <code>~/.zshrc</code> or <code>~/.bashrc</code>).</td>
+</tr>
+<tr>
+<td>High memory usage / swap thrashing during <code>lake build</code></td>
+<td>Parallel Lean workers on a &#x3C;= 16 GB RAM machine</td>
+<td>Cap thread count: <code>LEAN_NUM_THREADS=1 lake build -j 2</code>.</td>
+</tr>
+<tr>
+<td>Toolchain mismatch or stale <code>.olean</code> header error</td>
+<td>Switching branches or interrupted cache download</td>
+<td>Run <code>lake clean</code> (or <code>rm -rf .lake</code> followed by <code>lake exe cache get</code>) inside the package directory (<code>MathlibContrib/</code> or repo root).</td>
+</tr>
+<tr>
+<td><code>proofwidgets</code> <code>widgetJsAll</code> download error during cold build</td>
+<td>GitHub Release asset redirect blocked by firewall/rate-limit</td>
+<td>Run <code>(cd .lake/packages/proofwidgets/widget &#x26;&#x26; npm ci &#x26;&#x26; npm run build)</code> and re-run <code>lake build</code>.</td>
+</tr>
+<tr>
+<td>Offline Lean verification after initial <code>MathlibContrib</code> build</td>
+<td>Working disconnected from GitHub</td>
+<td>Once <code>.lake/packages</code> is populated, <code>lake build</code> is 100% offline and requires zero network access.</td>
+</tr>
+</tbody>
+</table>
+</main>
+</body></html>
