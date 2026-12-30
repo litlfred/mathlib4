@@ -1163,6 +1163,8 @@ import MathlibContrib.Analysis.LambPrefactorFromLadder.LadderHasDerivAt
 import MathlibContrib.Analysis.LambPrefactorFromLadder.LambLogAdditive
 import MathlibContrib.Analysis.LaplaceCubic.AbsExpNegSubLe
 import MathlibContrib.Analysis.LaplaceTest.IntegrableMulExp
+import MathlibContrib.Analysis.LatticeFermion.FilledSea
+import MathlibContrib.Analysis.LatticeFermion.WilsonDeterminant
 import MathlibContrib.Analysis.LatticeLocalCLT.JordanCosBound
 import MathlibContrib.Analysis.LatticeLocalCLT.ReturnKernel
 import MathlibContrib.Analysis.LatticeLocalCLT.WallisEven
@@ -1172,7 +1174,11 @@ import MathlibContrib.Analysis.LayeredGluing.FanSolution
 import MathlibContrib.Analysis.LevyContinuity.TrigPolyApprox
 import MathlibContrib.Analysis.LiWangRegulatorPeriods.DifferentiableAtEval2
 import MathlibContrib.Analysis.LiWangRegulatorPeriods.Symbol
+import MathlibContrib.Analysis.LinearAlgebra.DetOneAddHolder
+import MathlibContrib.Analysis.LinearAlgebra.LogDetTangent
 import MathlibContrib.Analysis.LinearAlgebra.SimultaneousDiagonal
+import MathlibContrib.Analysis.LinearAlgebra.TraceHolder
+import MathlibContrib.Analysis.LinearAlgebra.TwoComponentChain
 import MathlibContrib.Analysis.LocalActionJet.DifferentiableAtFderiv
 import MathlibContrib.Analysis.LogEnergyUniqueness.EqMulLogOfMulAdd
 import MathlibContrib.Analysis.LogMeanChainRule.ChainRuleDiv
@@ -2572,6 +2578,7 @@ import MathlibContrib.LinearAlgebra.MTower.GluedModes
 import MathlibContrib.LinearAlgebra.MTower.LogDetSubmodular
 import MathlibContrib.LinearAlgebra.Matrix.AlternatingChannelRowCap
 import MathlibContrib.LinearAlgebra.Matrix.AntiparticleDualWeightTrace
+import MathlibContrib.LinearAlgebra.Matrix.AntisymmetricTensorPower
 import MathlibContrib.LinearAlgebra.Matrix.BilinearTraceCyclicity
 import MathlibContrib.LinearAlgebra.Matrix.BlockChargeSectorTrace
 import MathlibContrib.LinearAlgebra.Matrix.BondLetterPositiveBasisNoGo
@@ -2580,6 +2587,7 @@ import MathlibContrib.LinearAlgebra.Matrix.ChiralHolonomyChargeSymmetry
 import MathlibContrib.LinearAlgebra.Matrix.ClosureNormalisationDefectAlgebra
 import MathlibContrib.LinearAlgebra.Matrix.CoulombCellVertexNorm
 import MathlibContrib.LinearAlgebra.Matrix.DetFin
+import MathlibContrib.LinearAlgebra.Matrix.DetTwistedCycle
 import MathlibContrib.LinearAlgebra.Matrix.EigenphaseCarrierVacuity
 import MathlibContrib.LinearAlgebra.Matrix.EndMap
 import MathlibContrib.LinearAlgebra.Matrix.FiveTwoDTSpectrumSplit
