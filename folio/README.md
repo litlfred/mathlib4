@@ -4,6 +4,8 @@ One paper per mathematical library of mathlib, written from the library's own
 formal statements. The order of the libraries is in [libraries.md](libraries.md);
 each library's structure is `folio/<Library>/structure.md`.
 
+> **Build & independently verify locally:** Step-by-step instructions to build this 26-volume HTML treatise, the cited Lean declaration visualizer (`/en/lean/`), `MathlibContrib/` (`v4.35.0`), and root `Mathlib` (`v4.37.0-rc1`) from scratch without AI tooling live in **[`../docs/HOW-TO-BUILD.md`](../docs/HOW-TO-BUILD.md)** (published at [`litlfred.github.io/mathlib4/how-to-build/`](https://litlfred.github.io/mathlib4/how-to-build/)).
+
 ## The volumes
 
 Every top-level library of Mathlib has a volume of its own, in the order of

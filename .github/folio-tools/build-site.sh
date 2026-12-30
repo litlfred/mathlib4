@@ -55,6 +55,43 @@ if [ -d "$STAGE/site/en/lean" ]; then
   cp -r "$STAGE/site/en/lean" "$OUT/en/lean"
 fi
 
+# Standalone human reproduction & verification guide (docs/HOW-TO-BUILD.md -> /how-to-build/),
+# linked from both the site landing page and the Lean declaration visualizer hub.
+if [ -f docs/HOW-TO-BUILD.md ]; then
+  mkdir -p "$OUT/how-to-build"
+  python3 - "$OUT/how-to-build/index.md" "${GITHUB_REPOSITORY:-litlfred/mathlib4}" "$EDIT_BRANCH" <<'PY'
+import pathlib, re, sys
+dst, repo, branch = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3]
+src = pathlib.Path("docs/HOW-TO-BUILD.md").read_text(encoding="utf-8")
+def rewrite(m: re.Match) -> str:
+    label, target = m.group(1), m.group(2)
+    path, sep, frag = target.partition("#")
+    rel = path.removeprefix("../")
+    kind = "tree" if rel.endswith("/") else "blob"
+    return f"[{label}](https://github.com/{repo}/{kind}/{branch}/{rel}{sep}{frag})"
+src = re.sub(r"\[([^\]]+)\]\((\.\./[^)]+)\)", rewrite, src)
+dst.write_text('---\ntitle: "How to Build and Independently Verify | mathlib4 & MathlibContrib"\n---\n\n' + src, encoding="utf-8")
+PY
+  bun run .github/folio-tools/md-pages-to-html.ts "$OUT/how-to-build"
+  python3 - "$OUT" <<'PY'
+import pathlib, sys
+out = pathlib.Path(sys.argv[1])
+landing = out / "index.html"
+if landing.is_file():
+    s = landing.read_text(encoding="utf-8")
+    link = '<li><a href="how-to-build/">How to build and verify from source</a></li>\n'
+    anchor = '<li><a href="about/contributing/">'
+    if "how-to-build/" not in s and anchor in s:
+        landing.write_text(s.replace(anchor, link + anchor, 1), encoding="utf-8")
+lean_idx = out / "en" / "lean" / "index.html"
+if lean_idx.is_file():
+    s = lean_idx.read_text(encoding="utf-8")
+    note = '<p><a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md">docs/HOW-TO-BUILD.md</a></p>\n'
+    if "how-to-build/" not in s and "</h1>" in s:
+        lean_idx.write_text(s.replace("</h1>", "</h1>\n" + note, 1), encoding="utf-8")
+PY
+fi
+
 # QA report (skill lean-library-ingestion, step 9): one report per volume and a
 # summary dashboard, published with the site at en/qa/. Every volume is on main
 # now, so every build checks all of them.
