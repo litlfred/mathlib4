@@ -55,8 +55,18 @@ if [ -d "$STAGE/site/en/lean" ]; then
   cp -r "$STAGE/site/en/lean" "$OUT/en/lean"
 fi
 
+# QA report (skill lean-library-ingestion, step 9): one report per volume and a
+# summary dashboard, published with the site at en/qa/. Every volume is on main
+# now, so every build checks all of them.
+# Not --strict yet: every volume still has open findings (owner decides when the
+# gate blocks deploys). Owner, 2026-12-04: "make sure qa reports for issues we
+# are finding in the mathlib4 lean -> paper process".
+bun run folio-assistant-sci/scripts/lean-volume-qa.ts --repo . --site "$OUT" --out "$OUT/en/qa" \
+  --blob "https://github.com/${GITHUB_REPOSITORY:-litlfred/mathlib4}/blob/${GITHUB_SHA:-HEAD}" || echo "::warning::lean-volume-qa failed to run"
+
 # Standalone human reproduction & verification guide (docs/HOW-TO-BUILD.md -> /how-to-build/),
-# linked from both the site landing page and the Lean declaration visualizer hub.
+# linked from the site landing page, the Lean declaration visualizer header (/en/lean/),
+# every treatise volume header (/<locale>/<volume>/), and the QA dashboard (/en/qa/).
 if [ -f docs/HOW-TO-BUILD.md ]; then
   mkdir -p "$OUT/how-to-build"
   python3 - "$OUT/how-to-build/index.md" "${GITHUB_REPOSITORY:-litlfred/mathlib4}" "$EDIT_BRANCH" <<'PY'
@@ -70,7 +80,8 @@ def rewrite(m: re.Match) -> str:
     kind = "tree" if rel.endswith("/") else "blob"
     return f"[{label}](https://github.com/{repo}/{kind}/{branch}/{rel}{sep}{frag})"
 src = re.sub(r"\[([^\]]+)\]\((\.\./[^)]+)\)", rewrite, src)
-dst.write_text('---\ntitle: "How to Build and Independently Verify | mathlib4 & MathlibContrib"\n---\n\n' + src, encoding="utf-8")
+nav = "[← Home](../) · [Lean declaration visualizer](../en/lean/) · [QA report](../en/qa/) · [Companion QOU build guide](https://litlfred.github.io/qou/how-to-build/)\n\n"
+dst.write_text('---\ntitle: "How to Build and Independently Verify | mathlib4 & MathlibContrib"\n---\n\n' + nav + src, encoding="utf-8")
 PY
   bun run .github/folio-tools/md-pages-to-html.ts "$OUT/how-to-build"
   python3 - "$OUT" <<'PY'
@@ -86,17 +97,27 @@ if landing.is_file():
 lean_idx = out / "en" / "lean" / "index.html"
 if lean_idx.is_file():
     s = lean_idx.read_text(encoding="utf-8")
-    note = '<p><a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://github.com/litlfred/mathlib4/blob/main/docs/HOW-TO-BUILD.md">docs/HOW-TO-BUILD.md</a></p>\n'
+    link = '  <a class="lkg-howto" href="../../how-to-build/" style="font-size:.85rem;white-space:nowrap">How to build &amp; verify</a>\n'
+    anchor = '  <form id="search"'
+    if "how-to-build/" not in s:
+        if anchor in s:
+            lean_idx.write_text(s.replace(anchor, link + anchor, 1), encoding="utf-8")
+        elif "</h1>" in s:
+            note = '<p><a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://litlfred.github.io/qou/how-to-build/">Companion QOU build guide</a></p>\n'
+            lean_idx.write_text(s.replace("</h1>", "</h1>\n" + note, 1), encoding="utf-8")
+qa_idx = out / "en" / "qa" / "index.html"
+if qa_idx.is_file():
+    s = qa_idx.read_text(encoding="utf-8")
+    note = '<p>Reproduce locally (no AI tooling required): <a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://litlfred.github.io/qou/how-to-build/">Companion QOU build guide</a>.</p>\n'
     if "how-to-build/" not in s and "</h1>" in s:
-        lean_idx.write_text(s.replace("</h1>", "</h1>\n" + note, 1), encoding="utf-8")
+        qa_idx.write_text(s.replace("</h1>", "</h1>\n" + note, 1), encoding="utf-8")
+for vol_idx in sorted(out.glob("*/*/index.html")):
+    if vol_idx.parent.name in ("lean", "qa", "bibliography"):
+        continue
+    s = vol_idx.read_text(encoding="utf-8")
+    front_end = '</div>\n</div>\n<div class="fa-front-side">'
+    if "how-to-build/" not in s and front_end in s:
+        howto = '<p class="fa-howto"><a href="../../how-to-build/">How to build &amp; verify locally</a> · <a href="https://litlfred.github.io/qou/how-to-build/">Companion QOU build guide</a></p>\n'
+        vol_idx.write_text(s.replace(front_end, howto + front_end, 1), encoding="utf-8")
 PY
 fi
-
-# QA report (skill lean-library-ingestion, step 9): one report per volume and a
-# summary dashboard, published with the site at en/qa/. Every volume is on main
-# now, so every build checks all of them.
-# Not --strict yet: every volume still has open findings (owner decides when the
-# gate blocks deploys). Owner, 2026-12-04: "make sure qa reports for issues we
-# are finding in the mathlib4 lean -> paper process".
-bun run folio-assistant-sci/scripts/lean-volume-qa.ts --repo . --site "$OUT" --out "$OUT/en/qa" \
-  --blob "https://github.com/${GITHUB_REPOSITORY:-litlfred/mathlib4}/blob/${GITHUB_SHA:-HEAD}" || echo "::warning::lean-volume-qa failed to run"

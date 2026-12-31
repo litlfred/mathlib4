@@ -2,6 +2,10 @@
 
 This guide explains how any reader or referee can reproduce and verify every component of [`litlfred/mathlib4`](https://github.com/litlfred/mathlib4) from a clean machine using standard open-source tools (`git`, `elan`, `lake`, `bun`, and `python3`), **with no AI tooling or proprietary services required**.
 
+Companion downstream monograph build & verification guide ([`litlfred/qou`](https://github.com/litlfred/qou)):
+- **GitHub source:** [`litlfred/qou/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/qou/blob/main/docs/HOW-TO-BUILD.md)
+- **Published web guide:** [`https://litlfred.github.io/qou/how-to-build/`](https://litlfred.github.io/qou/how-to-build/)
+
 ---
 
 ## Architecture Overview: Two Lean Toolchains + One HTML Treatise Overlay
@@ -189,7 +193,7 @@ rev = "<pinned-40-char-commit-sha>"
 subDir = "MathlibContrib"
 ```
 
-To verify `litlfred/qou`'s own 18 Lean 4 libraries, 5-volume typeset LaTeX/PDF monograph, 80-decimal-place `mpmath`/`python-flint` numerical witnesses, and interactive HTML/WebGL site from scratch, follow the companion guide:
+To verify `litlfred/qou`'s own 18 Lean 4 libraries, typeset LaTeX/PDF monograph (unified all-volumes `meqou-complete.pdf` via `scripts/build-paper-pdf.sh --composite meqou-complete` and 5 standalone MEQOU volumes), 80-decimal-place `mpmath`/`python-flint` numerical witnesses, and interactive HTML/WebGL site from scratch, follow the companion guide:
 - **GitHub source:** [`litlfred/qou/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/qou/blob/main/docs/HOW-TO-BUILD.md)
 - **Published web guide:** [`https://litlfred.github.io/qou/how-to-build/`](https://litlfred.github.io/qou/how-to-build/)
 

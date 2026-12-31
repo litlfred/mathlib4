@@ -10,7 +10,7 @@ in this checkout. Mathlib's build cache is keyed on the root `lakefile.lean`,
 
 ## Build & Verify From Scratch
 
-For complete cached (`~5–15 min`), cold zero-trust from-source (`~60–90 min`), and kernel axiom-audit instructions with no AI tooling required, see **[`../docs/HOW-TO-BUILD.md`](../docs/HOW-TO-BUILD.md)** (web view: [`litlfred.github.io/mathlib4/how-to-build/`](https://litlfred.github.io/mathlib4/how-to-build/)).
+For complete cached (`~5–15 min`), cold zero-trust from-source (`~60–90 min`), and kernel axiom-audit instructions with no AI tooling required, see **[`../docs/HOW-TO-BUILD.md`](../docs/HOW-TO-BUILD.md)** (web view: [`litlfred.github.io/mathlib4/how-to-build/`](https://litlfred.github.io/mathlib4/how-to-build/); companion `qou` build & verification guide: [`litlfred.github.io/qou/how-to-build/`](https://litlfred.github.io/qou/how-to-build/) · [`litlfred/qou/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/qou/blob/main/docs/HOW-TO-BUILD.md)).
 
 Quick verification with upstream Mathlib's precompiled `.olean` cache:
 
