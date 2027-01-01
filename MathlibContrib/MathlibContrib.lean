@@ -4022,6 +4022,8 @@ import MathlibContrib.QuantumAlgebra.ProductCrossingCubic
 import MathlibContrib.QuantumAlgebra.QHookDimension
 import MathlibContrib.QuantumAlgebra.QHookDimensionBalanced
 import MathlibContrib.QuantumAlgebra.QOperHecke
+import MathlibContrib.QuantumAlgebra.QRacah.BlockLead
+import MathlibContrib.QuantumAlgebra.QRacah.CoeffLeads
 import MathlibContrib.QuantumAlgebra.QuantumCasimir.WordForm
 import MathlibContrib.QuantumAlgebra.QuantumExterior.Relations
 import MathlibContrib.QuantumAlgebra.QuantumGroup.BringSharedCircle
@@ -4252,6 +4254,9 @@ import MathlibContrib.RingTheory.Localization.GenericSolution
 import MathlibContrib.RingTheory.Localization.LocalLatticeIndex
 import MathlibContrib.RingTheory.Localization.RankTwoCrossing
 import MathlibContrib.RingTheory.Localization.UnitSpecialization
+import MathlibContrib.RingTheory.LowestTerm.Determinant
+import MathlibContrib.RingTheory.LowestTerm.Recurrence
+import MathlibContrib.RingTheory.LowestTerm.UnitEnds
 import MathlibContrib.RingTheory.MTower.CableTrap
 import MathlibContrib.RingTheory.MvPolynomial.ConformalEOM
 import MathlibContrib.RingTheory.MvPolynomial.DemazureOperator
