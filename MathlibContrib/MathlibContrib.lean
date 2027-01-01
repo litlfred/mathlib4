@@ -4024,6 +4024,7 @@ import MathlibContrib.QuantumAlgebra.QHookDimensionBalanced
 import MathlibContrib.QuantumAlgebra.QOperHecke
 import MathlibContrib.QuantumAlgebra.QRacah.BlockLead
 import MathlibContrib.QuantumAlgebra.QRacah.CoeffLeads
+import MathlibContrib.QuantumAlgebra.QRacah.RawCoeffs
 import MathlibContrib.QuantumAlgebra.QuantumCasimir.WordForm
 import MathlibContrib.QuantumAlgebra.QuantumExterior.Relations
 import MathlibContrib.QuantumAlgebra.QuantumGroup.BringSharedCircle

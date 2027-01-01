@@ -99,7 +99,7 @@ structure CoeffLeads (n x : ℕ) (P c : ℕ → A) : Prop where
 /-- Step 2: every entry of the recurrence has lowest term `(−1)^t X^(xy − T(t))`. -/
 theorem entry_lead (n x : ℕ) (hx : x ≤ n) (P c R : ℕ → A) (hC : CoeffLeads (X := X) n x P c)
     (h0 : R 0 = 1) (h1 : R 1 = P 0)
-    (hrec : ∀ y, R (y + 2) = P (y + 1) * R (y + 1) - c (y + 1) * R y) :
+    (hrec : ∀ y, y + 2 ≤ n → R (y + 2) = P (y + 1) * R (y + 1) - c (y + 1) * R y) :
     ∀ y, y ≤ n → HasLead X (R y) (ex n x y) (sgn n x y) := by
   -- strengthened: the statement for y and y + 1 together
   have key : ∀ y, y + 1 ≤ n →
@@ -129,7 +129,7 @@ theorem entry_lead (n x : ℕ) (hx : x ≤ n) (P c R : ℕ → A) (hC : CoeffLea
       intro hn
       obtain ⟨hRy, hRy1⟩ := ih (by omega)
       refine ⟨hRy1, ?_⟩
-      rw [show y + 1 + 1 = y + 2 from rfl, hrec y, sub_eq_add_neg, ← neg_mul]
+      rw [show y + 1 + 1 = y + 2 from rfl, hrec y (by omega), sub_eq_add_neg, ← neg_mul]
       have hy1 : y + 1 < n := by omega
       have Ey := isExp_ex n x y hx (by omega)
       have Ey1 := isExp_ex n x (y + 1) hx (by omega)

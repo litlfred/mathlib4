@@ -169,7 +169,7 @@ theorem coeffLeads (n x : ℕ) (hx : x ≤ n) :
 normalised recurrence, has lowest term `(−1)^t X^(xy − T(t))`, `t = x + y − n`. -/
 theorem qRacah_entry_lead (n x : ℕ) (hx : x ≤ n) (R : ℕ → A) (h0 : R 0 = 1)
     (h1 : R 1 = PP (X := X) inv x 0 n (n + 1))
-    (hrec : ∀ y, R (y + 2) = PP (X := X) inv x (y + 1) (n - (y + 1)) (n + 1) * R (y + 1) -
+    (hrec : ∀ y, y + 2 ≤ n → R (y + 2) = PP (X := X) inv x (y + 1) (n - (y + 1)) (n + 1) * R (y + 1) -
       cc (X := X) inv (y + 1) (n - (y + 1)) (n + 1) * R y) :
     ∀ y, y ≤ n → HasLead X (R y) (ex n x y) (sgn n x y) :=
   entry_lead n x hx _ _ R (coeffLeads inv hinv n x hx) h0 h1 hrec
