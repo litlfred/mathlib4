@@ -14,7 +14,20 @@ In addition to upstream `Mathlib` (`leanprover/lean4:v4.37.0-rc1`), this reposit
 
 - **[`MathlibContrib/`](MathlibContrib/)** (`leanprover/lean4:v4.35.0`) — standalone Lake package of general-purpose Lean 4 theorems contributed from [`litlfred/qou`](https://github.com/litlfred/qou), pinned to upstream `mathlib4 @ 56a005855ea17e0b0958f73ec801ae140b0a1679`.
 - **[`folio/`](folio/)** — 26-volume Bourbaki-style HTML treatise and cited Lean declaration visualizer published at **[litlfred.github.io/mathlib4](https://litlfred.github.io/mathlib4/)** ([Lean declaration visualizer](https://litlfred.github.io/mathlib4/en/lean/)).
-- **Standalone human reproduction & kernel verification guide (no AI tooling required):** **[`docs/HOW-TO-BUILD.md`](docs/HOW-TO-BUILD.md)** (published at **[litlfred.github.io/mathlib4/how-to-build/](https://litlfred.github.io/mathlib4/how-to-build/)**; companion `qou` verification guide at [`litlfred/qou/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/qou/blob/main/docs/HOW-TO-BUILD.md)).
+- **Standalone human reproduction & kernel verification guide (no AI tooling required):** **[`docs/HOW-TO-BUILD.md`](docs/HOW-TO-BUILD.md)** (published at **[litlfred.github.io/mathlib4/how-to-build/](https://litlfred.github.io/mathlib4/how-to-build/)**; companion `qou` guide at **[litlfred.github.io/qou/how-to-build/](https://litlfred.github.io/qou/how-to-build/)** / [`litlfred/qou/docs/HOW-TO-BUILD.md`](https://github.com/litlfred/qou/blob/main/docs/HOW-TO-BUILD.md)).
+
+### Quickstart (No AI Agent Required)
+
+```bash
+# 1. Verify MathlibContrib (leanprover/lean4:v4.35.0, using upstream Mathlib .olean cache):
+(cd MathlibContrib && lake exe cache get && lake build)
+
+# 2. Verify root Mathlib (leanprover/lean4:v4.37.0-rc1):
+lake exe cache get && lake build
+
+# 3. Build the 26-volume HTML treatise & Lean declaration visualizer site into _site/:
+bash .github/mount-from-lock.sh --root . && bun install && bash .github/folio-tools/build-site.sh _site
+```
 
 ## Installation
 
