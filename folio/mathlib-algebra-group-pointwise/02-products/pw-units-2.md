@@ -1,0 +1,1 @@
+The argument counts elements rather than sizes. In a group every element is a unit, and `Set.isUnit_iff_singleton` simplifies the statement to $s=\{a\}$. The same section proves `Set.mul_eq_one_iff`, describing when $st=\{1\}$. Quotients $s/t=\{xy^{-1}\}$ come next, and their simplest property detects whether two sets meet.

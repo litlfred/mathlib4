@@ -1,0 +1,2 @@
+
+Group actions meet measure in the paradox of Banach and Tarski: a ball in space can be cut into finitely many pieces which, moved by rotations, reassemble into two balls of the same size \cite{tomkowicz-wagon}. The notion behind it is equidecomposability, where one set is cut into finitely many pieces and the pieces are moved by elements of a group acting on the space. `Group.Action.Equidecomp` starts this theory, using a definition that is easier to work with than partitions.

@@ -1,0 +1,1 @@
+Since a product of sets is defined elementwise, it interacts well with set operations that are also defined elementwise. `Set.Lattice` collects these interactions for indexed unions and intersections, the most useful being that a product of a union is the union of the products.

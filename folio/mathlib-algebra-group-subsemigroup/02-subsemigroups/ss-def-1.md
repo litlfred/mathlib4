@@ -1,0 +1,1 @@
+In Mathlib a subsemigroup is not a predicate on sets but a structure: a carrier set together with a proof that it is closed under multiplication. The ambient type needs only a multiplication, not associativity, so the definition applies to every magma and is the weakest of the family of substructures.

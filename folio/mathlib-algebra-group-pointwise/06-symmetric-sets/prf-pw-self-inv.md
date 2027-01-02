@@ -1,0 +1,1 @@
+If $s^{-1}=s$ then $s^{-1}\subseteq s$. Conversely, if $s^{-1}\subseteq s$, inverting both sides gives $s\subseteq s^{-1}$, because inversion is involutive, and the two inclusions give equality. In Mathlib this is `Set.isSelfInv_iff_inv_subset`.

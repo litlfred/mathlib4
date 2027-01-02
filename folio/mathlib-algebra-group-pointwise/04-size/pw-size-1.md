@@ -1,0 +1,1 @@
+Additive combinatorics measures how much a set grows when it is added to itself, and every such estimate starts from the fact that products of finite sets are finite. `Set.Finite` proves this for every pointwise operation, using that a product is the image of a finite set of pairs.

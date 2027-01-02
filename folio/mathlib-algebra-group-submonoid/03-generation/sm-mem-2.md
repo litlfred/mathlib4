@@ -1,0 +1,1 @@
+This is the step behind every argument that builds an object as an increasing union, and `Membership` states it also for sets of submonoids (`Submonoid.mem_sSup_of_directedOn`). The same module proves that a submonoid with at most one element is trivial (`Submonoid.eq_bot_of_card_le`).

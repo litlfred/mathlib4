@@ -1,0 +1,2 @@
+
+The additive twin `AddAction` is the same definition written with $+_v$, and it is what an affine space uses: a group of vectors acts on points by translation. Below `MulAction` sits `SemigroupAction`, which keeps only the second axiom. Above it, `MulDistribMulAction` asks in addition that each $m$ acts on a monoid by a monoid homomorphism, $m\cdot(ab)=(m\cdot a)(m\cdot b)$, as a group acts on a normal subgroup by conjugation. When the acting monoid is a group every element acts invertibly, and the next identity, proved in `Defs` from the two axioms alone, is the reason.

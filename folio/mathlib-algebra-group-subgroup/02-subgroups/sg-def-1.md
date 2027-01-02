@@ -1,0 +1,1 @@
+In Mathlib a subgroup is not a predicate on sets but a structure: a carrier set together with proofs that it contains the identity, is closed under multiplication and is closed under inverses. The first two conditions are exactly those of a submonoid, so `Subgroup.Defs` builds subgroups by extending submonoids with the third.

@@ -1,0 +1,1 @@
+A singleton $\{a\}$ with $a$ a unit has inverse $\{a^{-1}\}$. Conversely, if $st=ts=\{1\}$, then $s$ and $t$ are nonempty and every product $xy$ with $x\in s$, $y\in t$ equals $1$; fix $y\in t$: every $x\in s$ satisfies $xy=1$, so $x=y^{-1}$, and $s=\{a\}$ with $a=y^{-1}$. Since $ay=ya=1$, $a$ is a unit. In Mathlib this is `Set.isUnit_iff`.

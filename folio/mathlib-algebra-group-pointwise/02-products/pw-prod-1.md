@@ -1,0 +1,1 @@
+The basic construction of the library group lives in `Set.Basic`. Given a type $\alpha$ with a multiplication, two subsets are multiplied by multiplying every element of the first with every element of the second, and collecting the results. Nothing is asked of the multiplication: it need not be associative, have a unit, or be invertible.

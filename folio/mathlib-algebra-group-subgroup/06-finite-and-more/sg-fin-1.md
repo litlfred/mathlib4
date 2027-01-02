@@ -1,0 +1,1 @@
+For finite groups the size of a subgroup carries information. `Subgroup.Finite` counts elements with `Nat.card`, which is defined for every type and equals $0$ for infinite ones, and proves the comparisons that do not need cosets. The most used is that a subgroup with as many elements as the whole group is the whole group.

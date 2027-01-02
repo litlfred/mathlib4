@@ -1,0 +1,1 @@
+Besides its range, each homomorphism $f$ has a subgroup on the side of its domain: the set of elements that $f$ sends to the identity. The definition only needs the target to be a monoid (indeed any `MulOneClass`), since the inverses come from the group $G$, and `Subgroup.Ker` states it in that generality.

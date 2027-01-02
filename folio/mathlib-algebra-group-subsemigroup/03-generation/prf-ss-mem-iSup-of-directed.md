@@ -1,0 +1,1 @@
+Each $S_i$ lies in the supremum. Conversely, the union is a subsemigroup: two of its elements lie in some $S_i$ and $S_j$, hence in a common $S_k$ of the family, which contains their product. So the union is a subsemigroup containing every $S_i$, and it contains the supremum. In Mathlib this is `Subsemigroup.mem_iSup_of_directed`.

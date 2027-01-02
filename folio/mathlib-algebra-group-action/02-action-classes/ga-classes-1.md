@@ -1,0 +1,2 @@
+
+Mathlib does not define one notion of action but a small family, because the same symbol $\cdot$ is used for scalar multiplication on a [module](../mathlib-algebra/index.html#term-module), for a group moving the points of a space, and for an additive group acting by translation. The module `Group.Action.Defs` sets up this family on top of the notation class `SMul`, which supplies only the symbol $m\cdot a$ and asks nothing of it. The first class adds the two axioms that make the symbol an action.

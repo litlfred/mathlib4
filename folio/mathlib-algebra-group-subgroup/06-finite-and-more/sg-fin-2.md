@@ -1,0 +1,1 @@
+Related lemmas say that a subgroup with one element is trivial (`Subgroup.eq_bot_of_card_eq`) and that a strictly smaller subgroup has strictly fewer elements (`Subgroup.card_lt_of_lt`). Divisibility of the order of the group by the order of a subgroup needs cosets, and [Lagrange's theorem](../mathlib-group-theory/index.html#thm:lagrange) is proved in the Group theory volume.

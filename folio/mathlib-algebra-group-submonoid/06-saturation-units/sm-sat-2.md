@@ -1,0 +1,1 @@
+Saturated submonoids form a complete lattice of their own (`SaturatedSubmonoid`), and the saturation of $S$ (`Submonoid.saturation`) is the smallest saturated submonoid containing it, defined as an intersection; `Submonoid.gc_saturation` makes this a Galois connection. In a commutative monoid the saturation has an explicit description.

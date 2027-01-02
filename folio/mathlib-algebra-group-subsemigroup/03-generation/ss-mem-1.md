@@ -1,0 +1,1 @@
+By definition (`Subsemigroup.mem_iSup`, in `Basic`) $x$ lies in $\bigvee_i S_i$ when every subsemigroup containing all the $S_i$ contains $x$. The module `Subsemigroup.Membership` gives an explicit description of this supremum when the family is directed, and the criterion is the following theorem.

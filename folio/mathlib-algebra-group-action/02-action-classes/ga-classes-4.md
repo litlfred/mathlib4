@@ -1,0 +1,2 @@
+
+A commutative monoid acting on anything commutes with itself (`smulCommClass_self`), and this is how Mathlib knows that scalar multiplication by elements of a commutative ring commutes with itself on a module. The second class covers the other common situation, where one acting object itself acts on the next: a field $K$ acts on an extension $L$, and both act on an $L$-vector space $V$. Then scalars can be multiplied first or applied one after the other.

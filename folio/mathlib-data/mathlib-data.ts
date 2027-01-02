@@ -8,6 +8,7 @@ export default paper({
   title: "Data Types and Numbers",
   authors: ["The mathlib Community"],
   date: "2026-12-03",
+  meta: { partsLabel: "Library groups" },
   chapters: [
     chapterRef({ dir: "front-matter" }),
     chapterRef({ dir: "01-sets" }),

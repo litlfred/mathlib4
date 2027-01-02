@@ -8,6 +8,7 @@ export default paper({
   title: "Linear Algebra",
   authors: ["The mathlib Community"],
   date: "2026-12-03",
+  meta: { partsLabel: "Library groups" },
   chapters: [
     chapterRef({ dir: "front-matter" }),
     chapterRef({ dir: "01-spans-bases-and-linear-independence" }),

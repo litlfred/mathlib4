@@ -1,0 +1,1 @@
+A [homomorphism](../mathlib-algebra/index.html#term-monoid-hom) $f\colon G\to N$ carries subgroups of $G$ to subgroups of $N$ by taking images (`Subgroup.map`), and subgroups of $N$ back to subgroups of $G$ by taking inverse images (`Subgroup.comap`). `Subgroup.Map` defines both and proves that they are related as an adjoint pair of monotone maps.
